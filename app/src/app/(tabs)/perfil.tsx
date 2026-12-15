@@ -64,7 +64,11 @@ export default function Perfil() {
 
         <Seccion titulo="Créditos y licencias">
           <Text style={s.textoSuave}>Mapa: © OpenStreetMap (ODbL), servido por OpenFreeMap, con OpenMapTiles. Motor del mapa: MapLibre GL (BSD-3-Clause).</Text>
-          <Text style={s.textoSuave}>Aves y lugares: por ahora datos de ejemplo. Cada foto, canto y dato real tendrá aquí su autor y licencia (ver docs/LICENCIAS.md).</Text>
+<Text style={s.textoSuave}>Parques y reservas: Biblioteca del Congreso Nacional de Chile (Mapoteca SIIT), dato oficial de uso libre.</Text>
+          <Text style={s.textoSuave}>Lista de aves: GBIF (CC BY 4.0), Ministerio del Medio Ambiente (dato oficial), Wikidata (CC0), Catalogue of Life (CC BY 4.0) e ITIS (CC0).</Text>
+          <Text style={s.textoSuave}>Textos de cada ave: Wikipedia en español, CC BY-SA 4.0 (autores en el historial de cada artículo).</Text>
+          <Text style={s.textoSuave}>Cantos: Wikimedia Commons, xeno-canto e iNaturalist; autor y licencia en la ficha de cada ave.</Text>
+          <Text style={s.textoSuave}>Lista completa: docs/LICENCIAS.md del proyecto.</Text>
         </Seccion>
       </View>
     </ScrollView>
