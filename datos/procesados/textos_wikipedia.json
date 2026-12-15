@@ -4689,45 +4689,6 @@
    "faltantes": []
   },
   {
-   "id": "sylviorthorhynchus-desmurii",
-   "wikipedia": {
-    "titulo": "Sylviorthorhynchus desmursii",
-    "url": "https://es.wikipedia.org/wiki/Sylviorthorhynchus_desmursii",
-    "revision": 176629431,
-    "url_revision": "https://es.wikipedia.org/w/index.php?oldid=176629431",
-    "historial": "https://es.wikipedia.org/w/index.php?title=Sylviorthorhynchus_desmursii&action=history",
-    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
-    "licencia": "CC BY-SA 4.0",
-    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
-    "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "El tijeral colilargo (Sylviorthorhynchus desmursii) es una especie de ave paseriforme de la familia Furnariidae. Era el único miembro del género Sylviorthorhynchus, que derivó de Leptasthenura hace 14 o 15 millones de años, hasta que se comprobó que la especie Leptasthenura yanacensis es hermana de la presente y fue transferida al mismo género. Es nativa del suroeste de América del Sur.",
-    "secciones": [
-     {
-      "titulo": "Otros nombre comunes",
-      "texto": "En Argentina se le denomina también colilarga,cola de paja, cola de alambre, cola de helecho rojizo, colilarga del sur, coludito rojizo, cuatroplumas o dos plumas."
-     },
-     {
-      "titulo": "Distribución y hábitat",
-      "texto": "Se distribuye en el centro y sur de Chile desde la región de Valparaíso (Aconcagua) hacia el sur hasta el norte de la región de Magallanes (Última Esperanza), incluyendo la isla Chiloé y otras islas costeras; y en el extremo oeste de Argentina (desde Neuquén hacia el sur hasta Santa Cruz).\n\nEsta especie es considerada poco común en su hábitat natural: el sotobosque dominado por tacuarales y la vegetación arbustiva de bosques húmedos patagónicos hasta los 1200 m de altitud."
-     },
-     {
-      "titulo": "Descripción",
-      "texto": "Mide entre 21 y 24 cm de longitud y pesa entre 9 y 11 g. Su larga cola ocupa los dos tercios de su cuerpo y consiste en seis plumas delgadas filamentosas, siendo las dos centrales más largas que las otras cuatro. El plumaje es marrón rojizo en las partes superiores y pálido en las inferiores. Posee una línea pálida alrededor del ojo. Posee un pico muy fino y tiene un canto rápido y de tono elevado. El nido en forma de bola es construido con fibras de plantas entre la vegetación cercana al suelo."
-     },
-     {
-      "titulo": "En la cultura popular",
-      "texto": "En el archipiélago de Chiloé son llamados memoriosos y existe la superstición de que al poner las plumas de su cola dentro de los cuadernos se tendrá éxito en los estudios."
-     },
-     {
-      "titulo": "Sistemática",
-      "texto": "Descripción original:\n\nLa especie S. desmursii fue descrita por primera vez por el ornitólogo francés Claudio Gay en 1845 bajo el mismo nombre científico Sylviorthorhynchus desmurii [error]; la localidad tipo es: «bosques húmedos en la Provincia de Valdivia, particularmente cerca de Corral, Chile».\n\nEtimología:\n\nEl nombre genérico masculino «Sylviorthorhynchus» es una combinación de los géneros del Viejo Mundo Sylvia (las currucas) y Orthotomus (los sastrecillos) y de la palabra del griego «rhunkhos»: pico; y el nombre de la especie «desmursii», conmemora al ornitólogo francés Marc Athanase Parfait Œillet Des Murs (1804-1894).\n\nTaxonomía:\n\nLa autoría de la presente especie y del género fue por mucho tiempo atribuida a Des Murs, responsable por la clasificación de la sección ornitológica de la enorme obra de Gay: «Historia física y política de Chile.» Erróneamente le fue atribuida a aquel —como del año 1847—, hasta que fue constatado el error un siglo y medio después. El nombre específico desmursii sigue controverso, ya que fue originalmente escrito como desmurii por Gay. Algunos autores y clasificaciones utilizan este último, mientras otros prefieren el nombre enmendado desmursii. El Comité de Clasificación de Sudamérica (SACC) rechazó la Propuesta n.º 767 de cambiar el epíteto específico desmursii por desmurii. Es monotípica.\n\nEn el año 2009, un estudio de Irestedt et al., recomendó que la especie Leptasthenura yanacensis sea transferida al género Sylviorthorhynchus. En el año 2011, un nuevo análisis, de Derryberry et al., en el cual se dispuso de una amplia muestra de taxones, concluyó que la presente era la especie hermana de Leptasthenura yanacensis. En el año 2014, Dickinson y Christidis transfirieron L. yanacensis al género Sylviorthorhynchus, es decir combinándolo como Sylviorthorhynchus yanacensis.\n\nEn marzo de 2019, en la Propuesta n.º 816 al SACC, se recomendó y posteriormente se aprobó, que Leptasthenura yanacensis fuese transferido al género Sylviorthorhynchus, para lograr de este modo un género cohesivo y concordante con la información molecular."
-     }
-    ]
-   },
-   "faltantes": []
-  },
-  {
    "id": "sylviorthorhynchus-desmursii",
    "wikipedia": {
     "titulo": "Sylviorthorhynchus desmursii",
@@ -7216,41 +7177,6 @@
      {
       "titulo": "Reproducción",
       "texto": "Es una especie monógama. Anida en colonias, a veces compartidas con otras especies aves marinas. La hembra pone hasta 5 huevos (por lo general 2 o 3), entre un nido de algas y pasto, pegados con barro y excrementos. Los huevos eclosionan en unas cinco semanas, tras ser incubados por ambos padres."
-     },
-     {
-      "titulo": "Taxonomía",
-      "texto": "Esta especie ha sido clasificada por algunos expertos dentro del género Phalacrocorax, pero, de acuerdo con los análisis de ADN, ha sido incluida dentro del género Leucocarbo."
-     }
-    ]
-   },
-   "faltantes": []
-  },
-  {
-   "id": "leucocarbo-bougainvillii",
-   "wikipedia": {
-    "titulo": "Leucocarbo bougainvillii",
-    "url": "https://es.wikipedia.org/wiki/Leucocarbo_bougainvillii",
-    "revision": 169304166,
-    "url_revision": "https://es.wikipedia.org/w/index.php?oldid=169304166",
-    "historial": "https://es.wikipedia.org/w/index.php?title=Leucocarbo_bougainvillii&action=history",
-    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
-    "licencia": "CC BY-SA 4.0",
-    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
-    "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "El cormorán guanay (Leucocarbo bougainvillii), también conocido como guanay, pato lilo o pato de mar, es una especie de ave suliforme de la familia Phalacrocoracidae propia de Sudamérica. Es un importante productor de guano, que se emplea en la agricultura como fertilizante.",
-    "secciones": [
-     {
-      "titulo": "Distribución",
-      "texto": "Puebla las costas de Perú, Chile y Ecuador. Es vagante en las aguas del Océano Pacífico de Colombia, Panamá y extremo sur de la Argentina. En este último país la especie también cuenta con dos colonias de nidificación, ambas en la provincia del Chubut, en el mar Argentino, las únicas en todo el Atlántico. Estas dos últimas subpoblaciones se hallan en una leve recuperación después de haber llegado casi a su extinción, aunque aún se hallan en peligro grave.\n\nLos escasos ejemplares atlánticos sufren una absorción genética al hibridarse con ejemplares de la enorme población de sus parientes más próximos: el cormorán de cuello negro, y el cormorán imperial."
-     },
-     {
-      "titulo": "Descripción",
-      "texto": "Mide 68 centímetros de largo. Su cabeza, cuello, alas y dorso son de color negro mientras que la garganta, base del cuello, pecho y abdomen son blancos. En estado adulto tiene una zona desnuda de color rojo alrededor del ojo. Su pico es gris con base rojiza y sus patas rosadas. Se alimenta de anchovetas, y su guano sirve como abono."
-     },
-     {
-      "titulo": "Aprovechamiento",
-      "texto": "Es el ave guanera por excelencia. Su guano se emplea en la agricultura como fertilizante por su alto contenido de nitrógeno."
      },
      {
       "titulo": "Taxonomía",
