@@ -18,6 +18,7 @@ export default function Raiz() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="ave/[id]" options={{ title: 'Ficha del ave' }} />
         <Stack.Screen name="anotar" options={{ title: 'La vi', presentation: 'modal' }} />
+        <Stack.Screen name="compartir/[id]" options={{ title: 'Compartir' }} />
       </Stack>
     </ProveedorEstado>
   );

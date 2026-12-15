@@ -1,6 +1,7 @@
 // Pestaña Perfil: tus números, tus avistamientos, créditos y licencias.
 import { useState } from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { router } from 'expo-router';
+import { Pressable, ScrollView, Text, View } from 'react-native';
 import { useEstado } from '../../almacen/Estado';
 import { AvisoEjemplo, Boton, s, Seccion } from '../../componentes/ui';
 import { especie, especies, lugar } from '../../datos';
@@ -41,6 +42,11 @@ export default function Perfil() {
                   {new Date(a.fecha).toLocaleDateString('es-CL')} · {a.lugar ? lugar(a.lugar)?.properties.nombre : 'Otro sector'}
                 </Text>
               </View>
+              <Pressable onPress={() => router.push(`/compartir/${a.id}`)} accessibilityRole="button"
+                accessibilityLabel={`Compartir ${especie(a.especie)?.nombre_comun ?? 'avistamiento'}`}
+                style={{ paddingHorizontal: 12, paddingVertical: 10, minHeight: 44, justifyContent: 'center' }}>
+                <Text style={{ color: color.bosque, fontWeight: '700', fontSize: 16 }}>Compartir</Text>
+              </Pressable>
             </View>
           ))}
         </Seccion>

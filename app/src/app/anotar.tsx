@@ -36,9 +36,9 @@ export default function Anotar() {
   async function guardar() {
     if (!elegida) return;
     if (esRara && !pedirConfirmar) return setPedirConfirmar(true);
-    await anotar({ especie: elegida.id, lugar: lugarId });
-    if (router.canGoBack()) router.back();
-    else router.replace('/album');
+    const id = await anotar({ especie: elegida.id, lugar: lugarId });
+    // Queda anotada; se ofrece compartirla (la persona decide si comparte o no).
+    router.replace(`/compartir/${id}`);
   }
 
   return (
