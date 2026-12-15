@@ -1,0 +1,602 @@
+#!/usr/bin/env python3
+"""Descarga las fuentes de la lista de aves de Chile y arma especies.json.
+
+Necesita internet. Guarda cada descarga tal cual en datos/fuentes/ (no se
+editan) y después junta todo con herramientas/especies.py.
+
+Uso:
+    python3 herramientas/descargar_especies.py todo        # descarga y arma
+    python3 herramientas/descargar_especies.py gbif        # solo un paso
+    python3 herramientas/descargar_especies.py mma
+    python3 herramientas/descargar_especies.py nombres     # nombres en español vía GBIF
+    python3 herramientas/descargar_especies.py wikidata
+    python3 herramientas/descargar_especies.py sonidos
+    python3 herramientas/descargar_especies.py armar       # sin descargar
+
+Fuentes (todas permiten uso comercial):
+    GBIF (api.gbif.org): qué especies tienen registros en Chile, su nombre
+        científico aceptado y familia. Taxonomía GBIF: CC BY 4.0.
+    MMA (clasificacionespecies.mma.gob.cl): nómina oficial de especies
+        clasificadas, con nombre común chileno, endemismo y categoría.
+    Wikidata (query.wikidata.org): nombre en español, categoría UICN y
+        endemismo. CC0.
+    GBIF, nombres comunes: solo los que vienen de Catalogue of Life (CC BY 4.0)
+        o ITIS (CC0).
+    Wikimedia Commons: grabaciones de cantos; solo se aceptan CC0, dominio
+        público, CC BY y CC BY-SA.
+
+Solo biblioteca estándar.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import json
+import re
+import subprocess
+import sys
+import time
+import urllib.parse
+import urllib.request
+from html import unescape
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import especies as esp  # noqa: E402
+import xlsx  # noqa: E402
+
+RAIZ = Path(__file__).resolve().parent.parent
+FUENTES = RAIZ / "datos" / "fuentes"
+AGENTE = "avistar-datos/0.1 (app educativa de aves de Chile; github.com/lukas-paredes/avistar)"
+
+# Mínimo de registros en GBIF dentro de Chile para entrar a la lista.
+# Deja fuera errores de identificación y aves de paso muy raras: la app
+# muestra aves que es razonable ver. Ver docs/ESPECIES.md.
+MIN_REGISTROS = 20
+
+# Aves domésticas o de jaula con registros en Chile que no son aves silvestres.
+# No entran al álbum (sí entran las asilvestradas, como la paloma o la cotorra argentina).
+DOMESTICAS = {"Gallus gallus", "Anser anser", "Cairina moschata", "Numida meleagris",
+              "Melopsittacus undulatus", "Anas platyrhynchos domesticus", "Pavo cristatus",
+              "Meleagris gallopavo", "Coturnix japonica", "Branta leucopsis"}
+
+MMA_PAGINA = "https://clasificacionespecies.mma.gob.cl/"
+CLASE_AVES_GBIF = 212
+TIPOS_DE_REGISTRO = ["HUMAN_OBSERVATION", "MACHINE_OBSERVATION", "OBSERVATION",
+                     "PRESERVED_SPECIMEN", "MATERIAL_SAMPLE", "OCCURRENCE"]
+
+
+def hoy() -> str:
+    return dt.date.today().isoformat()
+
+
+def pedir(url: str, params: dict | None = None, aceptar: str = "application/json",
+          intentos: int = 4, post: bool = False) -> bytes:
+    cuerpo = None
+    if params and post:
+        cuerpo = urllib.parse.urlencode(params).encode()
+    elif params:
+        url = url + "?" + urllib.parse.urlencode(params)
+    req = urllib.request.Request(url, data=cuerpo, headers={"User-Agent": AGENTE, "Accept": aceptar})
+    for n in range(intentos):
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                return r.read()
+        except Exception as e:  # noqa: BLE001
+            if n == intentos - 1:
+                raise
+            print(f"  reintento ({e})")
+            # Wikidata a veces limita a 1 consulta por minuto.
+            time.sleep(65 if "429" in str(e) else 2 * (n + 1))
+    raise RuntimeError("inalcanzable")
+
+
+def pedir_json(url: str, params: dict | None = None, **kw):
+    return json.loads(pedir(url, params, **kw))
+
+
+def guardar_json(ruta: Path, datos) -> None:
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    ruta.write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def leer_json(ruta: Path):
+    return json.loads(ruta.read_text(encoding="utf-8"))
+
+
+# ---------------------------------------------------------------- MMA
+
+def descargar_mma() -> Path:
+    html = pedir(MMA_PAGINA, aceptar="text/html").decode("utf-8", "replace")
+    enlaces = re.findall(r'href="([^"]+NominaDeEspecies[^"]+\.xlsx)"', html)
+    if not enlaces:
+        raise SystemExit("No encontré el enlace a la nómina en la página del MMA")
+    url = enlaces[0]
+    destino = FUENTES / "mma" / Path(urllib.parse.urlparse(url).path).name
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_bytes(pedir(url, aceptar="*/*"))
+    guardar_json(FUENTES / "mma" / "descarga.json", {"url": url, "pagina": MMA_PAGINA, "fecha": hoy()})
+    print(f"MMA: {destino.name}")
+    return destino
+
+
+def leer_mma() -> list[dict]:
+    """Filas de aves de la nómina del MMA."""
+    archivos = sorted((FUENTES / "mma").glob("*.xlsx"))
+    if not archivos:
+        raise SystemExit("Falta la nómina del MMA: corre el paso 'mma'")
+    hoja = xlsx.leer(archivos[-1])["Especies"]
+    cab = [re.sub(r"\s+", " ", c).strip().upper() for c in hoja[0]]
+
+    def idx(prefijo: str) -> int:
+        return next(i for i, c in enumerate(cab) if c.startswith(prefijo))
+
+    i_nom, i_comun, i_clase = idx("NOMBRE CIENTÍFICO"), idx("NOMBRE COMÚN"), idx("CLASE")
+    i_end, i_cat, i_dec = idx("ENDÉMICA"), idx("CATEGORÍA VIGENTE"), idx("REFERENCIA O DECRETO")
+    filas = []
+    for r in hoja[1:]:
+        r = r + [""] * (len(cab) - len(r))
+        if r[i_clase].strip().lower() != "aves":
+            continue
+        filas.append({
+            "nombre_cientifico": re.sub(r"\s+", " ", r[i_nom]).strip(),
+            "nombre_comun": r[i_comun].strip(),
+            "endemica": r[i_end].strip().upper(),
+            "categoria_texto": r[i_cat].strip(),
+            "decreto": re.sub(r"\s+", " ", r[i_dec]).strip(),
+        })
+    return filas
+
+
+def categoria_mma(texto: str) -> str | None:
+    """La nómina puede dar varias categorías por zona o subespecie
+    ('EN (V-XII); LC (XV-IV)'). Igual que el MMA en sus estadísticas,
+    se usa la de mayor amenaza. 'EN-R' (en peligro, rara) cuenta como EN.
+    'Taxón con presencia accidental' no tiene categoría."""
+    orden = ["EX", "EW", "CR", "EN", "VU", "NT", "DD", "LC"]
+    siglas = re.findall(r"\b(EX|EW|CR|EN|VU|NT|DD|LC)\b", texto)
+    if not siglas:
+        return None
+    return min(siglas, key=orden.index)
+
+
+# ---------------------------------------------------------------- GBIF
+
+def descargar_gbif() -> None:
+    # Sin fósiles: solo registros de aves vivas (observaciones, grabaciones, museos).
+    params = [("country", "CL"), ("classKey", CLASE_AVES_GBIF), ("occurrenceStatus", "PRESENT"),
+              ("limit", 0), ("facet", "speciesKey"), ("facetLimit", 3000)]
+    params += [("basisOfRecord", b) for b in TIPOS_DE_REGISTRO]
+    conteo = pedir_json("https://api.gbif.org/v1/occurrence/search?" + urllib.parse.urlencode(params))
+    guardar_json(FUENTES / "gbif" / "conteo_aves_chile.json",
+                 {"fecha": hoy(), "consulta": urllib.parse.urlencode(params), "respuesta": conteo})
+    claves = {int(c["name"]): c["count"] for c in conteo["facets"][0]["counts"]}
+
+    # Aves de la nómina del MMA que GBIF no trajo con suficientes registros:
+    # se buscan por nombre para no dejarlas fuera.
+    extra = {}
+    for f in leer_mma():
+        m = pedir_json("https://api.gbif.org/v1/species/match",
+                       {"name": f["nombre_cientifico"], "class": "Aves", "strict": "true"})
+        extra[f["nombre_cientifico"]] = m
+    guardar_json(FUENTES / "gbif" / "match_mma.json", {"fecha": hoy(), "match": extra})
+
+    elegidas = {k for k, n in claves.items() if n >= MIN_REGISTROS}
+    for m in extra.values():
+        if m.get("speciesKey"):
+            elegidas.add(int(m["speciesKey"]))
+    ruta = FUENTES / "gbif" / "especies.json"
+    previas = leer_json(ruta)["especies"] if ruta.exists() else {}
+    especies = {}
+    for n, k in enumerate(sorted(elegidas)):
+        if str(k) in previas:
+            especies[str(k)] = previas[str(k)]
+            continue
+        d = pedir_json(f"https://api.gbif.org/v1/species/{k}")
+        especies[str(k)] = {c: d.get(c) for c in (
+            "key", "scientificName", "canonicalName", "rank", "taxonomicStatus",
+            "acceptedKey", "family", "order", "genus", "species")}
+        if n % 50 == 0:
+            print(f"  GBIF especie {n}/{len(elegidas)}")
+    guardar_json(ruta, {"fecha": hoy(), "min_registros": MIN_REGISTROS,
+                        "registros_en_chile": {str(k): claves.get(k, 0) for k in sorted(elegidas)},
+                        "especies": especies})
+    print(f"GBIF: {len(especies)} especies")
+
+
+# Fuentes de nombres comunes en GBIF que se aceptan (licencia abierta conocida).
+FUENTES_NOMBRES_GBIF = {
+    "Catalogue of Life": "CC BY 4.0",
+    "Integrated Taxonomic Information System (ITIS)": "CC0 1.0",
+}
+
+
+def descargar_nombres_gbif() -> None:
+    """Nombres comunes en español que GBIF recoge de otras listas."""
+    gbif = leer_json(FUENTES / "gbif" / "especies.json")["especies"]
+    nombres = {}
+    for n, k in enumerate(sorted(gbif)):
+        r = pedir_json(f"https://api.gbif.org/v1/species/{k}/vernacularNames", {"limit": 200})
+        nombres[k] = [
+            {"nombre": v.get("vernacularName"), "fuente": v.get("source")}
+            for v in r.get("results", []) if v.get("language") == "spa"
+        ]
+        if n % 100 == 0:
+            print(f"  GBIF nombres {n}/{len(gbif)}")
+    guardar_json(FUENTES / "gbif" / "nombres_es.json", {"fecha": hoy(), "nombres": nombres})
+
+
+def nombres_gbif(clave: str) -> list[str]:
+    ruta = FUENTES / "gbif" / "nombres_es.json"
+    if not ruta.exists():
+        return []
+    filas = leer_json(ruta)["nombres"].get(clave, [])
+    return [f["nombre"] for f in filas if f["fuente"] in FUENTES_NOMBRES_GBIF and f["nombre"]]
+
+
+# ---------------------------------------------------------------- Wikidata
+
+# Elementos de Wikidata de las categorías de la Lista Roja UICN.
+UICN_WIKIDATA = {
+    "Q211005": "LC", "Q719675": "NT", "Q278113": "VU", "Q96377276": "EN", "Q11394": "EN",
+    "Q219127": "CR", "Q239509": "EW", "Q237350": "EX", "Q3245245": "DD", "Q3350324": "NE",
+}
+
+WIKIDATA_POR_NOMBRE = """
+SELECT ?nombre ?item ?es ?comun ?uicn ?endemicaChile ?audio WHERE {
+  VALUES ?nombre { %s }
+  ?item wdt:P225 ?nombre ; wdt:P105 wd:Q7432 ; wdt:P171* wd:Q5113 .
+  OPTIONAL { ?item rdfs:label ?es FILTER(LANG(?es) = "es") }
+  OPTIONAL { ?item wdt:P1843 ?comun FILTER(LANG(?comun) = "es") }
+  OPTIONAL { ?item wdt:P141 ?uicn }
+  OPTIONAL { ?item wdt:P183 wd:Q298 . BIND(true AS ?endemicaChile) }
+  OPTIONAL { ?item wdt:P51 ?audio }
+}
+"""
+
+WIKIDATA_CONSULTA = """
+SELECT ?gbif ?item ?es ?comun ?uicn ?endemicaChile ?audio WHERE {
+  VALUES ?gbif { %s }
+  ?item wdt:P846 ?gbif .
+  OPTIONAL { ?item rdfs:label ?es FILTER(LANG(?es) = "es") }
+  OPTIONAL { ?item wdt:P1843 ?comun FILTER(LANG(?comun) = "es") }
+  OPTIONAL { ?item wdt:P141 ?uicn }
+  OPTIONAL { ?item wdt:P183 wd:Q298 . BIND(true AS ?endemicaChile) }
+  OPTIONAL { ?item wdt:P51 ?audio }
+}
+"""
+
+
+def descargar_wikidata() -> None:
+    claves = sorted(leer_json(FUENTES / "gbif" / "especies.json")["especies"])
+    filas = []
+    for i in range(0, len(claves), 600):
+        valores = " ".join(f'"{k}"' for k in claves[i:i + 600])
+        r = pedir_json("https://query.wikidata.org/sparql",
+                       {"query": WIKIDATA_CONSULTA % valores},
+                       aceptar="application/sparql-results+json", post=True)
+        filas += r["results"]["bindings"]
+        time.sleep(1)
+    # Especies cuyo número GBIF no está en Wikidata o cuyo elemento no tiene
+    # nombre en español: se buscan por nombre científico (P225).
+    gbif = leer_json(FUENTES / "gbif" / "especies.json")["especies"]
+    con_nombre = {f["gbif"]["value"] for f in filas if "comun" in f or "es" in f}
+    faltan = {gbif[k]["canonicalName"]: k for k in claves
+              if k not in con_nombre and gbif[k].get("canonicalName")}
+    por_nombre = []
+    if faltan:
+        time.sleep(61)
+        valores = " ".join(f'"{n}"' for n in sorted(faltan))
+        r = pedir_json("https://query.wikidata.org/sparql",
+                       {"query": WIKIDATA_POR_NOMBRE % valores},
+                       aceptar="application/sparql-results+json", post=True)
+        por_nombre = r["results"]["bindings"]
+    guardar_json(FUENTES / "wikidata" / "aves.json",
+                 {"fecha": hoy(), "licencia": "CC0 1.0", "consulta": WIKIDATA_CONSULTA,
+                  "filas": filas, "consulta_por_nombre": WIKIDATA_POR_NOMBRE,
+                  "filas_por_nombre": por_nombre})
+    print(f"Wikidata: {len(filas)} filas")
+
+
+def leer_wikidata() -> dict[str, dict]:
+    """Por clave GBIF: item, nombres en español, sigla UICN, endémica de Chile."""
+    datos: dict[str, dict] = {}
+    doc = leer_json(FUENTES / "wikidata" / "aves.json")
+    gbif = leer_json(FUENTES / "gbif" / "especies.json")["especies"]
+    clave_de = {e["canonicalName"]: k for k, e in gbif.items() if e.get("canonicalName")}
+    filas = list(doc["filas"])
+    for f in doc.get("filas_por_nombre", []):
+        k = clave_de.get(f["nombre"]["value"])
+        if k:
+            filas.append({**f, "gbif": {"value": k}})
+    for f in filas:
+        k = f["gbif"]["value"]
+        d = datos.setdefault(k, {"item": f["item"]["value"], "es": None, "comunes": [],
+                                 "uicn": set(), "endemica_chile": False, "audios": []})
+        if "audio" in f and f["audio"]["value"] not in d["audios"]:
+            d["audios"].append(f["audio"]["value"])
+        if "es" in f:
+            d["es"] = f["es"]["value"]
+        if "comun" in f and f["comun"]["value"] not in d["comunes"]:
+            d["comunes"].append(f["comun"]["value"])
+        if "uicn" in f:
+            sigla = UICN_WIKIDATA.get(f["uicn"]["value"].rsplit("/", 1)[-1])
+            if sigla:
+                d["uicn"].add(sigla)
+        if "endemicaChile" in f:
+            d["endemica_chile"] = True
+    return datos
+
+
+# ---------------------------------------------------------------- Sonidos
+
+# La API de Commons responde 429 a esta red casi siempre; las páginas normales
+# (categoría y texto del archivo) sí responden. Se usan esas, con curl y HTTP/2.
+COMMONS = "https://commons.wikimedia.org"
+AUDIO = (".mp3", ".ogg", ".oga", ".wav", ".flac", ".opus")
+
+
+def curl(url: str, intentos: int = 5) -> tuple[str, str]:
+    """Devuelve (código HTTP, cuerpo)."""
+    for n in range(intentos):
+        r = subprocess.run(["curl", "-s", "--http2", "-m", "60", "-A", AGENTE,
+                            "-w", "\n%{http_code}", url], capture_output=True, text=True)
+        cuerpo, _, codigo = r.stdout.rpartition("\n")
+        if codigo in ("200", "404"):
+            return codigo, cuerpo
+        espera = 60 if codigo == "429" else 5 * (n + 1)
+        print(f"  Commons respondió {codigo or r.returncode}; espero {espera} s")
+        time.sleep(espera)
+    raise RuntimeError(f"Commons no respondió: {url}")
+
+
+def archivos_de_audio(nombre: str) -> list[str]:
+    """Archivos de 'Category:Audio files of <especie>' en Commons."""
+    cat = urllib.parse.quote(f"Category:Audio files of {nombre}".replace(" ", "_"))
+    codigo, html = curl(f"{COMMONS}/wiki/{cat}")
+    if codigo != "200":
+        return []
+    vistos = []
+    for f in re.findall(r'href="/wiki/(File:[^"#?]+)"', html):
+        f = urllib.parse.unquote(f).replace("_", " ")
+        if f.lower().endswith(AUDIO) and f not in vistos:
+            vistos.append(f)
+    return vistos
+
+
+LICENCIAS_PLANTILLA = [
+    (r"cc-zero|cc0", "CC0 1.0"),
+    (r"pd-", "Public domain"),
+    (r"cc-by-sa-(\d\.\d)", "CC BY-SA {}"),
+    (r"cc-by-(\d\.\d)", "CC BY {}"),
+]
+
+
+def licencia_de_wikitexto(texto: str) -> str | None:
+    """Lee la plantilla de licencia de la página del archivo, también dentro de
+    {{self|...}}. Si aparece alguna licencia NC o ND se devuelve 'NC/ND' para
+    que el filtro la descarte."""
+    plantillas = " ".join(re.findall(r"\{\{[^{}]*\}\}", texto)).lower()
+    if re.search(r"cc-by(-sa)?-n[cd]|cc-by-nc|cc-by-nd", plantillas):
+        return "NC/ND"
+    for trozo in re.split(r"[{}|\s]+", plantillas):
+        for patron, formato in LICENCIAS_PLANTILLA:
+            m = re.fullmatch(patron + r".*", trozo)
+            if m:
+                return formato.format(*m.groups())
+    return None
+
+
+def autor_de_wikitexto(texto: str) -> str | None:
+    m = re.search(r"\|\s*author\s*=\s*(.+)", texto, re.I)
+    if not m:
+        return None
+    autor = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]+)\]\]", r"\1", m.group(1))
+    autor = re.sub(r"\[\S+\s+([^\]]+)\]", r"\1", autor)
+    autor = re.sub(r"\{\{[^}]*\}\}|'{2,}", "", autor).strip()
+    return autor or None
+
+
+def info_archivo(titulo: str) -> dict:
+    nombre = urllib.parse.quote(titulo.split(":", 1)[1].replace(" ", "_"))
+    codigo, texto = curl(f"{COMMONS}/w/index.php?title=File:{nombre}&action=raw")
+    ok = codigo == "200"
+    return {
+        "titulo": titulo,
+        "archivo": f"{COMMONS}/wiki/Special:FilePath/{nombre}",
+        "pagina": f"{COMMONS}/wiki/File:{nombre}",
+        "licencia": licencia_de_wikitexto(texto) if ok else None,
+        "autor": autor_de_wikitexto(texto) if ok else None,
+        "descripcion": titulo,
+    }
+
+
+def sonidos_de_especie(nombre: str, audios_wikidata: list[str]) -> list[dict]:
+    """El audio que Wikidata asocia a la especie y los de su categoría de audio.
+    Se revisan en orden y se para en el primero con licencia válida."""
+    titulos = ["File:" + urllib.parse.unquote(a.rsplit("/", 1)[-1]) for a in audios_wikidata]
+    for f in archivos_de_audio(nombre):
+        if f not in titulos:
+            titulos.append(f)
+    revisados = []
+    for f in titulos[:5]:
+        i = info_archivo(f)
+        revisados.append(i)
+        if esp.licencia_sonido_valida(i["licencia"]) and i["autor"]:
+            break
+    return revisados
+
+
+def descargar_sonidos() -> None:
+    gbif = leer_json(FUENTES / "gbif" / "especies.json")["especies"]
+    wd = leer_wikidata()
+    ruta = FUENTES / "commons" / "sonidos.json"
+    resultado = leer_json(ruta)["especies"] if ruta.exists() else {}
+    pendientes = sorted({(e["canonicalName"], k) for k, e in gbif.items()
+                         if e.get("canonicalName") and e["canonicalName"] not in resultado})
+    for n, (nombre, k) in enumerate(pendientes):
+        try:
+            resultado[nombre] = sonidos_de_especie(nombre, wd.get(k, {}).get("audios", []))
+        except Exception as e:  # noqa: BLE001  se reintenta en la próxima corrida
+            print(f"  {nombre}: falló ({e}); queda para la próxima corrida")
+            continue
+        if n % 25 == 0:
+            print(f"  Commons {n}/{len(pendientes)}")
+            guardar_json(ruta, {"fecha": hoy(), "especies": resultado})
+        time.sleep(1)
+    guardar_json(ruta, {"fecha": hoy(), "especies": resultado})
+    con = sum(1 for v in resultado.values() if v)
+    print(f"Commons: {con}/{len(resultado)} especies con algún audio")
+
+
+def sonido_elegido(nombre: str, candidatos: list[dict], fecha: str) -> dict | None:
+    """Primer audio cuyo título o descripción nombra la especie y cuya licencia sirve."""
+    nombre_l = nombre.lower()
+    for c in candidatos:
+        texto = f"{c.get('titulo', '')} {c.get('descripcion', '')} {c.get('categorias', '')}"
+        texto = texto.replace("_", " ").lower()
+        if nombre_l not in texto:
+            continue
+        if not esp.licencia_sonido_valida(c.get("licencia")):
+            continue
+        if not (c.get("autor") and c.get("archivo") and c.get("pagina")):
+            continue
+        return {"nombre_cientifico": nombre, "archivo": c["archivo"], "pagina": c["pagina"],
+                "autor": c["autor"], "licencia": c["licencia"], "fecha": fecha}
+    return None
+
+
+# ---------------------------------------------------------------- Armar
+
+def armar() -> None:
+    gbif_doc = leer_json(FUENTES / "gbif" / "especies.json")
+    gbif = gbif_doc["especies"]
+    match_mma = leer_json(FUENTES / "gbif" / "match_mma.json")["match"]
+    mma = leer_mma()
+    mma_desc = leer_json(FUENTES / "mma" / "descarga.json")
+    wd_doc = leer_json(FUENTES / "wikidata" / "aves.json")
+    wd = leer_wikidata()
+    son_doc = leer_json(FUENTES / "commons" / "sonidos.json")
+
+    # Clave GBIF de cada fila del MMA (para cruzar aunque cambie el nombre).
+    mma_por_clave = {}
+    for f in mma:
+        m = match_mma.get(f["nombre_cientifico"]) or {}
+        if m.get("speciesKey"):
+            mma_por_clave[str(m["speciesKey"])] = f
+
+    lista, chile, uicn, sonidos = [], [], [], []
+    # Si dos claves GBIF tienen el mismo nombre, se queda la aceptada.
+    elegidas: dict[str, str] = {}
+    for k, g in gbif.items():
+        n = g.get("canonicalName")
+        if g.get("rank") != "SPECIES" or not n or n in DOMESTICAS:
+            continue
+        if n not in elegidas or (g.get("taxonomicStatus") == "ACCEPTED"
+                                 and gbif[elegidas[n]].get("taxonomicStatus") != "ACCEPTED"):
+            elegidas[n] = k
+    for k in elegidas.values():
+        g = gbif[k]
+        nombre = g["canonicalName"]
+        f_mma = mma_por_clave.get(k)
+        w = wd.get(k, {})
+        # Nombre: el oficial chileno del MMA (el primero que lista); si la especie
+        # no está en la nómina, el primer nombre en español de Wikidata.
+        candidatos = []
+        if f_mma and f_mma["nombre_comun"]:
+            candidatos += [n.strip() for n in f_mma["nombre_comun"].split(",")]
+        candidatos += list(w.get("comunes") or [])
+        candidatos += nombres_gbif(k)
+        nombres, vistos = [], set()
+        for c in candidatos:
+            c = re.sub(r"\s+", " ", c).strip()
+            if c and c.lower() not in vistos:
+                vistos.add(c.lower())
+                nombres.append(c[0].upper() + c[1:])
+        nombre_comun = nombres[0] if nombres else None
+        nombre_de_mma = bool(f_mma and f_mma["nombre_comun"])
+        # Endémica: lo que diga el MMA; si no está en la nómina, Wikidata
+        # (propiedad "endémica de" = Chile). Sin item en Wikidata, se deja vacío.
+        if f_mma and f_mma["endemica"] in ("SI", "SÍ"):
+            endemica = True
+        elif f_mma and f_mma["endemica"] == "NO":
+            endemica = False
+        elif w:
+            endemica = w["endemica_chile"]
+        else:
+            endemica = None
+        lista.append({"nombre_cientifico": nombre, "nombre_comun": nombre_comun,
+                      "otros_nombres": nombres[1:], "nombre_de_mma": nombre_de_mma,
+                      "familia": g.get("family"), "endemica": endemica, "estatus": None})
+        if f_mma:
+            cat = categoria_mma(f_mma["categoria_texto"])
+            if cat:
+                chile.append({"nombre_cientifico": nombre, "categoria": cat,
+                              "decreto": f_mma["decreto"] or None,
+                              "detalle": f_mma["categoria_texto"]})
+        if len(w.get("uicn") or ()) == 1:
+            uicn.append({"nombre_cientifico": nombre, "categoria": next(iter(w["uicn"]))})
+        s = sonido_elegido(nombre, son_doc["especies"].get(nombre) or [], son_doc["fecha"])
+        if s:
+            sonidos.append(s)
+
+    especies = esp.construir(lista, chile, uicn, sonidos)
+    detalle = {f["nombre_cientifico"]: f["detalle"] for f in chile}
+    de_mma = {f["nombre_cientifico"] for f in lista if f["nombre_de_mma"]}
+    for e in especies:
+        # Mensajes de faltantes propios de estas fuentes.
+        e["faltantes"] = [
+            "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; "
+            "se deducirá de los meses (Tarea 4)" if x.startswith("estatus") else x
+            for x in e["faltantes"]
+        ]
+        if e["endemica"] is None:
+            e["faltantes"].append("endemica: sin dato en el MMA ni en Wikidata")
+        if not e["nombre_comun"]:
+            e["faltantes"].append("nombre_comun: sin nombre en español en el MMA ni en Wikidata")
+        elif e["nombre_cientifico"] not in de_mma:
+            e["faltantes"].append("nombre_comun: viene de Wikidata y puede no ser el nombre "
+                                  "usado en Chile; falta una fuente abierta con nombres chilenos")
+        if e["conservacion"]["chile"] and detalle.get(e["nombre_cientifico"]) not in (
+                None, e["conservacion"]["chile"]["categoria"]):
+            e["conservacion"]["chile"]["detalle"] = detalle[e["nombre_cientifico"]]
+
+    fuentes = [
+        {"id": "gbif", "nombre": "GBIF: especies de aves con registros en Chile "
+         f"(al menos {gbif_doc['min_registros']}) y taxonomía", "enlace": "https://www.gbif.org/",
+         "licencia": "CC BY 4.0", "fecha": gbif_doc["fecha"]},
+        {"id": "mma", "nombre": "Ministerio del Medio Ambiente: Nómina de especies según estado "
+         "de conservación (Reglamento de Clasificación de Especies)", "enlace": mma_desc["url"],
+         "licencia": "Dato oficial de uso libre", "fecha": mma_desc["fecha"]},
+        {"id": "wikidata", "nombre": "Wikidata: nombre en español, categoría UICN y endemismo",
+         "enlace": "https://www.wikidata.org/", "licencia": "CC0 1.0", "fecha": wd_doc["fecha"]},
+        {"id": "commons", "nombre": "Wikimedia Commons: grabaciones (autor y licencia en cada ave)",
+         "enlace": "https://commons.wikimedia.org/", "licencia": "CC0, dominio público, CC BY o CC BY-SA",
+         "fecha": son_doc["fecha"]},
+    ]
+    esp.guardar(especies, fuentes)
+    errores = esp.validar(especies)
+    print(f"especies.json: {len(especies)} especies, {len(errores)} problemas")
+    for e in errores[:30]:
+        print("  -", e)
+
+
+PASOS = {"mma": descargar_mma, "gbif": descargar_gbif, "nombres": descargar_nombres_gbif, "wikidata": descargar_wikidata,
+         "sonidos": descargar_sonidos, "armar": armar}
+
+
+def main(argv: list[str]) -> int:
+    paso = argv[1] if len(argv) > 1 else ""
+    if paso == "todo":
+        for p in ("mma", "gbif", "nombres", "wikidata", "sonidos", "armar"):
+            PASOS[p]()
+        return 0
+    if paso not in PASOS:
+        print(__doc__)
+        return 2
+    PASOS[paso]()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

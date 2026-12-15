@@ -11,7 +11,8 @@ Todas las aves de Chile, una ficha de datos por especie. Lo arma `herramientas/e
  "especies": [
   {
    "id": "turdus-falcklandii",
-   "nombre_comun": "Zorzal",
+   "nombre_comun": "Zorzal patagónico",
+   "otros_nombres": ["Zorzal Patagón", "Zorzal"],
    "nombre_cientifico": "Turdus falcklandii",
    "familia": "Turdidae",
    "endemica": false,
@@ -32,15 +33,20 @@ Todas las aves de Chile, una ficha de datos por especie. Lo arma `herramientas/e
 
 | Campo | Qué es | De dónde sale |
 | --- | --- | --- |
-| `nombre_comun`, `nombre_cientifico`, `familia`, `endemica`, `estatus` | Nombre en español de Chile y datos de la lista | Lista oficial de aves de Chile (Comité de Clasificación, Red de Observadores de Aves de Chile, ROC), versión más reciente |
-| `estatus` | `residente`, `visitante_estival`, `visitante_invernal`, `ocasional`, `introducida` | Misma lista |
-| `migratoria` | `true` si es visitante estival o invernal | Se deduce de `estatus`, nada más |
-| `meses_presente` | Meses del año (1 a 12) en que está en Chile | **Vacío por ahora.** Se calcula en la Tarea 4 con registros de GBIF. No se supone a partir del estatus |
-| `conservacion.chile` | Categoría oficial chilena y decreto | Reglamento de Clasificación de Especies, Ministerio del Medio Ambiente |
-| `conservacion.uicn` | Categoría mundial | Lista Roja UICN, tomada desde Wikidata (CC0) |
-| `sensible` | No mostrar ubicación fina | Regla: amenazada (CR, EN o VU) en Chile o en la UICN, o marcada a mano con fuente |
-| `sonido` | Una grabación del canto o llamado | Wikimedia Commons y xeno-canto, **solo** CC0, dominio público, CC BY o CC BY-SA |
+| (qué aves entran) | Aves silvestres con al menos 20 registros en Chile en GBIF (sin fósiles ni aves domésticas), más todas las aves de la nómina del MMA | GBIF (CC BY 4.0) y MMA |
+| `nombre_cientifico`, `familia` | Nombre aceptado y familia | Taxonomía de GBIF |
+| `nombre_comun` | Nombre en español | 1) nombre oficial chileno de la nómina del MMA; 2) Wikidata (CC0); 3) Catalogue of Life o ITIS vía GBIF. Si no viene del MMA, `faltantes` avisa que puede no ser el nombre que se usa en Chile |
+| `otros_nombres` | Los demás nombres en español de esas mismas fuentes | Igual que arriba |
+| `endemica` | Solo vive en Chile | MMA; si la especie no está en la nómina, Wikidata ("endémica de" = Chile) |
+| `estatus`, `migratoria` | `residente`, `visitante_estival`, etc. | **Vacío por ahora.** No hay una lista con licencia abierta que lo diga por especie; se deducirá de los meses en la Tarea 4 |
+| `meses_presente` | Meses del año (1 a 12) en que está en Chile | **Vacío por ahora.** Se calcula en la Tarea 4 con registros de GBIF. No se supone |
+| `conservacion.chile` | Categoría oficial chilena y decreto | Nómina del MMA (Reglamento de Clasificación de Especies). Si tiene varias categorías por zona o subespecie, se usa la de mayor amenaza (igual que el MMA en sus estadísticas) y el texto completo va en `detalle` |
+| `conservacion.uicn` | Categoría mundial | Lista Roja UICN, tomada desde Wikidata (CC0). No se usa iucnredlist.org: sus términos prohíben el uso comercial |
+| `sensible` | No mostrar ubicación fina | Amenazada (CR, EN o VU) en Chile o en la UICN |
+| `sonido` | Una grabación del canto o llamado | Wikimedia Commons (y xeno-canto cuando haya clave), **solo** CC0, dominio público, CC BY o CC BY-SA |
 | `faltantes` | Qué campos quedaron vacíos y por qué | Lo anota el programa |
+
+Cómo se arma: `python3 herramientas/descargar_especies.py todo` (necesita internet). Las descargas quedan tal cual en `datos/fuentes/` y `armar` las junta sin volver a descargar.
 
 ## Reglas
 

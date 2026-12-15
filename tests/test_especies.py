@@ -85,6 +85,14 @@ def test_validar_detecta_problemas():
     assert "id repetido" in errores
 
 
+def test_nombre_vacio_solo_si_se_explica():
+    e = esp.construir(LISTA[:1])[0]
+    e["nombre_comun"] = None
+    assert any("sin nombre común" in x for x in esp.validar([e]))
+    e["faltantes"].append("nombre_comun: sin nombre en español en las fuentes")
+    assert esp.validar([e]) == []
+
+
 def test_archivo_real_si_existe():
     if not esp.ESPECIES.exists():
         pytest.skip("especies.json aún no se genera")

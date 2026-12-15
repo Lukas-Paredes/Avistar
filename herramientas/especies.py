@@ -167,6 +167,7 @@ def construir(
             {
                 "id": id_especie(nombre),
                 "nombre_comun": (fila.get("nombre_comun") or "").strip() or None,
+                "otros_nombres": list(fila.get("otros_nombres") or []),
                 "nombre_cientifico": nombre,
                 "familia": (fila.get("familia") or "").strip() or None,
                 "endemica": endemica,
@@ -199,8 +200,10 @@ def validar(especies: list[dict]) -> list[str]:
         if e.get("id") in vistos:
             errores.append(f"{donde}: id repetido ({e.get('id')})")
         vistos.add(e.get("id"))
-        if not e.get("nombre_comun"):
-            errores.append(f"{donde}: sin nombre común")
+        if not e.get("nombre_comun") and not any(
+            f.startswith("nombre_comun") for f in e.get("faltantes") or []
+        ):
+            errores.append(f"{donde}: sin nombre común y sin explicar en 'faltantes'")
         if e.get("estatus") is not None and e["estatus"] not in ESTATUS:
             errores.append(f"{donde}: estatus desconocido ({e['estatus']})")
         meses = e.get("meses_presente")
