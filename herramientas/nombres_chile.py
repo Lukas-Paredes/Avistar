@@ -59,6 +59,8 @@ SINONIMOS = {
     "Agriornis andicola": "Agriornis albicauda",
     # Ave de Chile que el anexo nombra con el nombre de la especie «madre».
     "Accipiter chilensis": "Accipiter bicolor",
+    # En Chile la tagüita del norte es G. galeata; GBIF la tiene como G. chloropus.
+    "Gallinula chloropus": "Gallinula galeata",
     "Bubo magellanicus": "Bubo virginianus",
     "Tyto furcata": "Tyto alba",
     "Himantopus melanurus": "Himantopus mexicanus",
@@ -76,12 +78,29 @@ POSIBLES_DUPLICADOS = {
     "Oxyura jamaicensis": "Oxyura ferruginea",
     "Gallinago paraguaiae": "Gallinago magellanica",
     "Gallinago gallinago": "Gallinago magellanica",
-    "Gallinula chloropus": "Gallinula galeata",
     "Theristicus caudatus": "Theristicus melanopis",
     "Troglodytes aedon": "Troglodytes musculus",
     "Charadrius alexandrinus": "Charadrius nivosus",
     "Pseudocolopteryx flaviventris": "Pseudocolopteryx citreola",
     "Leucocarbo albiventer": "Leucocarbo atriceps",
+    "Numenius hudsonicus": "Numenius phaeopus",
+    "Elaenia chilensis": "Elaenia albiceps",
+    "Upucerthia jelskii": "Upucerthia validirostris",
+}
+
+# Lucas decidió (15 dic 2026) unir cada par: la especie de la izquierda sale de
+# la lista y sus registros de GBIF cuentan para la de la derecha.
+UNIR = POSIBLES_DUPLICADOS
+
+# Aves con registros en GBIF que no están en la lista de aves de Chile (anexo
+# de Wikipedia): escapes de jaula o registros dudosos. Lucas decidió sacarlas
+# (15 dic 2026). Los albatros de las antípodas y real del norte se quedan: son
+# visitantes reales del mar chileno que el anexo cuenta dentro de otra especie.
+FUERA_DE_CHILE = {
+    "Anas platyrhynchos", "Charadrius tricollaris", "Zenaida asiatica", "Sturnella militaris",
+    "Motacilla alba", "Colaptes melanochloros", "Aratinga erythrogenys", "Nymphicus hollandicus",
+    "Eudyptes robustus", "Stercorarius skua", "Glaucidium brasilianum", "Paroaria coronata",
+    "Sappho sparganurus",
 }
 
 

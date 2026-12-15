@@ -46,41 +46,6 @@
  ],
  "especies": [
   {
-   "id": "accipiter-bicolor",
-   "nombre_comun": "Gavilán bicolor",
-   "otros_nombres": [
-    "Esparvero variado"
-   ],
-   "nombre_cientifico": "Accipiter bicolor",
-   "familia": "Accipitridae",
-   "endemica": false,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": null,
-   "conservacion": {
-    "chile": null,
-    "uicn": {
-     "categoria": "LC"
-    }
-   },
-   "sensible": false,
-   "sonido": {
-    "archivo": "https://xeno-canto.org/975977/download",
-    "pagina": "https://xeno-canto.org/975977",
-    "autor": "Rosa Elena Albornoz @rosaelena_naturaleza",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
-   },
-   "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA",
-    "nombre_comun: no está en la nómina del MMA ni en el anexo «Aves de Chile» de Wikipedia; viene de Wikidata o GBIF y puede no ser el nombre usado en Chile",
-    "revisar: posible duplicado de Accipiter chilensis; en Chile vive esa otra (según el anexo «Aves de Chile» y la taxonomía actual). Los registros de GBIF con este nombre serían de la misma ave con otro nombre",
-    "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
-    "estatus y migratoria: sin meses no se pueden deducir"
-   ],
-   "registro_en_chile": null
-  },
-  {
    "id": "accipiter-chilensis",
    "nombre_comun": "Peuquito",
    "otros_nombres": [
@@ -641,52 +606,6 @@
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
     "sonido: no hay grabación con licencia que permita uso comercial"
-   ],
-   "registro_en_chile": null
-  },
-  {
-   "id": "anas-platyrhynchos",
-   "nombre_comun": "Pato de collar",
-   "otros_nombres": [
-    "Ánade azulón"
-   ],
-   "nombre_cientifico": "Anas platyrhynchos",
-   "familia": "Anatidae",
-   "endemica": false,
-   "estatus": "residente",
-   "migratoria": false,
-   "meses_presente": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12
-   ],
-   "conservacion": {
-    "chile": null,
-    "uicn": {
-     "categoria": "LC"
-    }
-   },
-   "sensible": false,
-   "sonido": {
-    "archivo": "https://xeno-canto.org/730554/download",
-    "pagina": "https://xeno-canto.org/730554",
-    "autor": "Sonothèque ADVL",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
-   },
-   "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA",
-    "nombre_comun: no está en la nómina del MMA ni en el anexo «Aves de Chile» de Wikipedia; viene de Wikidata o GBIF y puede no ser el nombre usado en Chile",
-    "revisar: no aparece en el anexo «Aves de Chile» de Wikipedia; puede ser un registro dudoso o un nombre científico distinto"
    ],
    "registro_en_chile": null
   },
@@ -1398,48 +1317,6 @@
     "conservacion.chile: no está clasificada por el MMA",
     "sonido: no hay grabación con licencia que permita uso comercial",
     "estatus y migratoria: está todo el año, pero mucho más en algunos meses (1, 2, 10, 11, 12); puede ser migratoria en parte"
-   ],
-   "registro_en_chile": null
-  },
-  {
-   "id": "oxyura-jamaicensis",
-   "nombre_comun": "Malvasía Rojiza",
-   "otros_nombres": [
-    "Malvasía canela",
-    "Pato Cariblanco",
-    "Pato Espinoso",
-    "Pato Malvasia de Cara Blanca",
-    "Pato Rana Norteamericano",
-    "Pato Rojizo",
-    "Pato tepalcate",
-    "Pato zambullidor grande"
-   ],
-   "nombre_cientifico": "Oxyura jamaicensis",
-   "familia": "Anatidae",
-   "endemica": false,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": null,
-   "conservacion": {
-    "chile": null,
-    "uicn": {
-     "categoria": "LC"
-    }
-   },
-   "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/338070.wav?1639702179",
-    "pagina": "https://www.inaturalist.org/sounds/338070",
-    "autor": "Jonathan Layman",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
-   },
-   "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA",
-    "nombre_comun: no está en la nómina del MMA ni en el anexo «Aves de Chile» de Wikipedia; viene de Wikidata o GBIF y puede no ser el nombre usado en Chile",
-    "revisar: posible duplicado de Oxyura ferruginea; en Chile vive esa otra (según el anexo «Aves de Chile» y la taxonomía actual). Los registros de GBIF con este nombre serían de la misma ave con otro nombre",
-    "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
-    "estatus y migratoria: sin meses no se pueden deducir"
    ],
    "registro_en_chile": null
   },
@@ -2643,39 +2520,6 @@
    "registro_en_chile": null
   },
   {
-   "id": "charadrius-alexandrinus",
-   "nombre_comun": "Chorlitejo patinegro",
-   "otros_nombres": [],
-   "nombre_cientifico": "Charadrius alexandrinus",
-   "familia": "Charadriidae",
-   "endemica": false,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": null,
-   "conservacion": {
-    "chile": null,
-    "uicn": {
-     "categoria": "LC"
-    }
-   },
-   "sensible": false,
-   "sonido": {
-    "archivo": "https://xeno-canto.org/817932/download",
-    "pagina": "https://xeno-canto.org/817932",
-    "autor": "Sonothèque ADVL",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
-   },
-   "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA",
-    "nombre_comun: no está en la nómina del MMA ni en el anexo «Aves de Chile» de Wikipedia; viene de Wikidata o GBIF y puede no ser el nombre usado en Chile",
-    "revisar: posible duplicado de Charadrius nivosus; en Chile vive esa otra (según el anexo «Aves de Chile» y la taxonomía actual). Los registros de GBIF con este nombre serían de la misma ave con otro nombre",
-    "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
-    "estatus y migratoria: sin meses no se pueden deducir"
-   ],
-   "registro_en_chile": null
-  },
-  {
    "id": "charadrius-alticola",
    "nombre_comun": "Chorlo de la puna",
    "otros_nombres": [
@@ -2888,34 +2732,6 @@
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
-   ],
-   "registro_en_chile": null
-  },
-  {
-   "id": "charadrius-tricollaris",
-   "nombre_comun": "Chorlitejo tricollar",
-   "otros_nombres": [],
-   "nombre_cientifico": "Charadrius tricollaris",
-   "familia": "Charadriidae",
-   "endemica": false,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": null,
-   "conservacion": {
-    "chile": null,
-    "uicn": {
-     "categoria": "LC"
-    }
-   },
-   "sensible": false,
-   "sonido": null,
-   "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
-    "nombre_comun: no está en la nómina del MMA ni en el anexo «Aves de Chile» de Wikipedia; viene de Wikidata o GBIF y puede no ser el nombre usado en Chile",
-    "revisar: no aparece en el anexo «Aves de Chile» de Wikipedia; puede ser un registro dudoso o un nombre científico distinto",
-    "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
-    "estatus y migratoria: sin meses no se pueden deducir"
    ],
    "registro_en_chile": null
   },
@@ -3683,48 +3499,6 @@
     "estatus y migratoria: sin meses no se pueden deducir"
    ],
    "registro_en_chile": "accidental"
-  },
-  {
-   "id": "zenaida-asiatica",
-   "nombre_comun": "Zenaida aliblanca",
-   "otros_nombres": [
-    "Paloma Alas Blancas",
-    "Paloma Aliblanca",
-    "Paloma ala blanca",
-    "Rola aliblanca",
-    "Torcaza aliblanca",
-    "Tórtola Aliblanca",
-    "Paloma cocolera",
-    "Paloma tehuacanera"
-   ],
-   "nombre_cientifico": "Zenaida asiatica",
-   "familia": "Columbidae",
-   "endemica": false,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": null,
-   "conservacion": {
-    "chile": null,
-    "uicn": {
-     "categoria": "LC"
-    }
-   },
-   "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1843023.wav?1775441354",
-    "pagina": "https://www.inaturalist.org/sounds/1843023",
-    "autor": "Arturo Benavides Mendoza",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
-   },
-   "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA",
-    "nombre_comun: no está en la nómina del MMA ni en el anexo «Aves de Chile» de Wikipedia; viene de Wikidata o GBIF y puede no ser el nombre usado en Chile",
-    "revisar: no aparece en el anexo «Aves de Chile» de Wikipedia; puede ser un registro dudoso o un nombre científico distinto",
-    "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
-    "estatus y migratoria: sin meses no se pueden deducir"
-   ],
-   "registro_en_chile": null
   },
   {
    "id": "zenaida-auriculata",
@@ -6238,33 +6012,6 @@
    "registro_en_chile": null
   },
   {
-   "id": "upucerthia-jelskii",
-   "nombre_comun": null,
-   "otros_nombres": [],
-   "nombre_cientifico": "Upucerthia jelskii",
-   "familia": "Furnariidae",
-   "endemica": false,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": null,
-   "conservacion": {
-    "chile": null,
-    "uicn": null
-   },
-   "sensible": false,
-   "sonido": null,
-   "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA",
-    "conservacion.uicn: sin dato en la fuente",
-    "sonido: no hay grabación con licencia que permita uso comercial",
-    "nombre_comun: sin nombre en español en el MMA, el anexo de Wikipedia ni Wikidata",
-    "revisar: no aparece en el anexo «Aves de Chile» de Wikipedia; puede ser un registro dudoso o un nombre científico distinto",
-    "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
-    "estatus y migratoria: sin meses no se pueden deducir"
-   ],
-   "registro_en_chile": null
-  },
-  {
    "id": "upucerthia-ruficaudus",
    "nombre_comun": "Bandurrilla de pico recto",
    "otros_nombres": [],
@@ -7582,33 +7329,6 @@
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
     "conservacion.uicn: sin dato en la fuente"
-   ],
-   "registro_en_chile": null
-  },
-  {
-   "id": "sturnella-militaris",
-   "nombre_comun": "Loica Pechirroja",
-   "otros_nombres": [],
-   "nombre_cientifico": "Sturnella militaris",
-   "familia": "Icteridae",
-   "endemica": false,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": null,
-   "conservacion": {
-    "chile": null,
-    "uicn": null
-   },
-   "sensible": false,
-   "sonido": null,
-   "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA",
-    "conservacion.uicn: sin dato en la fuente",
-    "sonido: no hay grabación con licencia que permita uso comercial",
-    "nombre_comun: no está en la nómina del MMA ni en el anexo «Aves de Chile» de Wikipedia; viene de Wikidata o GBIF y puede no ser el nombre usado en Chile",
-    "revisar: no aparece en el anexo «Aves de Chile» de Wikipedia; puede ser un registro dudoso o un nombre científico distinto",
-    "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
-    "estatus y migratoria: sin meses no se pueden deducir"
    ],
    "registro_en_chile": null
   },
@@ -8987,39 +8707,6 @@
    "registro_en_chile": null
   },
   {
-   "id": "motacilla-alba",
-   "nombre_comun": "Lavandera blanca",
-   "otros_nombres": [],
-   "nombre_cientifico": "Motacilla alba",
-   "familia": "Motacillidae",
-   "endemica": false,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": null,
-   "conservacion": {
-    "chile": null,
-    "uicn": {
-     "categoria": "LC"
-    }
-   },
-   "sensible": false,
-   "sonido": {
-    "archivo": "https://xeno-canto.org/1188093/download",
-    "pagina": "https://xeno-canto.org/1188093",
-    "autor": "Philippe Grange",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
-   },
-   "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA",
-    "nombre_comun: no está en la nómina del MMA ni en el anexo «Aves de Chile» de Wikipedia; viene de Wikidata o GBIF y puede no ser el nombre usado en Chile",
-    "revisar: no aparece en el anexo «Aves de Chile» de Wikipedia; puede ser un registro dudoso o un nombre científico distinto",
-    "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
-    "estatus y migratoria: sin meses no se pueden deducir"
-   ],
-   "registro_en_chile": null
-  },
-  {
    "id": "callipepla-californica",
    "nombre_comun": "Codorniz",
    "otros_nombres": [
@@ -9555,35 +9242,6 @@
    "registro_en_chile": null
   },
   {
-   "id": "leucocarbo-albiventer",
-   "nombre_comun": null,
-   "otros_nombres": [],
-   "nombre_cientifico": "Leucocarbo albiventer",
-   "familia": "Phalacrocoracidae",
-   "endemica": null,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": null,
-   "conservacion": {
-    "chile": null,
-    "uicn": null
-   },
-   "sensible": false,
-   "sonido": null,
-   "faltantes": [
-    "endemica: la lista oficial no lo indica",
-    "conservacion.chile: no está clasificada por el MMA",
-    "conservacion.uicn: sin dato en la fuente",
-    "sonido: no hay grabación con licencia que permita uso comercial",
-    "endemica: sin dato en el MMA ni en Wikidata",
-    "nombre_comun: sin nombre en español en el MMA, el anexo de Wikipedia ni Wikidata",
-    "revisar: posible duplicado de Leucocarbo atriceps; en Chile vive esa otra (según el anexo «Aves de Chile» y la taxonomía actual). Los registros de GBIF con este nombre serían de la misma ave con otro nombre",
-    "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
-    "estatus y migratoria: sin meses no se pueden deducir"
-   ],
-   "registro_en_chile": null
-  },
-  {
    "id": "leucocarbo-atriceps",
    "nombre_comun": "Cormorán imperial",
    "otros_nombres": [],
@@ -10009,43 +9667,6 @@
    },
    "faltantes": [
     "estatus y migratoria: está todo el año, pero mucho más en algunos meses (1, 2, 3, 4, 11, 12); puede ser migratoria en parte"
-   ],
-   "registro_en_chile": null
-  },
-  {
-   "id": "colaptes-melanochloros",
-   "nombre_comun": "Carpintero real verde",
-   "otros_nombres": [
-    "Carpintero real norteño",
-    "Carpintero real",
-    "Carpintero nuca roja"
-   ],
-   "nombre_cientifico": "Colaptes melanochloros",
-   "familia": "Picidae",
-   "endemica": false,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": null,
-   "conservacion": {
-    "chile": null,
-    "uicn": {
-     "categoria": "LC"
-    }
-   },
-   "sensible": false,
-   "sonido": {
-    "archivo": "https://xeno-canto.org/297345/download",
-    "pagina": "https://xeno-canto.org/297345",
-    "autor": "Gabriele Magurno",
-    "licencia": "CC BY-SA 4.0",
-    "fecha": "2026-12-15"
-   },
-   "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA",
-    "nombre_comun: no está en la nómina del MMA ni en el anexo «Aves de Chile» de Wikipedia; viene de Wikidata o GBIF y puede no ser el nombre usado en Chile",
-    "revisar: no aparece en el anexo «Aves de Chile» de Wikipedia; puede ser un registro dudoso o un nombre científico distinto",
-    "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
-    "estatus y migratoria: sin meses no se pueden deducir"
    ],
    "registro_en_chile": null
   },
@@ -11610,38 +11231,6 @@
    "registro_en_chile": null
   },
   {
-   "id": "aratinga-erythrogenys",
-   "nombre_comun": "Loro cabeja roja",
-   "otros_nombres": [],
-   "nombre_cientifico": "Aratinga erythrogenys",
-   "familia": "Psittacidae",
-   "endemica": false,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": null,
-   "conservacion": {
-    "chile": null,
-    "uicn": null
-   },
-   "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1740228.mp3?1768283868",
-    "pagina": "https://www.inaturalist.org/sounds/1740228",
-    "autor": "Damien Wallace",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
-   },
-   "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA",
-    "conservacion.uicn: sin dato en la fuente",
-    "nombre_comun: no está en la nómina del MMA ni en el anexo «Aves de Chile» de Wikipedia; viene de Wikidata o GBIF y puede no ser el nombre usado en Chile",
-    "revisar: no aparece en el anexo «Aves de Chile» de Wikipedia; puede ser un registro dudoso o un nombre científico distinto",
-    "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
-    "estatus y migratoria: sin meses no se pueden deducir"
-   ],
-   "registro_en_chile": null
-  },
-  {
    "id": "cyanoliseus-patagonus",
    "nombre_comun": "Tricahue",
    "otros_nombres": [
@@ -11825,41 +11414,6 @@
     "conservacion.chile: no está clasificada por el MMA"
    ],
    "registro_en_chile": "introducida"
-  },
-  {
-   "id": "nymphicus-hollandicus",
-   "nombre_comun": "Cacatúa ninfa",
-   "otros_nombres": [
-    "Cacatúa australiana ninfa"
-   ],
-   "nombre_cientifico": "Nymphicus hollandicus",
-   "familia": "Psittacidae",
-   "endemica": false,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": null,
-   "conservacion": {
-    "chile": null,
-    "uicn": {
-     "categoria": "LC"
-    }
-   },
-   "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1207094.m4a?1726924747",
-    "pagina": "https://www.inaturalist.org/sounds/1207094",
-    "autor": "Pavel Kacl",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
-   },
-   "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA",
-    "nombre_comun: no está en la nómina del MMA ni en el anexo «Aves de Chile» de Wikipedia; viene de Wikidata o GBIF y puede no ser el nombre usado en Chile",
-    "revisar: no aparece en el anexo «Aves de Chile» de Wikipedia; puede ser un registro dudoso o un nombre científico distinto",
-    "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
-    "estatus y migratoria: sin meses no se pueden deducir"
-   ],
-   "registro_en_chile": null
   },
   {
    "id": "psilopsiagon-aurifrons",
@@ -12171,8 +11725,9 @@
   },
   {
    "id": "gallinula-chloropus",
-   "nombre_comun": "Gallineta común",
+   "nombre_comun": "Tagüita del norte",
    "otros_nombres": [
+    "Gallineta común",
     "Gallineta frente roja"
    ],
    "nombre_cientifico": "Gallinula chloropus",
@@ -12209,9 +11764,7 @@
     "fecha": "2026-12-15"
    },
    "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA",
-    "nombre_comun: no está en la nómina del MMA ni en el anexo «Aves de Chile» de Wikipedia; viene de Wikidata o GBIF y puede no ser el nombre usado en Chile",
-    "revisar: posible duplicado de Gallinula galeata; en Chile vive esa otra (según el anexo «Aves de Chile» y la taxonomía actual). Los registros de GBIF con este nombre serían de la misma ave con otro nombre"
+    "conservacion.chile: no está clasificada por el MMA"
    ],
    "registro_en_chile": null
   },
@@ -12484,42 +12037,6 @@
    "nombre_cientifico": "Himantopus melanurus",
    "familia": "Recurvirostridae",
    "endemica": false,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": null,
-   "conservacion": {
-    "chile": null,
-    "uicn": null
-   },
-   "sensible": false,
-   "sonido": null,
-   "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA",
-    "conservacion.uicn: sin dato en la fuente",
-    "sonido: no hay grabación con licencia que permita uso comercial",
-    "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
-    "estatus y migratoria: sin meses no se pueden deducir"
-   ],
-   "registro_en_chile": null
-  },
-  {
-   "id": "himantopus-mexicanus",
-   "nombre_comun": "Tero real",
-   "otros_nombres": [
-    "Cigüeñuela de Cuello Negro",
-    "Candelero americano",
-    "Cigüeñuela Cuellinegro",
-    "Cigüeñuela americana",
-    "Cigüeñuela cuellinegra",
-    "Monjita Americana",
-    "Perrito",
-    "Viuda",
-    "Viudita",
-    "Zancudo"
-   ],
-   "nombre_cientifico": "Himantopus mexicanus",
-   "familia": "Recurvirostridae",
-   "endemica": false,
    "estatus": "residente",
    "migratoria": false,
    "meses_presente": [
@@ -12541,18 +12058,11 @@
     "uicn": null
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://xeno-canto.org/99570/download",
-    "pagina": "https://xeno-canto.org/99570",
-    "autor": "Jonathon Jongsma",
-    "licencia": "CC BY-SA 3.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
     "conservacion.uicn: sin dato en la fuente",
-    "nombre_comun: no está en la nómina del MMA ni en el anexo «Aves de Chile» de Wikipedia; viene de Wikidata o GBIF y puede no ser el nombre usado en Chile",
-    "revisar: posible duplicado de Himantopus melanurus; en Chile vive esa otra (según el anexo «Aves de Chile» y la taxonomía actual). Los registros de GBIF con este nombre serían de la misma ave con otro nombre"
+    "sonido: no hay grabación con licencia que permita uso comercial"
    ],
    "registro_en_chile": null
   },
@@ -13738,41 +13248,6 @@
    "registro_en_chile": null
   },
   {
-   "id": "gallinago-gallinago",
-   "nombre_comun": "Agachadiza común",
-   "otros_nombres": [
-    "Agachona común"
-   ],
-   "nombre_cientifico": "Gallinago gallinago",
-   "familia": "Scolopacidae",
-   "endemica": false,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": null,
-   "conservacion": {
-    "chile": null,
-    "uicn": {
-     "categoria": "LC"
-    }
-   },
-   "sensible": false,
-   "sonido": {
-    "archivo": "https://xeno-canto.org/1142892/download",
-    "pagina": "https://xeno-canto.org/1142892",
-    "autor": "Petr Holecek",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
-   },
-   "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA",
-    "nombre_comun: no está en la nómina del MMA ni en el anexo «Aves de Chile» de Wikipedia; viene de Wikidata o GBIF y puede no ser el nombre usado en Chile",
-    "revisar: posible duplicado de Gallinago magellanica; en Chile vive esa otra (según el anexo «Aves de Chile» y la taxonomía actual). Los registros de GBIF con este nombre serían de la misma ave con otro nombre",
-    "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
-    "estatus y migratoria: sin meses no se pueden deducir"
-   ],
-   "registro_en_chile": null
-  },
-  {
    "id": "gallinago-magellanica",
    "nombre_comun": "Becacina",
    "otros_nombres": [
@@ -13817,41 +13292,6 @@
     "fecha": "2026-12-15"
    },
    "faltantes": [],
-   "registro_en_chile": null
-  },
-  {
-   "id": "gallinago-paraguaiae",
-   "nombre_comun": "Becasina común",
-   "otros_nombres": [
-    "Agachadiza paraguaya"
-   ],
-   "nombre_cientifico": "Gallinago paraguaiae",
-   "familia": "Scolopacidae",
-   "endemica": false,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": null,
-   "conservacion": {
-    "chile": null,
-    "uicn": {
-     "categoria": "LC"
-    }
-   },
-   "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/2126558.wav?1787192092",
-    "pagina": "https://www.inaturalist.org/sounds/2126558",
-    "autor": "Pablo H Capovilla",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
-   },
-   "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA",
-    "nombre_comun: no está en la nómina del MMA ni en el anexo «Aves de Chile» de Wikipedia; viene de Wikidata o GBIF y puede no ser el nombre usado en Chile",
-    "revisar: posible duplicado de Gallinago magellanica; en Chile vive esa otra (según el anexo «Aves de Chile» y la taxonomía actual). Los registros de GBIF con este nombre serían de la misma ave con otro nombre",
-    "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
-    "estatus y migratoria: sin meses no se pueden deducir"
-   ],
    "registro_en_chile": null
   },
   {
@@ -14078,54 +13518,6 @@
    "registro_en_chile": "extinta"
   },
   {
-   "id": "numenius-hudsonicus",
-   "nombre_comun": "Chorlo Trinador",
-   "otros_nombres": [
-    "Zarapito",
-    "Zarapito Trinador",
-    "Zarapito de Hudson",
-    "Zarapito trinador americano"
-   ],
-   "nombre_cientifico": "Numenius hudsonicus",
-   "familia": "Scolopacidae",
-   "endemica": false,
-   "estatus": "residente",
-   "migratoria": false,
-   "meses_presente": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12
-   ],
-   "conservacion": {
-    "chile": null,
-    "uicn": null
-   },
-   "sensible": false,
-   "sonido": {
-    "archivo": "https://xeno-canto.org/934138/download",
-    "pagina": "https://xeno-canto.org/934138",
-    "autor": "Doug Hynes",
-    "licencia": "CC BY-SA 4.0",
-    "fecha": "2026-12-15"
-   },
-   "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA",
-    "conservacion.uicn: sin dato en la fuente",
-    "nombre_comun: no está en la nómina del MMA ni en el anexo «Aves de Chile» de Wikipedia; viene de Wikidata o GBIF y puede no ser el nombre usado en Chile",
-    "revisar: no aparece en el anexo «Aves de Chile» de Wikipedia; puede ser un registro dudoso o un nombre científico distinto"
-   ],
-   "registro_en_chile": null
-  },
-  {
    "id": "numenius-phaeopus",
    "nombre_comun": "Zarapito común",
    "otros_nombres": [
@@ -14146,9 +13538,22 @@
    "nombre_cientifico": "Numenius phaeopus",
    "familia": "Scolopacidae",
    "endemica": false,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": null,
+   "estatus": "residente",
+   "migratoria": false,
+   "meses_presente": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
    "conservacion": {
     "chile": {
      "categoria": "LC",
@@ -14166,10 +13571,7 @@
     "licencia": "CC BY-SA 4.0",
     "fecha": "2026-12-15"
    },
-   "faltantes": [
-    "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
-    "estatus y migratoria: sin meses no se pueden deducir"
-   ],
+   "faltantes": [],
    "registro_en_chile": null
   },
   {
@@ -14707,41 +14109,6 @@
    "registro_en_chile": null
   },
   {
-   "id": "eudyptes-robustus",
-   "nombre_comun": "Pingüino de las Snares",
-   "otros_nombres": [
-    "Pingüino de Snares"
-   ],
-   "nombre_cientifico": "Eudyptes robustus",
-   "familia": "Spheniscidae",
-   "endemica": false,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": [
-    1,
-    2,
-    3,
-    4,
-    5
-   ],
-   "conservacion": {
-    "chile": null,
-    "uicn": {
-     "categoria": "VU"
-    }
-   },
-   "sensible": true,
-   "sonido": null,
-   "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
-    "nombre_comun: no está en la nómina del MMA ni en el anexo «Aves de Chile» de Wikipedia; viene de Wikidata o GBIF y puede no ser el nombre usado en Chile",
-    "revisar: no aparece en el anexo «Aves de Chile» de Wikipedia; puede ser un registro dudoso o un nombre científico distinto",
-    "estatus y migratoria: los meses con registros no muestran un patrón claro (ni todo el año, ni solo verano, ni solo invierno)"
-   ],
-   "registro_en_chile": null
-  },
-  {
    "id": "eudyptula-minor",
    "nombre_comun": "Pingüino azul",
    "otros_nombres": [
@@ -15219,34 +14586,6 @@
    "registro_en_chile": null
   },
   {
-   "id": "stercorarius-skua",
-   "nombre_comun": "Págalo grande",
-   "otros_nombres": [],
-   "nombre_cientifico": "Stercorarius skua",
-   "familia": "Stercorariidae",
-   "endemica": false,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": null,
-   "conservacion": {
-    "chile": null,
-    "uicn": {
-     "categoria": "LC"
-    }
-   },
-   "sensible": false,
-   "sonido": null,
-   "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
-    "nombre_comun: no está en la nómina del MMA ni en el anexo «Aves de Chile» de Wikipedia; viene de Wikidata o GBIF y puede no ser el nombre usado en Chile",
-    "revisar: no aparece en el anexo «Aves de Chile» de Wikipedia; puede ser un registro dudoso o un nombre científico distinto",
-    "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
-    "estatus y migratoria: sin meses no se pueden deducir"
-   ],
-   "registro_en_chile": null
-  },
-  {
    "id": "asio-flammeus",
    "nombre_comun": "Nuco",
    "otros_nombres": [
@@ -15391,84 +14730,6 @@
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
-   ],
-   "registro_en_chile": null
-  },
-  {
-   "id": "bubo-virginianus",
-   "nombre_comun": "Búho americano",
-   "otros_nombres": [
-    "Ñacurutú",
-    "Búho Grande",
-    "Búho cornudo",
-    "Búho cornudo americano"
-   ],
-   "nombre_cientifico": "Bubo virginianus",
-   "familia": "Strigidae",
-   "endemica": false,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": null,
-   "conservacion": {
-    "chile": null,
-    "uicn": {
-     "categoria": "LC"
-    }
-   },
-   "sensible": false,
-   "sonido": {
-    "archivo": "https://xeno-canto.org/450919/download",
-    "pagina": "https://xeno-canto.org/450919",
-    "autor": "Michael &amp; Katie LaTour",
-    "licencia": "CC BY-SA 4.0",
-    "fecha": "2026-12-15"
-   },
-   "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA",
-    "nombre_comun: no está en la nómina del MMA ni en el anexo «Aves de Chile» de Wikipedia; viene de Wikidata o GBIF y puede no ser el nombre usado en Chile",
-    "revisar: posible duplicado de Bubo magellanicus; en Chile vive esa otra (según el anexo «Aves de Chile» y la taxonomía actual). Los registros de GBIF con este nombre serían de la misma ave con otro nombre",
-    "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
-    "estatus y migratoria: sin meses no se pueden deducir"
-   ],
-   "registro_en_chile": null
-  },
-  {
-   "id": "glaucidium-brasilianum",
-   "nombre_comun": "Mochuelo caburé",
-   "otros_nombres": [
-    "Caburé chico",
-    "Buhíto ferrugíneo",
-    "Chuncho del norte",
-    "Mochuelo Común",
-    "Pavita Ferrugínea",
-    "Tecolote bajeño"
-   ],
-   "nombre_cientifico": "Glaucidium brasilianum",
-   "familia": "Strigidae",
-   "endemica": false,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": null,
-   "conservacion": {
-    "chile": null,
-    "uicn": {
-     "categoria": "LC"
-    }
-   },
-   "sensible": false,
-   "sonido": {
-    "archivo": "https://xeno-canto.org/776357/download",
-    "pagina": "https://xeno-canto.org/776357",
-    "autor": "Flávio C.T. Lima",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
-   },
-   "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA",
-    "nombre_comun: no está en la nómina del MMA ni en el anexo «Aves de Chile» de Wikipedia; viene de Wikidata o GBIF y puede no ser el nombre usado en Chile",
-    "revisar: no aparece en el anexo «Aves de Chile» de Wikipedia; puede ser un registro dudoso o un nombre científico distinto",
-    "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
-    "estatus y migratoria: sin meses no se pueden deducir"
    ],
    "registro_en_chile": null
   },
@@ -16520,55 +15781,6 @@
    "registro_en_chile": null
   },
   {
-   "id": "paroaria-coronata",
-   "nombre_comun": "Cardenilla Crestada",
-   "otros_nombres": [
-    "Cardenal común",
-    "Cardenal",
-    "Cardenal copete rojo",
-    "Cardenal copetirrojo"
-   ],
-   "nombre_cientifico": "Paroaria coronata",
-   "familia": "Thraupidae",
-   "endemica": false,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": [
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12
-   ],
-   "conservacion": {
-    "chile": null,
-    "uicn": {
-     "categoria": "LC"
-    }
-   },
-   "sensible": false,
-   "sonido": {
-    "archivo": "https://xeno-canto.org/1090718/download",
-    "pagina": "https://xeno-canto.org/1090718",
-    "autor": "Pedro Sanetti",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
-   },
-   "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA",
-    "nombre_comun: no está en la nómina del MMA ni en el anexo «Aves de Chile» de Wikipedia; viene de Wikidata o GBIF y puede no ser el nombre usado en Chile",
-    "revisar: no aparece en el anexo «Aves de Chile» de Wikipedia; puede ser un registro dudoso o un nombre científico distinto",
-    "estatus y migratoria: los meses con registros no muestran un patrón claro (ni todo el año, ni solo verano, ni solo invierno)"
-   ],
-   "registro_en_chile": null
-  },
-  {
    "id": "phrygilus-atriceps",
    "nombre_comun": "Cometocino del norte",
    "otros_nombres": [
@@ -17505,45 +16717,6 @@
    "registro_en_chile": null
   },
   {
-   "id": "theristicus-caudatus",
-   "nombre_comun": "Bandurria común",
-   "otros_nombres": [
-    "Bandurria boreal",
-    "Bandurria",
-    "Bandurria baya",
-    "Bandurria tastás",
-    "Cocli"
-   ],
-   "nombre_cientifico": "Theristicus caudatus",
-   "familia": "Threskiornithidae",
-   "endemica": false,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": null,
-   "conservacion": {
-    "chile": null,
-    "uicn": {
-     "categoria": "LC"
-    }
-   },
-   "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1910132.m4a?1777408713",
-    "pagina": "https://www.inaturalist.org/sounds/1910132",
-    "autor": "Luan Mazzeo",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
-   },
-   "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA",
-    "nombre_comun: no está en la nómina del MMA ni en el anexo «Aves de Chile» de Wikipedia; viene de Wikidata o GBIF y puede no ser el nombre usado en Chile",
-    "revisar: posible duplicado de Theristicus melanopis; en Chile vive esa otra (según el anexo «Aves de Chile» y la taxonomía actual). Los registros de GBIF con este nombre serían de la misma ave con otro nombre",
-    "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
-    "estatus y migratoria: sin meses no se pueden deducir"
-   ],
-   "registro_en_chile": null
-  },
-  {
    "id": "theristicus-melanopis",
    "nombre_comun": "Bandurria",
    "otros_nombres": [
@@ -18111,41 +17284,6 @@
    "registro_en_chile": null
   },
   {
-   "id": "sappho-sparganurus",
-   "nombre_comun": "Picaflor cometa",
-   "otros_nombres": [
-    "Colibrí cometa"
-   ],
-   "nombre_cientifico": "Sappho sparganurus",
-   "familia": "Trochilidae",
-   "endemica": false,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": null,
-   "conservacion": {
-    "chile": null,
-    "uicn": {
-     "categoria": "LC"
-    }
-   },
-   "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/2071262.wav?1783984442",
-    "pagina": "https://www.inaturalist.org/sounds/2071262",
-    "autor": "Jose Luis Navarro",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
-   },
-   "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA",
-    "nombre_comun: no está en la nómina del MMA ni en el anexo «Aves de Chile» de Wikipedia; viene de Wikidata o GBIF y puede no ser el nombre usado en Chile",
-    "revisar: no aparece en el anexo «Aves de Chile» de Wikipedia; puede ser un registro dudoso o un nombre científico distinto",
-    "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
-    "estatus y migratoria: sin meses no se pueden deducir"
-   ],
-   "registro_en_chile": null
-  },
-  {
    "id": "sephanoides-fernandensis",
    "nombre_comun": "Picaflor de Juan Fernández",
    "otros_nombres": [
@@ -18330,59 +17468,6 @@
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
-   ],
-   "registro_en_chile": null
-  },
-  {
-   "id": "troglodytes-aedon",
-   "nombre_comun": "Chochín criollo",
-   "otros_nombres": [
-    "Chercán de Norteamérica",
-    "Chivirín saltapared",
-    "Cucarachero común",
-    "Ratona común",
-    "Ratona del Norte",
-    "Ratonera",
-    "Ruiseñor",
-    "Saltapared Común",
-    "Soterré",
-    "Soterrey cucarachero",
-    "Yiki-yiki",
-    "Yiqui-yiqui"
-   ],
-   "nombre_cientifico": "Troglodytes aedon",
-   "familia": "Troglodytidae",
-   "endemica": false,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": [
-    2,
-    3,
-    4,
-    9,
-    10,
-    11,
-    12
-   ],
-   "conservacion": {
-    "chile": null,
-    "uicn": {
-     "categoria": "LC"
-    }
-   },
-   "sensible": false,
-   "sonido": {
-    "archivo": "https://xeno-canto.org/953380/download",
-    "pagina": "https://xeno-canto.org/953380",
-    "autor": "steve",
-    "licencia": "CC BY-SA 4.0",
-    "fecha": "2026-12-15"
-   },
-   "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA",
-    "nombre_comun: no está en la nómina del MMA ni en el anexo «Aves de Chile» de Wikipedia; viene de Wikidata o GBIF y puede no ser el nombre usado en Chile",
-    "revisar: posible duplicado de Troglodytes musculus; en Chile vive esa otra (según el anexo «Aves de Chile» y la taxonomía actual). Los registros de GBIF con este nombre serían de la misma ave con otro nombre",
-    "estatus y migratoria: los meses con registros no muestran un patrón claro (ni todo el año, ni solo verano, ni solo invierno)"
    ],
    "registro_en_chile": null
   },
@@ -18965,33 +18050,6 @@
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
-   ],
-   "registro_en_chile": null
-  },
-  {
-   "id": "elaenia-chilensis",
-   "nombre_comun": "Fiofío chileno",
-   "otros_nombres": [],
-   "nombre_cientifico": "Elaenia chilensis",
-   "familia": "Tyrannidae",
-   "endemica": false,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": null,
-   "conservacion": {
-    "chile": null,
-    "uicn": null
-   },
-   "sensible": false,
-   "sonido": null,
-   "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA",
-    "conservacion.uicn: sin dato en la fuente",
-    "sonido: no hay grabación con licencia que permita uso comercial",
-    "nombre_comun: no está en la nómina del MMA ni en el anexo «Aves de Chile» de Wikipedia; viene de Wikidata o GBIF y puede no ser el nombre usado en Chile",
-    "revisar: no aparece en el anexo «Aves de Chile» de Wikipedia; puede ser un registro dudoso o un nombre científico distinto",
-    "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
-    "estatus y migratoria: sin meses no se pueden deducir"
    ],
    "registro_en_chile": null
   },
@@ -19873,42 +18931,6 @@
    "registro_en_chile": null
   },
   {
-   "id": "pseudocolopteryx-flaviventris",
-   "nombre_comun": "Doradito Común",
-   "otros_nombres": [
-    "Doradito pampeano",
-    "Piojito Amarillo"
-   ],
-   "nombre_cientifico": "Pseudocolopteryx flaviventris",
-   "familia": "Tyrannidae",
-   "endemica": false,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": null,
-   "conservacion": {
-    "chile": null,
-    "uicn": {
-     "categoria": "LC"
-    }
-   },
-   "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1750103.m4a?1769356866",
-    "pagina": "https://www.inaturalist.org/sounds/1750103",
-    "autor": "Valentín Alfano",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
-   },
-   "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA",
-    "nombre_comun: no está en la nómina del MMA ni en el anexo «Aves de Chile» de Wikipedia; viene de Wikidata o GBIF y puede no ser el nombre usado en Chile",
-    "revisar: posible duplicado de Pseudocolopteryx citreola; en Chile vive esa otra (según el anexo «Aves de Chile» y la taxonomía actual). Los registros de GBIF con este nombre serían de la misma ave con otro nombre",
-    "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
-    "estatus y migratoria: sin meses no se pueden deducir"
-   ],
-   "registro_en_chile": null
-  },
-  {
    "id": "pyrocephalus-rubinus",
    "nombre_comun": "Saca-tu-real",
    "otros_nombres": [
@@ -20187,41 +19209,6 @@
     "conservacion.chile: no está clasificada por el MMA",
     "sonido: no hay grabación con licencia que permita uso comercial",
     "estatus y migratoria: está todo el año, pero mucho más en algunos meses (4, 5, 6, 7, 8, 9); puede ser migratoria en parte"
-   ],
-   "registro_en_chile": null
-  },
-  {
-   "id": "tyto-alba",
-   "nombre_comun": "Lechuza común",
-   "otros_nombres": [
-    "Lechuza de campanario"
-   ],
-   "nombre_cientifico": "Tyto alba",
-   "familia": "Tytonidae",
-   "endemica": false,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": null,
-   "conservacion": {
-    "chile": null,
-    "uicn": {
-     "categoria": "LC"
-    }
-   },
-   "sensible": false,
-   "sonido": {
-    "archivo": "https://xeno-canto.org/707104/download",
-    "pagina": "https://xeno-canto.org/707104",
-    "autor": "Sonothèque ADVL",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
-   },
-   "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA",
-    "nombre_comun: no está en la nómina del MMA ni en el anexo «Aves de Chile» de Wikipedia; viene de Wikidata o GBIF y puede no ser el nombre usado en Chile",
-    "revisar: posible duplicado de Tyto furcata; en Chile vive esa otra (según el anexo «Aves de Chile» y la taxonomía actual). Los registros de GBIF con este nombre serían de la misma ave con otro nombre",
-    "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
-    "estatus y migratoria: sin meses no se pueden deducir"
    ],
    "registro_en_chile": null
   },

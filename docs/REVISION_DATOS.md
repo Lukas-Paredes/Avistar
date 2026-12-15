@@ -19,13 +19,19 @@ Cantos revisados: los 126 de xeno-canto son de la especie correcta, ninguno usa 
 
 ## Lo dudoso (no se tocó; hay que decidir)
 
-### 1. Posibles duplicados (13)
-GBIF tiene dos nombres para la misma ave de Chile (taxonomías distintas). En la app saldrían dos fichas para un ave. Recomendación: unir cada par cuando esté listo el cálculo de presencia por parque (PR 12), porque esos datos usan el mismo id.
+### 1. Aves repetidas: UNIDAS (decisión de Lucas, 15 dic 2026)
+GBIF tenía dos nombres científicos para la misma ave de Chile. Se dejó una ficha por ave y los registros del otro nombre cuentan para ella (meses y presencia por parque). Lista en `herramientas/nombres_chile.py` (`UNIR`):
 
-Gavilán bicolor → Peuquito · Búho americano → Tucúquere · Lechuza común (*T. alba*) → Lechuza (*T. furcata*) · Tero real → Perrito · Malvasía rojiza → Pato rana de pico ancho · Becasina común y Agachadiza común → Becacina común · Gallineta común → Tagüita del norte · Bandurria común → Bandurria · Chochín criollo → Chercán · Chorlitejo patinegro → Chorlo nevado · Doradito común → Pájaro amarillo · *Leucocarbo albiventer* → Cormorán imperial.
+Gavilán bicolor → Peuquito · Búho americano → Tucúquere · Lechuza común (*T. alba*) → Lechuza (*T. furcata*) · Tero real → Perrito · Malvasía rojiza → Pato rana de pico ancho · Becasina común y Agachadiza común → Becacina común · Bandurria común → Bandurria · Chochín criollo → Chercán · Chorlitejo patinegro → Chorlo nevado · Doradito común → Pájaro amarillo · *Leucocarbo albiventer* → Cormorán imperial · Chorlo trinador (*N. hudsonicus*) → Zarapito común · Fiofío chileno → Fío-fío · *Upucerthia jelskii* → Bandurrilla de la puna.
 
-### 2. Aves que no están en la lista de aves de Chile (18)
-Pueden ser escapes de jaula, registros mal identificados o nombres científicos nuevos: pato de collar, chorlitejo tricollar, zenaida aliblanca, albatros de las antípodas, albatros real del norte, *Upucerthia jelskii* (sin nombre en español), loica pechirroja, lavandera blanca, carpintero real verde, loro cabeza roja, cacatúa ninfa, chorlo trinador (*N. hudsonicus*, en Chile se suele contar dentro del zarapito), pingüino de las Snares, págalo grande, mochuelo caburé, cardenilla crestada, picaflor cometa, fiofío chileno. Recomendación: no mostrarlas como "probables" en el mapa.
+La gallineta común (*Gallinula chloropus*) no se unió: es la única ficha de esa ave y pasa a llamarse tagüita del norte, como en Chile.
+
+### 2. Aves que no son de Chile: SACADAS (decisión de Lucas, 15 dic 2026)
+13 aves que no están en la lista de aves de Chile (escapes de jaula o registros dudosos) salieron de la app: pato de collar, chorlitejo tricollar, zenaida aliblanca, loica pechirroja, lavandera blanca, carpintero real verde, loro cabeza roja, cacatúa ninfa, pingüino de las Snares, págalo grande, mochuelo caburé, cardenilla crestada y picaflor cometa (`FUERA_DE_CHILE`).
+
+Se **quedan** el albatros de las antípodas y el albatros real del norte: sí llegan al mar de Chile; el anexo de Wikipedia los cuenta dentro del albatros errante y el albatros real.
+
+Resultado: 450 aves (antes 478).
 
 ### 3. Endemismo discutido
 Tenca y hued-hued castaño: Wikidata dice endémicas, el anexo de Wikipedia no. Se dejaron como endémicas (casi toda su población está en Chile).

@@ -67,3 +67,18 @@ def test_frases_ya_quitadas():
     por_id = {t["id"]: json.dumps(t["wikipedia"], ensure_ascii=False) for t in doc["textos"]}
     for f in json.loads((RAIZ / "datos/revision/textos_quitar.json").read_text())["frases"]:
         assert f["frase"] not in por_id[f["id"]], f["id"]
+
+
+def test_fuera_de_chile_y_duplicados_unidos():
+    for n in nombres_chile.FUERA_DE_CHILE | set(nombres_chile.UNIR):
+        assert n not in ESPECIES, n
+    for n in nombres_chile.UNIR.values():
+        assert n in ESPECIES, n
+
+
+def test_presencia_solo_con_aves_de_la_lista():
+    ids = {e["id"] for e in ESPECIES.values()}
+    filas = json.loads((RAIZ / "datos/procesados/presencia.json").read_text())
+    assert {f["especie"] for f in filas} <= ids
+    textos = json.loads((RAIZ / "datos/procesados/textos_wikipedia.json").read_text())["textos"]
+    assert {t["id"] for t in textos} == ids

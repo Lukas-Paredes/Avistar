@@ -33,7 +33,7 @@ Todas las aves de Chile, una ficha de datos por especie. Lo arma `herramientas/e
 
 | Campo | Qué es | De dónde sale |
 | --- | --- | --- |
-| (qué aves entran) | Aves silvestres con al menos 20 registros en Chile en GBIF (sin fósiles ni aves domésticas), más todas las aves de la nómina del MMA | GBIF (CC BY 4.0) y MMA |
+| (qué aves entran) | Aves silvestres con al menos 20 registros en Chile en GBIF (sin fósiles ni aves domésticas), más todas las aves de la nómina del MMA. Se sacan las que no son de Chile y se unen los nombres repetidos (`FUERA_DE_CHILE` y `UNIR` en `herramientas/nombres_chile.py`; ver `docs/REVISION_DATOS.md`) | GBIF (CC BY 4.0) y MMA |
 | `nombre_cientifico`, `familia` | Nombre aceptado y familia | Taxonomía de GBIF |
 | `nombre_comun` | Nombre en español | 1) nombre oficial chileno de la nómina del MMA (solo filas de especie, no de subespecie); 2) nombre chileno del «Anexo:Aves de Chile» de Wikipedia (CC BY-SA; `herramientas/nombres_chile.py`, con tabla de sinónimos de género revisada a mano); 3) Wikidata (CC0); 4) Catalogue of Life o ITIS vía GBIF. Si no viene del MMA ni del anexo, `faltantes` avisa que puede no ser el nombre que se usa en Chile |
 | `otros_nombres` | Los demás nombres en español de esas mismas fuentes | Igual que arriba |

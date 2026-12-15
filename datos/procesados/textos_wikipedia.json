@@ -10,29 +10,6 @@
  "aviso": "Texto de Wikipedia en español, CC BY-SA 4.0. Si se modifica, se marca 'modificado': true y el texto resultante sigue con CC BY-SA 4.0.",
  "textos": [
   {
-   "id": "accipiter-bicolor",
-   "wikipedia": {
-    "titulo": "Astur bicolor",
-    "url": "https://es.wikipedia.org/wiki/Astur_bicolor",
-    "revision": 175108917,
-    "url_revision": "https://es.wikipedia.org/w/index.php?oldid=175108917",
-    "historial": "https://es.wikipedia.org/w/index.php?title=Astur_bicolor&action=history",
-    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
-    "licencia": "CC BY-SA 4.0",
-    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
-    "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "El azor bicolor o gavilán bicolor (Astur bicolor) es una especie de ave accipitriforme de la familia Accipitridae ampliamente extendido por la Región Neotropical, encontrándose desde el sur de México hasta Panamá y por toda Sudamérica, a excepción del desierto costero peruano y Chile.\n\nEn el pasado, estuvo incluido en el género Accipiter, pero los estudios de filogenética molecular revelaron que éste era polifilético y, en la posterior reorganización para crear géneros monofiléticos, el género Astur fue restablecido en 2024 para contener nueve especies que anteriormente se ubicaban en Accipiter.",
-    "secciones": [
-     {
-      "titulo": "Subespecies",
-      "texto": "Se conocen cuatro subespecies de Astur bicolor:\n\nAstur bicolor fidens - tierras bajas del sur de México (Oaxaca, Veracruz y península del Yucatán).\n\nAstur bicolor bicolor - del sudeste de México (Pen. Yucatán) a las Guayanas, Brasil y noroeste de Perú.\n\nAstur bicolor pileatus - de Brasil al sur del Río Amazonas al noreste de Argentina.\n\nAstur bicolor guttifer - de Bolivia a Paraguay, sudoeste de Brasil (Mato Grosso) y norte de Argentina."
-     }
-    ]
-   },
-   "faltantes": []
-  },
-  {
    "id": "accipiter-chilensis",
    "wikipedia": {
     "titulo": "Astur chilensis",
@@ -458,53 +435,6 @@
      {
       "titulo": "Comportamiento",
       "texto": "Se alimenta de pequeños invertebrados y terrestres. También come algas y granos; de ahí su nombre común de pato maicero, aunque también aprovecha cultivos como el arroz, trigo, cebada, soja, etc. Cuando el pato maicero nada, su pecho está más sumergido que el resto de su línea de flotación.\n\nEn los inviernos las poblaciones del archipiélago de Tierra del Fuego migran hacia la Zona Central de Chile, el Uruguay, y el centro de la Argentina.\n\nHábitat:\n\nHabita en los lagos y lagunas de agua dulce, así como en estuarios, y frecuenta la costa marina. Habita desde el nivel del mar hasta los 4600 m s. n. m..\n\nReproducción:\n\nEl nido es una depresión en el suelo, cercano a la ribera, forrado con plumas pequeñas y con pasto cercano para tapar los huevos durante la ausencia de la hembra. La nidada consta de entre tres y doce huevos. La incubación tarda veintiséis días y es llevada a cabo por la hembra. Una vez nacidos los pichones, el padre se mantiene con la familia."
-     }
-    ]
-   },
-   "faltantes": []
-  },
-  {
-   "id": "anas-platyrhynchos",
-   "wikipedia": {
-    "titulo": "Anas platyrhynchos",
-    "url": "https://es.wikipedia.org/wiki/Anas_platyrhynchos",
-    "revision": 174766755,
-    "url_revision": "https://es.wikipedia.org/w/index.php?oldid=174766755",
-    "historial": "https://es.wikipedia.org/w/index.php?title=Anas_platyrhynchos&action=history",
-    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
-    "licencia": "CC BY-SA 4.0",
-    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
-    "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "El ánade real, ánade azulón o pato de collar (Anas platyrhynchos) es una especie de ave anseriforme de la familia Anatidae. Es un ánade de superficie muy común y extendido por el hemisferio norte. Habita áreas de temperatura templada de Norteamérica, Europa, Asia y el norte de África. Como ave migratoria también frecuenta Centroamérica y el Caribe, y ha sido introducido en Australia y Nueva Zelanda.",
-    "secciones": [
-     {
-      "titulo": "Taxonomía y evolución",
-      "texto": "El ánade fue una de las muchas aves descritas científicamente por Carlos Linneo en su obra Systema naturæ de 1758, y todavía lleva su nombre binomial original.\n\nLos ánades reales hibridan con sus parientes más cercanos dentro del género Anas, como el ánade sombrío, y con algunas especies más alejadas como el ánade rabudo, produciendo diversos híbridos que pueden ser totalmente fértiles. Este inusual fenómeno que se produce entre las especies de ánades se debe a que el azulón y los demás patos del género Anas han evolucionado muy rápido y recientemente, a finales del Pleistoceno. Los linajes de esta radiación se mantienen separados al no coincidir sus áreas de distribución o por motivos de comportamiento, pero todavía no son genéticamente incompatibles. Además los azulones son conespecíficos de los patos domésticos (Anas platyrhynchos domesticus) y completamente fértiles en su cruzamiento.\n\nA juzgar por su biogeografía el azulón parece estar más próximo a sus parientes indopacíficos que a los americanos. Según las secuencias de su ADN mitocondrial de los bucles de desplazamiento, habría evolucionado en una región de Siberia y alrededores. Además aparece repentinamente entre los restos fósiles de Europa sin que haya un candidato claro para ser su ancestro en la zona. La paleoespecie de gran tamaño que formaban al menos las poblaciones europeas y del oeste de Asia durante el Pleistoceno se ha denominado Anas platyrhynchos palaeoboschas.\n\nExisten diferencias en el ADN mitocondrial entre los ánades reales de Norteamérica y Eurasia, pero no se encuentra un patrón claro de diferenciación en su genoma nuclear. Aparecen haplotipos típicos de los parientes cercanos norteamericanos y del ánade picopinto en los azulones de los alrededores del mar de Bering. Hay una población de ánades reales en las islas Aleutianas que parece estar evolucionando hacia una subespecie, ya que su flujo genético con las demás poblaciones es muy reducido.\n\nEl tamaño de los ánades reales varía clinalmente, por lo que los individuos de Groenlandia son más grandes, robustos y con el pico más corto que las poblaciones del sur. Algunos ornitólogos separan a los azulones de Groenlandia en una subespecie (A. p. conboschas)."
-     },
-     {
-      "titulo": "Descripción",
-      "texto": "El ánade real es un ave de tamaño medio, aunque ligeramente más pesado que la mayoría de los patos de superficie. Mide entre 50-65 cm de largo (de los cuales dos tercios corresponden al cuerpo), tiene una envergadura alar de 81-98 cm, y suele pesar entre 0,72-1,58 kg. Sus medidas corporales estándar son: cuerda máxima del ala entre 25,7 y 30,6 cm, pico entre 4,4 y 6,1 cm y tarso entre 4,1 y 4,8 cm.\n\nPresenta un marcado dimorfismo sexual en su plumaje. El macho en plumaje reproductivo es inconfundible. Su cabeza y cuello son de color verde oscuro brillante enmarcados con una lista blanca a modo de collar. Su pecho es castaño con tonos púrpura. El resto de su plumaje es grisáceo (más oscuro en las partes superiores) salvo el obispillo y las plumas centrales de la cola, rizadas hacia arriba, que son negros, las plumas laterales de la cola, que son blancas, y el espejuelo de las alas. La hembra tiene un plumaje de colores más apagados, predominantemente veteado en tonos pardos, de marcado contraste entre tonos claros y oscuros debido a que cada pluma puede ser en parte desde el pardo oscuro al crema claro. Esta coloración es compartida por la mayoría de las hembras de patos de superficie. Su cabeza es principalmente de tonos crema con una lista ocular y píleo oscuros. Ambos sexos tienen un característico espejuelo en sus plumas secundarias de color azul iridiscente (o morado según el ángulo en que se vea) con un borde interior negro y otro exterior blanco. En el caso de la hembra, el espejuelo permite diferenciarla de las hembras de otras especies de patos. El pico del macho es amarillo con la punta negra, mientras que el de la hembra es más oscuro, oscilando del naranja manchado al pardo negruzco. Las patas de ambos son de color naranja. Tras la época de cría, los machos mudan su plumaje pasando al plumaje de eclipse, de tonos similares al de las hembras. Al final de esta muda estival, ambos sexos pierden las plumas de vuelo aproximadamente durante un mes (periodo de mancada), por lo que temporalmente carecen de su característico espejuelo.\n\nAl nacer los patitos están cubiertos de plumón de color amarillo en las partes inferiores y el rostro, y pardo negruzco en las superiores, con algunas motas amarillas. Sus patas y pico son negruzcos. Con el primer emplumado los patitos adquieren un plumaje de tonos pardos similar al de las hembras, aunque más veteado, y sus patas y pico se van aclarando. El periodo de emplumado termina a los dos meses tras la eclosión. Los juveniles empiezan a volar a los tres o cuatro meses, cuando sus alas y musculatura están completamente desarrolladas. Los juveniles pueden distinguirse por el color de su pico, amarillo para los machos y naranja o pardo para las hembras; su pecho, que es pardo rojizo en el caso de los machos, y las plumas centrales de la cola, que están rizadas hacia arriba en los machos y son rectas en las hembras.\n\nAl acercarse al periodo de madurez sexual (entre los 6-10 meses), el plumaje de las hembras permanece igual mientras que el de los machos va cambiando paulatinamente hasta alcanzar los tonos del adulto. Este cambio en el plumaje es similar al de los machos adultos al llegar la primavera y volver a adquirir el plumaje reproductivo. La madurez sexual de los azulones se produce a los catorce meses y tienen una esperanza de vida de tres años.\n\nLos patos domésticos pueden ser de coloración similar a los patos silvestres, blancos y de otros colores no presentes en las poblaciones salvajes.\n\nSon una especie ruidosa, los machos emiten un graznido nasal agudo a modo de bocinazo, mientras que las hembras producen el cuac más grave que en general se atribuye a los patos."
-     },
-     {
-      "titulo": "Distribución y hábitat",
-      "texto": "Los ánades reales están ampliamente distribuidos por el hemisferio norte y han sido introducidos en algunas regiones del hemisferio sur. Se encuentran de forma natural en Norteamérica desde Alaska y Groenlandia hasta México, las islas de Hawái, la mayor parte de Eurasia desde Islandia y Escandinavia por el oeste hasta Siberia, China y Japón por el este, además del norte de África. Ha sido introducido en Australia y Nueva Zelanda. Es un ave migratoria de larga distancia en las partes septentrionales de su área de distribución, pasando el invierno en las del sur. Por ejemplo, los de Norteamérica pasan el invierno en México, y también se adentran regularmente en América Central y el Caribe entre septiembre y mayo.\n\nLos azulones habitan en una gran variedad de hábitats y climas, desde la tundra ártica a las regiones subtropicales. Se encuentra tanto en humedales de aguas dulces como saladas, incluidos los lagos, las lagunas, los ríos, pantanos y estuarios, además de las ensenadas someras y el mar abierto cercano a la costa; y también los parques y zonas urbanas. Prefieren las aguas poco profundas, de menos de un metro, y suelen evitar las más profundas. Y se sienten atraídos por las masas de agua con vegetación acuática."
-     },
-     {
-      "titulo": "Comportamiento",
-      "texto": "Es un ave muy gregaria fuera de la época de cría, y puede formar grandes bandadas. Es un pato bastante arisco y desconfiado, que raramente permite el acercamiento a corta distancia, siendo normalmente el primero que huye ante la presencia humana (salvo los residentes en las urbes). Se agrupa para sestear durante el día y por la noche se desplaza a los comederos. Su gran capacidad de adaptación y aprovechamiento de distintas fuentes de alimentos son las razones de su numerosa población.\n\nAlimentación:\n\nGeneralmente se alimentan en la superficie del agua, llegando a sumergir medio cuerpo, o pastan cerca de las orillas. Los ánades reales son omnívoros y muy flexibles respecto a sus elecciones alimenticias. Su dieta puede variar según varios factores, como la época de su ciclo de reproducción, variaciones en la disponibilidad de alimentos y la competencia inter e intraespecífica. La mayor parte de la dieta del azulón se compone de gran variedad de semillas y otra materia vegetal, incluidas raíces y tubérculos, e invertebrados como gasterópodos, insectos (entre los que se encuentran los escarabajos, moscas, mariposas, libélulas y figáneas), crustáceos y gusanos, también se ha registrado que comen pequeñas ranas. Se ha registrado que durante la época de cría los machos consumen un 37,6 % materia animal y un 62,4 % de materia vegetal, especialmente Echinochloa crus-galli, y las hembras que no ponen huevos comen un 37,0 % de materia animal y un 63,0 % de materia vegetal. En cambio las hembras que van a poner huevos consumen un 71,9 % de materia animal y solo un 28,1 % materia vegetal. El resto del año la mayoría de la dieta de este pato está formada por plantas, especialmente durante la migración de otoño y el invierno.\n\nReproducción:\n\nLos ánades reales generalmente forman parejas (en octubre y noviembre en su área autóctona) solo hasta que las hembras ponen los huevos al principio de la primavera. En este periodo el macho la deja y se une a otros machos en espera de la época de muda estival que empieza en junio (en el hemisferio norte). Una vez adquiridas las plumas de contorno del plumaje de eclipse los machos pierden las plumas de vuelo quedando durante un mes aproximadamente sin capacidad de vuelo, por lo que permanecen escondidos entre la vegetación acuática. Las hembras no sufrirán este proceso hasta haber terminado de criar a su nidada. En el periodo previo a la muda los machos todavía están sexualmente activos y algunos permanecen a la espera para engendrar puestas de reposición, con aquellas hembras que han perdido o abandonado la anterior) o para aparearse por la fuerza con cualquier hembra de pato que aparezca aislada, sin importar su especie o si está criando una prole de patitos.\n\nEl periodo de anidamiento puede ser muy estresante para las hembras, ya que pueden poner más de la mitad de su peso en huevos. Para ello necesita mucho descanso y una zona de alimentación libre de depredadores. Cuando busca un lugar para anidar la hembra prefiere zonas ocultas, inaccesibles para los depredadores terrestres, o que tengan pocos depredadores en los alrededores. La puesta consta de entre ocho y trece huevos, que son incubados durante veintisiete o veintiocho días hasta su eclosión. La hembra cuida a sus crías en solitario, que tardan entre cincuenta y sesenta días en desarrollarse. Sus patitos son nidífugos y capaces de nadar y alimentarse solos desde el primer día. Los polluelos al nacer están recubiertos de plumón amarillo o marrón con la cara y otras manchas amarillas. La impronta les impulsa a seguir y quedarse junto a su madre, así no solo los protege y da calor, sino que aprenden lo que necesitan sobre su hábitat y dónde y cómo alimentarse. Cuando los patitos se han convertido en juveniles capaces de volar, aprenden y recuerdan sus rutas migratorias tradicionales al permanecer junto a su madre hasta la siguiente época de cría.\n\nCon frecuencia cuando se forman las parejas uno o varios machos quedan de lado. Estos grupos a veces persiguen a hembras de pato aisladas, incluso a las de otras especies, hasta que las cansan y entonces copulan con ella por turnos. Lebret (1961) y Cramp y Simmons (1977) denominaron a este comportamiento «vuelo de intento de violación». Los machos de azulón ocasionalmente persiguen a los machos de otras especies de patos, o incluso entre ellos, con la misma intención. En un caso se documentó «necrofilia homosexual», un macho copuló con otro macho al que había perseguido en vuelo y estaba muerto tras chocar con una ventana de vidrio. Esta investigación fue galardonada con el premio Ig Nobel de 2003.\n\nLos ánades reales son en ocasiones objetivo de parásitos de puesta oportunistas como los porrones americanos, malvasías canelas, porrones bola, ánades frisos, ánades rabudos, patos cuchara, cercetas coloradas, porrones osculados y otros azulones. Estos huevos generalmente son aceptados cuando se parecen a sus propios, pero si no la hembra de azulón intenta expulsarlos o incluso abandona el nido si el parasitismo se produce durante la puesta."
-     },
-     {
-      "titulo": "Estado de conservación",
-      "texto": "A diferencia de otras aves acuáticas el ánade real se ha beneficiado de las alteraciones humanas del medio ambiente. Son muy adaptables y son capaces de vivir, e incluso prosperar, en medios humanizados y urbanos, que antes podían haber sustentado a otras especies de patos más sensibles. Su población y área de distribución son enormes, y aunque se cree que su población está disminuyendo ligeramente no se acerca ni de lejos a los umbrales de amenaza, por lo que la UICN lo considera una especie bajo preocupación menor.\n\nLa suelta de azulones en regiones donde no son nativos causa problemas debidos a la hibridación con los patos nativos, ya que se producen híbridos fértiles que contaminan genéticamente las poblaciones locales, y merman la posibilidad de supervivencia de los patos autóctonos más escasos. Los azulones son considerados una especie invasora en Nueva Zelanda y Sudáfrica. Allí, y en otros lugares, los ánades reales se están extendiendo con ayuda de la creciente expansión urbana e hibridan con sus parientes cercanos locales. Con el tiempo la hibridación ha creado un continuo de formas intermedias entre estas especies y el azulón, empezando así a revertirse el proceso de especiación. Esto ha causado preocupación por parientes del ánade real como el pato de Hawái, la subespecie A. s. superciliosa del ánade cejudo, el ánade sombrío, el ánade jaspeado, el ánade malgache, el ánade picolimón, el pato mexicano, en este último caso llegando incluso a cuestionarse si estas aves deberán considerarse una especie. En Florida se ha prohibido la posesión y cría de ánades reales para evitar así la hibridación con los patos jaspeados nativos. El ánade picopinto está sufriendo introgresión por parte de la población de azulones del Krai de Primorie, posiblemente debida a los cambios del hábitat debidos al calentamiento global.\n\nA su vez el acervo genérico de los ánades reales silvestres, que son los ancestros de los patos domésticos, puede contaminarse por la hibridación de los patos domésticos y los patos asilvestrados."
-     },
-     {
-      "titulo": "Genoma",
-      "texto": "El genoma del ánade real fue secuenciado en 2013. En él se observaron características importantes, como la contracción de familias de genes de la inmunidad con respecto a sus familias equivalentes en mamíferos. Además, dado que esta ave es un reservorio natural del virus de la gripe aviar, se identificaron genes cuyos patrones de expresión se alteran en respuesta a la infección de este virus, concretamente tras la infección con el subtipo H5N1."
-     },
-     {
-      "titulo": "Depredadores",
-      "texto": "Los depredadores de estos patos son el halcón peregrino, el gavilán, el águila real, el águila calva, la garza real, el búho real, la lechuza, el cuervo, la urraca, la cigüeña, la gaviota, la rata, el mapache, el zorro, la mofeta, la zarigüeya, el armiño, la comadreja, el vison, el hurón el coyote, el gato, el lince canadiense, el perro, la nutria, el tejón y la tortuga mordedora. Tanto en Europa y en América del Norte."
      }
     ]
    },
@@ -1070,49 +1000,6 @@
     "modificado": false,
     "resumen": "La malvasía andina (Oxyura ferruginea), también conocida como malvasía rojiza, pato andino, pato rana de pico ancho o pato zambullidor grande, es una especie de ave anseriforme de la familia Anatidae propia de Sudamérica. Es considerada como subespecie de la malvasía canela (Oxyura jamaicensis) por algunas autoridades taxonómicas.",
     "secciones": []
-   },
-   "faltantes": []
-  },
-  {
-   "id": "oxyura-jamaicensis",
-   "wikipedia": {
-    "titulo": "Oxyura jamaicensis",
-    "url": "https://es.wikipedia.org/wiki/Oxyura_jamaicensis",
-    "revision": 168607923,
-    "url_revision": "https://es.wikipedia.org/w/index.php?oldid=168607923",
-    "historial": "https://es.wikipedia.org/w/index.php?title=Oxyura_jamaicensis&action=history",
-    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
-    "licencia": "CC BY-SA 4.0",
-    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
-    "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "El pato zambullidor grande (Oxyura jamaicensis), también conocido como malvasía canela, pato tepalcate (en México) o pato rufo, es una especie de ave anseriforme de la familia Anatidae natural de América. Su distribución natural comprende desde Alaska hasta Tierra del Fuego. Se ha introducido en Europa Occidental",
-    "secciones": [
-     {
-      "titulo": "Características",
-      "texto": "Los machos miden entre 14,2 y 15,2 cm de longitud, mientras que la hembra entre 13,5 y 14,5 cm. Los machos pesan de 500 a 800 gramos y las hembras de 300 a 600 gramos. Los machos adultos tienen un cuerpo color óxido-rojo, un pico azul y una cara blanca con el píleo negro. Las hembras adultas tienen el cuerpo color castaño grisáceo, la cabeza y el pico negruzcos, con una lista blanca atravesando horizontalmente la mejilla y la garganta y el cuello blanquecinos.\n\nLa antigua subespecie Oxyura jamaicensis ferruginea del sur es considerada una especie distinta por muchos autores. Es separable por su cara toda negra y el tamaño más grande. Oxyura jamaicensis andina es una supuesta subespecie que tiene una cantidad variable de coloridos negros en su cara blanca; puede ser, de hecho, nada más que una población híbrida entre el norteamericano y el pato rojo andino."
-     },
-     {
-      "titulo": "Reproducción",
-      "texto": "La nidada consiste de seis a diez huevos. La incubación toma de 23 a 26 días. Los pichones vuelan de 50 a 55 días. La longitud es de 35 a 43 cm."
-     },
-     {
-      "titulo": "Hábitat",
-      "texto": "Su hábitat de la cría son lagos pantanosos y estanques a lo largo de casi toda de América del Norte para buscar el calor. Anidan en la vegetación densa del pantano cerca del agua. Las parejas se forman cada año. Son migratorios e invernales en las bahías costeras y lagos descongelados y estanques."
-     },
-     {
-      "titulo": "Alimentación",
-      "texto": "Estos patos bucean y nadan. comen las semillas y raíces de plantas acuáticas, insectos acuáticos y crustáceos principalmente."
-     },
-     {
-      "titulo": "Subespecies",
-      "texto": "Se reconocen dos subespecies de Oxyura jamaicensis:\n\nOxyura jamaicensis jamaicensis\n\nOxyura jamaicensis rubida"
-     },
-     {
-      "titulo": "Carácter invasor en España",
-      "texto": "Se estableció en Gran Bretaña tras escapar de cotos de caza, desde donde se han extendido por Europa occidental. Su conducta del cortejo es agresiva y se cruza con la nativa malvasía cabeciblanca (Oxyura leucocephala), que habita el sur de Europa y está en peligro de extinción.\n\nDebido a su potencial colonizador y constituir una amenaza grave para las especies autóctonas, los hábitats o los ecosistemas, esta especie ha sido incluida en el Catálogo Español de Especies Exóticas Invasoras, regulado por el Real Decreto 630/2013, de 2 de agosto, estando prohibida en España su introducción en el medio natural, posesión, transporte, tráfico y comercio. Por la amenaza que supone para la malvasía cabeciblanca hay un programa para erradicarlo de España."
-     }
-    ]
    },
    "faltantes": []
   },
@@ -2041,53 +1928,6 @@
    "faltantes": []
   },
   {
-   "id": "charadrius-alexandrinus",
-   "wikipedia": {
-    "titulo": "Anarhynchus alexandrinus",
-    "url": "https://es.wikipedia.org/wiki/Anarhynchus_alexandrinus",
-    "revision": 175571164,
-    "url_revision": "https://es.wikipedia.org/w/index.php?oldid=175571164",
-    "historial": "https://es.wikipedia.org/w/index.php?title=Anarhynchus_alexandrinus&action=history",
-    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
-    "licencia": "CC BY-SA 4.0",
-    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
-    "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "El chorlitejo patinegro, (Anarhynchus alexandrinus), o chorlitejo de patas negras, también conocido como chorlito alejandrino (México), frailecillo blanco (Cuba), frailecito (Venezuela) o playero corredor (República Dominicana), es una especie de ave Charadriiforme de la familia Charadriidae, característico de playas, arenales costeros, saladares y lagunas.",
-    "secciones": [
-     {
-      "titulo": "Taxonomía",
-      "texto": "Un estudio filogenético molecular publicado en 2022 encontró que el género Charadrius era parafilético. Por lo tanto, el género se dividió y un clado que incluía al chorlitejo patinegro se trasladó al género Anarhynchus."
-     },
-     {
-      "titulo": "Descripción",
-      "texto": "Miden unos 15-17 cm de largo y 42-45 de envergadura. El color varía dependiendo de la etapa en la que se encuentre, durante la etapa reproductiva el plumaje es pardo grisáceo muy claro en el dorso. Manchas en la coronilla, tras los ojos y laterales al pecho son oscuras en la hembra y de color negro en el macho, que en invierno se aclaran. Las partes inferiores son blancas. El pico es corto y negro. Las patas son grisáceas. Los machos se diferencian de las hembras por el enrojecimiento del píleo en la nuca. La hembra es similar, pero en ella el negro es sustituido por un marrón más oscuro que el de las partes superiores y carece de plumas rojizas en la nuca."
-     },
-     {
-      "titulo": "Nidificación",
-      "texto": "Hacen el nido, de abril a agosto, sobre la arena y ponen de dos a tres huevos de color pardo muy claro con manchas negras y grises, más abundantes en el extremo más grueso. No es poco habitual que realicen dos puestas, la primera en abril o comienzos de mayo y la segunda entre finales de mayo y junio. El nido consiste en una depresión en la arena con forma de taza, que forran con conchas. Se ubican en montículos cercanos al agua, por lo general lo suficientemente alejado del límite de la marea alta. La hembra deposita habitualmente tres huevos muy crípticos, que serán incubados durante veinticuatro a veintisiete días. Los huevos y los polluelos tienen un gran mimetismo. Esta ave nidifica en playas arenosas y en lagunas saladas interiores, en emplazamientos con poca cobertura vegetal. Las densidades más elevadas de nidos se dan sobre suelos arenosos con vegetación arbustiva muy rala y dispersa, así como en playas sin vegetación, pero con abundantes restos depositados por las mareas."
-     },
-     {
-      "titulo": "Hábitat y distribución",
-      "texto": "Esta ave vive en las playas y zonas costeras arenosas. También habita en costas arenosas, marismas, salinas y lagunas de aguas salobres. Como primera opción estos pájaros prefieren criar y nidificar en el primer cordón dunar que en las playas. Esta especie se distribuye ampliamente casi de forma cosmopolita, se distribuye de forma irregular pero ampliamente por las costas del Paleártico en latitudes medias y por algunas zonas del interior de dicha región, siendo la más importante una franja que se extiende desde el mar Negro hasta Japón."
-     },
-     {
-      "titulo": "Estado de conservación",
-      "texto": "Esta especie sufre la pérdida de su hábitat y ocupación de las costas para usos recreativos que soportan costas y playas durante el verano, circunstancia que perjudica notablemente la reproducción. La limpieza costera, elimina las poblaciones vegetales donde nidifican, además de destruir sus nidos y la construcción irrespetuosa apoya el declive de la especie. También cabe destacar sus amenazas naturales tales como gaviotas, córvidos, zorros, gatos y ratas. Su estado de conservación a nivel mundial es sin preocupación en la Lista Roja de la UICN. Se encuentra recogido también en el Libro Rojo de las Aves - SEO/BirdLife como especie vulnerable en España, la Junta de Galicia ha aprobado el plan de conservación bajo el decreto 9/2014, de 23 de enero, se estima que en la costa cántabro atlántica sólo hay setenta y cinco parejas reproductoras."
-     },
-     {
-      "titulo": "Alimentación",
-      "texto": "En áreas de interior se nutre, fundamentalmente, de insectos adultos y larvas de escarabajos, moscas, hormigas e invertebrados acuáticos, mientras que en zonas de agua salada su principal alimento lo constituyen diferentes crustáceos, lombrices y moluscos. También pulgas de mar que captura en la retirada de las olas, corriendo velozmente sobre la arena con el cuerpo medio agachado. Su vuelo es ágil y rápido para capturar a sus presas eficazmente."
-     },
-     {
-      "titulo": "Subespecies",
-      "texto": "Se conocen cinco subespecies de Anarhynchus alexandrinus:\n\nAnarhynchus alexandrinus alexandrinus Linnaeus, 1758\n\nAnarhynchus alexandrinus dealbatus (Swinhoe, 1870)\n\nAnarhynchus alexandrinus occidentalis (Cabanis, 1872)\n\nAnarhynchus alexandrinus seebohmi Hartert & Jackson, A.C., 1915"
-     }
-    ]
-   },
-   "faltantes": []
-  },
-  {
    "id": "charadrius-alticola",
    "wikipedia": {
     "titulo": "Charadrius alticola",
@@ -2220,37 +2060,6 @@
     "modificado": false,
     "resumen": "El chorlo semipalmado, chorlitejo semipalmeado o chorlito semipalmado (Charadrius semipalmatus), es una especie de ave Charadriiforme de la familia Charadriidae. Es una pequeña ave limícola, que está extensamente distribuida.\n\nCría en el suelo de playas del norte de Canadá y Alaska. Es migratorio e invernante en áreas costeras desde los Estados Unidos a Patagonia. En Europa es divagante y extremadamente raro, aunque es difícil de precisar debido a la dificultad de diferenciarlo del chorlitejo grande.",
     "secciones": []
-   },
-   "faltantes": []
-  },
-  {
-   "id": "charadrius-tricollaris",
-   "wikipedia": {
-    "titulo": "Charadrius tricollaris",
-    "url": "https://es.wikipedia.org/wiki/Charadrius_tricollaris",
-    "revision": 172511506,
-    "url_revision": "https://es.wikipedia.org/w/index.php?oldid=172511506",
-    "historial": "https://es.wikipedia.org/w/index.php?title=Charadrius_tricollaris&action=history",
-    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
-    "licencia": "CC BY-SA 4.0",
-    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
-    "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "El chorlitejo tricollar o chorlitejo de tres bandas (Charadrius tricollaris) es una especie de ave charadriiforme de la familia Charadriidae. A menudo es visto solo sin embargo a veces forma pequeñas bandadas. Su aguda visión le permite cazar insectos, gusanos y otros invertebrados con singular éxito. Su silbido es como un weeet-weet agudo.",
-    "secciones": [
-     {
-      "titulo": "Descripción",
-      "texto": "El chorlitejo tricollar adulto llega a medir hasta 18 cm de longitud. Tiene alas y cola largas, teniendo por lo tanto un aspecto diferente a la mayoría de los chorlitejos, con excepción del chorlitejo de Forbes (Charadrius forbesi) con el cual está estrechamente relacionado.\n\nEn los ejemplares adultos, el dorso de su cuerpo es de un color marrón medio mientras que las partes inferiores son de color blanco a excepción de dos bandas negras, separadas por una blanca. Estas bandas son las que le dan tanto su nombre común como el científico. Su cabeza tiene una \"corona\" negra rodeada de una franja blanca que se extiende desde la frente hasta la parte posterior del cuello, su cara es gris convirtiéndose en marrón al llegar el cuello. Tiene un anillo rojo alrededor de los ojos.\n\nLa subespecie de Madagascar, C. t. bifrontatus, tiene una franja entre la cabeza y su cara blanca mientras que ambos lados de la cabeza son grises. Los sexos son similares, y los ejemplares juveniles, tanto de la subespecie nominal como la propia de Madagascar, se parecen a los adultos aunque con un pequeño cambio de coloración en la frente, la cual es marrón por un corto tiempo."
-     },
-     {
-      "titulo": "Subespecies",
-      "texto": "Se conocen las siguientes subespecies:\n\nCharadrius tricollaris bifrontatus Cabanis, 1882\n\nCharadrius tricollaris tricollaris Vieillot, 1818"
-     },
-     {
-      "titulo": "Distribución y hábitat",
-      "texto": "Habita en gran parte de África oriental, meridional y Madagascar, principalmente en los ríos y lagos."
-     }
-    ]
    },
    "faltantes": []
   },
@@ -2770,37 +2579,6 @@
      {
       "titulo": "Subespecies",
       "texto": "Se conocen dos subespecies de paloma picazuro:\n\nPatagioenas picazuro marginalis (Naumburg, 1932)\n\nPatagioenas picazuro picazuro (Temminck, 1813)"
-     }
-    ]
-   },
-   "faltantes": []
-  },
-  {
-   "id": "zenaida-asiatica",
-   "wikipedia": {
-    "titulo": "Zenaida asiatica",
-    "url": "https://es.wikipedia.org/wiki/Zenaida_asiatica",
-    "revision": 175895963,
-    "url_revision": "https://es.wikipedia.org/w/index.php?oldid=175895963",
-    "historial": "https://es.wikipedia.org/w/index.php?title=Zenaida_asiatica&action=history",
-    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
-    "licencia": "CC BY-SA 4.0",
-    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
-    "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "La paloma de alas blancas, paloma alas blancas, paloma aliblanca, paloma ala blanca, paloma pitayera, paloma tehuacanera, tórtola aliblanca, tórtola de alas blancas, zenaida aliblanca, torcaza aliblanca o rolón aliblanca (Zenaida asiatica) es una especie de ave columbiforme de la familia Columbidae que se encuentra en el suroeste de los Estados Unidos, en México, en el Caribe, y en América Central. Introducida en la Florida también. Es una paloma mediana de color café-oliva y vientre rosado con línea blanca en las alas. Puede encontrarse en una gran variedad de tipos de vegetación. Considerada bajo preocupación menor (LC) por la lista roja de la IUCN.",
-    "secciones": [
-     {
-      "titulo": "Descripción",
-      "texto": "La tórtola aliblanca mide hasta 30 cm de longitud. Es marrón grisácea con una raya blanca en el borde de cada ala. Durante el vuelo, estas rayas se muestran como crecientes brillantes. Tiene un anillo de piel azul que rodea cada ojo y una mancha negra en la parte inferior de la cara. Los ojos y las patas son rojos. No hay mucho dimorfismo sexual en los adultos pero los pichones son más grises, les faltan el anillo del ojo, y las patas son parduzcas."
-     },
-     {
-      "titulo": "Historia natural",
-      "texto": "Esta especie habita matorrales, bosques, y desiertos. Se encuentran frecuentemente en, o cerca de, áreas pobladas. La mayoría de las poblaciones de la tórtola aliblanca son migratorias. Su vuelo es fuerte, rápido, y directo con aletazos regulares, lo cual es característica de palomas en general. Su canto es un arrullo rítmico: 'Cuuuu-cu-cu----cu-Cuuuuuuú'. Su tiempo de vida es de 10 años.\n\nReproducción:\n\nSe aparean y se reproducen en los Estados Unidos durante el verano y pasan el invierno en México y en América Central. El proceso involucra el cortejo y el apareamiento, que se lleva a cabo durante la época de reproducción, así como la construcción y reconstrucción de nidos, la puesta (dos huevos moteados), la eclosión y desarrollo de los pichones dentro del nido. Las áreas de reproducción son colonias de anidación con una densidad de nidos de 50 a 1500 por ha.; en Tamaulipas están presentes en 20 colonias de mayor tamaño en América, dentro de un rango de 2 a 4200 ha. El nido es una construcción frágil y está hecho de ramas, paja u otra vegetación colocada en algún arbusto o árbol. En México, la temporada de reproducción inicia a mediados de abril y finaliza los primeros días de agosto, que es cuando se inicia su aprovechamiento cinegético. De acuerdo con algunos autores, la máxima actividad de las colonias se registran en mayo y junio, otros dicen que del 10 al 30 de julio. La variedad en las especies depende de los factores ambientales, tales como la disponibilidad de alimento y los fenómenos meteorológicos.\n\nCaracterísticas del medio físico:\n\nTierras calientes y cercanas al mar; el agua es un requisito muy importante para la tórtola.\n\nAlimentación:\n\nLos adultos se alimentan principalmente de frutas, semillas y granos silvestres como el granjeno, zacate Johnson, zacate marcillo y especies cultivadas como sorgo, maíz, girasol, trigo, cártamo y sorgo forrajero; también consumen algunos invertebrados como caracoles y gusanos.\n\nLos pichones a las primeras 24 horas de vida comienza a recibir de sus padres pulpa de fruta y semillas suaves. Al poco tiempo su alimento es la \"leche de buche\", una secreción de la hembra y macho que contiene principalmente células epiteliales muertas y secreciones grasas."
-     },
-     {
-      "titulo": "Subespecies",
-      "texto": "Se conocen tres subespecies de Zenaida asiatica:\n\nZenaida asiatica mearnsi - sur de California, Nuevo México, Arizona, oeste de México; isla Tres Marías.\n\nZenaida asiatica asiatica - del sur de Texas hasta Nicaragua; Isla de San Andrés; Isla de Providencia.\n\nZenaida asiatica australis - del oeste de Costa Rica al oeste de Panamá."
      }
     ]
    },
@@ -4787,33 +4565,6 @@
    "faltantes": []
   },
   {
-   "id": "upucerthia-jelskii",
-   "wikipedia": {
-    "titulo": "Upucerthia validirostris jelskii",
-    "url": "https://es.wikipedia.org/wiki/Upucerthia_validirostris_jelskii",
-    "revision": 162395787,
-    "url_revision": "https://es.wikipedia.org/w/index.php?oldid=162395787",
-    "historial": "https://es.wikipedia.org/w/index.php?title=Upucerthia_validirostris_jelskii&action=history",
-    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
-    "licencia": "CC BY-SA 4.0",
-    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
-    "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "La bandurrita de Jelski (Upucerthia validirostris jelskii), también denominada bandurrilla o bandurrita de la Puna (en Chile) o bandurrita puneña (en Argentina), es una subespecie de ave paseriforme de la especie Upucerthia validirostris, del género Upucerthia, de la familia Furnariidae. Es nativa del centro-oeste de Sudamérica.",
-    "secciones": [
-     {
-      "titulo": "Distribución y hábitat",
-      "texto": "Se distribuye desde los Andes del centro de Perú, por el oeste de Bolivia, hasta el noreste de Chile y noroeste de la Argentina.\n\nEsta subespecie es considerada bastante común en sus hábitats naturales, las zonas de matorrales y praderas de estepas áridas del altiplano puneño, principalmente entre los 3500 y 4500 m de altitud."
-     },
-     {
-      "titulo": "Sistemática",
-      "texto": "Descripción original:\n\nLa subespecie U. validirostris jelskii fue descrita por primera vez por el ornitólogo alemán Jean Cabanis en 1874 bajo el nombre científico Coprotretis jelskii; su localidad tipo es: «Junín, Perú».\n\nEtimología:\n\nEl nombre genérico femenino «Upucerthia» resulta de una combinación de los géneros del Viejo Mundo Upupa (las abubillas) y Certhia (los agateadores), principalmente en referencia al formato del pico; y el nombre de la especie «jelskii», conmemora al zoólogo y colector polaco Konstanty Roman Jelski (1837-1896).\n\nTaxonomía:\n\nLa presente subespecie fue tratada anteriormente como conespecifica y más recientemente como especie separada de Upucerthia validirostris por diversos autores y clasificaciones. Los datos genéticos confirman que son taxones hermanos, pero muy poco diferenciados. Los estudios de Areta y Pearman (2009, 2013) no encontraron diferencias en las vocalizaciones, y sobre esta base propusieron que vuelvan a ser tratadas como conespecíficas. Este tratamiento fue aprobado en la Propuesta N° 572 al Comité de Clasificación de Sudamérica (SACC).\n\nLos dos taxones (validirostris y jelskii) muestran un escalonado cline en la coloración del plumaje, el cual se va tornando cada vez más rojizo en paralelo al aumento en la latitud del hábitat de los ejemplares estudiados, y quizás también se presente un leve cline en sus medidas. Sus cantos o reclamos son muy similares. Parecía que sus distribuciones se solapan en Potosí, sudoeste de Bolivia. Su otrora subespecie Upucerthia jelskii pallida es vocalmente distintiva, por lo que posiblemente se trate de una especie distinta.\n\nCuando se la consideraba una especie plena se la subdividía en 3 subespecies:\n\nUpucerthia jelskii jelskii (Cabanis, 1874)\n\nUpucerthia jelskii pallida Taczanowski, 1883\n\nUpucerthia jelskii saturata Carriker, 1933\n\nPero actualmente se considera a pallida como incluida en jelskii y saturata como subespecie de validirostris."
-     }
-    ]
-   },
-   "faltantes": []
-  },
-  {
    "id": "upucerthia-ruficaudus",
    "wikipedia": {
     "titulo": "Ochetorhynchus ruficaudus",
@@ -5768,37 +5519,6 @@
    "faltantes": []
   },
   {
-   "id": "sturnella-militaris",
-   "wikipedia": {
-    "titulo": "Leistes militaris",
-    "url": "https://es.wikipedia.org/wiki/Leistes_militaris",
-    "revision": 175389693,
-    "url_revision": "https://es.wikipedia.org/w/index.php?oldid=175389693",
-    "historial": "https://es.wikipedia.org/w/index.php?title=Leistes_militaris&action=history",
-    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
-    "licencia": "CC BY-SA 4.0",
-    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
-    "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "La loica pechirroja (Leistes militaris) es una especie de ave paseriforme de la familia Icteridae, perteneciente al género Leistes, anteriormente colocado en el género Sturnella. Es nativo del este de América Central, Trinidad y Tobago y norte de América del Sur.",
-    "secciones": [
-     {
-      "titulo": "Nombres comunes",
-      "texto": "Se le denomina también pastorero pechirrojo (en Ecuador y Panamá), pastorero de pecho colorado (en Perú), tordo pechirrojo (en Venezuela y Costa Rica), soldadito (en Colombia) o pecho colorado mediano."
-     },
-     {
-      "titulo": "Distribución y hábitat",
-      "texto": "Se distribuye de forma irregular y disjunta desde el sureste de Nicaragua, por Costa Rica, Panamá, al sur por Colombia, Venezuela, Trinidad, hasta el oeste de Guyana y extremo norte de Brasil (Roraima) y por el litoral de Guyana, Surinam, Guayana Francesa y noreste de Brasil (Amapá, y en el Brasil amazónico principalmente al sur del río Amazonas (Acre, Rondônia, Pará, norte de Tocantins y Maranhão); noroeste y noreste de Ecuador, Perú (aisladamente en Loreto; Madre de Dios) y noreste de Bolivia (Pando, Beni).\n\nEsta especie es considerada bastante común y está extendiendo su área de distribución como resultado de la deforestación; colonizó Costa Rica en la década de 1970, y recientemente ha sido reportada en Nicaragua. También en expansión por la Amazonia. Sus hábitats preferenciales son las sabanas y pastizales frondosos, a menudo cerca del agua; también tierras agrícolas, incluidos arrozales. En la Amazonia prefiere los pastos para ganado (naturales y plantados) en la várzea, pero también en claros cubiertos de hierba, incluidos los aeródromos. Parece criar sobre todo en tierras bajas por debajo de los 600 m de altitud, pero ha sido reportada hasta los 1855 m en el noreste de Ecuador; desde el nivel del mar hasta los 800 m en el noroeste de Ecuador."
-     },
-     {
-      "titulo": "Sistemática",
-      "texto": "Descripción original:\n\nLa especie L. militaris fue descrita por primera vez por el naturalista sueco Carlos Linneo en 1758 bajo el nombre científico Emberiza militaris; su localidad tipo es: «'in America, Asia'» (error); designado «Surinam».\n\nEtimología:\n\nEl nombre genérico masculino «Leistes» proviene de la palabra del griego «lēistēs», que significa ‘ladrón’; y el nombre de la especie «militaris» en latín significa ‘militar, ‘marcial’, ‘soldado’.\n\nTaxonomía:\n\nA veces se considera conespecífica con Leistes superciliaris, pero las áreas de distribución se solapan localmente en el sureste de Perú, noreste de Bolivia, y noreste de Brasil sin pruebas de entrecruzamiento, y no se han reportado intermedios o híbridos entre ellas. Es monotípica, no se conocen subespecies.\n\nEn 2017, todas las loicas de pecho rojo, anteriormente colocadas en el género Sturnella, la presente especie, Leistes superciliaris, L. bellicosus, L. defilippii y L. loyca, fueron transferidas al género Leistes como resultado de análisis filogenéticos y también con base en las significativas diferencias morfológicas. Esta separación fue reconocida por el Comité de Clasificación de Norte y Mesoamérica (N&MACC) en la Propuesta 2017-B-5b y por el Comité de Clasificación de Sudamérica (SACC) en la Propuesta N 778B, y seguido por las principales clasificaciones."
-     }
-    ]
-   },
-   "faltantes": []
-  },
-  {
    "id": "anous-albivitta",
    "wikipedia": {
     "titulo": "Anous albivitta",
@@ -6715,49 +6435,6 @@
    "faltantes": []
   },
   {
-   "id": "motacilla-alba",
-   "wikipedia": {
-    "titulo": "Motacilla alba",
-    "url": "https://es.wikipedia.org/wiki/Motacilla_alba",
-    "revision": 174260835,
-    "url_revision": "https://es.wikipedia.org/w/index.php?oldid=174260835",
-    "historial": "https://es.wikipedia.org/w/index.php?title=Motacilla_alba&action=history",
-    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
-    "licencia": "CC BY-SA 4.0",
-    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
-    "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "La lavandera blanca o aguzanieves (Motacilla alba), conocida popularmente como pajarita de las nieves, motacila, pitita, pipita o pezpita, es una pequeña especie de ave paseriforme de la familia Motacillidae. Se encuentra en casi todos los hábitats. Su avistamiento se asocia a la llegada del tiempo frío.",
-    "secciones": [
-     {
-      "titulo": "Características",
-      "texto": "La lavandera blanca es un ave pequeña y elegante, de 16 a 19 cm de longitud, con su característica cola siempre en movimiento."
-     },
-     {
-      "titulo": "Distribución y hábitat",
-      "texto": "Esta especie vive en muchas partes de Europa, de Asia, norte de África. Algunas residen permanentemente en esos lugares, y otras migran a África.\n\nEs un ave insectívora de campo abierto. Prefiere áreas despejadas para empollar, donde puede ver y seguir a sus presas. En zonas urbanas se adapta a buscar alimento en el pavimento como son áreas de estacionamiento.\n\nAnida en grietas de paredes rocosas y similares naturales o en estructuras humanas."
-     },
-     {
-      "titulo": "Reproducción",
-      "texto": "La hembra construye el nido prácticamente en cualquier lado. Pone cinco huevos grises moteados de un gris pardusco."
-     },
-     {
-      "titulo": "Estado de conservación",
-      "texto": "Según BirdLife International, en 2004 había en Europa entre trece y veintiséis millones de parejas reproductoras, lo que equivale a entre treinta y nueve y setenta y ocho millones de individuos. Dado que Europa constituye entre el 5 y el 24% del área de distribución de la especie, una estimación muy preliminar del tamaño de la población mundial es de entre ciento sesenta y tres millones y mil quinientos sesenta millones de individuos, aunque se necesita una validación adicional de esta estimación. Una población estable y con una amplia distribución geográfica determina que en la Lista Roja de la UICN sea clasificado como de «preocupación menor»."
-     },
-     {
-      "titulo": "Taxonomía",
-      "texto": "La taxonomía de Motacilla alba es revisada y discutida de forma constante. En 1990 Charles Sibley y Burt Monroe determinaron que M. nilaparvata es un sinónimo de M. alba. En 1998, Sangster et alii dividió M. alba en M. alba, M. alboides, M. baicalensis, M. leucopsis, M. ocularis, M. personata y M. subpersonata; pero este trabajo fue rechazado por BirdLife Internacional, debido a que no presentaron evidencia morfológica, vocal o filogenética.\n\nSubespecies:\n\nMotacilla alba alba\n\nMotacilla alba alboides (Hodgson, 1836)\n\nMotacilla alba baicalensis (Swinhoe, 1871)\n\nMotacilla alba leucopsis (Gould, 1838)\n\nMotacilla alba lugens (Gloger, 1829)\n\nMotacilla alba ocularis (Swinhoe, 1860)\n\nMotacilla alba personata (Gould, 1861)\n\nMotacilla alba subpersonata (Meade-Waldo, 1901)\n\nMotacilla alba yarrellii (Gould, 1837)\n\nDiferencias entre subespecies:\n\nLa subespecie Motacilla alba es básicamente grisácea arriba y blancuzca debajo, cara blanca, copete y cogote negros.\n\nLa subespecie residente en Gran Bretaña Motacilla alba yarrellii cambia el gris con negro (o muy negro grisáceo de hembras), pero es idéntica en su conducta.\n\nLa diferenciación de Motacilla en dos subespecies en Europa oriental se ha llevado a cabo debido al parcial aislamiento de la forma británica, aunque ahora a M. a. yarrellii se la ve criando en áreas de Europa central.\n\nDifieren en el color de las alas, el dorso, y la cabeza, con algunas como M. a. personata con toda la cabeza negra y una máscara blanca en la cara, y M. a. subpersonata bastante similar a dorso grisáceo y garganta blanca del Motacilla africano."
-     },
-     {
-      "titulo": "Galería de imágenes",
-      "texto": "Wikimedia Commons alberga una galería multimedia sobre Motacilla alba."
-     }
-    ]
-   },
-   "faltantes": []
-  },
-  {
    "id": "callipepla-californica",
    "wikipedia": {
     "titulo": "Callipepla californica",
@@ -7118,47 +6795,6 @@
    "faltantes": []
   },
   {
-   "id": "leucocarbo-albiventer",
-   "wikipedia": {
-    "titulo": "Leucocarbo atriceps",
-    "url": "https://es.wikipedia.org/wiki/Leucocarbo_atriceps",
-    "revision": 168284321,
-    "url_revision": "https://es.wikipedia.org/w/index.php?oldid=168284321",
-    "historial": "https://es.wikipedia.org/w/index.php?title=Leucocarbo_atriceps&action=history",
-    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
-    "licencia": "CC BY-SA 4.0",
-    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
-    "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "El cormorán imperial (Leucocarbo atriceps) es una especie de ave suliforme de la familia Phalacrocoracidae que puebla las costas antárticas, y el extremo sur de la Patagonia.",
-    "secciones": [
-     {
-      "titulo": "Subespecies",
-      "texto": "Se conocen dos subespecies de Leucocarbo atriceps:\n\nLeucocarbo atriceps atriceps - islas y costas de Argentina, y Chile, siendo más común en el océano Pacífico.\n\nLeucocarbo atriceps albiventer - islas y costas de islas Malvinas, sur de la Argentina, y Chile, siendo más común en el océano Atlántico. Esta subespecie es conocida como cormorán real.\n\nAlgunas autoridades consideran que el cormorán antártico (Leucocarbo bransfieldensis), cormorán geórgico (Leucocarbo georgianus), así como Leucocarbo nivalis, Leucocarbo melanogenis y Leucocarbo purpurascens, son cada una especies diferenciadas, sin embargo varios expertos estiman que todas son subespecies de L. atriceps. En contraste, algunos reconocen dos especies: L. atriceps con subespecies L. a. bransfieldensis, L. a. nivalis y L. a. georgianus; y L. albiventer con subespecies L. a. melanogenis y L. a. purpurascens. También se ha sugerido que se distingan tres especies: L. atriceps, incluida la subespecies L. a. albiventer; L. georgianus, con las subespecies L. g. bransfieldensis y L. g. nivalis; y L. melanogenis con las subespecies L. m. purpurascens y posiblemente L. m. verrucosus, actualmente reconocida como especie diferenciada, Leucocarbo verrucosus."
-     },
-     {
-      "titulo": "Descripción",
-      "texto": "Mide entre 70 y 78 cm de longitud y pesa entre 1,8 y 3,5 kg. Los machos son más grandes que las hembras. Está dotado de brillantes plumas negras que cubren la mayor parte de su cuerpo, con el cuello y el vientre blancos. Posee alrededor de sus ojos, piel de un tono azul distintivo; presenta una perilla nasal de color amarillo anaranjado. Las patas son rosadas. Durante la temporada reproductiva presenta un penacho eréctil negro del que carece en época no reproductiva, cuando tiene un área opaca la cara."
-     },
-     {
-      "titulo": "Alimentación",
-      "texto": "Se alimenta de pequeños peces bentónicos, crustáceos, poliquetos, gasterópodos y pulpos. Prefieren los peces, especialmente Engraulis anchoita, mientras que, L. nivalis se alimenta principalmente de peces y poliquetos. La profundidad media de buceo para las poblaciones de América del Sur es de cerca de 25 m, mientras que para L. nivalis es de 5 m a 60 m. La mayoría de la alimentación se lleva a cabo en las regiones costeras, pero en América del Sur viaja a cierta distancia de la orilla para pescar."
-     },
-     {
-      "titulo": "Reproducción",
-      "texto": "Es una especie monógama. Anida en colonias, a veces compartidas con otras especies aves marinas. La hembra pone hasta 5 huevos (por lo general 2 o 3), entre un nido de algas y pasto, pegados con barro y excrementos. Los huevos eclosionan en unas cinco semanas, tras ser incubados por ambos padres."
-     },
-     {
-      "titulo": "Taxonomía",
-      "texto": "Esta especie ha sido clasificada por algunos expertos dentro del género Phalacrocorax, pero, de acuerdo con los análisis de ADN, ha sido incluida dentro del género Leucocarbo."
-     }
-    ]
-   },
-   "faltantes": [
-    "wikipedia: el artículo usa otro nombre científico (Leucocarbo atriceps); Wikipedia redirige «Leucocarbo albiventer» ahí. Revisar que sea la misma especie"
-   ]
-  },
-  {
    "id": "leucocarbo-atriceps",
    "wikipedia": {
     "titulo": "Leucocarbo atriceps",
@@ -7502,37 +7138,6 @@
      {
       "titulo": "Estado de conservación",
       "texto": "Actualmente, la especie figura como de menor preocupación, pero se han informado reducciones de población. En algunas provincias de Chile, los carpinteros negros están considerados en peligro de extinción dado que ha habido algunas pérdidas de bosques que afectan a esta especie. Tanto en Chile como en Argentina la especie está protegida de la caza."
-     }
-    ]
-   },
-   "faltantes": []
-  },
-  {
-   "id": "colaptes-melanochloros",
-   "wikipedia": {
-    "titulo": "Colaptes melanochloros",
-    "url": "https://es.wikipedia.org/wiki/Colaptes_melanochloros",
-    "revision": 170181311,
-    "url_revision": "https://es.wikipedia.org/w/index.php?oldid=170181311",
-    "historial": "https://es.wikipedia.org/w/index.php?title=Colaptes_melanochloros&action=history",
-    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
-    "licencia": "CC BY-SA 4.0",
-    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
-    "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "El pájaro carpintero real (Colaptes melanochloros) es una especie de ave Piciformes de la familia Picidae. El nombre científico melanochloros deriva del griego melanos, que significa \"negro\", y chloros, que significa \"verde pálido\", los colores principales de esta ave. El pájaro carpintero de pecho dorado a veces se incluye aquí como el grupo de subespecies del sur de esta especie y a veces se considera una especie separada, C. melanolaimus.",
-    "secciones": [
-     {
-      "titulo": "Características físicas y plumaje",
-      "texto": "Representan un alto grado de especialización en su locomoción trepadora y en la capacidad que poseen de perforar con el pico los troncos de árboles para extraer larvas e insectos que son su sustento.\n\nSus patas son grandes con largos dedos, dos de ellos dirigidos hacia adelante y los otros dos hacia atrás. Las uñas constituyen verdaderos ganchos que le permiten casi clavarse en los troncos verticales.\n\nLa cola tiene las timoneras rígidas, fuertes y puntiagudas que le sirven de fuerte apoyo para golpear con el pico los troncos, a modo de martillo. Para esta función poseen fuertes músculos especiales en el cuello y en la cabeza.\n\nLa lengua es muy larga y retráctil. Puede sacarla a considerable distancia de la boca ya que tiene por detrás una gran porción envuelta en el cráneo.\n\nEl pico es fuerte y cónico, terminado en punta como de cincel o de tijera. Para beber agua, llenan de esa sustancia su pico y luego mueven la cabeza hacia atrás con el fin de que el agua pase por su garganta.\n\nSu plumaje es duro, poco abundante y rígido. A esta especie se la suele llamar también carpintero de nuca roja debido a la mancha carmín que tienen machos y hembras."
-     },
-     {
-      "titulo": "Hábitat",
-      "texto": "Esta especie habita en el centro y centro-sur de América del Sur, en Argentina, Bolivia, Brasil, Paraguay, Ecuador, Colombia y Uruguay.\n\nEn la Argentina, mora en las provincias del norte, el litoral y en algunas partes de las provincias de Neuquén y Río Negro. Su hábitat natural son los bosques secos subtropicales o tropicales y los bosques húmedos subtropicales o tropicales de tierras bajas, aunque también está adaptado para vivir en parques urbanos. Se avistaron ejemplares hasta en Puerto Rosales, al sur de la provincia de Buenos Aires.\n\nSe alimenta principalmente de insectos, larvas, hormigas, etc."
-     },
-     {
-      "titulo": "Nidos y pichones",
-      "texto": "Anidan en árboles que ellos mismos perforan con ese fin. Sus huevos son blancos y muy frágiles, y los pichones nacen ciegos y desplumados."
      }
     ]
    },
@@ -8748,43 +8353,6 @@
    "faltantes": []
   },
   {
-   "id": "aratinga-erythrogenys",
-   "wikipedia": {
-    "titulo": "Psittacara erythrogenys",
-    "url": "https://es.wikipedia.org/wiki/Psittacara_erythrogenys",
-    "revision": 175444310,
-    "url_revision": "https://es.wikipedia.org/w/index.php?oldid=175444310",
-    "historial": "https://es.wikipedia.org/w/index.php?title=Psittacara_erythrogenys&action=history",
-    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
-    "licencia": "CC BY-SA 4.0",
-    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
-    "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "El loro máscara roja o aratinga de Guayaquil (Psittacara erythrogenys) es una especie de ave psitaciforme de la familia Psittacidae nativa del oeste de Ecuador y el noroeste de Perú. Ha sido el décimo loro neotropical en la cantidad de importaciones a Estados Unidos con más de 26 000 individuos entre 1981-1985, y se ha asilvestrado en California.\n\nLlamado así por Guayaquil, la capital de la provincia de Guayas en Ecuador, el loro todavía actuaba allí por miles en la década de 1970. Debido al comercio de mascotas y la pérdida de hábitat, la población de loros ha disminuido drásticamente. No se ha observado una bandada de más de 200 aves desde 1987.",
-    "secciones": [
-     {
-      "titulo": "Descripción",
-      "texto": "Los loros de cabeza roja miden en promedio unos 33 cm de largo, de los cuales la mitad es la cola. Son de color verde brillante con una cabeza mayormente roja en la que el anillo ocular pálido alargado es conspicuo; la nuca es verde. Además, las coberteras inferiores de las alas menores y medianas son rojas, y hay algo de rojo en el cuello, los muslos y el borde delantero de las alas. Los juveniles tienen plumaje verde, hasta que sus primeras plumas rojas aparecen alrededor de los cuatro meses de edad. Su llamada es bisílaba, áspera y fuerte.\n\nEn sus primeros meses la cría no presenta la coloración rojiza en la cabeza, sino al cumplir el primer año de edad. Tiene patas de disposición zigodáctila (dos dedos hacia adelante y dos hacia atrás), permitiéndoles trepar y sujetarse con seguridad. Caminan torpemente en el suelo, pero son trepadores excelentes, empleando su pico a modo de garfio para desplazarse entre las ramas."
-     },
-     {
-      "titulo": "Distribución y hábitat",
-      "texto": "El loro de cabeza roja es un ave endémica del Golfo de Guayaquil, que comprende la costa sudoeste de Ecuador y norte de Perú, donde viven principalmente en la selva y el bosque caducifolio. También pueden prosperar tanto en regiones semiáridas como en regiones suburbanas. Si bien pueden vivir hasta a 2500 m s. n. m., generalmente se encuentran por debajo de la marca de 1500 m. Su amplia distribución y popularidad como mascotas contribuye a su exitosa introducción en otras áreas luego de su liberación, especialmente en las áreas del sur y oeste de los Estados Unidos como aves salvajes exóticas. Tienen rangos y áreas de distribución restringidos, y únicamente se encuentran en donde existen remanentes de Bosque Seco en las provincias de Manabí, Guayas, El Oro y Loja en Ecuador; y Tumbes, Piura y Lambayeque en el Perú. También habitan la ciudad capital peruana de Lima y en el norte de Chile (Valle de Azapa).\n\nPoblaciones silvestres:\n\nSe introdujeron loros de cabeza roja que fueron liberados como mascotas en España. Constituyen la mayor parte de la población salvaje en San Francisco, lo cual está documentado en la película The Wild Parrots of Telegraph Hill de Judy Irving, basada en el libro del mismo nombre de Mark Bittner. También se ven en parte de Hawái. Se han observado poblaciones reproductoras de loros salvajes en California en San Francisco, San Diego, Los Ángeles, el valle de San Gabriel, Sunnyvale, el condado de Orange, Palo Alto y Long Beach. Las aves han sido observadas alimentándose de frutos y flores y anidando en palmeras."
-     },
-     {
-      "titulo": "Comportamiento",
-      "texto": "En invierno se agrupan en bandadas numerosas, entre 20 y 40, para recorrer el campo, moviéndose por distintos lugares según la época de floración y fructificación de los árboles de la Región de Tumbes (norte del Perú). La función que cumplen dentro del bosque es la de diseminar las semillas de los frutos que comen, llevándolas hacia otros lugares; es decir, son un “medio de transporte” natural de semillas de las diferentes especies de plantas, con lo que aseguran su propagación a través del bosque.\n\nAlimentación:\n\nEn cuanto a su dieta, se alimenta principalmente de granos y semillas, que pueden romper con facilidad gracias a su gran lengua gruesa y musculosa. También les gustan las frutas y verduras, como las naranjas, mangos, brócoli o maíz.\n\nCuando fueron introducidos en España y Estados Unidos, entre otros países, complementaron su dieta con frutos de palmeras, Celtis australis, etc.\n\nReproducción:\n\nLa temporada reproductiva de esta especie inicia entre marzo y abril, y al igual que muchos otros loros, anida en huecos de árboles y sólo tiene una pareja durante toda su vida (son monógamos). La hembra pone de 2 a 4 huevos, los cuales incubará durante 24 días. Las crías empluman después de 50 días con plumaje verde."
-     },
-     {
-      "titulo": "Amenazas",
-      "texto": "Actualmente, los loros cabeza roja están catalogados como especie casi amenazada, siendo sus principales amenazas el comercio ilegal como mascotas, donde los pichones son capturados en sus propios nidos y traficados junto con los loros adultos. También la deforestación de los bosques para el establecimiento de cultivos agrícolas o inmuebles han hecho que la población de esta especie decrezca rápidamente."
-     }
-    ]
-   },
-   "faltantes": [
-    "wikipedia: el artículo usa otro nombre científico (Psittacara erythrogenys); Wikipedia redirige «Aratinga erythrogenys» ahí. Revisar que sea la misma especie"
-   ]
-  },
-  {
    "id": "cyanoliseus-patagonus",
    "wikipedia": {
     "titulo": "Cyanoliseus patagonus",
@@ -8931,45 +8499,6 @@
      {
       "titulo": "Subespecies",
       "texto": "Tiene descritas cuatro subespecies:\n\nMyiopsitta monachus monachus; sudeste de Brasil, Uruguay y noreste de Argentina. 30 cm de longitud y de 14,5 a 16 cm de envergadura. Subespecie nominal.\n\nMyiopsitta monachus calita; desde el sur de Bolivia al oeste de Argentina, de Salta al oeste de Córdoba, Mendoza y La Pampa. 27 cm de longitud y de 13,5 a 14,5 cm de envergadura. De menor tamaño que la nominal, con el pico proporcionalmente más pequeño. No tiene nada de azul en la cabeza, pero sí tiene ligeramente azulado el vientre.\n\nMyiopsitta monachus cotorra; sur de Bolivia, Paraguay, norte de Argentina y sur de Brasil. 27 cm de longitud y de 13 a 14,5 cm de envergadura. De menor tamaño, semejante a la M. m. calita, pero con la coloración verde más brillante, y con el vientre menos amarillento que la M. m. luchsi.\n\nMyiopsitta monachus luchsi; valles intramontanos xéricos en Bolivia central (conocida como cotorra o lorita boliviana); es una población aislada, con una pequeña cantidad de individuos y un estatus reservado. 30 cm de longitud y de 14,5 a 16,5 cm de envergadura. Tiene el pico más estrecho, la coloración gris en un tono pálido, sin rayado en la parte superior del pecho y con el vientre de color amarillo. Las remeras primarias y la cara interior de las timoneras son completamente azules."
-     }
-    ]
-   },
-   "faltantes": []
-  },
-  {
-   "id": "nymphicus-hollandicus",
-   "wikipedia": {
-    "titulo": "Nymphicus hollandicus",
-    "url": "https://es.wikipedia.org/wiki/Nymphicus_hollandicus",
-    "revision": 175016000,
-    "url_revision": "https://es.wikipedia.org/w/index.php?oldid=175016000",
-    "historial": "https://es.wikipedia.org/w/index.php?title=Nymphicus_hollandicus&action=history",
-    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
-    "licencia": "CC BY-SA 4.0",
-    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
-    "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "La cacatúa ninfa, cocotilla o simplemente, ninfa (Nymphicus hollandicus) es una especie de ave psitaciforme de la familia de las cacatúas y única especie del género Nymphicus. Es una especie endémica de Australia y una de las aves usadas como mascota más comunes, ocupando el segundo lugar en popularidad después del periquito australiano, además de ser la especie de cacatúa más pequeña del mundo.\n\nLa cacatúa ninfa es la única especie del género Nymphicus. Anteriormente se la había emparentado con los loros encrestados o considerado como una cacatúa de pequeño tamaño. Sin embargo, estudios recientes de biología molecular la han asignado como subfamilia específica: Nymphicinae.",
-    "secciones": [
-     {
-      "titulo": "Taxonomía y etimología",
-      "texto": "Descrita originalmente por el escritor y naturalista escocés Robert Kerr en 1793 como Psittacus hollandicus, la cacatúa ninfa fue trasladada a su propio género, Nymphicus, por Wagler en 1832. El epíteto específico hollandicus se refiere a Nueva Holanda, un nombre histórico para Australia."
-     },
-     {
-      "titulo": "Descripción",
-      "texto": "Mide entre 30 y 33 cm. Se caracteriza por tener una cresta eréctil y además, en contraste con la mayoría de las cacatúas, poseen unas plumas largas en la cola que pueden llegar a representar la mitad del tamaño total del ave. Su plumaje es, generalmente gris (a excepción de la variedad blanca, no confundir con la albina), con una mancha naranja en cada mejilla. Estos rasgos de plumaje difieren en sus distintas variedades (ninfa blanca, perlada, gris, etc.).\n\nDimorfismo sexual:\n\nLa hembra adulta se distingue del macho por tener unas filas de puntos amarillos bajo las alas, además de un barrado amarillo en las plumas de la cola. Los machos jóvenes también poseen estas barras detrás de la cola, pero las pierden cuando comienzan a mudar."
-     },
-     {
-      "titulo": "Distribución y hábitat",
-      "texto": "Las cacatúas ninfas son nativas de Australia, donde se encuentran principalmente en países áridos o semiáridos, pero siempre cerca del agua. En gran parte nómada, la especie se trasladará a donde haya comida y agua disponibles. Por lo general, se les ve en parejas o en pequeñas bandadas. A veces, cientos se congregan alrededor de un solo cuerpo de agua. Las ninfas salvajes normalmente comen semillas, particularmente acacia, trigo, girasol y sorgo. Para consternación de muchos granjeros, a menudo comen cultivos. Se pueden observar cacatúas en los alrededores del oeste de Nueva Gales del Sur, Queensland, Alice Springs y la esquina noroeste de Australia Occidental. Son una especie rara en Tasmania."
-     },
-     {
-      "titulo": "Reproducción",
-      "texto": "Las condiciones del clima juegan un papel bastante fundamental en el tiempo en que la cacatúa ninfa se reproduce, principalmente en aquellos días en que son lluviosos, por ejemplo, el tiempo de reproducción de este tipo de animales exóticos que se encuentran en el lado sur del continente australiano se da en los meses entre agosto y diciembre.\n\nPor otra parte, la cría de la cacatúa se da en el lado norte una vez están finalizando las lluvias, en los meses comprendidos entre abril y junio.\n\nTambién se conoce que aquellas que se encuentran en la parte central del continente se reproducen el cualquiera de los doce meses del año, después de haber culminado en el periodo de lluvias.\n\nLas ninfas resguardan sus nidos en los huecos de los árboles, normalmente en árboles de eucalipto que se encuentran a pocas distancia de un sitio donde puedan conseguir agua. Las hembras ponen entre 4 a 6 huevos, una cantidad que en ocasiones pueden superar. La incubación de estos huevos tiene un tiempo aproximado entre 20 y 25 días. Las crías luego de unas tres o cuatro semanas de haber nacido dejan el nido."
-     },
-     {
-      "titulo": "Avicultura",
-      "texto": "En todo el mundo existen actualmente veintidós mutaciones de color de cacatúa ninfa establecidas en avicultura, de las cuales ocho son exclusivas de Australia. Las mutaciones en cautiverio han surgido en varios colores, algunos muy diferentes a los observados en la naturaleza. Las cacatúas salvajes son grises con diferencias visibles entre machos y hembras. Las ninfas grises machos suelen tener la cabeza amarilla, mientras que la hembra tiene la cabeza gris. Los juveniles tienden a parecerse a las hembras con picos más rosados. La mutación de varios colores apareció por primera vez en California en 1949. Esta mutación es una mancha de color en un ave de color sólido. Por ejemplo, esto puede aparecer como una mancha gris en una cacatúa amarilla.\n\nLa coloración lutina se vio por primera vez en 1958. Estas aves carecen del gris de sus contrapartes salvajes y son de color blanco a amarillo pálido. Este es un color popular; Debido a la endogamia, estas cacatúas suelen tener una pequeña calva detrás de la cresta. La mutación canela, vista por primera vez en la década de 1950, es muy similar en apariencia a la gris; sin embargo, estas aves tienen una coloración más cálida y marrón. La perlada se vio por primera vez en 1967. Esto se ve como una pluma de un color con un borde de diferente color, como plumas grises con puntas amarillas. Este patrón distintivo está en las alas o la espalda de un pájaro. La mutación del color albino es la falta de pigmento. Estas aves son blancas con ojos rojos. Las cacatúas en barbecho aparecieron por primera vez en algún momento de la década de 1970. Esta mutación se muestra como un pájaro de color canela con secciones amarillas. Otras mutaciones incluyen esmeralda/oliva, plata dominante y recesiva, y mutaciones exclusivas de Australia: barbecho australiano, desteñido (plata de la costa oeste), plata diluida/pastel (plata de la costa este), lentejuela plateada (diluida con bordes), platino, teñida (oliva australiana) y peltre. Otras mutaciones, como las mutaciones que alteran la cara, incluyen la cara blanca, la cara pastel, la mejilla amarilla dominante, la mejilla amarilla ligada al sexo, la mejilla dorada, la cara crema y la mejilla amarilla australiana.\n\nLas mutaciones de color de las cacatúas pueden volverse aún más complejas ya que un ave puede tener múltiples mutaciones de color. Por ejemplo, una cacatúa ninfa lutina amarilla puede tener perlas: manchas blancas en la espalda y las alas. Esta es una doble mutación. Un ejemplo de una mutación cuádruple sería la cacatúa canela con color amarillo en la cara con marcas perladas y de varios colores."
      }
     ]
    },
@@ -9428,49 +8957,6 @@
      {
       "titulo": "Hábitat",
       "texto": "Se encuentra en lagunas o lagos con vegetación palustre, y se alimenta en playas de barro. Normalmente en grupos."
-     }
-    ]
-   },
-   "faltantes": []
-  },
-  {
-   "id": "himantopus-mexicanus",
-   "wikipedia": {
-    "titulo": "Himantopus mexicanus",
-    "url": "https://es.wikipedia.org/wiki/Himantopus_mexicanus",
-    "revision": 170944584,
-    "url_revision": "https://es.wikipedia.org/w/index.php?oldid=170944584",
-    "historial": "https://es.wikipedia.org/w/index.php?title=Himantopus_mexicanus&action=history",
-    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
-    "licencia": "CC BY-SA 4.0",
-    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
-    "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "La cigüeñuela de cuello negro (Himantopus mexicanus) es una especie de ave Charadriiforme de la familia Recurvirostridae propia de América.",
-    "secciones": [
-     {
-      "titulo": "Nombres comunes",
-      "texto": "Esta ave es llamada comúnmente \"perrito\" en Chile, debido a su característico sonido, semejante al de un perro pequeño. En Argentina y Uruguay es conocido como \"tero real\", por su aparente semejanza a los teros o queltehues. También es conocido como \"cigüeñuela\" o \"viuda patilarga\" en Bolivia, \"pernilongo\" en Brasil y como \"changame\" en Ecuador"
-     },
-     {
-      "titulo": "Distribución",
-      "texto": "Habita desde el sur de Estados Unidos, el norte de la península de Baja California, el Golfo de México, América Central y el Caribe, hasta el noroeste de Brasil, el sudoeste del Perú, el este de Ecuador y las Islas Galápagos, además de las costas del centro-norte al centro-sur de Chile."
-     },
-     {
-      "titulo": "Características",
-      "texto": "Es una característica ave limícola, elegante, color del plumaje blanco y negro, con las patas muy largas y rojas, una postura erguida y el pico bien proporcionado. En vuelo, deja ver sus alas largas y puntiagudas, que son negras por ambos lados."
-     },
-     {
-      "titulo": "Hábitat y alimentación",
-      "texto": "Está adaptada para vadear por el agua, mientras picotea la superficie, mueve el pico de lado a lado o sondea el barro en busca de comida. La dieta consiste en insectos acuáticos y otros pequeños invertebrados. Suele formar grupos, que a veces se reúnen con bandadas mixtas de otras especies de aves limícolas. Al necesitar aguas someras, dulces o saladas, suele hallarse en los márgenes del agua y en marismas. En Chile, por ejemplo, es común en humedales y desembocaduras. Estos hábitats se secan enseguida, y con frecuencia son sólo temporalmente adecuados para anidar por lo que a veces se desplaza de forma nómada, buscando nuevos lugares."
-     },
-     {
-      "titulo": "Reproducción",
-      "texto": "Su temporada de reproducción en las regiones tropicales normalmente empieza después de las épocas de lluvias. En Colombia se han registrado individuos en condición reproductiva en el mes de enero. Anida solitariamente y en ocasiones forma colonias de hasta 100 parejas. Anida en el suelo entre pastos y juncos y en ocasiones construye un nido flotante con plantas acuáticas. Pone de 3 a 6 huevos pero generalmente 4 los cuales incuban ambos miembros de la pareja durante 22 a 26 días. Las dimensiones promedio de los huevos son, largo: 5 cm y ancho 3 cm, en la porción más ancha (polo obtuso). Los huevos son altamente camuflados, generalmente de color ante oliváceo, densamente salpicados de manchas negras. Las crías adquieren todo su plumaje para volar del día 28 a 32 después de la eclosión."
-     },
-     {
-      "titulo": "Subespecies",
-      "texto": "Se conocen dos subespecies de Himantopus mexicanus:\n\nHimantopus mexicanus knudseni Stejneger, 1887\n\nHimantopus mexicanus mexicanus (Statius Muller, 1776)"
      }
     ]
    },
@@ -10306,37 +9792,6 @@
    "faltantes": []
   },
   {
-   "id": "gallinago-gallinago",
-   "wikipedia": {
-    "titulo": "Gallinago gallinago",
-    "url": "https://es.wikipedia.org/wiki/Gallinago_gallinago",
-    "revision": 171584781,
-    "url_revision": "https://es.wikipedia.org/w/index.php?oldid=171584781",
-    "historial": "https://es.wikipedia.org/w/index.php?title=Gallinago_gallinago&action=history",
-    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
-    "licencia": "CC BY-SA 4.0",
-    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
-    "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "La agachadiza común (Gallinago gallinago) es una especie de ave Charadriiforme de la familia Scolopacidae ampliamente distribuida en Eurasia, África y América.",
-    "secciones": [
-     {
-      "titulo": "Descripción",
-      "texto": "Su pico recto es el más largo, en proporción al cuerpo, de todas las limícolas. Su extremo es flexible, permitiéndole sondear el barro blando, y percibir y alimentarse de gusanos, pequeños moluscos y otros animales.\n\nLos ojos están en la parte alta a ambos lados de la cabeza, lo que le permite estar alerta mientras descansa o se alimenta."
-     },
-     {
-      "titulo": "Historia natural",
-      "texto": "Reposa entre la vegetación baja o hierba de los marjales, camuflada por su plumaje a rayas, elevándose en un vuelo en zig-zag cuando se alarma.\n\nLos polluelos recién nacidos tienen los picos cortos, y los padres deben alimentarlos.\n\nEjecuta un vuelo de exhibición en \"montaña rusa\", durante el cual las rectrices externas producen un sonido parecido a un balido cuando se lanza en picado."
-     },
-     {
-      "titulo": "Subespecies",
-      "texto": "Se conocen dos subespecies de agachadiza común:\n\nGallinago gallinago faeroeensis (Brehm, C.L., 1831)\n\nGallinago gallinago gallinago (Linnaeus, 1758)"
-     }
-    ]
-   },
-   "faltantes": []
-  },
-  {
    "id": "gallinago-magellanica",
    "wikipedia": {
     "titulo": "Gallinago magellanica",
@@ -10366,41 +9821,6 @@
      {
       "titulo": "Costumbres",
       "texto": "Se alimenta de una amplia variedad de invertebrados, insectos, larvas y lombrices, a los que captura gracias a su largo pico. Complementa la dieta con material vegetal.\n\nEn la época de apareamiento, el macho marca un territorio y llama la atención de las hembras ejecutando un vuelo alto en círculos en el que emite con sus alas un sonido característico.\n\nEl nido es una simple depresión bien escondida en el suelo, entre la vegetación. A partir de agosto ovipone allí de 2 o 3 huevos, los que son incubados por ambos progenitores durante 19 días. Los pichones apenas nacen abandonan el nido en busca de comida, pero bajo el atento cuidado de sus padres."
-     }
-    ]
-   },
-   "faltantes": []
-  },
-  {
-   "id": "gallinago-paraguaiae",
-   "wikipedia": {
-    "titulo": "Gallinago paraguaiae",
-    "url": "https://es.wikipedia.org/wiki/Gallinago_paraguaiae",
-    "revision": 169969842,
-    "url_revision": "https://es.wikipedia.org/w/index.php?oldid=169969842",
-    "historial": "https://es.wikipedia.org/w/index.php?title=Gallinago_paraguaiae&action=history",
-    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
-    "licencia": "CC BY-SA 4.0",
-    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
-    "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "La agachadiza suramericana, becasina de bañado, becasina común o aguatero (Gallinago paraguaiae) es una especie de ave caradriforme de la familia Scolopacidae que vive en América del Sur. Su posición taxonómica es complicada, a veces es tratado como una subespecie de Gallinago gallinago, o dividido en dos especies, donde la población andina es denominada becasina de la puna (Gallinago andina).",
-    "secciones": [
-     {
-      "titulo": "Distribución y Hábitat",
-      "texto": "Esta pequeña limícola se reproduce en la mayor parte de Sudamérica lejos de la costa del Océano Pacífico y este de Brasil, y también en las Islas Malvinas, Trinidad y posiblemente Tobago. La denominada raza de tierras bajas G. p. paraguaiae es residente, pero la población del sur G. p. magellanica migra hacia el norte en invierno, abandonando Tierra del Fuego, y la andina, G. p. andina, se desplaza hacia terrenos más bajos. Vive entre los 300 y 1.300 m de altitud. Habita pastizales inundables o cerca de cuerpos de agua."
-     },
-     {
-      "titulo": "Descripción",
-      "texto": "Mide entre 27 y 29 cm de longitud y pesa 110 a 115 g. Las patas son cortas, de color gris verdoso. El pico es de color amarillo verdoso, largo y recto, de 64 a 78 mm de largo. El plumaje del dorso es negruzco con motas amarillentas y una V blancuzca. Presenta una franja negruzca a lo largo del píleo y otra a lo largo de los ojos y líneas blancuzcas por encima y por debajo de ellos. Las mejillas tienen matices de color ante a anaranjado o rufo. Las alas son marrón oscuro con manchas y vermiculado castaño amarillento y blanco; las coberteras y supracaudales con tienen barras negras y castaño amarillento. El pecho presenta tonos de colores castaño a ante. La garganta y el vientre son blancos. La cola es negra con faja color canela. En la zona central de Chile, se la denomina \"Porotera\", debido al sonido que emite, sobre todo al atardecer, acompañado de un vuelo ascendente y descendente, alternativo."
-     },
-     {
-      "titulo": "Alimentación",
-      "texto": "Se alimenta de insectos y lombrices y también de material vegetal."
-     },
-     {
-      "titulo": "Reproducción",
-      "texto": "En la época de apareamiento, el macho llama la atención de la hembra ejecutando un vuelo alto en círculos y luego lanzándose al agua para tocarla a ras de manera que produce un sonido característico.\n\nLa temporada reproductiva es muy variable, encontrándose nidos activos desde el invierno hasta mitad del verano en Argentina. El nido es una taza de pastos dentro de depresión en el suelo, bien escondido. Los nidos suelen ubicarse cerca de cuerpos de agua permanentes o temporales. La hembra pone de dos a tres huevos amarillentos con manchas pardas oscuras, que son incubados por ambos progenitores durante 19 días. Los pichones abandonan el nido inmediatamente después de nacer.\n\nEl éxito rerproductivo parece ser bajo, siendo presas de muchos depredadores terrestres y susceptibles a inundarse luego de fuertes lluvias."
      }
     ]
    },
@@ -10568,13 +9988,6 @@
     ]
    },
    "faltantes": []
-  },
-  {
-   "id": "numenius-hudsonicus",
-   "wikipedia": null,
-   "faltantes": [
-    "wikipedia: no hay artículo en Wikipedia en español (ni enlazado en Wikidata ni con su nombre científico)"
-   ]
   },
   {
    "id": "numenius-phaeopus",
@@ -10974,46 +10387,6 @@
    "faltantes": []
   },
   {
-   "id": "eudyptes-robustus",
-   "wikipedia": {
-    "titulo": "Eudyptes robustus",
-    "url": "https://es.wikipedia.org/wiki/Eudyptes_robustus",
-    "revision": 167676490,
-    "url_revision": "https://es.wikipedia.org/w/index.php?oldid=167676490",
-    "historial": "https://es.wikipedia.org/w/index.php?title=Eudyptes_robustus&action=history",
-    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
-    "licencia": "CC BY-SA 4.0",
-    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
-    "fecha": "2026-12-15",
-    "modificado": true,
-    "resumen": "El pingüino de Snares (Eudyptes robustus) es una especie de ave sphenisciforme de la familia Spheniscidae nativa de Nueva Zelanda y la Antártida. La especie cría en las islas Snares, un grupo de islas al sur de las costas de la isla Sur. Es un pequeño pingüino con penachos amarillos, con una talla de entre 50–70 cm y un peso de 2,5–4 kg. Sus partes superiores son de color negro azulado y las inferiores blancas. Tiene unas marcadas listas superciliares amarillas que se prolongan en penachos a modo de plumeros. Tiene una zona de piel desnuda de color rosa en la base de su pico pardo rojizo.\n\nEste pingüino anida en colonias que van de pequeñas (10 nidos) a grandes (1200 nidos) situadas bajo la cubierta del bosque o en lugares abiertos. El pingüino de las Snares se alimenta principalmente de kril, complementando su dieta con pequeños peces y calamares. La especie se cataloga actualmente como vulnerable por la UICN debido a que su área de reproducción se limita a un reducido grupo de islas. La población actual se estima en unas 25.000 parejas reproductoras.",
-    "secciones": [
-     {
-      "titulo": "Taxonomía",
-      "texto": "El pingüino de las Snares fue recolectado por primera vez en 1874 Frederick Wollaston Hutton y nombrado como atrata. Sin embargo Hutton perdió en el mar este espécimen mientras lo dibujaba con la ayuda de Emile Campbell-Browne, antes de que se realizara la identificación científica. Una descripción escrita por Hutton, con una ilustración de Keulemans, en la obra “A History of the Birds of New Zealand” de Buller indica que era el mismo pingüino descrito por Hutton. Sin embargo se produjo un debate sobre la clasificación de este pingüino debido a ligeras diferencias anatómicas entre los pingüinos de las Snares y la descripción e ilustración iniciales, y Oliver propuso con éxito que se clasificara como robustus en lugar de atratus."
-     },
-     {
-      "titulo": "Descripción",
-      "texto": "El pingüino de las Snares con frecuencia se compara con el pingüino de Fiordland (Eudyptes pachyrhynchus), que es miembro de su mismo género (Eudyptes). El pingüino de las Snares se distingue del de Fiordland porque este último no tiene piel desnuda en la base de su pico. Los pingüinos de las Snares tiene una coloración similar a otras especies de pingüinos, tiene la cabeza, espalda y aletas negras y el vientre blanco. Tiene listas superciliares amarillas que empiezan en la base del pico y se prolongan hasta unos penachos dirigidos hacia la parte posterior de la cabeza. Tiene un pico robusto de color pardo rojizo, bordeado por una pequeña zona de piel de color rosa claro sin plumas. Sus ojos suelen ser de color marrón rojizo intenso, aunque puede haber cierta variación individual. El patrón de color bajo las alas difiere entre individuos, por lo que no es una buena característica para la identificación de la especie.\n\nEste pingüino puede emitir una gran variedad de sonidos, que son difíciles de describir verbalmente pero que varían desde los siseos y gritos explosivos cuando se sienten amenazados a rebuznos y trompeteos que pueden escucharse a grandes distancias en el mar."
-     },
-     {
-      "titulo": "Distribución y hábitat",
-      "texto": "El pingüino de las Snares debe su nombre al lugar donde cría, las islas Snares, que son un pequeño grupo de islas costeras al sur de la isla Sur de Nueva Zelanda. Aunque se sabe poco de su área de distribución y desplazamientos fuera de la estación de cría se cree que no migran demasiado lejos en invierno. Ocasionalmente aparecen en las costas de Tasmania, sur de Australia, la Antártida, las islas Chatham, isla Stewart, y las islas principales de Nueva Zelanda. There are approximately 25,000 living pairs of Snares Penguins.\n\nLos pingüinos de las Snares anidan en densas colonias bajo la cobertura de los árboles de los bosques de Olearia o sobre las rocas costeras. Para construir su nido los pingüinos cavan en el suelo un hoyo poco profundo y recubren su interior con hierba, hojas, ramitas, turba o piedrecitas. Suelen añadir un borde de barro que lo hace sobresalir del nivel del suelo. La vegetación del lugar de anidamiento suele morir debido a la actividad de la densa colonia, y entonces suelen desplazarse a un nuevo lugar de anidamiento."
-     },
-     {
-      "titulo": "Comportamiento",
-      "texto": "Dieta:\n\nLa dieta del pingüino de las Snares se compone principalmente de kril de la especie Nyctiphanes australis, pequeños peces, y cefalópodos. Un estudió descubrió que aproximadamente el 60% de la masa contenida en el estómago de los pingüinos de las Snares consistía en kril, el 30% era pescado y alrededor del 10% eran cefalópodos. Los investigadores concluyeron que la cantidad de otolito de peces y picos de cefalópodos encontrados indicaban la importancia de este tipo de presas para los adultos cuando están en el mar. Otro estudio registró porcentajes en su dieta del 55 de kril, 24 de peces y 21 de cefalópodos, indicando que los peces y los cefalópodos suponían presas de mayor que la indicada por el de contenido estomacal.\n\nBúsqueda de alimento:\n\nLos patrones de búsqueda de alimento de los pingüinos de las Snares durante la estación de cría están bien definidos. Tras compartir la incubación de los huevos, los machos se van durante dos semanas para buscar alimento, de forma sincronizada con la explosión primaveral plancton, que es un indicador fiable de recursos alimenticios. Hasta el regreso de los machos las hembras realizan incursiones cortas en busca de alimento (de menos de una semana), regresando a tiempo para la eclosión de los pollos. Durante el periodo de custodia de los pollos la hembra es la única que les suministra comida realiando incursiones cortas en el mar. Aunque los pingüinos macho realian viajes de larga distancia para buscar alimento, alcanzado profundidades de hasta 120 m, las aves que están criando a los pollos generalmente realizan inmersiones poco profundas (entre 20-40 m) para pescar.\n\nDepredadores:\n\nLos principales depredadores de los pingüinos de las Snares son los leones marinos y las focas leopardo. Sus huevos y pollos son capturados por los págalos y los petreles.\n\nReproducción:\n\nLa estación de cría del pingüino de las Snares transcurre en el verano de Nueva Zelanda, comenzando a principios de septiembre y terminando a finales de enero. Alcanzan la madurez sexual entre los cinco y los nueve años. Para cortejar a las hembras los machos solteros se yerguen con las alas extendidas e hinchando sus pechos. Es probable que las parejas permanezcan unidas más de una estación de cría. Las parejas construyen el nido, aunque la mayor parte del trabajo lo realiza el macho. La hembre pone dos huevos, generalmente con una separación de tres a cinco días, y son incubados durante 31–37 días. El segundo huevo llega a ser hasta un 85 por ciento más grande que el primero y también eclosiona antes. El pollo más pequeño y que eclosionó más tarde es superado por sus hermanos y generalmente no sobrevive. El dimorfismo de tamaño del huevo está particularmente acentuado en los pingüinos de las Snares, y que el huevo más grande además eclosione primero incrementa la diferencia en el tamaño de los pollos. Los patrones de eclosión y los huevos dimórficos respecto al tamaño son dos de los mecanismos que pueden usar estas aves en respuesta a las condiciones ambientales y de cría. En las aves atriciales, como los pingüinos de las Snares, la variación del tamaño de los huevos y la asincronía en la eclosión son mecanismos adaptativos que permiten la reducción de la nidada. Los pingüinos de las Snares y otros miembros del género, Eudyptes se diferencian de la mayoría de las aves en las que el primer huevo es el mayor y el primero en eclosionar.\n\nLa incubación no se produce hasta que se hayan puesto los dos huevos, y generalmente incuban uno frente a otro. El huevo menor y puesto primero a menudo se coloca en la posición delantera, que se cree es la menos favorable ya que se expone a temperatura más bajas y con mayores variaciones durante la incubación. Aunque el primer huevo recibe condiciones de incubación menos favorables lo que más influye en los tiempos de eclosión es la diferencia de tamaño de los huevos. Los dos miembros de la pareja comparten la incubación de los huevos. Durante los diez primeros días se alternan. Entonces los machos se marchan cuando quedan unos 12 días para buscar alimento, mientras la madre se queda con los huevos. Cuando él vuelve los papeles se invierten. A su regreso la pareja empieza una exhibición de reverencias y emisión de trompeteos que estrecha su vínculo. Las tres primera semanas tras la eclosión el macho custodia a los pollos defendiéndoles de los depredadores, mientras la hembra busca comida, y vuelve cada día para alimentar a los polluelos. Se ha obserbado que los progenitores pueden reconocer a sus pollos y viceversa. Se ha descubierto que las llamadas entre pollos y progenitores son más importantes que las pistas de reconocimiento visual. Los pollos son alimentados cada día hasta que mudan el plumaje y pueden buscar alimento por sí mismos. Los polos tardan en desarrollarse por completo aproximadamente 11 semanas."
-     },
-     {
-      "titulo": "Conservación",
-      "texto": "Aunque los pingüinos de las Snares actualmente no están amenazados, están clasificados como especie vulnerable. Si surgiera una amenaza podría rápidamente esquilmar su población ya que sus lugares de cría se restringen a un pequeño grupo de islas. Entre las posibles amenazas se incluyen la introducción de nuevos depredadores, la sobrepesca alrededor de las islas que mermaran sus fuentes alimenticias, el calentamiento global que podría hacer que sus presas se trasladaran y la polución. El gobierno de Nueva Zelanda tiene puesta en marcha acciones para proteger sus hábitats de las islas Snares y sus zonas marinas de alimentación."
-     }
-    ],
-    "cambios": "Se quitaron 1 oraciones: lugares puntuales de nidos o colonias, o errores de hecho (ver datos/revision/textos_quitar.json)"
-   },
-   "faltantes": []
-  },
-  {
    "id": "eudyptula-minor",
    "wikipedia": {
     "titulo": "Eudyptula minor",
@@ -11341,45 +10714,6 @@
    "faltantes": []
   },
   {
-   "id": "stercorarius-skua",
-   "wikipedia": {
-    "titulo": "Stercorarius skua",
-    "url": "https://es.wikipedia.org/wiki/Stercorarius_skua",
-    "revision": 172190752,
-    "url_revision": "https://es.wikipedia.org/w/index.php?oldid=172190752",
-    "historial": "https://es.wikipedia.org/w/index.php?title=Stercorarius_skua&action=history",
-    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
-    "licencia": "CC BY-SA 4.0",
-    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
-    "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "El págalo grande o salteador mayor (Stercorarius skua o Catharacta skua) es una especie de ave Charadriiforme de la familia Stercorariidae caracterizada por su gran tamaño y agresividad. Como todos los págalos, es un ave depredadora y oportunista.\n\nEl nombre común que recibe el págalo grande en los países nórdicos («skúa») deriva del feroés skügver («mechón de plumas»).",
-    "secciones": [
-     {
-      "titulo": "Características",
-      "texto": "Es un págalo de gran tamaño. Alcanza los 58 cm de longitud, 1,4 m de envergadura y 1,7 kg de peso. Su parte superior es marrón oscura, bandeada, con un pico recio, ganchudo, de color gris oscuro. Las patas son del mismo color. En vuelo, posee bajo las alas una mancha blanquecina, cerca del álula. Dicho atributo es exhibido en las zonas de cría durante el cortejo.\n\nEn época de cría emiten un sonido similar a un ladrido profundo."
-     },
-     {
-      "titulo": "Alimentación",
-      "texto": "Captura peces, así como ejemplares jóvenes de otras especies de aves marinas. También persigue a gaviotas y otros pájaros (incluso alcatraces, considerablemente más grandes que él) y les obliga a soltar su presa o devolver su última comida. Su vuelo es normalmente lento y pesado, pero se torna rápido, hábil y tenaz cuando caza. Suelen acompañar a los barcos pesqueros que navegan por el Atlántico, aprovechando los desperdicios arrojados por la borda. También son carroñeros cuando se les presenta la oportunidad, alimentándose de los cadáveres de animales marinos muertos."
-     },
-     {
-      "titulo": "Hábitat",
-      "texto": "Pasa la mayor parte del año en alta mar, asentándose en tierra sólo para criar. Nidifica en islas remotas, promontorios y marismas costeras."
-     },
-     {
-      "titulo": "Reproducción",
-      "texto": "Durante el cortejo, las parejas descienden en círculos sobre el punto de cría y, una vez en tierra, realizan una ceremonia de saludo. El nido es un hueco sin tapizar, con dos huevos puestos en una única nidada, de mayo a junio.\n\nSu comportamiento ante aquellos que penetran en su zona de cría, inclusive seres humanos, es muy violento. En algunos casos llegan a ser peligrosos, golpeando fuertemente con su pico la cabeza del intruso."
-     },
-     {
-      "titulo": "Distribución",
-      "texto": "Cría en el norte de Escocia y otras áreas insulares aún más septentrionales (Islas Feroe e Islandia). Puede vérsele fácilmente en Europa occidental en primavera y otoño, generalmente en el mar, aunque a menudo las tempestades le conducen a tierra. En invierno emigra a regiones más templadas, llegando hasta el Atlántico meridional y Sudamérica.\n\nEn España, individuos de págalo grande son vistos con frecuencia durante las épocas invernales en los mares y costas del norte y el oeste peninsular. En el Mediterráneo es bastante más escaso y raro."
-     }
-    ]
-   },
-   "faltantes": []
-  },
-  {
    "id": "asio-flammeus",
    "wikipedia": {
     "titulo": "Asio flammeus",
@@ -11491,80 +10825,6 @@
      {
       "titulo": "Amenazas y estado de conservación",
       "texto": "No es una especie que se encuentre en peligro inminente debido a la extensión del territorio que ocupa y a que las poblaciones permanecen estables; por lo que la UICN la clasifica como preocupación menor.\n\nMuchos búhos se convierten en víctimas de las carreteras, pero esto aún no es una influencia grave en la población, ya que todavía hay muchas áreas sin carreteras en la región de la Patagonia argentina. La persecución humana, que existe a nivel local, puede causar daños más graves a las poblaciones, especialmente en las zonas turísticas. En Chile las poblaciones han aumentado debido a la introducción de conejos."
-     }
-    ]
-   },
-   "faltantes": []
-  },
-  {
-   "id": "bubo-virginianus",
-   "wikipedia": {
-    "titulo": "Bubo virginianus",
-    "url": "https://es.wikipedia.org/wiki/Bubo_virginianus",
-    "revision": 172942841,
-    "url_revision": "https://es.wikipedia.org/w/index.php?oldid=172942841",
-    "historial": "https://es.wikipedia.org/w/index.php?title=Bubo_virginianus&action=history",
-    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
-    "licencia": "CC BY-SA 4.0",
-    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
-    "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "El búho americano (Bubo virginianus), con los nombres locales en Bolivia Paraguay Brasil y Argentina derivados del guaraní: ñacurutú, yacurú y jacurutú; también conocido en inglés como búho cornudo, búho tigre o búho real americano y en guaraní conocido como ñakurutú, en Paraguay,es una especie de ave de la familia Strigidae nativa de América, extremadamente adaptable, que vive en una gran extensión de territorio y es el búho más ampliamente distribuido en el continente. Si bien es de gran tamaño, presenta gran variación (en tamaño y coloración) dentro de su rango de distribución (no consistente con la latitud). De todas las especies del género Bubo que hay en el mundo, el búho cornudo es el único que vive en América. Habita una gran variedad de hábitats, áreas abiertas asociadas a bosques y cuerpos de agua, bosques tropicales, templados, pantanosos y de coníferas, además manglares, desiertos y páramos, y asimismo vegetación secundaria y parques (este búho está asociado a paisajes fragmentados por ser tolerante a las actividades humanas). Está estrechamente relacionado con el Búho real que ocupa el mismo nicho ecológico en Eurasia. El busardo colirrojo podría considerarse su equivalente ecológico diurno pues comparte con el búho americano hábitats, presas y hábitos de anidación similares.",
-    "secciones": [
-     {
-      "titulo": "Taxonomía",
-      "texto": "El búho americano forma parte del género Bubo, que puede incluye otras especies de búho distribuidos predominantemente por Eurasia y África. Se cree que los antepasados de este búho llegaron a América a través del Puente de Beringia. Posteriormente, el Búho magallánico se separó del búho americano cuando este ya se encontraba ampliamente distribuido por América. Según el consenso general entre los científicos la división entre el búho nival y el búho americano se produjo en Eurasia y desde allí emigraron como especies separadas a América. Se ha sugerido que el búho americano y el búho real puedan ser conespecíficos, es decir, que ambos sean de la misma especie. Sin embargo, los estudios genéticos revelan que es el búho nival la especie viva más estrechamente relacionada con el búho americano. Se han encontrado restos fósiles del Pleistoceno de búhos pertenecientes al género Bubo en América del Norte pero parece ser que son especies diferentes o paleosubespecies del búho americano.\n\nEl número de subespecies es muy debatido entre los científicos. Generalmente, 12 subespecies son reconocidas:\n\nB. v. elachistus (Brewster, 1902) Búho americano de Baja California - vive en la Península de Baja California\n\nB. v. heterocnemis (Oberholser, 1904) Búho americano nororiental - desde el noreste de Canadá hasta la región de los Grandes Lagos.\n\nB. v. lagophonus (Oberholser, 1904) Búho americano de Alaska - desde Alaska hasta el noreste de Oregón, Idaho y el noroeste de Montana\n\nB. v. mayensis (Nelson, 1901) Búho americano del Yucatán - vive en la Península de Yucatán\n\nB. v. mesembrinus (Oberholser, 1904) Búho americano centroamericano - desde el sur de México hasta el oeste de Panamá\n\nB. v. nacurutu (Vieillot, 1817) Búho americano sudamericano o Ñacurutú - desde el este de Colombia hasta Las Guayanas y el norte de Brasil; y desde el sureste de Perú, Bolivia, Paraguay, Uruguay, norte de Argentina y este de Brasil\n\nB. v. nigrescens (Berlepsch, 1884) Búho americano andino - Cordillera de los Andes en Colombia, Ecuador y Perú\n\nB. v. pacificus (Cassin, 1854) Búho americano de California - costa oriental de América del Norte desde California central hasta Baja California\n\nB. v. pallescens (Stone, 1897) Búho americano del desierto - desde el suroeste de Estados Unidos hasta el sur de México\n\nB. v. saturatus (Ridgway, 1877) Búho americano del Pacífico - costa del Pacífico desde el sureste de Alaska hasta California central\n\nB. v. subarcticus (Hoy, 1852) Búho americano norteño - desde el oeste y centro de Canadá hasta el norte de Idaho\n\nB. v. virginianus (Gmelin, 1788) Búho americano oriental - desde el sureste de Canadá hasta el centro y este de Estados Unidos"
-     },
-     {
-      "titulo": "Subespecies",
-      "texto": "Búho americano de Baja California (Bubo virginianus elachistus) De color similar al pacificus pero aún más oscuro y con más barras, parecido a un saturatus miniaturizado. Es considerablemente más pequeño que pacificus;se la considera la subespecie más pequeña. Los machos tienen una longitud en el ala de 30 a 33 cm, una longitud de la cola de 17 a 20 cm y una longitud del pico de 3,3 a 3,8 cm. Vive en la misma zona todo el año y no realiza migraciones estacionales.\n\nBúho americano nororiental (Bubo virginianus heterocnemis) Se reproduce en el este de Canadá (norte de Quebec, Labrador, Terranova). Su área de reproducción parece estar delineada al sur por el Río San Lorenzo. En invierno, esta raza puede dispersarse hacia el sur a lo largo de Ontario hasta el noreste de los Estados Unidos. Esta subespecie puede ser sinónimo de saturatus, aunque su distribución se aleja bastante de esta raza al este. B. v. heterocnemis está rodeado al oeste por la subespecie bastante más pálida subarcticus y al sur por virginianus, con esta última subespecie los rangos se superponen y pueden llegar a hibridar. Es una raza bastante oscura y gris, con una multitud de barras en el plumaje. Una forma bastante oscura y gris, fuertemente barrada. Es la subespecie de mayor tamaño y los machos tienen un ala con una longitud de entre 35 y 36 cm y las hembras entre 37 y 39 cm. En ambos sexos, la cola mide 22 a 25 cm y el pico es de 3,8 a 4,8 cm.\n\nBúho americano de Alaska (Bubo virginianus lagophonus)\n\nBúho americano del Yucatán (Bubo virginianus mayensis) Residente todo el año en la misma zona, sin realizar migraciones estacionales. Es una subespecie medianamente pálida, bastante similar a pallescens tanto en tono como en marcas ventrales. B. v. Mayensis es más pequeño que todas las subespescies de Norteamérica y es solo un poco más grande que elachistus. Los machos tienen unas alas con una longitud de 29-34 cm y una cola de 18-19 cm. Las hembras, en cambio, tienen unas alas de 30-35 cm de longitud y la cola entre 19-21 cm.\n\nBúho americano centroamericano (Bubo virginianus mesembrinus)\n\nBúho americano sudamericano o Ñacurutú (Bubo virginianus nacurutu) Incluye las subespecies propuestas scotinus, elutus y deserti. Es un ave pálida de color marrón en tonos tierra. Las aves del interior semiárido de Brasil, a menudo, son más blancas contra un fondo gris oscuro en las coberteras de la cola y los penachos en forma de orejas (a veces separadas como deserti). Esta especie es menos oscura que nigrescens. Es la única subespecie donde el iris es ámbar, no amarillo. B. v. nacurutu es una raza de tamaño mediano, más pequeña que la mayoría de América del Norte, pero no tan pequeña como algunas de las especies mexicanas. La longitud del ala es de 33–35 cm en los machos y 34-37 cm en las hembras. La cola en ambos sexos puede variar de 18 a 21 cm. La característica más notable de esta especie es su gran pico, de 4,3 a 5,2 mm (1.7 a 2.0 pulgadas), que es el pico más grande en comparación con su tamaño total de entre todas las subespecies de búho americano.\n\nBúho americano andino (Bubo virginianus nigrescens) Es una subespecie oscura de color marrón grisáceo con marcadas manchas oscuras. Esta es la especie de color más oscuro, aunque compite por ello con saturatus y elachistus. Esta especie apenas tiene el matiz rojizo de otras subespecies, aunque algunos nigrescens pueden tener un disco facial de color canela. Es la subespecie más grande de Sudamérica, tiene una longitud de ala de 34–36 cm en machos y 35–38 cm en hembras. La cola en ambos sexos puede variar de 18 a 21 cm. La longitud del pico es de 4 a 5 cm, relativamente grande como sucede en nacurutu.\n\nBúho americano de California (Bubo virginianus pacificus) Plumaje bastante marrón y con vermiculaciones menos marcadas que en saturatus pero más marcadas que en pallescens. Las garras están manchadas de oscuro. El disco facial a menudo tiene manchas oscuras. Esta raza de cuerpo bastante pequeño tiene el registro de menor peso en un macho del búho americano. La longitud del ala es de 30-36 cm en los machos y 33–37 cm en las hembras. La masa corporal varía de 680 a 1,272 g en los machos y de 825 a 1,668 g en las hembras. La longitud de la cola es de 17 a 21 cm y de 20 a 23 cm en machos y hembras, respectivamente.\n\nBúho americano del desierto (Bubo virginianus pallescens) Es una subespecie de color beige oscuro con vermiculaciones en la parte inferior. Una raza pequeña, tiene una de longitud de ala ligeramente mayor que el pacificus, pero pesa menos de media. La longitud del ala es de 31–36 cm en los machos y 33–38 cm en las hembras. La masa corporal varía de 724 a 1.257 g en machos y de 801 a 1.550 g en hembras. En ambos sexos, la longitud de la cola es de 19 a 23 cm (7,5 a 9,3 pulgadas) y la longitud del pico es de 3,3 a 4,3 cm.\n\nBúho americano del Pacífico (Bubo virginianus saturatus) Una subespecie oscura y pardusca en general con la parte inferior fuertemente barrada y moteada, con una base de color marrón oscuro. Las aves del interior (para algunos científicos separadas en lagophonus) tienden a tener una base más grisácea, siendo las lechuzas costeras puramente marrones. Por lo demás, los búhos del interior y de la costa son prácticamente iguales. El disco facial puede variar entre gris, gris rojizo y rojo oscuro. Las patas suelen ser de color gris oscuro y están más fuertemente barradas que en las otras subespecies norteamericanas. Es una subespecie bastante grande en líneas generales y los búhos de Alaska probablemente superen a todas las demás subespecies en tamaño con la excepción de heterocnemis. La longitud del ala es de 33–37 cm en los machos y 33–40 cm en las hembras. La longitud de la cola es de 19 a 24 cm y de 19 a 25 cm en machos y hembras respectivamente. En ambos sexos, la longitud del pico y tarso es de 3,5 a 4,4 cm.\n\nBúho americano norteño (Bubo virginianus subarcticus) Esta es la subespecie más pálida de búho americano, con el color de fondo esencialmente blanquecino con un leve tono amarillo brillante en la parte superior; la nitidez de las vermiculaciones negras en la parte inferior es variable entre barras más definidas y otras más difusas. Esta raza muestra poca o ninguna coloración rojiza. Muestra una gran variación en su aspecto entre poblaciones siendo las de Estados Unidos de color grisáceo y bastante barrados y los de las zonas subárticas de Canadá que son de color muy pálido y apenas barrados. Las aves jóvenes muy pálidas son similares a las lechuzas nivales hembra y pueden ser identificadas erróneamente desde una distancia lejana. En el oeste de Canadá, subarcticus puede hibridar con saturatus y lo mismo sucede con heterocnemis en el este. En ambos casos, pueden producir híbridos de aspecto intermedio de tono rojizo, parecido a un virginianus pero con un contraste de colores más agudo. La longitud del ala es de 32–37 cm (12.7–14.6 in) en los machos y 33–39 cm en las hembras. La masa corporal varía de 865 a 1,460 g (1.907 a 3.219 lb) en los machos y de 1,112 a 2,046 g en las hembras. La longitud de la cola es de 20 a 22 cm y de 20 a 24 cm en machos y hembras, respectivamente. La longitud del pico es de 3,5 a 4,3 cm en ambos sexo.\n\nBúho americano oriental (Bubo virginianus virginianus) La subespecie nominal es una forma de tono medio, ni muy oscura ni muy pálida. Tiende a tener un plumaje con bastante tonalidad rojiza y abundante barrado de color pardo oscuro en contraste con el color de fondo más claro. Los dedos suelen ser de color castaño, amarillento o crema y las patas están profusamente barradas. El disco facial es, por lo general, de un color rojo o anaranjado. Esta es una subespecie moderadamente grande, con una longitud del ala de 31–37 cm en machos y 34–38 cm en las hembras. mujeres. Esta es la subespecie conocida de mayor masa corporal, aunque esto podría cambiar oyes se desconoce los pesos de la mayoría de las subespecies, llegando los machos a pesar de 985 a 1,588 g y las hembras de 1,417 a 2,503 g. La longitud de la cola es de 19 a 23 cm (7.5 a 9.3 in) y la longitud del pico de 3,5 a 5 cm. B. v. virginianus es también la subespecie con los penachos más grandes en relación con su tamaño general."
-     },
-     {
-      "titulo": "Descripción",
-      "texto": "El búho americano es el búho más pesado existente en América Central y del Sur y es el segundo búho más pesado en América del Norte, después del búho nival con el que esta estrechamente relacionado. Tiene una constitución fuerte, con un cuerpo en forma de barril, una cabeza grande y alas anchas. Su tamaño puede variar considerablemente en su rango, con poblaciones en el interior de Alaska y Ontario siendo más grandes y poblaciones en California y Texas siendo más pequeñas, aunque las de la península de Yucatán y Baja California parecen ser aún más pequeñas. Los búhos adultos tienen una longitud de 43 a 64 cm, con un promedio de 55 cm y poseen una envergadura de 91 a 153 cm, con un promedio de 122 cm. Las hembras son algo más grandes que los machos. De media el peso corporal es de 1.608 kg en las hembras y 1.224 kg para los machos. Dependiendo de la subespecie, el peso máximo puede alcanzar 2,503 kg.\n\nLa longitud del ala es de 29–40 cm, siendo unas alas relativamente pequeñas en comparación con la masa corporal del ave. La cola, que es relativamente corta, como es típico en la mayoría de los búhos, tiene una longitud de 17 a 25 cm. Al igual que otras especies de búhos, el búho americano es capaz de realizar un \"vuelo silencioso\", que es la forma en que los búhos vuelan sin hacer casi ningún ruido perceptible, a pesar de su gran tamaño. Esto es posible gracias a tres componentes de la estructura del ala del búho.\n\nLas patas, los pies y las garras son grandes y poderosos. La longitud del pie completamente extendido, de una garra a otra, es de alrededor de 20 cm, en comparación con los 8 cm del búho chico, los 13 a 15 cm en las lechuza común y los 18 cm en el cárabo lapón. Los búhos americanos pueden aplicar una gran fuerza con sus garras, una presión considerablemente mayor que la que la mano humana es capaz de ejercer. En algunas hembras grandes, el poder de agarre del gran búho americano puede ser comparable a especies de rapaces mucho más grandes como el águila real. El pico duro e inflexible del búho americano mide 3.3–5.2 cm de largo.\n\nLas aberturas externas del oído, que están ocultas por plumas en los costados de la cabeza, son relativamente pequeñas, con el oído izquierdo ligeramente más grande que el derecho. Al igual que otras especies nocturnas, el búho americano tiene los oídos asimétricos lo que le permite la triangulación de los sonidos al cazar en la oscuridad. Los oídos a diferentes alturas, aunque la diferencia no sea muy grande, se diferencian lo suficiente como para que el búho pueda usar el tiempo y la dirección de las ondas de sonido que golpean cada oído para ubicar con precisión la presa. La forma de disco de sus caras también ayuda a dirigir los sonidos que escuchan hacia sus oídos. Si bien se desconoce la verdadera naturaleza o propósito de los penachos emplumados con forma de orejas que están presentes en el búho americano, los investigadores coinciden en que los mismos no juegan ningún papel en la capacidad auditiva del búho. Se estima que su audición es hasta diez veces mayor que la de un ser humano.\n\nLos ojos del búho americano, un poco más pequeños que los ojos de un ser humano, son grandes incluso para un búho y se encuentran entre los ojos más grandes de todos los vertebrados terrestres proporcionalmente al tamaño general del cuerpo. El búho americano tiene ojos cilíndricos que crean una mayor distancia desde la lente del ojo hasta la retina, lo que le permite actuar más como un teleobjetivo para una mejor visión a mayor distancia que la que le proporcionaría unos ojos redondos. Sus ojos están visualmente muy adaptados para la caza nocturna y proporcionan un campo de visión amplio, casi completamente binocular. En lugar de girar los ojos, el búho debe girar toda su cabeza, y puede girar su cuello 270 °. El iris es amarillo, excepto en el búho americano sudamericano que son de color ámbar (B. v. nacurutu).\n\nLa finalidad principal del plumaje del búho americano es el camuflaje. Las partes inferiores del cuerpo son generalmente claras con vermiculaciones pardas; las partes dorsales y la parte superior de las alas son moteados de diversos tonos de marrón. Todas las subespecies también tienen vermiculaciones, en distinta intensidad, en los lados.\n\nPosee una mancha blanca de tamaño variable en la garganta. Esta mancha puede extenderse hasta la mitad del pecho e, incluso en ejemplares particularmente pálidos, puede agrandarse hasta el vientre. Los búhos americanos de Sudamérica suelen tener esta mancha blanca más pequeña y rara vez se extiende hasta el pecho. Existen variaciones en la coloración del plumaje tanto individuales como regionales, con los búhos del subártico siendo de color claro y tonos pálidos, mientras que los de la costa del Pacífico de Norteamérica, los de América Central y gran parte de Sudamérica suelen tener un color marrón oscuro parcheado con manchas negruzcas. La piel de los pies y las patas, aunque casi completamente oculta tras las plumas, es negra. El pico y las garras es de color gris oscuro.\n\nTodos los búhos americanos tienen un disco facial. Este puede ser de color rojizo, marrón o gris (variando según la zona geográfica y la subespecie) y está demarcado por un borde oscuro. Las \"orejas\" de esta especie son en realidad penachos de plumas. El propósito de los mismos no se ha identificado completamente, pero está generalmente aceptada la teoría de que sirven como una señal visual en las interacciones territoriales y sociosexuales con otros búhos."
-     },
-     {
-      "titulo": "Distribución y hábitat",
-      "texto": "El búho americano se distribuye por todo América del Norte con la excepción de las zonas más frías del ártico donde es sustituido por el búho nival. En América Central su distribución está más fragmentada y solo se encuentra en enclaves aislados. En América del Sur se distribuye por el norte del subcontinente desde Colombia hasta las Guayanas y el noreste de Brasil y también en las cordilleras andinas de Ecuador y Perú. En el sur de Sudamérica también ocupa una amplia zona entre Bolivia y el sureste Brasil hasta el norte de Argentina; más al sur es sustituido por el búho magallánico. La especie esta ausente de lo más profundo de los bosques tropicales del Amazonas, así como de islas del Caribe. Es la segunda especie de búho con una mayor distribución en las Américas tras la Lechuza común.\n\nEsta especie de búho se encuentra entre las especies de aves más adaptables del mundo en lo que se refiere a su hábitat. Puede vivir en árboles pertenecientes a todo tipo de hábitats: bosques templados, bosques de coníferas, bosques mixtos, bosques tropicales, pampas, praderas, zonas montañosas, desiertos, tundra, costas rocosas, manglares e incluso algunas áreas urbanas. Se encuentra ausente de las áreas con climas más extremos como el interior de los desiertos de Mojave y Sonora. También evita las zonas de bosque profundo y prefiere vivir en áreas de bosque más fragmentado con zonas abiertas donde cazar y grupos de árboles donde descansar y refugiarse. En lugares abiertos como praderas y desiertos pueden residir todo el año mientras existan cañones rocosos, barrancos o zonas arboladas que les sirvan de refugio y lugar de anidación.\n\nEn las zonas montañosas de América del Norte, generalmente están ausentes por encima del límite del bosque, pero se pueden encontrar de hasta 2,100 m en California y 3,300 m en las Montañas Rocosas. En las montañas de los Andes, por otro lado, se han adaptado a ser verdaderas aves montanas, a menudo se encuentran al menos a 3,300 msnm y se registran regularmente en zonas de pastizales de la Puna sin árboles a 4,100 a 4,500 m en Ecuador y Perú. En general, es raro verlos en humedales. Aunque se adapta bien a la vida en áreas urbanas prefiere zonas con menor actividad humana como grandes parques y zonas de cultivo. Todos los búhos americanos son aves residentes que no realizan migraciones salvo cuando las aves no emparejadas o ejemplares jóvenes se mueven en busca de pareja o territorio."
-     },
-     {
-      "titulo": "Comportamiento",
-      "texto": "Anida en oquedades de troncos, y puede poner de dos a tres huevos. Se alimenta de pequeños mamíferos, reptiles e incluso peces. Se ha reproducido en cautiverio. Se utilizó y se sigue utilizando para cetrería."
-     },
-     {
-      "titulo": "Conservación",
-      "texto": "Aunque la especie presenta aparentemente amplia distribución en México, existe poca información sobre el estado actual de sus poblaciones y rango de distribución. Al parecer, va desde el norte del país, incluyendo Baja California Norte y Sur, hasta el sur de México incluyendo la Península de Yucatán. La IUCN2019-1 considera a la especie como de preocupación menor. Los principales riesgos que amenazan a la especie son la pérdida del hábitat, disminución de presas, cacería ilegal, uso de plaguicidas y colisión con automóviles, cables eléctricos y construcciones."
-     }
-    ]
-   },
-   "faltantes": []
-  },
-  {
-   "id": "glaucidium-brasilianum",
-   "wikipedia": {
-    "titulo": "Glaucidium brasilianum",
-    "url": "https://es.wikipedia.org/wiki/Glaucidium_brasilianum",
-    "revision": 170764537,
-    "url_revision": "https://es.wikipedia.org/w/index.php?oldid=170764537",
-    "historial": "https://es.wikipedia.org/w/index.php?title=Glaucidium_brasilianum&action=history",
-    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
-    "licencia": "CC BY-SA 4.0",
-    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
-    "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "El tecolote bajeño, lechucita ferrugínea, buhíto ferrugíneo o caburé chico, también conocido como mochuelo caburé, aurorita o pavita (Glaucidium brasilianum) es una especie de la familia Strigidae.",
-    "secciones": [
-     {
-      "titulo": "Descripción",
-      "texto": "Mide entre quince y diecinueve centímetros de largo y pesa entre sesenta y setenta y cinco gramos. Las hembras son más grandes y pesadas que los machos. Especie extremadamente polimórfica con gran variación en la coloración de su plumaje presentando dos fases, grisácea y rojiza. Con disco facial café claro y pequeñas marcas blancuzcas. Cejas claras, ojos amarillos y pico amarillo grisáceo. Cabeza café con rayas y manchas blancas. Una mancha negra a cada lado de la parte posterior del cuello, ambas comúnmente llamadas ojos falsos. Cuerpo en general café-grisáceo con rayas cafés. Cola café oscuro con barras claras. Tarsos emplumados hasta talones. La fase rojiza presenta el mismo patrón de coloración pero con tonos rojizos o café-anaranjados. Juveniles similares a los adultos pero con patrones de coloración clara."
-     },
-     {
-      "titulo": "Distribución",
-      "texto": "Vive desde Arizona en Estados Unidos, pasando por México y América Central hasta Argentina en Sudamérica. Es residente permanente a lo largo de la región Atlántica y de la costa del Pacífico. En México se distribuye en ambas vertientes, asimismo en la península de Yucatán, ausente en la península de Baja California. Las poblaciones más al norte podrían ser migratorias. Habita tierras bajas y diferentes tipos de vegetación como bosques tropical, ripario, de galería y caduco; asimismo en manglar, matorral espinoso, vegetación secundaria, bordes de bosques, plantaciones de café y áreas semiurbanas. Se distribuye desde cero hasta mil quinientos metros, regularmente hasta los trescientos metros en el este de su distribución y hasta los mil quinientos metros en el oeste. En Centroamérica su rango altitudinal va hasta los dos mil metros, en las tierras altas de Venezuela y Guyana hasta los 2 250 metros y en Perú hasta más de los tres mil metros. La UICN2019-1 considera a la especie como de preocupación menor. Aunque la especie está ampliamente distribuida y es común en su rango de distribución, existe poca información sobre su biología y factores que podrían estar afectando a sus poblaciones, se desconoce cómo factores estocásticos como huracanes y factores determinísticos como fragmentación de bosques por actividades humanas podrían afectarle. A pesar de pertenecer a las aves rapaces nocturnas, Strigiformes, esta especie a menudo caza de día."
-     },
-     {
-      "titulo": "Subespecies",
-      "texto": "Glaucidium brasilianum tiene doce subespecies reconocidas, incluyendo la subespecie nominal:\n\nGlaucidium brasilianum brasilianum Gmelin, 1788\n\nGlaucidium brasilianum cactorum Van Rossem, 1937\n\nGlaucidium brasilianum duidae Chapman, 1929\n\nGlaucidium brasilianum margaritae Phelps & W. H. Phelps Jr, 1951\n\nGlaucidium brasilianum medianum Todd, 1916\n\nGlaucidium brasilianum olivaceum Chapman, 1939\n\nGlaucidium brasilianum pallens Brodkorb, 1938\n\nGlaucidium brasilianum phaloenoides Daudin, 1800\n\nGlaucidium brasilianum ridgwayi Sharpe, 1875\n\nGlaucidium brasilianum stranecki C. Koenig & Wink, 1995\n\nGlaucidium brasilianum tucumanum Chapman, 1922\n\nGlaucidium brasilianum ucayalae Chapman, 1929"
      }
     ]
    },
@@ -12286,45 +11546,6 @@
      {
       "titulo": "Sistemática",
       "texto": "Descripción original:\n\nLa especie M. xanthogramma fue descrita por primera vez por los zoólogos británicos John Gould y George Robert Gray en 1839 bajo el nombre científico Chlorospiza xanthogramma; su localidad tipo es: «East Falkland (isla Soledad) y Tierra de Fuego».\n\nEtimología:\n\nEl nombre genérico femenino Melanodera tiene origen en el nombre específico melanodera que se compone de las palabras del griego «melas»: negro, y «dera» pescuezo; y el nombre de la especie xanthogramma se compone de las palabras griegas «xanthos»: amarillo, y «grammē»: línea.\n\nTaxonomía:\n\nLos amplios estudios filogenéticos recientes demostraron que la presente especie es hermana de Melanodera melanodera, y el par formado por ambas es pariente próximo de Rowettia goughensis.\n\nSubespecies:\n\nSegún las clasificaciones del Congreso Ornitológico Internacional (IOC) y Clements Checklist/eBird v.2019 se reconocen dos subespecies, con su correspondiente distribución geográfica:\n\nMelanodera xanthogramma barrosi Chapman, 1923 – Andes de Chile y oeste de Argentina.\n\nMelanodera xanthogramma xanthogramma (Gould & G.R. Gray), 1839 – Tierra del Fuego y cabo de Hornos."
-     }
-    ]
-   },
-   "faltantes": []
-  },
-  {
-   "id": "paroaria-coronata",
-   "wikipedia": {
-    "titulo": "Paroaria coronata",
-    "url": "https://es.wikipedia.org/wiki/Paroaria_coronata",
-    "revision": 176565738,
-    "url_revision": "https://es.wikipedia.org/w/index.php?oldid=176565738",
-    "historial": "https://es.wikipedia.org/w/index.php?title=Paroaria_coronata&action=history",
-    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
-    "licencia": "CC BY-SA 4.0",
-    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
-    "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "La cardenilla crestada (Paroaria coronata), también denominado cardenal común (en Argentina), cardenal copete rojo (en Uruguay y en Argentina), o simplemente cardenal (en Argentina, Bolivia, Paraguay y Chile), es una especie de ave paseriforme de la familia Thraupidae, perteneciente al género Paroaria. Es nativa de la parte norte y central del Cono Sur sudamericano.",
-    "secciones": [
-     {
-      "titulo": "Distribución y hábitat",
-      "texto": "Se distribuye desde el noreste de Bolivia (al oeste hasta Beni), hacia el sur por Paraguay, extremo sureste de Brasil, Uruguay, hasta el centro de Argentina (provincias de La Pampa y Buenos Aires). Fue introducida en Chile, Hawái, Puerto Rico, Ecuador y Perú. También en Japón. Como resultado de escape de jaulas puede ser encontrado en locales distantes de su área de distribución nativa, como en la ciudad de São Paulo, en Brasil.\n\nEsta especie es considerada localmente común en sus hábitats naturales: áreas semiabiertas, bosques ralos muy degradados y montes subtropical o tropical seco hasta los 500 m de altitud. Es especialmente numerosa en partes de la región chaqueña."
-     },
-     {
-      "titulo": "Estado de conservación",
-      "texto": "A pesar de calificada como preocupación menor por la Unión Internacional para la Conservación de la Naturaleza (IUCN), está amenazada por pérdida de hábitat y caza y comercialización ilegales. Es una de las aves con mayor demanda como mascota en Argentina, existiendo registros de esta situación desde hace dos siglos (Azara 1802, Gibson (1880). La especie se exporta ilegalmente: en 1978 ingresaron ilegalmente a Estados Unidos 1375 especímenes."
-     },
-     {
-      "titulo": "Descripción",
-      "texto": "Mide 19 cm de longitud y pesa, en promedio, 37 g. El pico es rosado o blancuzco con culmen y ápice negruzco. Las patas son negruzcas. El iris pardo rojizo. La cabeza, copete, garganta y parte superior del pecho son rojos. El cuello posterior es gris con puntos blancos. El resto de la parte dorsal es gris. Ventralmente es blanco. Las alas y cola son negruzcos."
-     },
-     {
-      "titulo": "Comportamiento",
-      "texto": "Anda en pareja, en grupos o en bandadas. (a veces hasta de 50 ejemplares). Es bastante terrícola. Se posa en ramas de árboles o de arbustos. Busca el alimento desde el suelo hasta los 6 m de altura.\n\nAlimentación:\n\nSu dieta consiste principalmente de semillas y frutos, pero también captura insectos, como Formicidae: hormigas aladas (Acromyrmex sp.) y termitas aladas.\n\nReproducción:\n\nLa nidificación ocurre entre los meses de septiembre y febrero. El nido, expuesto y elaborado, tiene forma de taza o semiesfera, sostenido en ramas. Emplea en la construcción fibras vegetales e internamente forrado con raicillas o cerdas. Puede ocupar el mismo nido más de una vez en la misma temporada. La puesta es de tres, a veces cuatro huevos, ovoidales, verde o pardo verdosos con pintas y manchitas ocres, pardas o castañas, distribuidas por toda la superficie. Algunos pueden tener líneas negras. Miden en promedio 24 x 18 mm. La construcción del nido demora de 6 a 8 días. El período de incubación es de 14-15 días. Los huevos son puestos en días corridos. Los pichones nacen en 24 horas y permanecen en el nido 14 a 15 días. Sufre parasitismo de puesta de Molothrus bonariensis.\n\nVocalización:\n\nEl canto es una serie rítmica de notas melódicas, por ej. «uiirip-uiirup-uiirip-chúp»."
-     },
-     {
-      "titulo": "Sistemática",
-      "texto": "Descripción original:\n\nLa especie P. coronata fue descrita por primera vez por el naturalista e ilustrador británico John Frederick Miller en 1776 bajo el nombre científico Loxia coronata; no fue dada localidad tipo pero se asume: «Río Grande do Sul, Brasil».\n\nEtimología:\n\nEl nombre genérico femenino «Paroaria» deriva del nombre tupí «Tiéguacú paroára», usado para designar un pequeño pájaro de color amarillo, rojo y gris; baseado en «Paroare» de Buffon (1770–1783); y el nombre de la especie «coronata», proviene del latín «coronatus»: coronado, en referencia a su llamativa cresta.\n\nTaxonomía:\n\nEs monotípica."
      }
     ]
    },
@@ -13062,45 +12283,6 @@
    "faltantes": []
   },
   {
-   "id": "theristicus-caudatus",
-   "wikipedia": {
-    "titulo": "Theristicus caudatus",
-    "url": "https://es.wikipedia.org/wiki/Theristicus_caudatus",
-    "revision": 170908060,
-    "url_revision": "https://es.wikipedia.org/w/index.php?oldid=170908060",
-    "historial": "https://es.wikipedia.org/w/index.php?title=Theristicus_caudatus&action=history",
-    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
-    "licencia": "CC BY-SA 4.0",
-    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
-    "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "La Bandurria común o bandurria boreal (Theristicus caudatus) es una especie de ave pelecaniforme de la familia Threskiornithidae. En el oriente de Bolivia se conoce comúnmente bajo el nombre Tutachi. En el sur de Brasil se conoce a esta ave como curucaca o curicaca, y en Colombia esta ave se conoce como cocli en el Suroccidente colombiano. Es un ibis grande y pesado de varios colores.",
-    "secciones": [
-     {
-      "titulo": "Taxonomía",
-      "texto": "La bandurria común fue descrito por primera vez por el francés Georges-Louis Leclerc de Buffon en 1781 a partir de una espécimen que se recogió en Cayena en la Guayana Francesa. Dos años más tarde el naturalista holandés Pieter Boddaert acuñó el nombre binomial Scolopax caudatus para nombrar a esta especie. Finalmente, la bandurria común fue clasificada dentro del género Theristicus propuesto por el naturalista alemán Johann Georg Wagler en 1832. El nombre del género deriva del griego antiguo theristikos que significa \"cosechar\"; el nombre de la especie es del latín caudatus que significa \"cola\". Se reconocen dos subespecies:\n\nT. c. caudatus (Boddaert, 1783) - vive en el norte de Sudamérica desde Colombia y Venezuela hasta el Mato Grosso en el sudoeste de Brasil, también se ven poblaciones en gran parte de chile hasta la región de aysen.\n\nT. c. hyperorius (Todd, 1948) - habita desde el este de Bolivia, Paraguay, sureste de Brasil y norte de Argentina y Uruguay."
-     },
-     {
-      "titulo": "Descripción",
-      "texto": "La bandurria común es una colorida ave de tamaño relativamente grande que alcanza entre 71-81 cm de longitud. Se le distingue fácilmente por su cuello blanco amarillento y, durante el vuelo, por la franjas blancas que recorren sus alas.\n\nLas partes dorsales del cuerpo son de color gris con brillos verdosos salpicado de plumas de vuelo de color gris más claro y blanco. El color crema amarillento del cuello y la cabeza, que difiere bastante del resto del cuerpo, se torna de tonos más intensos durante la temporada reproductiva. La corona es de color canela y, con frecuencia, las plumas de la base del cuello son de este mismo tono. Las partes inferiores del cuerpo y de la cola son de color negro. Las plumas primarias de las alas son también de color negro. Las patas son cortas y durante el vuelo no sobrepasan la longitud de la cola. Tanto las patas como los ojos son de color rojizo. El pico y la zona de piel desnuda alrededor del ojo son de color negro. Machos y hembras son similares en el plumaje pero los machos son de mayor tamaño que las hembras. Los ejemplares inmaduros son muy parecidos a los adultos pero tienen un plumaje por lo general de tonos más pálidos"
-     },
-     {
-      "titulo": "Distribución y hábitat",
-      "texto": "Este ibis se distribuye en el norte de Sudamérica desde Colombia y Venezuela (especialmente en la región de los Llanos) hacia el este por Las Guayanas y el norte de Brasil. Otra población ocupa desde el este de Bolivia, Paraguay, sur de Brasil y el norte de Argentina, gran parte del territorio en Chile y Uruguay.\n\nHabita en praderas inundadas, pastizales, campos agrícolas, sabanas y también en las orillas de lagos, pantanos y ríos. Se lo ha localizado hasta a 2000 m de altitud. No es un ave migratoria y los movimientos que realiza son solo locales."
-     },
-     {
-      "titulo": "Comportamiento",
-      "texto": "Es un ave solitaria a la cual, generalmente, se le encuentra sola, en parejas o en grupos de tamaño variable de hasta 50 individuos que se desplazan juntos entre los lugares de alimentación; aunque normalmente los grupos comprenden entre 6-8 individuos. Por las noches, elige el árbol más grande de su entorno para dormir.\n\nPara cazar se desplaza lentamente a través de suelos lodosos o aguas poco profundas con el pico sondeando la superficie hasta que localiza alguna presa. Su dieta consiste principalmente en invertebrados terrestres como saltamontes, grillos, escarabajos, orugas, larvas, arañas, ciempiés, escorpiones y lombrices. También consume algunos vertebrados como ranas, renacuajos, salamandras, lagartos, serpientes y roedores. A menudo descansa en laderas de cerros o sobre barrancos desérticos. Durante los meses de septiembre anidan por colonias en laderas pedregosas escarpadas.\n\nAnida en solitario o en colonias pequeñas que no superan las 30 parejas en una amplia variedad de lugares. A veces, se lo encuentra en colonias mixtas con otras especies de aves como martinetes, cormoranes y otras aves acuáticas. Construye su nido en árboles o entre rocas dispersos en las praderas, pero también hay informes de nidos en postes, pantanos, juncos o en el suelo junto a alguna masa de agua. La época de apareamiento está relacionada con la temporada de lluvias, aunque generalmente sucede entre marzo y octubre. Se conoce poco sobre el cortejo y la nidificación en esta especie. El nido lo suelen construir hasta a 10 m sobre el suelo y consiste en una estructura voluminosa y grande construida con ramas, palos, tallos y hojas. Si el nido se encuentra en buenas condiciones será reutilizado año tras año. La nidada suele constar entre 2 o 3 huevos de color blanco verdoso con motitas marrones. La incubación dura 28 días."
-     },
-     {
-      "titulo": "Conservación",
-      "texto": "La UICN cataloga a esta especie como de preocupación menor debido a la amplitud de su rango y a la estabilidad de sus poblaciones. Es bastante común en las praderas inundadas y humedales de los Llanos y el Pantanal. La bandurria común se encuentra bien adaptada a la transformación humana del territorio y logra sobrevivir en terrenos agrícolas. Sin embargo, el cambio climático y la contaminación amenazan la calidad y la extensión de los hábitats donde vive. Su carne es consumida por las poblaciones locales por lo que la caza indiscriminada puede suponer también una amenaza."
-     }
-    ]
-   },
-   "faltantes": []
-  },
-  {
    "id": "theristicus-melanopis",
    "wikipedia": {
     "titulo": "Theristicus melanopis",
@@ -13509,45 +12691,6 @@
    "faltantes": []
   },
   {
-   "id": "sappho-sparganurus",
-   "wikipedia": {
-    "titulo": "Sappho sparganurus",
-    "url": "https://es.wikipedia.org/wiki/Sappho_sparganurus",
-    "revision": 174621806,
-    "url_revision": "https://es.wikipedia.org/w/index.php?oldid=174621806",
-    "historial": "https://es.wikipedia.org/w/index.php?title=Sappho_sparganurus&action=history",
-    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
-    "licencia": "CC BY-SA 4.0",
-    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
-    "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "El picaflor cometa, colibrí cometa o colibrí coludo rojo (Sappho sparganurus), es una especie de ave apodiforme de la familia Trochilidae (los colibríes), la única perteneciente al género monotípico Sappho. Es nativo de regiones andinas y aledañas del centro oeste de América del Sur.",
-    "secciones": [
-     {
-      "titulo": "Distribución y hábitat",
-      "texto": "Se distribuye por los valles intermontanos y la pendiente oriental de los Andes desde el noroeste de Bolivia (La Paz hasta Mendoza y norte de Neuqén en Argentina. También en regiones montañosas aisladas de Catamarca, San Luis y Córdoba. Algunos autores también lo localizan en Chile, en el Paso del Portillo, pero en realidad los registros corresponden a Mendoza, Argentina. Posiblemente como accidental también en zonas fronterizas del extremo sureste de Perú.\n\nEsta especie es considerada bastante común en sus hábitats naturales: los matorrales áridos de montaña, incluyendo laderas bastante secas con árboles escasos y alguna cobertura arbustiva o herbácea, y en quebradas con densos aglomerados arbustivos o bosques caducifolios semiáridos, y bosques de Polylepis. Se adapta a los asentamientos humanos en zonas agrícolas y urbanas. En altitudes entre 2000 y 4200 m, pero fue registrado más bajo, hasta los 400 m."
-     },
-     {
-      "titulo": "Descripción",
-      "texto": "El macho presenta una cola larga, de 22 cm de longitud, espectacular, iridiscente, de color dorado rojizo. La cola de la hembra es más corta, de 15 cm, de color rojizo bronceado. La punta de las plumas de la cola son negruzcas. La nuca, los hombros y la parte superior del dorso son de color verde dorado; la grupa y la espalda son de color anaranjado a violeta. La parte superior del vientre y el pecho son verde esmeralda, que se hace muy brillante en la garganta. La parte inferior del vientre es opaca, de color verde bronceado."
-     },
-     {
-      "titulo": "Comportamiento",
-      "texto": "Mientras está posado en una percha mantiene una postura erecta y menea la cola; cuando vuela la abre con frecuencia.\n\nAlimentación:\n\nComo otros colibríes, su dieta consiste del néctar de diversas flores, y también captura pequeños insectos en vuelo o a veces en las hojas.\n\nReproducción:\n\nLa reproducción ocurre entre los meses de septiembre y febrero, construye un nido expuesto y elaborado, colgante de ramas, helechos o raíces, en barrancas, salientes rocosas o grietas, en grutas, rocas o barrancas de tierra, o alambrados; a mediana y baja altura o altos. Tiene forma de tacita o cono invertido. Emplea en la construcción musgos, fibras vegetales, líquenes, lanas y materiales vegetales suaves interna y externamente, liados con telas de arañas. Deposita dos huevos blancos, elípticos, que miden en promedio 14 x 9 mm. El período de incubación es de 19 a 20 días. Los polluelos permanecen en el nido 31 a 32 días.\n\nVocalización:\n\nEl canto es descrito como un áspero y agudo «chechecheitchicheche...chechecheitchicheche». Su llamada es un castañeteo ronco."
-     },
-     {
-      "titulo": "Nombres locales",
-      "texto": "En el idioma quechua local se conoce como Q'ori Kenti que significa «colibrí de oro»."
-     },
-     {
-      "titulo": "Sistemática",
-      "texto": "Descripción original:\n\nLa especie S. sparganurus fue descrita por primera vez por el naturalista británico George Kearsley Shaw en 1812 bajo el nombre científico Trochilus sparganurus; su localidad tipo es: «Perú» enmendado posteriormente para «Bolivia».\n\nEl género Sappho fue propuesto por el zoólogo alemán Heinrich Gottlieb Ludwig Reichenbach en 1850, y la especie tipo designada subsecuentemente fue Trochilus sparganurus, la presente especie.\n\nEtimología:\n\nEl nombre genérico femenino «Sappho» fue tomado del nombre específico Ornismya sappho Lesson, 1828 que por su vez proviene de Safo, una poetisa lírica de Lesbos, en la antigua Grecia; y el nombre de la especie «sparganurus», se compone de las palabras del griego «sparganon» que significa ‘pañales’, y «oura» que significa ‘cola’.\n\nTaxonomía:\n\nLos datos genéticos indican que Sappho es basal a un pequeño clado que incluye a Ramphomicron y Lesbia.\n\nSubespecies:\n\nSegún las clasificaciones del Congreso Ornitológico Internacional (IOC) y Clements Checklist/eBird se reconocen dos subespecies, con su correspondiente distribución geográfica:\n\nSappho sparganurus sparganurus (Shaw), 1812 – norte y centro de Bolivia (se cree que puede llegar a un pequeño sector del sur de Perú). La cola del macho es roja con tornasoles rojizos y magenta.\n\nSappho sparganurus sappho (Lesson, 1828 – desde el centro de Bolivia (Cochabamba) hacia el sur por el norte y oeste de Argentina (Salta y Jujuy hasta Neuquén), habiendo poblaciones numerosas en Córdoba y San Luis; su presencia en Chile es en extremo dudosa, y lo más probable es que los registros adjudicados a este país sean accidentales o confusiones con zonas aledañas en la provincia de Mendoza. La cola es naranja-rojiza con tornasoles naranja-amarillentos y verdosos."
-     }
-    ]
-   },
-   "faltantes": []
-  },
-  {
    "id": "sephanoides-fernandensis",
    "wikipedia": {
     "titulo": "Sephanoides fernandensis",
@@ -13694,45 +12837,6 @@
      {
       "titulo": "Sistemática",
       "texto": "Descripción original:\n\nLa especie C. platensis fue descrita por primera vez por el naturalista británico John Latham en 1790 bajo el nombre científico Sylvia platensis; la localidad tipo es: «Buenos Aires, Argentina».\n\nEtimología:\n\nEl nombre genérico masculino «Cistothorus» es una combinación de las palabras del griego «kistos» que significa ‘matorral’, y «thouros» que significa ‘saltando’, ‘corriendo’; y el nombre de la especie «platensis» se refiere al Río de la Plata.\n\nTaxonomía:\n\nLa especie Cistothorus stellaris, migratoria dentro de América del Norte, ya era considerada como especie separada por algunos autores anteriores y tradicionalmente como una subespecie de la presente, cuyas numerosas subespecies son residentes, por otros autores y clasificaciones; los estudios filogenéticos de Robbins & Nyári (2014) corroboraron la separación, que fue reconocida en las Propuestas N° 820 al Comité de Clasificación de Sudamérica (SACC) y 2021-C-3 al Comité de Clasificación de Norte y Mesoamérica (N&MACC).\n\nLos estudios mismos estudios filogenéticos de Robbins & Nyári (2014) encontraron que la presente especie era parafilética en relación con Cistothorus meridae y C. apolinari, y propusieron el reconocimiento de nueve especies separadas, actualmente subespecies o grupos de subespecies dentro del ampliamente definido taxón platensis. Sin embargo, en la Propuesta N° 837 al SACC se rechazó esta separación, a pesar de reconocer que muy probablemente se trate de múltiplas especies, debido a las incongruencias y lagunas existentes en los análisis presentados.\n\nSubespecies:\n\nSegún las clasificaciones del Congreso Ornitológico Internacional (IOC) y Clements Checklist/eBird v.2021 se reconocen 17 subespecies, con su correspondiente distribución geográfica:\n\nGrupo politípico elegans: Cistothorus platensis potosinus Dickerman, 1975 – centro norte de México (San Luis Potosí).\n\nCistothorus platensis tinnulus R.T. Moore, 1941 – centro de México (Nayarit all sur hasta Michoacán, México y Distrito Federal.\n\nCistothorus platensis jalapensis Dickerman, 1975 – este de México (centro de Veracruz).\n\nCistothorus platensis warneri Dickerman, 1975 – tierras bajas mexicanas en Veracruz, Tabasco y Chiapas.\n\nCistothorus platensis russelli Dickerman, 1975 – Belice (distritos de Toledo y Cayo).\n\nCistothorus platensis elegans P.L. Sclater & Salvin, 1859 – tierras altas del sureste de México (desde Veracruz) y Guatemala.\n\nCistothorus platensis graberi Dickerman, 1975 – interior y este de Honduras y noreste de Nicaragua.\n\nCistothorus platensis lucidus Ridgway, 1903 – centro de Costa Rica al sur (al menos antiguamente) hasta el oeste de Panamá.\n\nCistothorus platensis alticola Salvin & Godman, 1883 – montañas del norte de Colombia, oeste, norte y este de Venezuela y oeste de Guiana.\n\nCistothorus platensis aequatorialis Lawrence, 1871 – (incluye los taxones tolimae y tamae) - parte norte de los Andes centrales de Colombia (Caldas y Tolima hacia el sur hasta el centro del Perú (al sur hasta el centro de Junín) y hasta el este de Colombia y suroeste de Venezuela (sur de Táchira).\n\nCistothorus platensis graminicola Taczanowski, 1874 – centro sur del Perú (Junín, Cuzco).\n\nCistothorus platensis minimus Carriker, 1935 – (incluye el taxón boliviae) - del sur del Perú al sur de Bolivia.\n\nCistothorus platensis tucumanus Hartert, 1909 – noroeste de Argentina (Jujuy al sur hasta Catamarca y Tucumán).\n\nGrupo politípico platensis: Cistothorus platensis polyglottus (Vieillot), 1819 – Paraguay, sur de Brasil y Uruguay.\n\nCistothorus platensis platensis (Latham), 1790 – este de Argentina (al este desde Córdoba y Mendoza).\n\nGrupo politípico hornensis: Cistothorus platensis hornensis (Lesson), 1834 – centro de Chile y sur de Argentina (al sur desde el paralelo 41°) hasta el Cabo de Hornos.\n\nCistothorus platensis falklandicus Chapman, 1934 – Islas Malvinas."
-     }
-    ]
-   },
-   "faltantes": []
-  },
-  {
-   "id": "troglodytes-aedon",
-   "wikipedia": {
-    "titulo": "Troglodytes aedon",
-    "url": "https://es.wikipedia.org/wiki/Troglodytes_aedon",
-    "revision": 173609629,
-    "url_revision": "https://es.wikipedia.org/w/index.php?oldid=173609629",
-    "historial": "https://es.wikipedia.org/w/index.php?title=Troglodytes_aedon&action=history",
-    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
-    "licencia": "CC BY-SA 4.0",
-    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
-    "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "El chochín criollo (Troglodytes aedon) es una especie de ave paseriforme de la familia Troglodytidae, perteneciente al numeroso género Troglodytes. Es nativa de América del Norte.",
-    "secciones": [
-     {
-      "titulo": "Nombres comunes",
-      "texto": "Se le denomina también chivirín saltapared, saltapared común o saltapared-continental norteño (en México), troglodita americano, soterrey criollo o chochín casero."
-     },
-     {
-      "titulo": "Distribución y hábitat",
-      "texto": "Esta especie se reproduce desde el sur de Canadá hasta el suroeste y este de Estados Unidos, y migra hacia el sur hacia el sureste y sur de Estados Unidos y casi todo México, hasta el sur de Oaxaca. Existen poblaciones permanentes en el suroeste de Estados Unidos y en México.\n\nEn la zona reproductiva del este y medio oeste del continente norteamericano, se sabe que se da principalmente en o cerca de los bordes de los bosques caducifolios y en zonas boscosas abiertas, por ejemplo, pantanos arbolados, pocosinas recientemente quemadas, sabanas, parques urbanos y zonas residenciales con árboles. En las llanuras occidentales, se encuentra exclusivamente en zonas boscosas alrededor del agua, o en corrales o zonas residenciales con árboles y arbustos. En los piedemontes y las montañas occidentales, se encuentra en bosques caducifolios o mixtos de caducifolios y coníferas en zonas ribereñas dentro de cañones, en parques abiertos de pinoponderosa (Pinus ponderosa) y abeto Douglas (Pseudotsuga menziesii), en bosques de piñón y enebro (Pinus-Juniperus), roble y nogal (Juglans), en arboledas de álamo temblón (Populus) hasta los 3000 m de altitud o más, y en los bordes o en zonas taladas o entresacadas de bosques de coníferas montanos más densos. Generalmente ausente de los bosques de coníferas maduros y no clareados de todo el continente.\n\nDurante la invernada en el sureste de Estados Unidos, se encuentra principalmente en matorrales, zonas arbustivas y con maleza, cercados, fondos de ríos, sitios de pocosina recientemente quemadas, huertos, patios y jardines residenciales. En la pradera y en zonas desérticas se encuentra principalmente en bosques ribereños y matorrales. En el sur de Texas, se encuentra en el chaparral de mezquite (Prosopis), bosques y sabanas de roble y bosques ribereños. En Oaxaca, México, se encuentra en claros de bosques tropicales siempreverdes y tropicales semicaducifolios, y en matorrales subtropicales áridos."
-     },
-     {
-      "titulo": "Descripción",
-      "texto": "Es un pájaro pequeño, rechoncho y de cola estrecha. Mide aproximadamente 10 cm de longitud y pesa alrededor de 12 g. Tanto el macho como la hembra tienen el plumaje de las partes superiores de color pardo, con listado negro en las alas y la cola. Sus partes inferiores son de tonos marrones más claros, haciéndose más claros hacia el vientre. Además presenta listado pardo más oscuro en los flancos y zona subcaudal. Los ejemplares jóvenes son más oscuros que los adultos.\n\nTiene un canto corto y repetitivo en ocasiones y, a veces, puede llegar hasta ser melodioso."
-     },
-     {
-      "titulo": "Comportamiento",
-      "texto": "Es un ave inquieta de movimientos rápidos, por lo general siempre se la ve trepando, no vuela grandes distancias aunque esté en peligro.\n\nSe alimenta de insectos y de arácnidos que encuentra en las plantas o en el suelo.\n\nFabrica su nido con pastos y plumas que los coloca en huecos en los árboles secos, tejados, caños, etc."
-     },
-     {
-      "titulo": "Sistemática",
-      "texto": "Descripción original:\n\nLa especie T. aedon fue descrita por primera vez por el naturalista francés Louis Pierre Vieillot en 1809 bajo el mismo nombre científico; su localidad tipo no fue dada y posteriormente se designó «Nueva York». Un nombre específico anterior, Sylvia domestica, fue introducido en 1808 por el ornitólogo estadounidense Alexander Wilson, pero fue raramente utilizado y en 1998, para conservar el nombre ampliamente utilizado aedon, la Comisión Internacional de Nomenclatura Zoológica suprimió el nombre específico domestica con el propósito de mantener el principio de prioridad.\n\nEtimología:\n\nEl nombre genérico masculino Troglodytes proviene del nombre específico Motacilla troglodytes Linnaeus, 1758, que por su vez deriva del griego «trōglodutēs» que significa ‘habitante de las cavernas’; y el nombre de la especie «aedon» proviene del griego «aēdōn» que significa ‘ruiseñor’.\n\nTaxonomía:\n\nEn un pasado reciente, la presente especie incluía alrededor de 31 subespecies y se extendía por todo el continente americano, hasta Tierra del Fuego. Pero varias especies fueron siendo separadas, como Troglodytes tanneri inicialmente, y ya se argumentaba que por lo menos las formas tropicales de T. aedon también deberían ser separadas como Troglodytes musculus.\n\nLa especie Troglodytes cobbi de las islas Malvinas fue reconocida como separada de T. aedon por el Comité de Clasificación de Sudamérica (SACC) en la Propuesta N° 526, con base en los estudios filogeográficos de Campagna et al. (2012).\n\nRecientemente, con base en las diferencias morfológicas y de vocalización y las profundas divergencias genómicas demostradas por el estudio de Klicka et al. (2023), se propuso la separación de las siguientes especies, lo que fue reconocido por el Comité de Clasificación de Norte y Mesoamérica (N&MACC) en la Propuesta 2024-C-3: La separación del grupo musculus también fue reconocida por el Comité de Clasificación de Sudamérica (SACC) en la Propuesta N° 1056.\n\nTroglodytes musculus, complejo neotropical compuesto por 21 subespecies, extendido desde México hasta Tierra del Fuego.\n\ny de las especies caribeñas:\n\nTroglodytes beani, de Cozumel\n\nTroglodytes martinicensis, de Martinica, Guadalupe y Dominica\n\nTroglodytes mesoleucus, de Santa Lucía\n\nTroglodytes musicus, de San Vicente\n\nTroglodytes grenadensis, de Granada\n\nEl grupo Troglodytes aedon brunneicollis, a menudo denominado chochín gorgicafé o chivirín garganta café, ha sido a veces tratado como una especie separada con base en sus diferencias de plumaje. Sin embargo, los trabajos genéticos han demostrado que existe una amplia introgresión genética entre el grupo aedon septentrional y el grupo brunneicollis meridional en todo México. Desde el punto de vista vocal y morfológico, también se descubrió que el grupo brunneicollis no es distinto del grupo aedon, y en experimentos de reproducción de vocalizaciones, los brunneicollis respondieron con la misma intensidad (física) a las vocalizaciones del grupo aedon que a las vocalizaciones de otros brunneicollis, pero no respondieron con la misma intensidad a las vocalizaciones del grupo Troglodytes musculus.\n\nSubespecies:\n\nSegún la clasificación AviList: The Global Avian Checklist se reconocen cuatro subespecies, con su correspondiente distribución geográfica:\n\nTroglodytes aedon parkmanii Audubon, 1839 – anida desde el suroeste de Canadá hasta el centro y oeste de Estados Unidos y norte de Baja California, inverna en el suroeste y centro sur de Estados Unidos.\n\nTroglodytes aedon aedon Vieillot, 1809 – anida en el sureste de Canadá y este de Estados Unidos, inverna en el sureste de Estados Unidos y tierras bajas del golfo de México hasta el noreste de México.\n\nTroglodytes aedon cahooni Brewster, 1888 – montañas del sureste de Arizona hasta el centro de la meseta mexicana.\n\nTroglodytes aedon brunneicollis P.L. Sclater, 1858 – centro y sur de México.\n\nA lo largo de la historia de la presente especie, numerosas formas y subespecies fueron descritas, actualmente consideradas sinónimos, pudiendo citar, entre otras: T. a. baldwini Oberholser, 1934 y T. a. domesticus Brehm, 1828, incluidas en aedon; T. a. aztecus Baird, 1864 y T. a. sylvestris Gambel, 1846, incluidas en parkmanii; T. a. compositus Griscom, 1934 y T. a. nitidus Nelson, 1903, incluidas en brunneicollis, y T. a. vorhiesi Brandt, 1945, incluida en cahooni."
      }
     ]
    },
@@ -14205,33 +13309,6 @@
      {
       "titulo": "Sistemática",
       "texto": "Descripción original:\n\nLa especie E. albiceps fue descrita por primera vez por los naturalistas franceses Alcide d'Orbigny y Frédéric de Lafresnaye en 1837 bajo el nombre científico Muscipeta albiceps; su localidad tipo es: «Yungas, Bolivia».\n\nEtimología:\n\nEl nombre genérico femenino «Elaenia» deriva del griego «ελαινεος elaineos» que significa ‘de aceite de oliva’, ‘oleaginosa’; y el nombre de la especie «albiceps», se compone de las palabras del latín «albus» que significa ‘blanco’, y «ceps» que significa ‘de cabeza’.\n\nTaxonomía:\n\nEl taxón Elaenia albiceps chilensis es reconocido como especie plena, el fiofío chileno (Elaenia chilensis), por el Congreso Ornitológico Internacional (IOC) siguiendo a Rheindt et al. (2009) que evidenciaron que está realmente más cercanamente emparentada con Elaenia pallatangae que con la propia E. albiceps. El Comité de Clasificación de Sudamérica (SACC) precisa de propuesta, mientras Clements Checklist/eBird lo considera como subespecie.\n\nSubespecies:\n\nSegún la clasificación Clements Checklist/eBird se reconocen seis subespecies, divididas en tres grupos, cada uno de los cuales podría representar una especie diferente, con su correspondiente distribución geográfica:\n\nGrupo politípico albiceps, los residentes andinos: Elaenia albiceps griseigularis P.L Sclater, 1859 – suroeste de Colombia (Nariño) al sur hasta el noroeste de Perú (oeste de Cajamarca).\n\nElaenia albiceps diversa J.T. Zimmer, 1941 – Andes del centro norte de Perú (Cajamarca al sur hasta Huánuco).\n\nElaenia albiceps urubambae J.T. Zimmer, 1941 – sureste de Perú (valle del Urubamba en Cuzco).\n\nElaenia albiceps albiceps (d'Orbigny & Lafresnaye), 1837 – pendiente oriental de los Andes del sur de Perú (Puno) al sur hasta el centro de Bolivia (Cochabamba).\n\nGrupo monotípico chilensis, los migrantes australes: Elaenia albiceps chilensis Hellmayr, 1927 – se reproduce en los Andes desde el sur de Bolivia (Chuquisaca) al sur hasta Argentina (al sur hasta Catamarca y oeste de Córdoba), y de allí al sur por tierras bajas, en Chile desde Atacama, hasta Tierra del Fuego; migran al norte tan lejos como Perú, sureste de Colombia y norte y noreste de Brasil (Pará y Bahía), y al este hasta el sureste de Brasil y Uruguay.\n\nGrupo monotípico modesta, los migrantes intratropicales: Elaenia albiceps modesta Tschudi, 1844 – vertiente del Pacífico desde el noroeste de Perú (Lambayeque) al sur hasta el noroeste de Chile (Tarapacá)."
-     }
-    ]
-   },
-   "faltantes": []
-  },
-  {
-   "id": "elaenia-chilensis",
-   "wikipedia": {
-    "titulo": "Elaenia chilensis",
-    "url": "https://es.wikipedia.org/wiki/Elaenia_chilensis",
-    "revision": 174764200,
-    "url_revision": "https://es.wikipedia.org/w/index.php?oldid=174764200",
-    "historial": "https://es.wikipedia.org/w/index.php?title=Elaenia_chilensis&action=history",
-    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
-    "licencia": "CC BY-SA 4.0",
-    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
-    "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "El fiofío chileno (Elaenia chilensis), también denominado fiofío (en Chile) o viudita chilena (en Uruguay), es una especie —o la subespecie Elaenia albiceps chilensis, dependiendo de la clasificación adoptada— de ave paseriforme de la familia Tyrannidae perteneciente al numeroso género Elaenia. Es nativo de América del Sur, donde se reproduce en el suroeste del continente y migra hacia el norte y este en los inviernos australes.",
-    "secciones": [
-     {
-      "titulo": "Distribución y hábitat",
-      "texto": "Esta especie nidifica en la cordillera de los Andes desde el sur de Bolivia (Chuquisaca) hacia el sur hasta Argentina (hacia el sur hasta Catamarca y oeste de Córdoba), y desde ahí al sur por tierras bajas, en Chile desde Atacama, hasta Tierra del Fuego; migra hacia el norte durante el invierno austral, a través de todo el continente (Uruguay, Paraguay, sur y sureste de Brasil), hasta tan lejos como el Perú (posiblemente Colombia) y hasta el noreste de Brasil.\n\nEsta especie es considerada un reproductor muy común en varios hábitats boscosos donde sus nidos llegan a ser tan numerosos como los nidos de todas las otras aves combinadas. Sin embargo y a pesar de tan abundantes en la temporada reproductiva, son raramente notados durante la migración, en parte debido a que se dispersan por un área muy vasta y en parte porque son muy difíciles de identificar en esta temporada, ya que vocalizan muy poco. Habitan desde el nivel del mar hasta los 3200 m de altitud."
-     },
-     {
-      "titulo": "Sistemática",
-      "texto": "Descripción original:\n\nLa especie E. chilensis fue descrita por primera vez por el ornitólogo austríaco Carl Eduard Hellmayr en 1927 bajo el nombre científico de subespecie Elaenia albiceps chilensis; su localidad tipo es: «Curacautin, Prov. Malleco, Chile». El holotipo, un macho adulto recolectado el 10 de enero de 1924, se encuentra depositado en el Museo Field de Historia Natural, en Chicago, Estados Unidos, bajo el número FMNH 57683.\n\nEtimología:\n\nEl nombre genérico femenino «Elaenia» deriva del griego «ελαινεος elaineos» que significa ‘de aceite de oliva’, ‘oleaginosa’; y el nombre de la especie «chilensis», se refiere al país de la localidad tipo: Chile.\n\nTaxonomía:\n\nLa presente especie fue descrita y tradicionalmente tratada como la subespecie Elaenia albiceps chilensis, pero es reconocida como especie plena por el Congreso Ornitológico Internacional (IOC) siguiendo a Rheindt et al. (2009) cuyos análisis genético-moleculares evidenciaron que está realmente más cercanamente emparentada con Elaenia pallatangae que con la propia Elaenia albiceps. El Comité de Clasificación de Sudamérica (SACC) precisa de propuesta, mientras Clements Checklist/eBird la considera como subespecie.\n\nEs monotípica."
      }
     ]
    },
@@ -14956,33 +14033,6 @@
    "faltantes": []
   },
   {
-   "id": "pseudocolopteryx-flaviventris",
-   "wikipedia": {
-    "titulo": "Pseudocolopteryx flaviventris",
-    "url": "https://es.wikipedia.org/wiki/Pseudocolopteryx_flaviventris",
-    "revision": 175284993,
-    "url_revision": "https://es.wikipedia.org/w/index.php?oldid=175284993",
-    "historial": "https://es.wikipedia.org/w/index.php?title=Pseudocolopteryx_flaviventris&action=history",
-    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
-    "licencia": "CC BY-SA 4.0",
-    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
-    "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "El doradito común (en Argentina) (Pseudocolopteryx flaviventris), también denominado doradito pampeano (en Argentina), doradito corona castaña o doradito (en Paraguay), o piojito amarillo (en Uruguay), es una especie de ave paseriforme de la familia Tyrannidae perteneciente al género Pseudocolopteryx. Es nativo del centro sureste de América del Sur.",
-    "secciones": [
-     {
-      "titulo": "Distribución y hábitat",
-      "texto": "Se distribuye en el norte y este de Argentina (al sur hasta el sur de la provincia de Buenos Aires), al este hasta Uruguay y sur de Brasil (Río Grande del Sur); en la temporada no reproductiva en el invierno austral, algunos migran hacia el norte hasta Paraguay, donde tal vez también se reproduzca.\n\nEsta especie es considerada poco común en sus hábitats naturales: los pantanos y los matorrales adyacentes, hasta los 500 m de altitud."
-     },
-     {
-      "titulo": "Sistemática",
-      "texto": "Descripción original:\n\nLa especie P. flaviventris fue descrita por primera vez por los naturalistas franceses Alcide d'Orbigny y Frédéric de Lafresnaye en 1837 bajo el nombre científico Alecturus flaviventris; su localidad tipo es: «Corrientes, Argentina».\n\nEtimología:\n\nEl nombre genérico femenino «Pseudocolopteryx» se compone de la palabra del griego «pseudos» que significa ‘falso’, y de «Colopteryx», que es un género obsoleto de atrapamoscas pigmeos (Ridgway, 1888); y el nombre de la especie «flaviventris» se compone de las palabras del latín «flavus» que significa ‘amarillo’, y «ventris, venter» que significa ‘vientre’.\n\nTaxonomía:\n\nEs monotípica. Durante mucho tiempo la especie Pseudocolopteryx citreola fue tratada como un sinónimo de la presente, hasta que en el año 2010 se demostró que las aves del oeste de la Argentina y Chile son ligeramente más grandes y presentan un canto muy distinto, con respecto a las poblaciones de la presente especie. Ambos taxones están reproductivamente separados por los áridos arbustales de la provincia fitogeográfica del monte, la que no cuenta con el hábitat adecuado para ninguna de las dos especies. La separación fue aprobada en la Propuesta N 420 al Comité de Clasificación de Sudamérica (SACC).\n\nUn estudio de Jordan et al. (2020) que analizó el ADN mitocondrial de las especies del género, encontró que las dos especies no se distinguen genéticamente dentro del muestreo realizado."
-     }
-    ]
-   },
-   "faltantes": []
-  },
-  {
    "id": "pyrocephalus-rubinus",
    "wikipedia": {
     "titulo": "Pyrocephalus rubinus",
@@ -15207,49 +14257,6 @@
      {
       "titulo": "Comportamiento",
       "texto": "Aunque es de conducta solitaria generalmente, en invierno pueden juntarse varios individuos en un área reducida. Generalmente se encarama en un lugar abierto, saltando al suelo detrás de una presa, con menos frecuencia cazando en vuelo.\n\nAlimentación:\n\nSu dieta consiste principalmente de insectos, pero también incluye frutos, principalmente en el invierno.\n\nVocalización:\n\nEs bastante callado, pero ocasionalmente emite un llamado suave «pit» o «juit».\n\nDescripción original:\n\nLa especie P. pyrope fue descrita por primera vez por el naturalista alemán Friedrich Heinrich von Kittlitz en 1830 bajo el nombre Muscicapa pyrope; su localidad tipo es: «Tome, Bahía de Concepción, Chile».\n\nEl género Pyrope fue propuesto por los ornitólogos alemanes Jean Cabanis y Ferdinand Heine Jr. en 1859, con una única especie, Pyrope kittlitzi, la especie tipo, que resultó ser un sinónimo posterior de la presente, originalmente descrita por Kittlitz.\n\nEtimología:\n\nEl nombre genérico y también el nombre de la especie «Pyrope» proviene del griego «purōpēs» que significa ‘ojo de fuego’.\n\nTaxonomía:\n\nEste distinto habitante de los bosques patagónicos estuvo tradicionalmente colocado en el género Xolmis, a pesar de que algunas décadas atrás ya había sido colocado en su propio género monotípico. Los estudios genéticos recientes de Ohlson et al. (2020) y Chesser et al. (2020) concluyeron que no está emparentado con los Xolmis y propusieron su retorno al género resucitado Pyrope. El Comité de Clasificación de Sudamérica (SACC) aprobó este cambio en la Propuesta N 885 de septiembre de 2020.\n\nSubespecies:\n\nSegún las clasificaciones del Congreso Ornitológico Internacional (IOC) y Clements Checklist/eBird v.2021 se reconocen dos subespecies, con su correspondiente distribución geográfica:\n\nPyrope pyrope fortis (Philippi Bañados & A.W. Johnson), 1946 – archipiélago de Chiloé, centro sur de Chile.\n\nPyrope pyrope pyrope (Kittlitz), 1830 – centro y sur de Chile y suroeste de Argentina, hacia el sur hasta Tierra del Fuego. Inviernos en el norte de Chile (de Coquimbo al sur de Antofagasta)."
-     }
-    ]
-   },
-   "faltantes": []
-  },
-  {
-   "id": "tyto-alba",
-   "wikipedia": {
-    "titulo": "Tyto alba",
-    "url": "https://es.wikipedia.org/wiki/Tyto_alba",
-    "revision": 175727694,
-    "url_revision": "https://es.wikipedia.org/w/index.php?oldid=175727694",
-    "historial": "https://es.wikipedia.org/w/index.php?title=Tyto_alba&action=history",
-    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
-    "licencia": "CC BY-SA 4.0",
-    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
-    "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "La lechuza común (Tyto alba), también denominada lechuza de campanario, lechuza de campanario común, lechuza campanaria o lechuza blanca, es una especie de ave estrigiforme perteneciente a la familia Tytonidae. Es una de las aves más ampliamente distribuidas del mundo, pudiendo encontrarse en casi todo el planeta, con excepción de regiones polares o desérticas, Asia al norte de los Himalayas, la mayor parte de Indonesia y algunas islas del Pacífico. El área de distribución de esta rapaz incluye los cinco continentes, en los que podemos encontrar varias subespecies.",
-    "secciones": [
-     {
-      "titulo": "Descripción",
-      "texto": "La lechuza común es un ave mediana; mide de 33 a 35 cm de longitud y sus alas poseen una envergadura de 80 a 95 cm, con un peso medio para los adultos de 350 g, y sin diferencia aparente entre sexos.\n\nTiene un característico disco facial con forma de corazón y partes ventrales blancas en T. alba alba, aunque ello puede variar en otras subespecies. Los tarsos están emplumados, y tienen los dedos cubiertos con plumas modificadas de color grisáceo. El disco facial les ayuda a escuchar mejor, incluso a los sonidos más sutiles de sus presas.\n\nLas alas son relativamente cortas y redondeadas, lo cual no facilita los vuelos largos y poderosos, aunque la particular estructura de las filoplumas, especialmente suaves y desflecadas, dotan a esta rapaz de un vuelo silencioso, lo que hace que parezca que flotan antes que aletean.\n\nEmiten un grito lastimero y estridente, aunque la gran variedad de sonidos que producen dificulta la identificación, a excepción del inconfundible siseo que emite cuando se siente amenazada o cuando las crías piden alimento.\n\nPara cazar se muestran muy observadoras, moviendo imperceptiblemente la cabeza. En ocasiones se lanza desde una posición elevada. Posee una visión excelente cuando hay poca luz, y su oído es tan preciso que puede atacar a su presa en una oscuridad total."
-     },
-     {
-      "titulo": "Subespecies por continentes",
-      "texto": "Existen veintinueve subespecies reconocidas oficialmente, que se diferencian principalmente por el color del plumaje.\n\nEuropa:\n\nLas subespecies de Europa son:\n\nTyto alba alba (Scopoli, 1769) - Noruega, Suecia, Finlandia, Dinamarca, islas británicas, islas del Canal, Luxemburgo, Francia, España, Italia, Sicilia, Eslovenia, Croacia, Bosnia y Herzegovina, Montenegro, Serbia, Albania, Macedonia, Grecia, isla de Lesbos, Bulgaria, Rumania y Turquía.\n\nTyto alba guttata (Brehm Cl., 1831) - Islas británicas —rara/accidental—, Bélgica, Luxemburgo, Francia, España, Liechtenstein, Eslovenia, Croacia, Bosnia y Herzegovina, Montenegro, Serbia, Albania, Macedonia, Grecia, Bulgaria, Rumania, Ucrania, Oriente Medio, Turquía.\n\nTyto alba ernesti (Kleinschmidt O.,1901) - Endémica de las islas italianas de Cerdeña y Sicilia, así como de la isla francesa de Córcega. Accidental en la España peninsular e islas Baleares —Mallorca e Ibiza—.\n\nÁfrica:\n\nLas subespecies de África son:\n\nTyto alba affinis (Blyth, 1862) - África subsahariana, incluyendo las islas Comores, Madagascar, Pemba y Unguja, antes presente en las islas Seychelles. El plumaje de la subespecie alba varía gradualmente al plumaje de la subespecie affinis, en Egipto, especialmente en las cercanías de la frontera sudanesa. Se incluye en esta subespecie la subespecie hypermetra, existiendo dudas sobre si esta subespecie es distinta a la subespecie poensis.\n\nTyto alba detorta (Hartert, 1913) - Endémica de las islas de Cabo Verde. Es considerada en ocasiones una especie diferente a Tyto alba.\n\nTyto alba gracilirostris (Hartert, 1905) - Endémica de las islas Canarias (Fuerteventura, Lanzarote y archipiélago Chinijo, quizás presente antiguamente en el islote de Lobos).\n\nTyto alba poensis (Fraser, 1842) - Endémica de la isla de Bioko, puede tratarse también de la subespecie affinis.\n\nTyto alba thomensis (Hartlaub, 1852) - Endémica de la isla de Santo Tomé. La cita de Príncipe es errónea. Se considera en ocasiones una especie diferente a la especie Tyto alba.\n\nTyto alba schmitzi (Hartert, 1900) - Endémica de las islas de Madeira y Porto Santo, en el este del océano Atlántico.\n\nAsia:\n\nLas subespecies de Asia son:\n\nTyto alba erlangeri (=Tyto alba erlamgeri, Tyto alba erlangeri) (WL Sclater, 1921) - Grecia, sur de la isla de Creta e islas del mar Egeo hasta Chipre, Oriente Próximo y Oriente Medio, incluidas las costas de la península arábiga (Arabia Saudita, Yemen y Omán), al sur de la península del Sinaí (Emiratos Árabes Unidos, Catar, Baréin y Kuwait) hasta el suroeste y este de Irán. Esta subespecie podría ser asignada a las poblaciones norteafricanas. Es parecida a la subespecie ernesti.\n\nTyto alba stertens (Hartert, 1929) - Desde Pakistán pasando por la India hasta Yunnan y Vietnam, por el sur desde Tailandia hasta Sri Lanka. las lechuzas del sudeste asiático se consideran en ocasiones como pertenecientes a la subespecie javanica.\n\nTyto alba javanica (JFGmelin, 1788) - Península Malaya, islas Sonda, incluyendo las islas Kangean, Krakatoa y las Mil Islas, también el archipiélago Alor, Kalao y Tanahjampea en las islas Selayar, isla Kalaotoa y posiblemente el sur de la isla de Borneo.\n\nTyto alba sumbaensis (Hartert, 1897) - Endémica de la isla indonesia de Sumba. Parecida a la subespecie javanica.\n\nTyto alba deroepstorffi (Hume, 1875) - Endémica de las islas Andamán. Es considerada en ocasiones una especie distinta a Tyto alba.\n\nAmérica del Norte:\n\nEn América del Norte se encuentra una sola subespecie:\n\nTyto alba pratincola (Bonaparte, 1838) - América del Norte (desde el sur de Canadá hasta el centro de México), islas Bermudas, Bahamas, La Española y Hawái, presente y posteriormente extinta en Lord Howe Island. Se incluye en esta subespecie las siguientes subespecies, lucayana y podría incluir bondi, guatemalae, subandeana.\n\nCentroamérica y América del Sur:\n\nLas subespecies de Centroamérica y América del Sur son:\n\nTyto alba guatemalae (Ridgway, 1874) - Guatemala y sur de México, Centroamérica, Panamá y el norte de Colombia, islas Pearl. Se incluye en esta subespecie, la subespecie subandeana. Existen dudas sobre su pertenencia a la subespecie pratincola.\n\nTyto alba hellmayri (Griscom & Greenway, 1937) - Guyana, Surinam, Guayana Francesa, Brasil.\n\nTyto furcata (Temminck, 1827) - Islas de Cuba, Jamaica, Caimán. Se podría incluir a la subespecie niveicauda. Muchos la consideran especie plena.\n\nTyto alba niveicauda (Parkes & A. R. Phillips, 1978) - Endémica de la isla de la Juventud, al suroeste de Cuba. Existe dudas de que sea una subespecie distinta de la subespecie furcata.\n\nTyto alba hellmayri (Griscom y Greenway, 1937) - Al noreste de las tierras bajas de América del Sur, desde el este y sur de Venezuela, todo Brasil y la Guyana inglesa. Subespecie muy parecida a la subespecie tuidara, diferenciándose de esta por ser de mayor tamaño, se duda en ocasiones a cuál de estas subespecies pertenece.\n\nTyto alba tuidara (J. E. Gray, 1829) - Zonas bajas de América del Sur, desde el este de los Andes al sur del río Amazonas hasta Tierra del Fuego, también en las islas Malvinas. Incluye la subespecie hauchecornei y posiblemente hellmayri.\n\nTyto alba contempta (Hartert, 1898) - noreste y oeste de los Andes, desde Venezuela a través del este de Colombia (raro en la Cordillera Central y la Cordillera Occidental al sur de Perú. Se incluye en este subespecie la subespecie stictica.\n\nTyto alba punctatissima (G. R. Gray, 1838) - Conocida como lechuza de las Galápagos, al ser endémica de este archipiélago ecuatoriano. Se considera una especie distinta de Tyto alba.\n\nTyto alba bondi (Parkes & A. R. Phillips, 1978) - Endémica de las islas de la Bahía (Roatán y Guanaja), en Honduras. Existen dudas de que sea una subespecie distinta a la subespecie pratincola.\n\nTyto alba bargei (Hartert, 1892) - endémica de Curaçao y Bonaire, en las Antillas Neerlandesas.\n\nOceanía:\n\nLas subespecies de Oceanía son:\n\nTyto alba delicatula (Gould, 1837) - Australia e islotes cercanos (no en Tasmania), islas Sonda Menores (Savu, Timor, Jaco, Wetar, Kisar, Tanimbar, posiblemente Rote), Melanesia (Nueva Caledonia y las islas de la Lealtad; Aneityum, Erromango y Tanna Vanuatu, Islas Salomón incluido Bougainville, Long Island, Nissan, Buka y quizás Nueva Irlanda y Nueva Bretaña), oeste de la Polinesia (Rotuma y Fiyi, Niue, las Islas Samoa, Tonga, Wallis y Futuna), presente aunque posteriormente extinta en las islas de Lord Howe. En esta subespecie se incluyen las subespecies bellonae, everetti, kuehni, lifuensis y Lulu. Las lechuzas presentes en Fiyi requieren ser investigadas para determinar la subespecie a la que pertenecen.\n\nTyto alba meeki (Rothschild & Hartert, 1907) - Este de Nueva Guinea y Manam así como las islas Karkar. Similar a javanica.\n\nTyto alba crassirostris (Mayr, 1935) - Endémica de las islas de Tanga, en Papúa Nueva Guinea. Parecida a la subespecie delicatula.\n\nTyto alba interposita (Mayr, 1935) - Islas de Santa Cruz (islas Salomón) y al sur de las islas del banco de Efaté (Vanuatu). Parecida a la subespecie delicatula."
-     },
-     {
-      "titulo": "Reproducción",
-      "texto": "Anida en zonas y estructuras desarrolladas por el hombre, tales como campanarios, desvanes, graneros o ruinas. Más raramente, y fuera de estos entornos, prefiere los bosques abiertos, encamándose —no fabrica nidos— en huecos de árboles.\n\nCría en cualquier época del año, y pone entre cuatro y siete huevos, que incuba durante unos treinta y dos días. La incubación corre a cargo exclusivamente de la hembra y el macho caza para toda la familia. A los cincuenta días de vida las crías son capaces de volar, pero normalmente no se alejan de sus padres hasta los tres meses de vida."
-     },
-     {
-      "titulo": "Distribución y hábitat",
-      "texto": "Está presente en amplias regiones del mundo, excepto Canadá, Alaska, islas árticas, Escandinavia, la mayor parte de Asia —excepto el sur—, la zona central del desierto del Sáhara, islas de Indonesia y la Antártida. Son aves que viven generalmente asociadas a núcleos urbanos rurales, donde se reproducen, aunque dependen de zonas abiertas (campos de cultivo, estepas, roquedos, etc.), próximas a zonas de arbolado disperso, donde cazan. Son sedentarias, de hábitos nocturnos o crepusculares."
-     },
-     {
-      "titulo": "Alimentación",
-      "texto": "Se alimentan principalmente de pequeños roedores, especialmente ratones y musarañas, aunque también caza pequeños pájaros, insectos y, en menor medida, anfibios y reptiles.\n\nSu método de caza consiste en usar su amplio disco facial como una sofisticada parábola receptora de los sonidos que emiten sus presas, a las que así localiza para atraparlas con sus largos dedos, tras abalanzarse sobre ellas en un silencio casi absoluto. Una lechuza adulta come aproximadamente tres ratones diarios. Una pareja que críe entre tres y cinco pollos cazará muchos más roedores. Su capacidad para digerir huesos es muy pobre, por lo que las egagrópilas son grandes, de 4-6 cm x 2-2,5 cm, y contienen gran cantidad de huesos."
-     },
-     {
-      "titulo": "Amenazas",
-      "texto": "Aparte de la persecución humana, tienen pocos predadores, aunque los grandes búhos, como el búho real (Bubo bubo) pueden cazar algún ejemplar si se presenta la ocasión, pero la mayoría de las muerte son debidas al uso de rodenticidas en la agricultura y el atropello en las carreteras. Algunos granjeros fomentan la nidificación de lechuzas para controlar la proliferación de ratones"
      }
     ]
    },

@@ -376,6 +376,11 @@ def mapa_claves_desde(especies: list[dict]) -> dict[str, str]:
     gbif = de.leer_json(de.FUENTES / "gbif" / "especies.json")["especies"]
     wd = de.leer_wikidata()
     por_nombre = {e["nombre_cientifico"]: e["id"] for e in especies}
+    # Nombres repetidos por taxonomía: sus registros cuentan para el ave que queda.
+    import nombres_chile  # noqa: E402
+    for otro, queda in nombres_chile.UNIR.items():
+        if queda in por_nombre:
+            por_nombre.setdefault(otro, por_nombre[queda])
     mapa, por_item = {}, {}
     for k, g in gbif.items():
         id_ = por_nombre.get(g.get("canonicalName"))

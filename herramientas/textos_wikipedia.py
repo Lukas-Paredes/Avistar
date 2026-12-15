@@ -407,6 +407,11 @@ def quitar() -> None:
     """Aplica datos/revision/textos_quitar.json sobre textos_wikipedia.json ya armado
     (sirve sin volver a bajar los artículos). Se puede correr varias veces."""
     doc = de.leer_json(SALIDA)
+    ids = {e["id"] for e in de.leer_json(ESPECIES)["especies"]}
+    antes_n = len(doc["textos"])
+    doc["textos"] = [t for t in doc["textos"] if t["id"] in ids]  # aves sacadas de la lista
+    if len(doc["textos"]) != antes_n:
+        print(f"  {antes_n - len(doc['textos'])} textos de aves que ya no están en la lista")
     por_id = frases_a_quitar()
     total = 0
     for reg in doc["textos"]:

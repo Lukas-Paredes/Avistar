@@ -713,7 +713,8 @@ def armar() -> None:
     grupo_de: dict[str, str] = {}
     for k, g in gbif.items():
         n = g.get("canonicalName")
-        if g.get("rank") != "SPECIES" or not n or n in DOMESTICAS:
+        if (g.get("rank") != "SPECIES" or not n or n in DOMESTICAS
+                or n in nombres_chile.FUERA_DE_CHILE or n in nombres_chile.UNIR):
             continue
         grupo_de[k] = wd.get(k, {}).get("item") or n
     por_nombre: dict[str, str] = {}
@@ -829,12 +830,7 @@ def armar() -> None:
             e["faltantes"].append("nombre_comun: no está en la nómina del MMA ni en el anexo "
                                   "«Aves de Chile» de Wikipedia; viene de Wikidata o GBIF y "
                                   "puede no ser el nombre usado en Chile")
-        if n in nombres_chile.POSIBLES_DUPLICADOS:
-            e["faltantes"].append(
-                f"revisar: posible duplicado de {nombres_chile.POSIBLES_DUPLICADOS[n]}; en Chile "
-                "vive esa otra (según el anexo «Aves de Chile» y la taxonomía actual). Los "
-                "registros de GBIF con este nombre serían de la misma ave con otro nombre")
-        elif anexo and n not in marcas_anexo:
+        if anexo and n not in marcas_anexo:
             e["faltantes"].append("revisar: no aparece en el anexo «Aves de Chile» de Wikipedia; "
                                   "puede ser un registro dudoso o un nombre científico distinto")
         e["faltantes"] += notas_mma.get(n, [])
