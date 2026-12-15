@@ -82,3 +82,16 @@ def test_sonido_xenocanto_elige_bien():
     s = d.sonido_xenocanto("Turdus falcklandii", grab, "2026-12-15")
     assert s["archivo"] == "elegido" and s["licencia"] == "CC BY 4.0"
     assert d.sonido_xenocanto("Turdus falcklandii", grab[:2], "2026-12-15") is None
+
+
+def test_sonido_inaturalist_filtra_licencia_y_especie():
+    base = {"archivo": "a", "pagina": "p", "autor": "X", "especie": "Mimus thenca", "pais": "CL"}
+    sonidos = [
+        {**base, "licencia": "CC BY-NC 4.0"},
+        {**base, "licencia": "CC BY 4.0", "especie": "Mimus saturninus"},
+        {**base, "licencia": "CC BY 4.0", "pais": "AR", "archivo": "argentina"},
+        {**base, "licencia": "CC0 1.0", "archivo": "chile"},
+    ]
+    s = d.sonido_inaturalist("Mimus thenca", sonidos, "2026-12-15")
+    assert s["archivo"] == "chile" and s["licencia"] == "CC0 1.0"
+    assert d.sonido_inaturalist("Mimus thenca", sonidos[:2], "2026-12-15") is None
