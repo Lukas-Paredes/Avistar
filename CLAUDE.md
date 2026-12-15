@@ -25,6 +25,7 @@ python3 -m pytest                             # todas las pruebas
 python3 herramientas/validar_licencias.py     # revisa que todo dato tenga fuente y licencia
 python3 herramientas/procesar_snaspe.py       # Snaspe.zip (BCN) → datos/procesados/lugares.geojson
 python3 herramientas/validar_lugares.py       # cada lugar con nombre, región y polígono válido
+python3 herramientas/calcular_presencia.py armar   # conteos GBIF → datos/procesados/presencia.json (+ meses en especies.json)
 ```
 
 ## Reglas duras (no se negocian)

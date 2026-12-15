@@ -785,6 +785,14 @@ def armar() -> None:
          "enlace": "https://commons.wikimedia.org/", "licencia": "CC0, dominio público, CC BY o CC BY-SA",
          "fecha": son_doc["fecha"]},
     ]
+    # Tarea 4: meses_presente, estatus y migratoria desde los conteos de GBIF por mes.
+    import calcular_presencia  # noqa: E402 (import aquí para evitar import circular)
+    calcular_presencia.completar_especies(especies)
+    if calcular_presencia.CONTEO_CHILE.exists():
+        fuentes.append({"id": "gbif_meses", "nombre": "GBIF: registros de aves por mes en Chile "
+                        "(CC0 o CC BY 4.0, observaciones desde 2000) para meses_presente y estatus",
+                        "enlace": "https://www.gbif.org/", "licencia": "CC BY 4.0",
+                        "fecha": leer_json(calcular_presencia.CONTEO_CHILE)["fecha"]})
     esp.guardar(especies, fuentes)
     errores = esp.validar(especies)
     print(f"especies.json: {len(especies)} especies, {len(errores)} problemas")

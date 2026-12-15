@@ -38,8 +38,8 @@ Todas las aves de Chile, una ficha de datos por especie. Lo arma `herramientas/e
 | `nombre_comun` | Nombre en español | 1) nombre oficial chileno de la nómina del MMA; 2) Wikidata (CC0); 3) Catalogue of Life o ITIS vía GBIF. Si no viene del MMA, `faltantes` avisa que puede no ser el nombre que se usa en Chile |
 | `otros_nombres` | Los demás nombres en español de esas mismas fuentes | Igual que arriba |
 | `endemica` | Solo vive en Chile | MMA; si la especie no está en la nómina, Wikidata ("endémica de" = Chile) |
-| `estatus`, `migratoria` | `residente`, `visitante_estival`, etc. | **Vacío por ahora.** No hay una lista con licencia abierta que lo diga por especie; se deducirá de los meses en la Tarea 4 |
-| `meses_presente` | Meses del año (1 a 12) en que está en Chile | **Vacío por ahora.** Se calcula en la Tarea 4 con registros de GBIF. No se supone |
+| `estatus`, `migratoria` | `residente`, `visitante_estival`, `visitante_invernal` | Deducido de los registros de GBIF por mes (Tarea 4). Vacío si el patrón no es claro. Reglas en `docs/PRESENCIA.md` |
+| `meses_presente` | Meses del año (1 a 12) en que está en Chile | Registros de GBIF (CC0/CC BY) por mes en todo Chile (Tarea 4). Vacío si hay menos de 50 registros. Reglas en `docs/PRESENCIA.md` |
 | `conservacion.chile` | Categoría oficial chilena y decreto | Nómina del MMA (Reglamento de Clasificación de Especies). Si tiene varias categorías por zona o subespecie, se usa la de mayor amenaza (igual que el MMA en sus estadísticas) y el texto completo va en `detalle` |
 | `conservacion.uicn` | Categoría mundial | Lista Roja UICN, tomada desde Wikidata (CC0). No se usa iucnredlist.org: sus términos prohíben el uso comercial |
 | `sensible` | No mostrar ubicación fina | Amenazada (CR, EN o VU) en Chile o en la UICN |
