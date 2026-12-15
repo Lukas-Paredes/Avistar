@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "Avistar",
+    "slug": "avistar",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#F4EFE6",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "cl.avistar.app"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Avistar usa tu ubicación solo para saber en qué parque estás. No sale de tu teléfono."
+        }
+      ]
+    ],
+    "scheme": "avistar",
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

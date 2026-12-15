@@ -1,0 +1,24 @@
+import { Stack } from 'expo-router/stack';
+import { StatusBar } from 'expo-status-bar';
+import { ProveedorEstado } from '../almacen/Estado';
+import { color } from '../tema';
+
+export default function Raiz() {
+  return (
+    <ProveedorEstado>
+      <StatusBar style="dark" />
+      <Stack
+        screenOptions={{
+          headerStyle: { backgroundColor: color.fondo },
+          headerTintColor: color.bosque,
+          headerTitleStyle: { fontWeight: '700' },
+          contentStyle: { backgroundColor: color.fondo },
+        }}
+      >
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="ave/[id]" options={{ title: 'Ficha del ave' }} />
+        <Stack.Screen name="anotar" options={{ title: 'La vi', presentation: 'modal' }} />
+      </Stack>
+    </ProveedorEstado>
+  );
+}
