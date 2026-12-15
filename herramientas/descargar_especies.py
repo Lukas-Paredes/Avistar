@@ -352,9 +352,9 @@ def curl(url: str, intentos: int = 5) -> tuple[str, str]:
         if codigo in ("200", "404"):
             return codigo, cuerpo
         espera = 60 if codigo == "429" else 5 * (n + 1)
-        print(f"  Commons respondió {codigo or r.returncode}; espero {espera} s")
+        print(f"  El servidor respondió {codigo or r.returncode}; espero {espera} s")
         time.sleep(espera)
-    raise RuntimeError(f"Commons no respondió: {url}")
+    raise RuntimeError(f"El servidor no respondió: {url}")
 
 
 def archivos_de_audio(nombre: str) -> list[str]:
