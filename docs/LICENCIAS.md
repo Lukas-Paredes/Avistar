@@ -13,6 +13,7 @@ El validador (`python3 herramientas/validar_licencias.py`) revisa que cada archi
 
 | Archivos | Fuente | Autor | Licencia | Enlace | Fecha |
 | --- | --- | --- | --- | --- | --- |
+| `mapa_base_chile.geojson` | Natural Earth 1:10m (admin 1 regiones, admin 0 países, lagos), rama master versión 5.2.0-pre, simplificado con `herramientas/mapa_base_chile.py` | Natural Earth (Tom Patterson, Nathaniel Vaughn Kelso y colaboradores) | Dominio público | https://github.com/nvkelso/natural-earth-vector/tree/master/geojson | 2026-12-15 |
 | `especies.json` | GBIF: especies de aves con registros en Chile y su taxonomía (api.gbif.org) | GBIF.org y las instituciones que publican los registros | CC BY 4.0 | https://www.gbif.org/ | 2026-12-15 |
 | `especies.json` | Nómina de especies según estado de conservación, Reglamento de Clasificación de Especies (nombre común chileno, endemismo, categoría y decreto) | Ministerio del Medio Ambiente de Chile | Dato oficial de uso libre | https://clasificacionespecies.mma.gob.cl/ | 2026-12-15 |
 | `especies.json` | Wikidata: nombres en español, categoría UICN y endemismo | Colaboradores de Wikidata | CC0 1.0 | https://www.wikidata.org/ | 2026-12-15 |
