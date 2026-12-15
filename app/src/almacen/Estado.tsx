@@ -20,7 +20,7 @@ const Contexto = createContext<Estado | null>(null);
 
 export function ProveedorEstado({ children }: { children: ReactNode }) {
   const [avistamientos, setAvistamientos] = useState<Avistamiento[]>([]);
-  const [lugarElegido, elegirLugar] = useState(lugares[0]?.properties.id ?? '');
+  const [lugarElegido, elegirLugar] = useState(lugares.find((l) => l.properties.id === 'parque-nacional-la-campana')?.properties.id ?? lugares[0]?.properties.id ?? '');
 
   useEffect(() => {
     AsyncStorage.getItem(CLAVE).then((t) => t && setAvistamientos(JSON.parse(t)));

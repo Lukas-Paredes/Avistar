@@ -17,6 +17,7 @@ export interface Credito {
 export interface Especie {
   id: string;
   nombre_comun: string;
+  otros_nombres?: string[];
   nombre_cientifico: string;
   familia: string | null;
   endemica: boolean | null;
@@ -52,6 +53,8 @@ export interface PropiedadesLugar {
   /** [longitud, latitud] */
   centro: [number, number];
   superficie_ha: number | null;
+  /** Categoría según la fuente (Parque, Reserva, Monumento, Santuario). */
+  categoria_fuente?: string;
 }
 
 export interface Lugar {
@@ -82,4 +85,16 @@ export interface Avistamiento {
   lugar: string | null;
   fecha: string; // ISO
   nota?: string;
+}
+
+/** Resumen de Wikipedia en español de cada ave (CC BY-SA 4.0). Ver docs/TEXTOS.md. */
+export interface TextoAve {
+  id: string;
+  titulo: string;
+  url: string;
+  historial: string;
+  licencia: string;
+  licencia_url: string;
+  modificado: boolean;
+  resumen: string;
 }

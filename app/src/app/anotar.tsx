@@ -5,7 +5,8 @@ import { useMemo, useState } from 'react';
 import { Linking, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { useEstado } from '../almacen/Estado';
 import { AvisoEjemplo, Boton, s, Seccion } from '../componentes/ui';
-import { avesDelMes, especie, especies, lugar, lugares, MESES, mesActual, nivelEn } from '../datos';
+import { SelectorLugar } from '../componentes/SelectorLugar';
+import { avesDelMes, buscarEspecies, especie, HAY_PRESENCIA, lugar, MESES, mesActual, nivelEn } from '../datos';
 import { color, letra } from '../tema';
 
 export default function Anotar() {
@@ -15,17 +16,22 @@ export default function Anotar() {
   const [lugarId, setLugarId] = useState<string | null>(params.lugar ?? lugarElegido ?? null);
   const [busqueda, setBusqueda] = useState('');
   const [pedirConfirmar, setPedirConfirmar] = useState(false);
+  const [cambiarLugar, setCambiarLugar] = useState(false);
   const mes = mesActual();
 
   const opciones = useMemo(() => {
-    const q = busqueda.trim().toLowerCase();
-    if (q) return especies.filter((e) => e.nombre_comun.toLowerCase().includes(q) || e.nombre_cientifico.toLowerCase().includes(q));
-    return lugarId ? avesDelMes(lugarId, mes).map((x) => x.especie) : especies;
+    if (!busqueda.trim() && lugarId && HAY_PRESENCIA) {
+      const delLugar = avesDelMes(lugarId, mes).map((x) => x.especie);
+      if (delLugar.length) return delLugar;
+    }
+    // Son casi 500 aves: se muestran las primeras 30 que calzan con la búsqueda.
+    return buscarEspecies(busqueda).slice(0, 30);
   }, [busqueda, lugarId, mes]);
 
   const elegida = especie(especieId);
   const nivel = elegida ? nivelEn(lugarId, elegida.id, mes) : null;
-  const esRara = !!elegida && !!lugarId && (nivel === 'rara' || nivel === null);
+  // Sin datos de presencia (Tarea 4) no se puede saber si es rara: no se pregunta.
+  const esRara = HAY_PRESENCIA && !!elegida && !!lugarId && (nivel === 'rara' || nivel === null);
 
   async function guardar() {
     if (!elegida) return;
@@ -40,13 +46,11 @@ export default function Anotar() {
       <AvisoEjemplo />
       <View style={s.contenido}>
         <Seccion titulo="¿Dónde?">
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-            {lugares.map((l) => (
-              <Boton key={l.properties.id} texto={l.properties.nombre} secundario={lugarId !== l.properties.id}
-                onPress={() => { setLugarId(l.properties.id); setPedirConfirmar(false); }} estilo={{ paddingVertical: 8, minHeight: 44 }} />
-            ))}
-            <Boton texto="Otro sector" secundario={lugarId !== null} onPress={() => setLugarId(null)} estilo={{ paddingVertical: 8, minHeight: 44 }} />
-          </View>
+          <Text style={s.texto}>{lugarId ? lugar(lugarId)?.properties.nombre : 'Otro sector (fuera de un parque)'}</Text>
+          <Boton texto={cambiarLugar ? 'Cerrar' : 'Cambiar'} secundario onPress={() => setCambiarLugar(!cambiarLugar)} />
+          {cambiarLugar && (
+            <SelectorLugar conOtroSector alElegir={(id) => { setLugarId(id); setPedirConfirmar(false); setCambiarLugar(false); }} />
+          )}
         </Seccion>
 
         <Seccion titulo="¿Qué ave?">
@@ -57,7 +61,13 @@ export default function Anotar() {
             accessibilityLabel="Buscar ave por nombre"
             style={{ fontSize: letra.normal, borderWidth: 1, borderColor: color.borde, borderRadius: 10, padding: 12, backgroundColor: color.fondo }}
           />
-          {!busqueda && lugarId && <Text style={s.textoSuave}>Mostrando las aves de {lugar(lugarId)?.properties.nombre} en {MESES[mes - 1]}.</Text>}
+          {!busqueda && lugarId && HAY_PRESENCIA && <Text style={s.textoSuave}>Mostrando las aves de {lugar(lugarId)?.properties.nombre} en {MESES[mes - 1]}.</Text>}
+          {elegida && !opciones.some((e) => e.id === elegida.id) && (
+            <View style={[s.fila, { backgroundColor: color.bosqueClaro }]}>
+              <Text style={[s.texto, { flex: 1, paddingHorizontal: 6 }]}>{elegida.nombre_comun}</Text>
+              <Text style={{ color: color.bosque, fontWeight: '700' }}>Elegida</Text>
+            </View>
+          )}
           {opciones.map((e) => (
             <Pressable key={e.id} onPress={() => { setEspecieId(e.id); setPedirConfirmar(false); }} style={[s.fila, especieId === e.id && { backgroundColor: color.bosqueClaro }]}
               accessibilityRole="radio" accessibilityState={{ checked: especieId === e.id }} accessibilityLabel={e.nombre_comun}>
