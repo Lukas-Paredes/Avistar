@@ -145,11 +145,16 @@
     "uicn": null
    },
    "sensible": true,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1825690.wav?1774623471",
+    "pagina": "https://www.inaturalist.org/sounds/1825690",
+    "autor": "Charlie O'Brien",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.uicn: sin dato en la fuente",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -236,11 +241,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/862980.m4a?1703185811",
+    "pagina": "https://www.inaturalist.org/sounds/862980",
+    "autor": "Nicolas Olejnik",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -272,11 +282,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1694940.m4a?1763239589",
+    "pagina": "https://www.inaturalist.org/sounds/1694940",
+    "autor": "August T",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -443,11 +458,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1106665.m4a?1719180253",
+    "pagina": "https://www.inaturalist.org/sounds/1106665",
+    "autor": "Eduardo Luis Beltrocco",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -602,10 +622,15 @@
     }
    },
    "sensible": true,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1239947.m4a?1730125276",
+    "pagina": "https://www.inaturalist.org/sounds/1239947",
+    "autor": "gsexauer",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -635,10 +660,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1952353.m4a?1778862629",
+    "pagina": "https://www.inaturalist.org/sounds/1952353",
+    "autor": "Valentin Moser",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -694,10 +724,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/807308.wav?1693955312",
+    "pagina": "https://www.inaturalist.org/sounds/807308",
+    "autor": "Jose Luis Navarro",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -810,11 +845,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1870437.wav?1776640104",
+    "pagina": "https://www.inaturalist.org/sounds/1870437",
+    "autor": "Pablo H Capovilla",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -851,11 +891,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1750073.wav?1769354588",
+    "pagina": "https://www.inaturalist.org/sounds/1750073",
+    "autor": "Jeremy Barker",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -940,11 +985,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/316230.mp3?1634189498",
+    "pagina": "https://www.inaturalist.org/sounds/316230",
+    "autor": "Leonardo Mondaca Lara",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -1068,11 +1118,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/338070.wav?1639702179",
+    "pagina": "https://www.inaturalist.org/sounds/338070",
+    "autor": "Jonathan Layman",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -1257,11 +1312,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/592775.m4a?1675540555",
+    "pagina": "https://www.inaturalist.org/sounds/592775",
+    "autor": "Eduardo Luis Beltrocco",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -1519,10 +1579,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1828943.wav?1774804403",
+    "pagina": "https://www.inaturalist.org/sounds/1828943",
+    "autor": "Naelin",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -1574,11 +1639,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/892172.wav?1707408986",
+    "pagina": "https://www.inaturalist.org/sounds/892172",
+    "autor": "Pablo H Capovilla",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -1603,11 +1673,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1743715.mp3?1768685796",
+    "pagina": "https://www.inaturalist.org/sounds/1743715",
+    "autor": "Guy Babineau",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -1642,11 +1717,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1772027.m4a?1771512933",
+    "pagina": "https://www.inaturalist.org/sounds/1772027",
+    "autor": "murl10",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -1673,11 +1753,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1743718.mp3?1768685928",
+    "pagina": "https://www.inaturalist.org/sounds/1743718",
+    "autor": "Guy Babineau",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -1739,11 +1824,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1734758.wav?1767749087",
+    "pagina": "https://www.inaturalist.org/sounds/1734758",
+    "autor": "Grete Pasch",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -1891,11 +1981,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1107301.wav?1719232844",
+    "pagina": "https://www.inaturalist.org/sounds/1107301",
+    "autor": "Cas Colangelo",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -1929,11 +2024,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/2164868.m4a?1789852007",
+    "pagina": "https://www.inaturalist.org/sounds/2164868",
+    "autor": "Marcello Mastroianni Albuquerque Araújo",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -2423,11 +2523,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1491277.wav?1748498362",
+    "pagina": "https://www.inaturalist.org/sounds/1491277",
+    "autor": "Eric Schmidt",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -2542,11 +2647,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1721467.mp3?1766347139",
+    "pagina": "https://www.inaturalist.org/sounds/1721467",
+    "autor": "Ellky Arteta Paredes",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -2574,11 +2684,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1721874.mp3?1766389021",
+    "pagina": "https://www.inaturalist.org/sounds/1721874",
+    "autor": "Richard Littauer",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -2664,11 +2779,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/153047.m4a?1607520488",
+    "pagina": "https://www.inaturalist.org/sounds/153047",
+    "autor": "Darío De la Fuente",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -2725,11 +2845,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1868426.wav?1776559693",
+    "pagina": "https://www.inaturalist.org/sounds/1868426",
+    "autor": "Naelin",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -2794,11 +2919,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1843023.wav?1775441354",
+    "pagina": "https://www.inaturalist.org/sounds/1843023",
+    "autor": "Arturo Benavides Mendoza",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -2868,11 +2998,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/684897.wav?1683423011",
+    "pagina": "https://www.inaturalist.org/sounds/684897",
+    "autor": "Franco Arenas",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -2896,11 +3031,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/330678.mp3?1637330485",
+    "pagina": "https://www.inaturalist.org/sounds/330678",
+    "autor": "Alfonso Benítez-Mora",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -2924,11 +3064,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/510362.m4a?1659190876",
+    "pagina": "https://www.inaturalist.org/sounds/510362",
+    "autor": "Eduardo Luis Beltrocco",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -2993,11 +3138,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1856016.wav?1776043156",
+    "pagina": "https://www.inaturalist.org/sounds/1856016",
+    "autor": "Paulo C. O. Cunha",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -3269,10 +3419,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1352334.m4a?1743196699",
+    "pagina": "https://www.inaturalist.org/sounds/1352334",
+    "autor": "Richard Littauer",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -3463,11 +3618,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1921124.m4a?1777746578",
+    "pagina": "https://www.inaturalist.org/sounds/1921124",
+    "autor": "Miguel A. Paixão",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -3634,11 +3794,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1285858.mp3?1736890887",
+    "pagina": "https://www.inaturalist.org/sounds/1285858",
+    "autor": "steve b",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -3721,11 +3886,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/2023633.m4a?1781538343",
+    "pagina": "https://www.inaturalist.org/sounds/2023633",
+    "autor": "Camila",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -3870,11 +4040,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1869226.m4a?1776603043",
+    "pagina": "https://www.inaturalist.org/sounds/1869226",
+    "autor": "Valentin Moser",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -3981,11 +4156,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1607479.m4a?1755436757",
+    "pagina": "https://www.inaturalist.org/sounds/1607479",
+    "autor": "Valentín Alfano",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -4035,11 +4215,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/155623.m4a?1609102596",
+    "pagina": "https://www.inaturalist.org/sounds/155623",
+    "autor": "Darío De la Fuente",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -4231,11 +4416,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/499245.mp3?1657834616",
+    "pagina": "https://www.inaturalist.org/sounds/499245",
+    "autor": "Nicolas Olejnik",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -4255,12 +4445,17 @@
     "uicn": null
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/542748.mp3?1664470365",
+    "pagina": "https://www.inaturalist.org/sounds/542748",
+    "autor": "Nicolas Olejnik",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
     "conservacion.uicn: sin dato en la fuente",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: sin nombre en español en el MMA ni en Wikidata"
    ]
@@ -4430,11 +4625,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/500770.mp3?1658006671",
+    "pagina": "https://www.inaturalist.org/sounds/500770",
+    "autor": "Nicolas Olejnik",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -4461,11 +4661,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1363043.wav?1743885449",
+    "pagina": "https://www.inaturalist.org/sounds/1363043",
+    "autor": "Eric Schmidt",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -4515,11 +4720,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/788797.wav?1691558148",
+    "pagina": "https://www.inaturalist.org/sounds/788797",
+    "autor": "Franco Arenas",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -4544,11 +4754,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1390735.wav?1745394823",
+    "pagina": "https://www.inaturalist.org/sounds/1390735",
+    "autor": "Eric Schmidt",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -4572,11 +4787,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1707824.wav?1764707297",
+    "pagina": "https://www.inaturalist.org/sounds/1707824",
+    "autor": "Jan Ebr & Ivana Ebrová",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -4626,11 +4846,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1701650.mp3?1763984915",
+    "pagina": "https://www.inaturalist.org/sounds/1701650",
+    "autor": "Valentín Alfano",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -4707,11 +4932,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/864286.m4a?1703434211",
+    "pagina": "https://www.inaturalist.org/sounds/864286",
+    "autor": "Nicolas Olejnik",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -4776,10 +5006,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/364424.wav?1646254212",
+    "pagina": "https://www.inaturalist.org/sounds/364424",
+    "autor": "steve b",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -4841,10 +5076,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1942291.m4a?1778451238",
+    "pagina": "https://www.inaturalist.org/sounds/1942291",
+    "autor": "Robert Brewer",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -4926,12 +5166,17 @@
     "uicn": null
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1868284.wav?1776555280",
+    "pagina": "https://www.inaturalist.org/sounds/1868284",
+    "autor": "Gabriel Cardoso Fialho",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
     "conservacion.uicn: sin dato en la fuente",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -5017,11 +5262,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1748621.wav?1769180802",
+    "pagina": "https://www.inaturalist.org/sounds/1748621",
+    "autor": "Fabrício Mil Homens Riella",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -5081,12 +5331,17 @@
     "uicn": null
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1721130.mp3?1766300317",
+    "pagina": "https://www.inaturalist.org/sounds/1721130",
+    "autor": "Richard Littauer",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
     "conservacion.uicn: sin dato en la fuente",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -5415,11 +5670,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1734713.m4a?1767743464",
+    "pagina": "https://www.inaturalist.org/sounds/1734713",
+    "autor": "Max Alejandro",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -5444,11 +5704,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1824176.mp3?1774540442",
+    "pagina": "https://www.inaturalist.org/sounds/1824176",
+    "autor": "Leonardo Mondaca Lara",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -5587,12 +5852,17 @@
     "uicn": null
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://commons.wikimedia.org/wiki/Special:FilePath/Sturnella_bellicosa_-_Peruvian_Meadowlark_XC243130.mp3",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Sturnella_bellicosa_-_Peruvian_Meadowlark_XC243130.mp3",
+    "autor": "Niels Krabbe",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
     "conservacion.uicn: sin dato en la fuente",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -5612,12 +5882,17 @@
     "uicn": null
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1689365.mp3?1762625037",
+    "pagina": "https://www.inaturalist.org/sounds/1689365",
+    "autor": "NatureVort",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
     "conservacion.uicn: sin dato en la fuente",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -5704,10 +5979,15 @@
     }
    },
    "sensible": true,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/2055006.wav?1783098550",
+    "pagina": "https://www.inaturalist.org/sounds/2055006",
+    "autor": "Matteo Bellucci",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -5768,12 +6048,17 @@
     "uicn": null
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/2025859.mp3?1781641320",
+    "pagina": "https://www.inaturalist.org/sounds/2025859",
+    "autor": "Joaquín Krasuk",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
     "conservacion.uicn: sin dato en la fuente",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -5797,12 +6082,17 @@
     "uicn": null
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1584976.wav?1753708636",
+    "pagina": "https://www.inaturalist.org/sounds/1584976",
+    "autor": "Eric Schmidt",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
     "conservacion.uicn: sin dato en la fuente",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -5955,11 +6245,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1596791.wav?1754600956",
+    "pagina": "https://www.inaturalist.org/sounds/1596791",
+    "autor": "Eric Schmidt",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -6019,12 +6314,17 @@
     "uicn": null
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1917827.m4a?1777653530",
+    "pagina": "https://www.inaturalist.org/sounds/1917827",
+    "autor": "Drew Baxter",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
     "conservacion.uicn: sin dato en la fuente",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -6146,11 +6446,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1669999.mp3?1760690144",
+    "pagina": "https://www.inaturalist.org/sounds/1669999",
+    "autor": "Damien Wallace",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -6172,11 +6477,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1730702.m4a?1767370814",
+    "pagina": "https://www.inaturalist.org/sounds/1730702",
+    "autor": "Ben Gruhot",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -6336,11 +6646,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/2020741.mp3?1781409339",
+    "pagina": "https://www.inaturalist.org/sounds/2020741",
+    "autor": "Damien Wallace",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -6398,10 +6713,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1057922.m4a?1716644283",
+    "pagina": "https://www.inaturalist.org/sounds/1057922",
+    "autor": "TEAMVALOR786 Succulents and cacti, The future of nature is in your hands",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -6491,11 +6811,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/120789.mp3?1594750924",
+    "pagina": "https://www.inaturalist.org/sounds/120789",
+    "autor": "RAP",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -6519,11 +6844,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/777257.m4a?1690215452",
+    "pagina": "https://www.inaturalist.org/sounds/777257",
+    "autor": "carotuga",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -6549,11 +6879,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/2040509.wav?1782301433",
+    "pagina": "https://www.inaturalist.org/sounds/2040509",
+    "autor": "Pablo H Capovilla",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -6577,11 +6912,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1609757.wav?1755647723",
+    "pagina": "https://www.inaturalist.org/sounds/1609757",
+    "autor": "Pablo H Capovilla",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -6606,11 +6946,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/66955.mp3?1586114551",
+    "pagina": "https://www.inaturalist.org/sounds/66955",
+    "autor": "Fernando Sessegolo",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -6969,11 +7314,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/549762.mp3?1665826787",
+    "pagina": "https://www.inaturalist.org/sounds/549762",
+    "autor": "Svend Hansen",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -7064,10 +7414,15 @@
     }
    },
    "sensible": true,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/2004585.mp3?1780726544",
+    "pagina": "https://www.inaturalist.org/sounds/2004585",
+    "autor": "Damien Wallace",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -7171,12 +7526,17 @@
     "uicn": null
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1560365.wav?1751989286",
+    "pagina": "https://www.inaturalist.org/sounds/1560365",
+    "autor": "Kalvin Chan",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
     "conservacion.uicn: sin dato en la fuente",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -7389,10 +7749,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/927124.mp3?1710342202",
+    "pagina": "https://www.inaturalist.org/sounds/927124",
+    "autor": "Christoph Moning",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -7450,11 +7815,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/832396.m4a?1697565845",
+    "pagina": "https://www.inaturalist.org/sounds/832396",
+    "autor": "Nicolas Olejnik",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -7515,11 +7885,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1721733.mp3?1766379188",
+    "pagina": "https://www.inaturalist.org/sounds/1721733",
+    "autor": "Richard Littauer",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -8020,10 +8395,15 @@
     }
    },
    "sensible": true,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/127675.mp3?1596608068",
+    "pagina": "https://www.inaturalist.org/sounds/127675",
+    "autor": "John Barkla",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -8106,10 +8486,15 @@
     }
    },
    "sensible": true,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/582476.m4a?1673172005",
+    "pagina": "https://www.inaturalist.org/sounds/582476",
+    "autor": "Awhesian",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -8429,11 +8814,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/309061.mp3?1632516862",
+    "pagina": "https://www.inaturalist.org/sounds/309061",
+    "autor": "Oscar Dove",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -8453,12 +8843,17 @@
     "uicn": null
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/130301.mp3?1597526114",
+    "pagina": "https://www.inaturalist.org/sounds/130301",
+    "autor": "Spencer McIntyre",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
     "conservacion.uicn: sin dato en la fuente",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -8537,11 +8932,16 @@
     "uicn": null
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1743066.m4a?1768645338",
+    "pagina": "https://www.inaturalist.org/sounds/1743066",
+    "autor": "Benni",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.uicn: sin dato en la fuente",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -8625,12 +9025,17 @@
     "uicn": null
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1740228.mp3?1768283868",
+    "pagina": "https://www.inaturalist.org/sounds/1740228",
+    "autor": "Damien Wallace",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
     "conservacion.uicn: sin dato en la fuente",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -8658,10 +9063,15 @@
     }
    },
    "sensible": true,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/927090.mp3?1710340418",
+    "pagina": "https://www.inaturalist.org/sounds/927090",
+    "autor": "Christoph Moning",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -8685,11 +9095,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1334712.m4a?1741970711",
+    "pagina": "https://www.inaturalist.org/sounds/1334712",
+    "autor": "Luke Padon",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -8716,10 +9131,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/642006.mp3?1681406674",
+    "pagina": "https://www.inaturalist.org/sounds/642006",
+    "autor": "Leonardo Mondaca Lara",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -8778,11 +9198,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1207094.m4a?1726924747",
+    "pagina": "https://www.inaturalist.org/sounds/1207094",
+    "autor": "Pavel Kacl",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -8868,11 +9293,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/788799.wav?1691558241",
+    "pagina": "https://www.inaturalist.org/sounds/788799",
+    "autor": "Franco Arenas",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -8965,11 +9395,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1198031.wav?1725982487",
+    "pagina": "https://www.inaturalist.org/sounds/1198031",
+    "autor": "Naelin",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -9052,12 +9487,17 @@
     "uicn": null
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/578391.m4a?1672370249",
+    "pagina": "https://www.inaturalist.org/sounds/578391",
+    "autor": "Valentín Alfano",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
     "conservacion.uicn: sin dato en la fuente",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -9090,10 +9530,15 @@
     }
    },
    "sensible": true,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1239035.m4a?1730031692",
+    "pagina": "https://www.inaturalist.org/sounds/1239035",
+    "autor": "Álvaro Parra Valdivia",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -9119,11 +9564,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1744888.wav?1768757008",
+    "pagina": "https://www.inaturalist.org/sounds/1744888",
+    "autor": "Valentín Alfano",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -9181,11 +9631,16 @@
     "uicn": null
    },
    "sensible": true,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1752053.m4a?1769556207",
+    "pagina": "https://www.inaturalist.org/sounds/1752053",
+    "autor": "Valentín Alfano",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.uicn: sin dato en la fuente",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -9367,11 +9822,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1685404.m4a?1762189528",
+    "pagina": "https://www.inaturalist.org/sounds/1685404",
+    "autor": "Ricardo Barrientos",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -9397,11 +9857,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/927088.mp3?1710340084",
+    "pagina": "https://www.inaturalist.org/sounds/927088",
+    "autor": "Christoph Moning",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -9423,11 +9888,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/788794.wav?1691557868",
+    "pagina": "https://www.inaturalist.org/sounds/788794",
+    "autor": "Franco Arenas",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -9459,10 +9929,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1382174.wav?1745063817",
+    "pagina": "https://www.inaturalist.org/sounds/1382174",
+    "autor": "Eric Schmidt",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -9487,11 +9962,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/927134.mp3?1710342561",
+    "pagina": "https://www.inaturalist.org/sounds/927134",
+    "autor": "Christoph Moning",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -9549,11 +10029,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/2024345.mp3?1781568204",
+    "pagina": "https://www.inaturalist.org/sounds/2024345",
+    "autor": "Leonardo Mondaca Lara",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -9871,10 +10356,15 @@
     }
    },
    "sensible": true,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/464264.wav?1654598955",
+    "pagina": "https://www.inaturalist.org/sounds/464264",
+    "autor": "Dan MacNeal",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -9903,11 +10393,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1706524.wav?1764554760",
+    "pagina": "https://www.inaturalist.org/sounds/1706524",
+    "autor": "Dan MacNeal",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -9933,11 +10428,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/2200617.mp3?1792305716",
+    "pagina": "https://www.inaturalist.org/sounds/2200617",
+    "autor": "Damien Wallace",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -10003,11 +10503,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1476156.wav?1747846262",
+    "pagina": "https://www.inaturalist.org/sounds/1476156",
+    "autor": "Liren Varghese",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -10040,10 +10545,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1501971.wav?1748904504",
+    "pagina": "https://www.inaturalist.org/sounds/1501971",
+    "autor": "Kalvin Chan",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -10201,10 +10711,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/2127658.wav?1787272422",
+    "pagina": "https://www.inaturalist.org/sounds/2127658",
+    "autor": "Fabrício Mil Homens Riella",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -10227,11 +10742,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/2126558.wav?1787192092",
+    "pagina": "https://www.inaturalist.org/sounds/2126558",
+    "autor": "Pablo H Capovilla",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -10292,11 +10812,16 @@
     }
    },
    "sensible": true,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/89370.mp3?1589639399",
+    "pagina": "https://www.inaturalist.org/sounds/89370",
+    "autor": "Jeff Ward",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -10324,11 +10849,16 @@
     }
    },
    "sensible": true,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1919339.wav?1777692342",
+    "pagina": "https://www.inaturalist.org/sounds/1919339",
+    "autor": "Trinity Berry",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -10364,10 +10894,15 @@
     }
    },
    "sensible": true,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1706502.wav?1764553641",
+    "pagina": "https://www.inaturalist.org/sounds/1706502",
+    "autor": "Dan MacNeal",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -10504,11 +11039,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/2118156.mp3?1786690986",
+    "pagina": "https://www.inaturalist.org/sounds/2118156",
+    "autor": "Damien Wallace",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -10666,11 +11206,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/2157893.mp3?1789331709",
+    "pagina": "https://www.inaturalist.org/sounds/2157893",
+    "autor": "Damien Wallace",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -10972,11 +11517,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1835870.m4a?1775118342",
+    "pagina": "https://www.inaturalist.org/sounds/1835870",
+    "autor": "Heidi Meudt",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -11481,11 +12031,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/443327.mp3?1652919836",
+    "pagina": "https://www.inaturalist.org/sounds/443327",
+    "autor": "Leonardo Mondaca Lara",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -11656,10 +12211,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1707830.wav?1764707302",
+    "pagina": "https://www.inaturalist.org/sounds/1707830",
+    "autor": "Jan Ebr & Ivana Ebrová",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -11780,11 +12340,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1610912.mp3?1755757285",
+    "pagina": "https://www.inaturalist.org/sounds/1610912",
+    "autor": "Damien Wallace",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -12110,11 +12675,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/534429.mp3?1662951566",
+    "pagina": "https://www.inaturalist.org/sounds/534429",
+    "autor": "Franco Arenas",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -12446,11 +13016,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/59360.mp3?1582998401",
+    "pagina": "https://www.inaturalist.org/sounds/59360",
+    "autor": "Leonardo Mondaca Lara",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -12539,11 +13114,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/788793.wav?1691557784",
+    "pagina": "https://www.inaturalist.org/sounds/788793",
+    "autor": "Franco Arenas",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -12570,11 +13150,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1744152.m4a?1768740671",
+    "pagina": "https://www.inaturalist.org/sounds/1744152",
+    "autor": "Gabriela Bergesio",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -12763,11 +13348,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/558980.m4a?1667563786",
+    "pagina": "https://www.inaturalist.org/sounds/558980",
+    "autor": "Sean Vanderluit",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -12950,11 +13540,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/307857.mp3?1632189451",
+    "pagina": "https://www.inaturalist.org/sounds/307857",
+    "autor": "Abraham CA",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -12985,10 +13580,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1537800.wav?1750650002",
+    "pagina": "https://www.inaturalist.org/sounds/1537800",
+    "autor": "Kathlin Simpkins",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -13046,11 +13646,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1910132.m4a?1777408713",
+    "pagina": "https://www.inaturalist.org/sounds/1910132",
+    "autor": "Luan Mazzeo",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -13079,10 +13684,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1575495.wav?1753021835",
+    "pagina": "https://www.inaturalist.org/sounds/1575495",
+    "autor": "Eric Schmidt",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -13110,10 +13720,15 @@
     }
    },
    "sensible": true,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/293593.mp3?1629336982",
+    "pagina": "https://www.inaturalist.org/sounds/293593",
+    "autor": "Jose Luis Navarro",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -13456,11 +14071,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/817570.wav?1695434331",
+    "pagina": "https://www.inaturalist.org/sounds/817570",
+    "autor": "Gabriel I. Matabenítez Morales",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -13484,11 +14104,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/2071262.wav?1783984442",
+    "pagina": "https://www.inaturalist.org/sounds/2071262",
+    "autor": "Jose Luis Navarro",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -13543,11 +14168,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1887889.m4a?1777124514",
+    "pagina": "https://www.inaturalist.org/sounds/1887889",
+    "autor": "Valentin Moser",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -13576,10 +14206,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1942030.m4a?1778446178",
+    "pagina": "https://www.inaturalist.org/sounds/1942030",
+    "autor": "Felix Seebauer",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -13692,12 +14327,17 @@
     "uicn": null
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/2243382.m4a?1795836063",
+    "pagina": "https://www.inaturalist.org/sounds/2243382",
+    "autor": "Ignacio Vargas",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
     "conservacion.uicn: sin dato en la fuente",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -14182,11 +14822,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/738751.wav?1686795043",
+    "pagina": "https://www.inaturalist.org/sounds/738751",
+    "autor": "Pablo H Capovilla",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -14528,11 +15173,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1669729.wav?1760652622",
+    "pagina": "https://www.inaturalist.org/sounds/1669729",
+    "autor": "Nicolas Olejnik",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -14822,11 +15472,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1750103.m4a?1769356866",
+    "pagina": "https://www.inaturalist.org/sounds/1750103",
+    "autor": "Valentín Alfano",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -14867,11 +15522,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/2188786.wav?1791414164",
+    "pagina": "https://www.inaturalist.org/sounds/2188786",
+    "autor": "Tomás Carranza Perales",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -14896,11 +15556,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/788798.wav?1691558203",
+    "pagina": "https://www.inaturalist.org/sounds/788798",
+    "autor": "Franco Arenas",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]

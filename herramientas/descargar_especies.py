@@ -12,6 +12,7 @@ Uso:
     python3 herramientas/descargar_especies.py wikidata
     python3 herramientas/descargar_especies.py sonidos     # Wikimedia Commons (lento)
     XENO_CANTO_KEY=... python3 herramientas/descargar_especies.py xenocanto
+    python3 herramientas/descargar_especies.py inaturalist # para las que siguen sin canto
     python3 herramientas/descargar_especies.py armar       # sin descargar
 
 Fuentes (todas permiten uso comercial):
@@ -25,6 +26,8 @@ Fuentes (todas permiten uso comercial):
         o ITIS (CC0).
     xeno-canto: grabaciones; solo CC0, dominio público, CC BY y CC BY-SA
         (la mayoría allí son NC y se descartan). Necesita clave personal.
+    iNaturalist (vía GBIF): sonidos de observaciones "grado de investigación";
+        GBIF trae la licencia de cada sonido. Mismas licencias.
     Wikimedia Commons: grabaciones de cantos; solo se aceptan CC0, dominio
         público, CC BY y CC BY-SA.
 
@@ -436,8 +439,12 @@ def descargar_sonidos() -> None:
     wd = leer_wikidata()
     ruta = FUENTES / "commons" / "sonidos.json"
     resultado = leer_json(ruta)["especies"] if ruta.exists() else {}
+    # Solo las que siguen sin canto (Commons es lento desde esta red).
+    sin_canto = {e["nombre_cientifico"] for e in leer_json(esp.ESPECIES)["especies"]
+                 if not e["sonido"]} if esp.ESPECIES.exists() else None
     pendientes = sorted({(e["canonicalName"], k) for k, e in gbif.items()
-                         if e.get("canonicalName") and e["canonicalName"] not in resultado})
+                         if e.get("canonicalName") and e["canonicalName"] not in resultado
+                         and (sin_canto is None or e["canonicalName"] in sin_canto)})
     for n, (nombre, k) in enumerate(pendientes):
         try:
             resultado[nombre] = sonidos_de_especie(nombre, wd.get(k, {}).get("audios", []))
@@ -564,6 +571,82 @@ def sonido_xenocanto(nombre: str, grabaciones: list[dict], fecha: str) -> dict |
             "autor": g["rec"], "licencia": licencia_xc(g["lic"]), "fecha": fecha}
 
 
+# ---------------------------------------------------------------- iNaturalist (vía GBIF)
+
+# Observaciones "grado de investigación" de iNaturalist publicadas en GBIF.
+# GBIF trae la licencia de cada sonido por separado (no la de la observación).
+INAT_DATASET = "50c9509d-22c7-4a22-a47d-8c48425ef4a7"
+
+
+def licencia_url(url: str | None) -> str | None:
+    """URL de Creative Commons -> 'CC BY 4.0', 'CC0 1.0', etc. (misma regla que xeno-canto)."""
+    return licencia_xc(url)
+
+
+def descargar_inaturalist() -> None:
+    """Sonidos de iNaturalist para las especies que todavía no tienen canto."""
+    especies = leer_json(esp.ESPECIES)["especies"]
+    gbif = leer_json(FUENTES / "gbif" / "especies.json")["especies"]
+    clave_de = {e["canonicalName"]: k for k, e in gbif.items() if e.get("canonicalName")}
+    ruta = FUENTES / "inaturalist" / "sonidos.json"
+    resultado = leer_json(ruta)["especies"] if ruta.exists() else {}
+    pendientes = [e["nombre_cientifico"] for e in especies
+                  if not e["sonido"] and e["nombre_cientifico"] not in resultado]
+    for n, nombre in enumerate(pendientes):
+        k = clave_de.get(nombre)
+        if not k:
+            continue
+        validas, por_licencia, total, offset = [], {}, 0, 0
+        try:
+            while True:
+                r = pedir_json("https://api.gbif.org/v1/occurrence/search", {
+                    "datasetKey": INAT_DATASET, "taxonKey": k, "mediaType": "Sound",
+                    "limit": 300, "offset": offset})
+                for o in r.get("results", []):
+                    for m in o.get("media", []):
+                        if m.get("type") != "Sound":
+                            continue
+                        total += 1
+                        lic = licencia_url(m.get("license")) or "sin licencia"
+                        por_licencia[lic] = por_licencia.get(lic, 0) + 1
+                        if esp.licencia_sonido_valida(lic):
+                            # Sin coordenadas ni localidad (regla 3).
+                            validas.append({
+                                "archivo": m.get("identifier"), "pagina": m.get("references"),
+                                "autor": m.get("rightsHolder") or m.get("creator"),
+                                "licencia": lic, "formato": m.get("format"),
+                                "pais": o.get("countryCode"), "especie": o.get("species"),
+                                "observacion": o.get("references"),
+                            })
+                offset += 300
+                if r.get("endOfRecords") or offset >= 1500:
+                    break
+        except Exception as e:  # noqa: BLE001
+            print(f"  {nombre}: falló ({e}); queda para después")
+            continue
+        resultado[nombre] = {"total": total, "por_licencia": por_licencia, "validas": validas}
+        if n % 25 == 0:
+            print(f"  iNaturalist {n}/{len(pendientes)}")
+            guardar_json(ruta, {"fecha": hoy(), "dataset": INAT_DATASET, "especies": resultado})
+    guardar_json(ruta, {"fecha": hoy(), "dataset": INAT_DATASET, "especies": resultado})
+    print(f"iNaturalist: {sum(1 for v in resultado.values() if v['validas'])}/{len(resultado)} "
+          "especies con algún sonido de licencia válida")
+
+
+def sonido_inaturalist(nombre: str, sonidos: list[dict], fecha: str) -> dict | None:
+    """El primero con licencia válida, autor y especie correcta; de Chile primero."""
+    validos = [s for s in sonidos
+               if esp.licencia_sonido_valida(s.get("licencia")) and s.get("autor")
+               and s.get("archivo") and s.get("pagina")
+               and (s.get("especie") or "").lower() == nombre.lower()]
+    if not validos:
+        return None
+    validos.sort(key=lambda s: s.get("pais") != "CL")
+    s = validos[0]
+    return {"nombre_cientifico": nombre, "archivo": s["archivo"], "pagina": s["pagina"],
+            "autor": s["autor"], "licencia": s["licencia"], "fecha": fecha}
+
+
 # ---------------------------------------------------------------- Armar
 
 def armar() -> None:
@@ -576,6 +659,8 @@ def armar() -> None:
     wd = leer_wikidata()
     ruta_son = FUENTES / "commons" / "sonidos.json"
     son_doc = leer_json(ruta_son) if ruta_son.exists() else {"fecha": hoy(), "especies": {}}
+    ruta_in = FUENTES / "inaturalist" / "sonidos.json"
+    in_doc = leer_json(ruta_in) if ruta_in.exists() else {"fecha": hoy(), "especies": {}}
     ruta_xc = FUENTES / "xenocanto" / "grabaciones.json"
     xc_doc = leer_json(ruta_xc) if ruta_xc.exists() else {"fecha": hoy(), "especies": {}}
 
@@ -657,9 +742,11 @@ def armar() -> None:
                               "detalle": f_mma["categoria_texto"]})
         if len(w.get("uicn") or ()) == 1:
             uicn.append({"nombre_cientifico": nombre, "categoria": next(iter(w["uicn"]))})
-        # xeno-canto primero (tiene casi todas las aves); Commons de respaldo.
+        # xeno-canto primero; después iNaturalist; Commons de respaldo.
         s = (sonido_xenocanto(nombre, (xc_doc["especies"].get(nombre) or {}).get("validas", []),
                               xc_doc["fecha"])
+             or sonido_inaturalist(nombre, (in_doc["especies"].get(nombre) or {}).get("validas", []),
+                                   in_doc["fecha"])
              or sonido_elegido(nombre, son_doc["especies"].get(nombre) or [], son_doc["fecha"]))
         if s:
             sonidos.append(s)
@@ -706,13 +793,15 @@ def armar() -> None:
 
 
 PASOS = {"mma": descargar_mma, "gbif": descargar_gbif, "nombres": descargar_nombres_gbif, "wikidata": descargar_wikidata,
-         "sonidos": descargar_sonidos, "xenocanto": descargar_xenocanto, "armar": armar}
+         "sonidos": descargar_sonidos, "xenocanto": descargar_xenocanto,
+         "inaturalist": descargar_inaturalist, "armar": armar}
 
 
 def main(argv: list[str]) -> int:
     paso = argv[1] if len(argv) > 1 else ""
     if paso == "todo":
-        for p in ("mma", "gbif", "nombres", "wikidata", "xenocanto", "sonidos", "armar"):
+        for p in ("mma", "gbif", "nombres", "wikidata", "xenocanto", "armar",
+                  "inaturalist", "sonidos", "armar"):
             PASOS[p]()
         return 0
     if paso not in PASOS:
