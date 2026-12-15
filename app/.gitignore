@@ -41,3 +41,4 @@ yarn-error.*
 /android
 src/componentes/maplibre.generado.ts
 src/componentes/mapaBase.generado.ts
+src/componentes/relieve.generado.ts
