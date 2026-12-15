@@ -63,7 +63,7 @@ export default function Perfil() {
         </Seccion>
 
         <Seccion titulo="Créditos y licencias">
-          <Text style={s.textoSuave}>Mapa: © OpenStreetMap (ODbL), servido por OpenFreeMap, con OpenMapTiles.</Text>
+          <Text style={s.textoSuave}>Mapa: © OpenStreetMap (ODbL), servido por OpenFreeMap, con OpenMapTiles. Motor del mapa: MapLibre GL (BSD-3-Clause).</Text>
           <Text style={s.textoSuave}>Aves y lugares: por ahora datos de ejemplo. Cada foto, canto y dato real tendrá aquí su autor y licencia (ver docs/LICENCIAS.md).</Text>
         </Seccion>
       </View>

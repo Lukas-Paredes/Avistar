@@ -1,16 +1,17 @@
 import type { ColeccionLugares } from '../datos/tipos';
+// El motor del mapa va dentro de la app (no se descarga): funciona sin internet.
+import { MAPLIBRE_CSS, MAPLIBRE_JS } from './maplibre.generado';
 
 // Mapa base: OpenFreeMap (datos de OpenStreetMap, uso comercial permitido, sin clave).
 // Nunca usar tile.openstreetmap.org directo. Créditos visibles en la esquina del mapa.
 export const ESTILO_MAPA = 'https://tiles.openfreemap.org/styles/liberty';
-const MAPLIBRE = 'https://unpkg.com/maplibre-gl@5/dist/maplibre-gl';
 
 /** Página HTML con el mapa. Se muestra dentro de un WebView (Android) o un iframe (web). */
 export function mapaHtml(lugares: ColeccionLugares) {
   return `<!DOCTYPE html><html lang="es"><head>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<link rel="stylesheet" href="${MAPLIBRE}.css">
-<script src="${MAPLIBRE}.js"></script>
+<style>${MAPLIBRE_CSS}</style>
+<script>${MAPLIBRE_JS}</script>
 <style>html,body,#m{margin:0;height:100%;font-family:sans-serif}</style>
 </head><body><div id="m" role="application" aria-label="Mapa de lugares para ver aves"></div><script>
 var lugares = ${JSON.stringify(lugares)};
@@ -19,7 +20,7 @@ function avisar(msg){var t=JSON.stringify(msg);
 var mapa = new maplibregl.Map({container:'m', style:'${ESTILO_MAPA}', center:[-71,-36], zoom:3.4,
   attributionControl:{compact:false}});
 // Sin internet (común en parques): si el mapa base no carga, se usa un fondo liso
-// y los lugares se siguen viendo. Mapas sin internet de verdad: pendiente (premium).
+// y los lugares se siguen viendo. Mapa de Chile incluido y descarga por parque: pendiente.
 var respaldo=false;
 mapa.on('error', function(e){
   if(respaldo || mapa.isStyleLoaded()) return;
