@@ -4409,34 +4409,6 @@
    ]
   },
   {
-   "id": "sylviorthorhynchus-desmurii",
-   "nombre_comun": "Tijeral Colilargo",
-   "otros_nombres": [
-    "Colilarga"
-   ],
-   "nombre_cientifico": "Sylviorthorhynchus desmurii",
-   "familia": "Furnariidae",
-   "endemica": false,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": null,
-   "conservacion": {
-    "chile": null,
-    "uicn": {
-     "categoria": "LC"
-    }
-   },
-   "sensible": false,
-   "sonido": null,
-   "faltantes": [
-    "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
-    "meses_presente: se llena en la Tarea 4 (GBIF)",
-    "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
-   ]
-  },
-  {
    "id": "sylviorthorhynchus-desmursii",
    "nombre_comun": "Tijeral Colilargo",
    "otros_nombres": [
@@ -6898,12 +6870,12 @@
    ]
   },
   {
-   "id": "leucocarbo-bougainvillii",
+   "id": "leucocarbo-bougainvilliorum",
    "nombre_comun": "Guanay",
    "otros_nombres": [
     "Cormorán guanay"
    ],
-   "nombre_cientifico": "Leucocarbo bougainvillii",
+   "nombre_cientifico": "Leucocarbo bougainvilliorum",
    "familia": "Phalacrocoracidae",
    "endemica": false,
    "estatus": null,
@@ -6924,32 +6896,6 @@
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
-   ]
-  },
-  {
-   "id": "leucocarbo-bougainvilliorum",
-   "nombre_comun": "Cormorán guanay",
-   "otros_nombres": [],
-   "nombre_cientifico": "Leucocarbo bougainvilliorum",
-   "familia": "Phalacrocoracidae",
-   "endemica": false,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": null,
-   "conservacion": {
-    "chile": null,
-    "uicn": {
-     "categoria": "NT"
-    }
-   },
-   "sensible": false,
-   "sonido": null,
-   "faltantes": [
-    "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
-    "meses_presente: se llena en la Tarea 4 (GBIF)",
-    "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
   },
   {

@@ -486,15 +486,35 @@ def armar() -> None:
             mma_por_clave[str(m["speciesKey"])] = f
 
     lista, chile, uicn, sonidos = [], [], [], []
-    # Si dos claves GBIF tienen el mismo nombre, se queda la aceptada.
-    elegidas: dict[str, str] = {}
+    # Una misma ave puede tener dos claves en GBIF (nombre repetido o escrito
+    # distinto, p. ej. "desmurii" y "desmursii"). Se agrupan por nombre y por
+    # elemento de Wikidata, y queda la clave con más registros en Chile; los
+    # datos del MMA de cualquiera de ellas pasan a la elegida.
+    registros = gbif_doc.get("registros_en_chile", {})
+    grupo_de: dict[str, str] = {}
     for k, g in gbif.items():
         n = g.get("canonicalName")
         if g.get("rank") != "SPECIES" or not n or n in DOMESTICAS:
             continue
-        if n not in elegidas or (g.get("taxonomicStatus") == "ACCEPTED"
-                                 and gbif[elegidas[n]].get("taxonomicStatus") != "ACCEPTED"):
-            elegidas[n] = k
+        grupo_de[k] = wd.get(k, {}).get("item") or n
+    por_nombre: dict[str, str] = {}
+    for k in sorted(grupo_de):  # mismo nombre, distinto elemento: se unen igual
+        n = gbif[k]["canonicalName"]
+        if n in por_nombre:
+            grupo_de[k] = grupo_de[por_nombre[n]]
+        por_nombre.setdefault(n, k)
+    grupos: dict[str, list[str]] = {}
+    for k, gr in grupo_de.items():
+        grupos.setdefault(gr, []).append(k)
+    elegidas: dict[str, str] = {}
+    for claves in grupos.values():
+        claves.sort(key=lambda c: (gbif[c].get("taxonomicStatus") != "ACCEPTED",
+                                   -registros.get(c, 0), c))
+        principal = claves[0]
+        elegidas[gbif[principal]["canonicalName"]] = principal
+        for otra in claves[1:]:
+            if otra in mma_por_clave and principal not in mma_por_clave:
+                mma_por_clave[principal] = mma_por_clave[otra]
     for k in elegidas.values():
         g = gbif[k]
         nombre = g["canonicalName"]
