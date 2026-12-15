@@ -50,6 +50,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import especies as esp  # noqa: E402
+import nombres_chile  # noqa: E402
 import xlsx  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -633,10 +634,14 @@ def descargar_inaturalist() -> None:
           "especies con algún sonido de licencia válida")
 
 
-def sonido_inaturalist(nombre: str, sonidos: list[dict], fecha: str) -> dict | None:
-    """El primero con licencia válida, autor y especie correcta; de Chile primero."""
+def sonido_inaturalist(nombre: str, sonidos: list[dict], fecha: str,
+                       compartidos: set[str] | frozenset = frozenset()) -> dict | None:
+    """El primero con licencia válida, autor y especie correcta; de Chile primero.
+    Se descartan los sonidos que iNaturalist asocia a observaciones de más de una
+    especie (no se sabe cuál ave suena)."""
     validos = [s for s in sonidos
-               if esp.licencia_sonido_valida(s.get("licencia")) and s.get("autor")
+               if s.get("pagina") not in compartidos
+               and esp.licencia_sonido_valida(s.get("licencia")) and s.get("autor")
                and s.get("archivo") and s.get("pagina")
                and (s.get("especie") or "").lower() == nombre.lower()]
     if not validos:
@@ -664,14 +669,42 @@ def armar() -> None:
     ruta_xc = FUENTES / "xenocanto" / "grabaciones.json"
     xc_doc = leer_json(ruta_xc) if ruta_xc.exists() else {"fecha": hoy(), "especies": {}}
 
+    paginas_in: dict[str, set[str]] = {}
+    for n_in, v_in in in_doc["especies"].items():
+        for s_in in (v_in or {}).get("validas", []):
+            paginas_in.setdefault(s_in.get("pagina"), set()).add(n_in)
+    compartidos = {p for p, ns in paginas_in.items() if len(ns) > 1}
+
     # Clave GBIF de cada fila del MMA (para cruzar aunque cambie el nombre).
-    mma_por_clave = {}
+    # Las filas de subespecies (tres palabras, p. ej. el aguilucho de Más Afuera)
+    # NO dan nombre, endemismo ni categoría a la especie completa: se anotan
+    # aparte. Si dos filas de especie caen en la misma clave (una es sinónimo en
+    # GBIF, p. ej. la bandurria de la puna), gana la que tiene el nombre aceptado.
+    mma_por_clave: dict[str, dict] = {}
+    mma_exacta: dict[str, bool] = {}
+    mma_otras: dict[str, list[dict]] = {}
     for f in mma:
         m = match_mma.get(f["nombre_cientifico"]) or {}
-        if m.get("speciesKey"):
-            mma_por_clave[str(m["speciesKey"])] = f
+        if not m.get("speciesKey"):
+            continue
+        k = str(m["speciesKey"])
+        if len(f["nombre_cientifico"].split()) > 2:
+            mma_otras.setdefault(k, []).append(f)
+            continue
+        exacta = m.get("status") == "ACCEPTED"
+        if k in mma_por_clave and (mma_exacta[k] or not exacta):
+            mma_otras.setdefault(k, []).append(f)
+            continue
+        if k in mma_por_clave:
+            mma_otras.setdefault(k, []).append(mma_por_clave[k])
+        mma_por_clave[k], mma_exacta[k] = f, exacta
+    anexo = nombres_chile.leer()
+    anexo_desc = leer_json(nombres_chile.DESCARGA) if nombres_chile.DESCARGA.exists() else None
 
     lista, chile, uicn, sonidos = [], [], [], []
+    origen_nombre: dict[str, str] = {}
+    notas_mma: dict[str, list[str]] = {}
+    marcas_anexo: dict[str, list[str]] = {}
     # Una misma ave puede tener dos claves en GBIF (nombre repetido o escrito
     # distinto, p. ej. "desmurii" y "desmursii"). Se agrupan por nombre y por
     # elemento de Wikidata, y queda la clave con más registros en Chile; los
@@ -680,7 +713,8 @@ def armar() -> None:
     grupo_de: dict[str, str] = {}
     for k, g in gbif.items():
         n = g.get("canonicalName")
-        if g.get("rank") != "SPECIES" or not n or n in DOMESTICAS:
+        if (g.get("rank") != "SPECIES" or not n or n in DOMESTICAS
+                or n in nombres_chile.FUERA_DE_CHILE or n in nombres_chile.UNIR):
             continue
         grupo_de[k] = wd.get(k, {}).get("item") or n
     por_nombre: dict[str, str] = {}
@@ -701,6 +735,8 @@ def armar() -> None:
         for otra in claves[1:]:
             if otra in mma_por_clave and principal not in mma_por_clave:
                 mma_por_clave[principal] = mma_por_clave[otra]
+            if otra in mma_otras:
+                mma_otras.setdefault(principal, []).extend(mma_otras[otra])
     for k in elegidas.values():
         g = gbif[k]
         nombre = g["canonicalName"]
@@ -708,9 +744,14 @@ def armar() -> None:
         w = wd.get(k, {})
         # Nombre: el oficial chileno del MMA (el primero que lista); si la especie
         # no está en la nómina, el primer nombre en español de Wikidata.
+        # Después del MMA va el nombre chileno del anexo «Aves de Chile» de
+        # Wikipedia; Wikidata y GBIF suelen traer nombres de otros países.
+        a = nombres_chile.buscar(anexo, nombre)
         candidatos = []
         if f_mma and f_mma["nombre_comun"]:
             candidatos += [n.strip() for n in f_mma["nombre_comun"].split(",")]
+        if a:
+            candidatos.append(a["nombre"])
         candidatos += list(w.get("comunes") or [])
         candidatos += nombres_gbif(k)
         nombres, vistos = [], set()
@@ -721,19 +762,38 @@ def armar() -> None:
                 nombres.append(c[0].upper() + c[1:])
         nombre_comun = nombres[0] if nombres else None
         nombre_de_mma = bool(f_mma and f_mma["nombre_comun"])
-        # Endémica: lo que diga el MMA; si no está en la nómina, Wikidata
-        # (propiedad "endémica de" = Chile). Sin item en Wikidata, se deja vacío.
+        if nombre_de_mma:
+            origen_nombre[nombre] = "mma"
+        elif a and nombre_comun == a["nombre"]:
+            origen_nombre[nombre] = "anexo"
+        # Endémica: lo que diga el MMA; si no está en la nómina, endémica si
+        # Wikidata ("endémica de" = Chile) o el anexo (E) lo dicen; si el anexo
+        # la lista sin (E), no endémica. Sin ningún dato, se deja vacío.
         if f_mma and f_mma["endemica"] in ("SI", "SÍ"):
             endemica = True
         elif f_mma and f_mma["endemica"] == "NO":
             endemica = False
-        elif w:
-            endemica = w["endemica_chile"]
+        elif (w and w["endemica_chile"]) or (a and "E" in a["marcas"]):
+            endemica = True
+        elif a or w:
+            endemica = False
         else:
             endemica = None
+        # Subespecies chilenas clasificadas por el MMA: la especie completa no
+        # hereda la categoría, pero si alguna está amenazada la especie queda
+        # sensible (ante la duda, no mostrar ubicación fina).
+        otras = mma_otras.get(k, [])
+        notas_mma[nombre] = [
+            f"conservacion: la nómina del MMA clasifica aparte {o['nombre_cientifico']} "
+            f"({o['nombre_comun'] or 'sin nombre'}) como {categoria_mma(o['categoria_texto']) or 'sin categoría'}; "
+            "no se aplica a toda la especie" for o in otras]
+        sensible_manual = any(categoria_mma(o["categoria_texto"]) in esp.AMENAZADAS for o in otras)
+        if a:
+            marcas_anexo[nombre] = a["marcas"]
         lista.append({"nombre_cientifico": nombre, "nombre_comun": nombre_comun,
                       "otros_nombres": nombres[1:], "nombre_de_mma": nombre_de_mma,
-                      "familia": g.get("family"), "endemica": endemica, "estatus": None})
+                      "familia": g.get("family"), "endemica": endemica, "estatus": None,
+                      "sensible_manual": sensible_manual})
         if f_mma:
             cat = categoria_mma(f_mma["categoria_texto"])
             if cat:
@@ -746,14 +806,13 @@ def armar() -> None:
         s = (sonido_xenocanto(nombre, (xc_doc["especies"].get(nombre) or {}).get("validas", []),
                               xc_doc["fecha"])
              or sonido_inaturalist(nombre, (in_doc["especies"].get(nombre) or {}).get("validas", []),
-                                   in_doc["fecha"])
+                                   in_doc["fecha"], compartidos)
              or sonido_elegido(nombre, son_doc["especies"].get(nombre) or [], son_doc["fecha"]))
         if s:
             sonidos.append(s)
 
     especies = esp.construir(lista, chile, uicn, sonidos)
     detalle = {f["nombre_cientifico"]: f["detalle"] for f in chile}
-    de_mma = {f["nombre_cientifico"] for f in lista if f["nombre_de_mma"]}
     for e in especies:
         # Mensajes de faltantes propios de estas fuentes.
         e["faltantes"] = [
@@ -763,11 +822,22 @@ def armar() -> None:
         ]
         if e["endemica"] is None:
             e["faltantes"].append("endemica: sin dato en el MMA ni en Wikidata")
+        n = e["nombre_cientifico"]
         if not e["nombre_comun"]:
-            e["faltantes"].append("nombre_comun: sin nombre en español en el MMA ni en Wikidata")
-        elif e["nombre_cientifico"] not in de_mma:
-            e["faltantes"].append("nombre_comun: viene de Wikidata y puede no ser el nombre "
-                                  "usado en Chile; falta una fuente abierta con nombres chilenos")
+            e["faltantes"].append("nombre_comun: sin nombre en español en el MMA, el anexo "
+                                  "de Wikipedia ni Wikidata")
+        elif origen_nombre.get(n) is None:
+            e["faltantes"].append("nombre_comun: no está en la nómina del MMA ni en el anexo "
+                                  "«Aves de Chile» de Wikipedia; viene de Wikidata o GBIF y "
+                                  "puede no ser el nombre usado en Chile")
+        if anexo and n not in marcas_anexo:
+            e["faltantes"].append("revisar: no aparece en el anexo «Aves de Chile» de Wikipedia; "
+                                  "puede ser un registro dudoso o un nombre científico distinto")
+        e["faltantes"] += notas_mma.get(n, [])
+        marcas = marcas_anexo.get(n) or []
+        e["registro_en_chile"] = next((v for m, v in (("Ex", "extinta"), ("H", "hipotetica"),
+                                                     ("A", "accidental"), ("I", "introducida"))
+                                       if m in marcas), None)
         if e["conservacion"]["chile"] and detalle.get(e["nombre_cientifico"]) not in (
                 None, e["conservacion"]["chile"]["categoria"]):
             e["conservacion"]["chile"]["detalle"] = detalle[e["nombre_cientifico"]]
@@ -785,6 +855,11 @@ def armar() -> None:
          "enlace": "https://commons.wikimedia.org/", "licencia": "CC0, dominio público, CC BY o CC BY-SA",
          "fecha": son_doc["fecha"]},
     ]
+    if anexo_desc:
+        fuentes.append({"id": "wikipedia_anexo", "nombre": "Wikipedia en español, «Anexo:Aves de "
+                        "Chile»: nombre común usado en Chile y marcas (endémica, accidental, "
+                        "hipotética, introducida, extinta)", "enlace": anexo_desc["url_revision"],
+                        "licencia": anexo_desc["licencia"], "fecha": anexo_desc["fecha"]})
     # Tarea 4: meses_presente, estatus y migratoria desde los conteos de GBIF por mes.
     import calcular_presencia  # noqa: E402 (import aquí para evitar import circular)
     calcular_presencia.completar_especies(especies)

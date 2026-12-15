@@ -1,0 +1,340 @@
+{
+ "descripcion": "Frases que se quitan de los textos de Wikipedia antes de mostrarlos en la app. Se quita la oración completa que contiene la frase. Motivos: lugares puntuales de nidos o colonias (regla 3: ubicaciones sensibles) o errores de hecho claros. Revisión de datos, diciembre 2026.",
+ "frases": [
+  {
+   "id": "chloephaga-hybrida",
+   "frase": "la especie no se encuentra catalogada",
+   "motivo": "error de hecho: Desactualizado: hoy está clasificada VU en Chile (DS 16/2016 MMA)."
+  },
+  {
+   "id": "vultur-gryphus",
+   "frase": "En Achala se encuentra el Parque Nacional Quebrada del Condorito, creado en 1996 específicamente para proteger a la especie, cuyos sitios de nidificación son los cañadones y quebradas de los ríos Yatán y San Miguel, ubicados dentro del perímetro del Parque.",
+   "motivo": "ubicación de nidos o colonias: GRAVE: nombra quebradas y ríos puntuales donde anida el cóndor (Córdoba, Argentina); más fino que nivel parque."
+  },
+  {
+   "id": "vultur-gryphus",
+   "frase": "las quebradas ubicadas en la Reserva Natural Cerro Blanco, ubicada en cercanías de la localidad de Tanti, a pocos kilómetros al oeste de Villa Carlos Paz",
+   "motivo": "ubicación de nidos o colonias: MODERADO: cerros/quebradas puntuales con indicaciones para llegar (posibles posaderos/dormideros)."
+  },
+  {
+   "id": "vultur-gryphus",
+   "frase": "y en los cerros, quebradas y vertientes ubicados alrededor de los Túneles de Taninga",
+   "motivo": "ubicación de nidos o colonias: MODERADO: sitio puntual de concentración de cóndores (Córdoba)."
+  },
+  {
+   "id": "vultur-gryphus",
+   "frase": "En 2014, se avistaron cinco ejemplares (dos adultos y tres pichones) en la Reserva natural y cultural Cerro Colorado, ubicada al norte de la Provincia mediterránea.",
+   "motivo": "ubicación de nidos o colonias: DUDOSO: pichones en un cerro puntual sugiere sitio de cría; además el dato de 'tres pichones' es dudoso (el cóndor pone un solo huevo)."
+  },
+  {
+   "id": "diomedea-sanfordi",
+   "frase": "Los albatros reales del norte anidan en las islas Chatham (islas Forty-fours, Big Sister y Little Sister), la isla Enderby en las islas Auckland y en Taiaroa Head en la península de Otago, Nueva Zelanda.",
+   "motivo": "ubicación de nidos o colonias: GRAVE: islotes y cabo puntuales de nidificación (Forty-fours, Big/Little Sister, Enderby, Taiaroa Head)."
+  },
+  {
+   "id": "diomedea-sanfordi",
+   "frase": "La colonia de Taiaroa Head es la única colonia de albatros en una zona habitada por el hombre.",
+   "motivo": "ubicación de nidos o colonias: GRAVE: colonia puntual con nombre."
+  },
+  {
+   "id": "diomedea-sanfordi",
+   "frase": "Entre 5.200 y 5.800 parejas crían en las islas Chatham anualmente y unas 25 parejas en Taiaroa Head y 2 parejas en la isla Enderby",
+   "motivo": "ubicación de nidos o colonias: GRAVE: número de parejas por colonia puntual."
+  },
+  {
+   "id": "diomedea-sanfordi",
+   "frase": "se controlan los depredadores en Taiaroa Head durante la estación de cría",
+   "motivo": "ubicación de nidos o colonias: MODERADO: repite colonia puntual."
+  },
+  {
+   "id": "diomedea-sanfordi",
+   "frase": "La isla Enderby y Taiaroa Head son reservas naturales",
+   "motivo": "ubicación de nidos o colonias: MODERADO: repite colonias puntuales."
+  },
+  {
+   "id": "diomedea-sanfordi",
+   "frase": "la colonia de Taiaroa Head se protegió 1950",
+   "motivo": "ubicación de nidos o colonias: MODERADO: repite colonia puntual."
+  },
+  {
+   "id": "phoebastria-irrorata",
+   "frase": "Cría únicamente en la isla Ecuatoriana de las islas Galápagos, y en la Isla de la Plata.",
+   "motivo": "ubicación de nidos o colonias: MODERADO: islas puntuales de cría (Española e Isla de la Plata). Además 'isla Ecuatoriana' es un error por 'isla Española'."
+  },
+  {
+   "id": "phoebastria-irrorata",
+   "frase": "a unos 1000 km al este de sus lugares de cría",
+   "motivo": "ubicación de nidos o colonias: DUDOSO: poco fino, se puede dejar; solo si se oculta la frase anterior."
+  },
+  {
+   "id": "phoebastria-irrorata",
+   "frase": "isla Ecuatoriana",
+   "motivo": "error de hecho: Error de traducción: es la isla Española (Galápagos). No específico de Chile."
+  },
+  {
+   "id": "thalassarche-eremita",
+   "frase": "cría únicamente en The Pyramid, una gran roca de las islas Chatham, en Nueva Zelanda",
+   "motivo": "ubicación de nidos o colonias: GRAVE: roca/islote puntual donde está toda la colonia de la especie."
+  },
+  {
+   "id": "thalassarche-eremita",
+   "frase": "Las condiciones del islote en el que estos albatros crían",
+   "motivo": "ubicación de nidos o colonias: MODERADO: refuerza el islote de cría."
+  },
+  {
+   "id": "fregetta-grallaria",
+   "frase": "Isla de Sala y Gómez, isla San Félix y Isla de San Ambrosio",
+   "motivo": "ubicación de nidos o colonias: DUDOSO: islas pequeñas que, junto con 'pequeñas colonias', señalan sitios de cría de especie EN en Chile; podría quedar 'islas oceánicas chilenas'."
+  },
+  {
+   "id": "nesofregetta-fuliginosa",
+   "frase": "Se encuentra en isla Salas y Gómez",
+   "motivo": "ubicación de nidos o colonias: DUDOSO: Sala y Gómez es su único sitio de cría en Chile (islote diminuto); especie EN."
+  },
+  {
+   "id": "oceanodroma-hornbyi",
+   "frase": "un informe de un pájaro que voló desde un nido en la ciudad de Caraz, Perú",
+   "motivo": "ubicación de nidos o colonias: DUDOSO: localidad puntual de un nido; aporta poco."
+  },
+  {
+   "id": "oceanodroma-markhami",
+   "frase": "Anida en la península de Paracas en Perú",
+   "motivo": "ubicación de nidos o colonias: MODERADO: sitio puntual de nidificación."
+  },
+  {
+   "id": "oceanodroma-tethys",
+   "frase": "Anida únicamente en las islas Galápagos (Ecuador), las islas Pescadores y San Gallán (Perú).",
+   "motivo": "ubicación de nidos o colonias: MODERADO: islas pequeñas puntuales de nidificación (Pescadores, San Gallán)."
+  },
+  {
+   "id": "pelecanoides-garnotii",
+   "frase": "En el Perú, las únicas colonias reproductivas de potoyuncos se encuentran en las islas Corcovado, San Gallán y La Vieja, estas dos últimas ubicadas en la Reserva nacional de Paracas.",
+   "motivo": "ubicación de nidos o colonias: GRAVE: islas puntuales de colonias de especie EN."
+  },
+  {
+   "id": "pelecanoides-garnotii",
+   "frase": "En 1996 los científicos calcularon que existían sólo 13 000 parejas en estas dos islas.",
+   "motivo": "ubicación de nidos o colonias: MODERADO: depende de la frase anterior (colonias puntuales)."
+  },
+  {
+   "id": "phoenicoparrus-andinus",
+   "frase": "El principal sitio de nidificación a nivel mundial para esta especie es el Salar de Atacama, en Chile.",
+   "motivo": "ubicación de nidos o colonias: MODERADO: sitio de nidificación con nombre en Chile (especie VU); sugerencia: 'salares del altiplano de Antofagasta'."
+  },
+  {
+   "id": "phoenicoparrus-jamesi",
+   "frase": "Su principal centro de nidificación es la Laguna Colorada, donde se llegan a agrupar incluso 25.000 flamencos adultos.",
+   "motivo": "ubicación de nidos o colonias: GRAVE: laguna puntual de nidificación."
+  },
+  {
+   "id": "phoenicoparrus-jamesi",
+   "frase": "Su distribución en esta laguna depende de la época estacional",
+   "motivo": "ubicación de nidos o colonias: MODERADO: depende de la frase anterior."
+  },
+  {
+   "id": "podiceps-gallardoi",
+   "frase": "La Trucha Arcoíris ha tenido una gran influencia en el declive de la especie en algunas mesetas como en el lago Strobel",
+   "motivo": "ubicación de nidos o colonias: MODERADO: meseta/lago puntual de colonias de especie CR."
+  },
+  {
+   "id": "podiceps-gallardoi",
+   "frase": "en especial en las lagunas de la meseta del Lago Strobel",
+   "motivo": "ubicación de nidos o colonias: MODERADO: meseta puntual de colonias de especie CR."
+  },
+  {
+   "id": "podiceps-gallardoi",
+   "frase": "Por lo que en estos días es posible verlo en el estuario local del río Gallegos.",
+   "motivo": "ubicación de nidos o colonias: DUDOSO: sitio puntual de invernada de especie CR (no es nido)."
+  },
+  {
+   "id": "procellaria-aequinoctialis",
+   "frase": "cien mil en la isla Disappointment",
+   "motivo": "ubicación de nidos o colonias: DUDOSO: isla pequeña puntual de cría (Nueva Zelanda)."
+  },
+  {
+   "id": "procellaria-aequinoctialis",
+   "frase": "En la Isla Pájaro, la población ha decaído en un 28%",
+   "motivo": "ubicación de nidos o colonias: DUDOSO: isla pequeña puntual de cría (Georgias del Sur)."
+  },
+  {
+   "id": "procellaria-aequinoctialis",
+   "frase": "cría en las costas de Australia, Argentina y Sudáfrica",
+   "motivo": "error de hecho: Cría en islas subantárticas (Georgias del Sur, Kerguelen, Crozet, Malvinas, etc.), no en las costas de esos países. No específico de Chile."
+  },
+  {
+   "id": "pterodroma-atrata",
+   "frase": "Anteriormente existían colonias de cría en la isla Ducie, pero fueron eliminadas por ratas invasoras en 1922.",
+   "motivo": "ubicación de nidos o colonias: MODERADO: isla puntual de cría (histórica)."
+  },
+  {
+   "id": "pterodroma-atrata",
+   "frase": "En la actualidad se cree que anidan exclusivamente en la isla Henderson",
+   "motivo": "ubicación de nidos o colonias: DUDOSO: es toda el área de cría y da nombre a la especie; ocultar o dejar como 'islas Pitcairn'."
+  },
+  {
+   "id": "pterodroma-cookii",
+   "frase": "El petrel de Cook sólo se reproduce en tres pequeñas islas de Nueva Zelanda: Little Barrier, Great Barrier y Codfish.",
+   "motivo": "ubicación de nidos o colonias: GRAVE: tres islas pequeñas puntuales de cría."
+  },
+  {
+   "id": "pterodroma-cookii",
+   "frase": "Aunque la población de la isla Little Barrier se mantiene estable",
+   "motivo": "ubicación de nidos o colonias: MODERADO: isla de cría puntual."
+  },
+  {
+   "id": "pterodroma-cookii",
+   "frase": "En Great Barrier Island se han introducido cerdos, perros, ratas y gatos que han atacado los nidos y madrigueras",
+   "motivo": "ubicación de nidos o colonias: MODERADO: isla de cría puntual asociada a nidos."
+  },
+  {
+   "id": "pterodroma-cookii",
+   "frase": "fardela blanca de Más a Tierra",
+   "motivo": "error de hecho: 'Fardela blanca de Más a Tierra' es el nombre chileno de Pterodroma defilippiana, no de P. cookii. Quitar ese sinónimo."
+  },
+  {
+   "id": "pterodroma-externa",
+   "frase": "Se reproduce sólo en la isla Alejandro Selkirk, una pequeña isla de Chile que forma parte del archipiélago Juan Fernández.",
+   "motivo": "ubicación de nidos o colonias: DUDOSO: isla de cría de especie EN en Chile; sugerencia: dejar 'archipiélago Juan Fernández'."
+  },
+  {
+   "id": "pterodroma-leucoptera",
+   "frase": "Se reproduce en la isla Cabbage Tree, en la costa del estado de Nueva Gales del Sur, al sudeste de Australia.",
+   "motivo": "ubicación de nidos o colonias: GRAVE: isla pequeña puntual de cría (subespecie nominal)."
+  },
+  {
+   "id": "pterodroma-leucoptera",
+   "frase": "Su localidad tipo es: «Cabbage Tree Island, Port Stephens, Nueva Gales del Sur».",
+   "motivo": "ubicación de nidos o colonias: MODERADO: localidad tipo = colonia de cría."
+  },
+  {
+   "id": "pterodroma-longirostris",
+   "frase": "Se reproduce en la chilena isla Alejandro Selkirk, la más alejada de América del Sur continental de las que integran el archipiélago Juan Fernández.",
+   "motivo": "ubicación de nidos o colonias: DUDOSO: isla de cría de especie EN en Chile; sugerencia: dejar 'archipiélago Juan Fernández'."
+  },
+  {
+   "id": "pterodroma-neglecta",
+   "frase": "ha establecido colonias de reproducción en las islas chilenas del archipiélago Juan Fernández, islas Desventuradas, isla Sala y Gómez e isla de Pascua",
+   "motivo": "ubicación de nidos o colonias: MODERADO: nombra Sala y Gómez (islote diminuto) e isla de Pascua como colonias de especie EN en Chile; dejar solo 'islas oceánicas chilenas'."
+  },
+  {
+   "id": "pterodroma-neglecta",
+   "frase": "Pterodroma neglecta juana (Mathews, 1936), en el Pacífico Norte",
+   "motivo": "error de hecho: La subespecie juana es del Pacífico suroriental (Juan Fernández, Desventuradas), no del Pacífico Norte."
+  },
+  {
+   "id": "puffinus-creatopus",
+   "frase": "Esta ave marina anida únicamente en las islas Juan Fernández (isla Robinson Crusoe, y isla Santa Clara) y en la isla Mocha en Chile.",
+   "motivo": "ubicación de nidos o colonias: GRAVE: islas puntuales de colonias de especie EN en Chile (Santa Clara es un islote; isla Mocha es colonia conocida)."
+  },
+  {
+   "id": "porzana-spiloptera",
+   "frase": "en la Laguna del Inca, Valparaíso (a 2800 m de altitud y posiblemente como ave migratoria)",
+   "motivo": "ubicación de nidos o colonias: DUDOSO: laguna puntual de registro de especie VU en Chile; sugerencia: 'cordillera de Valparaíso'."
+  },
+  {
+   "id": "rallus-antarcticus",
+   "frase": "Esta especie fue redescubierta en tiempos modernos recién en el año 1998, en la localidad de la Estancia La Angostura, Río Chico, Provincia de Santa Cruz, Argentina.",
+   "motivo": "ubicación de nidos o colonias: MODERADO: localidad puntual (estancia) de especie VU, ligada al hallazgo de nidos."
+  },
+  {
+   "id": "aptenodytes-forsteri",
+   "frase": "Las principales colonias de cría están localizadas en cabo Washington (20 000-25 000 parejas), isla Coulman en Tierra Victoria (aproximadamente 22 000 parejas), bahía de Halley, Tierra de Coats (14 300-31 400 parejas) y la bahía Atka en la Tierra de la Reina Maud (16 000 parejas).",
+   "motivo": "ubicación de nidos o colonias: GRAVE: colonias puntuales con nombre y tamaño."
+  },
+  {
+   "id": "aptenodytes-forsteri",
+   "frase": "Existen dos colonias terrestres registradas: una en un cordón litoral en la isla Dion en la península Antártica, y otra en un cabo en el glaciar Taylor en el Territorio Antártico Australiano.",
+   "motivo": "ubicación de nidos o colonias: GRAVE: colonias puntuales."
+  },
+  {
+   "id": "aptenodytes-forsteri",
+   "frase": "afectaría a una gran colonia de estos pingüinos en Tierra Adelia",
+   "motivo": "ubicación de nidos o colonias: DUDOSO: región grande; se puede dejar."
+  },
+  {
+   "id": "aptenodytes-patagonicus",
+   "frase": "Anida en la Bahía Inútil en la Isla Grande de Tierra del Fuego, en Chile",
+   "motivo": "ubicación de nidos o colonias: GRAVE: colonia puntual en Chile (especie EN). Sugerencia: 'Tierra del Fuego'."
+  },
+  {
+   "id": "aptenodytes-patagonicus",
+   "frase": "En la comuna chilena de Porvenir, en la Región de Magallanes y de la Antártica Chilena, se encuentra la Reserva Natural Pingüino Rey, la única de Sudamérica que mantiene una colonia de esta especie con acceso al público general.",
+   "motivo": "ubicación de nidos o colonias: GRAVE: colonia puntual en Chile con indicación de acceso. Ojo: es un sitio turístico regulado (área privada protegida); decidir si se permite a nivel 'reserva'."
+  },
+  {
+   "id": "aptenodytes-patagonicus",
+   "frase": "Se distribuye por las regiones circumpolares en el continente antártico",
+   "motivo": "error de hecho: El pingüino rey no cría en el continente antártico; es subantártico. En Chile solo cría en Tierra del Fuego."
+  },
+  {
+   "id": "eudyptes-chrysocome",
+   "frase": "(Parque interjurisdiccional marino Isla Pingüino)",
+   "motivo": "ubicación de nidos o colonias: DUDOSO: isla de colonia (Argentina), aunque dicha como parque."
+  },
+  {
+   "id": "pygoscelis-adeliae",
+   "frase": "La isla de Ross alberga una colonia de aproximadamente medio millón de pingüinos de Adelia.",
+   "motivo": "ubicación de nidos o colonias: MODERADO: colonia con nombre de isla (Antártida)."
+  },
+  {
+   "id": "spheniscus-humboldti",
+   "frase": "El 90 % de las colonias de pingüinos de Humboldt en Chile nidifican en Pan de Azúcar, Isla Grande y Chañaral en la Región de Atacama, Isla Choros en Coquimbo e isla Cachagua en Valparaíso.",
+   "motivo": "ubicación de nidos o colonias: GRAVE: islas puntuales de colonias de especie EN en Chile."
+  },
+  {
+   "id": "spheniscus-humboldti",
+   "frase": "Otro importante lugar de nidificación se encuentra en el islote Pájaros Niños, en Algarrobo.",
+   "motivo": "ubicación de nidos o colonias: GRAVE: islote puntual de nidificación en Chile."
+  },
+  {
+   "id": "spheniscus-humboldti",
+   "frase": "Más hacia el sur, el monumento natural Islotes de Puñihuil, en la Región de Los Lagos, es uno de los pocos lugares conocido en el que los pingüinos de Humboldt y magallánicos comparten la misma colonia reproductiva.",
+   "motivo": "ubicación de nidos o colonias: GRAVE: islotes puntuales de colonia en Chile (aunque es monumento natural y sitio turístico)."
+  },
+  {
+   "id": "spheniscus-humboldti",
+   "frase": "En la Región de Coquimbo, en el límite con la Región de Atacama, se encuentra la reserva nacional Pingüino de Humboldt, creada para brindar protección a la colonia más importante de esta especie.",
+   "motivo": "ubicación de nidos o colonias: DUDOSO: nivel reserva (permitido por la regla de 'parque'), pero apunta a la colonia principal."
+  },
+  {
+   "id": "spheniscus-humboldti",
+   "frase": "Frente a la provincia constitucional del Callao, en la Isla San Lorenzo, la población de pingüinos viene disminuyendo",
+   "motivo": "ubicación de nidos o colonias: MODERADO: isla puntual de colonia (Perú)."
+  },
+  {
+   "id": "spheniscus-humboldti",
+   "frase": "El equipo científico de Punta San Juan ideó una estrategia para proteger a los pingüinos",
+   "motivo": "ubicación de nidos o colonias: MODERADO: punta puntual de colonia (Perú)."
+  },
+  {
+   "id": "conirostrum-tamarugense",
+   "frase": "al norte de la recién desarrollada plantación de Tamarugo que se extiende en ambos lados de la Carretera Panamerican en latitud 20°30’ S, Tarapacá, Chile",
+   "motivo": "ubicación de nidos o colonias: MODERADO: localidad tipo con coordenada e indicación de carretera, en hábitat de nidificación de especie EN."
+  },
+  {
+   "id": "conirostrum-tamarugense",
+   "frase": "se sabe que se reproduce entre octubre y marzo cerca de Iquique, en Chile, en la pampa del Tamarugal a cerca de 1000 m de altitud",
+   "motivo": "ubicación de nidos o colonias: DUDOSO: área grande (Pampa del Tamarugal), probablemente aceptable."
+  },
+  {
+   "id": "eudromia-elegans",
+   "frase": "en los alrededores de Chile Chico en la costa sur del lago General Carrera",
+   "motivo": "ubicación de nidos o colonias: MODERADO: localidad puntual de especie EN en Chile; sugerencia: 'este de la Región de Aysén'."
+  },
+  {
+   "id": "eulidia-yarrellii",
+   "frase": "Sólo se reproducen regularmente en los valles de Azapa y Vitor, en el Región de Arica y Parinacota, extremo norte de Chile.",
+   "motivo": "ubicación de nidos o colonias: DUDOSO: valles concretos donde se reproduce especie CR; es su rango completo, pero la regla pide nivel región. Sugerencia: 'valles de la Región de Arica y Parinacota'."
+  },
+  {
+   "id": "eulidia-yarrellii",
+   "frase": "repartidos en un 55 % en el valle de Azapa, y en un 45 % en el valle de Vitor",
+   "motivo": "ubicación de nidos o colonias: DUDOSO: mismo caso: población por valle."
+  },
+  {
+   "id": "eulidia-yarrellii",
+   "frase": "En el siglo XXI era muy frecuente",
+   "motivo": "error de hecho: Debería decir siglo XX: hoy está en declive grave (CR)."
+  }
+ ]
+}
