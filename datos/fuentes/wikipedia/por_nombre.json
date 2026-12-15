@@ -1,0 +1,157 @@
+{
+ "fecha": "2026-12-15",
+ "fuente": "https://es.wikipedia.org",
+ "metodo": "Página de Wikipedia con el nombre científico exacto (Wikipedia redirige sinónimos).",
+ "especies": {
+  "buteo-polyosoma": {
+   "buscado": "Buteo polyosoma",
+   "titulo": "Geranoaetus polyosoma",
+   "redirigido": true,
+   "fecha": "2026-12-15"
+  },
+  "speculanas-specularis": {
+   "buscado": "Speculanas specularis",
+   "titulo": "Speculanas specularis",
+   "redirigido": false,
+   "fecha": "2026-12-15"
+  },
+  "bubulcus-ibis": {
+   "buscado": "Bubulcus ibis",
+   "titulo": "Ardea ibis",
+   "redirigido": true,
+   "fecha": "2026-12-15"
+  },
+  "asthenes-humicola": {
+   "buscado": "Asthenes humicola",
+   "titulo": "Pseudasthenes humicola",
+   "redirigido": true,
+   "fecha": "2026-12-15"
+  },
+  "chilia-melanura": {
+   "buscado": "Chilia melanura",
+   "titulo": "Ochetorhynchus melanurus",
+   "redirigido": true,
+   "fecha": "2026-12-15"
+  },
+  "eremobius-phoenicurus": {
+   "buscado": "Eremobius phoenicurus",
+   "titulo": "Ochetorhynchus phoenicurus",
+   "redirigido": true,
+   "fecha": "2026-12-15"
+  },
+  "upucerthia-ruficaudus": {
+   "buscado": "Upucerthia ruficaudus",
+   "titulo": "Ochetorhynchus ruficaudus",
+   "redirigido": true,
+   "fecha": "2026-12-15"
+  },
+  "haplochelidon-andecola": {
+   "buscado": "Haplochelidon andecola",
+   "titulo": "Orochelidon andecola",
+   "redirigido": true,
+   "fecha": "2026-12-15"
+  },
+  "notiochelidon-cyanoleuca": {
+   "buscado": "Notiochelidon cyanoleuca",
+   "titulo": "Pygochelidon cyanoleuca",
+   "redirigido": true,
+   "fecha": "2026-12-15"
+  },
+  "leucocarbo-albiventer": {
+   "buscado": "Leucocarbo albiventer",
+   "titulo": "Leucocarbo atriceps",
+   "redirigido": true,
+   "fecha": "2026-12-15"
+  },
+  "phalacrocorax-brasilianus": {
+   "buscado": "Phalacrocorax brasilianus",
+   "titulo": "Phalacrocorax brasilianus",
+   "redirigido": false,
+   "fecha": "2026-12-15"
+  },
+  "phalacrocorax-gaimardi": {
+   "buscado": "Phalacrocorax gaimardi",
+   "titulo": "Poikilocarbo gaimardi",
+   "redirigido": true,
+   "fecha": "2026-12-15"
+  },
+  "phalacrocorax-magellanicus": {
+   "buscado": "Phalacrocorax magellanicus",
+   "titulo": "Phalacrocorax magellanicus",
+   "redirigido": false,
+   "fecha": "2026-12-15"
+  },
+  "puffinus-bulleri": {
+   "buscado": "Puffinus bulleri",
+   "titulo": "Ardenna bulleri",
+   "redirigido": true,
+   "fecha": "2026-12-15"
+  },
+  "puffinus-creatopus": {
+   "buscado": "Puffinus creatopus",
+   "titulo": "Ardenna creatopus",
+   "redirigido": true,
+   "fecha": "2026-12-15"
+  },
+  "puffinus-gravis": {
+   "buscado": "Puffinus gravis",
+   "titulo": "Ardenna gravis",
+   "redirigido": true,
+   "fecha": "2026-12-15"
+  },
+  "puffinus-griseus": {
+   "buscado": "Puffinus griseus",
+   "titulo": "Ardenna grisea",
+   "redirigido": true,
+   "fecha": "2026-12-15"
+  },
+  "aratinga-erythrogenys": {
+   "buscado": "Aratinga erythrogenys",
+   "titulo": "Psittacara erythrogenys",
+   "redirigido": true,
+   "fecha": "2026-12-15"
+  },
+  "gallinula-melanops": {
+   "buscado": "Gallinula melanops",
+   "titulo": "Gallinula melanops",
+   "redirigido": false,
+   "fecha": "2026-12-15"
+  },
+  "numenius-hudsonicus": {
+   "buscado": "Numenius hudsonicus",
+   "titulo": null,
+   "redirigido": false,
+   "fecha": "2026-12-15"
+  },
+  "idiopsar-dorsalis": {
+   "buscado": "Idiopsar dorsalis",
+   "titulo": "Idiopsar dorsalis",
+   "redirigido": false,
+   "fecha": "2026-12-15"
+  },
+  "idiopsar-speculifer": {
+   "buscado": "Idiopsar speculifer",
+   "titulo": "Idiopsar speculifer",
+   "redirigido": false,
+   "fecha": "2026-12-15"
+  },
+  "porphyrospiza-alaudina": {
+   "buscado": "Porphyrospiza alaudina",
+   "titulo": "Porphyrospiza alaudina",
+   "redirigido": false,
+   "fecha": "2026-12-15"
+  },
+  "rauenia-bonariensis": {
+   "buscado": "Rauenia bonariensis",
+   "titulo": "Rauenia bonariensis",
+   "redirigido": false,
+   "fecha": "2026-12-15"
+  },
+  "agriornis-andicola": {
+   "buscado": "Agriornis andicola",
+   "titulo": "Agriornis albicauda",
+   "redirigido": true,
+   "fecha": "2026-12-15"
+  }
+ }
+}
