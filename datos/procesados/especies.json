@@ -50,11 +50,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/975977/download",
+    "pagina": "https://xeno-canto.org/975977",
+    "autor": "Rosa Elena Albornoz @rosaelena_naturaleza",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -297,11 +302,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/250871/download",
+    "pagina": "https://xeno-canto.org/250871",
+    "autor": "Niels Krabbe",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -333,11 +343,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/202066/download",
+    "pagina": "https://xeno-canto.org/202066",
+    "autor": "Gabriele Magurno",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -361,11 +376,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/251087/download",
+    "pagina": "https://xeno-canto.org/251087",
+    "autor": "Niels Krabbe",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -482,10 +502,10 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://commons.wikimedia.org/wiki/Special:FilePath/Anas_platyrhynchos_-_Mallard_-_XC112828.ogg",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_-_Mallard_-_XC112828.ogg",
-    "autor": "Jonathon Jongsma",
-    "licencia": "CC BY-SA 3.0",
+    "archivo": "https://xeno-canto.org/730554/download",
+    "pagina": "https://xeno-canto.org/730554",
+    "autor": "Sonothèque ADVL",
+    "licencia": "CC0 1.0",
     "fecha": "2026-12-15"
    },
    "faltantes": [
@@ -747,11 +767,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/1008043/download",
+    "pagina": "https://xeno-canto.org/1008043",
+    "autor": "Contina Lab at UTRGV Brownsville",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -1138,11 +1163,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/179673/download",
+    "pagina": "https://xeno-canto.org/179673",
+    "autor": "Jonathon Jongsma",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -1382,11 +1412,16 @@
     }
    },
    "sensible": true,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/796220/download",
+    "pagina": "https://xeno-canto.org/796220",
+    "autor": "steve",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -1414,11 +1449,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/251570/download",
+    "pagina": "https://xeno-canto.org/251570",
+    "autor": "Niels Krabbe",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -1442,11 +1482,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/1180934/download",
+    "pagina": "https://xeno-canto.org/1180934",
+    "autor": "Lionel Triboulin",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -1498,11 +1543,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/1088515/download",
+    "pagina": "https://xeno-canto.org/1088515",
+    "autor": "Sonothèque ADVL",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: sin nombre en español en el MMA ni en Wikidata"
    ]
@@ -1728,11 +1778,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/1187986/download",
+    "pagina": "https://xeno-canto.org/1187986",
+    "autor": "Philippe Grange",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -1790,11 +1845,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/1107402/download",
+    "pagina": "https://xeno-canto.org/1107402",
+    "autor": "Rosa Elena Albornoz @rosaelena_naturaleza",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -1925,11 +1985,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/817932/download",
+    "pagina": "https://xeno-canto.org/817932",
+    "autor": "Sonothèque ADVL",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -2108,11 +2173,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/1033230/download",
+    "pagina": "https://xeno-canto.org/1033230",
+    "autor": "Doug Hynes",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -2171,11 +2241,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/1032639/download",
+    "pagina": "https://xeno-canto.org/1032639",
+    "autor": "Doug Hynes",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -2269,11 +2344,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/934270/download",
+    "pagina": "https://xeno-canto.org/934270",
+    "autor": "Doug Hynes",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -2300,11 +2380,16 @@
     }
    },
    "sensible": true,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/1182690/download",
+    "pagina": "https://xeno-canto.org/1182690",
+    "autor": "Sonothèque ADVL",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -2423,11 +2508,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/541143/download",
+    "pagina": "https://xeno-canto.org/541143",
+    "autor": "Marie-Lan Taÿ Pamart",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -2664,11 +2754,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/202065/download",
+    "pagina": "https://xeno-canto.org/202065",
+    "autor": "Gabriele Magurno",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -2735,11 +2830,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/251790/download",
+    "pagina": "https://xeno-canto.org/251790",
+    "autor": "Niels Krabbe",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -2859,11 +2959,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/250729/download",
+    "pagina": "https://xeno-canto.org/250729",
+    "autor": "Niels Krabbe",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -3006,10 +3111,15 @@
     }
    },
    "sensible": true,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/1078628/download",
+    "pagina": "https://xeno-canto.org/1078628",
+    "autor": "Oscar Thomas",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -3094,10 +3204,15 @@
     }
    },
    "sensible": true,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/864007/download",
+    "pagina": "https://xeno-canto.org/864007",
+    "autor": "Kevin Guille",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -3244,10 +3359,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/864006/download",
+    "pagina": "https://xeno-canto.org/864006",
+    "autor": "Kevin Guille",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -3307,11 +3427,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/497349/download",
+    "pagina": "https://xeno-canto.org/497349",
+    "autor": "Oliver Komar",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -3369,10 +3494,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/750854/download",
+    "pagina": "https://xeno-canto.org/750854",
+    "autor": "Mirko Tomasi",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -3402,11 +3532,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/254589/download",
+    "pagina": "https://xeno-canto.org/254589",
+    "autor": "Jonathon Jongsma",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -3430,11 +3565,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/301943/download",
+    "pagina": "https://xeno-canto.org/301943",
+    "autor": "Gabriele Magurno",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -3640,11 +3780,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/251554/download",
+    "pagina": "https://xeno-canto.org/251554",
+    "autor": "Niels Krabbe",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -4591,11 +4736,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/757728/download",
+    "pagina": "https://xeno-canto.org/757728",
+    "autor": "Belén y Diego",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -4747,11 +4897,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/254488/download",
+    "pagina": "https://xeno-canto.org/254488",
+    "autor": "Jonathon Jongsma",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -4803,11 +4958,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/254494/download",
+    "pagina": "https://xeno-canto.org/254494",
+    "autor": "Jonathon Jongsma",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -4890,11 +5050,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/1010747/download",
+    "pagina": "https://xeno-canto.org/1010747",
+    "autor": "Pascal Christe",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -5068,11 +5233,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/863017/download",
+    "pagina": "https://xeno-canto.org/863017",
+    "autor": "Kevin Guille",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -5311,11 +5481,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/290057/download",
+    "pagina": "https://xeno-canto.org/290057",
+    "autor": "Gabriele Magurno",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -5340,11 +5515,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/202071/download",
+    "pagina": "https://xeno-canto.org/202071",
+    "autor": "Gabriele Magurno",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -5378,11 +5558,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/1031260/download",
+    "pagina": "https://xeno-canto.org/1031260",
+    "autor": "Gean Carlo Valdés",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -5549,11 +5734,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/428430/download",
+    "pagina": "https://xeno-canto.org/428430",
+    "autor": "Jonathon Jongsma",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -5635,11 +5825,16 @@
     "uicn": null
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/251039/download",
+    "pagina": "https://xeno-canto.org/251039",
+    "autor": "Niels Krabbe",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.uicn: sin dato en la fuente",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -5696,11 +5891,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/431990/download",
+    "pagina": "https://xeno-canto.org/431990",
+    "autor": "Joost van Bruggen",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -5784,11 +5984,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/864008/download",
+    "pagina": "https://xeno-canto.org/864008",
+    "autor": "Kevin Guille",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -5876,11 +6081,16 @@
     "uicn": null
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/1199751/download",
+    "pagina": "https://xeno-canto.org/1199751",
+    "autor": "drytortuga",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.uicn: sin dato en la fuente",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -6021,11 +6231,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/1031782/download",
+    "pagina": "https://xeno-canto.org/1031782",
+    "autor": "Doug Hynes",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -6050,11 +6265,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/564600/download",
+    "pagina": "https://xeno-canto.org/564600",
+    "autor": "Doug Hynes",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -6204,11 +6424,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/1176900/download",
+    "pagina": "https://xeno-canto.org/1176900",
+    "autor": "Sonothèque ADVL",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -6232,11 +6457,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/919304/download",
+    "pagina": "https://xeno-canto.org/919304",
+    "autor": "Sonothèque ADVL",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -6430,11 +6660,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/1188093/download",
+    "pagina": "https://xeno-canto.org/1188093",
+    "autor": "Philippe Grange",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -6460,11 +6695,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/109825/download",
+    "pagina": "https://xeno-canto.org/109825",
+    "autor": "Jonathon Jongsma",
+    "licencia": "CC BY-SA 3.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -6492,10 +6732,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/1169889/download",
+    "pagina": "https://xeno-canto.org/1169889",
+    "autor": "Pascal Christe",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -6529,11 +6774,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/838122/download",
+    "pagina": "https://xeno-canto.org/838122",
+    "autor": "Basuelto",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -6563,11 +6813,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/1152146/download",
+    "pagina": "https://xeno-canto.org/1152146",
+    "autor": "Philippe_Grange",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -7004,11 +7259,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/179662/download",
+    "pagina": "https://xeno-canto.org/179662",
+    "autor": "Jonathon Jongsma",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -7157,11 +7417,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/297345/download",
+    "pagina": "https://xeno-canto.org/297345",
+    "autor": "Gabriele Magurno",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -7214,11 +7479,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/250695/download",
+    "pagina": "https://xeno-canto.org/250695",
+    "autor": "Niels Krabbe",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -7406,11 +7676,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/1090720/download",
+    "pagina": "https://xeno-canto.org/1090720",
+    "autor": "Pedro Sanetti",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -7465,11 +7740,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/1200769/download",
+    "pagina": "https://xeno-canto.org/1200769",
+    "autor": "steve",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -8316,11 +8596,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/928917/download",
+    "pagina": "https://xeno-canto.org/928917",
+    "autor": "Frank DD4WH",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -8460,11 +8745,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/1143450/download",
+    "pagina": "https://xeno-canto.org/1143450",
+    "autor": "Tanguy Loïs",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -8733,11 +9023,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/436938/download",
+    "pagina": "https://xeno-canto.org/436938",
+    "autor": "Joost van Bruggen",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -8850,12 +9145,17 @@
     "uicn": null
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/457186/download",
+    "pagina": "https://xeno-canto.org/457186",
+    "autor": "Hugo Rodriguez-Garcia",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
     "conservacion.uicn: sin dato en la fuente",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -8970,12 +9270,17 @@
     "uicn": null
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/99570/download",
+    "pagina": "https://xeno-canto.org/99570",
+    "autor": "Jonathon Jongsma",
+    "licencia": "CC BY-SA 3.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
     "conservacion.uicn: sin dato en la fuente",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -9213,10 +9518,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/884167/download",
+    "pagina": "https://xeno-canto.org/884167",
+    "autor": "Alex Toledo",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -9268,11 +9578,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/884174/download",
+    "pagina": "https://xeno-canto.org/884174",
+    "autor": "Alex Toledo",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -9326,11 +9641,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/1093006/download",
+    "pagina": "https://xeno-canto.org/1093006",
+    "autor": "Doug Hynes",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -9358,11 +9678,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/1176062/download",
+    "pagina": "https://xeno-canto.org/1176062",
+    "autor": "Noé Ferrari",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -9393,10 +9718,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/104531/download",
+    "pagina": "https://xeno-canto.org/104531",
+    "autor": "Jonathon Jongsma",
+    "licencia": "CC BY-SA 3.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -9423,11 +9753,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/938622/download",
+    "pagina": "https://xeno-canto.org/938622",
+    "autor": "Sonothèque ADVL",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -9454,11 +9789,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/613406/download",
+    "pagina": "https://xeno-canto.org/613406",
+    "autor": "Doug Hynes",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -9491,10 +9831,15 @@
     }
    },
    "sensible": true,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/1177334/download",
+    "pagina": "https://xeno-canto.org/1177334",
+    "autor": "Noé Ferrari",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -9619,11 +9964,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/250563/download",
+    "pagina": "https://xeno-canto.org/250563",
+    "autor": "Niels Krabbe",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -9814,11 +10164,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/1142892/download",
+    "pagina": "https://xeno-canto.org/1142892",
+    "autor": "Petr Holecek",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -10069,12 +10424,17 @@
     "uicn": null
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/934138/download",
+    "pagina": "https://xeno-canto.org/934138",
+    "autor": "Doug Hynes",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
     "conservacion.uicn: sin dato en la fuente",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -10113,10 +10473,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/1157162/download",
+    "pagina": "https://xeno-canto.org/1157162",
+    "autor": "Teet Sirotkin",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -10194,11 +10559,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/1157234/download",
+    "pagina": "https://xeno-canto.org/1157234",
+    "autor": "Teet Sirotkin",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -10265,10 +10635,15 @@
     }
    },
    "sensible": true,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/934273/download",
+    "pagina": "https://xeno-canto.org/934273",
+    "autor": "Doug Hynes",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -10327,11 +10702,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/613398/download",
+    "pagina": "https://xeno-canto.org/613398",
+    "autor": "Doug Hynes",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -10361,11 +10741,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/1025075/download",
+    "pagina": "https://xeno-canto.org/1025075",
+    "autor": "Doug Hynes",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -10391,11 +10776,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/991724/download",
+    "pagina": "https://xeno-canto.org/991724",
+    "autor": "Doug Hynes",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -10420,10 +10810,15 @@
     }
    },
    "sensible": true,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/1197087/download",
+    "pagina": "https://xeno-canto.org/1197087",
+    "autor": "steve",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -10447,10 +10842,15 @@
     }
    },
    "sensible": true,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/879318/download",
+    "pagina": "https://xeno-canto.org/879318",
+    "autor": "steve",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -10510,10 +10910,15 @@
     }
    },
    "sensible": true,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/864004/download",
+    "pagina": "https://xeno-canto.org/864004",
+    "autor": "Kevin Guille",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -10599,10 +11004,15 @@
     }
    },
    "sensible": true,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/1091471/download",
+    "pagina": "https://xeno-canto.org/1091471",
+    "autor": "Stella Zhang",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -10632,10 +11042,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/953122/download",
+    "pagina": "https://xeno-canto.org/953122",
+    "autor": "steve",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -10665,10 +11080,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/875609/download",
+    "pagina": "https://xeno-canto.org/875609",
+    "autor": "steve",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -10818,11 +11238,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/1157242/download",
+    "pagina": "https://xeno-canto.org/1157242",
+    "autor": "Teet Sirotkin",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -10850,11 +11275,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/953125/download",
+    "pagina": "https://xeno-canto.org/953125",
+    "autor": "steve",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -10880,11 +11310,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/1157231/download",
+    "pagina": "https://xeno-canto.org/1157231",
+    "autor": "Teet Sirotkin",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -10973,10 +11408,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/1105612/download",
+    "pagina": "https://xeno-canto.org/1105612",
+    "autor": "Kevin Guille",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -11008,11 +11448,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/909267/download",
+    "pagina": "https://xeno-canto.org/909267",
+    "autor": "Pichard Olivier",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -11067,11 +11512,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/450919/download",
+    "pagina": "https://xeno-canto.org/450919",
+    "autor": "Michael &amp; Katie LaTour",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -11100,11 +11550,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/776357/download",
+    "pagina": "https://xeno-canto.org/776357",
+    "autor": "Flávio C.T. Lima",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -11128,11 +11583,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/348620/download",
+    "pagina": "https://xeno-canto.org/348620",
+    "autor": "Julio",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -11157,11 +11617,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/250874/download",
+    "pagina": "https://xeno-canto.org/250874",
+    "autor": "Niels Krabbe",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -11556,11 +12021,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/242451/download",
+    "pagina": "https://xeno-canto.org/242451",
+    "autor": "Niels Krabbe",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -11669,11 +12139,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/242967/download",
+    "pagina": "https://xeno-canto.org/242967",
+    "autor": "Niels Krabbe",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -11697,11 +12172,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/242968/download",
+    "pagina": "https://xeno-canto.org/242968",
+    "autor": "Niels Krabbe",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -11868,11 +12348,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/1090718/download",
+    "pagina": "https://xeno-canto.org/1090718",
+    "autor": "Pedro Sanetti",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -11927,11 +12412,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/953379/download",
+    "pagina": "https://xeno-canto.org/953379",
+    "autor": "steve",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -11980,12 +12470,17 @@
     "uicn": null
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/242964/download",
+    "pagina": "https://xeno-canto.org/242964",
+    "autor": "Niels Krabbe",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
     "conservacion.uicn: sin dato en la fuente",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -12009,12 +12504,17 @@
     "uicn": null
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/243180/download",
+    "pagina": "https://xeno-canto.org/243180",
+    "autor": "Niels Krabbe",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
     "conservacion.uicn: sin dato en la fuente",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -12134,11 +12634,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/840932/download",
+    "pagina": "https://xeno-canto.org/840932",
+    "autor": "Juan Pablo Arias Ocampo",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -12224,11 +12729,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/679110/download",
+    "pagina": "https://xeno-canto.org/679110",
+    "autor": "aves_SDA_Bogota",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -12337,11 +12847,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/251565/download",
+    "pagina": "https://xeno-canto.org/251565",
+    "autor": "Niels Krabbe",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -12372,11 +12887,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/737282/download",
+    "pagina": "https://xeno-canto.org/737282",
+    "autor": "Justin Watts",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -12648,11 +13168,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/251251/download",
+    "pagina": "https://xeno-canto.org/251251",
+    "autor": "Niels Krabbe",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -12778,11 +13303,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/935029/download",
+    "pagina": "https://xeno-canto.org/935029",
+    "autor": "Rosa Elena Albornoz",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -13082,11 +13612,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/242432/download",
+    "pagina": "https://xeno-canto.org/242432",
+    "autor": "Niels Krabbe",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -13121,11 +13656,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/953380/download",
+    "pagina": "https://xeno-canto.org/953380",
+    "autor": "steve",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -13184,11 +13724,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/202917/download",
+    "pagina": "https://xeno-canto.org/202917",
+    "autor": "Gabriele Magurno",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -13214,11 +13759,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/243212/download",
+    "pagina": "https://xeno-canto.org/243212",
+    "autor": "Niels Krabbe",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -13243,11 +13793,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/752642/download",
+    "pagina": "https://xeno-canto.org/752642",
+    "autor": "Erick Stromback",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -13350,8 +13905,8 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://commons.wikimedia.org/wiki/Special:FilePath/Agriornis_montanus_-_Black-billed_Shrike-Tyrant_XC249492.mp3",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Agriornis_montanus_-_Black-billed_Shrike-Tyrant_XC249492.mp3",
+    "archivo": "https://xeno-canto.org/249492/download",
+    "pagina": "https://xeno-canto.org/249492",
     "autor": "Niels Krabbe",
     "licencia": "CC BY-SA 4.0",
     "fecha": "2026-12-15"
@@ -13441,8 +13996,8 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://commons.wikimedia.org/wiki/Special:FilePath/Anairetes_parulus_-_Tufted_Tit-Tyrant_XC248346.mp3",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Anairetes_parulus_-_Tufted_Tit-Tyrant_XC248346.mp3",
+    "archivo": "https://xeno-canto.org/248685/download",
+    "pagina": "https://xeno-canto.org/248685",
     "autor": "Niels Krabbe",
     "licencia": "CC BY-SA 4.0",
     "fecha": "2026-12-15"
@@ -13531,11 +14086,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/884178/download",
+    "pagina": "https://xeno-canto.org/884178",
+    "autor": "Alex Toledo",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -13587,11 +14147,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/250989/download",
+    "pagina": "https://xeno-canto.org/250989",
+    "autor": "Niels Krabbe",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -13709,11 +14274,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/249718/download",
+    "pagina": "https://xeno-canto.org/249718",
+    "autor": "Niels Krabbe",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -13764,11 +14334,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/953381/download",
+    "pagina": "https://xeno-canto.org/953381",
+    "autor": "steve",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -14017,10 +14592,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/251178/download",
+    "pagina": "https://xeno-canto.org/251178",
+    "autor": "Niels Krabbe",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -14146,11 +14726,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/1028419/download",
+    "pagina": "https://xeno-canto.org/1028419",
+    "autor": "Gean Carlo Valdés",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -14205,10 +14790,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/653379/download",
+    "pagina": "https://xeno-canto.org/653379",
+    "autor": "Capovilla Pablo H",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)"
    ]
   },
@@ -14340,11 +14930,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/251728/download",
+    "pagina": "https://xeno-canto.org/251728",
+    "autor": "Niels Krabbe",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -14368,11 +14963,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/112746/download",
+    "pagina": "https://xeno-canto.org/112746",
+    "autor": "Niels Krabbe",
+    "licencia": "CC BY-SA 3.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -14403,11 +15003,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/134875/download",
+    "pagina": "https://xeno-canto.org/134875",
+    "autor": "Jonathon Jongsma",
+    "licencia": "CC BY-SA 3.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -14457,11 +15062,16 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/707104/download",
+    "pagina": "https://xeno-canto.org/707104",
+    "autor": "Sonothèque ADVL",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
@@ -14483,12 +15093,17 @@
     "uicn": null
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://xeno-canto.org/611957/download",
+    "pagina": "https://xeno-canto.org/611957",
+    "autor": "Alexandra Liberato",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2026-12-15"
+   },
    "faltantes": [
     "estatus y migratoria: ninguna fuente con licencia abierta lo indica por especie; se deducirá de los meses (Tarea 4)",
     "conservacion.chile: no está clasificada por el MMA",
     "conservacion.uicn: sin dato en la fuente",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: se llena en la Tarea 4 (GBIF)",
     "nombre_comun: viene de Wikidata y puede no ser el nombre usado en Chile; falta una fuente abierta con nombres chilenos"
    ]
