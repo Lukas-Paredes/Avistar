@@ -1,6 +1,9 @@
 import type { ColeccionLugares } from '../datos/tipos';
 // El motor del mapa va dentro de la app (no se descarga): funciona sin internet.
 import { MAPLIBRE_CSS, MAPLIBRE_JS } from './maplibre.generado';
+// Mapa base de Chile (regiones, países vecinos, lagos grandes; Natural Earth, dominio público).
+// Va dentro de la app y se ve cuando no hay internet. Sale de datos/procesados/mapa_base_chile.geojson.
+import { MAPA_BASE_CHILE } from './mapaBase.generado';
 
 // Mapa base: OpenFreeMap (datos de OpenStreetMap, uso comercial permitido, sin clave).
 // Nunca usar tile.openstreetmap.org directo. Créditos visibles en la esquina del mapa.
@@ -15,17 +18,27 @@ export function mapaHtml(lugares: ColeccionLugares) {
 <style>html,body,#m{margin:0;height:100%;font-family:sans-serif}</style>
 </head><body><div id="m" role="application" aria-label="Mapa de lugares para ver aves"></div><script>
 var lugares = ${JSON.stringify(lugares)};
+var baseChile = ${JSON.stringify(MAPA_BASE_CHILE)};
 function avisar(msg){var t=JSON.stringify(msg);
   if(window.ReactNativeWebView){window.ReactNativeWebView.postMessage(t)}else{window.parent.postMessage(t,'*')}}
 var mapa = new maplibregl.Map({container:'m', style:'${ESTILO_MAPA}', center:[-71,-36], zoom:3.4,
   attributionControl:{compact:false}});
-// Sin internet (común en parques): si el mapa base no carga, se usa un fondo liso
-// y los lugares se siguen viendo. Mapa de Chile incluido y descarga por parque: pendiente.
+// Sin internet (común en parques): si el mapa en línea no carga, se usa el mapa de Chile
+// que viene dentro de la app (regiones, vecinos, lagos) y los lugares se siguen viendo.
+// Descarga detallada por parque: pendiente.
+var MAR='#CFE0E6';
+var estiloSinInternet={version:8,sources:{base:{type:'geojson',data:baseChile}},layers:[
+  {id:'mar',type:'background',paint:{'background-color':MAR}},
+  {id:'vecinos',type:'fill',source:'base',filter:['==',['get','capa'],'pais'],paint:{'fill-color':'#E6E2D8'}},
+  {id:'chile',type:'fill',source:'base',filter:['==',['get','capa'],'region'],paint:{'fill-color':'#F3EEE1'}},
+  {id:'lagos',type:'fill',source:'base',filter:['==',['get','capa'],'lago'],paint:{'fill-color':MAR}},
+  {id:'limites',type:'line',source:'base',filter:['!=',['get','capa'],'lago'],paint:{'line-color':'#B5AA92','line-width':0.8}}
+]};
 var respaldo=false;
 mapa.on('error', function(e){
   if(respaldo || mapa.isStyleLoaded()) return;
   respaldo=true;
-  mapa.setStyle({version:8,sources:{},layers:[{id:'fondo',type:'background',paint:{'background-color':'#E8E2D4'}}]});
+  mapa.setStyle(estiloSinInternet);
 });
 var clicsListos=false;
 mapa.on('style.load', function(){

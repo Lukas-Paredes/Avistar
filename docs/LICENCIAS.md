@@ -13,3 +13,4 @@ El validador (`python3 herramientas/validar_licencias.py`) revisa que cada archi
 
 | Archivos | Fuente | Autor | Licencia | Enlace | Fecha |
 | --- | --- | --- | --- | --- | --- |
+| `mapa_base_chile.geojson` | Natural Earth 1:10m (admin 1 regiones, admin 0 países, lagos), rama master versión 5.2.0-pre, simplificado con `herramientas/mapa_base_chile.py` | Natural Earth (Tom Patterson, Nathaniel Vaughn Kelso y colaboradores) | Dominio público | https://github.com/nvkelso/natural-earth-vector/tree/master/geojson | 2026-12-15 |
