@@ -1,0 +1,5471 @@
+{
+ "fecha": "2026-12-15",
+ "licencia": "CC0 1.0",
+ "fuente": "https://query.wikidata.org/",
+ "consulta": "\nSELECT ?item ?titulo WHERE {\n  VALUES ?item { %s }\n  ?articulo schema:about ?item ;\n            schema:isPartOf <https://es.wikipedia.org/> ;\n            schema:name ?titulo .\n}\n",
+ "items_por_especie": {
+  "accipiter-bicolor": "Q597105",
+  "accipiter-chilensis": "Q114022",
+  "buteo-albigula": "Q1262619",
+  "buteo-polyosoma": "Q24905807",
+  "buteo-ventralis": "Q1262855",
+  "circus-buffoni": "Q520910",
+  "circus-cinereus": "Q956372",
+  "elanus-leucurus": "Q693593",
+  "geranoaetus-melanoleucus": "Q633877",
+  "parabuteo-unicinctus": "Q742698",
+  "megaceryle-torquata": "Q1272848",
+  "anas-bahamensis": "Q800212",
+  "anas-flavirostris": "Q905257",
+  "anas-georgica": "Q598302",
+  "anas-platyrhynchos": "Q25348",
+  "chloephaga-hybrida": "Q368251",
+  "chloephaga-melanoptera": "Q490327",
+  "chloephaga-picta": "Q129036",
+  "chloephaga-poliocephala": "Q766276",
+  "chloephaga-rubidiceps": "Q923950",
+  "coscoroba-coscoroba": "Q144218",
+  "cygnus-melancoryphus": "Q244432",
+  "dendrocygna-autumnalis": "Q752461",
+  "dendrocygna-bicolor": "Q740741",
+  "dendrocygna-viduata": "Q742574",
+  "heteronetta-atricapilla": "Q596050",
+  "lophonetta-specularioides": "Q869023",
+  "mareca-sibilatrix": "Q28106921",
+  "merganetta-armata": "Q914045",
+  "netta-peposaca": "Q851349",
+  "oxyura-ferruginea": "Q3591452",
+  "oxyura-jamaicensis": "Q647461",
+  "oxyura-vittata": "Q646048",
+  "spatula-cyanoptera": "Q28106764",
+  "spatula-discors": "Q28106778",
+  "spatula-platalea": "Q28106878",
+  "spatula-puna": "Q28106890",
+  "spatula-versicolor": "Q28106981",
+  "speculanas-specularis": "Q25652153",
+  "tachyeres-patachonicus": "Q241198",
+  "tachyeres-pteneres": "Q979562",
+  "aeronautes-andecolus": "Q490476",
+  "chaetura-pelagica": "Q912863",
+  "streptoprocne-zonaris": "Q1269417",
+  "ardea-alba": "Q130730",
+  "ardea-cocoi": "Q911449",
+  "bubulcus-ibis": "Q132669",
+  "butorides-striata": "Q270722",
+  "egretta-caerulea": "Q371028",
+  "egretta-thula": "Q59785",
+  "egretta-tricolor": "Q392139",
+  "ixobrychus-involucris": "Q888651",
+  "nyctanassa-violacea": "Q764282",
+  "nycticorax-nycticorax": "Q126216",
+  "burhinus-superciliaris": "Q1260334",
+  "systellura-longirostris": "Q27074761",
+  "cathartes-aura": "Q245181",
+  "coragyps-atratus": "Q213366",
+  "vultur-gryphus": "Q170598",
+  "charadrius-alexandrinus": "Q18855",
+  "charadrius-alticola": "Q1258992",
+  "charadrius-collaris": "Q1264712",
+  "charadrius-falklandicus": "Q1275447",
+  "charadrius-modestus": "Q1268668",
+  "charadrius-nivosus": "Q1263624",
+  "charadrius-semipalmatus": "Q468009",
+  "charadrius-tricollaris": "Q121596",
+  "charadrius-vociferus": "Q755737",
+  "oreopholus-ruficollis": "Q731307",
+  "phegornis-mitchellii": "Q1273063",
+  "pluvialis-dominica": "Q216836",
+  "pluvialis-squatarola": "Q18835",
+  "vanellus-chilensis": "Q855348",
+  "vanellus-resplendens": "Q249290",
+  "chionis-albus": "Q844766",
+  "columba-livia": "Q42326",
+  "columbina-cruziana": "Q775383",
+  "columbina-picui": "Q1193037",
+  "metriopelia-aymara": "Q793129",
+  "metriopelia-ceciliae": "Q917147",
+  "metriopelia-melanoptera": "Q1263498",
+  "patagioenas-araucana": "Q959977",
+  "patagioenas-maculosa": "Q1260643",
+  "patagioenas-picazuro": "Q1269659",
+  "zenaida-asiatica": "Q917542",
+  "zenaida-auriculata": "Q1006452",
+  "zenaida-meloda": "Q286200",
+  "phytotoma-rara": "Q860713",
+  "phytotoma-rutila": "Q666376",
+  "crotophaga-sulcirostris": "Q791145",
+  "guira-guira": "Q911917",
+  "diomedea-antipodensis": "Q2328411",
+  "diomedea-epomophora": "Q748236",
+  "diomedea-exulans": "Q208682",
+  "diomedea-sanfordi": "Q2464919",
+  "phoebastria-irrorata": "Q735296",
+  "phoebetria-fusca": "Q1265896",
+  "phoebetria-palpebrata": "Q844776",
+  "thalassarche-bulleri": "Q1004361",
+  "thalassarche-cauta": "Q1262700",
+  "thalassarche-chrysostoma": "Q786350",
+  "thalassarche-eremita": "Q1068196",
+  "thalassarche-melanophris": "Q602598",
+  "thalassarche-salvini": "Q1261360",
+  "caracara-plancus": "Q755119",
+  "falco-femoralis": "Q773651",
+  "falco-peregrinus": "Q30535",
+  "falco-sparverius": "Q651545",
+  "milvago-chimango": "Q934445",
+  "phalcoboenus-megalopterus": "Q265681",
+  "fregata-magnificens": "Q647512",
+  "fregata-minor": "Q648494",
+  "spinus-atratus": "Q10820713",
+  "spinus-barbatus": "Q10820714",
+  "spinus-crassirostris": "Q27075878",
+  "spinus-magellanicus": "Q27075872",
+  "spinus-uropygialis": "Q10820719",
+  "aphrastura-masafuerae": "Q281040",
+  "aphrastura-spinicauda": "Q942712",
+  "asthenes-anthoides": "Q1274513",
+  "asthenes-dorbignyi": "Q1271572",
+  "asthenes-humicola": "Q22110660",
+  "asthenes-modesta": "Q1266848",
+  "asthenes-pudibunda": "Q1270379",
+  "asthenes-pyrrholeuca": "Q1274853",
+  "chilia-melanura": "Q21528709",
+  "cinclodes-antarcticus": "Q995834",
+  "cinclodes-atacamensis": "Q1261575",
+  "cinclodes-fuscus": "Q1275793",
+  "cinclodes-nigrofumosus": "Q1269208",
+  "cinclodes-oustaleti": "Q1274489",
+  "cinclodes-patagonicus": "Q1271201",
+  "eremobius-phoenicurus": "Q109563271",
+  "geositta-antarctica": "Q963583",
+  "geositta-cunicularia": "Q847151",
+  "geositta-isabellina": "Q1263808",
+  "geositta-maritima": "Q1260531",
+  "geositta-punensis": "Q1265978",
+  "geositta-rufipennis": "Q1261583",
+  "leptasthenura-aegithaloides": "Q1262716",
+  "leptasthenura-striata": "Q964756",
+  "phleocryptes-melanops": "Q959141",
+  "pygarrhichas-albogularis": "Q628707",
+  "sylviorthorhynchus-desmurii": "Q1263434",
+  "sylviorthorhynchus-desmursii": "Q1263434",
+  "upucerthia-albigula": "Q432191",
+  "upucerthia-dumetaria": "Q1273127",
+  "upucerthia-jelskii": "Q1262986",
+  "upucerthia-ruficaudus": "Q22111135",
+  "upucerthia-saturatior": "Q1272023",
+  "upucerthia-validirostris": "Q1261266",
+  "haematopus-ater": "Q1048773",
+  "haematopus-leucopodus": "Q1270267",
+  "haematopus-palliatus": "Q692644",
+  "haplochelidon-andecola": "Q490470",
+  "hirundo-rustica": "Q25429",
+  "notiochelidon-cyanoleuca": "Q631350",
+  "petrochelidon-pyrrhonota": "Q1591775",
+  "progne-murphyi": "Q555743",
+  "progne-tapera": "Q2667801",
+  "riparia-riparia": "Q25909",
+  "tachycineta-leucopyga": "Q27075442",
+  "fregetta-grallaria": "Q1270284",
+  "fregetta-tropica": "Q1273787",
+  "nesofregetta-fuliginosa": "Q384256",
+  "oceanites-gracilis": "Q1268523",
+  "oceanites-oceanicus": "Q607024",
+  "oceanites-pincoyae": "Q5308364",
+  "oceanodroma-hornbyi": "Q1263541",
+  "oceanodroma-markhami": "Q939222",
+  "oceanodroma-tethys": "Q1263022",
+  "pelagodroma-marina": "Q845982",
+  "agelasticus-thilius": "Q1591688",
+  "curaeus-curaeus": "Q1588444",
+  "molothrus-bonariensis": "Q1586890",
+  "molothrus-rufoaxillaris": "Q1591515",
+  "quiscalus-mexicanus": "Q1234856",
+  "sturnella-bellicosa": "Q2668277",
+  "sturnella-loyca": "Q2668377",
+  "sturnella-militaris": "Q283013",
+  "anous-albivitta": "Q62575749",
+  "anous-stolidus": "Q525717",
+  "chlidonias-niger": "Q27215",
+  "chroicocephalus-cirrocephalus": "Q652348",
+  "chroicocephalus-maculipennis": "Q1268078",
+  "chroicocephalus-serranus": "Q490439",
+  "creagrus-furcatus": "Q1052818",
+  "gelochelidon-nilotica": "Q18834",
+  "larosterna-inca": "Q839862",
+  "larus-belcheri": "Q478233",
+  "larus-dominicanus": "Q1127687",
+  "leucophaeus-atricilla": "Q528764",
+  "leucophaeus-modestus": "Q1265250",
+  "leucophaeus-pipixcan": "Q756795",
+  "leucophaeus-scoresbii": "Q886789",
+  "onychoprion-fuscatus": "Q28482",
+  "rynchops-niger": "Q516662",
+  "sterna-hirundinacea": "Q1260013",
+  "sterna-hirundo": "Q18875",
+  "sterna-paradisaea": "Q26800",
+  "sterna-trudeaui": "Q997524",
+  "sternula-antillarum": "Q28168",
+  "sternula-lorata": "Q1267945",
+  "thalasseus-elegans": "Q524893",
+  "thalasseus-sandvicensis": "Q27547",
+  "xema-sabini": "Q212047",
+  "mimus-patagonicus": "Q648917",
+  "mimus-thenca": "Q2668570",
+  "mimus-triurus": "Q3315529",
+  "anthus-correndera": "Q1589993",
+  "anthus-hellmayri": "Q1587813",
+  "anthus-peruvianus": "Q31874175",
+  "motacilla-alba": "Q25399",
+  "callipepla-californica": "Q830385",
+  "pandion-haliaetus": "Q25332",
+  "zonotrichia-capensis": "Q587505",
+  "passer-domesticus": "Q14683",
+  "pelecanus-occidentalis": "Q208714",
+  "pelecanus-thagus": "Q845979",
+  "pelecanoides-garnotii": "Q1088841",
+  "pelecanoides-magellani": "Q287252",
+  "pelecanoides-urinatrix": "Q557125",
+  "phaethon-aethereus": "Q686600",
+  "phaethon-lepturus": "Q528117",
+  "phaethon-rubricauda": "Q756640",
+  "leucocarbo-atriceps": "Q12262259",
+  "leucocarbo-bougainvillii": "Q27074617",
+  "leucocarbo-bougainvilliorum": "Q27074617",
+  "phalacrocorax-brasilianus": "Q849173",
+  "phalacrocorax-gaimardi": "Q764712",
+  "phalacrocorax-magellanicus": "Q202518",
+  "phasianus-colchicus": "Q25432",
+  "phoenicoparrus-andinus": "Q423800",
+  "phoenicoparrus-jamesi": "Q423782",
+  "phoenicopterus-chilensis": "Q317220",
+  "campephilus-magellanicus": "Q284331",
+  "colaptes-melanochloros": "Q1265722",
+  "colaptes-pitius": "Q1261895",
+  "colaptes-rupicola": "Q121758",
+  "veniliornis-lignarius": "Q1270753",
+  "pluvianellus-socialis": "Q845621",
+  "podiceps-gallardoi": "Q874711",
+  "podiceps-major": "Q1193343",
+  "podiceps-occipitalis": "Q994488",
+  "podilymbus-podiceps": "Q579718",
+  "rollandia-rolland": "Q1076025",
+  "daption-capense": "Q524740",
+  "fulmarus-glacialoides": "Q181326",
+  "halobaena-caerulea": "Q883092",
+  "macronectes-giganteus": "Q276185",
+  "macronectes-halli": "Q276212",
+  "pachyptila-belcheri": "Q276187",
+  "pachyptila-desolata": "Q276219",
+  "procellaria-aequinoctialis": "Q276206",
+  "procellaria-cinerea": "Q276070",
+  "procellaria-westlandica": "Q276196",
+  "pterodroma-alba": "Q338798",
+  "pterodroma-atrata": "Q1260668",
+  "pterodroma-cookii": "Q596787",
+  "pterodroma-defilippiana": "Q903357",
+  "pterodroma-externa": "Q559959",
+  "pterodroma-heraldica": "Q600047",
+  "pterodroma-lessonii": "Q952306",
+  "pterodroma-leucoptera": "Q1267254",
+  "pterodroma-longirostris": "Q1259695",
+  "pterodroma-mollis": "Q1268631",
+  "pterodroma-neglecta": "Q1259828",
+  "pterodroma-nigripennis": "Q1265148",
+  "pterodroma-ultima": "Q559170",
+  "puffinus-assimilis": "Q1130121",
+  "puffinus-bulleri": "Q1272190",
+  "puffinus-creatopus": "Q1259706",
+  "puffinus-gravis": "Q303807",
+  "puffinus-griseus": "Q215267",
+  "puffinus-nativitatis": "Q1269689",
+  "puffinus-puffinus": "Q208405",
+  "aratinga-erythrogenys": "Q1029074",
+  "cyanoliseus-patagonus": "Q211253",
+  "enicognathus-ferrugineus": "Q764213",
+  "enicognathus-leptorhynchus": "Q1266599",
+  "myiopsitta-monachus": "Q724987",
+  "nymphicus-hollandicus": "Q514809",
+  "psilopsiagon-aurifrons": "Q206504",
+  "fulica-ardesiaca": "Q1262940",
+  "fulica-armillata": "Q1267239",
+  "fulica-cornuta": "Q1261963",
+  "fulica-gigantea": "Q785664",
+  "fulica-leucoptera": "Q1268737",
+  "fulica-rufifrons": "Q1265803",
+  "gallinula-chloropus": "Q18847",
+  "gallinula-melanops": "Q1261098",
+  "laterallus-jamaicensis": "Q1268977",
+  "pardirallus-sanguinolentus": "Q1274077",
+  "porphyrio-martinica": "Q27074644",
+  "porzana-spiloptera": "Q1273728",
+  "rallus-antarcticus": "Q666847",
+  "himantopus-melanurus": "Q962720",
+  "himantopus-mexicanus": "Q280358",
+  "recurvirostra-andina": "Q1267696",
+  "rhea-pennata": "Q733120",
+  "eugralla-paradoxa": "Q660287",
+  "pteroptochos-castaneus": "Q849007",
+  "pteroptochos-megapodius": "Q1273260",
+  "pteroptochos-tarnii": "Q1268264",
+  "scelorchilus-albicollis": "Q589812",
+  "scelorchilus-rubecula": "Q1262783",
+  "scytalopus-fuscus": "Q1265812",
+  "scytalopus-magellanicus": "Q956127",
+  "nycticryphes-semicollaris": "Q1261152",
+  "actitis-macularius": "Q389691",
+  "arenaria-interpres": "Q26892",
+  "bartramia-longicauda": "Q530194",
+  "calidris-alba": "Q58958",
+  "calidris-bairdii": "Q788649",
+  "calidris-canutus": "Q27124",
+  "calidris-fuscicollis": "Q599749",
+  "calidris-himantopus": "Q839820",
+  "calidris-mauri": "Q488341",
+  "calidris-melanotos": "Q260716",
+  "calidris-minutilla": "Q913052",
+  "calidris-pusilla": "Q735092",
+  "calidris-subruficollis": "Q27452709",
+  "calidris-virgata": "Q28070835",
+  "gallinago-andina": "Q1121370",
+  "gallinago-gallinago": "Q25692",
+  "gallinago-magellanica": "Q19709505",
+  "gallinago-paraguaiae": "Q1266081",
+  "gallinago-stricklandii": "Q1259637",
+  "limnodromus-griseus": "Q371633",
+  "limosa-fedoa": "Q844714",
+  "limosa-haemastica": "Q283458",
+  "numenius-borealis": "Q61857",
+  "numenius-hudsonicus": "Q50407544",
+  "numenius-phaeopus": "Q18858",
+  "numenius-tahitiensis": "Q76503",
+  "phalaropus-fulicarius": "Q208335",
+  "phalaropus-lobatus": "Q206840",
+  "phalaropus-tricolor": "Q45696",
+  "tringa-flavipes": "Q28000",
+  "tringa-incana": "Q15728057",
+  "tringa-melanoleuca": "Q570379",
+  "tringa-semipalmata": "Q831611",
+  "tringa-solitaria": "Q836304",
+  "aptenodytes-forsteri": "Q161829",
+  "aptenodytes-patagonicus": "Q182209",
+  "eudyptes-chrysocome": "Q688641",
+  "eudyptes-chrysolophus": "Q217494",
+  "eudyptes-robustus": "Q753758",
+  "eudyptula-minor": "Q203628",
+  "pygoscelis-adeliae": "Q187958",
+  "pygoscelis-antarcticus": "Q126643",
+  "pygoscelis-papua": "Q213021",
+  "spheniscus-humboldti": "Q224151",
+  "spheniscus-magellanicus": "Q207246",
+  "stercorarius-antarcticus": "Q18987",
+  "stercorarius-chilensis": "Q1072916",
+  "stercorarius-longicaudus": "Q216921",
+  "stercorarius-maccormicki": "Q571268",
+  "stercorarius-parasiticus": "Q203053",
+  "stercorarius-pomarinus": "Q212767",
+  "stercorarius-skua": "Q207760",
+  "asio-flammeus": "Q25769",
+  "athene-cunicularia": "Q467068",
+  "bubo-magellanicus": "Q1883973",
+  "bubo-virginianus": "Q81515",
+  "glaucidium-brasilianum": "Q518608",
+  "glaucidium-nana": "Q1274057",
+  "glaucidium-peruanum": "Q1271045",
+  "strix-rufipes": "Q1050281",
+  "sula-dactylatra": "Q602084",
+  "sula-granti": "Q115487",
+  "sula-nebouxii": "Q457267",
+  "sula-sula": "Q217122",
+  "sula-variegata": "Q912035",
+  "attagis-gayi": "Q1268282",
+  "attagis-malouinus": "Q1270348",
+  "thinocorus-orbignyianus": "Q1188330",
+  "thinocorus-rumicivorus": "Q1259564",
+  "catamenia-analis": "Q2668141",
+  "conirostrum-binghami": "Q28867113",
+  "conirostrum-cinereum": "Q1585673",
+  "conirostrum-tamarugense": "Q1591454",
+  "diglossa-brunneiventris": "Q1565826",
+  "diuca-diuca": "Q2668619",
+  "geospizopsis-plebejus": "Q28870002",
+  "geospizopsis-unicolor": "Q28870009",
+  "idiopsar-dorsalis": "Q28869885",
+  "idiopsar-erythronotus": "Q28869927",
+  "idiopsar-speculifer": "Q117259795",
+  "melanodera-melanodera": "Q2668293",
+  "melanodera-xanthogramma": "Q2668350",
+  "paroaria-coronata": "Q720526",
+  "phrygilus-atriceps": "Q906589",
+  "phrygilus-gayi": "Q906473",
+  "phrygilus-patagonicus": "Q1062096",
+  "porphyrospiza-alaudina": "Q117193734",
+  "rauenia-bonariensis": "Q117259796",
+  "rhopospina-fruticeti": "Q28869989",
+  "saltator-aurantiirostris": "Q1590119",
+  "sicalis-auriventris": "Q3114581",
+  "sicalis-flaveola": "Q1064372",
+  "sicalis-lebruni": "Q518161",
+  "sicalis-lutea": "Q3117547",
+  "sicalis-luteola": "Q3114766",
+  "sicalis-olivascens": "Q3114754",
+  "sicalis-raimondii": "Q857379",
+  "sicalis-uropigyalis": "Q3117605",
+  "sporophila-telasco": "Q3117469",
+  "volatinia-jacarina": "Q1099397",
+  "xenospingus-concolor": "Q1042568",
+  "platalea-ajaja": "Q389664",
+  "plegadis-chihi": "Q746696",
+  "plegadis-ridgwayi": "Q760699",
+  "theristicus-caudatus": "Q574693",
+  "theristicus-melanopis": "Q760774",
+  "eudromia-elegans": "Q843185",
+  "nothoprocta-ornata": "Q1267803",
+  "nothoprocta-pentlandii": "Q1270445",
+  "nothoprocta-perdicaria": "Q860730",
+  "tinamotis-ingoufi": "Q935204",
+  "tinamotis-pentlandii": "Q1067408",
+  "colibri-coruscans": "Q929489",
+  "eulidia-yarrellii": "Q657365",
+  "oreotrochilus-estella": "Q873310",
+  "oreotrochilus-leucopleurus": "Q1263634",
+  "patagona-gigas": "Q282973",
+  "rhodopis-vesper": "Q593018",
+  "sappho-sparganurus": "Q589093",
+  "sephanoides-fernandensis": "Q1271772",
+  "sephanoides-sephaniodes": "Q1259459",
+  "thaumastura-cora": "Q783963",
+  "cistothorus-platensis": "Q746317",
+  "troglodytes-aedon": "Q524799",
+  "troglodytes-musculus": "Q10385039",
+  "turdus-amaurochalinus": "Q1588979",
+  "turdus-chiguanco": "Q1585850",
+  "turdus-falcklandii": "Q1590629",
+  "agriornis-lividus": "Q518628",
+  "agriornis-micropterus": "Q910818",
+  "agriornis-montanus": "Q1270985",
+  "anairetes-fernandezianus": "Q1269455",
+  "anairetes-flavirostris": "Q1264828",
+  "anairetes-parulus": "Q698551",
+  "anairetes-reguloides": "Q1259189",
+  "colorhamphus-parvirostris": "Q868369",
+  "elaenia-albiceps": "Q997313",
+  "elaenia-chilensis": "Q15906654",
+  "hirundinea-ferruginea": "Q979415",
+  "hymenops-perspicillatus": "Q1056830",
+  "lessonia-oreas": "Q1272307",
+  "lessonia-rufa": "Q1267790",
+  "megarynchus-pitangua": "Q876231",
+  "muscisaxicola-albifrons": "Q1260831",
+  "muscisaxicola-albilora": "Q1270061",
+  "muscisaxicola-capistratus": "Q1265065",
+  "muscisaxicola-cinereus": "Q1265097",
+  "muscisaxicola-flavinucha": "Q1260963",
+  "muscisaxicola-frontalis": "Q1269853",
+  "muscisaxicola-juninensis": "Q1274715",
+  "muscisaxicola-maclovianus": "Q1271229",
+  "muscisaxicola-maculirostris": "Q587396",
+  "muscisaxicola-rufivertex": "Q1265854",
+  "myiophobus-fasciatus": "Q941858",
+  "neoxolmis-rufiventris": "Q1060489",
+  "ochthoeca-leucophrys": "Q594974",
+  "ochthoeca-oenanthoides": "Q154533",
+  "pitangus-sulphuratus": "Q202804",
+  "polioxolmis-rufipennis": "Q428410",
+  "pseudocolopteryx-citreola": "Q1261812",
+  "pseudocolopteryx-flaviventris": "Q1259214",
+  "pyrocephalus-rubinus": "Q572657",
+  "tachuris-rubrigastra": "Q629666",
+  "tyrannus-melancholicus": "Q1273578",
+  "tyrannus-savana": "Q1078611",
+  "tyrannus-tyrannus": "Q1071571",
+  "xolmis-pyrope": "Q1268516",
+  "tyto-alba": "Q25317",
+  "tyto-furcata": "Q468015"
+ },
+ "filas": [
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q14683"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Passer domesticus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q18834"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Gelochelidon nilotica"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q18835"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pluvialis squatarola"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q18847"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Gallinula chloropus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q18858"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Numenius phaeopus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q18855"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Anarhynchus alexandrinus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q182209"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Aptenodytes patagonicus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q187958"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pygoscelis adeliae"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q202804"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pitangus sulphuratus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q25692"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Gallinago gallinago"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q25769"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Asio flammeus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q25909"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Riparia riparia"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q26800"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Sterna paradisaea"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q26892"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Arenaria interpres"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q144218"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Coscoroba coscoroba"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q154533"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Ochthoeca oenanthoides"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q161829"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Aptenodytes forsteri"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q170598"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Vultur gryphus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q181326"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Fulmarus glacialoides"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q18875"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Sterna hirundo"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q18987"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Stercorarius antarcticus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q25317"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Tyto alba"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q25332"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pandion haliaetus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q25348"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Anas platyrhynchos"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q25399"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Motacilla alba"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q25429"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Hirundo rustica"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q25432"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Phasianus colchicus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q115487"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Sula granti"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q121596"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Charadrius tricollaris"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q121758"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Colaptes rupicola"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q126216"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Nycticorax nycticorax"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q126643"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pygoscelis antarcticus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q129036"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Chloephaga picta"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q130730"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Ardea alba"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q27124"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Calidris canutus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q27215"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Chlidonias niger"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q27547"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Thalasseus sandvicensis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q28000"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Tringa flavipes"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q28168"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Sternula antillarum"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q28482"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Onychoprion fuscatus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q30535"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Falco peregrinus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q114022"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Astur chilensis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q224151"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Spheniscus humboldti"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q241198"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Tachyeres patachonicus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q244432"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Cygnus melancoryphus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q245181"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Cathartes aura"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q249290"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Vanellus resplendens"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q260716"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Calidris melanotos"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q265681"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Daptrius megalopterus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q270722"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Butorides striata"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q276070"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Procellaria cinerea"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q276185"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Macronectes giganteus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q276212"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Macronectes halli"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q276187"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pachyptila belcheri"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q276219"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pachyptila desolata"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q276206"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Procellaria aequinoctialis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q276196"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Procellaria westlandica"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q280358"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Himantopus mexicanus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1004361"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Thalassarche bulleri"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1006452"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Zenaida auriculata"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1042568"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Xenospingus concolor"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1048773"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Haematopus ater"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1050281"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Strix rufipes"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1052818"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Creagrus furcatus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1056830"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Hymenops perspicillatus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1060489"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Neoxolmis rufiventris"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q281040"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Aphrastura masafuerae"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q283013"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Leistes militaris"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q282973"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Patagona gigas"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q283458"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Limosa haemastica"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q284331"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Campephilus magellanicus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q286200"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Zenaida meloda"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q287252"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pelecanoides magellani"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q317220"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Phoenicopterus chilensis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q338798"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pterodroma alba"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q368251"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Chloephaga hybrida"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q371028"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Egretta caerulea"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q371633"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Limnodromus griseus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q384256"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Nesofregetta fuliginosa"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q389691"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Actitis macularius"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q389664"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Platalea ajaja"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q392139"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Egretta tricolor"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q203053"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Stercorarius parasiticus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q203628"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Eudyptula minor"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q206504"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Psilopsiagon aurifrons"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q206840"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Phalaropus lobatus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q207246"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Spheniscus magellanicus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q207760"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Stercorarius skua"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q208335"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Phalaropus fulicarius"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q208405"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Puffinus puffinus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q208682"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Diomedea exulans"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q208714"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pelecanus occidentalis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q211253"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Cyanoliseus patagonus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q212047"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Xema sabini"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q212767"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Stercorarius pomarinus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q213021"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pygoscelis papua"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q213366"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Coragyps atratus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q216836"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pluvialis dominica"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q216921"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Stercorarius longicaudus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q217122"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Sula sula"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q217494"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Eudyptes chrysolophus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1261583"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Geositta rufipennis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1261895"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Colaptes pitius"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1261812"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pseudocolopteryx citreola"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1261963"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Fulica cornuta"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1262619"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Buteo albigula"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1262855"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Buteo ventralis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1262716"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Leptasthenura aegithaloides"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1262783"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Scelorchilus rubecula"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1262700"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Thalassarche cauta"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1262940"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Fulica ardesiaca"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1263541"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Hydrobates hornbyi"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1263022"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Hydrobates tethys"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1263498"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Metriopelia melanoptera"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1263434"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Sylviorthorhynchus desmursii"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1262986"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Upucerthia validirostris jelskii"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1263624"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Charadrius nivosus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1263634"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Oreotrochilus leucopleurus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1263808"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Geositta isabellina"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1264828"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Anairetes flavirostris"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1264712"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Charadrius collaris"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1265065"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Muscisaxicola capistratus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1265097"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Muscisaxicola cinereus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1265148"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pterodroma nigripennis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1265250"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Leucophaeus modestus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1265722"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Colaptes melanochloros"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1265803"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Fulica rufifrons"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1265854"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Muscisaxicola rufivertex"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1265896"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Phoebetria fusca"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1265812"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Scytalopus fuscus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1266081"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Gallinago paraguaiae"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1265978"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Geositta punensis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1266599"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Enicognathus leptorhynchus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1266848"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Asthenes modesta"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1267239"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Fulica armillata"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1267254"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pterodroma leucoptera"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1268078"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Chroicocephalus maculipennis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1267790"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Lessonia rufa"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1267803"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Nothoprocta ornata"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1267696"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Recurvirostra andina"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1267945"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Sternula lorata"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1268264"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pteroptochos tarnii"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q28867113"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Conirostrum binghami"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q28870002"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Geospizopsis plebejus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q28870009"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Geospizopsis unicolor"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q28869927"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Idiopsar erythronotus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q28869989"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Rhopospina fruticeti"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q31874175"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Anthus peruvianus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1062096"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Phrygilus patagonicus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1064372"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Sicalis flaveola"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1067408"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Tinamotis pentlandii"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1068196"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Thalassarche eremita"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1071571"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Tyrannus tyrannus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1072916"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Stercorarius chilensis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1076025"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Rollandia rolland"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1078611"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Tyrannus savana"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1088841"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pelecanoides garnotii"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1099397"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Volatinia jacarina"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1121370"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Gallinago andina"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1127687"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Larus dominicanus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1130121"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Puffinus assimilis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1188330"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Thinocorus orbignyianus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1193037"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Columbina picui"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1193343"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Podiceps major"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1234856"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Quiscalus mexicanus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1258992"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Charadrius alticola"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1259189"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Anairetes reguloides"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1259214"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pseudocolopteryx flaviventris"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1259459"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Sephanoides sephaniodes"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1259564"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Thinocorus rumicivorus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1259637"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Gallinago stricklandii"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1259695"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pterodroma longirostris"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1259828"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pterodroma neglecta"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1260013"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Sterna hirundinacea"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1260334"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Hesperoburhinus superciliaris"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1260531"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Geositta maritima"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1260643"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Patagioenas maculosa"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1260668"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pterodroma atrata"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1260831"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Muscisaxicola albifrons"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1260963"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Muscisaxicola flavinucha"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1261152"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Nycticryphes semicollaris"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1261360"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Thalassarche salvini"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1261266"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Upucerthia validirostris"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1261575"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Cinclodes atacamensis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1268282"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Attagis gayi"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1268668"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Charadrius modestus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1268523"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Oceanites gracilis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1268631"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pterodroma mollis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1268516"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pyrope pyrope"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1268737"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Fulica leucoptera"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1268977"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Laterallus jamaicensis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1269208"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Cinclodes nigrofumosus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1269455"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Anairetes fernandezianus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1269417"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Streptoprocne zonaris"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1269853"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Muscisaxicola frontalis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1269659"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Patagioenas picazuro"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1269689"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Puffinus nativitatis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1270379"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Asthenes pudibunda"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1270348"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Attagis malouinus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1270284"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Fregetta grallaria"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1270267"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Haematopus leucopodus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1270061"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Muscisaxicola albilora"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1270445"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Nothoprocta pentlandii"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1270985"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Agriornis montanus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1271201"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Cinclodes patagonicus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1271045"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Glaucidium peruanum"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1271229"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Muscisaxicola maclovianus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1270753"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Veniliornis lignarius"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1271572"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Asthenes dorbignyi"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1272307"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Lessonia oreas"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1271772"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Sephanoides fernandensis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1272023"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Upucerthia saturatior"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1272848"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Megaceryle torquata"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1273063"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Phegornis mitchellii"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1273260"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pteroptochos megapodius"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1273127"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Upucerthia dumetaria"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1273578"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Tyrannus melancholicus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1273787"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Fregetta tropica"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1274057"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Glaucidium nana"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1274077"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pardirallus sanguinolentus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1274513"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Asthenes anthoides"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1274489"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Cinclodes oustaleti"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1274715"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Muscisaxicola juninensis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1274853"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Asthenes pyrrholeuca"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1273728"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Laterallus spiloptera"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q15906654"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Elaenia chilensis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q19709505"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Gallinago magellanica"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q27074617"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Leucocarbo bougainvillii"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q27074644"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Porphyrio martinica"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q27074761"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Systellura longirostris"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q27075442"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Tachycineta leucopyga"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q27075878"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Spinus crassirostris"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q27075872"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Spinus magellanicus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q27452709"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Calidris subruficollis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q28070835"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Calidris virgata"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q28106921"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Mareca sibilatrix"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q28106764"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Spatula cyanoptera"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q28106778"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Spatula discors"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q28106878"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Spatula platalea"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q28106890"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Spatula puna"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q28106981"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Spatula versicolor"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q10820713"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Spinus atratus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q10820714"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Spinus barbatus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q10820719"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Spinus uropygialis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q12262259"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Leucocarbo atriceps"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1275447"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Charadrius falklandicus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1275793"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Cinclodes fuscus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1565826"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Diglossa brunneiventris"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q15728057"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Tringa incana"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1585673"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Conirostrum cinereum"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1585850"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Turdus chiguanco"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1586890"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Molothrus bonariensis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1587813"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Anthus hellmayri"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1588444"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Curaeus curaeus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1588979"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Turdus amaurochalinus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1589993"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Anthus correndera"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1590119"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Saltator aurantiirostris"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1590629"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Turdus falcklandii"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1591688"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Agelasticus thilius"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1591454"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Conirostrum tamarugense"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1591515"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Molothrus rufoaxillaris"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1591775"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Petrochelidon pyrrhonota"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1883973"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Bubo magellanicus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2328411"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Diomedea antipodensis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2464919"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Diomedea sanfordi"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2668141"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Catamenia analis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2668619"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Diuca diuca"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2668277"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Leistes bellicosus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2668377"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Leistes loyca"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2668293"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Melanodera melanodera"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2668350"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Melanodera xanthogramma"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2668570"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Mimus thenca"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2667801"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Progne tapera"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q3114581"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Sicalis auriventris"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q3114766"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Sicalis luteola"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q3114754"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Sicalis olivascens"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q3117547"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Sicalis lutea"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q3117605"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Sicalis uropigyalis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q3117469"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Sporophila telasco"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q3315529"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Mimus triurus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q3591452"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Oxyura ferruginea"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q10385039"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Troglodytes musculus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q42326"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Columba livia"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q45696"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Phalaropus tricolor"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q58958"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Calidris alba"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q76503"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Numenius tahitiensis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q81515"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Bubo virginianus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q423800"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Phoenicoparrus andinus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q423782"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Phoenicoparrus jamesi"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q59785"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Egretta thula"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q61857"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Numenius borealis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q524740"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Daption capense"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q524893"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Thalasseus elegans"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q524799"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Troglodytes aedon"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q525717"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Anous stolidus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q528117"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Phaethon lepturus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q579718"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Podilymbus podiceps"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q587396"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Muscisaxicola maculirostris"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q587505"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Zonotrichia capensis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q589093"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Sappho sparganurus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q589812"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Scelorchilus albicollis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q593018"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Rhodopis vesper"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q528764"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Leucophaeus atricilla"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q530194"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Bartramia longicauda"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q555743"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Progne murphyi"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q557125"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pelecanoides urinatrix"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q559170"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pterodroma ultima"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q559959"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pterodroma externa"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q570379"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Tringa melanoleuca"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q571268"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Stercorarius maccormicki"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q572657"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pyrocephalus rubinus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q574693"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Theristicus caudatus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q594974"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Ochthoeca leucophrys"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q596050"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Heteronetta atricapilla"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q596787"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pterodroma cookii"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q598302"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Anas georgica"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q599749"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Calidris fuscicollis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q600047"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pterodroma heraldica"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q602084"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Sula dactylatra"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q602598"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Thalassarche melanophrys"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q607024"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Oceanites oceanicus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q628707"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pygarrhichas albogularis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q629666"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Tachuris rubrigastra"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q597105"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Astur bicolor"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q428410"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Cnemarchus rufipennis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q432191"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Upucerthia albigula"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q457267"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Sula nebouxii"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q467068"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Athene cunicularia"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q468009"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Charadrius semipalmatus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q468015"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Tyto furcata"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q478233"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Larus belcheri"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q488341"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Calidris mauri"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q490476"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Aeronautes andecolus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q490439"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Chroicocephalus serranus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q490327"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Oressochen melanopterus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q514809"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Nymphicus hollandicus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q516662"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Rynchops niger"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q518161"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Sicalis lebruni"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q518608"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Glaucidium brasilianum"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q518628"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Agriornis lividus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q520910"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Circus buffoni"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q633877"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Geranoaetus melanoleucus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q646048"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Oxyura vittata"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q647461"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Oxyura jamaicensis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q647512"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Fregata magnificens"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q648494"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Fregata minor"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q648917"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Mimus patagonicus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q651545"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Falco sparverius"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q652348"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Chroicocephalus cirrocephalus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q657365"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Eulidia yarrellii"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q660287"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Eugralla paradoxa"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q666376"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Phytotoma rutila"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q666847"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Rallus antarcticus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q686600"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Phaethon aethereus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q688641"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Eudyptes chrysocome"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q692644"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Haematopus palliatus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q693593"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Elanus leucurus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q698551"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Anairetes parulus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q720526"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Paroaria coronata"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q724987"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Myiopsitta monachus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q731307"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Oreopholus ruficollis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q733120"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Rhea pennata"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q735092"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Calidris pusilla"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q735296"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Phoebastria irrorata"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q740741"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Dendrocygna bicolor"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q742574"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Dendrocygna viduata"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q742698"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parabuteo unicinctus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q746317"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Cistothorus platensis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q5308364"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Oceanites pincoyae"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q62575749"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Anous albivitta"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q914045"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Merganetta armata"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q917147"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Metriopelia ceciliae"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q917542"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Zenaida asiatica"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q923950"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Chloephaga rubidiceps"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q929489"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Colibri coruscans"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q934445"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Daptrius chimango"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q935204"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Tinamotis ingoufi"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q939222"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Hydrobates markhami"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q941858"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Myiophobus fasciatus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q942712"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Aphrastura spinicauda"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q952306"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pterodroma lessonii"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q956127"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Scytalopus magellanicus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q956372"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Circus cinereus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q959141"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Phleocryptes melanops"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q959977"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Patagioenas araucana"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q962720"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Himantopus melanurus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q963583"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Geositta antarctica"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q964756"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Leptasthenura striata"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q979415"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Hirundinea ferruginea"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q979562"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Tachyeres pteneres"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q994488"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Podiceps occipitalis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q995834"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Cinclodes antarcticus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q997313"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Elaenia albiceps"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q997524"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Sterna trudeaui"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q746696"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Plegadis chihi"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q748236"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Diomedea epomophora"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q752461"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Dendrocygna autumnalis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q753758"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Eudyptes robustus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q755119"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Caracara plancus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q755737"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Charadrius vociferus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q756640"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Phaethon rubricauda"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q756795"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Leucophaeus pipixcan"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q760699"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Plegadis ridgwayi"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q760774"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Theristicus melanopis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q764213"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Enicognathus ferrugineus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q764282"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Nyctanassa violacea"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q766276"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Chloephaga poliocephala"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q773651"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Falco femoralis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q775383"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Columbina cruziana"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q783963"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Thaumastura cora"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q785664"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Fulica gigantea"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q786350"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Thalassarche chrysostoma"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q788649"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Calidris bairdii"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q791145"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Crotophaga sulcirostris"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q793129"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Metriopelia aymara"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q800212"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Anas bahamensis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q830385"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Callipepla californica"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q831611"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Tringa semipalmata"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q836304"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Tringa solitaria"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q839820"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Calidris himantopus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q839862"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Larosterna inca"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q843185"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Eudromia elegans"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q844766"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Chionis albus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q844714"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Limosa fedoa"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q844776"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Phoebetria palpebrata"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q845621"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pluvianellus socialis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q845982"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pelagodroma marina"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q845979"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pelecanus thagus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q847151"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Geositta cunicularia"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q849007"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pteroptochos castaneus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q851349"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Netta peposaca"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q855348"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Vanellus chilensis"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q857379"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Sicalis raimondii"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q860713"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Phytotoma rara"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q860730"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Nothoprocta perdicaria"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q868369"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Colorhamphus parvirostris"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q869023"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Lophonetta specularioides"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q873310"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Oreotrochilus estella"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q874711"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Podiceps gallardoi"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q876231"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Megarynchus pitangua"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q883092"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Halobaena caerulea"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q886789"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Leucophaeus scoresbii"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q903357"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Pterodroma defilippiana"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q905257"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Anas flavirostris"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q906473"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Phrygilus gayi"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q906589"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Phrygilus atriceps"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q910818"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Agriornis micropterus"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q911449"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Ardea cocoi"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q911917"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Guira guira"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q912035"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Sula variegata"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q912863"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Chaetura pelagica"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q913052"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Calidris minutilla"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q888651"
+   },
+   "titulo": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Botaurus involucris"
+   }
+  }
+ ]
+}
