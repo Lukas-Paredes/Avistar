@@ -60,3 +60,25 @@ def test_sonido_elegido_salta_nc_y_sin_autor():
     s = d.sonido_elegido("Turdus falcklandii", cands, "2026-12-15")
     assert s["archivo"] == "d" and s["autor"] == "Y"
     assert d.sonido_elegido("Turdus falcklandii", cands[:2], "2026-12-15") is None
+
+
+def test_licencia_xc():
+    assert d.licencia_xc("https://creativecommons.org/licenses/by-sa/4.0/") == "CC BY-SA 4.0"
+    assert d.licencia_xc("//creativecommons.org/licenses/by-nc-sa/4.0/") == "CC BY-NC-SA 4.0"
+    assert d.licencia_xc("https://creativecommons.org/publicdomain/zero/1.0/") == "CC0 1.0"
+
+
+def test_sonido_xenocanto_elige_bien():
+    base = {"gen": "Turdus", "sp": "falcklandii", "rec": "R", "file": "f", "url": "u",
+            "type": "song", "playback-used": "no"}
+    grab = [
+        {**base, "id": "1", "lic": "//creativecommons.org/licenses/by-nc-sa/4.0/", "cnt": "Chile", "q": "A"},
+        {**base, "id": "2", "lic": "//creativecommons.org/licenses/by-sa/4.0/", "cnt": "Chile", "q": "A",
+         "playback-used": "yes"},
+        {**base, "id": "3", "lic": "//creativecommons.org/licenses/by-sa/4.0/", "cnt": "Argentina", "q": "A"},
+        {**base, "id": "4", "lic": "//creativecommons.org/licenses/by/4.0/", "cnt": "Chile", "q": "C",
+         "file": "elegido"},
+    ]
+    s = d.sonido_xenocanto("Turdus falcklandii", grab, "2026-12-15")
+    assert s["archivo"] == "elegido" and s["licencia"] == "CC BY 4.0"
+    assert d.sonido_xenocanto("Turdus falcklandii", grab[:2], "2026-12-15") is None

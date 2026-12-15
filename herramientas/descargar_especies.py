@@ -10,7 +10,8 @@ Uso:
     python3 herramientas/descargar_especies.py mma
     python3 herramientas/descargar_especies.py nombres     # nombres en español vía GBIF
     python3 herramientas/descargar_especies.py wikidata
-    python3 herramientas/descargar_especies.py sonidos
+    python3 herramientas/descargar_especies.py sonidos     # Wikimedia Commons (lento)
+    XENO_CANTO_KEY=... python3 herramientas/descargar_especies.py xenocanto
     python3 herramientas/descargar_especies.py armar       # sin descargar
 
 Fuentes (todas permiten uso comercial):
@@ -22,6 +23,8 @@ Fuentes (todas permiten uso comercial):
         endemismo. CC0.
     GBIF, nombres comunes: solo los que vienen de Catalogue of Life (CC BY 4.0)
         o ITIS (CC0).
+    xeno-canto: grabaciones; solo CC0, dominio público, CC BY y CC BY-SA
+        (la mayoría allí son NC y se descartan). Necesita clave personal.
     Wikimedia Commons: grabaciones de cantos; solo se aceptan CC0, dominio
         público, CC BY y CC BY-SA.
 
@@ -32,6 +35,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import os
 import re
 import subprocess
 import sys
@@ -466,6 +470,100 @@ def sonido_elegido(nombre: str, candidatos: list[dict], fecha: str) -> dict | No
     return None
 
 
+# ---------------------------------------------------------------- xeno-canto
+
+XC_API = "https://xeno-canto.org/api/3/recordings"
+# Campos que se guardan de cada grabación. No se guardan coordenadas ni
+# localidad: algunas especies son sensibles (regla 3).
+XC_CAMPOS = ("id", "gen", "sp", "en", "rec", "cnt", "type", "q", "length", "url", "file",
+             "file-name", "lic", "date", "playback-used")
+
+
+def licencia_xc(url: str | None) -> str | None:
+    """'https://creativecommons.org/licenses/by-sa/4.0/' -> 'CC BY-SA 4.0'."""
+    if not url:
+        return None
+    m = re.search(r"/licenses/([a-z-]+)/(\d\.\d)", url)
+    if m:
+        return f"CC {m.group(1).upper()} {m.group(2)}"
+    if "publicdomain/zero" in url:
+        return "CC0 1.0"
+    if "publicdomain/mark" in url:
+        return "Public domain"
+    return url
+
+
+def descargar_xenocanto() -> None:
+    """Necesita la clave personal de la API en la variable XENO_CANTO_KEY.
+    La clave no se guarda en ningún archivo."""
+    clave = os.environ.get("XENO_CANTO_KEY")
+    if not clave:
+        raise SystemExit("Falta la variable XENO_CANTO_KEY (clave de https://xeno-canto.org/account)")
+    gbif = leer_json(FUENTES / "gbif" / "especies.json")["especies"]
+    ruta = FUENTES / "xenocanto" / "grabaciones.json"
+    resultado = leer_json(ruta)["especies"] if ruta.exists() else {}
+    nombres = sorted({e["canonicalName"] for e in gbif.values()
+                      if e.get("canonicalName") and e["canonicalName"] not in resultado})
+    for n, nombre in enumerate(nombres):
+        grabaciones, pagina = [], 1
+        try:
+            while True:
+                r = pedir_json(XC_API, {"query": f'sp:"{nombre}"', "key": clave,
+                                        "per_page": 500, "page": pagina})
+                grabaciones += [{c: g.get(c) for c in XC_CAMPOS} for g in r.get("recordings", [])]
+                if pagina >= int(r.get("numPages") or 1):
+                    break
+                pagina += 1
+                time.sleep(1)
+        except Exception as e:  # noqa: BLE001  se reintenta en la próxima corrida
+            print(f"  {nombre}: falló ({str(e).replace(clave, '***')}); queda para después")
+            continue
+        resultado[nombre] = resumen_xc(grabaciones)
+        if n % 25 == 0:
+            print(f"  xeno-canto {n}/{len(nombres)}")
+            guardar_json(ruta, {"fecha": hoy(), "especies": resultado})
+        time.sleep(1)
+    guardar_json(ruta, {"fecha": hoy(), "especies": resultado})
+    ok = sum(1 for v in resultado.values() if v["validas"])
+    print(f"xeno-canto: {ok}/{len(resultado)} especies con alguna grabación de licencia válida")
+
+
+def resumen_xc(grabaciones: list[dict]) -> dict:
+    """Para no guardar decenas de MB: cuántas grabaciones hay por licencia y,
+    completas, solo las que tienen licencia permitida."""
+    licencias: dict[str, int] = {}
+    for g in grabaciones:
+        lic = licencia_xc(g.get("lic")) or "sin licencia"
+        licencias[lic] = licencias.get(lic, 0) + 1
+    return {"total": len(grabaciones), "por_licencia": licencias,
+            "validas": [g for g in grabaciones
+                        if esp.licencia_sonido_valida(licencia_xc(g.get("lic")))]}
+
+
+ORDEN_CALIDAD = {"A": 0, "B": 1, "C": 2, "D": 3, "E": 4}
+
+
+def sonido_xenocanto(nombre: str, grabaciones: list[dict], fecha: str) -> dict | None:
+    """La mejor grabación con licencia válida: sin uso de playback, de Chile
+    primero, de mejor calidad, canto antes que llamado."""
+    validas = [g for g in grabaciones
+               if esp.licencia_sonido_valida(licencia_xc(g.get("lic")))
+               and g.get("rec") and g.get("file")
+               and f"{g.get('gen', '')} {g.get('sp', '')}".lower() == nombre.lower()
+               and (g.get("playback-used") or "").lower() != "yes"]
+    if not validas:
+        return None
+    validas.sort(key=lambda g: (
+        (g.get("cnt") or "").lower() != "chile",
+        ORDEN_CALIDAD.get(g.get("q") or "", 5),
+        "song" not in (g.get("type") or "").lower(),
+        int(g.get("id") or 0) * -1,
+    ))
+    g = validas[0]
+    return {"nombre_cientifico": nombre, "archivo": g["file"], "pagina": g["url"],
+            "autor": g["rec"], "licencia": licencia_xc(g["lic"]), "fecha": fecha}
+
+
 # ---------------------------------------------------------------- Armar
 
 def armar() -> None:
@@ -476,7 +574,10 @@ def armar() -> None:
     mma_desc = leer_json(FUENTES / "mma" / "descarga.json")
     wd_doc = leer_json(FUENTES / "wikidata" / "aves.json")
     wd = leer_wikidata()
-    son_doc = leer_json(FUENTES / "commons" / "sonidos.json")
+    ruta_son = FUENTES / "commons" / "sonidos.json"
+    son_doc = leer_json(ruta_son) if ruta_son.exists() else {"fecha": hoy(), "especies": {}}
+    ruta_xc = FUENTES / "xenocanto" / "grabaciones.json"
+    xc_doc = leer_json(ruta_xc) if ruta_xc.exists() else {"fecha": hoy(), "especies": {}}
 
     # Clave GBIF de cada fila del MMA (para cruzar aunque cambie el nombre).
     mma_por_clave = {}
@@ -556,7 +657,10 @@ def armar() -> None:
                               "detalle": f_mma["categoria_texto"]})
         if len(w.get("uicn") or ()) == 1:
             uicn.append({"nombre_cientifico": nombre, "categoria": next(iter(w["uicn"]))})
-        s = sonido_elegido(nombre, son_doc["especies"].get(nombre) or [], son_doc["fecha"])
+        # xeno-canto primero (tiene casi todas las aves); Commons de respaldo.
+        s = (sonido_xenocanto(nombre, (xc_doc["especies"].get(nombre) or {}).get("validas", []),
+                              xc_doc["fecha"])
+             or sonido_elegido(nombre, son_doc["especies"].get(nombre) or [], son_doc["fecha"]))
         if s:
             sonidos.append(s)
 
@@ -602,13 +706,13 @@ def armar() -> None:
 
 
 PASOS = {"mma": descargar_mma, "gbif": descargar_gbif, "nombres": descargar_nombres_gbif, "wikidata": descargar_wikidata,
-         "sonidos": descargar_sonidos, "armar": armar}
+         "sonidos": descargar_sonidos, "xenocanto": descargar_xenocanto, "armar": armar}
 
 
 def main(argv: list[str]) -> int:
     paso = argv[1] if len(argv) > 1 else ""
     if paso == "todo":
-        for p in ("mma", "gbif", "nombres", "wikidata", "sonidos", "armar"):
+        for p in ("mma", "gbif", "nombres", "wikidata", "xenocanto", "sonidos", "armar"):
             PASOS[p]()
         return 0
     if paso not in PASOS:

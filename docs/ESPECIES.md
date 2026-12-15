@@ -43,7 +43,7 @@ Todas las aves de Chile, una ficha de datos por especie. Lo arma `herramientas/e
 | `conservacion.chile` | Categoría oficial chilena y decreto | Nómina del MMA (Reglamento de Clasificación de Especies). Si tiene varias categorías por zona o subespecie, se usa la de mayor amenaza (igual que el MMA en sus estadísticas) y el texto completo va en `detalle` |
 | `conservacion.uicn` | Categoría mundial | Lista Roja UICN, tomada desde Wikidata (CC0). No se usa iucnredlist.org: sus términos prohíben el uso comercial |
 | `sensible` | No mostrar ubicación fina | Amenazada (CR, EN o VU) en Chile o en la UICN |
-| `sonido` | Una grabación del canto o llamado | Wikimedia Commons (y xeno-canto cuando haya clave), **solo** CC0, dominio público, CC BY o CC BY-SA |
+| `sonido` | Una grabación del canto o llamado | xeno-canto primero y Wikimedia Commons de respaldo, **solo** CC0, dominio público, CC BY o CC BY-SA, mirando la licencia de cada grabación. Se prefiere: sin uso de playback, grabada en Chile, mejor calidad, canto antes que llamado |
 | `faltantes` | Qué campos quedaron vacíos y por qué | Lo anota el programa |
 
 Cómo se arma: `python3 herramientas/descargar_especies.py todo` (necesita internet). Las descargas quedan tal cual en `datos/fuentes/` y `armar` las junta sin volver a descargar.
