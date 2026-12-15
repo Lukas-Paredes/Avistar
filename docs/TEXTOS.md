@@ -54,5 +54,6 @@ Lo arma `herramientas/textos_wikipedia.py` (`todo` baja y arma; `armar` arma sin
 
 ## Cuidados
 
+- Frases quitadas: `datos/revision/textos_quitar.json` lista oraciones con lugares puntuales de nidos o colonias, o errores claros. `python3 herramientas/textos_wikipedia.py quitar` las saca del JSON ya armado (y `armar` las saca siempre). El ave queda con `modificado: true` y `cambios` dice cuántas se quitaron; el texto sigue CC BY-SA 4.0.
 - Ubicaciones sensibles: Wikipedia a veces nombra lugares de nidificación. Se quitan las coordenadas, pero antes de mostrar el texto de un ave `sensible` en la app, la revisión de la Tarea 6 debe confirmar que no da un lugar exacto de nidos.
 - Wikipedia puede tener errores. Las fichas cortas de la Tarea 6 cruzan estos textos con otras fuentes y pasan por el panel de revisión.

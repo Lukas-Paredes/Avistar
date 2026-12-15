@@ -522,7 +522,7 @@
     "licencia": "CC BY-SA 4.0",
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
     "fecha": "2026-12-15",
-    "modificado": false,
+    "modificado": true,
     "resumen": "La caranca (Chloephaga hybrida), también conocida como cauquén marino, cauquén caranca, cague, cauquén costero o cauquén blanco, es una especie de ave de la familia Anatidae, donde se agrupa con otros cuatro representantes del género: Chloephaga (Chloephaga picta), canquén colorado (Chloephaga rubidiceps), canquén (Chloephaga poliocephala) y el piuquén (Chloephaga melanoptera). Esta especie habita en el extremo sur de Sudamérica, reconociéndose dos subespecies: Chloephaga hybrida hybrida que habita en Chile y Argentina, y Chloephaga hybrida malvinarum que habita en islas Malvinas.",
     "secciones": [
      {
@@ -555,13 +555,14 @@
      },
      {
       "titulo": "Amenazas de la especie",
-      "texto": "Se presume que la escasa presencia de la especie en algunos lugares se debería al intenso desarrollo de la actividad acuícola, específicamente al cultivo de salmones, y al frecuente tráfico de sus embarcaciones en el Sur de Chile. Además la especie es cazada y capturada de manera constante y no controlada para el consumo en las caletas.\n\nUna posible amenaza para esta especie sería la presencia del visón (Neovison vison). Diversos estudios señalan que el visón afecta de manera negativa el éxito de reproducción de otras especies de aves acuáticas las cuales hacen sus nidos en las costas rocosas tal cual lo hace la caranca. El quetru no volador (Tachyeres pteneres), quien comparte hábitat con la caranca, tiene una tasa de éxito reproductivo muy baja debido a que sus nidos son en gran parte depredados por el visón.\n\nLos riesgos de la especie también pueden derivar de la inexistencia de áreas marinas protegidas en la región de Aysén, de la dificultad de control y fiscalización por lo extenso y ramificado de los sectores insulares, por la falta de medidas de suavizar y compensar el impacto de la acuicultura sobre el borde litoral y sobre las aves litorales, y finalmente, la especie no se encuentra catalogada y en consecuencia los estudios ambientales no hacen referencia especial a ella."
+      "texto": "Se presume que la escasa presencia de la especie en algunos lugares se debería al intenso desarrollo de la actividad acuícola, específicamente al cultivo de salmones, y al frecuente tráfico de sus embarcaciones en el Sur de Chile. Además la especie es cazada y capturada de manera constante y no controlada para el consumo en las caletas.\n\nUna posible amenaza para esta especie sería la presencia del visón (Neovison vison). Diversos estudios señalan que el visón afecta de manera negativa el éxito de reproducción de otras especies de aves acuáticas las cuales hacen sus nidos en las costas rocosas tal cual lo hace la caranca. El quetru no volador (Tachyeres pteneres), quien comparte hábitat con la caranca, tiene una tasa de éxito reproductivo muy baja debido a que sus nidos son en gran parte depredados por el visón."
      },
      {
       "titulo": "Subespecies",
       "texto": "Hay dos subespecies de caranca:\n\nChloephaga hybrida hybrida - Sur de Sudamérica\n\nChloephaga hybrida malvinarum - Islas Malvinas"
      }
-    ]
+    ],
+    "cambios": "Se quitaron 1 oraciones: lugares puntuales de nidos o colonias, o errores de hecho (ver datos/revision/textos_quitar.json)"
    },
    "faltantes": []
   },
@@ -2011,7 +2012,7 @@
     "licencia": "CC BY-SA 4.0",
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
     "fecha": "2026-12-15",
-    "modificado": false,
+    "modificado": true,
     "resumen": "El cóndor andino (Vultur gryphus), también conocido como cóndor de los Andes o simplemente cóndor, es una especie de ave de la familia Cathartidae, que habita en la cordillera de los Andes y las costas adyacentes del océano Pacífico en el oeste de América del Sur.\n\nEs el ave voladora más grande del mundo por la medida combinada de peso (15 kg) y envergadura máxima (3,3 m). Generalmente se le considera el ave rapaz más grande del mundo. Tiene plumaje negro con un collar de plumas blancas que rodea la base del cuello y, especialmente en el macho, grandes manchas blancas en las alas. La cabeza y el cuello casi no tienen plumas y son de un color rojo apagado, que puede enrojecerse y, por lo tanto, cambiar de color en respuesta al estado emocional del ave. El macho tiene una barba en el cuello y una gran cresta o carúncula de color rojo oscuro en la coronilla. La hembra es más pequeña que el macho, una excepción a la regla entre las aves de presa.\n\nEs principalmente un ave carroñera pues prefiere cadáveres grandes, como los de ciervo o ganado. Alcanza la madurez sexual a los cinco o seis años de edad y anida en elevaciones de entre los 3000 y los 5000 m s. n. m., generalmente en formaciones rocosas inaccesibles. Posee una tasa de reproducción muy baja pues suelen poner uno o dos huevos. Es una de las aves más longevas del mundo, con una esperanza de vida de más de setenta años en algunos casos.\n\nEs un símbolo nacional de Argentina, Bolivia, Chile, Colombia, Ecuador y Perú, y tiene un importante papel en el folclore y la mitología de las regiones andinas de Sudamérica. La Unión Internacional para la Conservación de la Naturaleza la cataloga como una especie vulnerable pues sufre la pérdida de su hábitat y el envenenamiento por la ingesta de animales intoxicados o de los propios cebos envenenados colocados ilegalmente por cazadores y ganaderos. Este animal inspiró al personaje de cómic llamado Condorito.",
     "secciones": [
      {
@@ -2024,7 +2025,7 @@
      },
      {
       "titulo": "Distribución",
-      "texto": "El cóndor andino se encuentra en los Andes y la sierra de Santa Marta en América del Sur. En el norte, su rango comienza en Venezuela y Colombia, luego continúa hacia el sur a lo largo de los Andes en Ecuador, Perú y Chile, a través de Bolivia y el oeste de Argentina, hasta Tierra del Fuego. Además, hay varios registros de su presencia en Paraguay, en el Chaco, donde suele ser visitante ocasional.\n\nA principios del siglo XIX, el cóndor andino se reproducía desde el oeste de Venezuela hasta Tierra del Fuego, a lo largo de toda la cadena de los Andes, pero su área de distribución se ha reducido considerablemente debido a la actividad humana. Su hábitat se compone principalmente de pastizales abiertos y áreas alpinas de hasta 5000 m s. n. m. Prefiere áreas relativamente abiertas y no boscosas que le permitan detectar carroña desde el aire, como el páramo o las zonas montañosas rocosas en general. Ocasionalmente se distribuye en las tierras bajas del este de Bolivia, el norte de Perú y el suroeste de Brasil, desciende a las zonas desérticas de tierras bajas en Chile y Perú, y se encuentra sobre los bosques de hayas en la Patagonia. En el sur de la Patagonia, las praderas son importantes para los cóndores andinos ya que es probable que este hábitat tenga herbívoros presentes. En esta región, la distribución del cóndor andino está influenciada por la ubicación de praderas y acantilados para anidar y descansar.\n\nEn la Provincia de Córdoba hay presencia registrada y confirmada de cóndores en el cordón de las Sierras, estando la mayor presencia en la Pampa de Achala que forma el límite entre los cordones de las Sierras Grandes al oeste, las Sierras Chicas al este, y la Sierra de Comechingones al sur. En Achala se encuentra el Parque Nacional Quebrada del Condorito, creado en 1996 específicamente para proteger a la especie, cuyos sitios de nidificación son los cañadones y quebradas de los ríos Yatán y San Miguel, ubicados dentro del perímetro del Parque. Córdoba, a su vez, también presenta otros lugares donde se los ve con frecuencia a los cóndores, siendo estos el Cerro Champaquí, el pico más alto de la Sierra de Comechingones como así también de la Provincia, las quebradas ubicadas en la Reserva Natural Cerro Blanco, ubicada en cercanías de la localidad de Tanti, a pocos kilómetros al oeste de Villa Carlos Paz, el Cerro Uritorco que es el pico más alto del cordón de las Sierras Chicas, y en los cerros, quebradas y vertientes ubicados alrededor de los Túneles de Taninga, en el oeste provincial y en donde los faldeos occidentales de los cordones serranos empiezan a descender hasta abrazar los llanos riojanos.\n\nEn 2014, se avistaron cinco ejemplares (dos adultos y tres pichones) en la Reserva natural y cultural Cerro Colorado, ubicada al norte de la Provincia mediterránea. Este hecho marcó el retorno de la especie a un sitio sagrado donde los pueblos indígenas originarios dejaron pinturas rupestres del ave, a la cual consideraban sagrada."
+      "texto": "El cóndor andino se encuentra en los Andes y la sierra de Santa Marta en América del Sur. En el norte, su rango comienza en Venezuela y Colombia, luego continúa hacia el sur a lo largo de los Andes en Ecuador, Perú y Chile, a través de Bolivia y el oeste de Argentina, hasta Tierra del Fuego. Además, hay varios registros de su presencia en Paraguay, en el Chaco, donde suele ser visitante ocasional.\n\nA principios del siglo XIX, el cóndor andino se reproducía desde el oeste de Venezuela hasta Tierra del Fuego, a lo largo de toda la cadena de los Andes, pero su área de distribución se ha reducido considerablemente debido a la actividad humana. Su hábitat se compone principalmente de pastizales abiertos y áreas alpinas de hasta 5000 m s. n. m. Prefiere áreas relativamente abiertas y no boscosas que le permitan detectar carroña desde el aire, como el páramo o las zonas montañosas rocosas en general. Ocasionalmente se distribuye en las tierras bajas del este de Bolivia, el norte de Perú y el suroeste de Brasil, desciende a las zonas desérticas de tierras bajas en Chile y Perú, y se encuentra sobre los bosques de hayas en la Patagonia. En el sur de la Patagonia, las praderas son importantes para los cóndores andinos ya que es probable que este hábitat tenga herbívoros presentes. En esta región, la distribución del cóndor andino está influenciada por la ubicación de praderas y acantilados para anidar y descansar.\n\nEn la Provincia de Córdoba hay presencia registrada y confirmada de cóndores en el cordón de las Sierras, estando la mayor presencia en la Pampa de Achala que forma el límite entre los cordones de las Sierras Grandes al oeste, las Sierras Chicas al este, y la Sierra de Comechingones al sur.\n\nEste hecho marcó el retorno de la especie a un sitio sagrado donde los pueblos indígenas originarios dejaron pinturas rupestres del ave, a la cual consideraban sagrada."
      },
      {
       "titulo": "Ecología y comportamiento",
@@ -2034,7 +2035,8 @@
       "titulo": "Relación con los humanos",
       "texto": "Estado de conservación:\n\nEl cóndor andino es considerado vulnerable por la UICN y la Organización Peruana de Conservación. Se colocó por primera vez en la lista de especies en peligro de extinción de los Estados Unidos en 1970, un estatus que se asigna a un animal que está en peligro de extinción en toda su área de distribución o en una parte significativa de ella. Las amenazas a su población incluyen la pérdida del hábitat necesario para la alimentación, el envenenamiento secundario de los animales asesinados por los cazadores y la persecución. Se encuentra amenazada principalmente en la zona norte de su área de distribución, y es extremadamente rara en Venezuela y Colombia, donde ha experimentado una disminución considerable en los últimos años. Debido a que está adaptado a una mortalidad muy baja y tiene tasas reproductivas correspondientemente bajas, es extremadamente vulnerable a la persecución humana, la mayor parte del cual se deriva del hecho de que los agricultores lo perciben como una amenaza debido a los presuntos ataques al ganado. Los conservacionistas han implementado programas educativos para disipar este concepto erróneo. Programas de reintroducción utilizando cóndores andinos criados en cautiverio, que liberan aves nacidas en zoológicos de América del Norte en la naturaleza para reforzar las poblaciones, se han introducido en Argentina, Venezuela y Colombia. Los primeros cóndores andinos criados en cautiverio fueron liberados en la naturaleza en 1989. Al criar cóndores, el contacto humano es mínimo; los polluelos se alimentan con títeres de guante que se asemejan a los cóndores andinos adultos para evitar que los polluelos se impriman en los humanos, lo que los pondría en peligro al ser liberados, ya que no desconfiarían de los humanos. Los cóndores se mantienen en aviarios durante tres meses antes de la liberación, donde se aclimatan a un ambiente similar al que serán liberados. Los cóndores liberados son rastreados por satélite para observar sus movimientos y monitorear si aún están vivos.\n\nEn respuesta a la captura de todos los individuos silvestres del cóndor de California, en 1988 el Servicio de Pesca y Vida Silvestre de los Estados Unidos inició un experimento de reintroducción que incluía la liberación de cóndores andinos cautivos en la naturaleza en California. Solo se liberaron hembras para evitar que se convirtiera en una especie invasora. El experimento fue un éxito y todos los cóndores andinos fueron recapturados y liberados en América del Sur antes de que se llevara a cabo la reintroducción de los cóndores de California.\n\nEn junio de 2014, autoridades locales de la región de Angasmarca rescataron dos cóndores andinos que estaban enjaulados y exhibidos en un mercado local como atracción para los turistas.\n\nComo símbolo nacional:\n\nEl cóndor andino es un símbolo nacional de los estados andinos de Argentina, Bolivia, Chile, Colombia, Ecuador, Perú y Venezuela. Es el ave nacional de Bolivia, Chile, Colombia y Ecuador.\n\nEn el folclore y la mitología:\n\nDesempeña un papel importante en el folclore y la mitología de las regiones andinas sudamericanas, y ha sido representado en el arte andino desde c. 2500 a. C. en adelante, y parte de la religión indígena andina. En la mitología andina, el cóndor andino estaba asociado con la deidad del sol, y se creía que era el gobernante del mundo superior. El cóndor andino es considerado un símbolo de poder y salud por muchas culturas andinas, y se creía que los huesos y órganos del cóndor andino poseían poderes medicinales, lo que a veces llevaba a la caza y matanza de cóndores para obtener sus huesos y órganos. En algunas versiones de la tauromaquia peruana, un cóndor está atado a la espalda de un toro, donde picotea al animal mientras los toreros lo torean. El cóndor generalmente sobrevive y es puesto en libertad.\n\nEn la filatelia:\n\nEl cóndor andino es una figura popular en las estampillas de muchos países, apareciendo en variadas estampillas de países andinos como Argentina, Bolivia, Chile, Colombia, Ecuador, Perú y Venezuela, además de ser motivo filatélico en otros países tan variados como Angola, Cuba, España y Japón, entre otros.\n\nEn la numismática:\n\nTambién ha aparecido en las monedas y billetes de Colombia, Chile (de forma más estable), y Argentina, así como en emisiones conmemorativas de países que no son hogar del cóndor andino, pero de todos modos han querido homenajearlo, como Cuba en 2007, Liberia en 2004 y Malaui en 2010. Recientemente, en también Perú ha emitido una moneda conmemorativa al cóndor andino, como parte de la serie numismática Fauna Silvestre Amenazada del Perú, acuñada en 2017.\n\nAl formar parte de algunos escudos nacionales, también ha sido retratado de manera indirecta en algunas monedas de Bolivia y Ecuador.\n\nEspecial resulta el caso de Chile, país que cuenta al cóndor andino como uno de sus animales nacionales y es protagonista de su escudo nacional. En lo relativo a la numismática, el cóndor apareció de manera ininterrumpida en las monedas chilenas desde 1830 -desde 1837 de forma circulante, en la moneda de 8 reales- hasta 1979 -apareciendo por última vez en la moneda de 50 centavos-, para luego ser retratado de forma indirecta, como parte del escudo nacional, hasta la actualidad en las monedas de 100 pesos chilenos. Su presencia en las monedas chilenas resulta tan significativa que los coleccionistas de dicho país han apodado sus diversos diseños de distintas formas, existiendo, así, por ejemplo, el \"cóndor rompe cadenas\", el \"cóndor Montt\", el \"cóndor pechugón\", el \"cóndor paloma\", el \"cóndor águila\", el \"cóndor sobre rocas\", el \"cóndor al vuelo\", entre otros."
      }
-    ]
+    ],
+    "cambios": "Se quitaron 3 oraciones: lugares puntuales de nidos o colonias, o errores de hecho (ver datos/revision/textos_quitar.json)"
    },
    "faltantes": []
   },
@@ -3097,7 +3099,7 @@
     "licencia": "CC BY-SA 4.0",
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
     "fecha": "2026-12-15",
-    "modificado": false,
+    "modificado": true,
     "resumen": "El albatros real del norte (Diomedea sanfordi) es una especie de ave procelariforme de la familia Diomedeidae que vive en los océanos templados del hemisferio sur. La especie fue separado del albatros real del sur en 1998, aunque todavía algunos científicos consideran que ambos forman una única especie como albatros real.",
     "secciones": [
      {
@@ -3118,13 +3120,14 @@
      },
      {
       "titulo": "Distribución",
-      "texto": "Los albatros reales del norte anidan en las islas Chatham (islas Forty-fours, Big Sister y Little Sister), la isla Enderby en las islas Auckland y en Taiaroa Head en la península de Otago, Nueva Zelanda. La colonia de Taiaroa Head es la única colonia de albatros en una zona habitada por el hombre. Fuera de la época de cría los albatros reales del norte emprenden vuelos por los océanos circumpolares del sur, en particular por la corriente de Humboldt y la plataforma patagónica."
+      "texto": "Fuera de la época de cría los albatros reales del norte emprenden vuelos por los océanos circumpolares del sur, en particular por la corriente de Humboldt y la plataforma patagónica."
      },
      {
       "titulo": "Conservación",
-      "texto": "Los albatros reales del norte están clasificados como especie en peligro por la UICN, se extienden por una zona de 64.300.000 km², con una área de reproducción de 8 km². Entre 5.200 y 5.800 parejas crían en las islas Chatham anualmente y unas 25 parejas en Taiaroa Head y 2 parejas en la isla Enderby, de un total aproximado de 17.000 aves, aunque este es un cálculo de 1991. Su principal zona de cría en las islas Chatham ha sido dañada seriamente por una serie de intensas tormentas que ha reducido la cantidad de materiales para sus nidos y por ello ha disminuido su éxito reproductivo. Los pollos y huevos de las aves que anidan en la isla Sur además sufren la depredación de las especies introducidas como los gatos, los armiños y las moscas verdes, Su principal amenaza es la pesca con palangre, aunque esta se ha reducido.\n\nPara ayudar a la conservación de la especie se realizan programas de anillamiento, se controlan los depredadores en Taiaroa Head durante la estación de cría, tanto como las islas Chatham que no los tienen. La isla Enderby y Taiaroa Head son reservas naturales, y el departamento de conservación elimina al ganado asilvestrado, los conejos y ratones de Enderby des 1993.\n\nGracias a los esfuerzos de L. E. Richdale, la colonia de Taiaroa Head se protegió 1950. En 1972 se realizó la primera observación organizada para el público, y en 2001 más de 100.000 personas visitaron el área para observar a esta especie."
+      "texto": "Los albatros reales del norte están clasificados como especie en peligro por la UICN, se extienden por una zona de 64.300.000 km², con una área de reproducción de 8 km². Su principal zona de cría en las islas Chatham ha sido dañada seriamente por una serie de intensas tormentas que ha reducido la cantidad de materiales para sus nidos y por ello ha disminuido su éxito reproductivo. Los pollos y huevos de las aves que anidan en la isla Sur además sufren la depredación de las especies introducidas como los gatos, los armiños y las moscas verdes, Su principal amenaza es la pesca con palangre, aunque esta se ha reducido.\n\nGracias a los esfuerzos de L. E. En 1972 se realizó la primera observación organizada para el público, y en 2001 más de 100.000 personas visitaron el área para observar a esta especie."
      }
-    ]
+    ],
+    "cambios": "Se quitaron 6 oraciones: lugares puntuales de nidos o colonias, o errores de hecho (ver datos/revision/textos_quitar.json)"
    },
    "faltantes": []
   },
@@ -3140,8 +3143,8 @@
     "licencia": "CC BY-SA 4.0",
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
     "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "El albatros de las Galápagos (Phoebastria irrorata) o albatros ondulado es el único miembro de la familia Diomedeidae que habita en los trópicos. Cría únicamente en la isla Ecuatoriana de las islas Galápagos, y en la Isla de la Plata. Los nidos se construyen en zonas de lava. Durante los periodos en los que no está criando, estas aves habitan principalmente las costas del Perú y Ecuador, siendo vagante en Chile y en Colombia. Esta longeva ave, que puede vivir hasta 80 años, es uno de los viajeros más eficientes gracias a sus alas de 3 metros de envergadura, diseñadas para planear, con las que alcanza velocidades de 90 km por hora.",
+    "modificado": true,
+    "resumen": "El albatros de las Galápagos (Phoebastria irrorata) o albatros ondulado es el único miembro de la familia Diomedeidae que habita en los trópicos. Los nidos se construyen en zonas de lava. Durante los periodos en los que no está criando, estas aves habitan principalmente las costas del Perú y Ecuador, siendo vagante en Chile y en Colombia. Esta longeva ave, que puede vivir hasta 80 años, es uno de los viajeros más eficientes gracias a sus alas de 3 metros de envergadura, diseñadas para planear, con las que alcanza velocidades de 90 km por hora.",
     "secciones": [
      {
       "titulo": "Descripción",
@@ -3149,13 +3152,14 @@
      },
      {
       "titulo": "Dieta",
-      "texto": "Las principales fuentes de alimento de los albatros de las Galápagos son el pescado, calamares y crustáceos. Pero han sido observados alimentándose de otras formas, incluyendo la comida regurgitada por otras aves. Para alimentarse, estos albatros siguen rutas rectas a un único lugar frente a la costa de Perú, a unos 1000 km al este de sus lugares de cría."
+      "texto": "Las principales fuentes de alimento de los albatros de las Galápagos son el pescado, calamares y crustáceos. Pero han sido observados alimentándose de otras formas, incluyendo la comida regurgitada por otras aves."
      },
      {
       "titulo": "Estado de conservación",
       "texto": "La especie está en peligro crítico de extinción. La población de este albatros está protegida por el personal del parque nacional de Galápagos pero son vulnerables a causa de la pesca ilegal, el consumo de desechos plásticos y el turismo."
      }
-    ]
+    ],
+    "cambios": "Se quitaron 2 oraciones: lugares puntuales de nidos o colonias, o errores de hecho (ver datos/revision/textos_quitar.json)"
    },
    "faltantes": []
   },
@@ -3289,9 +3293,10 @@
     "licencia": "CC BY-SA 4.0",
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
     "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "El albatros de Chatham (Thalassarche eremita) es un albatros blanco y negro de tamaño medio que cría únicamente en The Pyramid, una gran roca de las islas Chatham, en Nueva Zelanda. En ocasiones se le considera una subespecie de T. cauta.\n\nLas condiciones del islote en el que estos albatros crían han sufrido una significativa degradación por lo que el ave ha sido listada como en peligro crítico por la UICN. La población estimada en la actualidad ronda los 11 000 individuos.",
-    "secciones": []
+    "modificado": true,
+    "resumen": "En ocasiones se le considera una subespecie de T. cauta.\n\nLa población estimada en la actualidad ronda los 11 000 individuos.",
+    "secciones": [],
+    "cambios": "Se quitaron 2 oraciones: lugares puntuales de nidos o colonias, o errores de hecho (ver datos/revision/textos_quitar.json)"
    },
    "faltantes": []
   },
@@ -5276,18 +5281,19 @@
     "licencia": "CC BY-SA 4.0",
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
     "fecha": "2026-12-15",
-    "modificado": false,
+    "modificado": true,
     "resumen": "La golondrina de mar de vientre blanco (Fregetta grallaria) es una especie de ave marina procelariforme perteneciente a la familia Oceanitidae, también conocida como golondrina de mar, bailarín, fardelita.",
     "secciones": [
      {
       "titulo": "Distribución",
-      "texto": "De distribución pelágica se le puede encontrar en islas dispersas del océano Atlántico y Pacífico como son el Archipiélago de Juan Fernández, Isla de Sala y Gómez, isla San Félix y Isla de San Ambrosio, y mares circundantes.\n\nSe agrupa en pequeñas colonias usando grietas o madrigueras poco profundas, en que pone un solo huevo por temporada."
+      "texto": "Se agrupa en pequeñas colonias usando grietas o madrigueras poco profundas, en que pone un solo huevo por temporada."
      },
      {
       "titulo": "Descripción",
       "texto": "Con una longitud de 19 - 20 cm. Tiene una cabeza, cuerpo y cola de color negruzco. Cuenta con un pecho, rabadillas, abdomen y cobertoras subalares primarias blancas.\n\nEs una especie marina, se alimenta de calamares y algunos crustáceos."
      }
-    ]
+    ],
+    "cambios": "Se quitaron 1 oraciones: lugares puntuales de nidos o colonias, o errores de hecho (ver datos/revision/textos_quitar.json)"
    },
    "faltantes": []
   },
@@ -5321,14 +5327,15 @@
     "licencia": "CC BY-SA 4.0",
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
     "fecha": "2026-12-15",
-    "modificado": false,
+    "modificado": true,
     "resumen": "La golondrina de mar de garganta blanca (Nesofregetta fuliginosa), también conocida como paíño gorgiblanco o golondrina de mar polinésica, es una especie de ave marina en la familia Oceanitidae. Pertenece al género monotípico Nesofregetta. Notablemente polimorfo, varias subespecies fueron descritas, y algunos individuos pequeños fueron considerados en algún momento como una especie aparte. Actualmente no es aceptada ninguna subespecie.",
     "secciones": [
      {
       "titulo": "Distribución",
-      "texto": "Se encuentra en isla Salas y Gómez, Polinesia Francesa, Kiribati, Nueva Caledonia, Vanuatu, posiblemente Samoa Americana, Fiyi y Samoa. Sus hábitats naturales son mares abiertos, nidificando en islas e islotes de orillas rocosas y arenosas. Tiene una población muy pequeña y fragmentada que se encuentra en franca disminución, lo que se presenta como consecuencia clara de la amenaza de especies invasoras en su hábitat, especialmente de mamíferos como ratas, gatos y conejos, manteniéndose como una especie amenazada pese a los intentos de erradicación de dichos depredadores."
+      "texto": "Sus hábitats naturales son mares abiertos, nidificando en islas e islotes de orillas rocosas y arenosas. Tiene una población muy pequeña y fragmentada que se encuentra en franca disminución, lo que se presenta como consecuencia clara de la amenaza de especies invasoras en su hábitat, especialmente de mamíferos como ratas, gatos y conejos, manteniéndose como una especie amenazada pese a los intentos de erradicación de dichos depredadores."
      }
-    ]
+    ],
+    "cambios": "Se quitaron 1 oraciones: lugares puntuales de nidos o colonias, o errores de hecho (ver datos/revision/textos_quitar.json)"
    },
    "faltantes": []
   },
@@ -5433,7 +5440,7 @@
     "licencia": "CC BY-SA 4.0",
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
     "fecha": "2026-12-15",
-    "modificado": false,
+    "modificado": true,
     "resumen": "La golondrina de mar de collar (Hydrobates hornbyi), también conocida como bailarín o paíño acollarado, es una especie de ave de la familia Hydrobatidae, nativa del Océano Pacífico oriental, a lo largo de la costa de Perú y Chile, que vuela hasta Ecuador, a veces hasta Colombia e incluso ocasionalmente hasta las costas de California, en Estados Unidos.",
     "secciones": [
      {
@@ -5450,9 +5457,10 @@
      },
      {
       "titulo": "Reproducción",
-      "texto": "Se cree que anida en los montes costeros del desierto de Atacama, al norte de Chile. Su biología reproductiva es aun un misterio. Se cree que el período reproductivo ocurre entre marzo y julio, ya que es cuando los pichones se ven en el mar alrededor de Lima (en Perú) y Antofagasta (Chile). Ha habido informes de pichones y adultos momificados encontrados en las grietas en el desierto de Atacama, a 50 km del mar y 1500 m de altitud; e incluso informes de un ejemplar joven visto a 150 km del mar y un informe de un pájaro que voló desde un nido en la ciudad de Caraz, Perú, a 100 km del mar."
+      "texto": "Se cree que anida en los montes costeros del desierto de Atacama, al norte de Chile. Su biología reproductiva es aun un misterio. Se cree que el período reproductivo ocurre entre marzo y julio, ya que es cuando los pichones se ven en el mar alrededor de Lima (en Perú) y Antofagasta (Chile)."
      }
-    ]
+    ],
+    "cambios": "Se quitaron 1 oraciones: lugares puntuales de nidos o colonias, o errores de hecho (ver datos/revision/textos_quitar.json)"
    },
    "faltantes": []
   },
@@ -5468,9 +5476,10 @@
     "licencia": "CC BY-SA 4.0",
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
     "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "El paíño ahumado (Hydrobates markhami), también denominado golondrina de mar negra, es una especie de ave procelariforme de la familia Hydrobatidae. Anida en la península de Paracas en Perú, y probablemente en otras islas y el desierto costero de Chile. Su área de distribución incluye las aguas costeras de Chile, Colombia, Perú y posiblemente Ecuador, Panamá, Costa Rica, y Polinesia Francesa.\n\nSu nombre científico le fue dado en honor al explorador Albert Hastings Markham. Actualmente no tiene subespecies reconocidas.\n\nEsta especie se considera casi amenazada, de acuerdo a la evaluación por la UICN.",
-    "secciones": []
+    "modificado": true,
+    "resumen": "El paíño ahumado (Hydrobates markhami), también denominado golondrina de mar negra, es una especie de ave procelariforme de la familia Hydrobatidae. Su área de distribución incluye las aguas costeras de Chile, Colombia, Perú y posiblemente Ecuador, Panamá, Costa Rica, y Polinesia Francesa.\n\nSu nombre científico le fue dado en honor al explorador Albert Hastings Markham. Actualmente no tiene subespecies reconocidas.\n\nEsta especie se considera casi amenazada, de acuerdo a la evaluación por la UICN.",
+    "secciones": [],
+    "cambios": "Se quitaron 1 oraciones: lugares puntuales de nidos o colonias, o errores de hecho (ver datos/revision/textos_quitar.json)"
    },
    "faltantes": []
   },
@@ -5486,14 +5495,15 @@
     "licencia": "CC BY-SA 4.0",
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
     "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "El paíño de las Galápagos (Hydrobates tethys), también conocido como golondrina de mar peruana, es una especie de ave procelariforme de la familia Hydrobatidae. Anida únicamente en las islas Galápagos (Ecuador), las islas Pescadores y San Gallán (Perú). Su área de distribución incluye las aguas costeras del occidente de América, desde Baja California en México hasta Chile.",
+    "modificado": true,
+    "resumen": "El paíño de las Galápagos (Hydrobates tethys), también conocido como golondrina de mar peruana, es una especie de ave procelariforme de la familia Hydrobatidae. Su área de distribución incluye las aguas costeras del occidente de América, desde Baja California en México hasta Chile.",
     "secciones": [
      {
       "titulo": "Subespecies",
       "texto": "Se distinguen dos subespecies:\n\nHydrobates tethys kelsalli (Lowe, 1925)\n\nHydrobates tethys tethys (Bonaparte, 1852)"
      }
-    ]
+    ],
+    "cambios": "Se quitaron 1 oraciones: lugares puntuales de nidos o colonias, o errores de hecho (ver datos/revision/textos_quitar.json)"
    },
    "faltantes": []
   },
@@ -6949,12 +6959,12 @@
     "licencia": "CC BY-SA 4.0",
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
     "fecha": "2026-12-15",
-    "modificado": false,
+    "modificado": true,
     "resumen": "El potoyunco peruano (Pelecanoides garnotii) es una especie de ave procelariforme de la familia Pelecanoididae. Otros nombres comunes: potoyunco común, yunco.",
     "secciones": [
      {
       "titulo": "Descripción",
-      "texto": "Los potoyuncos están emparentados con los albatros. Su apariencia es muy similar a la de los petreles. A diferencia de estos otros, los orificios nasales se abren hacia arriba en vez de hacia adelante.\n\nEstas aves acostumbran lanzarse de picada al agua. Lo cual lo hacen para zambullirse o simplemente para reposar en la superficie.\n\nLos potoyuncos se pasan el día en busca de crustáceos y peces, de los que se alimenta, retornando al nido sólo durante la noche. Por lo general hacen el nido en hoyos en la tierra o en grietas entre las rocas. La nidada consiste en un solo huevo.\n\nEl potoyunco peruano mide 15 cm y pesa 200 g. Su cabeza y dorso son negros y su pecho es blanco. Vive en las islas y es un excelente buceador. Se alimenta principalmente de anchoveta y de zooplancton. Se reproduce durante todo el año; la hembra pone un solo huevo que se incuba en 9 a 10 semanas en galerías excavadas en el suelo o en el guano. En el Perú, las únicas colonias reproductivas de potoyuncos se encuentran en las islas Corcovado, San Gallán y La Vieja, estas dos últimas ubicadas en la Reserva nacional de Paracas. En 1996 los científicos calcularon que existían sólo 13 000 parejas en estas dos islas."
+      "texto": "Los potoyuncos están emparentados con los albatros. Su apariencia es muy similar a la de los petreles. A diferencia de estos otros, los orificios nasales se abren hacia arriba en vez de hacia adelante.\n\nEstas aves acostumbran lanzarse de picada al agua. Lo cual lo hacen para zambullirse o simplemente para reposar en la superficie.\n\nLos potoyuncos se pasan el día en busca de crustáceos y peces, de los que se alimenta, retornando al nido sólo durante la noche. Por lo general hacen el nido en hoyos en la tierra o en grietas entre las rocas. La nidada consiste en un solo huevo.\n\nEl potoyunco peruano mide 15 cm y pesa 200 g. Su cabeza y dorso son negros y su pecho es blanco. Vive en las islas y es un excelente buceador. Se alimenta principalmente de anchoveta y de zooplancton. Se reproduce durante todo el año; la hembra pone un solo huevo que se incuba en 9 a 10 semanas en galerías excavadas en el suelo o en el guano."
      },
      {
       "titulo": "Distribución",
@@ -6968,7 +6978,8 @@
       "titulo": "Situación legal",
       "texto": "El potoyunco peruano está considerado como «especie en peligro crítico» según la legislación nacional de Perú (Decreto Supremo Nº034-2004-AG el Ministerio de Agricultura), lo que quiere decir que enfrenta peligro inmediato de desaparecer."
      }
-    ]
+    ],
+    "cambios": "Se quitaron 2 oraciones: lugares puntuales de nidos o colonias, o errores de hecho (ver datos/revision/textos_quitar.json)"
    },
    "faltantes": []
   },
@@ -7371,7 +7382,7 @@
     "licencia": "CC BY-SA 4.0",
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
     "fecha": "2026-12-15",
-    "modificado": false,
+    "modificado": true,
     "resumen": "La parina grande (Phoenicoparrus andinus), también llamada flamenco andino, es una especie de ave de la familia de los flamencos. Tiene un plumaje rosa pálido, con rayas rojo oscuro en el cuello y la parte superior del pecho, un pico amarillo claro, cuya punta negra se extiende más allá del punto de inflexión, y patas amarillas. Las plumas de vuelo forman un triángulo negro bien marcado en el dorso. Este flamenco, el más grande de Sudamérica, habita en las regiones montañosas del sur de Perú, Bolivia, el norte de Chile y el noroeste de Argentina. Se alimenta exclusivamente de diatomeas (algas) en aguas poco profundas.\n\nPuede formar colonias con la parina chica y el flamenco chileno. Construye nidos de barro en forma de cono y pone huevos de diciembre a febrero. La nidada suele contener un huevo. La coloración de los polluelos es grisácea con estrechas rayas negras en la parte superior.",
     "secciones": [
      {
@@ -7388,9 +7399,10 @@
      },
      {
       "titulo": "Conducta",
-      "texto": "Pueden desplazarse grandes distancias hacia humedales de reproducción y en busca de alimento, aún durante la incubación y cría de pollos. El principal sitio de nidificación a nivel mundial para esta especie es el Salar de Atacama, en Chile. Aproximadamente diez días después de la eclosión de los huevos, los adultos comienzan a desplazarse hacia otras lagunas, dejando a las crías a cargo de las nodrizas, las cuales se encargan de su alimentación y cuidado. A los tres meses de edad los polluelos están aptos para volar y comienzan a desplazarse, principalmente hacia latitudes más septentrionales."
+      "texto": "Pueden desplazarse grandes distancias hacia humedales de reproducción y en busca de alimento, aún durante la incubación y cría de pollos. Aproximadamente diez días después de la eclosión de los huevos, los adultos comienzan a desplazarse hacia otras lagunas, dejando a las crías a cargo de las nodrizas, las cuales se encargan de su alimentación y cuidado. A los tres meses de edad los polluelos están aptos para volar y comienzan a desplazarse, principalmente hacia latitudes más septentrionales."
      }
-    ]
+    ],
+    "cambios": "Se quitaron 1 oraciones: lugares puntuales de nidos o colonias, o errores de hecho (ver datos/revision/textos_quitar.json)"
    },
    "faltantes": []
   },
@@ -7406,9 +7418,10 @@
     "licencia": "CC BY-SA 4.0",
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
     "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "La parina chica (Phoenicoparrus jamesi), también llamada flamenco de la puna o de James, es una especie de ave de la familia Phoenicopteridae propio de los Andes del sur de Perú, el sudoeste de Bolivia, el noroeste de Argentina y el norte de Chile; no se conocen subespecies.\n\nDe las tres especies que se encuentran en el altiplano andino, junto con la parina grande y el flamenco chileno, esta es la de menor tamaño. Se la distingue de las otras dos por sus patas rojas y la coloración escarlata en la base del cuello y en el dorso. El tercio posterior del cuerpo es negro, menos notable que en la parina grande (Phoenicoparrus andinus). Además, el cuello, las patas y el pico son más cortos, siendo este de menor curvatura que en las otras dos especies, y de color amarillo anaranjado, con un agudo ápice negro. El iris de los ojos es de color negro.\n\nLa etimología de su nombre específico rinde honor al naturalista Harry Berkeley James.\n\nSu principal centro de nidificación es la Laguna Colorada, donde se llegan a agrupar incluso 25.000 flamencos adultos. Su distribución en esta laguna depende de la época estacional, siendo en invierno (julio-agosto) donde no se encuentran más de 1000 ejemplares.",
-    "secciones": []
+    "modificado": true,
+    "resumen": "La parina chica (Phoenicoparrus jamesi), también llamada flamenco de la puna o de James, es una especie de ave de la familia Phoenicopteridae propio de los Andes del sur de Perú, el sudoeste de Bolivia, el noroeste de Argentina y el norte de Chile; no se conocen subespecies.\n\nDe las tres especies que se encuentran en el altiplano andino, junto con la parina grande y el flamenco chileno, esta es la de menor tamaño. Se la distingue de las otras dos por sus patas rojas y la coloración escarlata en la base del cuello y en el dorso. El tercio posterior del cuerpo es negro, menos notable que en la parina grande (Phoenicoparrus andinus). Además, el cuello, las patas y el pico son más cortos, siendo este de menor curvatura que en las otras dos especies, y de color amarillo anaranjado, con un agudo ápice negro. El iris de los ojos es de color negro.\n\nLa etimología de su nombre específico rinde honor al naturalista Harry Berkeley James.",
+    "secciones": [],
+    "cambios": "Se quitaron 2 oraciones: lugares puntuales de nidos o colonias, o errores de hecho (ver datos/revision/textos_quitar.json)"
    },
    "faltantes": []
   },
@@ -7665,7 +7678,7 @@
     "licencia": "CC BY-SA 4.0",
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
     "fecha": "2026-12-15",
-    "modificado": false,
+    "modificado": true,
     "resumen": "El macá tobiano (Podiceps gallardoi) es una especie de ave podicipediforme de la familia Podicipedidae que habita en la Patagonia. Fue descubierta en 1974, en el sur de la Patagonia argentina, en la provincia de Santa Cruz. Es un ave endémica de Argentina.",
     "secciones": [
      {
@@ -7678,7 +7691,7 @@
      },
      {
       "titulo": "Hábitat y costumbres",
-      "texto": "En la temporada cálida, la especie habita en lagunas situadas en altas mesetas, en un ambiente muy frío y ventoso, donde se presenta vegetación esteparia del distrito fitogeográfico Patagónico Subandino de la Provincia fitogeográfica Patagónica. Está íntimamente ligado a lagunas de aguas profundas y transparentes, dominadas por la vinagrilla, planta acuática donde encuentra su alimento (invertebrados) y con ella también construye su nido. Vive en grupos numerosos, son buenos nadadores y buceadores, y sólo volarían de noche.\n\nEn el invierno la especie se traslada a los estuarios de la costa atlántica, en los ríos Gallegos, Coyle y Chico, afluente del río Santa Cruz. Por lo que en estos días es posible verlo en el estuario local del río Gallegos.\n\nPara identificarlo es preciso tener en cuenta que el Macá tobiano mide 28 cm, es pequeño y compacto. Se ve blanco brillante con la frente del mismo color, rodeada por un babero negro que cubre el frente del cuello y asciende por los costados de la cara hasta unirse en la cabeza formando un capuchón. Posee un copete amarillo-rojizo e iris rojo, con el dorso grisáceo a negruzco.\n\nA esta ave se la observa generalmente flotando, arrastrado por la corriente o sumergiéndose en busca de alimento. Se observan individuos solitarios o grupos de 4-5 ejemplares. Nunca abandona el agua y rara vez vuela de día. Nidifica en las lagunas de las mesetas de altura del oeste y centro de la provincia, construyendo sus nidos con plantas flotantes (Vinagrilla) que extraen por debajo del nivel de las aguas y van amontonando y entrelazando hasta crear una superficie flotante capaz de sostener a los huevos y a los adultos. (A).\n\nEs objeto de grandes esfuerzos de conservación por parte de Ambiente Sur en conjunto con Aves Argentinas, en proyectos que incluyen censos estivales y de invierno y se investiga la especie; se establecen medidas en el terreno como es el caso de los guardianes de colonias, que permanecen durante la etapa de nidificación en proximidades de las colonias de macaes a fin de impedir que predadores ataquen los nidos, y se participó activamente para sumar aportes y voluntades para la creación del parque nacional Patagonia."
+      "texto": "En la temporada cálida, la especie habita en lagunas situadas en altas mesetas, en un ambiente muy frío y ventoso, donde se presenta vegetación esteparia del distrito fitogeográfico Patagónico Subandino de la Provincia fitogeográfica Patagónica. Está íntimamente ligado a lagunas de aguas profundas y transparentes, dominadas por la vinagrilla, planta acuática donde encuentra su alimento (invertebrados) y con ella también construye su nido. Vive en grupos numerosos, son buenos nadadores y buceadores, y sólo volarían de noche.\n\nEn el invierno la especie se traslada a los estuarios de la costa atlántica, en los ríos Gallegos, Coyle y Chico, afluente del río Santa Cruz.\n\nPara identificarlo es preciso tener en cuenta que el Macá tobiano mide 28 cm, es pequeño y compacto. Se ve blanco brillante con la frente del mismo color, rodeada por un babero negro que cubre el frente del cuello y asciende por los costados de la cara hasta unirse en la cabeza formando un capuchón. Posee un copete amarillo-rojizo e iris rojo, con el dorso grisáceo a negruzco.\n\nA esta ave se la observa generalmente flotando, arrastrado por la corriente o sumergiéndose en busca de alimento. Se observan individuos solitarios o grupos de 4-5 ejemplares. Nunca abandona el agua y rara vez vuela de día. Nidifica en las lagunas de las mesetas de altura del oeste y centro de la provincia, construyendo sus nidos con plantas flotantes (Vinagrilla) que extraen por debajo del nivel de las aguas y van amontonando y entrelazando hasta crear una superficie flotante capaz de sostener a los huevos y a los adultos. (A).\n\nEs objeto de grandes esfuerzos de conservación por parte de Ambiente Sur en conjunto con Aves Argentinas, en proyectos que incluyen censos estivales y de invierno y se investiga la especie; se establecen medidas en el terreno como es el caso de los guardianes de colonias, que permanecen durante la etapa de nidificación en proximidades de las colonias de macaes a fin de impedir que predadores ataquen los nidos, y se participó activamente para sumar aportes y voluntades para la creación del parque nacional Patagonia."
      },
      {
       "titulo": "Nidificación",
@@ -7686,17 +7699,18 @@
      },
      {
       "titulo": "Predadores",
-      "texto": "Los huevos y pichones del tobiano son depredados por gaviotas cocineras. Se ha constatado que apenas dos de estas aves pueden arrasar con toda una colonia de más de 200 zampullines tobianos, arruinando los esfuerzos reproductivos de toda una temporada. En menor medida, la gallareta ligas rojas destruye también sus huevos y usurpa sus nidos. La Trucha Arcoíris ha tenido una gran influencia en el declive de la especie en algunas mesetas como en el lago Strobel, y se ha comprobado la predación de nidos, pichones y adultos de Macá Tobianos por parte del visón americano."
+      "texto": "Los huevos y pichones del tobiano son depredados por gaviotas cocineras. Se ha constatado que apenas dos de estas aves pueden arrasar con toda una colonia de más de 200 zampullines tobianos, arruinando los esfuerzos reproductivos de toda una temporada. En menor medida, la gallareta ligas rojas destruye también sus huevos y usurpa sus nidos."
      },
      {
       "titulo": "Conservación",
-      "texto": "En las costas marinas de Santa Cruz, enfrenta potenciales problemas. Las gaviotas cocineras han conquistado las lagunas de altura desde su primitivo origen costero, gracias a la disponibilidad de oferta alimentaria que le representa la ganadería ovina. La introducción de truchas ha sido uno de los factores que más ha afectado a sus poblaciones, en especial en las lagunas de la meseta del Lago Strobel. La trucha cambia el PH del agua y eso reduce el alimento.\n\nActualmente la posible construcción de las represas Néstor Kirchner y Jorge Cepernic sobre el río Santa Cruz amenazan con modificar los lagos y glaciares y por ende los ambientes donde vive, por lo que se desconocen cuales serán los efectos sobre esta especie. La provincia de Santa Cruz declaró la especie como \"monumento natural provincial\" (por ley n.º 2582 sancionada el 8 de octubre de 2009)."
+      "texto": "En las costas marinas de Santa Cruz, enfrenta potenciales problemas. Las gaviotas cocineras han conquistado las lagunas de altura desde su primitivo origen costero, gracias a la disponibilidad de oferta alimentaria que le representa la ganadería ovina. La trucha cambia el PH del agua y eso reduce el alimento.\n\nActualmente la posible construcción de las represas Néstor Kirchner y Jorge Cepernic sobre el río Santa Cruz amenazan con modificar los lagos y glaciares y por ende los ambientes donde vive, por lo que se desconocen cuales serán los efectos sobre esta especie. La provincia de Santa Cruz declaró la especie como \"monumento natural provincial\" (por ley n.º 2582 sancionada el 8 de octubre de 2009)."
      },
      {
       "titulo": "Etimología",
       "texto": "El nombre específico: P. gallardoi, es dedicado en honor al apellido Gallardo (Ángel Gallardo y su nieto José María Gallardo, entonces Director del Museo Argentino de Ciencias Naturales \"Bernardino Rivadavia\"). El nombre vulgar tobiano es por el color del pelaje de algunos caballos en la Argentina, en los cuales se presenta el mismo patrón."
      }
-    ]
+    ],
+    "cambios": "Se quitaron 3 oraciones: lugares puntuales de nidos o colonias, o errores de hecho (ver datos/revision/textos_quitar.json)"
    },
    "faltantes": []
   },
@@ -8074,8 +8088,8 @@
     "licencia": "CC BY-SA 4.0",
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
     "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "La pardela gorgiblanca (Procellaria aequinoctialis), también llamada petrel de barba blanca, fardela negra grande y petrel de mentón blanco, es una especie de ave procelariforme de la familia Procellariidae que vive en los océanos del hemisferio sur, y cría en las costas de Australia, Argentina y Sudáfrica.",
+    "modificado": true,
+    "resumen": "",
     "secciones": [
      {
       "titulo": "Taxonomía",
@@ -8095,13 +8109,14 @@
      },
      {
       "titulo": "Hábitat y zona de distribución",
-      "texto": "La fardela negra grande utiliza varias islas durante la temporada de reproducción. Dos millones de parejas se reproducen en las islas Georgias del Sur, entre 175 000 y 226 000 en las islas Kerguelen y cien mil en la isla Disappointment, las islas Crozet, islas del Príncipe Eduardo, islas Campbell, islas Auckland, islas Antípodas y las Islas Malvinas. Durante la temporada no reproductiva, estas aves vuelan desde el hielo antártico hacia las zonas subtropicales."
+      "texto": "La fardela negra grande utiliza varias islas durante la temporada de reproducción. Durante la temporada no reproductiva, estas aves vuelan desde el hielo antártico hacia las zonas subtropicales."
      },
      {
       "titulo": "Conservación",
-      "texto": "Un estudio de 2004 determinó que la población de ejemplares adultos de esta especie era de alrededor de siete millones, distribuidas a lo largo de 44 800 000 km². Su alta tasa de mortalidad de pichones y la cantidad de ejemplares pescados por error ha causado que el IUCN la clasificara como vulnerable. En la Isla Pájaro, la población ha decaído en un 28% y el porcentaje se eleva a 86% en la bahía Prydz. Por su parte, en la isla Marion se ha detectado una reducción del 14,5% y en las islas Crozet, del 37%. La captura accesoria es uno de los principales factores de la disminución de la población. Casi todas las aves atrapadas durante la pesca de merluza en Namibia son petreles negros; en Sudáfrica, el 10% de la pesca accidental de aves pelágicas y 55% de la pesca demersal tiene como víctimas estas aves. Además, el petrel negro ha sufrido ataques de especies invasivas, tales como la rata parda y la rata negra.\n\nAl presente, varias de las islas son zonas protegidas. Se realizan estudios y control de poblaciones en las islas Georgias del Sur, las islas del Príncipe Eduardo, las islas Kerguelen y las islas Crozet. Por último, son parte de varios programas especializados dedicados a la protección de aves marinas."
+      "texto": "Un estudio de 2004 determinó que la población de ejemplares adultos de esta especie era de alrededor de siete millones, distribuidas a lo largo de 44 800 000 km². Su alta tasa de mortalidad de pichones y la cantidad de ejemplares pescados por error ha causado que el IUCN la clasificara como vulnerable. Por su parte, en la isla Marion se ha detectado una reducción del 14,5% y en las islas Crozet, del 37%. La captura accesoria es uno de los principales factores de la disminución de la población. Casi todas las aves atrapadas durante la pesca de merluza en Namibia son petreles negros; en Sudáfrica, el 10% de la pesca accidental de aves pelágicas y 55% de la pesca demersal tiene como víctimas estas aves. Además, el petrel negro ha sufrido ataques de especies invasivas, tales como la rata parda y la rata negra.\n\nAl presente, varias de las islas son zonas protegidas. Se realizan estudios y control de poblaciones en las islas Georgias del Sur, las islas del Príncipe Eduardo, las islas Kerguelen y las islas Crozet. Por último, son parte de varios programas especializados dedicados a la protección de aves marinas."
      }
-    ]
+    ],
+    "cambios": "Se quitaron 3 oraciones: lugares puntuales de nidos o colonias, o errores de hecho (ver datos/revision/textos_quitar.json)"
    },
    "faltantes": []
   },
@@ -8206,9 +8221,10 @@
     "licencia": "CC BY-SA 4.0",
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
     "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "La fardela de Henderson (Pterodroma atrata) es una especie de ave procelariforme de la familia de los proceláridos (Procellariidae).\n\nSe distribuye en las islas Pitcairn y posiblemente en la Polinesia Francesa, a pesar de la confusión sobre el taxón hay informes inciertos de esta especie en las islas Marquesas, Tuamotu, islas Australes y Gambier. Anteriormente existían colonias de cría en la isla Ducie, pero fueron eliminadas por ratas invasoras en 1922. En la actualidad se cree que anidan exclusivamente en la isla Henderson, que fue declarada Patrimonio de la Humanidad en 1988.\n\nLa Unión Internacional para la Conservación de la Naturaleza la clasifica como estrechamente relacionada con Pterodroma arminjoniana y Pterodroma heraldica. Su hábitat natural son los matorrales encontrados en esa isla. El hábitat de esta especie fue identificado como en peligro de extinción en 2007, y fue necesaria una actuación urgente para restaurarlo.\n\nMillones de parejas de esta ave utilizaron la isla para criar desde hace varios siglos. Brooke calculó alrededor de 16.000 parejas reproductoras en 1991-92. Las ratas del Pacífico (Rattus exulans) introducidas por comerciantes polinesios, casi han acabado con las colonias existentes, devorando 25.000 polluelos anuales. Para salvar a la especie de la extinción inminente, la Royal Society for the Protection of Birds, ha montado un último y desesperado proyecto de £ 1,5 millones, para conseguir un sacrificio masivo de roedores y exterminar la población de depredadores en la isla. Este intento de restablecer un hábitat libre de ratas se llevaría a cabo en agosto de 2011.",
-    "secciones": []
+    "modificado": true,
+    "resumen": "La fardela de Henderson (Pterodroma atrata) es una especie de ave procelariforme de la familia de los proceláridos (Procellariidae).\n\nSe distribuye en las islas Pitcairn y posiblemente en la Polinesia Francesa, a pesar de la confusión sobre el taxón hay informes inciertos de esta especie en las islas Marquesas, Tuamotu, islas Australes y Gambier.\n\nLa Unión Internacional para la Conservación de la Naturaleza la clasifica como estrechamente relacionada con Pterodroma arminjoniana y Pterodroma heraldica. Su hábitat natural son los matorrales encontrados en esa isla. El hábitat de esta especie fue identificado como en peligro de extinción en 2007, y fue necesaria una actuación urgente para restaurarlo.\n\nMillones de parejas de esta ave utilizaron la isla para criar desde hace varios siglos. Brooke calculó alrededor de 16.000 parejas reproductoras en 1991-92. Las ratas del Pacífico (Rattus exulans) introducidas por comerciantes polinesios, casi han acabado con las colonias existentes, devorando 25.000 polluelos anuales. Para salvar a la especie de la extinción inminente, la Royal Society for the Protection of Birds, ha montado un último y desesperado proyecto de £ 1,5 millones, para conseguir un sacrificio masivo de roedores y exterminar la población de depredadores en la isla. Este intento de restablecer un hábitat libre de ratas se llevaría a cabo en agosto de 2011.",
+    "secciones": [],
+    "cambios": "Se quitaron 2 oraciones: lugares puntuales de nidos o colonias, o errores de hecho (ver datos/revision/textos_quitar.json)"
    },
    "faltantes": []
   },
@@ -8224,14 +8240,15 @@
     "licencia": "CC BY-SA 4.0",
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
     "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "El petrel de Cook (Pterodroma cookii), también denominada fardela blanca de Cook, pardela patiazul, fardela blanca de Más a Tierra o fardela de Cook, es una especie de ave procelariforme de la familia de los proceláridos (Procellariidae).\n\nEs una especie altamente pelágica, excepto durante la anidación en las islas litorales, cordilleras, bosques o laderas escarpadas. El petrel de Cook sólo se reproduce en tres pequeñas islas de Nueva Zelanda: Little Barrier, Great Barrier y Codfish. Migra al océano Pacífico desde Nueva Zelanda fuera de la época de la cría, a veces puede llegar hasta la costa oeste de Estados Unidos y América del Sur. Se alimenta principalmente de peces, calamares y algunos crustáceos.",
+    "modificado": true,
+    "resumen": "Es una especie altamente pelágica, excepto durante la anidación en las islas litorales, cordilleras, bosques o laderas escarpadas. Migra al océano Pacífico desde Nueva Zelanda fuera de la época de la cría, a veces puede llegar hasta la costa oeste de Estados Unidos y América del Sur. Se alimenta principalmente de peces, calamares y algunos crustáceos.",
     "secciones": [
      {
       "titulo": "Descripción",
-      "texto": "Es un ave de 25 a 30 cm, con una envergadura de 65 a 66 cm. El pico es largo y de color negro con fosas nasales tubulares en ambos lados. Como todos los miembros de la orden Procellariiformes, está habilidad nasal con un excepcionalmente agudo sentido del olfato, es utilizada por las aves para localizar alimento y su sitio de anidación en la oscuridad.\n\nUtilizan madrigueras y grietas en la roca para anidar, prefiriendo los sitios densamente boscosos. Anteriormente era una especie numerosa, la estimación de la población actual es de 1.258.000 y en descenso. Se clasifica como vulnerable debido a que se reproduce sólo en tres pequeñas islas. Aunque la población de la isla Little Barrier se mantiene estable, las otras dos poblaciones están disminuyendo, debido a la introduccción de ratas y wekas que se alimentan de huevos y pichones. En Great Barrier Island se han introducido cerdos, perros, ratas y gatos que han atacado los nidos y madrigueras, disminuyendo la población allí."
+      "texto": "Es un ave de 25 a 30 cm, con una envergadura de 65 a 66 cm. El pico es largo y de color negro con fosas nasales tubulares en ambos lados. Como todos los miembros de la orden Procellariiformes, está habilidad nasal con un excepcionalmente agudo sentido del olfato, es utilizada por las aves para localizar alimento y su sitio de anidación en la oscuridad.\n\nUtilizan madrigueras y grietas en la roca para anidar, prefiriendo los sitios densamente boscosos. Anteriormente era una especie numerosa, la estimación de la población actual es de 1.258.000 y en descenso. Se clasifica como vulnerable debido a que se reproduce sólo en tres pequeñas islas."
      }
-    ]
+    ],
+    "cambios": "Se quitaron 4 oraciones: lugares puntuales de nidos o colonias, o errores de hecho (ver datos/revision/textos_quitar.json)"
    },
    "faltantes": []
   },
@@ -8270,9 +8287,10 @@
     "licencia": "CC BY-SA 4.0",
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
     "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "El petrel de Juan Fernández (Pterodroma externa), también denominado petrel de las Juan Fernández, fardela blanca de Juan Fernández, fardela de Juan Fernández o petrel cuello blanco, es una especie de ave procelariforme de la familia de los proceláridos (Procellariidae).\n\nSe reproduce sólo en la isla Alejandro Selkirk, una pequeña isla de Chile que forma parte del archipiélago Juan Fernández. Está amenazada por la depredación por parte de especies introducidas (gatos y ratas) y en menor medida por la pérdida de hábitat por los herbívoros introducidos (cabras). La Lista Roja de la UICN enumera esta especie como Vulnerable por su condición endémica y las amenazas de los depredadores introducidos.",
-    "secciones": []
+    "modificado": true,
+    "resumen": "El petrel de Juan Fernández (Pterodroma externa), también denominado petrel de las Juan Fernández, fardela blanca de Juan Fernández, fardela de Juan Fernández o petrel cuello blanco, es una especie de ave procelariforme de la familia de los proceláridos (Procellariidae).\n\nEstá amenazada por la depredación por parte de especies introducidas (gatos y ratas) y en menor medida por la pérdida de hábitat por los herbívoros introducidos (cabras). La Lista Roja de la UICN enumera esta especie como Vulnerable por su condición endémica y las amenazas de los depredadores introducidos.",
+    "secciones": [],
+    "cambios": "Se quitaron 1 oraciones: lugares puntuales de nidos o colonias, o errores de hecho (ver datos/revision/textos_quitar.json)"
    },
    "faltantes": []
   },
@@ -8341,18 +8359,19 @@
     "licencia": "CC BY-SA 4.0",
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
     "fecha": "2026-12-15",
-    "modificado": false,
+    "modificado": true,
     "resumen": "La fardela gris (Pterodroma leucoptera), también denominada petrel de Gould, es una especie de ave procelariforme de la familia de los proceláridos y del género Pterodroma. Se reproduce en islas del océano Pacífico sur.",
     "secciones": [
      {
       "titulo": "Taxonomía",
-      "texto": "Esta especie fue descrita originalmente por el naturalista y ornitólogo inglés John Gould en el año 1844, bajo el nombre científico de: Procellaria leucoptera. Su localidad tipo es: «Cabbage Tree Island, Port Stephens, Nueva Gales del Sur».\n\nForma parte del conjunto de especies relacionadas con las que se las ha agrupado en el subgénero denominado Cookilaria. Podría formar una superespecie con Pterodroma longirostris, Pterodroma pycrofti, y tal vez Pterodroma hypoleuca. A la subespecie Pterodroma leucoptera brevipes algunos autores la tratan como una buena especie: Pterodroma brevipes.\n\nSubespecies y distribución:\n\nEsta especie se subdivide en 3 subespecies:\n\nPterodroma leucoptera leucoptera (Gould, 1844) - Se reproduce en la isla Cabbage Tree, en la costa del estado de Nueva Gales del Sur, al sudeste de Australia.\n\nPterodroma leucoptera caledonica de Naurois, 1978 - Se reproduce en el archipiélago de Nueva Caledonia.\n\nPterodroma leucoptera brevipes (Peale, 1848) - Se reproduce en las islas Fiyi y en las islas Cook, posiblemente también en Vanuatu, Samoa, y en las islas Salomón. Para algunos autores sería una buena especie: Pterodroma brevipes."
+      "texto": "Esta especie fue descrita originalmente por el naturalista y ornitólogo inglés John Gould en el año 1844, bajo el nombre científico de: Procellaria leucoptera.\n\nForma parte del conjunto de especies relacionadas con las que se las ha agrupado en el subgénero denominado Cookilaria. Podría formar una superespecie con Pterodroma longirostris, Pterodroma pycrofti, y tal vez Pterodroma hypoleuca. A la subespecie Pterodroma leucoptera brevipes algunos autores la tratan como una buena especie: Pterodroma brevipes.\n\nSubespecies y distribución:\n\nEsta especie se subdivide en 3 subespecies:\n\nPterodroma leucoptera caledonica de Naurois, 1978 - Se reproduce en el archipiélago de Nueva Caledonia.\n\nPterodroma leucoptera brevipes (Peale, 1848) - Se reproduce en las islas Fiyi y en las islas Cook, posiblemente también en Vanuatu, Samoa, y en las islas Salomón. Para algunos autores sería una buena especie: Pterodroma brevipes."
      },
      {
       "titulo": "Conservación",
       "texto": "Pterodroma leucoptera está categorizada como «vulnerable» en la Lista Roja de especies amenazadas que crea y difunde la Unión Internacional para la Conservación de la Naturaleza (UICN).\n\nLa población mundial se ha estimado entre 3000 y 21 000 ejemplares, lo que más o menos resultan equivalentes a entre 2000 y 14 000 individuos en calidad de reproducirse."
      }
-    ]
+    ],
+    "cambios": "Se quitaron 2 oraciones: lugares puntuales de nidos o colonias, o errores de hecho (ver datos/revision/textos_quitar.json)"
    },
    "faltantes": []
   },
@@ -8368,12 +8387,12 @@
     "licencia": "CC BY-SA 4.0",
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
     "fecha": "2026-12-15",
-    "modificado": false,
+    "modificado": true,
     "resumen": "El petrel de Más Afuera (Pterodroma longirostris), también denominado fardela de Más Afuera, fardela de Masafuera, o petrel de Masafuera, es una especie de ave procelariforme de la familia de los proceláridos y del género Pterodroma. Se reproduce en islas del océano Pacífico sur.",
     "secciones": [
      {
       "titulo": "Distribución y hábitat",
-      "texto": "Se reproduce en la chilena isla Alejandro Selkirk, la más alejada de América del Sur continental de las que integran el archipiélago Juan Fernández. Fuera de la época reproductiva se extiende por gran parte del océano Pacífico, llegando incluso hasta Japón, donde fue descrita originalmente, y a California."
+      "texto": "Fuera de la época reproductiva se extiende por gran parte del océano Pacífico, llegando incluso hasta Japón, donde fue descrita originalmente, y a California."
      },
      {
       "titulo": "Taxonomía",
@@ -8383,7 +8402,8 @@
       "titulo": "Conservación",
       "texto": "Pterodroma longirostris está categorizada como «vulnerable» en la Lista Roja de especies amenazadas que crea y difunde la Unión Internacional para la Conservación de la Naturaleza (UICN). Las amenazas para esta especie provienen de la depredación por especies invasoras que los humanos han introducido en la isla donde se reproduce, persiguiendo ese objetivo, o de manera accidental.\n\nEn el año 1992 La población total de la especie fue estimada en 131 000 parejas, pero estimaciones en el siglo XXI sugirieron que puede ser menor, y estar decreciendo."
      }
-    ]
+    ],
+    "cambios": "Se quitaron 1 oraciones: lugares puntuales de nidos o colonias, o errores de hecho (ver datos/revision/textos_quitar.json)"
    },
    "faltantes": []
   },
@@ -8434,14 +8454,15 @@
     "licencia": "CC BY-SA 4.0",
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
     "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "El petrel de Kermadec (Pterodroma neglecta), conocido también como fardela negra de Juan Fernández, petrel de las Kermadec y fardela fariada, es un ave procellariiforme de la familia Procellariidae. Habita en varias islas del Pacífico subtropical, y ha establecido colonias de reproducción en las islas chilenas del archipiélago Juan Fernández, islas Desventuradas, isla Sala y Gómez e isla de Pascua, así como en otras islas del Pacífico, entre las que destacan las islas Kermadec y las Pitcairn.\n\nLa temporada de nidificación es variable, dependiendo probablemente de la localidad en que se haya establecido la colonia. Aun así, aparentemente hay colonias que se turnan la temporada en la misma localidad, como parece suceder en las islas Kermadec. Suele nidificar en riscos o lomas con algo de vegetación, pero siempre en alta mar.\n\nSu hábitat son los mares abiertos. Nidifican o son visitantes recurrentes en Australia, Chile (continental e insular), Polinesia Francesa, Islas Marshall, México, Micronesia, Nueva Zelanda, isla Norfolk e islas Pitcairn. Más allá de dicho ámbito, se han llegado a reportar especímenes errantes en Japón, Estados Unidos, Perú e Inglaterra.\n\nLa mayoría de individuos son de color oscuro, aunque hay algunos que poseen la frente blanca.",
+    "modificado": true,
+    "resumen": "El petrel de Kermadec (Pterodroma neglecta), conocido también como fardela negra de Juan Fernández, petrel de las Kermadec y fardela fariada, es un ave procellariiforme de la familia Procellariidae.\n\nLa temporada de nidificación es variable, dependiendo probablemente de la localidad en que se haya establecido la colonia. Aun así, aparentemente hay colonias que se turnan la temporada en la misma localidad, como parece suceder en las islas Kermadec. Suele nidificar en riscos o lomas con algo de vegetación, pero siempre en alta mar.\n\nSu hábitat son los mares abiertos. Nidifican o son visitantes recurrentes en Australia, Chile (continental e insular), Polinesia Francesa, Islas Marshall, México, Micronesia, Nueva Zelanda, isla Norfolk e islas Pitcairn. Más allá de dicho ámbito, se han llegado a reportar especímenes errantes en Japón, Estados Unidos, Perú e Inglaterra.\n\nLa mayoría de individuos son de color oscuro, aunque hay algunos que poseen la frente blanca.",
     "secciones": [
      {
       "titulo": "Subespecies",
-      "texto": "Existen dos subespecies de petrel de Kermadec, estas son:\n\nPterodroma neglecta neglecta (Schlegel, 1863), en el Pacífico Sur, distribuyéndose durante el año desde la isla Lord Howe al Oeste hasta isla de Pascua al Este.\n\nPterodroma neglecta juana (Mathews, 1936), en el Pacífico Norte, pero con su nidificación al sur, en las islas Desventuradas y el archipiélago Juan Fernández (el nombre subespecífico juana hace referencia a dicho archipiélago).\n\nAlgunos autores han planteado la posibilidad más subespecies de P. neglecta, particularmente debido al descubrimiento de nidificación en las costas de Mauricio, pero el estatus de la especie en el Océano Índico aún no es claro. Por otro lado, si bien han existido reportes de nidificación en las costas del océano atlántico (isla de la Trinidad, Brasil), aquellos son cuestionados puesto que no ha habido más evidencias relativas a la presencia de esta especie en el océano Atlántico en época reproductiva."
+      "texto": "Existen dos subespecies de petrel de Kermadec, estas son:\n\nPterodroma neglecta neglecta (Schlegel, 1863), en el Pacífico Sur, distribuyéndose durante el año desde la isla Lord Howe al Oeste hasta isla de Pascua al Este.\n\nAlgunos autores han planteado la posibilidad más subespecies de P. neglecta, particularmente debido al descubrimiento de nidificación en las costas de Mauricio, pero el estatus de la especie en el Océano Índico aún no es claro. Por otro lado, si bien han existido reportes de nidificación en las costas del océano atlántico (isla de la Trinidad, Brasil), aquellos son cuestionados puesto que no ha habido más evidencias relativas a la presencia de esta especie en el océano Atlántico en época reproductiva."
      }
-    ]
+    ],
+    "cambios": "Se quitaron 2 oraciones: lugares puntuales de nidos o colonias, o errores de hecho (ver datos/revision/textos_quitar.json)"
    },
    "faltantes": []
   },
@@ -8574,9 +8595,10 @@
     "licencia": "CC BY-SA 4.0",
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
     "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "La pardela patirrosa o fardela blanca (Ardenna creatopus) es una especie de ave procelariforme de la familia Procellariidae propia del Pacífico oriental. Esta ave marina anida únicamente en las islas Juan Fernández (isla Robinson Crusoe, y isla Santa Clara) y en la isla Mocha en Chile. Desde estas islas suele migrar hacia el norte para pasar el invierno (abril a noviembre) en las aguas al oeste de América del Norte y de Perú. No tiene subespecies reconocidas.",
-    "secciones": []
+    "modificado": true,
+    "resumen": "La pardela patirrosa o fardela blanca (Ardenna creatopus) es una especie de ave procelariforme de la familia Procellariidae propia del Pacífico oriental. Desde estas islas suele migrar hacia el norte para pasar el invierno (abril a noviembre) en las aguas al oeste de América del Norte y de Perú. No tiene subespecies reconocidas.",
+    "secciones": [],
+    "cambios": "Se quitaron 1 oraciones: lugares puntuales de nidos o colonias, o errores de hecho (ver datos/revision/textos_quitar.json)"
    },
    "faltantes": [
     "wikipedia: el artículo usa otro nombre científico (Ardenna creatopus); Wikipedia redirige «Puffinus creatopus» ahí. Revisar que sea la misma especie"
@@ -9300,12 +9322,12 @@
     "licencia": "CC BY-SA 4.0",
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
     "fecha": "2026-12-15",
-    "modificado": false,
+    "modificado": true,
     "resumen": "La polluela overa (Laterallus spiloptera), también denominada burrito negruzco (en Argentina y Chile), burrito plomizo (en Uruguay) o polluela de alas moteadas, es una especie de ave gruiforme de la familia Rallidae perteneciente al género Laterallus, anteriormente incluida en el género Porzana. Es nativa del centro sur de América del Sur.",
     "secciones": [
      {
       "titulo": "Diostribución y hábitat",
-      "texto": "Se encuentra desde el extremo sur de Brasil, Uruguay, Argentina y hasta el centro de Chile. Ahora se sabe que su distribución es considerablemente más amplia de lo que se pensaba, tras la aclaración de las diferencias vocales con la polluela negruzca Laterallus jamaicensis. Habita en marismas salinas en zonas densas e inundadas de juncos o pastos, lo que resulta en un patrón de distribución irregular a lo largo de su extensa área de distribución. En Brasil, se conoce su presencia en marismas costeras de los estados de Río Grande del Sur y Santa Catarina. En Argentina, se han registrado ejemplares en las provincias de Córdoba, Santa Fe, Entre Ríos, Buenos Aires, La Pampa, Río Negro, Neuquén, Mendoza, San Juan, La Rioja y San Luis. Los registros de Chubut y Corrientes-Chaco parecen involucrar individuos errantes. Los registros recientes en Uruguay provienen de áreas costeras de Laguna de Rocha en el Departamento de Rocha, y en los Departamentos de Maldonado, Montevideo, Canelones y San José con registros históricos de Colonia. Varios registros se refieren a individuos desorientados encontrados en áreas urbanas por la noche. La especie fue detectada por primera vez en Chile tan recientemente como en 2019, pero una revisión posterior de audio e imágenes reveló registros que datan de 2014. Se han registrado avistamientos de esta especie cerca de Concepción, en la Región del Biobío, en la Laguna del Inca, Valparaíso (a 2800 m de altitud y posiblemente como ave migratoria), en Los Ríos y Los Lagos).\n\nEl patrón de registros hasta el momento sugiere que las aves podrían no estar presentes todo el año en el límite sur de su área de distribución, y que parte de la población podría realizar desplazamientos regulares para reproducirse al sur del núcleo de su distribución. Sin duda, se han registrado individuos durante todo el año en el centro y este de su área de distribución, incluyendo los alrededores de Concepción en Chile, así como en Argentina y Brasil. La presencia de individuos en hábitats inadecuados podría estar relacionada con la dispersión o los vuelos de reubicación tras perturbaciones en el hábitat."
+      "texto": "Se encuentra desde el extremo sur de Brasil, Uruguay, Argentina y hasta el centro de Chile. Ahora se sabe que su distribución es considerablemente más amplia de lo que se pensaba, tras la aclaración de las diferencias vocales con la polluela negruzca Laterallus jamaicensis. Habita en marismas salinas en zonas densas e inundadas de juncos o pastos, lo que resulta en un patrón de distribución irregular a lo largo de su extensa área de distribución. En Brasil, se conoce su presencia en marismas costeras de los estados de Río Grande del Sur y Santa Catarina. En Argentina, se han registrado ejemplares en las provincias de Córdoba, Santa Fe, Entre Ríos, Buenos Aires, La Pampa, Río Negro, Neuquén, Mendoza, San Juan, La Rioja y San Luis. Los registros de Chubut y Corrientes-Chaco parecen involucrar individuos errantes. Los registros recientes en Uruguay provienen de áreas costeras de Laguna de Rocha en el Departamento de Rocha, y en los Departamentos de Maldonado, Montevideo, Canelones y San José con registros históricos de Colonia. Varios registros se refieren a individuos desorientados encontrados en áreas urbanas por la noche. La especie fue detectada por primera vez en Chile tan recientemente como en 2019, pero una revisión posterior de audio e imágenes reveló registros que datan de 2014.\n\nEl patrón de registros hasta el momento sugiere que las aves podrían no estar presentes todo el año en el límite sur de su área de distribución, y que parte de la población podría realizar desplazamientos regulares para reproducirse al sur del núcleo de su distribución. Sin duda, se han registrado individuos durante todo el año en el centro y este de su área de distribución, incluyendo los alrededores de Concepción en Chile, así como en Argentina y Brasil. La presencia de individuos en hábitats inadecuados podría estar relacionada con la dispersión o los vuelos de reubicación tras perturbaciones en el hábitat."
      },
      {
       "titulo": "Descripción",
@@ -9319,7 +9341,8 @@
       "titulo": "Sistemática",
       "texto": "Descripción original:\n\nLa especie L. spiloptera fue descrita por primera vez por el ornitólogo británico Henry Durnford en 1877 bajo el nombre científico Porzana spiloptera; su localidad tipo es: «Belgrano, Buenos Aires, Argentina».\n\nEtimología:\n\nEl nombre genérico masculino «Laterallus» es una combinación del epíteto lateralis (de la especie Crex lateralis, actual subespecie Laterallus melanophaius lateralis) que en latín significa ‘de lado, com os lados’ con el género Rallus que designava a los rálidos en general; y el nombre de la especie «spiloptera» se compone de las palabras del griego «spilos» que significa ‘mancha, pinta’ y «pteros» que significa ‘de alas’. A veces se ha utilizado el epíteto spilopterus, pero spiloptera es invariable.\n\nTaxonomía:\n\nLa presente especie fue tradicionalmente incluida en el género Porzana hasta que los análisis genético moleculares Stervander et al. (2019) y de Depino et al. (2023) demostraron que hace parte del «clado Laterallus jamaicensis» de polluelas negras y, como consecuencia, transferida para el género Laterallus.\n\nEs monotípica."
      }
-    ]
+    ],
+    "cambios": "Se quitaron 1 oraciones: lugares puntuales de nidos o colonias, o errores de hecho (ver datos/revision/textos_quitar.json)"
    },
    "faltantes": []
   },
@@ -9335,7 +9358,7 @@
     "licencia": "CC BY-SA 4.0",
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
     "fecha": "2026-12-15",
-    "modificado": false,
+    "modificado": true,
     "resumen": "El pidén austral o gallineta chica (Rallus antarcticus, King 1828), también denominado rascón pidén o pidencito es una especie de ave gruiforme de la familia Rallidae que vive en Chile y Argentina. Posee una altura aproximada a los 20 centímetros, es de carácter tímido y de difícil observación, tiene un pico alargado y patas de color rojo brillante. Su canto o voz es un qui-di qui-di qui-di…, sonoro y casi metálico, con un intervalo cercano a los 0.5 segundos por cada dos notas. Al sentirse amenazado emite un sonido áspero CHUÍ seguido de un Fwu-fjú-fjú gutural",
     "secciones": [
      {
@@ -9359,10 +9382,6 @@
       "texto": "Sus hábitats naturales son los pantanos, lagos y marismas de agua dulce."
      },
      {
-      "titulo": "Redescubrimiento en Argentina",
-      "texto": "Esta especie fue redescubierta en tiempos modernos recién en el año 1998, en la localidad de la Estancia La Angostura, Río Chico, Provincia de Santa Cruz, Argentina."
-     },
-     {
       "titulo": "Descripción del polluelo",
       "texto": "Tanto su cabeza, cuello, manto, dorso y vientre, cubiertos de plumón negro con plumas grises o blancas barradas de pardo en la región sub-caudal. El pico es negro con una mancha blanca en la base del culmen, la que abarcaba ambos orificios nasales. Las patas de color cuerno con su cara anterior negra. El largo del pico es de 14 mm, el tarso de 20,2 mm, el dedo medio de 23 mm y el peso es 11,5 gramos. De barrado grisáceo y la mancha blanca en la base del culmen del polluelo del pidén austral, estos datos pueden ser utilizados como elementos diagnósticos para distinguirlo de los polluelos del pidén común, el único otro rállido presente de manera regular en el sur de Chile y Argentina. Pico pardo negruzco con base blanco crema, las patas pardas negruzcas con un leve tinte azulado y el iris pardo muy oscuro."
      },
@@ -9378,7 +9397,8 @@
       "titulo": "Estado de conservación",
       "texto": "Según la lista roja de la UICN, el pidén austral es Vulnerable (VU). Su tendencia poblacional es a la disminución."
      }
-    ]
+    ],
+    "cambios": "Se quitaron 1 oraciones: lugares puntuales de nidos o colonias, o errores de hecho (ver datos/revision/textos_quitar.json)"
    },
    "faltantes": []
   },
@@ -10843,7 +10863,7 @@
     "licencia": "CC BY-SA 4.0",
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
     "fecha": "2026-12-15",
-    "modificado": false,
+    "modificado": true,
     "resumen": "El pingüino emperador (Aptenodytes forsteri) es una especie de ave esfenisciforme de la familia Spheniscidae. Esta especie, endémica de la Antártida, es la de mayor tamaño y peso de todos los pingüinos. El macho y la hembra son similares en plumaje y tamaño; pueden superar los 120 cm de altura y pesan entre 20 y 45 kg. La espalda, las alas y la cabeza son de color negro; la parte anterior es blanca desde las patas hasta el vientre, con el pecho de un tono amarillo pálido y dos auriculares a la altura de los oídos de un llamativo amarillo brillante. Como todos los pingüinos, no puede volar, pero tiene unas alas rígidas y planas, y un cuerpo hidrodinámico particularmente adaptado al hábitat marino.\n\nSu dieta está compuesta principalmente de peces, pero también puede incluir crustáceos como el kril y cefalópodos como el calamar. Mientras caza puede permanecer sumergido hasta dieciocho minutos, buceando a una profundidad de más de quinientos metros. Ha desarrollado diversas adaptaciones para facilitar esta tarea, como una hemoglobina con una estructura que le permite trabajar eficazmente con un bajo nivel de oxígeno, unos huesos sólidos para reducir el barotraumatismo y la capacidad de retardar su metabolismo y pausar las funciones de órganos no esenciales.\n\nEl pingüino emperador es conocido principalmente por el singular ciclo reproductivo de los adultos, que repiten cada año un largo viaje para aparearse y para alimentar a sus crías. Es la única especie de pingüino que se reproduce durante el crudo invierno antártico, realizando caminatas de entre cincuenta y ciento veinte kilómetros sobre el hielo hasta las colonias de cría, que pueden incluir miles de individuos. La hembra pone un único huevo que es incubado inicialmente por el macho, mientras que ella regresa al mar para alimentarse; posteriormente los padres se turnan para alimentarse en el mar y el cuidado de sus polluelos en la colonia. Su esperanza de vida suele ser de unos veinte años en su hábitat natural, aunque hay datos que indican que algunos ejemplares pueden vivir hasta los cincuenta años de edad.",
     "secciones": [
      {
@@ -10860,13 +10880,14 @@
      },
      {
       "titulo": "Distribución y hábitat",
-      "texto": "El pingüino emperador tiene una distribución circumpolar en la Antártida, casi exclusivamente entre los paralelos 66° y 77° de latitud sur. Casi siempre se reproduce sobre hielo estable cerca de la costa y hasta 18 km hacia el interior. Las colonias de cría se encuentran normalmente en las zonas donde los acantilados de hielo y los icebergs los abrigan del viento. Su población total se estimó en los años 1990 en alrededor de 400 000-450 000 individuos, que se distribuyen entre no menos de cuarenta colonias independientes. Aproximadamente 80 000 parejas se reproducen en el área del mar de Ross. Las principales colonias de cría están localizadas en cabo Washington (20 000-25 000 parejas), isla Coulman en Tierra Victoria (aproximadamente 22 000 parejas), bahía de Halley, Tierra de Coats (14 300-31 400 parejas) y la bahía Atka en la Tierra de la Reina Maud (16 000 parejas). Existen dos colonias terrestres registradas: una en un cordón litoral en la isla Dion en la península Antártica, y otra en un cabo en el glaciar Taylor en el Territorio Antártico Australiano. Se han registrado algunos divagantes en la isla Heard, en Georgia del Sur y en Nueva Zelanda. El 8 de noviembre de 2024, en la playa de la pequeña localidad de Denmark, en Australia Occidental, había llegado un pingüino emperador macho, a unos 3300 km de donde cabría esperar encontrarlo, en la Antártida.\n\nEstado de conservación:\n\nClasificado como especie bajo preocupación menor en la Lista Roja de la UICN desde el año 2004, en 2012 esta organización cambió su situación a especie casi amenazada al estimarse una decadencia demográfica moderadamente rápida en las tres próximas generaciones de estas aves por efecto del calentamiento global, aunque hace notar que existen numerosas incertidumbres sobre estos cambios y sus efectos en la especie.\n\nEn el año 2007 el Servicio de Pesca y Vida Silvestre de los Estados Unidos propuso la inclusión del emperador, junto con otras nueve especies de pingüino, bajo la protección de la Ley de Especies en Peligro de los Estados Unidos (US Endangered Species Act), debido al decline en la disponibilidad de comida motivado fundamentalmente por los efectos del cambio climático y la pesca industrial de las poblaciones de peces y crustáceos, así como las enfermedades y la destrucción de su hábitat. Sin embargo en diciembre de 2008 el Servicio finalmente solo propuso la protección de siete especies, entre las que no se encontraba el pingüino emperador.\n\nOtra de las preocupaciones respecto a la conservación de esta especie es el posible impacto sobre sus poblaciones del ecoturismo. Un estudio ha demostrado que un alto porcentaje de polluelos del pingüino emperador se veían perturbados y experimentaban alteraciones ante la aproximación de un helicóptero a 1000 m de distancia.\n\nSe ha observado un descenso en la población de estos pingüinos del 50 % en la región de Tierra Adelia, Antártida, debido a un incremento en la mortalidad adulta, sobre todo de machos, durante un anormalmente largo período cálido a finales de los años 1970 que provocó una reducción de la cobertura de hielo. Por otra parte, el porcentaje de huevos incubados con éxito disminuyó cuando la cobertura de hielo aumenta, por lo que se considera que esta especie es muy sensible a los cambios climáticos. Aunque en ocasiones se argumenta que una reducción de la extensión del hielo marino podría beneficiarles dado que se reduciría la distancia que los adultos tendrían que recorrer para alimentarse durante la época de reproducción, la Unión Internacional para la Conservación de la Naturaleza (UICN) ha alertado que, por el contrario, existen numerosos e importantes efectos negativos que deben ser tomados en consideración, y que los cambios en el hielo marino estacional son potencialmente una importante amenaza para la cría de los pingüinos emperador.\n\nUn estudio de la Institución Oceanográfica de Woods Hole presentado en enero de 2009 indica que el emperador podría ser llevado al borde de extinción hacia el año 2100 debido al cambio climático global. Aplicando modelos matemáticos para predecir como la disminución de la capa de hielo marino provocada por el calentamiento del clima afectaría a una gran colonia de estos pingüinos en Tierra Adelia, pronosticaron una decadencia del 87 % en la población de la colonia hacia el final del siglo, que pasaría de las 3000 parejas reproductoras actualmente en la colonia, a 400 parejas, con algunos modelos que incluso elevaban este porcentaje hasta el 95 %; esta decadencia puede ser reflejada en la población total de la especie, estimada en aproximadamente 200 000 parejas reproductoras.\n\nA través de unas imágenes tomadas por satélite en 2009, donde se apreciaron áreas del hielo manchado por excrementos lo bastante grandes como para ser visibles desde el espacio, científicos de la British Antarctic Survey pudieron descubrir diez colonias de pingüinos emperador antes desconocidas en Antártida. La utilización combinada de los recuentos y de la utilización de satélites podría ayudar a realizar un mejor seguimiento de los cambios futuros en la población de la especie."
+      "texto": "El pingüino emperador tiene una distribución circumpolar en la Antártida, casi exclusivamente entre los paralelos 66° y 77° de latitud sur. Casi siempre se reproduce sobre hielo estable cerca de la costa y hasta 18 km hacia el interior. Las colonias de cría se encuentran normalmente en las zonas donde los acantilados de hielo y los icebergs los abrigan del viento. Su población total se estimó en los años 1990 en alrededor de 400 000-450 000 individuos, que se distribuyen entre no menos de cuarenta colonias independientes. Aproximadamente 80 000 parejas se reproducen en el área del mar de Ross. Se han registrado algunos divagantes en la isla Heard, en Georgia del Sur y en Nueva Zelanda. El 8 de noviembre de 2024, en la playa de la pequeña localidad de Denmark, en Australia Occidental, había llegado un pingüino emperador macho, a unos 3300 km de donde cabría esperar encontrarlo, en la Antártida.\n\nEstado de conservación:\n\nClasificado como especie bajo preocupación menor en la Lista Roja de la UICN desde el año 2004, en 2012 esta organización cambió su situación a especie casi amenazada al estimarse una decadencia demográfica moderadamente rápida en las tres próximas generaciones de estas aves por efecto del calentamiento global, aunque hace notar que existen numerosas incertidumbres sobre estos cambios y sus efectos en la especie.\n\nEn el año 2007 el Servicio de Pesca y Vida Silvestre de los Estados Unidos propuso la inclusión del emperador, junto con otras nueve especies de pingüino, bajo la protección de la Ley de Especies en Peligro de los Estados Unidos (US Endangered Species Act), debido al decline en la disponibilidad de comida motivado fundamentalmente por los efectos del cambio climático y la pesca industrial de las poblaciones de peces y crustáceos, así como las enfermedades y la destrucción de su hábitat. Sin embargo en diciembre de 2008 el Servicio finalmente solo propuso la protección de siete especies, entre las que no se encontraba el pingüino emperador.\n\nOtra de las preocupaciones respecto a la conservación de esta especie es el posible impacto sobre sus poblaciones del ecoturismo. Un estudio ha demostrado que un alto porcentaje de polluelos del pingüino emperador se veían perturbados y experimentaban alteraciones ante la aproximación de un helicóptero a 1000 m de distancia.\n\nSe ha observado un descenso en la población de estos pingüinos del 50 % en la región de Tierra Adelia, Antártida, debido a un incremento en la mortalidad adulta, sobre todo de machos, durante un anormalmente largo período cálido a finales de los años 1970 que provocó una reducción de la cobertura de hielo. Por otra parte, el porcentaje de huevos incubados con éxito disminuyó cuando la cobertura de hielo aumenta, por lo que se considera que esta especie es muy sensible a los cambios climáticos. Aunque en ocasiones se argumenta que una reducción de la extensión del hielo marino podría beneficiarles dado que se reduciría la distancia que los adultos tendrían que recorrer para alimentarse durante la época de reproducción, la Unión Internacional para la Conservación de la Naturaleza (UICN) ha alertado que, por el contrario, existen numerosos e importantes efectos negativos que deben ser tomados en consideración, y que los cambios en el hielo marino estacional son potencialmente una importante amenaza para la cría de los pingüinos emperador.\n\nUn estudio de la Institución Oceanográfica de Woods Hole presentado en enero de 2009 indica que el emperador podría ser llevado al borde de extinción hacia el año 2100 debido al cambio climático global.\n\nA través de unas imágenes tomadas por satélite en 2009, donde se apreciaron áreas del hielo manchado por excrementos lo bastante grandes como para ser visibles desde el espacio, científicos de la British Antarctic Survey pudieron descubrir diez colonias de pingüinos emperador antes desconocidas en Antártida. La utilización combinada de los recuentos y de la utilización de satélites podría ayudar a realizar un mejor seguimiento de los cambios futuros en la población de la especie."
      },
      {
       "titulo": "Relación con los humanos",
       "texto": "El pingüino emperador es un ejemplo de las llamadas especies estandarte (flagship species) o totémicas, especies que se eligen para representar una causa ambiental, como un ecosistema que necesita conservación, y que son escogidas por su vulnerabilidad, atractivo o peculiaridad con el fin de generar apoyo y reconocimiento del público en general y así, con el apoyo a estas especies, conseguir la conservación de un ecosistema completo y de todos los animales que viven en él.\n\nEsta especie se mantiene en cautividad en pocos lugares del mundo. El emperador se ha conseguido reproducir con éxito fuera de la Antártida en el SeaWorld San Diego (California), donde más de veinte individuos han incubado desde 1980. En el año 1999 se contabilizaron cincuenta y cinco ejemplares en cautividad en zoos y acuarios estadounidenses.\n\nEn la cultura:\n\nEl singular ciclo vital de esta especie en un ambiente extremo ha sido descrito a menudo en medios visuales y escritos. El explorador antártico Apsley Cherry-Garrard dijo en su libro de memorias El peor viaje del mundo: «En términos generales, no creo que haya nadie en la Tierra que lo pase peor que un pingüino emperador».\n\nCon una amplia distribución en los cines en 2005, el documental francés La Marche de l'empereur, ganador de un Óscar al mejor largometraje documental, cuenta la historia del ciclo reproductivo de estos pingüinos. En la película de animación en 3D Happy Feet (2006), los emperadores son los personajes principales, y trata sobre uno en particular que ama el baile; aunque es una obra de cine familiar orientada al público infantil y en tono de comedia, también representa su ciclo de vida y promueve un serio mensaje ambiental subyacente sobre las amenazas del calentamiento global y sobre la reducción de fuentes de alimento debida a la sobrepesca. En otra película de animación en 3D, Surf's Up (2007), uno de sus protagonistas, «Big Z», es un pingüino emperador. También han sido llevados a la pequeña pantalla dos veces por la BBC, presentados por David Attenborough, primero en el quinto episodio de la serie de 1993 Life in the Freezer, y posteriormente en el documental de 2006 Planeta Tierra.\n\nMás de cuarenta países han representado en alguna ocasión a estas aves en sus sellos postales. El grupo de rock canadiense The Tragically Hip incluyó el tema «Emperor Penguin» en su álbum de 1998 Phantom Power."
      }
-    ]
+    ],
+    "cambios": "Se quitaron 3 oraciones: lugares puntuales de nidos o colonias, o errores de hecho (ver datos/revision/textos_quitar.json)"
    },
    "faltantes": []
   },
@@ -10882,9 +10903,10 @@
     "licencia": "CC BY-SA 4.0",
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
     "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "El pingüino rey (Aptenodytes patagonicus) es una especie de ave de la familia de los pingüinos (Spheniscidae). Es el segundo pingüino más grande dentro de las 18 especies de pingüinos que existen en el mundo después del pingüino emperador (Aptenodytes forsteri). Es una ave que migra por su alimento desde islas subantárticas hasta aguas circumpolares antárticas.\n\nSe distribuye por las regiones circumpolares en el continente antártico, donde están las zonas de los vientos del oeste. Anida en la Bahía Inútil en la Isla Grande de Tierra del Fuego, en Chile y en las islas cercanas a América del Sur (como las Malvinas y las Georgias del Sur), África (Islas del Príncipe Eduardo e islas Crozet) y Oceanía (islas Kerguelen e isla Macquarie).\n\nLa parte superior de su pecho, a la altura de la garganta, es de color naranja amarillento, bordeado por una línea negra, con la espalda tapizada de color gris, que baja hasta llegar a la cola. Su vientre es blanquecino, y su cabeza negra y armada de un pico largo, puntiagudo y parcialmente anaranjado. Sus patas están adaptadas para nadar en el agua.\n\nLas crías están cubiertas por un plumón castaño muy suave, que tiene la apariencia de pelo. Viven hasta veinte años en estado natural. Se alimentan de kril, peces pequeños, etc.\n\nPresenta dos subespecies:\n\nAptenodytes patagonicus patagonicus\n\nAptenodytes patagonicus halli\n\nEn la comuna chilena de Porvenir, en la Región de Magallanes y de la Antártica Chilena, se encuentra la Reserva Natural Pingüino Rey, la única de Sudamérica que mantiene una colonia de esta especie con acceso al público general.",
-    "secciones": []
+    "modificado": true,
+    "resumen": "El pingüino rey (Aptenodytes patagonicus) es una especie de ave de la familia de los pingüinos (Spheniscidae). Es el segundo pingüino más grande dentro de las 18 especies de pingüinos que existen en el mundo después del pingüino emperador (Aptenodytes forsteri). Es una ave que migra por su alimento desde islas subantárticas hasta aguas circumpolares antárticas.\n\nLa parte superior de su pecho, a la altura de la garganta, es de color naranja amarillento, bordeado por una línea negra, con la espalda tapizada de color gris, que baja hasta llegar a la cola. Su vientre es blanquecino, y su cabeza negra y armada de un pico largo, puntiagudo y parcialmente anaranjado. Sus patas están adaptadas para nadar en el agua.\n\nLas crías están cubiertas por un plumón castaño muy suave, que tiene la apariencia de pelo. Viven hasta veinte años en estado natural. Se alimentan de kril, peces pequeños, etc.\n\nPresenta dos subespecies:\n\nAptenodytes patagonicus patagonicus\n\nAptenodytes patagonicus halli",
+    "secciones": [],
+    "cambios": "Se quitaron 3 oraciones: lugares puntuales de nidos o colonias, o errores de hecho (ver datos/revision/textos_quitar.json)"
    },
    "faltantes": []
   },
@@ -10900,12 +10922,12 @@
     "licencia": "CC BY-SA 4.0",
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
     "fecha": "2026-12-15",
-    "modificado": false,
+    "modificado": true,
     "resumen": "El pingüino penacho amarillo (Eudyptes chrysocome) es una especie de pingüino estrechamente relacionada con el pingüino macaroni.",
     "secciones": [
      {
       "titulo": "Descripción y conservación",
-      "texto": "Este es el más pequeño de los pingüinos crestados. Su color es negro y blanco; alcanza una longitud de 55 cm y tiene un peso medio de 3.35 kg. Tiene la parte superior oscura coronada por cejas de plumas de color amarillo brillante que se proyectan hacia atrás sobre los ojos rojos.\n\nCrían en colonias, desde el nivel del mar hasta las cumbre de los cerros y, algunas veces, tierra adentro. Se alimentan de kril, calamar, pulpo, pescado, moluscos, plancton, sepia y crustáceos.\n\nEl pingüino de penacho amarillo austral tiene una población global de alrededor de 3.5 millones de parejas.\n\nLa subespecie Eudyptes chrysocome chrysocome cría en el sur de Chile, en las islas Malvinas, en la isla de los Estados y otras islas del sur de Argentina (Parque interjurisdiccional marino Isla Pingüino)\n\nLa subespecie Eudyptes chrysocome filholi cría en las islas del Príncipe Eduardo, las islas Crozet, las islas Kerguelen, la isla Heard, la isla Macquarie, la islas Campbell, Nueva Zelanda y las islas Antípodas."
+      "texto": "Este es el más pequeño de los pingüinos crestados. Su color es negro y blanco; alcanza una longitud de 55 cm y tiene un peso medio de 3.35 kg. Tiene la parte superior oscura coronada por cejas de plumas de color amarillo brillante que se proyectan hacia atrás sobre los ojos rojos.\n\nCrían en colonias, desde el nivel del mar hasta las cumbre de los cerros y, algunas veces, tierra adentro. Se alimentan de kril, calamar, pulpo, pescado, moluscos, plancton, sepia y crustáceos.\n\nEl pingüino de penacho amarillo austral tiene una población global de alrededor de 3.5 millones de parejas.\n\nLa subespecie Eudyptes chrysocome filholi cría en las islas del Príncipe Eduardo, las islas Crozet, las islas Kerguelen, la isla Heard, la isla Macquarie, la islas Campbell, Nueva Zelanda y las islas Antípodas."
      },
      {
       "titulo": "Estado",
@@ -10915,7 +10937,8 @@
       "titulo": "Denominación",
       "texto": "Como su nombre indica, el pingüino de penacho amarillo austral se distingue por tener una ceja color amarillo brillante que se extiende hacia atrás. Anteriormente el nombre científico del pingüino de penacho amarillo era Eudyptes crestatus."
      }
-    ]
+    ],
+    "cambios": "Se quitaron 1 oraciones: lugares puntuales de nidos o colonias, o errores de hecho (ver datos/revision/textos_quitar.json)"
    },
    "faltantes": []
   },
@@ -10962,8 +10985,8 @@
     "licencia": "CC BY-SA 4.0",
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
     "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "El pingüino de Snares (Eudyptes robustus) es una especie de ave sphenisciforme de la familia Spheniscidae nativa de Nueva Zelanda y la Antártida. La especie cría en las islas Snares, un grupo de islas al sur de las costas de la isla Sur. Es un pequeño pingüino con penachos amarillos, con una talla de entre 50–70 cm y un peso de 2,5–4 kg. Sus partes superiores son de color negro azulado y las inferiores blancas. Tiene unas marcadas listas superciliares amarillas que se prolongan en penachos a modo de plumeros. Tiene una zona de piel desnuda de color rosa en la base de su pico pardo rojizo.\n\nEste pingüino anida en colonias que van de pequeñas (10 nidos) a grandes (1200 nidos) situadas bajo la cubierta del bosque o en lugares abiertos. Las principales colonias se localizan en la isla Noreste, otras colonias se encuentran en la isla Broughton además de en los rocosos islotes de Western Chain. El pingüino de las Snares se alimenta principalmente de kril, complementando su dieta con pequeños peces y calamares. La especie se cataloga actualmente como vulnerable por la UICN debido a que su área de reproducción se limita a un reducido grupo de islas. La población actual se estima en unas 25.000 parejas reproductoras.",
+    "modificado": true,
+    "resumen": "El pingüino de Snares (Eudyptes robustus) es una especie de ave sphenisciforme de la familia Spheniscidae nativa de Nueva Zelanda y la Antártida. La especie cría en las islas Snares, un grupo de islas al sur de las costas de la isla Sur. Es un pequeño pingüino con penachos amarillos, con una talla de entre 50–70 cm y un peso de 2,5–4 kg. Sus partes superiores son de color negro azulado y las inferiores blancas. Tiene unas marcadas listas superciliares amarillas que se prolongan en penachos a modo de plumeros. Tiene una zona de piel desnuda de color rosa en la base de su pico pardo rojizo.\n\nEste pingüino anida en colonias que van de pequeñas (10 nidos) a grandes (1200 nidos) situadas bajo la cubierta del bosque o en lugares abiertos. El pingüino de las Snares se alimenta principalmente de kril, complementando su dieta con pequeños peces y calamares. La especie se cataloga actualmente como vulnerable por la UICN debido a que su área de reproducción se limita a un reducido grupo de islas. La población actual se estima en unas 25.000 parejas reproductoras.",
     "secciones": [
      {
       "titulo": "Taxonomía",
@@ -10985,7 +11008,8 @@
       "titulo": "Conservación",
       "texto": "Aunque los pingüinos de las Snares actualmente no están amenazados, están clasificados como especie vulnerable. Si surgiera una amenaza podría rápidamente esquilmar su población ya que sus lugares de cría se restringen a un pequeño grupo de islas. Entre las posibles amenazas se incluyen la introducción de nuevos depredadores, la sobrepesca alrededor de las islas que mermaran sus fuentes alimenticias, el calentamiento global que podría hacer que sus presas se trasladaran y la polución. El gobierno de Nueva Zelanda tiene puesta en marcha acciones para proteger sus hábitats de las islas Snares y sus zonas marinas de alimentación."
      }
-    ]
+    ],
+    "cambios": "Se quitaron 1 oraciones: lugares puntuales de nidos o colonias, o errores de hecho (ver datos/revision/textos_quitar.json)"
    },
    "faltantes": []
   },
@@ -11032,14 +11056,15 @@
     "licencia": "CC BY-SA 4.0",
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
     "fecha": "2026-12-15",
-    "modificado": false,
-    "resumen": "El pingüino de Adelia (Pygoscelis adeliae) es, junto con el pingüino emperador, una de las dos únicas especies de pingüinos que viven en el continente antártico, propiamente. Esta especie es común a lo largo de toda la costa antártica e islas cercanas. En 1830, el explorador francés Dumont D'Urville lo bautizó en honor a su esposa, Adélie. La isla de Ross alberga una colonia de aproximadamente medio millón de pingüinos de Adelia.\n\nLos pingüinos de Adelia se alimentan de pequeñas criaturas acuáticas, como el krill, pero también comen pescado y calamar. Se sabe que cuando bucean pueden alcanzar hasta 175 m de profundidad cuando buscan comida, aunque casi siempre cazan en aguas menos profundas.\n\nComo otros pingüinos, los Adelia son buenos y eficaces nadadores. Pueden llegar a hacer viajes redondos de aproximadamente 300 km para procurar una comida. Durante la temporada de reproducción (en octubre), se dirigen hacia el rocoso litoral del Antártico donde viven en grandes comunidades llamadas colonias.\n\nEste pingüino tiene de 60 a 70 cm de longitud y alrededor de 4 kg de peso. Su rasgo distintivo es el anillo circular blanco que rodea el ojo y las plumas en la base del pico. Estas largas plumas ocultan la mayor parte del pico rojo. La cola es un poco más larga que las de otros pingüinos.\n\nLos pingüinos de Adelia se reúnen en los lugares de reproducción en octubre. Sus nidos consisten en un grupo de piedras apiladas. Los machos llaman a las hembras con un ruido gutural bajo seguido de un fuerte llanto. Una hembra generalmente pone dos huevos de color pardo o verde. En diciembre, el mes más cálido en la Antártida (alrededor de -2 °C), el padre y la madre se alternan para incubar el huevo; uno va a buscar comida y el otro se queda a incubar el huevo. El padre que está incubando no come. En marzo, los adultos regresan al mar junto con su cría.",
+    "modificado": true,
+    "resumen": "El pingüino de Adelia (Pygoscelis adeliae) es, junto con el pingüino emperador, una de las dos únicas especies de pingüinos que viven en el continente antártico, propiamente. Esta especie es común a lo largo de toda la costa antártica e islas cercanas. En 1830, el explorador francés Dumont D'Urville lo bautizó en honor a su esposa, Adélie.\n\nLos pingüinos de Adelia se alimentan de pequeñas criaturas acuáticas, como el krill, pero también comen pescado y calamar. Se sabe que cuando bucean pueden alcanzar hasta 175 m de profundidad cuando buscan comida, aunque casi siempre cazan en aguas menos profundas.\n\nComo otros pingüinos, los Adelia son buenos y eficaces nadadores. Pueden llegar a hacer viajes redondos de aproximadamente 300 km para procurar una comida. Durante la temporada de reproducción (en octubre), se dirigen hacia el rocoso litoral del Antártico donde viven en grandes comunidades llamadas colonias.\n\nEste pingüino tiene de 60 a 70 cm de longitud y alrededor de 4 kg de peso. Su rasgo distintivo es el anillo circular blanco que rodea el ojo y las plumas en la base del pico. Estas largas plumas ocultan la mayor parte del pico rojo. La cola es un poco más larga que las de otros pingüinos.\n\nLos pingüinos de Adelia se reúnen en los lugares de reproducción en octubre. Sus nidos consisten en un grupo de piedras apiladas. Los machos llaman a las hembras con un ruido gutural bajo seguido de un fuerte llanto. Una hembra generalmente pone dos huevos de color pardo o verde. En diciembre, el mes más cálido en la Antártida (alrededor de -2 °C), el padre y la madre se alternan para incubar el huevo; uno va a buscar comida y el otro se queda a incubar el huevo. El padre que está incubando no come. En marzo, los adultos regresan al mar junto con su cría.",
     "secciones": [
      {
       "titulo": "Comportamiento y reproducción",
       "texto": "Este pingüino anida en colonias. Algunas de estas colonias son inmensas, contando con doscientas mil parejas, otras no son tan grandes, con no más de veinte parejas. Alrededor o proximidades de una colonia grande o dos colonias medianas, puede haber otras colonias menores. Casi todas las colonias se encuentran en Antártica con la excepción de algunas en las islas cercanas.\n\nDemuestran cierta preferencia por anidar en las playas pedregosas, aunque es posible que lo hagan en cualquier lugar que no esté muy lejos del mar, siempre y cuando no haya hielo en el suelo. Cuando los futuros padres empiezan a regresar, durante la primavera austral en septiembre y octubre, para darle comienzos a la temporada de anidación, aún el hielo de la costa antártica no se ha fundido. En ciertos casos se tienen que trasladar hasta 60 km por el hielo para llegar al sitio de la colonia. No hay diferencia entre los géneros con respecto a la fecha en que llegan a la colonia.\n\nAnidan en el suelo, bien cerca unos de otros, la distancia promedio entre los nidos al centro de la colonia, que es donde están en mayor proximidad, es de menos de un metro. Realmente es muy importante tratar de anidar lo más al centro de la colonia. Aquellos que anidan en los márgenes son más propensos a los ataques de los depredadores. Por eso, cuando una pareja de jóvenes se forma, tratan de encontrar un sitio dentro de la multitud. Cosa que es más fácil decir que hacer.\n\nEn la construcción del nido emplean piedrecitas sueltas. Hacen como un círculo y es ahí donde la hembra deposita los huevos. Estas piedrecitas, que para nosotros son insignificantes, tienen un valor incalculable para estos pingüinos. Tanto que se llegan a formar grandes peleas de picotazos y aletazos cuando uno de ellos trata de robárselas a su vecino, lo cual sucede con bastante frecuencia.\n\nEs muy probable que vuelvan a usar el mismo sitio para anidar que usaron el año anterior. Si una pareja logra criar, las posibilidades de que al año siguiente se vuelvan a emparejar son muy buenas. Un caso curioso que aparentemente sucede con cierta frecuencia, es muy posible que uno de los dos miembros de una pareja al llegar al lugar del nido haga amistad con otro pingüino de Adelia del género opuesto. Todo va bien, con buenas indicaciones que la nueva relación va a ser duradera y lleguen a criar juntos. Hasta que aparece el otro miembro de la pareja, entonces se acabó la amistad y la pareja del año anterior se rehace.\n\nLa nidada usual consiste de dos huevos. Hay veces que nace un pichón y otras veces nacen los dos, aunque en ciertas colonias en ciertos años las probabilidades que haya eclosión en un nido no supera un 50 %. La incubación toma de 32 a 38 días y es efectuada por los dos padres. Se turnan, mientras uno se hace responsable del nido el otro va a pescar por un par de semanas. La madre es la que sale primero, tan pronto termina de poner, después el padre. Durante este tiempo es posible que se alejen de la colonia más de 300 km.\n\nUna vez que los pichones nacen, uno de los dos padres permanece en el nido mientras que el otro se encarga de ir a buscar la alimentación. En cada viaje traen de 0,2 a 1 kg de alimento. Durante esos días los padres no se alejan mucho de la colonia, unos 10 km (aunque puede ser de 2 a 120 km). La ausencia tampoco es tan prolongada como era durante la incubación, regresan a los dos días (se documenta de 10 horas a 4 días). Este proceso continúa por las siguientes 3 semanas, cuando ya es necesaria más comida; entonces los dos padres se van a pescar. Cuando los pichones permanecen solos forman grupos entre ellos; a estos grupos se les llaman “guarderías”. Alrededor de los dos meses de nacidos los pichones ya han mudado los plumones y se encuentran en el plumaje juvenil. A esta edad ya se pueden valer por sí mismos. Entonces, de los cincuenta a 61 días, los padres se van."
      }
-    ]
+    ],
+    "cambios": "Se quitaron 1 oraciones: lugares puntuales de nidos o colonias, o errores de hecho (ver datos/revision/textos_quitar.json)"
    },
    "faltantes": []
   },
@@ -11117,7 +11142,7 @@
     "licencia": "CC BY-SA 4.0",
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
     "fecha": "2026-12-15",
-    "modificado": false,
+    "modificado": true,
     "resumen": "El pingüino de Humboldt (Spheniscus humboldti) o pájaro niño, es una especie de ave no voladora esfenisciforme de la familia Spheniscidae. Habita en el océano Pacífico a lo largo de la costa oeste de Sudamérica en Perú y Chile la que es recorrida por la corriente de Humboldt, desde los 5° a los 41° 55' de latitud sur. Muy raramente se han encontrado ejemplares divagantes en las costas del Pacífico de Ecuador, Colombia y Panamá.\n\nEn los últimos años sus poblaciones se han reducido drásticamente a consecuencia de la escasez de lugares de nidificación, reducción en la oferta de alimentos, depredación por parte del hombre y, sobre todo, el impacto de fenómenos climáticos severos, como El Niño.\n\nDe la misma manera que la corriente de Humboldt, el pingüino recibe su nombre en honor al explorador y naturalista Alexander von Humboldt.",
     "secciones": [
      {
@@ -11142,9 +11167,10 @@
      },
      {
       "titulo": "Conservación y amenazas",
-      "texto": "El pingüino de Humboldt es considerada una especie vulnerable. Pese a ser materia de interés y estudio por parte de investigadores, es víctima de captura ilegal tanto por sus cualidades gastronómicas, así como para destinarlos al comercio ilegal de mascotas o a colecciones (incluyendo a zoológicos).\n\nEn 1992, la EAZA estableció un programa EEP con el que se pretende salvar un 90 % de su diversidad genética en cien años.\n\nEn Chile:\n\nChile cuenta con las mayores colonias de esta especie a nivel mundial, con entre 10 mil y 12 mil ejemplares adultos censados en 2018 entre Arica y Chiloé. Sin embargo, la especie está disminuyendo a una tasa del 7 % anual. Según un estudio liderado por Alejandro Simeone, la población reproductiva actual del pingüino de Humboldt en Chile se estima en 5.067 parejas.\n\nEl 90 % de las colonias de pingüinos de Humboldt en Chile nidifican en Pan de Azúcar, Isla Grande y Chañaral en la Región de Atacama, Isla Choros en Coquimbo e isla Cachagua en Valparaíso.\n\nEn la Región de Coquimbo, en el límite con la Región de Atacama, se encuentra la reserva nacional Pingüino de Humboldt, creada para brindar protección a la colonia más importante de esta especie. En 2023, se creó el Área Marina Costera Protegida de Múltiples Usos Archipiélago de Humboldt, que abarca más de 574 mil hectáreas desde Punta Pájaros, en la comuna de Freirina, hasta Punta Poroto, comuna de La Serena por el sur. Otro importante lugar de nidificación se encuentra en el islote Pájaros Niños, en Algarrobo. Este lugar se encuentra protegido desde 1995. El noticiero de TVN realizó una denuncia el 13 de enero de 2013, al mostrar en una nota que la Cofradía Náutica de Algarrobo realizaba la destrucción de huevos de este pingüino.\n\nMás hacia el sur, el monumento natural Islotes de Puñihuil, en la Región de Los Lagos, es uno de los pocos lugares conocido en el que los pingüinos de Humboldt y magallánicos comparten la misma colonia reproductiva.\n\nEn marzo de 2022, CONAF presentó un Plan de Recuperación, Conservación y Gestión de Especies («Recoge») para la protección del pingüino de Humboldt, en el cual se identificaron amenazas clave como la interacción con pesquerías, malas prácticas productivas y la introducción de especies exóticas invasoras. El plan fue aprobado en 2023 por el Consejo de Ministros para la Sustentabilidad, encabezado por el Ministerio del Medio Ambiente.\n\nEn octubre de 2025, El último Proceso de Clasificación de Especies Silvestres llevado a cabo por el Ministerio del Medio Ambiente de Chile, y aprobado por el Consejo de Ministros para la Sustentabilidad y el Cambio Climático, reclasificó a esta especie como “En Peligro” (EN), luego de estar categorizada como especie vulnerable conforme al nómina de clasificación de especies según estado de conservación del Ministerio del Medio Ambiente. Esto refleja un agravamiento del estado de conservación de esta especie que es endémica de las corrientes frías del Pacífico y tiene la mayor parte de su población en las costas chilenas.\n\nEn Perú:\n\nFrente a la provincia constitucional del Callao, en la Isla San Lorenzo, la población de pingüinos viene disminuyendo de manera importante. En las islas del Callao solo se pueden divisar pequeños grupos, la población de pingüinos no deben de pasar las decenas, por efectos de la contaminación de su hábitat por aceites y químicos provenientes de la actividad portuaria. En el Perú la población de Pingüinos de Humboldt, se considera legalmente como una «especie en vías de extinción».\n\nEn los últimos años, una de las pocas esperanzas para la supervivencia del pingüino ha sido San Juan de Marcona cerca de Nazca. Siendo una punta guanera, está protegida por el sistema de seguridad de la empresa Proabonos (antes División de extracción de Fertilizantes de PescaPerú). El lugar es también refugio para otras especies de fauna silvestre amenazadas. En la Reserva Nacional de Paracas su población fluctúa entre quinientos y seiscientos individuos.\n\nLas islas y puntas conocidas como «guaneras» son los lugares de nidificación de las aves del mismo nombre, que comprenden al guanay, al piquero y al pelícano, principalmente. Estas aves, que se alimentan en el mar peruano, construyen sus nidos a partir de sus propios excrementos. Gracias a que en esta parte de la costa peruana nunca llueve, las enormes colonias van formando estratos de valioso guano, rico en nitrógeno y muy apreciado como fertilizante agrícola en el mundo entero.\n\nSin embargo, la merma de la anchoveta, su principal alimento, ha hecho que la población de aves guaneras también haya decrecido; de allí que sea cada vez más escaso el guano que brindan. Por lo tanto, Proabonos cuida celosamente las zonas donde habitualmente permanecen estas aves cuando están en tierra, para lo cual se han construido muros de concreto que impiden el acceso a las penínsulas, con guardias permanentes, tanto en estos lugares como en las islas de la costa. El sistema de seguridad es el más eficaz entre aquellos organizados para la protección de recursos naturales en el Perú.\n\nEl recurso es preservado para aprovecharlo cada cierto número de años, cuando la acumulación de la capa de guano lo hace económicamente rentable. El problema para algunos lugares como Punta San Juan, donde también se han establecido poblaciones de otros valiosos animales, es que la actividad humana origina alteraciones que tienen caóticas consecuencias para los otros seres. Punta San Juan ha sido escenario, con la aprobación y cooperación de la antigua División de Fertilizantes, de profundos estudios sobre lobos marinos y pingüinos llevados a cabo durante varios años. Al iniciarse la temporada de extracción de guano, los investigadores liderados por la bióloga Patricia Majluf llevaron a cabo un estudio de las actividades extractivas con la finalidad de proponer un sistema operativo que estableciese cierto equilibrio entre el trabajo de los obreros extractores de guano y los intereses ambientalistas.\n\nAlgunos párrafos del informe presentado por los investigadores que participaron en los trabajos de campo:\n\nEn el informe se revela también los perjuicios a las aves guaneras, particularmente a los pichones de pelícanos. En cuanto a los pingüinos, el número de aves marinas halladas en los alrededores estaba en aumento. El equipo científico de Punta San Juan ideó una estrategia para proteger a los pingüinos, al tiempo que se mantenían los trabajos de extracción del fertilizante: convocaron a decenas de estudiantes, quienes de manera gratuita realizaron la vigilancia de las colonias de pingüinos, con buenos resultados.\n\nCon la experiencia acumulada temporada tras temporada se logró ubicar las zonas requeridas por los pingüinos para anidar y desplazarse entre el mar y sus apostaderos. Una línea fue trazada y marcada en el terreno para delimitar las zonas que se declararían como intangibles. La extracción del guano había dejado de ser una excusa para la aniquilación de decenas de animales, mientras un número creciente de estudiantes se capacitaban en técnicas de investigación de campo.\n\nEn Argentina:\n\nSin datos ciertos, comprobables o evidencias, en Argentina es solo una especie hipotética. Existe un posible hallazgo en la isla de los Estados, en las islas de Año Nuevo, y una dudosa cita sin evidencias para Mar del Plata que no debería ser considerada. Tal vez los escasos ejemplares que intentan conquistar las costas atlánticas sean genéticamente absorbidos al terminar hibridando con ejemplares de la enorme población de su pariente más próximo: el pingüino patagónico o de Magallanes, del mismo modo que ocurre con la población atlántica del guanay.\n\nEn Ecuador:\n\nEn Ecuador es sólo una especie vagante, pues sus aguas se encuentran bastante alejadas de las colonias peruanas más septentrionales, sin embargo, las Islas Galápagos son el hábitat de una especie muy cercana, Spheniscus mendiculus.\n\nEn Colombia:\n\nLlega muy raramente a la costa del océano Pacífico de Colombia, pero solo como una especie divagante, pues sus aguas se encuentran bastante alejadas de las colonias peruanas más septentrionales."
+      "texto": "El pingüino de Humboldt es considerada una especie vulnerable. Pese a ser materia de interés y estudio por parte de investigadores, es víctima de captura ilegal tanto por sus cualidades gastronómicas, así como para destinarlos al comercio ilegal de mascotas o a colecciones (incluyendo a zoológicos).\n\nEn 1992, la EAZA estableció un programa EEP con el que se pretende salvar un 90 % de su diversidad genética en cien años.\n\nEn Chile:\n\nChile cuenta con las mayores colonias de esta especie a nivel mundial, con entre 10 mil y 12 mil ejemplares adultos censados en 2018 entre Arica y Chiloé. Sin embargo, la especie está disminuyendo a una tasa del 7 % anual. Según un estudio liderado por Alejandro Simeone, la población reproductiva actual del pingüino de Humboldt en Chile se estima en 5.067 parejas.\n\nEn 2023, se creó el Área Marina Costera Protegida de Múltiples Usos Archipiélago de Humboldt, que abarca más de 574 mil hectáreas desde Punta Pájaros, en la comuna de Freirina, hasta Punta Poroto, comuna de La Serena por el sur. Este lugar se encuentra protegido desde 1995. El noticiero de TVN realizó una denuncia el 13 de enero de 2013, al mostrar en una nota que la Cofradía Náutica de Algarrobo realizaba la destrucción de huevos de este pingüino.\n\nEn marzo de 2022, CONAF presentó un Plan de Recuperación, Conservación y Gestión de Especies («Recoge») para la protección del pingüino de Humboldt, en el cual se identificaron amenazas clave como la interacción con pesquerías, malas prácticas productivas y la introducción de especies exóticas invasoras. El plan fue aprobado en 2023 por el Consejo de Ministros para la Sustentabilidad, encabezado por el Ministerio del Medio Ambiente.\n\nEn octubre de 2025, El último Proceso de Clasificación de Especies Silvestres llevado a cabo por el Ministerio del Medio Ambiente de Chile, y aprobado por el Consejo de Ministros para la Sustentabilidad y el Cambio Climático, reclasificó a esta especie como “En Peligro” (EN), luego de estar categorizada como especie vulnerable conforme al nómina de clasificación de especies según estado de conservación del Ministerio del Medio Ambiente. Esto refleja un agravamiento del estado de conservación de esta especie que es endémica de las corrientes frías del Pacífico y tiene la mayor parte de su población en las costas chilenas.\n\nEn Perú:\n\nEn las islas del Callao solo se pueden divisar pequeños grupos, la población de pingüinos no deben de pasar las decenas, por efectos de la contaminación de su hábitat por aceites y químicos provenientes de la actividad portuaria. En el Perú la población de Pingüinos de Humboldt, se considera legalmente como una «especie en vías de extinción».\n\nEn los últimos años, una de las pocas esperanzas para la supervivencia del pingüino ha sido San Juan de Marcona cerca de Nazca. Siendo una punta guanera, está protegida por el sistema de seguridad de la empresa Proabonos (antes División de extracción de Fertilizantes de PescaPerú). El lugar es también refugio para otras especies de fauna silvestre amenazadas. En la Reserva Nacional de Paracas su población fluctúa entre quinientos y seiscientos individuos.\n\nLas islas y puntas conocidas como «guaneras» son los lugares de nidificación de las aves del mismo nombre, que comprenden al guanay, al piquero y al pelícano, principalmente. Estas aves, que se alimentan en el mar peruano, construyen sus nidos a partir de sus propios excrementos. Gracias a que en esta parte de la costa peruana nunca llueve, las enormes colonias van formando estratos de valioso guano, rico en nitrógeno y muy apreciado como fertilizante agrícola en el mundo entero.\n\nSin embargo, la merma de la anchoveta, su principal alimento, ha hecho que la población de aves guaneras también haya decrecido; de allí que sea cada vez más escaso el guano que brindan. Por lo tanto, Proabonos cuida celosamente las zonas donde habitualmente permanecen estas aves cuando están en tierra, para lo cual se han construido muros de concreto que impiden el acceso a las penínsulas, con guardias permanentes, tanto en estos lugares como en las islas de la costa. El sistema de seguridad es el más eficaz entre aquellos organizados para la protección de recursos naturales en el Perú.\n\nEl recurso es preservado para aprovecharlo cada cierto número de años, cuando la acumulación de la capa de guano lo hace económicamente rentable. El problema para algunos lugares como Punta San Juan, donde también se han establecido poblaciones de otros valiosos animales, es que la actividad humana origina alteraciones que tienen caóticas consecuencias para los otros seres. Punta San Juan ha sido escenario, con la aprobación y cooperación de la antigua División de Fertilizantes, de profundos estudios sobre lobos marinos y pingüinos llevados a cabo durante varios años. Al iniciarse la temporada de extracción de guano, los investigadores liderados por la bióloga Patricia Majluf llevaron a cabo un estudio de las actividades extractivas con la finalidad de proponer un sistema operativo que estableciese cierto equilibrio entre el trabajo de los obreros extractores de guano y los intereses ambientalistas.\n\nAlgunos párrafos del informe presentado por los investigadores que participaron en los trabajos de campo:\n\nEn el informe se revela también los perjuicios a las aves guaneras, particularmente a los pichones de pelícanos. En cuanto a los pingüinos, el número de aves marinas halladas en los alrededores estaba en aumento.\n\nCon la experiencia acumulada temporada tras temporada se logró ubicar las zonas requeridas por los pingüinos para anidar y desplazarse entre el mar y sus apostaderos. Una línea fue trazada y marcada en el terreno para delimitar las zonas que se declararían como intangibles. La extracción del guano había dejado de ser una excusa para la aniquilación de decenas de animales, mientras un número creciente de estudiantes se capacitaban en técnicas de investigación de campo.\n\nEn Argentina:\n\nSin datos ciertos, comprobables o evidencias, en Argentina es solo una especie hipotética. Existe un posible hallazgo en la isla de los Estados, en las islas de Año Nuevo, y una dudosa cita sin evidencias para Mar del Plata que no debería ser considerada. Tal vez los escasos ejemplares que intentan conquistar las costas atlánticas sean genéticamente absorbidos al terminar hibridando con ejemplares de la enorme población de su pariente más próximo: el pingüino patagónico o de Magallanes, del mismo modo que ocurre con la población atlántica del guanay.\n\nEn Ecuador:\n\nEn Ecuador es sólo una especie vagante, pues sus aguas se encuentran bastante alejadas de las colonias peruanas más septentrionales, sin embargo, las Islas Galápagos son el hábitat de una especie muy cercana, Spheniscus mendiculus.\n\nEn Colombia:\n\nLlega muy raramente a la costa del océano Pacífico de Colombia, pero solo como una especie divagante, pues sus aguas se encuentran bastante alejadas de las colonias peruanas más septentrionales."
      }
-    ]
+    ],
+    "cambios": "Se quitaron 6 oraciones: lugares puntuales de nidos o colonias, o errores de hecho (ver datos/revision/textos_quitar.json)"
    },
    "faltantes": []
   },
@@ -11966,12 +11992,12 @@
     "licencia": "CC BY-SA 4.0",
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
     "fecha": "2026-12-15",
-    "modificado": false,
+    "modificado": true,
     "resumen": "El conirrostro de tamarugal, comesebo de los tamarugales (en Chile) o pico-de-cono de los tamarugales (en Perú) (Conirostrum tamarugense), también denominado mielerito tamarugo, es una especie de ave paseriforme de la familia Thraupidae, perteneciente al género Conirostrum. Es endémica de Chile y Perú.",
     "secciones": [
      {
       "titulo": "Distribución y hábitat",
-      "texto": "Se distribuye desde el suroeste de Perú (Arequipa) hacia el sur hasta el norte de Chile (Antofagasta).\n\nEsta especie es considerada poco común y muy local en su hábitat natural: los matorrales y bosques bajos con árboles dispersos durante la temporada no reprodutiva y los bosquecillos de tamarugos Prosopis tamarugo durante la nidificación. Ocurre desde el nivel del mar hasta los 4050 m de altitud, se sabe que se reproduce entre octubre y marzo cerca de Iquique, en Chile, en la pampa del Tamarugal a cerca de 1000 m de altitud, y, aparentemente, después de nidificar, sube a elevaciones mayores y más hacia el norte en Perú."
+      "texto": "Se distribuye desde el suroeste de Perú (Arequipa) hacia el sur hasta el norte de Chile (Antofagasta).\n\nEsta especie es considerada poco común y muy local en su hábitat natural: los matorrales y bosques bajos con árboles dispersos durante la temporada no reprodutiva y los bosquecillos de tamarugos Prosopis tamarugo durante la nidificación."
      },
      {
       "titulo": "Estado de conservación",
@@ -11983,9 +12009,10 @@
      },
      {
       "titulo": "Sistemática",
-      "texto": "Descripción original:\n\nLa especie C. tamarugense fue descrita por primera vez por los ornitólogos Alfredo William Johnson y William R. Millie en 1972 bajo el mismo nombre científico; su localidad tipo es: «al norte de la recién desarrollada plantación de Tamarugo que se extiende en ambos lados de la Carretera Panamerican en latitud 20°30’ S, Tarapacá, Chile».\n\nEtimología:\n\nEl nombre genérico neutro Conirostrum se compone de las palabras latinas «conus»: cono, y «rostrum»: pico; y el nombre de la especie «tamarugense» se refiere al tamarugo (Prosopis tamarugo), el hábitat preferencial de la especie.\n\nTaxonomía:\n\nEs monotípica. Los amplios estudios filogenéticos recientes demuestran que la presente especie es hermana del par formado por Conirostrum rufum y Conirostrum cinereum."
+      "texto": "Descripción original:\n\nLa especie C. tamarugense fue descrita por primera vez por los ornitólogos Alfredo William Johnson y William R.\n\nEtimología:\n\nEl nombre genérico neutro Conirostrum se compone de las palabras latinas «conus»: cono, y «rostrum»: pico; y el nombre de la especie «tamarugense» se refiere al tamarugo (Prosopis tamarugo), el hábitat preferencial de la especie.\n\nTaxonomía:\n\nEs monotípica. Los amplios estudios filogenéticos recientes demuestran que la presente especie es hermana del par formado por Conirostrum rufum y Conirostrum cinereum."
      }
-    ]
+    ],
+    "cambios": "Se quitaron 2 oraciones: lugares puntuales de nidos o colonias, o errores de hecho (ver datos/revision/textos_quitar.json)"
    },
    "faltantes": []
   },
@@ -13124,7 +13151,7 @@
     "licencia": "CC BY-SA 4.0",
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
     "fecha": "2026-12-15",
-    "modificado": false,
+    "modificado": true,
     "resumen": "La martineta o perdiz copetona (Eudromia elegans), también conocida como martineta común, martineta de cresta, perdiz bataraza, inambú bataraz o yuto bataraz, es una especie de ave tinamiforme de tamaño mediano, alrededor de 41 centímetros de longitud, de plumaje marrón oscuro amarillento, con alas cortas. Habita en Argentina, Uruguay y Chile. Su dieta consiste en semillas, hojas, frutos e insectos.",
     "secciones": [
      {
@@ -13133,9 +13160,10 @@
      },
      {
       "titulo": "Subespecies",
-      "texto": "Se conocen 10 subespecies de Eudromia elegans, 9 son endémicas de Argentina, siendo solo la restante (E.e. patagonica) la que, además de habitar casi todo el sur de la Patagonia argentina, también penetra levemente en estepas arbustivas limítrofes en el este de la XI Región de Chile, en los alrededores de Chile Chico en la costa sur del lago General Carrera.\n\nEsta es la lista de todas las subespecies:\n\nE. e. albida (Wetmore, 1921)\n\nE. e. devia Conover, 1950\n\nE. e. elegans Geoffroy Saint-Hilaire, 1832\n\nE. e. intermedia (Dabbene & Lillo, 1913)\n\nE. e. magnistriata Olrog, 1959\n\nE. e. multiguttata Conover, 1950\n\nE. e. numida Banks, 1977\n\nE. e. patagonica Conover, 1950\n\nE. e. riojana Olrog, 1959\n\nE. e. wetmorei Banks, 1977"
+      "texto": "Esta es la lista de todas las subespecies:\n\nE. e. albida (Wetmore, 1921)\n\nE. e. devia Conover, 1950\n\nE. e. elegans Geoffroy Saint-Hilaire, 1832\n\nE. e. intermedia (Dabbene & Lillo, 1913)\n\nE. e. magnistriata Olrog, 1959\n\nE. e. multiguttata Conover, 1950\n\nE. e. numida Banks, 1977\n\nE. e. patagonica Conover, 1950\n\nE. e. riojana Olrog, 1959\n\nE. e. wetmorei Banks, 1977"
      }
-    ]
+    ],
+    "cambios": "Se quitaron 1 oraciones: lugares puntuales de nidos o colonias, o errores de hecho (ver datos/revision/textos_quitar.json)"
    },
    "faltantes": []
   },
@@ -13332,12 +13360,12 @@
     "licencia": "CC BY-SA 4.0",
     "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
     "fecha": "2026-12-15",
-    "modificado": false,
+    "modificado": true,
     "resumen": "El picaflor de Arica (Eulidia yarrellii), también llamado colibrí de Arica, estrellita chilena o hada de cara rosada, es una especie de ave apodiforme de la familia Trochilidae —los colibríes—, la única perteneciente al género monotípico Eulidia. Es la especie de ave del Cono Sur con la distribución más restringida de todas las que se conocen, limitándose su presencia actualmente a tan solo dos pequeños oasis en el norte de Chile, a pesar de que anteriormente fue reportada en el sur de Perú. Se encuentra críticamente amenazada de extinción.\n\nEs el ave más pequeña de las que habitan en Chile, midiendo entre 7 y 8 cm y presentando un peso de entre 2 y 3 g.",
     "secciones": [
      {
       "titulo": "Distribución y hábitat",
-      "texto": "Sólo se reproducen regularmente en los valles de Azapa y Vitor, en el Región de Arica y Parinacota, extremo norte de Chile. Si bien habitaba en pequeños números en el valle de Lluta, desde el año 2003 no se lo ha podido encontrar. Hay registros históricos tan al sur como Cobija, en el norte de la provincia de Antofagasta. Su distribución original incluía el sur de Perú, pero tras varios años sin avistamientos ha sido clasificada como extinta en dicho país. En su momento se observaron algunos ejemplares en los departamentos del sur del Perú, al norte de Tacna y Moquegua, aunque no habiendo registros desde el siglo XX en ese país, lo más probable es que se hayan extinguido, o que de lo contrario aparezca como un errante muy poco frecuente, siendo a esta altura un ave funcionalmente endémica del norte de Chile.\n\nEl hábitat de esta especie son los matorrales a lo largo de los valles fluviales en las regiones desérticas. Vive principalmente en altitudes por debajo de los 750 m s. n. m., pero en ocasiones se lo ha encontrado por encima de los 2000 m s. n. m."
+      "texto": "Si bien habitaba en pequeños números en el valle de Lluta, desde el año 2003 no se lo ha podido encontrar. Hay registros históricos tan al sur como Cobija, en el norte de la provincia de Antofagasta. Su distribución original incluía el sur de Perú, pero tras varios años sin avistamientos ha sido clasificada como extinta en dicho país. En su momento se observaron algunos ejemplares en los departamentos del sur del Perú, al norte de Tacna y Moquegua, aunque no habiendo registros desde el siglo XX en ese país, lo más probable es que se hayan extinguido, o que de lo contrario aparezca como un errante muy poco frecuente, siendo a esta altura un ave funcionalmente endémica del norte de Chile.\n\nEl hábitat de esta especie son los matorrales a lo largo de los valles fluviales en las regiones desérticas. Vive principalmente en altitudes por debajo de los 750 m s. n. m., pero en ocasiones se lo ha encontrado por encima de los 2000 m s. n. m."
      },
      {
       "titulo": "Costumbres",
@@ -13345,13 +13373,14 @@
      },
      {
       "titulo": "Estado de conservación",
-      "texto": "El picaflor de Arica está catalogado como una «especie en peligro crítico» por la Unión Internacional para la Conservación de la Naturaleza (IUCN).\n\nEn el siglo XXI era muy frecuente, pudiendo llegar a verse árboles de chañar en flor rodeados de individuos alimentándose, pero con el tiempo su número ha disminuido de manera evidente, sin que exista una explicación definitiva para ello.\n\nEn el año 2007 la población mundial de la especie se estimaba en alrededor de 1200 ejemplares, repartidos en un 55 % en el valle de Azapa, y en un 45 % en el valle de Vitor.\n\nLa pérdida de hábitat para convertirlo en áreas agrícolas es la principal amenaza para la especie. Se ha logrado conservar sólo pequeños parches remanentes de vegetación nativa adecuada. También son riesgosos el efecto de las fumigaciones de plaguicidas para combatir a la mosca de la fruta, y la competencia con otra especie de colibrí más agresivo: el picaflor de cora (Thaumastura cora), el cual invadió el hábitat del colibrí de Arica sólo en las últimas décadas del siglo XX."
+      "texto": "El picaflor de Arica está catalogado como una «especie en peligro crítico» por la Unión Internacional para la Conservación de la Naturaleza (IUCN).\n\nLa pérdida de hábitat para convertirlo en áreas agrícolas es la principal amenaza para la especie. Se ha logrado conservar sólo pequeños parches remanentes de vegetación nativa adecuada. También son riesgosos el efecto de las fumigaciones de plaguicidas para combatir a la mosca de la fruta, y la competencia con otra especie de colibrí más agresivo: el picaflor de cora (Thaumastura cora), el cual invadió el hábitat del colibrí de Arica sólo en las últimas décadas del siglo XX."
      },
      {
       "titulo": "Sistemática",
       "texto": "Descripción original:\n\nEsta especie monotípica fue descrita originalmente por el ornitólogo francés Claude Marie Jules Bourcier en el año 1847, bajo el nombre científico de: Trochilus yarrellii. Su localidad tipo es: «Montevideo», pero es un error, pues era en realidad «Arica», hoy en el norte de Chile.\n\nEl género Eulidia fue descrito por el ornitólogo francés Martial Étienne Mulsant en el año 1877; la especie tipo originalmente designada por monotipia fue Trochilus yarrellii, actualmente Eulidia yarrellii.\n\nEtimología:\n\nEl nombre genérico femenino «Eulidia» es un epónimo femenino de dedicación desconocida; y el nombre de la especie «yarrellii», conmemora al ornitólogo británico William Yarrell (1784–1856).\n\nTaxonomía:\n\nEste taxón está estrechamente relacionado con Myrtis fanny, y ya han sido tratadas como conespecíficas. Se han registrado híbridos de la presente especie con Thaumastura cora. Es monotípica."
      }
-    ]
+    ],
+    "cambios": "Se quitaron 3 oraciones: lugares puntuales de nidos o colonias, o errores de hecho (ver datos/revision/textos_quitar.json)"
    },
    "faltantes": []
   },

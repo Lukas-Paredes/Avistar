@@ -305,12 +305,37 @@ def extraer(html: str) -> dict:
 
 # ---------------------------------------------------------------- Armar
 
+QUITAR = RAIZ / "datos" / "revision" / "textos_quitar.json"
+
+
+def quitar_frases(texto: str, frases: list[str]) -> tuple[str, int]:
+    """Quita cada oración (o línea) que contiene alguna de las frases."""
+    quitadas = 0
+    parrafos = []
+    for parrafo in texto.split("\n"):
+        oraciones = re.split(r"(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ«(\d])", parrafo)
+        quedan = [o for o in oraciones if not any(f in o for f in frases)]
+        quitadas += len(oraciones) - len(quedan)
+        parrafos.append(" ".join(quedan))
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(parrafos)).strip(), quitadas
+
+
+def frases_a_quitar() -> dict[str, list[str]]:
+    if not QUITAR.exists():
+        return {}
+    por_id: dict[str, list[str]] = {}
+    for f in de.leer_json(QUITAR)["frases"]:
+        por_id.setdefault(f["id"], []).append(f["frase"])
+    return por_id
+
+
 def armar() -> None:
     lista = de.leer_json(ESPECIES)["especies"]
     tdoc = de.leer_json(FUENTES / "titulos.json")
     t = titulos()
     pn = por_nombre()
     textos, con, sin = [], 0, 0
+    quitar = frases_a_quitar()
     for e in lista:
         eid = e["id"]
         reg = {"id": eid, "wikipedia": None, "faltantes": []}
@@ -327,6 +352,16 @@ def armar() -> None:
             fecha = fecha_ruta.read_text(encoding="utf-8").strip() if fecha_ruta.exists() else tdoc["fecha"]
             rev = revision(html)
             x = extraer(html)
+            quitadas = 0
+            if eid in quitar:
+                x["resumen"], q = quitar_frases(x["resumen"], quitar[eid])
+                quitadas += q
+                for sec in x["secciones"]:
+                    sec["texto"], q = quitar_frases(sec["texto"], quitar[eid])
+                    quitadas += q
+                x["secciones"] = [sec for sec in x["secciones"] if sec["texto"]]
+                if not quitadas:
+                    print(f"  aviso: {eid}: no se encontró ninguna frase a quitar")
             if not x["resumen"] and not x["secciones"]:
                 reg["faltantes"].append(f"wikipedia: el artículo «{titulo}» no tiene texto")
             else:
@@ -341,7 +376,10 @@ def armar() -> None:
                     "licencia": LICENCIA,
                     "licencia_url": LICENCIA_URL,
                     "fecha": fecha,
-                    "modificado": False,
+                    "modificado": quitadas > 0,
+                    "cambios": (f"Se quitaron {quitadas} oraciones: lugares puntuales de nidos "
+                                "o colonias, o errores de hecho (ver datos/revision/textos_quitar.json)"
+                                if quitadas else None),
                     "resumen": x["resumen"],
                     "secciones": x["secciones"],
                 }
@@ -365,8 +403,34 @@ def armar() -> None:
     print(f"textos_wikipedia.json: {con} aves con texto, {sin} sin artículo")
 
 
+def quitar() -> None:
+    """Aplica datos/revision/textos_quitar.json sobre textos_wikipedia.json ya armado
+    (sirve sin volver a bajar los artículos). Se puede correr varias veces."""
+    doc = de.leer_json(SALIDA)
+    por_id = frases_a_quitar()
+    total = 0
+    for reg in doc["textos"]:
+        w = reg.get("wikipedia")
+        if not w or reg["id"] not in por_id:
+            continue
+        frases = por_id[reg["id"]]
+        w["resumen"], q = quitar_frases(w["resumen"], frases)
+        for sec in w["secciones"]:
+            sec["texto"], q2 = quitar_frases(sec["texto"], frases)
+            q += q2
+        w["secciones"] = [sec for sec in w["secciones"] if sec["texto"]]
+        if q:
+            antes = int(re.search(r"\d+", w.get("cambios") or "0").group())
+            w["modificado"] = True
+            w["cambios"] = (f"Se quitaron {antes + q} oraciones: lugares puntuales de nidos "
+                            "o colonias, o errores de hecho (ver datos/revision/textos_quitar.json)")
+            total += q
+    de.guardar_json(SALIDA, doc)
+    print(f"textos_wikipedia.json: {total} oraciones quitadas")
+
+
 PASOS = {"titulos": descargar_titulos, "nombres": buscar_por_nombre,
-         "paginas": descargar_paginas, "armar": armar}
+         "paginas": descargar_paginas, "armar": armar, "quitar": quitar}
 
 
 def main(argv: list[str]) -> int:
