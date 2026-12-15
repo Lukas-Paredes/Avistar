@@ -23,6 +23,8 @@ El dueño es Lucas. No es técnico: escríbele en español, en palabras simples.
 pip install -r requirements-dev.txt          # una vez
 python3 -m pytest                             # todas las pruebas
 python3 herramientas/validar_licencias.py     # revisa que todo dato tenga fuente y licencia
+python3 herramientas/procesar_snaspe.py       # Snaspe.zip (BCN) → datos/procesados/lugares.geojson
+python3 herramientas/validar_lugares.py       # cada lugar con nombre, región y polígono válido
 ```
 
 ## Reglas duras (no se negocian)
