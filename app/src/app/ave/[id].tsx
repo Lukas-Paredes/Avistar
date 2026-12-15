@@ -4,7 +4,7 @@ import { ScrollView, Text, View } from 'react-native';
 import { useEstado } from '../../almacen/Estado';
 import { FotoAve } from '../../componentes/FotoAve';
 import { AvisoEjemplo, Boton, Etiqueta, s, Seccion } from '../../componentes/ui';
-import { especie, lugaresDeAve, MESES, mesActual } from '../../datos';
+import { DATOS_DE_EJEMPLO, especie, lugaresDeAve, MESES, mesActual } from '../../datos';
 
 const siNo = (v: boolean | null) => (v === null ? 'sin dato' : v ? 'sí' : 'no');
 
@@ -18,17 +18,17 @@ export default function FichaAve() {
 
   return (
     <ScrollView style={s.pantalla}>
-      <Stack.Screen options={{ title: e.nombreComun }} />
+      <Stack.Screen options={{ title: e.nombre_comun }} />
       <AvisoEjemplo />
       <View style={s.contenido}>
         <FotoAve especie={e} vista={vistas.has(e.id)} alto={200} />
-        <Text style={s.titulo} accessibilityRole="header">{e.nombreComun}</Text>
-        <Text style={[s.texto, { fontStyle: 'italic' }]}>{e.nombreCientifico}</Text>
+        <Text style={s.titulo} accessibilityRole="header">{e.nombre_comun}</Text>
+        <Text style={[s.texto, { fontStyle: 'italic' }]}>{e.nombre_cientifico}</Text>
 
         <Seccion titulo="Canto">
           {/* Cada ave tendrá su propio canto (xeno-canto u otra fuente sin NC). Nunca para atraer aves. */}
-          <Boton texto={e.canto ? 'Escuchar canto' : 'Canto: pronto'} desactivado={!e.canto}
-            etiqueta={e.canto ? 'Escuchar canto' : 'Canto todavía no disponible'} />
+          <Boton texto={e.sonido ? 'Escuchar canto' : 'Canto: pronto'} desactivado={!e.sonido}
+            etiqueta={e.sonido ? 'Escuchar canto' : 'Canto todavía no disponible'} />
           <Text style={s.textoSuave}>Escúchalo para reconocerla. No lo uses en terreno para atraer aves.</Text>
         </Seccion>
 
@@ -38,13 +38,14 @@ export default function FichaAve() {
 
         <Seccion titulo="Datos">
           <Text style={s.texto}>Familia: {e.familia || 'sin dato'}</Text>
+          <Text style={s.texto}>Estatus: {e.estatus?.replace('_', ' ') ?? 'sin dato'}</Text>
           <Text style={s.texto}>Endémica de Chile: {siNo(e.endemica)}</Text>
           <Text style={s.texto}>
             Migratoria: {siNo(e.migratoria)}
-            {e.mesesPresente ? ` (está de ${MESES[e.mesesPresente[0] - 1]} a ${MESES[e.mesesPresente[e.mesesPresente.length - 1] - 1]})` : ''}
+            {e.meses_presente ? ` (está de ${MESES[e.meses_presente[0] - 1]} a ${MESES[e.meses_presente[e.meses_presente.length - 1] - 1]})` : ''}
           </Text>
-          <Text style={s.texto}>Conservación en Chile: {e.conservacionChile ?? 'sin dato'}</Text>
-          <Text style={s.texto}>UICN: {e.conservacionUICN ?? 'sin dato'}</Text>
+          <Text style={s.texto}>Conservación en Chile: {e.conservacion.chile?.categoria ?? 'sin dato'}</Text>
+          <Text style={s.texto}>UICN: {e.conservacion.uicn?.categoria ?? 'sin dato'}</Text>
         </Seccion>
 
         <Seccion titulo={`Dónde verla en ${MESES[mes - 1]}`}>
@@ -60,12 +61,12 @@ export default function FichaAve() {
           ))}
         </Seccion>
 
-        <Boton texto="La vi" onPress={() => router.push(`/anotar?especie=${e.id}`)} etiqueta={`La vi: anotar ${e.nombreComun}`} />
+        <Boton texto="La vi" onPress={() => router.push(`/anotar?especie=${e.id}`)} etiqueta={`La vi: anotar ${e.nombre_comun}`} />
 
         <Seccion titulo="Créditos">
           <Text style={s.textoSuave}>Foto: {e.foto ? `${e.foto.autor} · ${e.foto.licencia}` : 'pendiente'}</Text>
-          <Text style={s.textoSuave}>Canto: {e.canto ? `${e.canto.autor} · ${e.canto.licencia}` : 'pendiente'}</Text>
-          <Text style={s.textoSuave}>Datos: {e.ejemplo ? 'ejemplo (no reales)' : 'ver créditos en Perfil'}</Text>
+          <Text style={s.textoSuave}>Canto: {e.sonido ? `${e.sonido.autor} · ${e.sonido.licencia}` : 'pendiente'}</Text>
+          <Text style={s.textoSuave}>Datos: {DATOS_DE_EJEMPLO ? 'ejemplo (no reales)' : 'ver créditos en Perfil'}</Text>
         </Seccion>
       </View>
     </ScrollView>

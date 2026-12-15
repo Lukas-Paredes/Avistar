@@ -9,7 +9,7 @@ export function FotoAve({ especie, vista, alto = 96 }: { especie: Especie; vista
   return (
     <View
       accessible
-      accessibilityLabel={vista ? `Foto de ${especie.nombreComun} (pendiente)` : `${especie.nombreComun}, aún no la ves: silueta`}
+      accessibilityLabel={vista ? `Foto de ${especie.nombre_comun} (pendiente)` : `${especie.nombre_comun}, aún no la ves: silueta`}
       style={{
         height: alto,
         borderRadius: 12,

@@ -36,7 +36,7 @@ export default function Perfil() {
           {avistamientos.slice(0, 20).map((a) => (
             <View key={a.id} style={s.fila}>
               <View style={{ flex: 1 }}>
-                <Text style={s.texto}>{especie(a.especie)?.nombreComun ?? a.especie}</Text>
+                <Text style={s.texto}>{especie(a.especie)?.nombre_comun ?? a.especie}</Text>
                 <Text style={s.textoSuave}>
                   {new Date(a.fecha).toLocaleDateString('es-CL')} · {a.lugar ? lugar(a.lugar)?.properties.nombre : 'Otro sector'}
                 </Text>

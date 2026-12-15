@@ -27,13 +27,13 @@ export default function Album() {
             <Pressable
               onPress={() => router.push(`/ave/${item.id}`)}
               accessibilityRole="button"
-              accessibilityLabel={`${item.nombreComun}${vista ? ', vista' : ', aún no la ves'}`}
+              accessibilityLabel={`${item.nombre_comun}${vista ? ', vista' : ', aún no la ves'}`}
               style={{ flex: 1, backgroundColor: color.tarjeta, borderRadius: 14, padding: 10, gap: 6,
                 borderWidth: 2, borderColor: vista ? color.bosque : color.borde }}
             >
               <FotoAve especie={item} vista={vista} alto={110} />
               <Text style={[s.texto, { fontWeight: '600', color: vista ? color.texto : color.textoSuave }]} numberOfLines={2}>
-                {item.nombreComun}
+                {item.nombre_comun}
               </Text>
             </Pressable>
           );

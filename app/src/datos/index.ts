@@ -3,13 +3,13 @@
 import especiesJson from './ejemplo/especies.json';
 import lugaresJson from './ejemplo/lugares.json';
 import presenciaJson from './ejemplo/presencia.json';
-import type { ColeccionLugares, Especie, Lugar, Nivel, Presencia } from './tipos';
+import type { ArchivoEspecies, ColeccionLugares, Nivel, Presencia } from './tipos';
 
 export const DATOS_DE_EJEMPLO = true;
 
-export const especies = especiesJson as Especie[];
-export const lugares = (lugaresJson as ColeccionLugares).features;
-export const coleccionLugares = lugaresJson as ColeccionLugares;
+export const especies = (especiesJson as ArchivoEspecies).especies;
+export const lugares = (lugaresJson as unknown as ColeccionLugares).features;
+export const coleccionLugares = lugaresJson as unknown as ColeccionLugares;
 const presencia = presenciaJson as Presencia[];
 
 const especiesPorId = new Map(especies.map((e) => [e.id, e]));
@@ -40,7 +40,7 @@ export function avesDelMes(lugarId: string, mes: number) {
     .filter((p) => p.lugar === lugarId && p.porMes[mes - 1])
     .map((p) => ({ especie: especiesPorId.get(p.especie)!, nivel: p.porMes[mes - 1] as Nivel }))
     .filter((x) => x.especie)
-    .sort((a, b) => ORDEN[a.nivel] - ORDEN[b.nivel] || a.especie.nombreComun.localeCompare(b.especie.nombreComun, 'es'));
+    .sort((a, b) => ORDEN[a.nivel] - ORDEN[b.nivel] || a.especie.nombre_comun.localeCompare(b.especie.nombre_comun, 'es'));
 }
 
 /** Lugares donde se puede ver un ave en un mes (solo a nivel de lugar, nunca coordenadas). */

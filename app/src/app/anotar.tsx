@@ -19,7 +19,7 @@ export default function Anotar() {
 
   const opciones = useMemo(() => {
     const q = busqueda.trim().toLowerCase();
-    if (q) return especies.filter((e) => e.nombreComun.toLowerCase().includes(q) || e.nombreCientifico.toLowerCase().includes(q));
+    if (q) return especies.filter((e) => e.nombre_comun.toLowerCase().includes(q) || e.nombre_cientifico.toLowerCase().includes(q));
     return lugarId ? avesDelMes(lugarId, mes).map((x) => x.especie) : especies;
   }, [busqueda, lugarId, mes]);
 
@@ -60,8 +60,8 @@ export default function Anotar() {
           {!busqueda && lugarId && <Text style={s.textoSuave}>Mostrando las aves de {lugar(lugarId)?.properties.nombre} en {MESES[mes - 1]}.</Text>}
           {opciones.map((e) => (
             <Pressable key={e.id} onPress={() => { setEspecieId(e.id); setPedirConfirmar(false); }} style={[s.fila, especieId === e.id && { backgroundColor: color.bosqueClaro }]}
-              accessibilityRole="radio" accessibilityState={{ checked: especieId === e.id }} accessibilityLabel={e.nombreComun}>
-              <Text style={[s.texto, { flex: 1, paddingHorizontal: 6 }]}>{e.nombreComun}</Text>
+              accessibilityRole="radio" accessibilityState={{ checked: especieId === e.id }} accessibilityLabel={e.nombre_comun}>
+              <Text style={[s.texto, { flex: 1, paddingHorizontal: 6 }]}>{e.nombre_comun}</Text>
               {especieId === e.id && <Text style={{ color: color.bosque, fontWeight: '700' }}>Elegida</Text>}
             </Pressable>
           ))}
@@ -76,7 +76,7 @@ export default function Anotar() {
 
         {pedirConfirmar && elegida && (
           <View style={[s.seccion, { backgroundColor: color.aviso }]} accessibilityLiveRegion="assertive">
-            <Text style={s.texto}>¿Seguro? {elegida.nombreComun} es muy poco común aquí en {MESES[mes - 1]}.</Text>
+            <Text style={s.texto}>¿Seguro? {elegida.nombre_comun} es muy poco común aquí en {MESES[mes - 1]}.</Text>
           </View>
         )}
         <Boton texto={pedirConfirmar ? 'Sí, la vi' : 'Anotar'} desactivado={!elegida} onPress={guardar} />

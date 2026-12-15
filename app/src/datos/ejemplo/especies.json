@@ -1,208 +1,273 @@
-[
- {
-  "id": "ave-ejemplo-1",
-  "nombreComun": "Ave de ejemplo 1",
-  "nombreCientifico": "Exemplum sp. 1",
-  "familia": "Familia de ejemplo",
-  "endemica": false,
-  "migratoria": false,
-  "mesesPresente": null,
-  "conservacionChile": null,
-  "conservacionUICN": null,
-  "sensible": false,
-  "ficha": null,
-  "foto": null,
-  "canto": null,
-  "ejemplo": true
- },
- {
-  "id": "ave-ejemplo-2",
-  "nombreComun": "Ave de ejemplo 2",
-  "nombreCientifico": "Exemplum sp. 2",
-  "familia": "Familia de ejemplo",
-  "endemica": false,
-  "migratoria": false,
-  "mesesPresente": null,
-  "conservacionChile": null,
-  "conservacionUICN": null,
-  "sensible": false,
-  "ficha": null,
-  "foto": null,
-  "canto": null,
-  "ejemplo": true
- },
- {
-  "id": "ave-ejemplo-3",
-  "nombreComun": "Ave de ejemplo 3",
-  "nombreCientifico": "Exemplum sp. 3",
-  "familia": "Familia de ejemplo",
-  "endemica": true,
-  "migratoria": false,
-  "mesesPresente": null,
-  "conservacionChile": null,
-  "conservacionUICN": null,
-  "sensible": false,
-  "ficha": null,
-  "foto": null,
-  "canto": null,
-  "ejemplo": true
- },
- {
-  "id": "ave-ejemplo-4",
-  "nombreComun": "Ave de ejemplo 4",
-  "nombreCientifico": "Exemplum sp. 4",
-  "familia": "Familia de ejemplo",
-  "endemica": false,
-  "migratoria": false,
-  "mesesPresente": null,
-  "conservacionChile": null,
-  "conservacionUICN": null,
-  "sensible": false,
-  "ficha": null,
-  "foto": null,
-  "canto": null,
-  "ejemplo": true
- },
- {
-  "id": "ave-ejemplo-5",
-  "nombreComun": "Ave de ejemplo 5",
-  "nombreCientifico": "Exemplum sp. 5",
-  "familia": "Familia de ejemplo",
-  "endemica": false,
-  "migratoria": true,
-  "mesesPresente": [
-   10,
-   11,
-   12,
-   1,
-   2,
-   3
-  ],
-  "conservacionChile": null,
-  "conservacionUICN": null,
-  "sensible": false,
-  "ficha": null,
-  "foto": null,
-  "canto": null,
-  "ejemplo": true
- },
- {
-  "id": "ave-ejemplo-6",
-  "nombreComun": "Ave de ejemplo 6",
-  "nombreCientifico": "Exemplum sp. 6",
-  "familia": "Familia de ejemplo",
-  "endemica": false,
-  "migratoria": false,
-  "mesesPresente": null,
-  "conservacionChile": null,
-  "conservacionUICN": null,
-  "sensible": false,
-  "ficha": null,
-  "foto": null,
-  "canto": null,
-  "ejemplo": true
- },
- {
-  "id": "ave-ejemplo-7",
-  "nombreComun": "Ave de ejemplo 7",
-  "nombreCientifico": "Exemplum sp. 7",
-  "familia": "Familia de ejemplo",
-  "endemica": false,
-  "migratoria": false,
-  "mesesPresente": null,
-  "conservacionChile": null,
-  "conservacionUICN": null,
-  "sensible": true,
-  "ficha": null,
-  "foto": null,
-  "canto": null,
-  "ejemplo": true
- },
- {
-  "id": "ave-ejemplo-8",
-  "nombreComun": "Ave de ejemplo 8",
-  "nombreCientifico": "Exemplum sp. 8",
-  "familia": "Familia de ejemplo",
-  "endemica": false,
-  "migratoria": false,
-  "mesesPresente": null,
-  "conservacionChile": null,
-  "conservacionUICN": null,
-  "sensible": false,
-  "ficha": null,
-  "foto": null,
-  "canto": null,
-  "ejemplo": true
- },
- {
-  "id": "ave-ejemplo-9",
-  "nombreComun": "Ave de ejemplo 9",
-  "nombreCientifico": "Exemplum sp. 9",
-  "familia": "Familia de ejemplo",
-  "endemica": false,
-  "migratoria": true,
-  "mesesPresente": [
-   10,
-   11,
-   12,
-   1,
-   2,
-   3
-  ],
-  "conservacionChile": null,
-  "conservacionUICN": null,
-  "sensible": false,
-  "ficha": null,
-  "foto": null,
-  "canto": null,
-  "ejemplo": true
- },
- {
-  "id": "ave-ejemplo-10",
-  "nombreComun": "Ave de ejemplo 10",
-  "nombreCientifico": "Exemplum sp. 10",
-  "familia": "Familia de ejemplo",
-  "endemica": false,
-  "migratoria": false,
-  "mesesPresente": null,
-  "conservacionChile": null,
-  "conservacionUICN": null,
-  "sensible": false,
-  "ficha": null,
-  "foto": null,
-  "canto": null,
-  "ejemplo": true
- },
- {
-  "id": "ave-ejemplo-11",
-  "nombreComun": "Ave de ejemplo 11",
-  "nombreCientifico": "Exemplum sp. 11",
-  "familia": "Familia de ejemplo",
-  "endemica": false,
-  "migratoria": false,
-  "mesesPresente": null,
-  "conservacionChile": null,
-  "conservacionUICN": null,
-  "sensible": false,
-  "ficha": null,
-  "foto": null,
-  "canto": null,
-  "ejemplo": true
- },
- {
-  "id": "ave-ejemplo-12",
-  "nombreComun": "Ave de ejemplo 12",
-  "nombreCientifico": "Exemplum sp. 12",
-  "familia": "Familia de ejemplo",
-  "endemica": false,
-  "migratoria": false,
-  "mesesPresente": null,
-  "conservacionChile": null,
-  "conservacionUICN": null,
-  "sensible": false,
-  "ficha": null,
-  "foto": null,
-  "canto": null,
-  "ejemplo": true
- }
-]
+{
+ "version_formato": 1,
+ "ejemplo": true,
+ "fuentes": [],
+ "especies": [
+  {
+   "id": "ave-ejemplo-1",
+   "nombre_comun": "Ave de ejemplo 1",
+   "nombre_cientifico": "Exemplum sp. 1",
+   "familia": "Familia de ejemplo",
+   "endemica": false,
+   "estatus": "residente",
+   "migratoria": false,
+   "meses_presente": null,
+   "conservacion": {
+    "chile": null,
+    "uicn": null
+   },
+   "sensible": false,
+   "sonido": null,
+   "foto": null,
+   "ficha": null,
+   "faltantes": [
+    "todo: datos de ejemplo, no reales"
+   ]
+  },
+  {
+   "id": "ave-ejemplo-2",
+   "nombre_comun": "Ave de ejemplo 2",
+   "nombre_cientifico": "Exemplum sp. 2",
+   "familia": "Familia de ejemplo",
+   "endemica": false,
+   "estatus": "residente",
+   "migratoria": false,
+   "meses_presente": null,
+   "conservacion": {
+    "chile": null,
+    "uicn": null
+   },
+   "sensible": false,
+   "sonido": null,
+   "foto": null,
+   "ficha": null,
+   "faltantes": [
+    "todo: datos de ejemplo, no reales"
+   ]
+  },
+  {
+   "id": "ave-ejemplo-3",
+   "nombre_comun": "Ave de ejemplo 3",
+   "nombre_cientifico": "Exemplum sp. 3",
+   "familia": "Familia de ejemplo",
+   "endemica": true,
+   "estatus": "residente",
+   "migratoria": false,
+   "meses_presente": null,
+   "conservacion": {
+    "chile": null,
+    "uicn": null
+   },
+   "sensible": false,
+   "sonido": null,
+   "foto": null,
+   "ficha": null,
+   "faltantes": [
+    "todo: datos de ejemplo, no reales"
+   ]
+  },
+  {
+   "id": "ave-ejemplo-4",
+   "nombre_comun": "Ave de ejemplo 4",
+   "nombre_cientifico": "Exemplum sp. 4",
+   "familia": "Familia de ejemplo",
+   "endemica": false,
+   "estatus": "residente",
+   "migratoria": false,
+   "meses_presente": null,
+   "conservacion": {
+    "chile": null,
+    "uicn": null
+   },
+   "sensible": false,
+   "sonido": null,
+   "foto": null,
+   "ficha": null,
+   "faltantes": [
+    "todo: datos de ejemplo, no reales"
+   ]
+  },
+  {
+   "id": "ave-ejemplo-5",
+   "nombre_comun": "Ave de ejemplo 5",
+   "nombre_cientifico": "Exemplum sp. 5",
+   "familia": "Familia de ejemplo",
+   "endemica": false,
+   "estatus": "visitante_estival",
+   "migratoria": true,
+   "meses_presente": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "conservacion": {
+    "chile": null,
+    "uicn": null
+   },
+   "sensible": false,
+   "sonido": null,
+   "foto": null,
+   "ficha": null,
+   "faltantes": [
+    "todo: datos de ejemplo, no reales"
+   ]
+  },
+  {
+   "id": "ave-ejemplo-6",
+   "nombre_comun": "Ave de ejemplo 6",
+   "nombre_cientifico": "Exemplum sp. 6",
+   "familia": "Familia de ejemplo",
+   "endemica": false,
+   "estatus": "residente",
+   "migratoria": false,
+   "meses_presente": null,
+   "conservacion": {
+    "chile": null,
+    "uicn": null
+   },
+   "sensible": false,
+   "sonido": null,
+   "foto": null,
+   "ficha": null,
+   "faltantes": [
+    "todo: datos de ejemplo, no reales"
+   ]
+  },
+  {
+   "id": "ave-ejemplo-7",
+   "nombre_comun": "Ave de ejemplo 7",
+   "nombre_cientifico": "Exemplum sp. 7",
+   "familia": "Familia de ejemplo",
+   "endemica": false,
+   "estatus": "residente",
+   "migratoria": false,
+   "meses_presente": null,
+   "conservacion": {
+    "chile": null,
+    "uicn": null
+   },
+   "sensible": true,
+   "sonido": null,
+   "foto": null,
+   "ficha": null,
+   "faltantes": [
+    "todo: datos de ejemplo, no reales"
+   ]
+  },
+  {
+   "id": "ave-ejemplo-8",
+   "nombre_comun": "Ave de ejemplo 8",
+   "nombre_cientifico": "Exemplum sp. 8",
+   "familia": "Familia de ejemplo",
+   "endemica": false,
+   "estatus": "residente",
+   "migratoria": false,
+   "meses_presente": null,
+   "conservacion": {
+    "chile": null,
+    "uicn": null
+   },
+   "sensible": false,
+   "sonido": null,
+   "foto": null,
+   "ficha": null,
+   "faltantes": [
+    "todo: datos de ejemplo, no reales"
+   ]
+  },
+  {
+   "id": "ave-ejemplo-9",
+   "nombre_comun": "Ave de ejemplo 9",
+   "nombre_cientifico": "Exemplum sp. 9",
+   "familia": "Familia de ejemplo",
+   "endemica": false,
+   "estatus": "visitante_estival",
+   "migratoria": true,
+   "meses_presente": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ],
+   "conservacion": {
+    "chile": null,
+    "uicn": null
+   },
+   "sensible": false,
+   "sonido": null,
+   "foto": null,
+   "ficha": null,
+   "faltantes": [
+    "todo: datos de ejemplo, no reales"
+   ]
+  },
+  {
+   "id": "ave-ejemplo-10",
+   "nombre_comun": "Ave de ejemplo 10",
+   "nombre_cientifico": "Exemplum sp. 10",
+   "familia": "Familia de ejemplo",
+   "endemica": false,
+   "estatus": "residente",
+   "migratoria": false,
+   "meses_presente": null,
+   "conservacion": {
+    "chile": null,
+    "uicn": null
+   },
+   "sensible": false,
+   "sonido": null,
+   "foto": null,
+   "ficha": null,
+   "faltantes": [
+    "todo: datos de ejemplo, no reales"
+   ]
+  },
+  {
+   "id": "ave-ejemplo-11",
+   "nombre_comun": "Ave de ejemplo 11",
+   "nombre_cientifico": "Exemplum sp. 11",
+   "familia": "Familia de ejemplo",
+   "endemica": false,
+   "estatus": "residente",
+   "migratoria": false,
+   "meses_presente": null,
+   "conservacion": {
+    "chile": null,
+    "uicn": null
+   },
+   "sensible": false,
+   "sonido": null,
+   "foto": null,
+   "ficha": null,
+   "faltantes": [
+    "todo: datos de ejemplo, no reales"
+   ]
+  },
+  {
+   "id": "ave-ejemplo-12",
+   "nombre_comun": "Ave de ejemplo 12",
+   "nombre_cientifico": "Exemplum sp. 12",
+   "familia": "Familia de ejemplo",
+   "endemica": false,
+   "estatus": "residente",
+   "migratoria": false,
+   "meses_presente": null,
+   "conservacion": {
+    "chile": null,
+    "uicn": null
+   },
+   "sensible": false,
+   "sonido": null,
+   "foto": null,
+   "ficha": null,
+   "faltantes": [
+    "todo: datos de ejemplo, no reales"
+   ]
+  }
+ ]
+}

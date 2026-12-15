@@ -50,11 +50,11 @@ export default function PantallaLugar() {
           {aves.map(({ especie, nivel }) => (
             <Pressable key={especie.id} style={s.fila} onPress={() => router.push(`/ave/${especie.id}`)}
               accessibilityRole="button"
-              accessibilityLabel={`${especie.nombreComun}, ${TEXTO_NIVEL[nivel]}${vistas.has(especie.id) ? ', ya la viste' : ''}`}>
+              accessibilityLabel={`${especie.nombre_comun}, ${TEXTO_NIVEL[nivel]}${vistas.has(especie.id) ? ', ya la viste' : ''}`}>
               <View style={{ width: 56 }}><FotoAve especie={especie} vista={vistas.has(especie.id)} alto={56} /></View>
               <View style={{ flex: 1 }}>
-                <Text style={s.texto}>{especie.nombreComun}</Text>
-                <Text style={s.textoSuave}>{especie.nombreCientifico}</Text>
+                <Text style={s.texto}>{especie.nombre_comun}</Text>
+                <Text style={s.textoSuave}>{especie.nombre_cientifico}</Text>
               </View>
               <Etiqueta nivel={nivel} />
             </Pressable>

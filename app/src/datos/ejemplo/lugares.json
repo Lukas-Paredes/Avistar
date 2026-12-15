@@ -12,8 +12,8 @@
      -70.05,
      -27.1
     ],
-    "superficieHa": null,
-    "ejemplo": true
+    "ejemplo": true,
+    "superficie_ha": null
    },
    "geometry": {
     "type": "Polygon",
@@ -54,8 +54,8 @@
      -71.1,
      -32.95
     ],
-    "superficieHa": null,
-    "ejemplo": true
+    "ejemplo": true,
+    "superficie_ha": null
    },
    "geometry": {
     "type": "Polygon",
@@ -96,8 +96,8 @@
      -72.0,
      -39.55
     ],
-    "superficieHa": null,
-    "ejemplo": true
+    "ejemplo": true,
+    "superficie_ha": null
    },
    "geometry": {
     "type": "Polygon",
@@ -138,8 +138,8 @@
      -73.05,
      -51.0
     ],
-    "superficieHa": null,
-    "ejemplo": true
+    "ejemplo": true,
+    "superficie_ha": null
    },
    "geometry": {
     "type": "Polygon",
