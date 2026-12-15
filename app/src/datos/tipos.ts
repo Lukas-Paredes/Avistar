@@ -1,0 +1,85 @@
+// Formatos de datos que usa la app. Los hilos de datos (Tareas 2, 3 y 4)
+// deben producir archivos con esta forma. Ver docs/FORMATO_DATOS_APP.md.
+
+/** Nivel de probabilidad de ver un ave en un lugar y mes. */
+export type Nivel = 'muy_probable' | 'a_veces' | 'rara';
+
+/** Crédito de una foto o sonido (formato de docs/ESPECIES.md). */
+export interface Credito {
+  archivo: string;
+  pagina?: string;
+  autor: string;
+  licencia: string; // solo licencias con uso comercial (sin NC ni ND)
+  fecha?: string;
+}
+
+/** Especie, igual que datos/procesados/especies.json (ver docs/ESPECIES.md). */
+export interface Especie {
+  id: string;
+  nombre_comun: string;
+  nombre_cientifico: string;
+  familia: string | null;
+  endemica: boolean | null;
+  estatus: string | null;
+  migratoria: boolean | null;
+  /** Meses (1 a 12) en que está en Chile. */
+  meses_presente: number[] | null;
+  conservacion: {
+    chile: { categoria: string; decreto?: string } | null;
+    uicn: { categoria: string } | null;
+  };
+  /** Si es true, nunca se muestra ubicación más fina que el lugar. */
+  sensible: boolean;
+  /** El canto o llamado propio de esta especie. */
+  sonido: Credito | null;
+  // Campos que llegan con las Tareas 5 y 6:
+  foto?: Credito | null;
+  ficha?: string | null;
+  faltantes?: string[];
+}
+
+export interface ArchivoEspecies {
+  version_formato: number;
+  ejemplo?: boolean;
+  especies: Especie[];
+}
+
+export interface PropiedadesLugar {
+  id: string;
+  nombre: string;
+  tipo: 'parque' | 'reserva' | 'monumento' | 'otro';
+  region: string;
+  /** [longitud, latitud] */
+  centro: [number, number];
+  superficie_ha: number | null;
+}
+
+export interface Lugar {
+  type: 'Feature';
+  properties: PropiedadesLugar;
+  geometry:
+    | { type: 'Polygon'; coordinates: number[][][] }
+    | { type: 'MultiPolygon'; coordinates: number[][][][] };
+}
+
+export interface ColeccionLugares {
+  type: 'FeatureCollection';
+  features: Lugar[];
+}
+
+/** Qué tan probable es ver una especie en un lugar, mes a mes (enero = índice 0). */
+export interface Presencia {
+  lugar: string;
+  especie: string;
+  porMes: (Nivel | null)[];
+}
+
+/** Lo que anota la persona. Se guarda solo en su teléfono. */
+export interface Avistamiento {
+  id: string;
+  especie: string;
+  /** id del lugar, o null si fue fuera de todo lugar ("otro sector"). */
+  lugar: string | null;
+  fecha: string; // ISO
+  nota?: string;
+}

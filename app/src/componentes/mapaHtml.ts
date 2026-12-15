@@ -1,0 +1,57 @@
+import type { ColeccionLugares } from '../datos/tipos';
+// El motor del mapa va dentro de la app (no se descarga): funciona sin internet.
+import { MAPLIBRE_CSS, MAPLIBRE_JS } from './maplibre.generado';
+
+// Mapa base: OpenFreeMap (datos de OpenStreetMap, uso comercial permitido, sin clave).
+// Nunca usar tile.openstreetmap.org directo. Créditos visibles en la esquina del mapa.
+export const ESTILO_MAPA = 'https://tiles.openfreemap.org/styles/liberty';
+
+/** Página HTML con el mapa. Se muestra dentro de un WebView (Android) o un iframe (web). */
+export function mapaHtml(lugares: ColeccionLugares) {
+  return `<!DOCTYPE html><html lang="es"><head>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<style>${MAPLIBRE_CSS}</style>
+<script>${MAPLIBRE_JS}</script>
+<style>html,body,#m{margin:0;height:100%;font-family:sans-serif}</style>
+</head><body><div id="m" role="application" aria-label="Mapa de lugares para ver aves"></div><script>
+var lugares = ${JSON.stringify(lugares)};
+function avisar(msg){var t=JSON.stringify(msg);
+  if(window.ReactNativeWebView){window.ReactNativeWebView.postMessage(t)}else{window.parent.postMessage(t,'*')}}
+var mapa = new maplibregl.Map({container:'m', style:'${ESTILO_MAPA}', center:[-71,-36], zoom:3.4,
+  attributionControl:{compact:false}});
+// Sin internet (común en parques): si el mapa base no carga, se usa un fondo liso
+// y los lugares se siguen viendo. Mapa de Chile incluido y descarga por parque: pendiente.
+var respaldo=false;
+mapa.on('error', function(e){
+  if(respaldo || mapa.isStyleLoaded()) return;
+  respaldo=true;
+  mapa.setStyle({version:8,sources:{},layers:[{id:'fondo',type:'background',paint:{'background-color':'#E8E2D4'}}]});
+});
+var clicsListos=false;
+mapa.on('style.load', function(){
+  if(mapa.getSource('lugares')) return;
+  mapa.addSource('lugares',{type:'geojson',data:lugares});
+  mapa.addLayer({id:'relleno',type:'fill',source:'lugares',paint:{'fill-color':'#1F4D3A','fill-opacity':0.35}});
+  mapa.addLayer({id:'borde',type:'line',source:'lugares',paint:{'line-color':'#1F4D3A','line-width':2}});
+  var puntos={type:'FeatureCollection',features:lugares.features.map(function(f){
+    return {type:'Feature',properties:f.properties,geometry:{type:'Point',coordinates:f.properties.centro}}})};
+  mapa.addSource('centros',{type:'geojson',data:puntos});
+  mapa.addLayer({id:'punto',type:'circle',source:'centros',paint:{'circle-radius':9,'circle-color':'#1F4D3A','circle-stroke-color':'#fff','circle-stroke-width':2}});
+  if(!respaldo) mapa.addLayer({id:'nombre',type:'symbol',source:'centros',layout:{'text-field':['get','nombre'],'text-offset':[0,1.3],'text-anchor':'top','text-size':14,'text-font':['Noto Sans Bold']},
+    paint:{'text-color':'#1D2420','text-halo-color':'#fff','text-halo-width':2}});
+  if(clicsListos){avisar({tipo:'listo'});return;}
+  clicsListos=true;
+  ['relleno','punto','nombre'].forEach(function(c){
+    mapa.on('click',c,function(e){avisar({tipo:'lugar',id:e.features[0].properties.id})});
+    mapa.on('mouseenter',c,function(){mapa.getCanvas().style.cursor='pointer'});
+    mapa.on('mouseleave',c,function(){mapa.getCanvas().style.cursor=''});
+  });
+  avisar({tipo:'listo'});
+});
+var yo=null;
+window.centrar=function(lon,lat,marcar){
+  mapa.flyTo({center:[lon,lat],zoom:9});
+  if(marcar){ if(yo) yo.remove(); yo=new maplibregl.Marker({color:'#8A4B12'}).setLngLat([lon,lat]).addTo(mapa); }
+};
+</script></body></html>`;
+}
