@@ -8,7 +8,11 @@ import type { ArchivoEspecies, ColeccionLugares, Nivel, Presencia, TextoAve } fr
 
 export const DATOS_DE_EJEMPLO = false;
 
-export const especies = [...(especiesJson as ArchivoEspecies).especies].sort((a, b) =>
+// 7 aves no tienen nombre común con fuente abierta: se muestra su nombre científico (no se inventa uno).
+export const especies = (especiesJson as ArchivoEspecies).especies.map((e) => ({
+  ...e,
+  nombre_comun: e.nombre_comun || e.nombre_cientifico,
+})).sort((a, b) =>
   a.nombre_comun.localeCompare(b.nombre_comun, 'es'),
 );
 export const lugares = [...(lugaresJson as unknown as ColeccionLugares).features].sort((a, b) =>

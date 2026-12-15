@@ -1,6 +1,6 @@
 # App Avistar (Expo, Android primero)
 
-Esqueleto de la app. Hoy usa **datos de ejemplo falsos** (`src/datos/ejemplo/`); se nota con un aviso amarillo en cada pantalla.
+La app usa los datos reales de `datos/procesados/` (478 aves, 103 lugares, historias y cantos). `npm install` los copia a `src/datos/reales/`. Si cambian los datos, correr `npm run datos`.
 
 ## Cómo correrla
 
@@ -22,7 +22,7 @@ npx tsc --noEmit        # revisar tipos
 | `src/app/(tabs)/perfil.tsx` | Perfil: tus números, tus anotaciones, privacidad, créditos |
 | `src/app/ave/[id].tsx` | Ficha del ave: foto, canto, datos, dónde verla este mes, créditos |
 | `src/app/anotar.tsx` | "La vi": anotar un avistamiento (pide confirmar si es rara) |
-| `src/datos/` | Tipos y acceso a datos. Para usar datos reales se cambian 3 líneas en `index.ts` |
+| `src/datos/` | Tipos y acceso a datos. `entradas.ts`: enlaces de entradas y horarios de cada parque |
 | `src/almacen/Estado.tsx` | Avistamientos guardados solo en el teléfono (AsyncStorage) |
 | `src/componentes/mapaHtml.ts` | El mapa (MapLibre GL dentro de un WebView) |
 
