@@ -1,0 +1,67 @@
+{
+ "fecha": "2026-12-15",
+ "especies": {
+  "Accipiter bicolor": [],
+  "Accipiter chilensis": [],
+  "Actitis macularius": [],
+  "Aeronautes andecolus": [],
+  "Agelasticus thilius": [],
+  "Agriornis andicola": [],
+  "Agriornis lividus": [],
+  "Agriornis micropterus": [],
+  "Agriornis montanus": [
+   {
+    "titulo": "File:Agriornis montanus - Black-billed Shrike-Tyrant XC249492.mp3",
+    "archivo": "https://commons.wikimedia.org/wiki/Special:FilePath/Agriornis_montanus_-_Black-billed_Shrike-Tyrant_XC249492.mp3",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Agriornis_montanus_-_Black-billed_Shrike-Tyrant_XC249492.mp3",
+    "licencia": "CC BY-SA 4.0",
+    "autor": "Niels Krabbe",
+    "descripcion": "File:Agriornis montanus - Black-billed Shrike-Tyrant XC249492.mp3"
+   }
+  ],
+  "Anairetes fernandezianus": [],
+  "Anairetes flavirostris": [],
+  "Anairetes parulus": [
+   {
+    "titulo": "File:Anairetes parulus - Tufted Tit-Tyrant XC248346.mp3",
+    "archivo": "https://commons.wikimedia.org/wiki/Special:FilePath/Anairetes_parulus_-_Tufted_Tit-Tyrant_XC248346.mp3",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Anairetes_parulus_-_Tufted_Tit-Tyrant_XC248346.mp3",
+    "licencia": "CC BY-SA 4.0",
+    "autor": "Niels Krabbe",
+    "descripcion": "File:Anairetes parulus - Tufted Tit-Tyrant XC248346.mp3"
+   }
+  ],
+  "Anairetes reguloides": [],
+  "Anas bahamensis": [],
+  "Anas flavirostris": [],
+  "Anas georgica": [],
+  "Anas platyrhynchos": [
+   {
+    "titulo": "File:Anas platyrhynchos - Mallard - XC112828.ogg",
+    "archivo": "https://commons.wikimedia.org/wiki/Special:FilePath/Anas_platyrhynchos_-_Mallard_-_XC112828.ogg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_-_Mallard_-_XC112828.ogg",
+    "licencia": "CC BY-SA 3.0",
+    "autor": "Jonathon Jongsma",
+    "descripcion": "File:Anas platyrhynchos - Mallard - XC112828.ogg"
+   }
+  ],
+  "Anous albivitta": [],
+  "Anous stolidus": [],
+  "Anser anser": [
+   {
+    "titulo": "File:Anser anser - Greylag Goose XC436358.mp3",
+    "archivo": "https://commons.wikimedia.org/wiki/Special:FilePath/Anser_anser_-_Greylag_Goose_XC436358.mp3",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Anser_anser_-_Greylag_Goose_XC436358.mp3",
+    "licencia": "CC BY-SA 4.0",
+    "autor": "Joost van Bruggen",
+    "descripcion": "File:Anser anser - Greylag Goose XC436358.mp3"
+   }
+  ],
+  "Anthus correndera": [],
+  "Anthus hellmayri": [],
+  "Anthus peruvianus": [],
+  "Aphrastura masafuerae": [],
+  "Aphrastura spinicauda": [],
+  "Aptenodytes forsteri": []
+ }
+}
