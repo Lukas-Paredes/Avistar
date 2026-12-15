@@ -4,6 +4,9 @@ import { MAPLIBRE_CSS, MAPLIBRE_JS } from './maplibre.generado';
 // Mapa base de Chile (regiones, países vecinos, lagos grandes; Natural Earth, dominio público).
 // Va dentro de la app y se ve cuando no hay internet. Sale de datos/procesados/mapa_base_chile.geojson.
 import { MAPA_BASE_CHILE } from './mapaBase.generado';
+// Relieve (sombra de cerros) de la zona piloto, Copernicus DEM. Va dentro de la app.
+// Sale de datos/procesados/relieve.json (herramientas/relieve.py).
+import { RELIEVE } from './relieve.generado';
 
 // Mapa base: OpenFreeMap (datos de OpenStreetMap, uso comercial permitido, sin clave).
 // Nunca usar tile.openstreetmap.org directo. Créditos visibles en la esquina del mapa.
@@ -12,6 +15,7 @@ export const ESTILO_MAPA = 'https://tiles.openfreemap.org/styles/liberty';
 /** Página HTML con el mapa. Se muestra dentro de un WebView (Android) o un iframe (web). */
 export function mapaHtml(lugares: ColeccionLugares) {
   return `<!DOCTYPE html><html lang="es"><head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <style>${MAPLIBRE_CSS}</style>
 <script>${MAPLIBRE_JS}</script>
@@ -19,6 +23,7 @@ export function mapaHtml(lugares: ColeccionLugares) {
 </head><body><div id="m" role="application" aria-label="Mapa de lugares para ver aves"></div><script>
 var lugares = ${JSON.stringify(lugares)};
 var baseChile = ${JSON.stringify(MAPA_BASE_CHILE)};
+var relieve = ${JSON.stringify(RELIEVE)};
 function avisar(msg){var t=JSON.stringify(msg);
   if(window.ReactNativeWebView){window.ReactNativeWebView.postMessage(t)}else{window.parent.postMessage(t,'*')}}
 var mapa = new maplibregl.Map({container:'m', style:'${ESTILO_MAPA}', center:[-71,-36], zoom:3.4,
@@ -40,8 +45,25 @@ mapa.on('error', function(e){
   respaldo=true;
   mapa.setStyle(estiloSinInternet);
 });
+// Relieve: las teselas vienen dentro de la app y se entregan por un protocolo propio,
+// nunca desde internet. Donde no hay tesela (mar, fuera de la zona) va una imagen vacía.
+var VACIA=Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=='),function(c){return c.charCodeAt(0)}).buffer;
+maplibregl.addProtocol('relieve', function(p){
+  var b=relieve.teselas[p.url.replace('relieve://','')];
+  return Promise.resolve({data: b ? Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)}).buffer : VACIA});
+});
+function agregarRelieve(){
+  if(mapa.getSource('relieve')) return;
+  mapa.addSource('relieve',{type:'raster',tiles:['relieve://{z}/{x}/{y}'],tileSize:256,
+    minzoom:relieve.zmin,maxzoom:relieve.zmax,bounds:relieve.caja,attribution:relieve.atribucion});
+  // Debajo de los nombres del mapa en línea, si los hay.
+  var capas=mapa.getStyle().layers, antes;
+  for(var i=0;i<capas.length;i++){ if(capas[i].type==='symbol'){ antes=capas[i].id; break; } }
+  mapa.addLayer({id:'relieve',type:'raster',source:'relieve',paint:{'raster-fade-duration':0}},antes);
+}
 var clicsListos=false;
 mapa.on('style.load', function(){
+  agregarRelieve();
   if(mapa.getSource('lugares')) return;
   mapa.addSource('lugares',{type:'geojson',data:lugares});
   mapa.addLayer({id:'relleno',type:'fill',source:'lugares',paint:{'fill-color':'#1F4D3A','fill-opacity':0.35}});

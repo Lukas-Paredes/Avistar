@@ -40,4 +40,6 @@ yarn-error.*
 /ios
 /android
 src/componentes/maplibre.generado.ts
+src/datos/reales/
 src/componentes/mapaBase.generado.ts
+src/componentes/relieve.generado.ts

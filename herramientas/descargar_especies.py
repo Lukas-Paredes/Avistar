@@ -864,6 +864,14 @@ def armar() -> None:
                         "Chile»: nombre común usado en Chile y marcas (endémica, accidental, "
                         "hipotética, introducida, extinta)", "enlace": anexo_desc["url_revision"],
                         "licencia": anexo_desc["licencia"], "fecha": anexo_desc["fecha"]})
+    # Tarea 4: meses_presente, estatus y migratoria desde los conteos de GBIF por mes.
+    import calcular_presencia  # noqa: E402 (import aquí para evitar import circular)
+    calcular_presencia.completar_especies(especies)
+    if calcular_presencia.CONTEO_CHILE.exists():
+        fuentes.append({"id": "gbif_meses", "nombre": "GBIF: registros de aves por mes en Chile "
+                        "(CC0 o CC BY 4.0, observaciones desde 2000) para meses_presente y estatus",
+                        "enlace": "https://www.gbif.org/", "licencia": "CC BY 4.0",
+                        "fecha": leer_json(calcular_presencia.CONTEO_CHILE)["fecha"]})
     esp.guardar(especies, fuentes)
     errores = esp.validar(especies)
     print(f"especies.json: {len(especies)} especies, {len(errores)} problemas")

@@ -1,16 +1,43 @@
-// Punto único de acceso a los datos. Hoy carga datos de EJEMPLO (falsos);
-// cuando estén listos los datos reales, solo se cambian estas tres líneas.
-import especiesJson from './ejemplo/especies.json';
-import lugaresJson from './ejemplo/lugares.json';
-import presenciaJson from './ejemplo/presencia.json';
-import type { ArchivoEspecies, ColeccionLugares, Nivel, Presencia } from './tipos';
+// Punto único de acceso a los datos. Son los datos reales de datos/procesados/,
+// copiados a src/datos/reales/ por scripts/preparar-datos.js (npm install o npm run datos).
+import especiesJson from './reales/especies.json';
+import lugaresJson from './reales/lugares.json';
+import presenciaJson from './reales/presencia.json';
+import textosJson from './reales/textos.json';
+import type { ArchivoEspecies, ColeccionLugares, Nivel, Presencia, TextoAve } from './tipos';
 
-export const DATOS_DE_EJEMPLO = true;
+export const DATOS_DE_EJEMPLO = false;
 
-export const especies = (especiesJson as ArchivoEspecies).especies;
-export const lugares = (lugaresJson as unknown as ColeccionLugares).features;
+// 7 aves no tienen nombre común con fuente abierta: se muestra su nombre científico (no se inventa uno).
+export const especies = (especiesJson as ArchivoEspecies).especies.map((e) => ({
+  ...e,
+  nombre_comun: e.nombre_comun || e.nombre_cientifico,
+})).sort((a, b) =>
+  a.nombre_comun.localeCompare(b.nombre_comun, 'es'),
+);
+export const lugares = [...(lugaresJson as unknown as ColeccionLugares).features].sort((a, b) =>
+  a.properties.nombre.localeCompare(b.properties.nombre, 'es'),
+);
 export const coleccionLugares = lugaresJson as unknown as ColeccionLugares;
 const presencia = presenciaJson as Presencia[];
+/** false mientras no llegue la Tarea 4 (qué aves hay en cada lugar y mes). */
+export const HAY_PRESENCIA = presencia.length > 0;
+export const fuenteTextos = (textosJson as { fuente: { licencia: string; licencia_url: string } }).fuente;
+const textosPorId = new Map((textosJson as { textos: TextoAve[] }).textos.map((t) => [t.id, t]));
+export const textoDe = (id: string) => textosPorId.get(id);
+
+/** Quita tildes y mayúsculas para buscar. */
+export const normalizar = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+export function buscarEspecies(q: string) {
+  const n = normalizar(q.trim());
+  if (!n) return especies;
+  return especies.filter((e) =>
+    [e.nombre_comun, e.nombre_cientifico, ...(e.otros_nombres ?? [])].some((x) => normalizar(x).includes(n)));
+}
+export function buscarLugares(q: string) {
+  const n = normalizar(q.trim());
+  return n ? lugares.filter((l) => normalizar(l.properties.nombre).includes(n)) : lugares;
+}
 
 const especiesPorId = new Map(especies.map((e) => [e.id, e]));
 const lugaresPorId = new Map(lugares.map((l) => [l.properties.id, l]));

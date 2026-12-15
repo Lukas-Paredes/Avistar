@@ -1,6 +1,6 @@
 # Formato de datos que lee la app
 
-La app lee tres archivos. Hoy usa copias de **ejemplo (falsas)** en `app/src/datos/ejemplo/`, con la misma forma que tendrán los reales en `datos/procesados/`. Los tipos exactos están en `app/src/datos/tipos.ts`. Un campo sin fuente va como `null`, nunca inventado.
+La app lee los datos reales de `datos/procesados/`. `app/scripts/preparar-datos.js` los copia (más livianos) a `app/src/datos/reales/` al hacer `npm install` o `npm run datos`; esa carpeta no se sube al repositorio. Los tipos exactos están en `app/src/datos/tipos.ts`. Un campo sin fuente va como `null`, nunca inventado.
 
 | Archivo | Lo arma | Formato |
 | --- | --- | --- |
@@ -12,4 +12,4 @@ La app lee tres archivos. Hoy usa copias de **ejemplo (falsas)** en `app/src/dat
 
 Lista de `{ "lugar": id, "especie": id, "porMes": [12 valores] }`, enero primero. Cada valor es `"muy_probable"`, `"a_veces"`, `"rara"` o `null` (sin registros). Nunca coordenadas: solo lugar.
 
-Para pasar a datos reales se cambian las tres líneas `import ... from './ejemplo/...'` en `app/src/datos/index.ts`.
+Mientras no exista `datos/procesados/presencia.json`, la app dice "Pronto" donde iría la lista de aves por lugar. También lee `textos_wikipedia.json` (ver `docs/TEXTOS.md`) para la historia de cada ave.

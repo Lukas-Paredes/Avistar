@@ -1,0 +1,4 @@
+# Solo para herramientas/relieve.py (relieve desde Copernicus DEM)
+numpy
+rasterio
+Pillow
