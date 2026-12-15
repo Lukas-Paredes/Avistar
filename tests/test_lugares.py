@@ -256,3 +256,23 @@ def test_lugares_reales_tienen_nombre_region_y_poligono_valido():
     datos = json.loads(ps.SALIDA.read_text(encoding="utf-8"))
     errores = vl.validar(datos)
     assert errores == [], "\n".join(errores[:30])
+
+
+def test_web_mercator():
+    prj = ('PROJCS["WGS_1984_Web_Mercator_Auxiliary_Sphere",GEOGCS["GCS_WGS_1984",'
+           'DATUM["D_WGS_1984",SPHEROID["WGS_1984",6378137.0,298.257223563]]],'
+           'PROJECTION["Mercator_Auxiliary_Sphere"],UNIT["Meter",1.0]]')
+    t = ps.crear_transformador(prj)
+    lon, lat = t(0.0, 0.0)
+    assert abs(lon) < 1e-9 and abs(lat) < 1e-9
+    # Santiago aprox. (-70.65, -33.45) en EPSG:3857
+    lon, lat = t(-7864722.0, -3955187.4)
+    assert abs(lon + 70.65) < 0.01 and abs(lat + 33.45) < 0.01
+
+
+def test_abreviaturas_y_regiones():
+    assert ps.nombre_completo("P.N.Alerce Costero", "parque") == "Parque Nacional Alerce Costero"
+    assert ps.nombre_completo("R.N. El Yali", "reserva") == "Reserva Nacional El Yali"
+    assert ps.nombre_completo("M.N.La Portada", "monumento") == "Monumento Natural La Portada"
+    assert ps.region_oficial("Región de la Araucania") == "Región de La Araucanía"
+    assert ps.region_oficial("Región del Bío-Bío, Región de Ñuble") == "Región del Biobío, Región de Ñuble"

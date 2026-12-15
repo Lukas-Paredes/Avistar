@@ -179,6 +179,16 @@ def _param(prj: str, nombre: str) -> float | None:
     return float(m.group(1)) if m else None
 
 
+RADIO_WEB_MERCATOR = 6378137.0
+
+
+def web_mercator_inversa(x: float, y: float) -> tuple[float, float]:
+    """Web Mercator (EPSG:3857) → longitud, latitud WGS84 en grados."""
+    lon = math.degrees(x / RADIO_WEB_MERCATOR)
+    lat = math.degrees(2 * math.atan(math.exp(y / RADIO_WEB_MERCATOR)) - math.pi / 2)
+    return lon, lat
+
+
 def crear_transformador(prj: str):
     """Devuelve una función (x, y) -> (lon, lat) en grados según el .prj."""
     p = prj.upper()
@@ -191,6 +201,9 @@ def crear_transformador(prj: str):
         if p.strip().startswith("GEOGCS"):
             return lambda x, y: (x, y)
         raise ValueError(f"No entiendo el .prj: {prj[:80]}")
+    if "WEB_MERCATOR" in p or "MERCATOR_AUXILIARY_SPHERE" in p or "PSEUDO_MERCATOR" in p:
+        # Web Mercator (EPSG:3857): esfera de radio 6378137 m. Así viene Snaspe.zip (2019).
+        return web_mercator_inversa
     if "TRANSVERSE_MERCATOR" not in p:
         raise ValueError(f"Proyección no soportada: {prj[:120]}")
     m = re.search(r'SPHEROID\["[^"]*",\s*([-\d.eE+]+),\s*([-\d.eE+]+)', prj, re.IGNORECASE)
@@ -553,8 +566,29 @@ PREFIJOS = {
 }
 
 
+# La capa 2019 de la BCN abrevia: "P.N.Lauca", "R.N. El Yali", "M.N.La Portada".
+ABREVIATURAS = re.compile(r"^\s*(?:P|R|M)\.\s*N\.\s*", re.IGNORECASE)
+
+# Misma región escrita de distintas formas en la fuente → nombre oficial.
+REGIONES = {
+    "region de la araucania": "Región de La Araucanía",
+    "region del bio-bio": "Región del Biobío",
+    "region del biobio": "Región del Biobío",
+    "region de aysen del gral.ibanez del campo": "Región de Aysén del General Carlos Ibáñez del Campo",
+    "region de aysen del gral. ibanez del campo": "Región de Aysén del General Carlos Ibáñez del Campo",
+}
+
+
+def region_oficial(region: str) -> str:
+    """Unifica la escritura de cada región (sin cambiar cuál región es)."""
+    partes = [r.strip() for r in region.split(",") if r.strip()]
+    oficiales = {_norm(k): v for k, v in REGIONES.items()}
+    return ", ".join(oficiales.get(_norm(r), r) for r in partes)
+
+
 def nombre_completo(nombre: str, tipo: str) -> str:
     """Agrega 'Parque Nacional' etc. si el nombre de la fuente no lo trae."""
+    nombre = ABREVIATURAS.sub("", nombre).strip()
     prefijo = PREFIJOS.get(tipo)
     if prefijo and tipo not in _norm(nombre):
         return f"{prefijo} {nombre}"
@@ -594,7 +628,7 @@ def procesar(entrada: Path, tolerancia: float = TOLERANCIA) -> tuple[dict, list[
              "sup_ok": True, "anillos": [], "fuente": nombre_fuente},
         )
         region = str(at.get(campos["region"]) or "").strip() if campos["region"] else ""
-        region = nombre_bonito(region)
+        region = region_oficial(nombre_bonito(region))
         if region and region not in g["regiones"]:
             g["regiones"].append(region)
         sup = at.get(campos["superficie"]) if campos["superficie"] else None

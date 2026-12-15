@@ -9,7 +9,7 @@ Es la base del mapa: cada lugar es un área con nombre, tipo, región, superfici
 | Áreas Silvestres Protegidas del Estado (SNASPE) | Biblioteca del Congreso Nacional (BCN), Mapoteca SIIT, archivo `Snaspe.zip`: <https://www.bcn.cl/siit/mapas_vectoriales/index_html> | La página dice: *"pueden usar libremente esta información, señalando como fuente a la Biblioteca del Congreso Nacional de Chile"*. Es material referencial, no sirve para precisión geodésica (para la app basta). |
 
 Enlace directo del archivo (según la página de la Mapoteca): `https://www.bcn.cl/obtienearchivo?id=repositorio/10221/10404/2/Snaspe.zip`.
-La página no dice la fecha de la capa; sus datos son de ediciones entre 2014 y 2018. Por eso hay parques nuevos que faltan: ver [LUGARES_FALTANTES.md](LUGARES_FALTANTES.md).
+La página no dice la fecha de la capa; los archivos dentro del zip son de 2019. Por eso hay parques nuevos que faltan: ver [LUGARES_FALTANTES.md](LUGARES_FALTANTES.md).
 
 ## Cómo se genera
 
@@ -50,6 +50,21 @@ Después de descargar, agregar la fila de `lugares.geojson` en [LICENCIAS.md](LI
 | `centro` | `[longitud, latitud]` de un punto dentro del área |
 
 El borde va como `Polygon` o `MultiPolygon` (estándar GeoJSON RFC 7946).
+
+## Resultado de la versión descargada (15 dic 2026)
+
+- 103 lugares: 38 parques, 48 reservas, 16 monumentos y 1 santuario ("Estero Quitralco", queda como `otro`). Pesa 4,2 MB.
+- La capa viene en Web Mercator (EPSG:3857); el convertidor la pasa a longitud y latitud.
+- La fuente abrevia los nombres ("P.N.Lauca"); en `nombre` se escriben completos y `nombre_fuente` queda tal cual.
+- La misma región viene escrita de varias formas ("Araucania" / "Araucanía", "Bío-Bío"); se unifica la escritura, sin cambiar la región.
+- La fuente no trae superficie oficial: `superficie_ha` queda vacía.
+- Se descartaron 12 polígonos chicos sin nombre (Aysén y Magallanes) y 4 anillos inválidos de la fuente.
+
+Cosas raras de la fuente, que se dejan como vienen (no se inventa):
+
+- **Reserva Nacional Río Blanco** dice "Región de Tarapacá", pero su borde está en la Región de Valparaíso (Los Andes).
+- **Radal Siete Tazas** aparece dos veces, como parque y como reserva.
+- **Parque Pumalín** figura sin "Nacional" (en 2019 era privado; hoy es Parque Nacional Pumalín Douglas Tompkins).
 
 ## Ubicaciones sensibles
 
