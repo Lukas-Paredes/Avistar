@@ -1,0 +1,578 @@
+[
+ {
+  "lugar": "norte",
+  "especie": "ave-ejemplo-6",
+  "porMes": [
+   "rara",
+   "a_veces",
+   "rara",
+   "rara",
+   "muy_probable",
+   "muy_probable",
+   "rara",
+   "a_veces",
+   "rara",
+   "muy_probable",
+   "rara",
+   "rara"
+  ]
+ },
+ {
+  "lugar": "norte",
+  "especie": "ave-ejemplo-3",
+  "porMes": [
+   null,
+   "a_veces",
+   null,
+   "rara",
+   null,
+   "rara",
+   "rara",
+   "a_veces",
+   "rara",
+   null,
+   "rara",
+   "rara"
+  ]
+ },
+ {
+  "lugar": "norte",
+  "especie": "ave-ejemplo-7",
+  "porMes": [
+   "rara",
+   "rara",
+   null,
+   null,
+   null,
+   "rara",
+   "a_veces",
+   "a_veces",
+   "rara",
+   "a_veces",
+   "a_veces",
+   "rara"
+  ]
+ },
+ {
+  "lugar": "norte",
+  "especie": "ave-ejemplo-1",
+  "porMes": [
+   "a_veces",
+   "a_veces",
+   "a_veces",
+   "rara",
+   "a_veces",
+   "muy_probable",
+   "a_veces",
+   "muy_probable",
+   "a_veces",
+   "rara",
+   "rara",
+   "muy_probable"
+  ]
+ },
+ {
+  "lugar": "norte",
+  "especie": "ave-ejemplo-2",
+  "porMes": [
+   "rara",
+   "rara",
+   "a_veces",
+   "a_veces",
+   null,
+   null,
+   "rara",
+   "rara",
+   "rara",
+   "a_veces",
+   "a_veces",
+   null
+  ]
+ },
+ {
+  "lugar": "norte",
+  "especie": "ave-ejemplo-10",
+  "porMes": [
+   "rara",
+   "a_veces",
+   null,
+   null,
+   "rara",
+   "a_veces",
+   "rara",
+   "a_veces",
+   "rara",
+   null,
+   "a_veces",
+   "rara"
+  ]
+ },
+ {
+  "lugar": "norte",
+  "especie": "ave-ejemplo-5",
+  "porMes": [
+   null,
+   "a_veces",
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   "rara",
+   "rara",
+   "rara"
+  ]
+ },
+ {
+  "lugar": "norte",
+  "especie": "ave-ejemplo-9",
+  "porMes": [
+   "muy_probable",
+   "muy_probable",
+   "muy_probable",
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   "muy_probable",
+   "a_veces",
+   "muy_probable"
+  ]
+ },
+ {
+  "lugar": "centro",
+  "especie": "ave-ejemplo-8",
+  "porMes": [
+   "muy_probable",
+   "a_veces",
+   "muy_probable",
+   "a_veces",
+   "a_veces",
+   "rara",
+   "a_veces",
+   "a_veces",
+   "a_veces",
+   "a_veces",
+   "rara",
+   "muy_probable"
+  ]
+ },
+ {
+  "lugar": "centro",
+  "especie": "ave-ejemplo-7",
+  "porMes": [
+   "muy_probable",
+   "muy_probable",
+   "muy_probable",
+   "a_veces",
+   "muy_probable",
+   "muy_probable",
+   "muy_probable",
+   "muy_probable",
+   "muy_probable",
+   "a_veces",
+   "muy_probable",
+   "muy_probable"
+  ]
+ },
+ {
+  "lugar": "centro",
+  "especie": "ave-ejemplo-9",
+  "porMes": [
+   "muy_probable",
+   "muy_probable",
+   "rara",
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   "muy_probable",
+   "muy_probable",
+   "rara"
+  ]
+ },
+ {
+  "lugar": "centro",
+  "especie": "ave-ejemplo-5",
+  "porMes": [
+   null,
+   "rara",
+   "a_veces",
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   "rara",
+   null,
+   "rara"
+  ]
+ },
+ {
+  "lugar": "centro",
+  "especie": "ave-ejemplo-3",
+  "porMes": [
+   "a_veces",
+   "a_veces",
+   "a_veces",
+   "muy_probable",
+   "a_veces",
+   "muy_probable",
+   "a_veces",
+   "a_veces",
+   "muy_probable",
+   "muy_probable",
+   "muy_probable",
+   "muy_probable"
+  ]
+ },
+ {
+  "lugar": "centro",
+  "especie": "ave-ejemplo-11",
+  "porMes": [
+   "a_veces",
+   "muy_probable",
+   "rara",
+   "rara",
+   "muy_probable",
+   "muy_probable",
+   "muy_probable",
+   "muy_probable",
+   "a_veces",
+   "rara",
+   "a_veces",
+   "rara"
+  ]
+ },
+ {
+  "lugar": "centro",
+  "especie": "ave-ejemplo-4",
+  "porMes": [
+   "muy_probable",
+   "muy_probable",
+   "muy_probable",
+   "muy_probable",
+   "a_veces",
+   "muy_probable",
+   "muy_probable",
+   "muy_probable",
+   "a_veces",
+   "muy_probable",
+   "a_veces",
+   "muy_probable"
+  ]
+ },
+ {
+  "lugar": "centro",
+  "especie": "ave-ejemplo-10",
+  "porMes": [
+   "muy_probable",
+   "muy_probable",
+   "muy_probable",
+   "muy_probable",
+   "muy_probable",
+   "muy_probable",
+   "muy_probable",
+   "muy_probable",
+   "muy_probable",
+   "muy_probable",
+   "muy_probable",
+   "muy_probable"
+  ]
+ },
+ {
+  "lugar": "sur",
+  "especie": "ave-ejemplo-6",
+  "porMes": [
+   "muy_probable",
+   "a_veces",
+   "a_veces",
+   "rara",
+   "a_veces",
+   "rara",
+   "a_veces",
+   "muy_probable",
+   "a_veces",
+   "a_veces",
+   "a_veces",
+   "muy_probable"
+  ]
+ },
+ {
+  "lugar": "sur",
+  "especie": "ave-ejemplo-1",
+  "porMes": [
+   "a_veces",
+   "muy_probable",
+   "muy_probable",
+   "a_veces",
+   "a_veces",
+   "muy_probable",
+   "muy_probable",
+   "muy_probable",
+   "muy_probable",
+   "muy_probable",
+   "muy_probable",
+   "a_veces"
+  ]
+ },
+ {
+  "lugar": "sur",
+  "especie": "ave-ejemplo-11",
+  "porMes": [
+   "muy_probable",
+   "muy_probable",
+   "muy_probable",
+   "a_veces",
+   "muy_probable",
+   "muy_probable",
+   "muy_probable",
+   "a_veces",
+   "muy_probable",
+   "muy_probable",
+   "muy_probable",
+   "muy_probable"
+  ]
+ },
+ {
+  "lugar": "sur",
+  "especie": "ave-ejemplo-5",
+  "porMes": [
+   "muy_probable",
+   "muy_probable",
+   "muy_probable",
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   "a_veces",
+   "a_veces",
+   "a_veces"
+  ]
+ },
+ {
+  "lugar": "sur",
+  "especie": "ave-ejemplo-8",
+  "porMes": [
+   "muy_probable",
+   "muy_probable",
+   "muy_probable",
+   "muy_probable",
+   "a_veces",
+   "muy_probable",
+   "muy_probable",
+   "muy_probable",
+   "muy_probable",
+   "muy_probable",
+   "muy_probable",
+   "muy_probable"
+  ]
+ },
+ {
+  "lugar": "sur",
+  "especie": "ave-ejemplo-3",
+  "porMes": [
+   null,
+   "rara",
+   "a_veces",
+   "a_veces",
+   "rara",
+   "rara",
+   null,
+   "a_veces",
+   "rara",
+   null,
+   "rara",
+   "rara"
+  ]
+ },
+ {
+  "lugar": "sur",
+  "especie": "ave-ejemplo-2",
+  "porMes": [
+   "a_veces",
+   null,
+   null,
+   "rara",
+   "a_veces",
+   null,
+   null,
+   "rara",
+   "rara",
+   "rara",
+   null,
+   null
+  ]
+ },
+ {
+  "lugar": "sur",
+  "especie": "ave-ejemplo-9",
+  "porMes": [
+   "muy_probable",
+   "a_veces",
+   "a_veces",
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   "muy_probable",
+   "muy_probable",
+   "muy_probable"
+  ]
+ },
+ {
+  "lugar": "austral",
+  "especie": "ave-ejemplo-12",
+  "porMes": [
+   "a_veces",
+   "muy_probable",
+   "a_veces",
+   "muy_probable",
+   "rara",
+   "muy_probable",
+   "muy_probable",
+   "a_veces",
+   "rara",
+   "a_veces",
+   "muy_probable",
+   "rara"
+  ]
+ },
+ {
+  "lugar": "austral",
+  "especie": "ave-ejemplo-5",
+  "porMes": [
+   "rara",
+   null,
+   "rara",
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   "rara",
+   "rara",
+   "rara"
+  ]
+ },
+ {
+  "lugar": "austral",
+  "especie": "ave-ejemplo-8",
+  "porMes": [
+   "a_veces",
+   "rara",
+   null,
+   "a_veces",
+   "a_veces",
+   "rara",
+   "rara",
+   "rara",
+   "a_veces",
+   "a_veces",
+   "rara",
+   "a_veces"
+  ]
+ },
+ {
+  "lugar": "austral",
+  "especie": "ave-ejemplo-9",
+  "porMes": [
+   "rara",
+   "rara",
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   "rara",
+   null,
+   "rara"
+  ]
+ },
+ {
+  "lugar": "austral",
+  "especie": "ave-ejemplo-10",
+  "porMes": [
+   "muy_probable",
+   "muy_probable",
+   "a_veces",
+   "muy_probable",
+   "muy_probable",
+   "muy_probable",
+   "a_veces",
+   "a_veces",
+   "muy_probable",
+   "a_veces",
+   "a_veces",
+   "muy_probable"
+  ]
+ },
+ {
+  "lugar": "austral",
+  "especie": "ave-ejemplo-11",
+  "porMes": [
+   "rara",
+   "a_veces",
+   "a_veces",
+   "a_veces",
+   "muy_probable",
+   "a_veces",
+   "muy_probable",
+   "a_veces",
+   "muy_probable",
+   "a_veces",
+   "rara",
+   "a_veces"
+  ]
+ },
+ {
+  "lugar": "austral",
+  "especie": "ave-ejemplo-2",
+  "porMes": [
+   "rara",
+   "a_veces",
+   null,
+   "rara",
+   null,
+   null,
+   "rara",
+   null,
+   "rara",
+   null,
+   "rara",
+   null
+  ]
+ },
+ {
+  "lugar": "austral",
+  "especie": "ave-ejemplo-7",
+  "porMes": [
+   "rara",
+   "a_veces",
+   "muy_probable",
+   "a_veces",
+   "a_veces",
+   "rara",
+   "a_veces",
+   "rara",
+   "a_veces",
+   "a_veces",
+   "rara",
+   "a_veces"
+  ]
+ }
+]

@@ -1,0 +1,64 @@
+// Estado de la persona: sus avistamientos y el lugar que eligió.
+// Todo queda guardado SOLO en el teléfono (AsyncStorage). Nada se envía afuera.
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { lugares } from '../datos';
+import type { Avistamiento } from '../datos/tipos';
+
+const CLAVE = 'avistar.avistamientos.v1';
+
+interface Estado {
+  avistamientos: Avistamiento[];
+  vistas: Set<string>;
+  anotar: (a: Omit<Avistamiento, 'id' | 'fecha'>) => Promise<void>;
+  borrarTodo: () => Promise<void>;
+  lugarElegido: string;
+  elegirLugar: (id: string) => void;
+}
+
+const Contexto = createContext<Estado | null>(null);
+
+export function ProveedorEstado({ children }: { children: ReactNode }) {
+  const [avistamientos, setAvistamientos] = useState<Avistamiento[]>([]);
+  const [lugarElegido, elegirLugar] = useState(lugares[0]?.properties.id ?? '');
+
+  useEffect(() => {
+    AsyncStorage.getItem(CLAVE).then((t) => t && setAvistamientos(JSON.parse(t)));
+  }, []);
+
+  const guardar = useCallback(async (lista: Avistamiento[]) => {
+    setAvistamientos(lista);
+    await AsyncStorage.setItem(CLAVE, JSON.stringify(lista));
+  }, []);
+
+  const anotar = useCallback<Estado['anotar']>(
+    (a) =>
+      guardar([
+        { ...a, id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, fecha: new Date().toISOString() },
+        ...avistamientos,
+      ]),
+    [avistamientos, guardar],
+  );
+
+  const borrarTodo = useCallback(() => guardar([]), [guardar]);
+
+  const valor = useMemo(
+    () => ({
+      avistamientos,
+      vistas: new Set(avistamientos.map((a) => a.especie)),
+      anotar,
+      borrarTodo,
+      lugarElegido,
+      elegirLugar,
+    }),
+    [avistamientos, anotar, borrarTodo, lugarElegido],
+  );
+
+  return <Contexto.Provider value={valor}>{children}</Contexto.Provider>;
+}
+
+export function useEstado() {
+  const c = useContext(Contexto);
+  if (!c) throw new Error('useEstado fuera de ProveedorEstado');
+  return c;
+}

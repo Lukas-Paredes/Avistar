@@ -1,0 +1,173 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "norte",
+    "nombre": "Parque de ejemplo Norte",
+    "tipo": "parque",
+    "region": "Región de ejemplo",
+    "centro": [
+     -70.05,
+     -27.1
+    ],
+    "ejemplo": true,
+    "superficie_ha": null
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -70.17,
+       -27.220000000000002
+      ],
+      [
+       -69.92999999999999,
+       -27.220000000000002
+      ],
+      [
+       -69.92999999999999,
+       -26.98
+      ],
+      [
+       -70.17,
+       -26.98
+      ],
+      [
+       -70.17,
+       -27.220000000000002
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "centro",
+    "nombre": "Reserva de ejemplo Centro",
+    "tipo": "reserva",
+    "region": "Región de ejemplo",
+    "centro": [
+     -71.1,
+     -32.95
+    ],
+    "ejemplo": true,
+    "superficie_ha": null
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -71.22,
+       -33.07
+      ],
+      [
+       -70.97999999999999,
+       -33.07
+      ],
+      [
+       -70.97999999999999,
+       -32.830000000000005
+      ],
+      [
+       -71.22,
+       -32.830000000000005
+      ],
+      [
+       -71.22,
+       -33.07
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "sur",
+    "nombre": "Monumento de ejemplo Sur",
+    "tipo": "monumento",
+    "region": "Región de ejemplo",
+    "centro": [
+     -72.0,
+     -39.55
+    ],
+    "ejemplo": true,
+    "superficie_ha": null
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -72.12,
+       -39.669999999999995
+      ],
+      [
+       -71.88,
+       -39.669999999999995
+      ],
+      [
+       -71.88,
+       -39.43
+      ],
+      [
+       -72.12,
+       -39.43
+      ],
+      [
+       -72.12,
+       -39.669999999999995
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "austral",
+    "nombre": "Parque de ejemplo Austral",
+    "tipo": "parque",
+    "region": "Región de ejemplo",
+    "centro": [
+     -73.05,
+     -51.0
+    ],
+    "ejemplo": true,
+    "superficie_ha": null
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -73.17,
+       -51.12
+      ],
+      [
+       -72.92999999999999,
+       -51.12
+      ],
+      [
+       -72.92999999999999,
+       -50.88
+      ],
+      [
+       -73.17,
+       -50.88
+      ],
+      [
+       -73.17,
+       -51.12
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}
