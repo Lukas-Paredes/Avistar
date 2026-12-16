@@ -26,7 +26,9 @@ export const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').to
 /** Región principal de un lugar (si la fuente da dos, la primera). */
 export const regionDe = (l: Lugar) => l.properties.region.split(',')[0].trim();
 export const regionPorSlug = (s: string) => REGIONES.find((r) => slug(r) === s);
-export const lugaresDeRegion = (region: string) => lugares.filter((l) => regionDe(l) === region);
+export const regionesDe = (l: Lugar) => l.properties.region.split(',').map((r) => r.trim());
+/** Lugares de una región. Un parque que cruza dos regiones aparece en las dos. */
+export const lugaresDeRegion = (region: string) => lugares.filter((l) => regionesDe(l).includes(region));
 
 // ---------- Aves de cada lugar ----------
 const ORDEN: Record<Nivel, number> = { muy_probable: 0, a_veces: 1, rara: 2 };

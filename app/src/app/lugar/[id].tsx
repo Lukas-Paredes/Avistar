@@ -8,7 +8,7 @@ import { Creditos, LineaCredito } from '../../componentes/Creditos';
 import { FotoLugar, Progreso, TarjetaAve } from '../../componentes/Tarjetas';
 import { lugar, MESES, mesActual } from '../../datos';
 import { enlaceEntradas } from '../../datos/entradas';
-import { avesDelLugar, fichaLugar, nombreCorto, regionDe } from '../../datos/explorar';
+import { avesDelLugar, fichaLugar, nombreCorto, regionesDe } from '../../datos/explorar';
 import { color } from '../../tema';
 
 function Chip({ texto, activo, onPress }: { texto: string; activo: boolean; onPress: () => void }) {
@@ -42,7 +42,7 @@ export default function Parque() {
         <FotoLugar lugar={l} alto={220} sinTexto />
         <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, padding: 16, backgroundColor: 'rgba(15,35,25,0.55)' }}>
           <Text style={{ color: '#fff', fontSize: 28, fontWeight: '800' }} accessibilityRole="header">{p.nombre}</Text>
-          <Text style={{ color: 'rgba(255,255,255,0.9)', fontSize: 15 }}>{p.categoria_fuente ?? p.tipo} · {nombreCorto(regionDe(l))}</Text>
+          <Text style={{ color: 'rgba(255,255,255,0.9)', fontSize: 15 }}>{p.categoria_fuente ?? p.tipo} · {regionesDe(l).map(nombreCorto).join(' y ')}</Text>
         </View>
       </View>
       {todas.length > 0 && <Progreso vistas={nVistas} total={todas.length} />}
@@ -95,7 +95,7 @@ export default function Parque() {
 
   return (
     <View style={{ flex: 1, backgroundColor: color.fondo }}>
-      <Stack.Screen options={{ title: '' }} />
+      <Stack.Screen options={{ title: p.nombre.replace(/^(Parque Nacional|Reserva Nacional|Monumento Natural|Santuario de la Naturaleza) /, '') }} />
       <FlatList
         data={aves}
         keyExtractor={(a) => a.especie.id}

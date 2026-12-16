@@ -16,7 +16,7 @@ export function FotoAve({ especie, vista, alto = 96, redondeo = 12, atenuar = tr
       style={{ height: alto, borderRadius: redondeo, overflow: 'hidden', backgroundColor: vista ? color.bosqueClaro : '#ECE8E0' }}
     >
       {foto ? (
-        <Image source={foto} style={{ flex: 1, opacity: vista || !atenuar ? 1 : 0.55 }} contentFit="cover" cachePolicy="disk" transition={150} />
+        <Image source={foto} style={{ flex: 1, opacity: vista || !atenuar ? 1 : 0.7 }} contentFit="cover" cachePolicy="disk" transition={150} />
       ) : (
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 2 }}>
           <Ionicons name="leaf" size={Math.min(alto * 0.35, 64)} color={vista ? color.bosque : color.silueta} />
