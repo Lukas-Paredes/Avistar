@@ -19,6 +19,7 @@ import { Medalla } from '../../componentes/Medalla';
 import mundosJson from '../../datos/reales/mundos.json';
 import type { Especie } from '../../datos/tipos';
 import { color, letra, temaActual } from '../../tema';
+import { EstadoVacio } from '../../componentes/chucao/EstadoVacio';
 
 type Mundo = { id: string; titulo: string; frase: string };
 const MUNDOS = (mundosJson as { mundos: Mundo[] }).mundos;
@@ -87,6 +88,9 @@ export default function Album() {
         )}
       </View>
 
+      {!buscando && seccion === 'laminas' && vistas.size === 0 && (
+        <EstadoVacio tipo="buscando" chico titulo="Tu álbum está buscando" texto="Sal a terreno y marca tu primera ave. Aquí se pega su lámina." />
+      )}
       {!buscando && seccion === 'laminas' && (
         <Segmentos valor={vista} onCambio={setVista}
           opciones={[['mundos', 'Mundos', 'planet-outline'], ['parques', 'Parques', 'leaf-outline'], ['todas', 'Todas', 'grid-outline']] as const} />
@@ -190,7 +194,7 @@ export default function Album() {
           );
         })()}
         {seccion === 'postales' && avistamientos.length === 0 && (
-          <Text style={{ fontSize: 16, lineHeight: 22, color: color.textoSuave }}>Cuando marques un avistamiento, aquí queda su postal para compartir.</Text>
+          <EstadoVacio tipo="buscando" titulo="Sin postales todavía" texto="Cuando marques un avistamiento, aquí queda su postal para compartir." />
         )}
         {seccion === 'postales' && avistamientos.map((a) => {
           const e = especie(a.especie);
@@ -217,7 +221,7 @@ export default function Album() {
     <ScrollView style={{ flex: 1, backgroundColor: color.fondo }} contentContainerStyle={{ paddingVertical: 16, paddingBottom: 24 }} keyboardShouldPersistTaps="handled">
       <View style={{ paddingHorizontal: 16 }}>{cabecera}</View>
       {seccion === 'guardadas' && datos.length === 0 && (
-        <Text style={{ marginHorizontal: 16, marginTop: 12, fontSize: 16, lineHeight: 22, color: color.textoSuave }}>Toca ☆ Guardar en la ficha de un ave y aquí la tienes a mano.</Text>
+        <EstadoVacio tipo="buscando" titulo="Nada guardado aún" texto="Toca ☆ Guardar en la ficha de un ave y aquí la tienes a mano." />
       )}
       {(seccion === 'guardadas' || !(vista === 'parques' && !buscando)) && datos.length > 0 && (
         <>

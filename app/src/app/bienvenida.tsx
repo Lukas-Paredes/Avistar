@@ -13,6 +13,7 @@ import { useUbicacion } from '../almacen/Ubicacion';
 import { activarAvisos } from '../almacen/Avisos';
 import { FotoAve } from '../componentes/FotoAve';
 import { Logo } from '../componentes/Marca';
+import { LaminasBienvenida } from '../componentes/chucao/LaminasBienvenida';
 import { Text } from '../componentes/Texto';
 import { especie } from '../datos';
 import { nombreCorto, PILOTO } from '../datos/explorar';
@@ -66,29 +67,13 @@ export default function Bienvenida() {
     </View>
   );
 
+  // Paso 0: las 3 láminas ilustradas (explorar, marcar, La Pajarera).
+  if (paso === 0) return <LaminasBienvenida alTerminar={() => setPaso(1)} />;
+
   return (
     <ScrollView style={{ flex: 1, backgroundColor: color.fondo }}
       contentContainerStyle={{ paddingTop: insets.top + 24, paddingBottom: insets.bottom + 24, paddingHorizontal: 22, gap: 18, flexGrow: 1 }}>
-      {paso > 0 && <Logo alto={28} />}
-      {paso === 0 && (
-        <>
-          <View style={{ alignItems: 'center', gap: 6, marginTop: 8 }}>
-            <View style={{ width: 132, height: 132, borderRadius: 34, backgroundColor: '#1E2B57', alignItems: 'center', justifyContent: 'center' }}>
-              <Image source={require('../../assets/logo.png')} style={{ width: 104, height: 104 }} contentFit="contain" accessibilityLabel="Chucao, logo de Avistar" />
-            </View>
-            <Text style={{ fontSize: 26, fontWeight: '800', color: color.texto }}>Avistar</Text>
-          </View>
-          <Text style={{ fontSize: 32, fontWeight: '800', lineHeight: 36, color: color.texto }} accessibilityRole="header">Sal a ver aves y llena tu álbum</Text>
-          <View style={{ gap: 14 }}>
-            <Punto icono="leaf-outline" texto="Parques, reservas y humedales de Chile, con más detalle en La Araucanía, Los Ríos y Los Lagos." />
-            <Punto icono="calendar-outline" texto="En cada lugar, qué aves es probable ver este mes, con foto y canto." />
-            <Punto icono="add-circle-outline" texto="Marca las que veas. Todo queda solo en tu teléfono." />
-          </View>
-          <View style={{ flex: 1 }} />
-          {puntos}
-          <BotonGrande texto="Empezar" onPress={() => setPaso(1)} />
-        </>
-      )}
+      <Logo alto={28} />
       {paso === 1 && (
         <>
           <Text style={{ fontSize: 30, fontWeight: '800', lineHeight: 34, color: color.texto }} accessibilityRole="header">¿Dónde vives?</Text>

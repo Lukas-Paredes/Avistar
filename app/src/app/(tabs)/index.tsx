@@ -14,7 +14,6 @@ import { BotonCercania, nombreSinTipo, TIPO_LUGAR } from '../../componentes/Cerc
 import { FotoAve } from '../../componentes/FotoAve';
 import { Image } from 'expo-image';
 import { BarraQueCrece } from '../../componentes/Marca';
-const LOGO = require('../../../assets/logo.png');
 import { FotoLugar } from '../../componentes/Tarjetas';
 import { Text } from '../../componentes/Texto';
 import { especies, lugaresVisibles, MESES, mesActual } from '../../datos';
@@ -28,6 +27,7 @@ import type { Especie, Lugar } from '../../datos/tipos';
 import { pasito, prefsListas, leerPrefs, cambiarPrefs, usePrefs, type Paso } from '../../almacen/Preferencias';
 import { programarAvisos } from '../../almacen/Avisos';
 import { despedidas, llegadas, semana } from '../../datos/temporada';
+import { Chucao } from '../../componentes/chucao/Chucao';
 import { color, temaActual } from '../../tema';
 
 function Seccion({ texto, accion, onPress }: { texto: string; accion?: string; onPress?: () => void }) {
@@ -216,7 +216,7 @@ export default function Inicio() {
       <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, gap: 10 }}>
         <View style={{ flex: 1, gap: 2 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-            <Image source={LOGO} style={{ width: 38, height: 38 }} contentFit="contain" accessibilityLabel="Avistar" />
+            <Chucao tamano={40} tinta={color.bosque} borde={color.fondo} etiqueta="Avistar" />
             <Text style={{ fontSize: 30, fontWeight: '800', color: color.texto }} accessibilityRole="header">Explorar</Text>
           </View>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>

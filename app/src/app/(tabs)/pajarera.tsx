@@ -17,6 +17,8 @@ import { semana } from '../../datos/temporada';
 import { elegirFotoSuelta } from '../../almacen/MisFotos';
 import type { Especie } from '../../datos/tipos';
 import { color } from '../../tema';
+import { useNetworkState } from 'expo-network';
+import { EstadoVacio } from '../../componentes/chucao/EstadoVacio';
 
 type Post = { id: string; ave: string; lugar: string; persona: string; aleteos: number; cuando: string };
 
@@ -65,6 +67,7 @@ type Seg = 'vuelo' | 'mas' | 'guard' | 'perfil';
 const corto = (id: string) => nombreSinTipo(lugar(id)?.properties.nombre ?? '');
 
 export default function Pajarera() {
+  const red = useNetworkState();
   const [seg, setSeg] = useState<Seg>('vuelo');
   const [parque, setParque] = useState<string | null>(null);
   const [aleteados, setAleteados] = useState<Set<string>>(new Set());
@@ -94,6 +97,14 @@ export default function Pajarera() {
     return l;
   }, [seg, parque, guardados]);
 
+  // Sin señal: La Pajarera necesita internet (cuando sea de verdad). El chucao duerme y espera.
+  if (red.isConnected === false || red.isInternetReachable === false) {
+    return (
+      <ScrollView style={{ flex: 1, backgroundColor: color.fondo }} contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 24 }}>
+        <EstadoVacio tipo="durmiendo" titulo="Sin señal, el chucao duerme" texto="La Pajarera vuelve cuando haya internet. Lo que marques se guarda igual en tu teléfono." />
+      </ScrollView>
+    );
+  }
   return (
     <ScrollView style={{ flex: 1, backgroundColor: color.fondo }} contentContainerStyle={{ paddingVertical: 12, gap: 12, paddingBottom: 32 }}>
       <View style={{ marginHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 8, padding: 10, borderRadius: 12, backgroundColor: color.aviso }}>
