@@ -41,6 +41,14 @@ PRESENCIA = RAIZ / "datos" / "procesados" / "presencia.json"
 CARPETA = de.FUENTES / "gbif" / "presencia"
 CONTEO_LUGARES = CARPETA / "lugares.json"
 CONTEO_CHILE = CARPETA / "meses_chile.json"
+# Humedales y otras zonas de OpenStreetMap (zona piloto): mismo cálculo, conteos aparte.
+ZONAS = RAIZ / "datos" / "procesados" / "zonas_aves.geojson"
+CONTEO_ZONAS = CARPETA / "zonas_aves.json"
+CAPAS = [(LUGARES, CONTEO_LUGARES), (ZONAS, CONTEO_ZONAS)]
+# Cuidado con especies sensibles: en un lugar de menos de estas hectáreas no se
+# dice que hay una especie amenazada (un humedal chico casi marca el punto exacto,
+# por ejemplo una colonia donde anidan). Ver docs/ZONAS_AVES.md.
+SENSIBLE_MIN_HA = 1000
 
 API = "https://api.gbif.org/v1/occurrence/search"
 # Solo licencias que permiten uso comercial (GBIF tiene tres: CC0, CC BY y CC BY-NC).
@@ -239,9 +247,15 @@ def descargar() -> None:
         de.guardar_json(CONTEO_CHILE, {"fecha": de.hoy(), "consulta": consulta_ejemplo(1, None),
                                        "meses": meses})
         print("Chile: listo")
-    doc = de.leer_json(CONTEO_LUGARES) if CONTEO_LUGARES.exists() else {
+    for capa, conteo in CAPAS:
+        if capa.exists():
+            descargar_capa(capa, conteo)
+
+
+def descargar_capa(capa: Path, conteo: Path) -> None:
+    doc = de.leer_json(conteo) if conteo.exists() else {
         "fecha": de.hoy(), "consulta": consulta_ejemplo(), "lugares": {}}
-    lugares = json.loads(LUGARES.read_text(encoding="utf-8"))["features"]
+    lugares = json.loads(capa.read_text(encoding="utf-8"))["features"]
     # Los que cayeron a la caja con una versión anterior se vuelven a pedir.
     doc["lugares"] = {k: v for k, v in doc["lugares"].items() if v["tolerancia_grados"] != -1}
     pendientes = [f for f in lugares if f["properties"]["id"] not in doc["lugares"]]
@@ -271,9 +285,9 @@ def descargar() -> None:
         for n, (id_, datos) in enumerate(ex.map(uno, pendientes), 1):
             doc["lugares"][id_] = datos
             if n % 10 == 0 or n == len(pendientes):
-                de.guardar_json(CONTEO_LUGARES, doc)
-                print(f"  lugares {n}/{len(pendientes)}")
-    de.guardar_json(CONTEO_LUGARES, doc)
+                de.guardar_json(conteo, doc)
+                print(f"  {capa.name}: {n}/{len(pendientes)}")
+    de.guardar_json(conteo, doc)
 
 
 def partes_wkt(wkt: str) -> list[str]:
@@ -322,6 +336,22 @@ def calcular_presencia(conteos: dict, mapa: dict[str, str]) -> list[dict]:
             filas.append({"lugar": lugar, "especie": i,
                           "porMes": [nota(mes.get(i, 0), mx) for mes, mx in zip(por_mes, maximos)]})
     return filas
+
+
+def superficies() -> dict[str, float]:
+    sup = {}
+    for capa, _ in CAPAS:
+        if capa.exists():
+            for f in json.loads(capa.read_text(encoding="utf-8"))["features"]:
+                p = f["properties"]
+                sup[p["id"]] = p.get("superficie_ha") or p.get("superficie_calculada_ha") or 0
+    return sup
+
+
+def sin_sensibles_en_lugares_chicos(filas: list[dict], especies: list[dict]) -> list[dict]:
+    sensibles = {e["id"] for e in especies if e.get("sensible")}
+    sup = superficies()
+    return [f for f in filas if not (f["especie"] in sensibles and sup.get(f["lugar"], 0) < SENSIBLE_MIN_HA)]
 
 
 def meses_y_estatus(por_mes: list[dict[str, int]], totales: list[int], id_: str):
@@ -398,8 +428,12 @@ def mapa_claves_desde(especies: list[dict]) -> dict[str, str]:
 def armar() -> None:
     de.armar()  # rearma especies.json; completar_especies() corre dentro
     especies = json.loads(ESPECIES.read_text(encoding="utf-8"))["especies"]
-    doc = de.leer_json(CONTEO_LUGARES)
-    filas = calcular_presencia(doc["lugares"], mapa_claves_desde(especies))
+    conteos: dict = {}
+    for capa, conteo in CAPAS:
+        if conteo.exists():
+            conteos.update(de.leer_json(conteo)["lugares"])
+    filas = calcular_presencia(conteos, mapa_claves_desde(especies))
+    filas = sin_sensibles_en_lugares_chicos(filas, especies)
     # La app espera una lista simple (docs/FORMATO_DATOS_APP.md); la fuente y la
     # consulta quedan en docs/LICENCIAS.md, docs/PRESENCIA.md y datos/fuentes/gbif/presencia/.
     salida = filas

@@ -2,12 +2,18 @@
 // copiados a src/datos/reales/ por scripts/preparar-datos.js (npm install o npm run datos).
 import especiesJson from './reales/especies.json';
 import lugaresJson from './reales/lugares.json';
+import zonasJson from './reales/zonas.json';
 import presenciaJson from './reales/presencia.json';
 import textosJson from './reales/textos.json';
 import { FOTOS } from './reales/fotos.generado';
 import type { ArchivoEspecies, ColeccionLugares, Nivel, Presencia, TextoAve } from './tipos';
 
 export const DATOS_DE_EJEMPLO = false;
+/** En lugares más chicos que esto no se muestran especies amenazadas (igual que
+ * herramientas/calcular_presencia.py, SENSIBLE_MIN_HA). Ver docs/ZONAS_AVES.md. */
+export const SENSIBLE_MIN_HA = 1000;
+/** Aves con registros en la zona piloto (La Araucanía, Los Ríos y Los Lagos). */
+export const especiesDelSur = () => especies.filter((e) => e.zona_piloto);
 
 // 7 aves no tienen nombre común con fuente abierta: se muestra su nombre científico (no se inventa uno).
 export const especies = (especiesJson as ArchivoEspecies).especies.map((e) => ({
@@ -16,10 +22,15 @@ export const especies = (especiesJson as ArchivoEspecies).especies.map((e) => ({
 })).sort((a, b) =>
   a.nombre_comun.localeCompare(b.nombre_comun, 'es'),
 );
-export const lugares = [...(lugaresJson as unknown as ColeccionLugares).features].sort((a, b) =>
+// Áreas protegidas del Estado (SNASPE, BCN) + humedales y zonas de la zona piloto (OpenStreetMap).
+const todos = [
+  ...(lugaresJson as unknown as ColeccionLugares).features,
+  ...(zonasJson as unknown as ColeccionLugares).features,
+];
+export const lugares = [...todos].sort((a, b) =>
   a.properties.nombre.localeCompare(b.properties.nombre, 'es'),
 );
-export const coleccionLugares = lugaresJson as unknown as ColeccionLugares;
+export const coleccionLugares: ColeccionLugares = { type: 'FeatureCollection', features: todos };
 const presencia = presenciaJson as Presencia[];
 /** false mientras no llegue la Tarea 4 (qué aves hay en cada lugar y mes). */
 export const HAY_PRESENCIA = presencia.length > 0;

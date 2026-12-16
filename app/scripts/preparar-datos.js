@@ -34,12 +34,31 @@ if (existe('fotos.json')) {
 fs.writeFileSync(path.join(destino, 'fotos.generado.ts'),
   `// ARCHIVO GENERADO por scripts/preparar-datos.js. No editar.\n` +
   `export const FOTOS: Record<string, number> = {\n${requires.join('\n')}\n};\n`);
-escribir('especies.json', { version_formato: especies.version_formato, especies: especies.especies });
+// Qué aves se ven en la zona piloto (herramientas/aves_zona_piloto.py).
+const zona = existe('zona_piloto.json') ? leer('zona_piloto.json').especies : {};
+escribir('especies.json', {
+  version_formato: especies.version_formato,
+  especies: especies.especies.map((e) => ({ ...e, zona_piloto: zona[e.id] ? zona[e.id].clase : null })),
+});
 
 // Foto y descripción de cada lugar (si ya existe el archivo).
 escribir('lugares_fichas.json', existe('lugares_fichas.json') ? leer('lugares_fichas.json') : []);
 
 escribir('lugares.json', leer('lugares.geojson'));
+
+// Humedales y otras zonas de la zona piloto (OpenStreetMap, ODbL; herramientas/procesar_zonas_aves.py).
+// Van en un archivo aparte (base de datos ODbL separada de la capa SNASPE de la BCN); la app las junta al mostrar.
+const zonasArchivo = path.join(origen, 'zonas_aves.geojson');
+const zonas = fs.existsSync(zonasArchivo) ? JSON.parse(fs.readFileSync(zonasArchivo, 'utf8'))
+  : { type: 'FeatureCollection', features: [] };
+escribir('zonas.json', {
+  type: 'FeatureCollection',
+  fuente: zonas.fuente,
+  features: zonas.features.map((f) => {
+    const { osm, wikidata, etiquetas_osm, incluye, ...p } = f.properties;
+    return { type: 'Feature', properties: p, geometry: f.geometry };
+  }),
+});
 
 const textos = leer('textos_wikipedia.json');
 escribir('textos.json', {

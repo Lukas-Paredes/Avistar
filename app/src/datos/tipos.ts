@@ -40,6 +40,9 @@ export interface Especie {
   foto?: Credito | null;
   ficha?: string | null;
   faltantes?: string[];
+  /** Qué tan seguido se ve en la zona piloto (La Araucanía, Los Ríos, Los Lagos); null si no hay registros ahí.
+   * Lo agrega scripts/preparar-datos.js desde datos/procesados/zona_piloto.json. */
+  zona_piloto?: 'habitual' | 'ocasional' | 'rareza' | null;
 }
 
 export interface ArchivoEspecies {
@@ -51,13 +54,15 @@ export interface ArchivoEspecies {
 export interface PropiedadesLugar {
   id: string;
   nombre: string;
-  tipo: 'parque' | 'reserva' | 'monumento' | 'otro';
+  tipo: 'parque' | 'reserva' | 'monumento' | 'humedal' | 'otro';
   region: string;
   /** [longitud, latitud] */
   centro: [number, number];
   superficie_ha: number | null;
   /** Categoría según la fuente (Parque, Reserva, Monumento, Santuario). */
   categoria_fuente?: string;
+  /** 'OpenStreetMap' para humedales y zonas de datos/procesados/zonas_aves.geojson (ODbL); vacío = SNASPE (BCN). */
+  fuente?: string;
 }
 
 export interface Lugar {
