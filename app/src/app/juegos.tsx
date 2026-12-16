@@ -112,7 +112,7 @@ function Preguntas({ semilla, conCanto, alTerminar }: { semilla: number; conCant
       {conCanto ? (
         <View style={{ alignItems: 'center', gap: 10, paddingVertical: 10 }}>
           <Chucao tamano={88} pose="alerta" etiqueta="El chucao escucha" />
-          <Canto sonido={ronda.e.sonido!} nombre="esta ave" />
+          <Canto key={ronda.e.id} sonido={ronda.e.sonido!} nombre="esta ave" />
         </View>
       ) : (
         <View style={{ borderRadius: 20, overflow: 'hidden' }} accessible accessibilityLabel="Foto del ave misteriosa">
