@@ -189,7 +189,8 @@
  ],
  "vultur-gryphus": [
   "https://www.inaturalist.org/photos/609672462",
-  "https://www.inaturalist.org/photos/609672398"
+  "https://www.inaturalist.org/photos/609672398",
+  "https://www.inaturalist.org/photos/609672080"
  ],
  "xema-sabini": [
   "https://www.inaturalist.org/photos/651055831",
@@ -204,7 +205,8 @@
   "https://www.inaturalist.org/photos/494417395"
  ],
  "calidris-fuscicollis": [
-  "https://commons.wikimedia.org/wiki/File:White-rumped_Sandpiper.jpg"
+  "https://commons.wikimedia.org/wiki/File:White-rumped_Sandpiper.jpg",
+  "https://www.inaturalist.org/photos/618562502"
  ],
  "charadrius-vociferus": [
   "https://commons.wikimedia.org/wiki/File:Juvenile_killdeer.jpg"
@@ -283,7 +285,8 @@
   "https://www.inaturalist.org/photos/605487297"
  ],
  "sternula-antillarum": [
-  "https://commons.wikimedia.org/wiki/File:Sternula_antillarum_-Atlantic_coast%2C_New_Jersey%2C_USA-8_%281%29.jpg"
+  "https://commons.wikimedia.org/wiki/File:Sternula_antillarum_-Atlantic_coast%2C_New_Jersey%2C_USA-8_%281%29.jpg",
+  "https://www.inaturalist.org/photos/630201195"
  ],
  "sula-granti": [
   "https://commons.wikimedia.org/wiki/File:SulaGranti.JPG"
@@ -308,5 +311,11 @@
   "systellura-longirostris",
   "tyto-furcata",
   "xema-sabini"
+ ],
+ "chaetura-pelagica": [
+  "https://www.inaturalist.org/photos/625548338"
+ ],
+ "pterodroma-heraldica": [
+  "https://www.inaturalist.org/photos/691210276"
  ]
 }
