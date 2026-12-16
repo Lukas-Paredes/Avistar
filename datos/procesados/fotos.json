@@ -1,0 +1,4292 @@
+{
+ "version_formato": 1,
+ "descripcion": "Una foto por ave (clave = id de especies.json). Licencia revisada foto por foto.",
+ "fotos": {
+  "accipiter-chilensis": {
+   "archivo": "fotos/accipiter-chilensis.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Peuquito.jpg",
+   "autor": "andresisrael_2007",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "actitis-macularius": {
+   "archivo": "fotos/actitis-macularius.webp",
+   "pagina": "https://www.inaturalist.org/photos/753826886",
+   "autor": "the natural moment",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "aeronautes-andecolus": {
+   "archivo": "fotos/aeronautes-andecolus.webp",
+   "pagina": "https://www.inaturalist.org/photos/553064121",
+   "autor": "Darío De la Fuente",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "agelasticus-thilius": {
+   "archivo": "fotos/agelasticus-thilius.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Agelasticus_thilius%2C_Santiago%2C_Chile_06.jpg",
+   "autor": "jotalillo",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "agriornis-andicola": {
+   "archivo": "fotos/agriornis-andicola.webp",
+   "pagina": "https://www.inaturalist.org/photos/355104934",
+   "autor": "Nicolás Villaseca Merino",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "agriornis-lividus": {
+   "archivo": "fotos/agriornis-lividus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Great_Shrike-Tyrant.jpg",
+   "autor": "Flickr user Alastair Rae . Photo uploaded to commons by user ltshears",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "agriornis-micropterus": {
+   "archivo": "fotos/agriornis-micropterus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Agriornis_micropterus_Gray-bellied_Shrike-tyrant%2C_Los_T%C3%BAneles_de_Las_Palmas%2C_C%C3%B3rdoba%2C_Argentina.jpg",
+   "autor": "Hector Bottai",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "agriornis-montanus": {
+   "archivo": "fotos/agriornis-montanus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Black-billed_Shrike-tyrant_%28Agriornis_montanus%29_%288077573273%29.jpg",
+   "autor": "Ron Knight from Seaford, East Sussex, United Kingdom",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "anairetes-fernandezianus": {
+   "archivo": "fotos/anairetes-fernandezianus.webp",
+   "pagina": "https://www.inaturalist.org/photos/368438715",
+   "autor": "Flavien Saboureau",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "anairetes-flavirostris": {
+   "archivo": "fotos/anairetes-flavirostris.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Anairetes_flavirostris_-_Yellow-billed_tit-tyrant.jpg",
+   "autor": "Hector Bottai",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "anairetes-parulus": {
+   "archivo": "fotos/anairetes-parulus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Tufted_Tit-Tyrant.jpg",
+   "autor": "dfaulder",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "anairetes-reguloides": {
+   "archivo": "fotos/anairetes-reguloides.webp",
+   "pagina": "https://www.inaturalist.org/photos/563762722",
+   "autor": "Darío De la Fuente",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "anas-bahamensis": {
+   "archivo": "fotos/anas-bahamensis.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Galapagos_white-cheeked_pintail_duck_-Santa_Cruz_highlands.jpg",
+   "autor": "putneymark",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "anas-flavirostris": {
+   "archivo": "fotos/anas-flavirostris.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Anas_flavirostris_-_Pineyro%2C_Buenos_Aires%2C_Argentina-8.jpg",
+   "autor": "Shanthanu Bhardwaj",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "anas-georgica": {
+   "archivo": "fotos/anas-georgica.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Anas_georgica_-Puerto_Natales%2C_Patagonia%2C_Chile-8_%281%29.jpg",
+   "autor": "Brian Ralphs from Wheaton, IL, USA",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "anous-albivitta": {
+   "archivo": "fotos/anous-albivitta.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Grey_Ternlet_flight_NZ_jan05.jpg",
+   "autor": "Aviceda",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "anous-stolidus": {
+   "archivo": "fotos/anous-stolidus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Common_Noddy.jpg",
+   "autor": "Glen Fergus",
+   "licencia": "CC BY-SA 2.5",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.5/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "anthus-correndera": {
+   "archivo": "fotos/anthus-correndera.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Anthus_correndera_-Cabo_Polonio%2C_Rocha%2C_Uruguay-8.jpg",
+   "autor": "Cláudio Dias Timm from Rio Grande do Sul",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "anthus-hellmayri": {
+   "archivo": "fotos/anthus-hellmayri.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Anthus_hellmayri_-_Hellmayr%27s_pipit%3B_Campos_do_Jord%C3%A3o%2C_S%C3%A3o_Paulo%2C_Brazil.jpg",
+   "autor": "Hector Bottai",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "anthus-peruvianus": {
+   "archivo": "fotos/anthus-peruvianus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Anthus_peruvianus_1.jpg",
+   "autor": "David F. Belmonte",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "aphrastura-masafuerae": {
+   "archivo": "fotos/aphrastura-masafuerae.webp",
+   "pagina": "https://www.inaturalist.org/photos/303002681",
+   "autor": "Patricio Novoa",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "aphrastura-spinicauda": {
+   "archivo": "fotos/aphrastura-spinicauda.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Aphrastura_spinicauda_%28Thorn-tailed_Rayodito%29.jpg",
+   "autor": "Arthur Chapman",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "aptenodytes-forsteri": {
+   "archivo": "fotos/aptenodytes-forsteri.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Aptenodytes_forsteri_-Snow_Hill_Island%2C_Antarctica_-adults_and_juvenile-8.jpg",
+   "autor": "Ian Duffy from UK",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "aptenodytes-patagonicus": {
+   "archivo": "fotos/aptenodytes-patagonicus.webp",
+   "pagina": "https://www.inaturalist.org/photos/615848860",
+   "autor": "Julia Ariadna",
+   "licencia": "CC0 1.0",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "ardea-alba": {
+   "archivo": "fotos/ardea-alba.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Ardea_alba4.jpg",
+   "autor": "Calibas",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "ardea-cocoi": {
+   "archivo": "fotos/ardea-cocoi.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:GARZA_MORA_Ardea_cocoi.jpg",
+   "autor": "Dario Niz",
+   "licencia": "CC BY 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "arenaria-interpres": {
+   "archivo": "fotos/arenaria-interpres.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Arenaria_interpres_%28habitus%29.jpg",
+   "autor": "Hans Hillewaert",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "asio-flammeus": {
+   "archivo": "fotos/asio-flammeus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Asio_flammeus_-Fazenda_Campo_de_Ouro%2C_Piraju%2C_Sao_Paulo%2C_Brasil-8.jpg",
+   "autor": "Dario Sanches from São Paulo, Brazil",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "asthenes-anthoides": {
+   "archivo": "fotos/asthenes-anthoides.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Austral_Canastero_%28Asthenes_anthoides%29_from_behind_%28cropped%29.jpg",
+   "autor": "Collaertsbrothers",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "asthenes-dorbignyi": {
+   "archivo": "fotos/asthenes-dorbignyi.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Asthenes_dorbignyi.jpg",
+   "autor": "Ron Knight",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "asthenes-humicola": {
+   "archivo": "fotos/asthenes-humicola.webp",
+   "pagina": "https://www.inaturalist.org/photos/494417417",
+   "autor": "ignacio_diaz05",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "asthenes-modesta": {
+   "archivo": "fotos/asthenes-modesta.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Asthenes_modesta_Cordilleran_canastero.jpg",
+   "autor": "Hector Bottai",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "asthenes-pudibunda": {
+   "archivo": "fotos/asthenes-pudibunda.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Asthenes_pudibunda_-_Canyon_Canastero_%28cropped%29.jpg",
+   "autor": "Nick Athanas",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "asthenes-pyrrholeuca": {
+   "archivo": "fotos/asthenes-pyrrholeuca.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Asthenes_pyrrholeuca_Sharp-billed_Canastero%3B_San_Mart%C3%ADn_de_los_Andes%2C_Neuqu%C3%A9n%2C_Argentina.jpg",
+   "autor": "Hector Bottai",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "athene-cunicularia": {
+   "archivo": "fotos/athene-cunicularia.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Western_burrowing_owl%2C_Glenn_County-0550.jpg",
+   "autor": "Frank Schulenburg (1969–)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "attagis-gayi": {
+   "archivo": "fotos/attagis-gayi.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Rufous-bellied_Seedsnipe_%28Attagis_gayi%29_-_Papallacta_-_Ecuador.jpg",
+   "autor": "Francesco Veronesi from Italy",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "bartramia-longicauda": {
+   "archivo": "fotos/bartramia-longicauda.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Bartramia_longicauda_Orangeburg_1.jpg",
+   "autor": "Don Faulkner",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "bubo-magellanicus": {
+   "archivo": "fotos/bubo-magellanicus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Tucuquere_Bubo_magellanicus.jpg",
+   "autor": "Milodon3",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "bubulcus-ibis": {
+   "archivo": "fotos/bubulcus-ibis.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Bubulcus_ibis_%28Linnaeus%2C_1758%29_5938046541_%283%29.jpg",
+   "autor": "iNaturalist.org (Patrick Le Mao)",
+   "licencia": "CC0 1.0",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "buteo-albigula": {
+   "archivo": "fotos/buteo-albigula.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Buteo_albigula.PNG",
+   "autor": "Cyborgsoto",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "buteo-polyosoma": {
+   "archivo": "fotos/buteo-polyosoma.webp",
+   "pagina": "https://www.inaturalist.org/photos/605210942",
+   "autor": "ignacio_diaz05",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "buteo-ventralis": {
+   "archivo": "fotos/buteo-ventralis.webp",
+   "pagina": "https://www.inaturalist.org/photos/668083901",
+   "autor": "nleiva",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "butorides-striata": {
+   "archivo": "fotos/butorides-striata.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Butorides_striata_Garcita_rayada_Striated_Heron_%286549356697%29.jpg",
+   "autor": "Félix Uribe",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "calidris-alba": {
+   "archivo": "fotos/calidris-alba.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:2014-05-25_Sanderling%2C_Paignton_Beach%2C_Devon_1.jpg",
+   "autor": "Jacob Spinks from Northamptonshire, England",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "calidris-bairdii": {
+   "archivo": "fotos/calidris-bairdii.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Baird%27s_sandpiper_%28Calidris_bairdii%29_03.jpg",
+   "autor": "Stephan Sprinz",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "calidris-canutus": {
+   "archivo": "fotos/calidris-canutus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Calidris_canutus_no.JPG",
+   "autor": "Arnstein Rønning",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "calidris-fuscicollis": {
+   "archivo": "fotos/calidris-fuscicollis.webp",
+   "pagina": "https://www.inaturalist.org/photos/618562502",
+   "autor": "Charlie O'Brien",
+   "licencia": "CC0 1.0",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "calidris-himantopus": {
+   "archivo": "fotos/calidris-himantopus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Stilt_Sandpiper_by_Dan_Pancamo.jpg",
+   "autor": "Dan Pancamo",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "calidris-mauri": {
+   "archivo": "fotos/calidris-mauri.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Western_Sandpiper.jpg",
+   "autor": "Alan D. Wilson",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "calidris-melanotos": {
+   "archivo": "fotos/calidris-melanotos.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Pectoral_Sandpiper3.jpg",
+   "autor": "Andreas Trepte",
+   "licencia": "CC BY-SA 2.5",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.5/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "calidris-minutilla": {
+   "archivo": "fotos/calidris-minutilla.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Least_Sandpiper.jpg",
+   "autor": "Donna Dewhurst, USFWS",
+   "licencia": "Dominio público",
+   "licencia_url": null,
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "calidris-pusilla": {
+   "archivo": "fotos/calidris-pusilla.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Semipalmated_sandpiper_at_JBWR_%2830545%29.jpg",
+   "autor": "Rhododendrites",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "calidris-subruficollis": {
+   "archivo": "fotos/calidris-subruficollis.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Grasl%C3%A4ufer_%28Calidris_subruficollis%29_am_Strand_im_Willapa_National_Wildlife_Refuge.jpg",
+   "autor": "USFWS - Pacific Region",
+   "licencia": "Dominio público",
+   "licencia_url": null,
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "calidris-virgata": {
+   "archivo": "fotos/calidris-virgata.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Surf_Bird_%28Aphriza_virgata%29_%2813853530975%29.jpg",
+   "autor": "Dominic Sherony",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "callipepla-californica": {
+   "archivo": "fotos/callipepla-californica.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:California_Quail_%28f%29_%2840059471280%29.jpg",
+   "autor": "Becky Matsubara from El Sobrante, California",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "campephilus-magellanicus": {
+   "archivo": "fotos/campephilus-magellanicus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Magellanic_Woodpecker_Male_%28Campephilus_magellanicus%29.jpg",
+   "autor": "Butterfly austral - Serge Ouachée",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "caracara-plancus": {
+   "archivo": "fotos/caracara-plancus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Schopfkarakara.jpg",
+   "autor": "Andreas Trepte",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "catamenia-analis": {
+   "archivo": "fotos/catamenia-analis.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Band-tailed_Seedeater%2C_Lomas_de_Lachay%2C_Peru_%285964875508%29.jpg",
+   "autor": "Nigel Voaden from UK",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "cathartes-aura": {
+   "archivo": "fotos/cathartes-aura.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Cathartes_aura_-Mexico-8.jpg",
+   "autor": "Andrey from Finland",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "chaetura-pelagica": {
+   "archivo": "fotos/chaetura-pelagica.webp",
+   "pagina": "https://www.inaturalist.org/photos/625548338",
+   "autor": "Anthony Batista",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "charadrius-modestus": {
+   "archivo": "fotos/charadrius-modestus.webp",
+   "pagina": "https://www.inaturalist.org/photos/630938329",
+   "autor": "Víctor Sarabia Sánchez",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "charadrius-semipalmatus": {
+   "archivo": "fotos/charadrius-semipalmatus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Semipalmated_plover_in_Quogue_%2826942%29.jpg",
+   "autor": "Rhododendrites",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "charadrius-vociferus": {
+   "archivo": "fotos/charadrius-vociferus.webp",
+   "pagina": "https://www.inaturalist.org/photos/471871577",
+   "autor": "ignacio_diaz05",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "chilia-melanura": {
+   "archivo": "fotos/chilia-melanura.webp",
+   "pagina": "https://www.inaturalist.org/photos/666124166",
+   "autor": "Nutri Gabi Barrera",
+   "licencia": "CC0 1.0",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "chionis-albus": {
+   "archivo": "fotos/chionis-albus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:2019-03-03_159_Snowy_sheathbill_%28Chionis_albus%29%2C_Barrientos_Island%2C_Antarctica.jpg",
+   "autor": "Gordon Leggett",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "chlidonias-niger": {
+   "archivo": "fotos/chlidonias-niger.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:%C4%8Cor%C3%ADk_%C4%8Dierny_%28Chlidonias_niger%29_a_%284644831482%29.jpg",
+   "autor": "Andrej Chudý from Slovakia",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "chloephaga-hybrida": {
+   "archivo": "fotos/chloephaga-hybrida.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Chloephaga_hybrida.jpg",
+   "autor": "Kelpgoosealpha.jpg : Ealdgyth derivative work: Berichard",
+   "licencia": "CC BY 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "chloephaga-melanoptera": {
+   "archivo": "fotos/chloephaga-melanoptera.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Andean_Goose%2C_Chile_1.jpg",
+   "autor": "Greg Schechter from San Francisco, USA",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "chloephaga-picta": {
+   "archivo": "fotos/chloephaga-picta.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Chloephaga_picta.jpg",
+   "autor": "Fabienkhan",
+   "licencia": "CC BY-SA 2.5",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.5/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "chloephaga-poliocephala": {
+   "archivo": "fotos/chloephaga-poliocephala.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Chloephaga_poliocephala_-Patagonia-8.jpg",
+   "autor": "Alex Proimos from Sydney, Australia",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "chloephaga-rubidiceps": {
+   "archivo": "fotos/chloephaga-rubidiceps.webp",
+   "pagina": "https://www.inaturalist.org/photos/617085508",
+   "autor": "Ariadna Tripaldi",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "chroicocephalus-cirrocephalus": {
+   "archivo": "fotos/chroicocephalus-cirrocephalus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Chroicocephalus_cirrocephalus%2C_Cassino%2C_Rio_Grande_do_Sul%2C_Brazil_1.jpg",
+   "autor": "vinicius_s_domingues",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "chroicocephalus-maculipennis": {
+   "archivo": "fotos/chroicocephalus-maculipennis.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Chroicocephalus_maculipennis%2C_Niebla%2C_Los_R%C3%ADos%2C_Chile_1.jpg",
+   "autor": "nicoolejnik",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "chroicocephalus-serranus": {
+   "archivo": "fotos/chroicocephalus-serranus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Andean_Gull_RWD5.jpg",
+   "autor": "DickDaniels",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "cinclodes-antarcticus": {
+   "archivo": "fotos/cinclodes-antarcticus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Cinclodes_antarcticus_1.jpg",
+   "autor": "Cinclodes_antarcticus_2.jpg : Chris Pearson from Leuchars, Scotland derivative work: Berichard",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "cinclodes-atacamensis": {
+   "archivo": "fotos/cinclodes-atacamensis.webp",
+   "pagina": "https://www.inaturalist.org/photos/629614260",
+   "autor": "Charlie O'Brien",
+   "licencia": "CC0 1.0",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "cinclodes-fuscus": {
+   "archivo": "fotos/cinclodes-fuscus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Cinclodes_fuscus_Argentina.jpg",
+   "autor": "Lip Kee Yap from Singapore, Republic of Singapore",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "cinclodes-nigrofumosus": {
+   "archivo": "fotos/cinclodes-nigrofumosus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Churrete_costero.jpg",
+   "autor": "BioVipah",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "cinclodes-oustaleti": {
+   "archivo": "fotos/cinclodes-oustaleti.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Cinclodes_oustaleti_%288563209383%29.jpg",
+   "autor": "Dick Culbert from Gibsons, B.C., Canada",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "cinclodes-patagonicus": {
+   "archivo": "fotos/cinclodes-patagonicus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:20090103-SJM_0838_%2816094368255%29.jpg",
+   "autor": "nomis-simon",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "circus-buffoni": {
+   "archivo": "fotos/circus-buffoni.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Circus_buffoni_GAVILAN_ALIARGO.jpg",
+   "autor": "Dario Niz",
+   "licencia": "Dominio público",
+   "licencia_url": null,
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "circus-cinereus": {
+   "archivo": "fotos/circus-cinereus.webp",
+   "pagina": "https://www.inaturalist.org/photos/605696403",
+   "autor": "nleiva",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "cistothorus-platensis": {
+   "archivo": "fotos/cistothorus-platensis.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Cistothorus_platensis%2C_Serra_da_Canastra%2C_Minas_Gerais%2C_Brasil.jpg",
+   "autor": "Hector Bottai",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "colaptes-pitius": {
+   "archivo": "fotos/colaptes-pitius.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Chilean_Flicker.jpg",
+   "autor": "Ben Tubby",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "colaptes-rupicola": {
+   "archivo": "fotos/colaptes-rupicola.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Colaptes_rupicola_20070123.jpg",
+   "autor": "Adam Kumiszcza",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "colibri-coruscans": {
+   "archivo": "fotos/colibri-coruscans.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Sparkling_violetear_%28Colibri_coruscans_coruscans%29_in_flight_Cundinamarca.jpg",
+   "autor": "Charles J. Sharp Alternative names Charles James Sharp",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "colorhamphus-parvirostris": {
+   "archivo": "fotos/colorhamphus-parvirostris.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Viudita_%28Colorhamphus_parvirostris%29-4056-1500px-Ignacio-Azocar.jpg",
+   "autor": "Quimico2014",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "columba-livia": {
+   "archivo": "fotos/columba-livia.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Columba_livia_%28Rock_Dove%2C_wild%29%2C_Duncansby_Head%2C_Caithness%2C_Scotland_1.jpg",
+   "autor": "william_stephens",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "columbina-cruziana": {
+   "archivo": "fotos/columbina-cruziana.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Columbina_cruziana.JPG",
+   "autor": "Haplochromis",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "columbina-picui": {
+   "archivo": "fotos/columbina-picui.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Picui_Ground_Dove%2C_Parque_San_Rafael%2C_Paraguay.jpg",
+   "autor": "Greg Schechter from San Francisco, USA",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "conirostrum-binghami": {
+   "archivo": "fotos/conirostrum-binghami.webp",
+   "pagina": "https://www.inaturalist.org/photos/553572140",
+   "autor": "Darío De la Fuente",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "conirostrum-cinereum": {
+   "archivo": "fotos/conirostrum-cinereum.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Cinereous_Conebill_RWD2.jpg",
+   "autor": "DickDaniels",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "conirostrum-tamarugense": {
+   "archivo": "fotos/conirostrum-tamarugense.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Tamarugo_Conebill.jpg",
+   "autor": "Opisska",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "coragyps-atratus": {
+   "archivo": "fotos/coragyps-atratus.webp",
+   "pagina": "https://www.inaturalist.org/photos/607789691",
+   "autor": "ferferrari",
+   "licencia": "CC0 1.0",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "coscoroba-coscoroba": {
+   "archivo": "fotos/coscoroba-coscoroba.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Coscoroba_coscoroba_-Pineyro%2C_Buenos_Aires%2C_Argentina-8.jpg",
+   "autor": "Shanthanu Bhardwaj",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "creagrus-furcatus": {
+   "archivo": "fotos/creagrus-furcatus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Creagrus_furcatus.JPG",
+   "autor": "Marc Figueras ( Oersted )",
+   "licencia": "CC BY 2.5",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.5/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "crotophaga-sulcirostris": {
+   "archivo": "fotos/crotophaga-sulcirostris.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Groove-billed_ani_%28Crotophaga_sulcirostris%29_Cayo.jpg",
+   "autor": "Charles J. Sharp Alternative names Charles James Sharp",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "curaeus-curaeus": {
+   "archivo": "fotos/curaeus-curaeus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:AustralBlackbird.jpg",
+   "autor": "Polinova",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "cyanoliseus-patagonus": {
+   "archivo": "fotos/cyanoliseus-patagonus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Burrowing_Parrot_%28Cyanoliseus_patagonus%29_%288077549326%29.jpg",
+   "autor": "Ron Knight from Seaford, East Sussex, United Kingdom",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "cygnus-melancoryphus": {
+   "archivo": "fotos/cygnus-melancoryphus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Blackneck_swan_pair_hornopiren_chile_feb_2010.jpg",
+   "autor": "Jason Quinn",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "daption-capense": {
+   "archivo": "fotos/daption-capense.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Daption_capense_-west_of_Falkland_Islands-8.jpg",
+   "autor": "dfaulder",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "dendrocygna-autumnalis": {
+   "archivo": "fotos/dendrocygna-autumnalis.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Black-bellied_Whistling_Duck%2C_Tobago%2C_Trinidad_and_Tobago_1.jpg",
+   "autor": "williamstephens56",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "dendrocygna-bicolor": {
+   "archivo": "fotos/dendrocygna-bicolor.webp",
+   "pagina": "https://www.inaturalist.org/photos/641562293",
+   "autor": "Rodrigo Castillo Tapia",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "dendrocygna-viduata": {
+   "archivo": "fotos/dendrocygna-viduata.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Dendrocygna_viduata_%28Vincent_Vos%29.jpg",
+   "autor": "Vincent Vos Bolivia",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "diglossa-brunneiventris": {
+   "archivo": "fotos/diglossa-brunneiventris.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Black-throated_Flowerpiercer_RWD.jpg",
+   "autor": "DickDaniels",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "diomedea-antipodensis": {
+   "archivo": "fotos/diomedea-antipodensis.webp",
+   "pagina": "https://www.inaturalist.org/photos/614963614",
+   "autor": "Patrick Connolly",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "diomedea-epomophora": {
+   "archivo": "fotos/diomedea-epomophora.webp",
+   "pagina": "https://www.inaturalist.org/photos/613450068",
+   "autor": "Ingvild Riska",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "diomedea-exulans": {
+   "archivo": "fotos/diomedea-exulans.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:070226_wandering_albatross_off_Kaikoura_3.jpg",
+   "autor": "Mark Jobling",
+   "licencia": "Dominio público",
+   "licencia_url": null,
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "diomedea-sanfordi": {
+   "archivo": "fotos/diomedea-sanfordi.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Northern_Royal_Albatross_with_Red-billed_Gull_Taiaroa_Head_Sept_2007.jpg",
+   "autor": "XLerate",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "diuca-diuca": {
+   "archivo": "fotos/diuca-diuca.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Diuca_diuca_diuca.jpg",
+   "autor": "Fernando Pizarro C",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "egretta-caerulea": {
+   "archivo": "fotos/egretta-caerulea.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Egretta_caerulea_-Cananeia%2C_Sao_Paulo%2C_Brasil-8.jpg",
+   "autor": "Dario Sanches from São Paulo, Brazil",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "egretta-thula": {
+   "archivo": "fotos/egretta-thula.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Aigrette_neigeuse.jpg",
+   "autor": "Mike Baird",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "egretta-tricolor": {
+   "archivo": "fotos/egretta-tricolor.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Adult_Tricolored_Heron.jpg",
+   "autor": "Wing-Chi Poon",
+   "licencia": "CC BY-SA 2.5",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.5/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "elaenia-albiceps": {
+   "archivo": "fotos/elaenia-albiceps.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:In_the_trail_to_Pogog_03%2C_Elaenia_albiceps.jpg",
+   "autor": "JimSPeru",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "elanus-leucurus": {
+   "archivo": "fotos/elanus-leucurus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Elanus_leucurus_3.jpg",
+   "autor": "Greg Schechter",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "enicognathus-ferrugineus": {
+   "archivo": "fotos/enicognathus-ferrugineus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Enicognathus_ferrugineus_Austral_Parakeet%3B_El_Chalt%C3%A9n%2C_Santa_Cruz%2C_Argentina.jpg",
+   "autor": "Hector Bottai",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "enicognathus-leptorhynchus": {
+   "archivo": "fotos/enicognathus-leptorhynchus.webp",
+   "pagina": "https://www.inaturalist.org/photos/471633691",
+   "autor": "Lucas Illanes-Spoerer Díaz",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "eremobius-phoenicurus": {
+   "archivo": "fotos/eremobius-phoenicurus.webp",
+   "pagina": "https://www.inaturalist.org/photos/365630955",
+   "autor": "Christoph Moning",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "eudyptes-chrysocome": {
+   "archivo": "fotos/eudyptes-chrysocome.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Gorfou_sauteur_-_Rockhopper_Penguin.jpg",
+   "autor": "Photo © Samuel Blanc",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "eudyptula-minor": {
+   "archivo": "fotos/eudyptula-minor.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Eudyptula_minor_Bruny_1.jpg",
+   "autor": "JJ Harrison",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "eugralla-paradoxa": {
+   "archivo": "fotos/eugralla-paradoxa.webp",
+   "pagina": "https://www.inaturalist.org/photos/184079172",
+   "autor": "Nicolas Olejnik",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "eulidia-yarrellii": {
+   "archivo": "fotos/eulidia-yarrellii.webp",
+   "pagina": "https://www.inaturalist.org/photos/353857419",
+   "autor": "Allan Harris",
+   "licencia": "CC0 1.0",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "falco-femoralis": {
+   "archivo": "fotos/falco-femoralis.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Falc%C3%A3o_De_Coleira_Aplomado_Falcon_Falco_Femoralis_%2845602460%29.jpeg",
+   "autor": "Wagner Machado Carlos Lemes",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "falco-peregrinus": {
+   "archivo": "fotos/falco-peregrinus.webp",
+   "pagina": "https://www.inaturalist.org/photos/616292963",
+   "autor": "Darío De la Fuente",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "falco-sparverius": {
+   "archivo": "fotos/falco-sparverius.webp",
+   "pagina": "https://www.inaturalist.org/photos/605051714",
+   "autor": "Viktor",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "fregata-magnificens": {
+   "archivo": "fotos/fregata-magnificens.webp",
+   "pagina": "https://www.inaturalist.org/photos/605360637",
+   "autor": "Mike Brady",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "fregata-minor": {
+   "archivo": "fotos/fregata-minor.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Fragata_com%C3%BAn_%28Fregata_minor%29%2C_isla_Lobos%2C_islas_Gal%C3%A1pagos%2C_Ecuador%2C_2015-07-25%2C_DD_55.JPG",
+   "autor": "Diego Delso",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "fregetta-grallaria": {
+   "archivo": "fotos/fregetta-grallaria.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:White-bellied_Storm-Petrel-Lord_Howe_Island-26March2013.jpg",
+   "autor": "Danmantle",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "fregetta-tropica": {
+   "archivo": "fotos/fregetta-tropica.webp",
+   "pagina": "https://www.inaturalist.org/photos/608426479",
+   "autor": "Ingvild Riska",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "fulica-ardesiaca": {
+   "archivo": "fotos/fulica-ardesiaca.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Andean_Coot_RWD2.jpg",
+   "autor": "DickDaniels",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "fulica-armillata": {
+   "archivo": "fotos/fulica-armillata.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Red-gartered_coot_%28Fulica_armillata%29_Leona_Amarga.jpg",
+   "autor": "Charles J. Sharp Alternative names Charles James Sharp",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "fulica-cornuta": {
+   "archivo": "fotos/fulica-cornuta.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Tagua_cornuda_Horned_coot_%28Fulica_cornuta%29.JPG",
+   "autor": "Hector Bottai",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "fulica-gigantea": {
+   "archivo": "fotos/fulica-gigantea.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Fulica_gigantea.jpg",
+   "autor": "Michaël Lejeune",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "fulica-leucoptera": {
+   "archivo": "fotos/fulica-leucoptera.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Fulica_leucoptera_GALLARETA_CHICA.jpg",
+   "autor": "Dario Niz",
+   "licencia": "CC BY 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "fulica-rufifrons": {
+   "archivo": "fotos/fulica-rufifrons.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Fulica_rufifrons_-_Red-fronted_coot%3B_Punta_del_Este%2C_Uruguay.jpg",
+   "autor": "Hector Bottai",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "fulmarus-glacialoides": {
+   "archivo": "fotos/fulmarus-glacialoides.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Fulmarus_glacialoides_-_SE_Tasmania.jpg",
+   "autor": "JJ Harrison",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "gallinago-andina": {
+   "archivo": "fotos/gallinago-andina.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Gallinago_andina%2C_Huancabamba%2C_Pasco%2C_Peru_1.jpg",
+   "autor": "thibaudaronson",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "gallinago-magellanica": {
+   "archivo": "fotos/gallinago-magellanica.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Gallinago_magellanica%2C_Bahia_Cerrada%2C_Ushuaia%2C_Argentina.png",
+   "autor": "eva bindhi",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "gallinago-stricklandii": {
+   "archivo": "fotos/gallinago-stricklandii.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Gallinago_stricklandii%2C_Punta_Arenas%2C_Chile_%28260094433%29.jpg",
+   "autor": "Bastian Gygli",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "gallinula-chloropus": {
+   "archivo": "fotos/gallinula-chloropus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Common_Moorhen_%28Gallinula_chloropus_pyrrhorrhoa%29%2C_Mauritius.jpg",
+   "autor": "gailhampshire from Cradley, Malvern, U.K",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "gallinula-melanops": {
+   "archivo": "fotos/gallinula-melanops.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Gallinula_melanops_bogotensis%2C_recorte.JPG",
+   "autor": "Calderonfrancisco",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "gelochelidon-nilotica": {
+   "archivo": "fotos/gelochelidon-nilotica.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Gelochelidon_nilotica_1.jpg",
+   "autor": "leppyone (Vincent P. Lucas)",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "geositta-antarctica": {
+   "archivo": "fotos/geositta-antarctica.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Geositta_antarctica_imported_from_iNaturalist_photo_91072604_on_8_April_2021.jpg",
+   "autor": "ignacio_hernandez, some rights reserved (CC BY)",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "geositta-cunicularia": {
+   "archivo": "fotos/geositta-cunicularia.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Geositta_cunicularia_Common_Miner.JPG",
+   "autor": "Hector Bottai",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "geositta-isabellina": {
+   "archivo": "fotos/geositta-isabellina.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Creamy-rumped_Miner_imported_from_iNaturalist_photo_357624140_on_7_August_2024.jpg",
+   "autor": "no rights reserved",
+   "licencia": "CC0 1.0",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "geositta-maritima": {
+   "archivo": "fotos/geositta-maritima.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Geositta_maritima.jpg",
+   "autor": "David F. Belmonte",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "geositta-punensis": {
+   "archivo": "fotos/geositta-punensis.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Puna_Miner.JPG",
+   "autor": "Opisska",
+   "licencia": "CC0 1.0",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "geositta-rufipennis": {
+   "archivo": "fotos/geositta-rufipennis.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Geositta_rufipennis_-_Rufous-banded_miner.jpg",
+   "autor": "Hector Bottai",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "geospizopsis-plebejus": {
+   "archivo": "fotos/geospizopsis-plebejus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Geospizopsis_plebejus_190206423.jpg",
+   "autor": "Thibaud Aronson",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "geospizopsis-unicolor": {
+   "archivo": "fotos/geospizopsis-unicolor.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Geospizopsis_unicolor_geospizopsis_154169787.jpg",
+   "autor": "desertnaturalist",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "geranoaetus-melanoleucus": {
+   "archivo": "fotos/geranoaetus-melanoleucus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Parque_Estadual_do_Ibitipoca_Est%C3%BAdio_Anderson_Mello_%282%29.jpg",
+   "autor": "Estúdio Anderson Mello",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "glaucidium-nana": {
+   "archivo": "fotos/glaucidium-nana.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Austral_Pygmy-owl.jpg",
+   "autor": "Joshua Stone",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "glaucidium-peruanum": {
+   "archivo": "fotos/glaucidium-peruanum.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Peruvian_Pygmy-Owl_%28Glaucidium_peruanum%29_El_Empalme%2C_Ecuador.jpg",
+   "autor": "markaharper1",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "guira-guira": {
+   "archivo": "fotos/guira-guira.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Guira_guira.jpg",
+   "autor": "Aaron Siirila",
+   "licencia": "CC BY-SA 2.5",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.5/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "haematopus-ater": {
+   "archivo": "fotos/haematopus-ater.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Blackish_oystercatcher_Bahia_Inglesa_Chile.jpg",
+   "autor": "Jason Quinn at English Wikipedia",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "haematopus-leucopodus": {
+   "archivo": "fotos/haematopus-leucopodus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Magellanic_Oystercatcher.jpg",
+   "autor": "dfaulder",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "haematopus-palliatus": {
+   "archivo": "fotos/haematopus-palliatus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:American_oystercatchers_at_Fort_Tilden_%2860747%29.jpg",
+   "autor": "Rhododendrites",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "halobaena-caerulea": {
+   "archivo": "fotos/halobaena-caerulea.webp",
+   "pagina": "https://www.inaturalist.org/photos/464137840",
+   "autor": "Ingvild Riska",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "haplochelidon-andecola": {
+   "archivo": "fotos/haplochelidon-andecola.webp",
+   "pagina": "https://www.inaturalist.org/photos/553572043",
+   "autor": "Darío De la Fuente",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "heteronetta-atricapilla": {
+   "archivo": "fotos/heteronetta-atricapilla.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Heteronetta_atricapilla_blackheadedduck_%28cropped%29.jpg",
+   "autor": "Cláudio Dias Timm from Rio Grande do Sul",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "himantopus-melanurus": {
+   "archivo": "fotos/himantopus-melanurus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Himantopus_melanurus_4.jpg",
+   "autor": "Lip Kee Yap from Singapore, Republic of Singapore",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "hirundinea-ferruginea": {
+   "archivo": "fotos/hirundinea-ferruginea.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Gib%C3%A3o_de_couro.jpg",
+   "autor": "Claudney Neves",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "hirundo-rustica": {
+   "archivo": "fotos/hirundo-rustica.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Barn_Swallow_%2895504589%29.jpeg",
+   "autor": "Morhaf Aljanee",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "hymenops-perspicillatus": {
+   "archivo": "fotos/hymenops-perspicillatus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Female_spectacled_tyrant.jpg",
+   "autor": "Cláudio Dias Timm from Rio Grande do Sul",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "idiopsar-dorsalis": {
+   "archivo": "fotos/idiopsar-dorsalis.webp",
+   "pagina": "https://www.inaturalist.org/photos/629421000",
+   "autor": "Charlie O'Brien",
+   "licencia": "CC0 1.0",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "idiopsar-erythronotus": {
+   "archivo": "fotos/idiopsar-erythronotus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Idiopsar_erythronotus_-_White-throated_Sierra-Finch_%28cropped%29.jpg",
+   "autor": "Nick Athanas",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "idiopsar-speculifer": {
+   "archivo": "fotos/idiopsar-speculifer.webp",
+   "pagina": "https://www.inaturalist.org/photos/353408262",
+   "autor": "Allan Harris",
+   "licencia": "CC0 1.0",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "larosterna-inca": {
+   "archivo": "fotos/larosterna-inca.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Larosterna_inca_-Lima%2C_Peru_-adult-8_%281%29.jpg",
+   "autor": "Cristóbal Alvarado Minic from Cagua, Venezuela",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "larus-belcheri": {
+   "archivo": "fotos/larus-belcheri.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Belchers_Gull_RWD.jpg",
+   "autor": "DickDaniels",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "larus-dominicanus": {
+   "archivo": "fotos/larus-dominicanus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Larus_dominicanus_-Kenton-on-Sea%2C_Eastern_Cape%2C_South_Africa-8.jpg",
+   "autor": "hyper7pro",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "laterallus-jamaicensis": {
+   "archivo": "fotos/laterallus-jamaicensis.webp",
+   "pagina": "https://www.inaturalist.org/photos/252478042",
+   "autor": "Tristan Jobin",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "leptasthenura-aegithaloides": {
+   "archivo": "fotos/leptasthenura-aegithaloides.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Leptastheura_aegithaloides_-_Plain-mantled_tit-spinetail.jpg",
+   "autor": "Hector Bottai",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "leptasthenura-striata": {
+   "archivo": "fotos/leptasthenura-striata.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Streaked_Tit-spinetail.jpg",
+   "autor": "Opisska",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "lessonia-oreas": {
+   "archivo": "fotos/lessonia-oreas.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Andean_Negrito_%28Lessonia_oreas%29_on_the_ground%2C_side_view.jpg",
+   "autor": "joel rosenthal from miami, florida, usa",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "lessonia-rufa": {
+   "archivo": "fotos/lessonia-rufa.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Austral_Negrito_female_RWD.jpg",
+   "autor": "DickDaniels",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "leucocarbo-atriceps": {
+   "archivo": "fotos/leucocarbo-atriceps.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Phalacrocorax_atriceps2_B.jpg",
+   "autor": "Calyponte",
+   "licencia": "CC BY 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "leucocarbo-bougainvilliorum": {
+   "archivo": "fotos/leucocarbo-bougainvilliorum.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Leucocarbo_bougainvillii%2C_Islas_Ballestas_5.jpg",
+   "autor": "Bruno Girin from London, United Kingdom",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "leucophaeus-atricilla": {
+   "archivo": "fotos/leucophaeus-atricilla.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Laughing_Gull_adult_summer%2C_Daytona_Beach%2C_Florida.jpg",
+   "autor": "VJAnderson",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "leucophaeus-modestus": {
+   "archivo": "fotos/leucophaeus-modestus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Gaviota_garuma_%28Leucophaeus_modestus%29._Parque_nacional_Pan_de_Az%C3%BAcar._Regi%C3%B3n_de_Atacama._Chile.jpg",
+   "autor": "CARLOS TEIXIDOR CADENAS",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "leucophaeus-pipixcan": {
+   "archivo": "fotos/leucophaeus-pipixcan.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Franklin%27s_Gull_Brisbane98.jpg",
+   "autor": "Aviceda",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "leucophaeus-scoresbii": {
+   "archivo": "fotos/leucophaeus-scoresbii.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Dolphin_Gull_-_Leucophaeus_scoresbii.jpg",
+   "autor": "Cláudio Dias Timm",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "limnodromus-griseus": {
+   "archivo": "fotos/limnodromus-griseus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Short-billed_Dowitcher_breeding_RWD.jpg",
+   "autor": "DickDaniels",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "limosa-fedoa": {
+   "archivo": "fotos/limosa-fedoa.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:MarbledGodwit.jpg",
+   "autor": "Faucon",
+   "licencia": "CC BY-SA 2.5",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.5/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "limosa-haemastica": {
+   "archivo": "fotos/limosa-haemastica.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Hudsonian_Godwit_-_Churchill_-_Canada_01_%2815657156459%29.jpg",
+   "autor": "Francesco Veronesi from Italy",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "lophonetta-specularioides": {
+   "archivo": "fotos/lophonetta-specularioides.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Lophonetta_specularioides_-Puerto_Natales%2C_Patagonia%2C_Chile-8.jpg",
+   "autor": "Brian Ralphs from Wheaton, IL, USA",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "macronectes-halli": {
+   "archivo": "fotos/macronectes-halli.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Macronectes_halli_-Godthul%2C_South_Georgia%2C_British_Overseas_Territories%2C_UK_-flying-8.jpg",
+   "autor": "Liam Quinn from Canada",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "megaceryle-torquata": {
+   "archivo": "fotos/megaceryle-torquata.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Ringed_Kingfisher_%28Megaceryle_torquata%29_male_%2828808454175%29.jpg",
+   "autor": "Bernard DUPONT from FRANCE",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "megarynchus-pitangua": {
+   "archivo": "fotos/megarynchus-pitangua.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Boat-billed_flycatcher.jpg",
+   "autor": "Jameel Mohammed at English Wikipedia",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "melanodera-melanodera": {
+   "archivo": "fotos/melanodera-melanodera.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Melanodera_melanodera_%281%29.jpg",
+   "autor": "Chris Pearson from Leuchars, Scotland",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "melanodera-xanthogramma": {
+   "archivo": "fotos/melanodera-xanthogramma.webp",
+   "pagina": "https://www.inaturalist.org/photos/607807705",
+   "autor": "ferferrari",
+   "licencia": "CC0 1.0",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "merganetta-armata": {
+   "archivo": "fotos/merganetta-armata.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:TorrentDuckM.jpg",
+   "autor": "Erwinh",
+   "licencia": "CC BY 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "metriopelia-aymara": {
+   "archivo": "fotos/metriopelia-aymara.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Metriopelia_aymara_-_Golden-spotted_ground_dove.jpg",
+   "autor": "Hector Bottai",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "metriopelia-ceciliae": {
+   "archivo": "fotos/metriopelia-ceciliae.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Bare-faced_Ground-Dove.jpg",
+   "autor": "Dominic Sherony",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "metriopelia-melanoptera": {
+   "archivo": "fotos/metriopelia-melanoptera.webp",
+   "pagina": "https://www.inaturalist.org/photos/605912783",
+   "autor": "Víctor Sarabia Sánchez",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "milvago-chimango": {
+   "archivo": "fotos/milvago-chimango.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Milvago_chimango_-Rio_Grande%2C_Rio_Grande_do_Sul%2C_Brazil-8.jpg",
+   "autor": "Cláudio Dias Timm from Rio Grande do Sul",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "mimus-patagonicus": {
+   "archivo": "fotos/mimus-patagonicus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Mimus_patagonicus.jpg",
+   "autor": "Dr. Lenaldo Vigo",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "mimus-thenca": {
+   "archivo": "fotos/mimus-thenca.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Mimus_thenca%2C_R%C3%ADo_Clarillo%2C_Santiago%2C_Chile_1.jpg",
+   "autor": "jotalillo",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "mimus-triurus": {
+   "archivo": "fotos/mimus-triurus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Mimus_triurus%2C_Las_Colonias%2C_Santa_Fe%2C_Argentina_1.jpg",
+   "autor": "pablohcapovilla",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "molothrus-bonariensis": {
+   "archivo": "fotos/molothrus-bonariensis.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Shiny_cowbird_%28Molothrus_bonariensis%29_female_Cundinamarca.jpg",
+   "autor": "Charles J. Sharp Alternative names Charles James Sharp",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "molothrus-rufoaxillaris": {
+   "archivo": "fotos/molothrus-rufoaxillaris.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Molothrus_rufoaxillaris_Screaming_Cowbird_%28male%29%3B_Aquidauana%2C_Mato_Grosso_do_Sul%2C_Brazil.jpg",
+   "autor": "Hector Bottai",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "muscisaxicola-albifrons": {
+   "archivo": "fotos/muscisaxicola-albifrons.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:White-fronted_Ground-tyrant_%28cropped%29.JPG",
+   "autor": "Opisska",
+   "licencia": "CC0 1.0",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "muscisaxicola-albilora": {
+   "archivo": "fotos/muscisaxicola-albilora.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:White-browed_Ground-Tyrant_%28Muscisaxicola_albilora%29_%2815774926697%29.jpg",
+   "autor": "Dominic Sherony",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "muscisaxicola-capistratus": {
+   "archivo": "fotos/muscisaxicola-capistratus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Cinnamon-bellied_ground-tyrant_%28Muscisaxicola_capistratus%29_Leona_Amarga.jpg",
+   "autor": "Charles J. Sharp Alternative names Charles James Sharp",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "muscisaxicola-cinereus": {
+   "archivo": "fotos/muscisaxicola-cinereus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Cinereous_Ground-Tyrant_%28Muscisaxicola_cinereus%29_%288077602464%29.jpg",
+   "autor": "Ron Knight from Seaford, East Sussex, United Kingdom",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "muscisaxicola-flavinucha": {
+   "archivo": "fotos/muscisaxicola-flavinucha.webp",
+   "pagina": "https://www.inaturalist.org/photos/630919010",
+   "autor": "Charlie O'Brien",
+   "licencia": "CC0 1.0",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "muscisaxicola-frontalis": {
+   "archivo": "fotos/muscisaxicola-frontalis.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Black-fronted_Ground-tyrant.jpg",
+   "autor": "Opisska",
+   "licencia": "CC0 1.0",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "muscisaxicola-juninensis": {
+   "archivo": "fotos/muscisaxicola-juninensis.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Puna_Ground-tyrant.JPG",
+   "autor": "Opisska",
+   "licencia": "CC0 1.0",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "muscisaxicola-maclovianus": {
+   "archivo": "fotos/muscisaxicola-maclovianus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Muscisaxicola_maclovianus_-Lago_Escondido%2C_Tierra_del_Fuego%2C_Argentina-6.jpg",
+   "autor": "Yann",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "muscisaxicola-maculirostris": {
+   "archivo": "fotos/muscisaxicola-maculirostris.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Spot-billed_Ground-Tyrant.jpg",
+   "autor": "Originally hogsas from Flickr",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "muscisaxicola-rufivertex": {
+   "archivo": "fotos/muscisaxicola-rufivertex.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Muscisaxicola_rufivertex_538553983.jpg",
+   "autor": "Rodrigo Castillo Tapia",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "myiophobus-fasciatus": {
+   "archivo": "fotos/myiophobus-fasciatus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Myiophobus_fasciatus_54670465.jpg",
+   "autor": "Diogo Luiz",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "myiopsitta-monachus": {
+   "archivo": "fotos/myiopsitta-monachus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Monk_Parakeet_%28Myiopsitta_monachus%29_Buenos_Aires.jpg",
+   "autor": "Kevin Jones",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "neoxolmis-rufiventris": {
+   "archivo": "fotos/neoxolmis-rufiventris.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Chocolate-vented_Tyrant_%28Neoxolmis_rufiventris%29_%2815960622505%29.jpg",
+   "autor": "Dominic Sherony",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "netta-peposaca": {
+   "archivo": "fotos/netta-peposaca.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Netta_peposaca_-_Miguel_-_569265081_%28cropped%29.jpeg",
+   "autor": "Miguel",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "nothoprocta-ornata": {
+   "archivo": "fotos/nothoprocta-ornata.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Ornate_Tinamou_%28Nothoprocta_ornata%29_%288077597072%29.jpg",
+   "autor": "Ron Knight from Seaford, East Sussex, United Kingdom",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "nothoprocta-pentlandii": {
+   "archivo": "fotos/nothoprocta-pentlandii.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Nothoprocta_pentlandii_niethammeri_-_Dario_Taraborelli_-_486620689.jpeg",
+   "autor": "Dario Taraborelli",
+   "licencia": "CC0 1.0",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "nothoprocta-perdicaria": {
+   "archivo": "fotos/nothoprocta-perdicaria.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Nothoprocta_perdicaria_-_Jan_Ebr_and_Ivana_Ebrov%C3%A1_-_527827180.jpeg",
+   "autor": "Jan Ebr & Ivana Ebrová",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "notiochelidon-cyanoleuca": {
+   "archivo": "fotos/notiochelidon-cyanoleuca.webp",
+   "pagina": "https://www.inaturalist.org/photos/605914331",
+   "autor": "Víctor Sarabia Sánchez",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "numenius-phaeopus": {
+   "archivo": "fotos/numenius-phaeopus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Whimbrel_Numenius_phaeopus.jpg",
+   "autor": "Andreas Trepte",
+   "licencia": "CC BY-SA 2.5",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.5/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "numenius-tahitiensis": {
+   "archivo": "fotos/numenius-tahitiensis.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Bristle-thighed_Curlew.jpg",
+   "autor": "Bryan Harry/NPS",
+   "licencia": "Dominio público",
+   "licencia_url": null,
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "nyctanassa-violacea": {
+   "archivo": "fotos/nyctanassa-violacea.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Nycticorax_violaceus_%28at_beach%29.jpg",
+   "autor": "Ianaré Sévi",
+   "licencia": "CC BY 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "nycticorax-nycticorax": {
+   "archivo": "fotos/nycticorax-nycticorax.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Black-crowned_night_heron_in_PP_%2836399%29.jpg",
+   "autor": "Rhododendrites",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "nycticryphes-semicollaris": {
+   "archivo": "fotos/nycticryphes-semicollaris.webp",
+   "pagina": "https://www.inaturalist.org/photos/176346269",
+   "autor": "Duban Espinoza",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "oceanites-gracilis": {
+   "archivo": "fotos/oceanites-gracilis.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Eliotts_storm_petrel.jpg",
+   "autor": "Putney Mark",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "oceanites-oceanicus": {
+   "archivo": "fotos/oceanites-oceanicus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Oceanites_oceanicusPCCA20070623-3634B.jpg",
+   "autor": "Patrick Coin ( Patrick Coin )",
+   "licencia": "CC BY-SA 2.5",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.5/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "oceanites-pincoyae": {
+   "archivo": "fotos/oceanites-pincoyae.webp",
+   "pagina": "https://www.inaturalist.org/photos/481953508",
+   "autor": "Ingvild Riska",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "oceanodroma-hornbyi": {
+   "archivo": "fotos/oceanodroma-hornbyi.webp",
+   "pagina": "https://www.inaturalist.org/photos/443153185",
+   "autor": "Ingvild Riska",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "oceanodroma-markhami": {
+   "archivo": "fotos/oceanodroma-markhami.webp",
+   "pagina": "https://www.inaturalist.org/photos/443579132",
+   "autor": "Charlotte Kirchner",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "oceanodroma-tethys": {
+   "archivo": "fotos/oceanodroma-tethys.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Galapagos_storm_petrel.jpg",
+   "autor": "Brian Gratwicke",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "ochthoeca-leucophrys": {
+   "archivo": "fotos/ochthoeca-leucophrys.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Ave_de_Aurahua.jpg",
+   "autor": "Henrryp10",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "ochthoeca-oenanthoides": {
+   "archivo": "fotos/ochthoeca-oenanthoides.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:D%27Orbigny%27s_Chat-tyrant.jpg",
+   "autor": "Opisska",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "onychoprion-fuscatus": {
+   "archivo": "fotos/onychoprion-fuscatus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Sterna_fuscata.JPG",
+   "autor": "Duncan Wright , USFWS",
+   "licencia": "Dominio público",
+   "licencia_url": null,
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "oreopholus-ruficollis": {
+   "archivo": "fotos/oreopholus-ruficollis.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Oreopholus_ruficollis%2C_Pehuen-co%2C_Buenos_Aires_Province%2C_Argentina_117352887.jpg",
+   "autor": "diego Hernan Perez",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "oreotrochilus-estella": {
+   "archivo": "fotos/oreotrochilus-estella.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Andean_Hillstar_%28Oreotrochilus_estella%29_perched.jpg",
+   "autor": "Tor Egil Høgsås",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "oreotrochilus-leucopleurus": {
+   "archivo": "fotos/oreotrochilus-leucopleurus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Picaflor_Cordillerano%2C_Farellones_19oct14.jpg",
+   "autor": "Gabriel Barrera Maffioletti",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "oxyura-ferruginea": {
+   "archivo": "fotos/oxyura-ferruginea.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Oxyura_ferruginea_%28Pato_andino%29_hembra%2C_Armenia%2C_Colombia_%284834538300%29.jpg",
+   "autor": "Alejandro Bayer Tamayo from Armenia, Colombia",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "oxyura-vittata": {
+   "archivo": "fotos/oxyura-vittata.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Argentine_Blue_bill_%28Oxyura_vittata%29_RWD.jpg",
+   "autor": "Dude Daniels",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "pachyptila-belcheri": {
+   "archivo": "fotos/pachyptila-belcheri.webp",
+   "pagina": "https://www.inaturalist.org/photos/473627568",
+   "autor": "Ingvild Riska",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "pachyptila-desolata": {
+   "archivo": "fotos/pachyptila-desolata.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Pachyptila_desolata_-South_Atlantic_-flying-8.jpg",
+   "autor": "Liam Quinn from Canada",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "pandion-haliaetus": {
+   "archivo": "fotos/pandion-haliaetus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Balbuzard_pecheur_Lac_de_Tunis.jpg",
+   "autor": "El Golli Mohamed",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "parabuteo-unicinctus": {
+   "archivo": "fotos/parabuteo-unicinctus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Harris%27s_Hawk_%28Parabuteo_unicinctus%29_3_of_4_in_set.jpg",
+   "autor": "Alan Vernon",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "pardirallus-sanguinolentus": {
+   "archivo": "fotos/pardirallus-sanguinolentus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Rallus_sanguinolentus_GALLINETA_CHICA.jpg",
+   "autor": "Dario Niz",
+   "licencia": "CC BY 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "passer-domesticus": {
+   "archivo": "fotos/passer-domesticus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:House_sparrow_male_in_Prospect_Park_%2853532%29.jpg",
+   "autor": "Rhododendrites",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "patagioenas-araucana": {
+   "archivo": "fotos/patagioenas-araucana.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Chilean_Pigeons.jpg",
+   "autor": "Joshua Stone",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "patagioenas-maculosa": {
+   "archivo": "fotos/patagioenas-maculosa.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Spot-winged_pigeon_%28Patagioenas_maculosa%29_Colonia.jpg",
+   "autor": "Charles J. Sharp Alternative names Charles James Sharp",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "patagioenas-picazuro": {
+   "archivo": "fotos/patagioenas-picazuro.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Patagioenas_picazuro_-Buenos_Aires%2C_Argentina-8-4c.jpg",
+   "autor": "Patagioenas_picazuro_-Buenos_Aires,_Argentina-8.jpg : dfaulder derivative work: Snowmanradio",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "patagona-gigas": {
+   "archivo": "fotos/patagona-gigas.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Patagona_gigas.jpg",
+   "autor": "Arturo Nahum",
+   "licencia": "CC BY-SA 2.5",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.5/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "pelagodroma-marina": {
+   "archivo": "fotos/pelagodroma-marina.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Whitefacedstormpetrel1.jpg",
+   "autor": "Aviceda at English Wikipedia",
+   "licencia": "CC BY 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "pelecanoides-garnotii": {
+   "archivo": "fotos/pelecanoides-garnotii.webp",
+   "pagina": "https://www.inaturalist.org/photos/618936546",
+   "autor": "Nicolás Villaseca Merino",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "pelecanoides-magellani": {
+   "archivo": "fotos/pelecanoides-magellani.webp",
+   "pagina": "https://www.inaturalist.org/photos/751133345",
+   "autor": "Federico Muñoz",
+   "licencia": "CC0 1.0",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "pelecanoides-urinatrix": {
+   "archivo": "fotos/pelecanoides-urinatrix.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Pelecanoides_urinatrix_1_-_SE_Tasmania.jpg",
+   "autor": "JJ Harrison",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "pelecanus-occidentalis": {
+   "archivo": "fotos/pelecanus-occidentalis.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Brown_pelican_-_natures_pics.jpg",
+   "autor": "Alan D. Wilson, www.naturespicsonline.com (original photograph), Papa Lima Whiskey (image edit)",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "pelecanus-thagus": {
+   "archivo": "fotos/pelecanus-thagus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Pel%C3%ADcano_en_Pucusana.JPG",
+   "autor": "Manuel González Olaechea y Franco",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "petrochelidon-pyrrhonota": {
+   "archivo": "fotos/petrochelidon-pyrrhonota.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Petrochelidon_pyrrhonota_-flight_-Palo_Alto_Baylands-8.jpg",
+   "autor": "Don DeBold",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "phaethon-aethereus": {
+   "archivo": "fotos/phaethon-aethereus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:20180811-Red-billed_tropicbird_at_Plaza_Sur_%280374%29.jpg",
+   "autor": "Nicolas Völcker",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "phaethon-rubricauda": {
+   "archivo": "fotos/phaethon-rubricauda.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Red-tail.jpg",
+   "autor": "Re-tail.jpg : Sabine's Sunbird derivative work: Haplochromis",
+   "licencia": "Dominio público",
+   "licencia_url": null,
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "phalacrocorax-brasilianus": {
+   "archivo": "fotos/phalacrocorax-brasilianus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Bigu%C3%A1-APA_de_Campinas-EliandroF%28002%29.jpg",
+   "autor": "EliandroF",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "phalacrocorax-gaimardi": {
+   "archivo": "fotos/phalacrocorax-gaimardi.webp",
+   "pagina": "https://www.inaturalist.org/photos/607497751",
+   "autor": "nebrooks",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "phalacrocorax-magellanicus": {
+   "archivo": "fotos/phalacrocorax-magellanicus.webp",
+   "pagina": "https://www.inaturalist.org/photos/608429895",
+   "autor": "ferferrari",
+   "licencia": "CC0 1.0",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "phalaropus-fulicarius": {
+   "archivo": "fotos/phalaropus-fulicarius.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Grey_Phalarope.jpg",
+   "autor": "Ron Knight",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "phalaropus-lobatus": {
+   "archivo": "fotos/phalaropus-lobatus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Phalaropus_lobatus.jpg",
+   "autor": "U.S. Fish & Wildlife Service",
+   "licencia": "Dominio público",
+   "licencia_url": null,
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "phalaropus-tricolor": {
+   "archivo": "fotos/phalaropus-tricolor.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Phalaropus_tricolor_Ork_02.jpg",
+   "autor": "Cephas",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "phalcoboenus-megalopterus": {
+   "archivo": "fotos/phalcoboenus-megalopterus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Phalcoboenus_megalopterus_near_Macchu_Picchu.jpg",
+   "autor": "Julia Manzerova from the Bronx, United States",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "phasianus-colchicus": {
+   "archivo": "fotos/phasianus-colchicus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:00_4488_H%C3%BChnervogel_-_Edelfasan.jpg",
+   "autor": "W. Bulach",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "phegornis-mitchellii": {
+   "archivo": "fotos/phegornis-mitchellii.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Diademed_Plover%2C_Arequipa%2C_Peru_1.jpg",
+   "autor": "thibaudaronson",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "phleocryptes-melanops": {
+   "archivo": "fotos/phleocryptes-melanops.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Phleocryptes_melanops_-_Wren-like_rushbird%3B_Montevideo%2C_Uruguay.jpg",
+   "autor": "Hector Bottai",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "phoebetria-fusca": {
+   "archivo": "fotos/phoebetria-fusca.webp",
+   "pagina": "https://www.inaturalist.org/photos/625163127",
+   "autor": "finch_fanatic",
+   "licencia": "CC0 1.0",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "phoebetria-palpebrata": {
+   "archivo": "fotos/phoebetria-palpebrata.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Light_sooty_albatross_flying.jpg",
+   "autor": "Eric van Poppel & Caroline Don",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "phoenicoparrus-andinus": {
+   "archivo": "fotos/phoenicoparrus-andinus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Andean_Flamingo_Salar_De_Atacama_Chile_Luca_Galuzzi_2006.jpg",
+   "autor": "Luca Galuzzi ( Lucag )",
+   "licencia": "CC BY-SA 2.5",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.5/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "phoenicoparrus-jamesi": {
+   "archivo": "fotos/phoenicoparrus-jamesi.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:James_Flamingo.jpg",
+   "autor": "Iain and Sarah",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "phoenicopterus-chilensis": {
+   "archivo": "fotos/phoenicopterus-chilensis.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Phoenicopterus_chilensis_-Tavares%2C_Rio_Grande_do_Sul%2C_Brazil_-flying-8.jpg",
+   "autor": "Cláudio Dias Timm from Rio Grande do Sul",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "phrygilus-atriceps": {
+   "archivo": "fotos/phrygilus-atriceps.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Phrygilus_atriceps_-Bolivia-8.jpg",
+   "autor": "Iain and Sarah",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "phrygilus-gayi": {
+   "archivo": "fotos/phrygilus-gayi.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Phrygilus_gayi%2C_El_Infiernillo%2C_Taf%C3%AD_del_Valle%2C_Tucum%C3%A1n%2C_Argentina.jpg",
+   "autor": "Allan Drewitt",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "phrygilus-patagonicus": {
+   "archivo": "fotos/phrygilus-patagonicus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Phrygilus_patagonicus%2C_Santa_Cruz%2C_Argentina_1.jpg",
+   "autor": "Calyponte",
+   "licencia": "CC BY 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "phytotoma-rara": {
+   "archivo": "fotos/phytotoma-rara.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Rufous-tailed_Plantcutter.jpg",
+   "autor": "dfaulder",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "phytotoma-rutila": {
+   "archivo": "fotos/phytotoma-rutila.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Phytotoma_rutila_-_White-tipped_plantcutter_%28male%29%2C_Mar_Chiquita%2C_C%C3%B3rdoba%2C_Argentina.jpg",
+   "autor": "Hector Bottai",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "pitangus-sulphuratus": {
+   "archivo": "fotos/pitangus-sulphuratus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Great_kiskadee_%2870240%29.jpg",
+   "autor": "Rhododendrites",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "platalea-ajaja": {
+   "archivo": "fotos/platalea-ajaja.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Roseate_Spoonbill_-_Myakka_River_State_Park.jpg",
+   "autor": "User:Mwanner",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "plegadis-chihi": {
+   "archivo": "fotos/plegadis-chihi.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:White-faced_ibis_at_Seedskadee_National_Wildlife_Refuge_%2852101634311%29.jpg",
+   "autor": "USFWS Mountain-Prairie",
+   "licencia": "Dominio público",
+   "licencia_url": null,
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "plegadis-ridgwayi": {
+   "archivo": "fotos/plegadis-ridgwayi.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Plegadis_ridgwayi_-Huacarpay_Lakes%2C_near_Cusco%2C_Peru-8.jpg",
+   "autor": "Bill Bouton from San Luis Obispo, CA, USA",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "pluvialis-dominica": {
+   "archivo": "fotos/pluvialis-dominica.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Pluvialis_dominica1.jpg",
+   "autor": "O. W. Johnson",
+   "licencia": "Dominio público",
+   "licencia_url": null,
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "pluvialis-squatarola": {
+   "archivo": "fotos/pluvialis-squatarola.webp",
+   "pagina": "https://www.inaturalist.org/photos/611687899",
+   "autor": "Darío De la Fuente",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "pluvianellus-socialis": {
+   "archivo": "fotos/pluvianellus-socialis.webp",
+   "pagina": "https://www.inaturalist.org/photos/385099372",
+   "autor": "Christoph Moning",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "podiceps-gallardoi": {
+   "archivo": "fotos/podiceps-gallardoi.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Podiceps_gallardoi.jpg",
+   "autor": "Franalverja",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "podiceps-major": {
+   "archivo": "fotos/podiceps-major.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Podicephorus_major_-Santa_Vitoria_do_Palmar%2C_Rio_Grande_do_Sul%2C_Brazil_-swimming-8.jpg",
+   "autor": "Cláudio Dias Timm from Rio Grande do Sul",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "podiceps-occipitalis": {
+   "archivo": "fotos/podiceps-occipitalis.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Northern_Silvery_Grebe%2C_Antisana%2C_Ecuador_1.jpg",
+   "autor": "Patty McGann",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "podilymbus-podiceps": {
+   "archivo": "fotos/podilymbus-podiceps.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Pied-billed_Grebe_%2853638106406%29_%28cropped%29.jpg",
+   "autor": "Channel City Camera Club from Santa Barbara, US",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "polioxolmis-rufipennis": {
+   "archivo": "fotos/polioxolmis-rufipennis.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Rufous-webbed_Bush_Tyrant.JPG",
+   "autor": "Opisska",
+   "licencia": "CC0 1.0",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "porphyrio-martinica": {
+   "archivo": "fotos/porphyrio-martinica.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Purple_Gallinule_-_Porphyrio_martinica%2C_Everglades_National_Park%2C_Homestead%2C_Florida_%2838539237780%29.jpg",
+   "autor": "Judy Gallagher",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "porphyrospiza-alaudina": {
+   "archivo": "fotos/porphyrospiza-alaudina.webp",
+   "pagina": "https://www.inaturalist.org/photos/605211015",
+   "autor": "ignacio_diaz05",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "porzana-spiloptera": {
+   "archivo": "fotos/porzana-spiloptera.webp",
+   "pagina": "https://www.inaturalist.org/photos/120535889",
+   "autor": "felipejarafer",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "procellaria-aequinoctialis": {
+   "archivo": "fotos/procellaria-aequinoctialis.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Procellaria_aequinoctialis_in_flight.jpg",
+   "autor": "Mjobling",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "procellaria-cinerea": {
+   "archivo": "fotos/procellaria-cinerea.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Procellaria_cinerea_-_SE_Tasmania.jpg",
+   "autor": "JJ Harrison",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "procellaria-westlandica": {
+   "archivo": "fotos/procellaria-westlandica.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Procellaria_westlandica1.jpg",
+   "autor": "Mark Jobling",
+   "licencia": "Dominio público",
+   "licencia_url": null,
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "progne-murphyi": {
+   "archivo": "fotos/progne-murphyi.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Progne_murphyi.jpg",
+   "autor": "iNaturalist user: thibaudaronson",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "progne-tapera": {
+   "archivo": "fotos/progne-tapera.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Brown-chested_martin_%28Progne_tapera%29_Colonia.jpg",
+   "autor": "Charles J. Sharp Alternative names Charles James Sharp",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "pseudocolopteryx-citreola": {
+   "archivo": "fotos/pseudocolopteryx-citreola.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Pseudocolopteryx_citreola_Ticking_doradito%3B_San_Antonio_Province%2C_Valpara%C3%ADso%2C_Chile.jpg",
+   "autor": "Juan Rodolfo Lillo Lobos",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "psilopsiagon-aurifrons": {
+   "archivo": "fotos/psilopsiagon-aurifrons.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Psilopsiagon_aurifrons.jpg",
+   "autor": "David F. Belmonte",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "pterodroma-alba": {
+   "archivo": "fotos/pterodroma-alba.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Pterodroma_alba_-_June_2024.jpg",
+   "autor": "James Eaton",
+   "licencia": "CC0 1.0",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "pterodroma-atrata": {
+   "archivo": "fotos/pterodroma-atrata.webp",
+   "pagina": "https://www.inaturalist.org/photos/395655123",
+   "autor": "James Eaton",
+   "licencia": "CC0 1.0",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "pterodroma-cookii": {
+   "archivo": "fotos/pterodroma-cookii.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Cookspetrel1.jpg",
+   "autor": "Aviceda at English Wikipedia",
+   "licencia": "CC BY 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "pterodroma-defilippiana": {
+   "archivo": "fotos/pterodroma-defilippiana.webp",
+   "pagina": "https://www.inaturalist.org/photos/636642285",
+   "autor": "Ingvild Riska",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "pterodroma-externa": {
+   "archivo": "fotos/pterodroma-externa.webp",
+   "pagina": "https://www.inaturalist.org/photos/636644885",
+   "autor": "Ingvild Riska",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "pterodroma-heraldica": {
+   "archivo": "fotos/pterodroma-heraldica.webp",
+   "pagina": "https://www.inaturalist.org/photos/691210276",
+   "autor": "Patrick Connolly",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "pterodroma-lessonii": {
+   "archivo": "fotos/pterodroma-lessonii.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:File-Pterodroma_lessonii_in_flight_1_-_SE_Tasmania_2019.jpg",
+   "autor": "JJ Harrison",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "pterodroma-leucoptera": {
+   "archivo": "fotos/pterodroma-leucoptera.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Pterodroma_leucoptera_-_Southport_-_Christopher_Watson.jpg",
+   "autor": "Christopher Watson",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "pterodroma-longirostris": {
+   "archivo": "fotos/pterodroma-longirostris.webp",
+   "pagina": "https://www.inaturalist.org/photos/458565240",
+   "autor": "Russ Namitz",
+   "licencia": "CC0 1.0",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "pterodroma-mollis": {
+   "archivo": "fotos/pterodroma-mollis.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Pterodroma_mollis_light_morph_-_SE_Tasmania_2019.jpg",
+   "autor": "JJ Harrison",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "pterodroma-neglecta": {
+   "archivo": "fotos/pterodroma-neglecta.webp",
+   "pagina": "https://www.inaturalist.org/photos/368439449",
+   "autor": "Flavien Saboureau",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "pterodroma-nigripennis": {
+   "archivo": "fotos/pterodroma-nigripennis.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Pterodroma_nigripennis_from_iNaturalist_photo_181394288_%28cropped%29.jpg",
+   "autor": "Christopher Stephens (christopherstephens)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "pterodroma-ultima": {
+   "archivo": "fotos/pterodroma-ultima.webp",
+   "pagina": "https://www.inaturalist.org/photos/644477610",
+   "autor": "steve b",
+   "licencia": "CC0 1.0",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "pteroptochos-castaneus": {
+   "archivo": "fotos/pteroptochos-castaneus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Hued_Hued_Casta%C3%B1o%2C_Refugio_Cayala_28feb16.jpg",
+   "autor": "Gabriel Barrera Maffioletti",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "pteroptochos-megapodius": {
+   "archivo": "fotos/pteroptochos-megapodius.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Turca%2C_Alto_del_Naranjo_01nov14_.jpg",
+   "autor": "Gabriel Barrera Maffioletti",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "pteroptochos-tarnii": {
+   "archivo": "fotos/pteroptochos-tarnii.webp",
+   "pagina": "https://www.inaturalist.org/photos/629700961",
+   "autor": "Ricardo Barrientos",
+   "licencia": "CC0 1.0",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "puffinus-assimilis": {
+   "archivo": "fotos/puffinus-assimilis.webp",
+   "pagina": "https://www.inaturalist.org/photos/707486546",
+   "autor": "Oscar Dove",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "puffinus-bulleri": {
+   "archivo": "fotos/puffinus-bulleri.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Buller%27s_shearwater.jpg",
+   "autor": "CBNMS Files",
+   "licencia": "Dominio público",
+   "licencia_url": null,
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "puffinus-creatopus": {
+   "archivo": "fotos/puffinus-creatopus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Shearwater_pink-footed_ventral_fall_monterey_calif_2a.jpg",
+   "autor": "Monte M. Taylor",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "puffinus-gravis": {
+   "archivo": "fotos/puffinus-gravis.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Puffinus_gravisPCCA20070623-3641B.jpg",
+   "autor": "Patrick Coin ( Patrick Coin )",
+   "licencia": "CC BY-SA 2.5",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.5/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "puffinus-griseus": {
+   "archivo": "fotos/puffinus-griseus.webp",
+   "pagina": "https://www.inaturalist.org/photos/615734539",
+   "autor": "Lucas Illanes-Spoerer Díaz",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "puffinus-nativitatis": {
+   "archivo": "fotos/puffinus-nativitatis.webp",
+   "pagina": "https://www.inaturalist.org/photos/434978320",
+   "autor": "Franco Arenas",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "puffinus-puffinus": {
+   "archivo": "fotos/puffinus-puffinus.webp",
+   "pagina": "https://www.inaturalist.org/photos/449688693",
+   "autor": "Russ Namitz",
+   "licencia": "CC0 1.0",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "pygarrhichas-albogularis": {
+   "archivo": "fotos/pygarrhichas-albogularis.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:White-throated_Treerummer_%28Pygarrhichas_albogularis%29_%2815774411279%29_%28cropped%29.jpg",
+   "autor": "Dominic Sherony",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "pygoscelis-adeliae": {
+   "archivo": "fotos/pygoscelis-adeliae.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Pygoscelis_adeliae_hg.jpg",
+   "autor": "Hannes Grobe 18:46, 29 September 2006 (UTC), Alfred Wegener Institute for Polar and Marine Research, Bremerhaven, Germany",
+   "licencia": "CC BY-SA 2.5",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.5/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "pygoscelis-antarcticus": {
+   "archivo": "fotos/pygoscelis-antarcticus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:A_chinstrap_penguin_%28Pygoscelis_antarcticus%29_on_Deception_Island_in_Antarctica.jpg",
+   "autor": "Christopher Michel (1967–)",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "pygoscelis-papua": {
+   "archivo": "fotos/pygoscelis-papua.webp",
+   "pagina": "https://www.inaturalist.org/photos/611677275",
+   "autor": "Agustin Aga",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "pyrocephalus-rubinus": {
+   "archivo": "fotos/pyrocephalus-rubinus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Scarlet_Flycatcher%2C_female%2C_Ayolas%2C_Paraguay_%281%29.jpg",
+   "autor": "Greg Schechter from San Francisco, USA",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "quiscalus-mexicanus": {
+   "archivo": "fotos/quiscalus-mexicanus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Grackle_%2851135251724%29.jpg",
+   "autor": "Channel City Camera Club /Susan T. Cook",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "rauenia-bonariensis": {
+   "archivo": "fotos/rauenia-bonariensis.webp",
+   "pagina": "https://www.inaturalist.org/photos/353231169",
+   "autor": "Allan Harris",
+   "licencia": "CC0 1.0",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "recurvirostra-andina": {
+   "archivo": "fotos/recurvirostra-andina.webp",
+   "pagina": "https://www.inaturalist.org/photos/609676234",
+   "autor": "Sergio Garrido Villa",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "rhea-pennata": {
+   "archivo": "fotos/rhea-pennata.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Pterocnemia_pennata_qtl1.jpg",
+   "autor": "Quartl",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "rhodopis-vesper": {
+   "archivo": "fotos/rhodopis-vesper.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Rhodopis_vesper_188342321.jpg",
+   "autor": "nmoorhatch",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "rhopospina-fruticeti": {
+   "archivo": "fotos/rhopospina-fruticeti.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Mourning_Sierra_Finch_%28Phrygilus_fruticeti%29%2C_southern_Argentina_%2815960859672%29.jpg",
+   "autor": "Dominic Sherony",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "rollandia-rolland": {
+   "archivo": "fotos/rollandia-rolland.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Rollandia_rolland.jpg",
+   "autor": "Rollandia_rolland_-Falklands-8.jpg : dfaulder derivative work: Berichard",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "rynchops-niger": {
+   "archivo": "fotos/rynchops-niger.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Black_Skimmer_Close_Flying.jpg",
+   "autor": "Terry Foote at English Wikipedia",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "saltator-aurantiirostris": {
+   "archivo": "fotos/saltator-aurantiirostris.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Saltator_aurantiirostris_-_Golden-billed_Saltator%3B_Capivara%2C_Santa_Fe%2C_Argentina.jpg",
+   "autor": "Hector Bottai",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "scelorchilus-albicollis": {
+   "archivo": "fotos/scelorchilus-albicollis.webp",
+   "pagina": "https://www.inaturalist.org/photos/605210887",
+   "autor": "ignacio_diaz05",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "scelorchilus-rubecula": {
+   "archivo": "fotos/scelorchilus-rubecula.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Scelorchilus_rubecula.JPG",
+   "autor": "Haplochromis",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "scytalopus-fuscus": {
+   "archivo": "fotos/scytalopus-fuscus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Scytalopus_fuscus_355136174.jpg",
+   "autor": "Thibaud Aronson",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "scytalopus-magellanicus": {
+   "archivo": "fotos/scytalopus-magellanicus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Scytalopus_magellanicus_-_Magellanic_tapaculo.jpg",
+   "autor": "Roberto Güller",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "sephanoides-fernandensis": {
+   "archivo": "fotos/sephanoides-fernandensis.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Picaflor_Rojo.jpg",
+   "autor": "Daniela HV",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "sephanoides-sephaniodes": {
+   "archivo": "fotos/sephanoides-sephaniodes.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Picaflor_colibri_rubi.jpg",
+   "autor": "Suemili",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "sicalis-auriventris": {
+   "archivo": "fotos/sicalis-auriventris.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Greater_Yellow-finch.jpg",
+   "autor": "Opisska",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "sicalis-flaveola": {
+   "archivo": "fotos/sicalis-flaveola.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Sicalis_flaveola_por_Luiz_Alves_%2801%29.jpg",
+   "autor": "@LuizAlves1990",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "sicalis-lebruni": {
+   "archivo": "fotos/sicalis-lebruni.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Sicalis_lebruni.jpg",
+   "autor": "Dominic Sherony",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "sicalis-lutea": {
+   "archivo": "fotos/sicalis-lutea.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Sicalis_lutea_-_Puna_Yellow-Finch%3B_San_Antonio_de_los_Cobres%2C_Salta%2C_Argentina_%28cropped%29.jpg",
+   "autor": "Giselle Mangini",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "sicalis-luteola": {
+   "archivo": "fotos/sicalis-luteola.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Sicalis_luteola.jpg",
+   "autor": "https://www.flickr.com/photos/dariosanches/",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "sicalis-olivascens": {
+   "archivo": "fotos/sicalis-olivascens.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Greenish_Yellow-Finch_%28Sicalis_olivascens%29.jpg",
+   "autor": "Dominic Sherony",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "sicalis-uropigyalis": {
+   "archivo": "fotos/sicalis-uropigyalis.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Bright-rumped_Yellow-Finch_%288077601983%29.jpg",
+   "autor": "Ron Knight from Seaford, East Sussex, United Kingdom",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "spatula-cyanoptera": {
+   "archivo": "fotos/spatula-cyanoptera.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Cinnamon_teal_%2853706590927%29.jpg",
+   "autor": "USFWS - Pacific Region",
+   "licencia": "Dominio público",
+   "licencia_url": null,
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "spatula-discors": {
+   "archivo": "fotos/spatula-discors.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Blue-wingedTeal-16DEC2017.jpg",
+   "autor": "ADJ82",
+   "licencia": "CC BY 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "spatula-platalea": {
+   "archivo": "fotos/spatula-platalea.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Red_shoveler%2C_Anas_platalea.JPG",
+   "autor": "Nicholasbarbieri23",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "spatula-puna": {
+   "archivo": "fotos/spatula-puna.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Anas_puna_-_Puna_teal%2C_San_Pedro_de_Atacama%2C_Chile.jpg",
+   "autor": "Hector Bottai",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "spatula-versicolor": {
+   "archivo": "fotos/spatula-versicolor.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Anas_versicolor_versicolor%29-_Macho.jpg",
+   "autor": "Cláudio Dias Timm from Rio Grande do Sul",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "speculanas-specularis": {
+   "archivo": "fotos/speculanas-specularis.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Spectacled_Duck_%28Speculanas_specularis%29_%2815336139873%29.jpg",
+   "autor": "Dominic Sherony",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "spheniscus-humboldti": {
+   "archivo": "fotos/spheniscus-humboldti.webp",
+   "pagina": "https://www.inaturalist.org/photos/608043307",
+   "autor": "ferferrari",
+   "licencia": "CC0 1.0",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "spheniscus-magellanicus": {
+   "archivo": "fotos/spheniscus-magellanicus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Magellanic-penguin.jpg",
+   "autor": "Jim Ross, NASA",
+   "licencia": "Dominio público",
+   "licencia_url": null,
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "spinus-atratus": {
+   "archivo": "fotos/spinus-atratus.webp",
+   "pagina": "https://www.inaturalist.org/photos/604291517",
+   "autor": "Viktor",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "spinus-barbatus": {
+   "archivo": "fotos/spinus-barbatus.webp",
+   "pagina": "https://www.inaturalist.org/photos/607192885",
+   "autor": "Ezequiel Racker",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "spinus-crassirostris": {
+   "archivo": "fotos/spinus-crassirostris.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Spinus_crassirostris_112328465.jpg",
+   "autor": "thibaudaronson",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "spinus-magellanicus": {
+   "archivo": "fotos/spinus-magellanicus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Spinus_magellanicus_-_Frank_Thomas_Sautter_-_581434013.jpeg",
+   "autor": "Frank Thomas Sautter",
+   "licencia": "CC0 1.0",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "spinus-uropygialis": {
+   "archivo": "fotos/spinus-uropygialis.webp",
+   "pagina": "https://www.inaturalist.org/photos/609669780",
+   "autor": "Sergio Garrido Villa",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "sporophila-telasco": {
+   "archivo": "fotos/sporophila-telasco.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Chestnut-throatedSeedeater_%28cropped%29.jpg",
+   "autor": "TonyCastro",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "stercorarius-antarcticus": {
+   "archivo": "fotos/stercorarius-antarcticus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:BrownSkua4.JPG",
+   "autor": "BluesyPete",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "stercorarius-chilensis": {
+   "archivo": "fotos/stercorarius-chilensis.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Catharacta_chilensis_%28Chilean_Skua%29.jpg",
+   "autor": "Arthur Chapman",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "stercorarius-longicaudus": {
+   "archivo": "fotos/stercorarius-longicaudus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Long-tailed_Skua_%28js%29_26.jpg",
+   "autor": "Jerzy Strzelecki",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "stercorarius-maccormicki": {
+   "archivo": "fotos/stercorarius-maccormicki.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Skua_Terra_Nova_Bay_01.jpg",
+   "autor": "Francisco Ardini/PNRA",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "stercorarius-parasiticus": {
+   "archivo": "fotos/stercorarius-parasiticus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Arctic_skua_%28Stercorarius_parasiticus%29_on_an_ice_floe%2C_Svalbard.jpg",
+   "autor": "AWeith",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "stercorarius-pomarinus": {
+   "archivo": "fotos/stercorarius-pomarinus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Pomarine_Skua_%28_Stercorarius_pomarinus_%29_Adult_summer_..._Coatham_Sands_%2C_Redcar_%2853247051024%29.jpg",
+   "autor": "peterichman",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "sterna-hirundinacea": {
+   "archivo": "fotos/sterna-hirundinacea.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:SternaHirundinacea.jpg",
+   "autor": "Chris Pearson from Leuchars, Scotland",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "sterna-hirundo": {
+   "archivo": "fotos/sterna-hirundo.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Common_tern_2025_07_08_08.jpg",
+   "autor": "Alexis Lours",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "sterna-paradisaea": {
+   "archivo": "fotos/sterna-paradisaea.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:00_3786._K%C3%BCstenseeschwalbe.jpg",
+   "autor": "W. Bulach",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "sterna-trudeaui": {
+   "archivo": "fotos/sterna-trudeaui.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Sterna_trudeaui.jpg",
+   "autor": "Cláudio Dias Timm from Rio Grande do Sul",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "sternula-antillarum": {
+   "archivo": "fotos/sternula-antillarum.webp",
+   "pagina": "https://www.inaturalist.org/photos/630201195",
+   "autor": "Jackie T",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "sternula-lorata": {
+   "archivo": "fotos/sternula-lorata.webp",
+   "pagina": "https://www.inaturalist.org/photos/769925928",
+   "autor": "gwynmwilliams",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "streptoprocne-zonaris": {
+   "archivo": "fotos/streptoprocne-zonaris.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:White-collared_swift_%28Streptoprocne_zonaris_altissima%29_in_flight_Caldas.jpg",
+   "autor": "Charles J. Sharp Alternative names Charles James Sharp",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "strix-rufipes": {
+   "archivo": "fotos/strix-rufipes.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Conc%C3%B3n%2C_Valle_las_Trancas%2C_01ene17.jpg",
+   "autor": "Gabriel Barrera Maffioletti",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "sturnella-bellicosa": {
+   "archivo": "fotos/sturnella-bellicosa.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Peruvian_Meadowlark_-_Ecuador_05_dgs%282%29_%2823781009842%29.jpg",
+   "autor": "Francesco Veronesi from Italy",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "sturnella-loyca": {
+   "archivo": "fotos/sturnella-loyca.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Long-tailed_Meadowlark.jpg",
+   "autor": "Flickr user Alastair Rae . Photo uploaded to commons by user ltshears",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "sula-dactylatra": {
+   "archivo": "fotos/sula-dactylatra.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Atob%C3%A1.jpg",
+   "autor": "Salmeidas",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "sula-granti": {
+   "archivo": "fotos/sula-granti.webp",
+   "pagina": "https://www.inaturalist.org/photos/434977801",
+   "autor": "Franco Arenas",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "sula-nebouxii": {
+   "archivo": "fotos/sula-nebouxii.webp",
+   "pagina": "https://www.inaturalist.org/photos/607626926",
+   "autor": "Kathy Daniel",
+   "licencia": "CC0 1.0",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "tachuris-rubrigastra": {
+   "archivo": "fotos/tachuris-rubrigastra.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Tachuris_rubrigastra_-_Many-coloured_rush-tyrant.JPG",
+   "autor": "Hector Bottai",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "tachycineta-leucopyga": {
+   "archivo": "fotos/tachycineta-leucopyga.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Andorinha-chilena_%28Tachycineta_leucopyga%29.jpg",
+   "autor": "Cláudio Dias Timm",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "tachyeres-patachonicus": {
+   "archivo": "fotos/tachyeres-patachonicus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Flying_steamer_duck_punta_arenas_1.19.25_DSC_1560-topaz-rawdenoise.jpg",
+   "autor": "lwolfartist",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "tachyeres-pteneres": {
+   "archivo": "fotos/tachyeres-pteneres.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Magellanic_Flightless_Steamer_Duck_%285525326364%29.jpg",
+   "autor": "Liam Quinn from Canada",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "thalassarche-bulleri": {
+   "archivo": "fotos/thalassarche-bulleri.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Buller%27s_Albatross_on_water.jpg",
+   "autor": "Sabine's Sunbird",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "thalassarche-cauta": {
+   "archivo": "fotos/thalassarche-cauta.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:070226_Shy_mollymawk_off_Kaikoura_2.jpg",
+   "autor": "Mjobling at English Wikipedia",
+   "licencia": "Dominio público",
+   "licencia_url": null,
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "thalassarche-chrysostoma": {
+   "archivo": "fotos/thalassarche-chrysostoma.webp",
+   "pagina": "https://www.inaturalist.org/photos/597256417",
+   "autor": "patrickc",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "thalassarche-eremita": {
+   "archivo": "fotos/thalassarche-eremita.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Chatham_albatross_%28Thalassarche_eremita%29.jpg",
+   "autor": "Craig Nash",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "thalassarche-melanophris": {
+   "archivo": "fotos/thalassarche-melanophris.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Black-browed_albatross.jpg",
+   "autor": "The original uploader was Kils at German Wikipedia . Later versions were uploaded by ArtMechanic at de.wikipedia .",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "thalassarche-salvini": {
+   "archivo": "fotos/thalassarche-salvini.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:070226_Salvins_mollymawk_off_Kaikoura_1.jpg",
+   "autor": "Mjobling at English Wikipedia",
+   "licencia": "Dominio público",
+   "licencia_url": null,
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "thalasseus-elegans": {
+   "archivo": "fotos/thalasseus-elegans.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:2022-04-16_Thalasseus_elegans%2C_Upper_Newport_Bay%2C_California_4.jpg",
+   "autor": "velodrome",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "thalasseus-sandvicensis": {
+   "archivo": "fotos/thalasseus-sandvicensis.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:2020-07-18_Thalasseus_sandvicensis%2C_St_Marys_Island%2C_Northumberland_05.jpg",
+   "autor": "MPF",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "thaumastura-cora": {
+   "archivo": "fotos/thaumastura-cora.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Thaumastura_cora_188341541.jpg",
+   "autor": "nmoorhatch",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "theristicus-melanopis": {
+   "archivo": "fotos/theristicus-melanopis.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Black-faced_ibis_arp.jpg",
+   "autor": "Arpingstone",
+   "licencia": "Dominio público",
+   "licencia_url": null,
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "thinocorus-orbignyianus": {
+   "archivo": "fotos/thinocorus-orbignyianus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Grey-breasted_Seedsnipe.jpg",
+   "autor": "Opisska",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "thinocorus-rumicivorus": {
+   "archivo": "fotos/thinocorus-rumicivorus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Thinocorus_rumicivorus_cuneicauda_11.jpeg",
+   "autor": "David F. Belmonte",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "tinamotis-ingoufi": {
+   "archivo": "fotos/tinamotis-ingoufi.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Tinamotis_ingoufi.JPG",
+   "autor": "CHUCAO",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "tinamotis-pentlandii": {
+   "archivo": "fotos/tinamotis-pentlandii.webp",
+   "pagina": "https://www.inaturalist.org/photos/702797017",
+   "autor": "Lucas Illanes-Spoerer Díaz",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "tringa-flavipes": {
+   "archivo": "fotos/tringa-flavipes.webp",
+   "pagina": "https://www.inaturalist.org/photos/468358564",
+   "autor": "ignacio_diaz05",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "tringa-incana": {
+   "archivo": "fotos/tringa-incana.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Wandering_Tattler_with_fish_-_March_3%2C_2025.jpg",
+   "autor": "AMMuench",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "tringa-melanoleuca": {
+   "archivo": "fotos/tringa-melanoleuca.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Greater_Yellowlegs2.jpg",
+   "autor": "\"Mike\" Michael L. Baird",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "tringa-semipalmata": {
+   "archivo": "fotos/tringa-semipalmata.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Catoptrophorus_semipalmatus_edit.jpg",
+   "autor": "Mdf and Pharaoh Hound at en.wikipedia",
+   "licencia": "CC BY 2.5",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.5/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "tringa-solitaria": {
+   "archivo": "fotos/tringa-solitaria.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Tringa_solitaria_337150303_%28cropped%29.jpg",
+   "autor": "Janne Teivonen",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "troglodytes-musculus": {
+   "archivo": "fotos/troglodytes-musculus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Flickr_-_Dario_Sanches_-_CURRUIRA_%28_Troglodytes_musculus%29_%286%29.jpg",
+   "autor": "Dario Sanches from SÃO PAULO, BRASIL",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "turdus-amaurochalinus": {
+   "archivo": "fotos/turdus-amaurochalinus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Turdus_amaurochalinus_-_Creamy-bellied_Thrush%2C_Rahmbauchdrossel_%2848654529968%29.jpg",
+   "autor": "Egon Fink from Brasilien",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "turdus-chiguanco": {
+   "archivo": "fotos/turdus-chiguanco.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Chiguanco_Thrush_%28Turdus_chiguanco%29_%288077551935%29.jpg",
+   "autor": "Ron Knight from Seaford, East Sussex, United Kingdom",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "turdus-falcklandii": {
+   "archivo": "fotos/turdus-falcklandii.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Turdus_falcklandii_Santiago.jpg",
+   "autor": "Mauricio Peñaloza",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "tyrannus-melancholicus": {
+   "archivo": "fotos/tyrannus-melancholicus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Tropical_kingbird_%28Tyrannus_melancholicus%29.JPG",
+   "autor": "Charles J. Sharp Alternative names Charles James Sharp",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "tyrannus-savana": {
+   "archivo": "fotos/tyrannus-savana.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Tyrannus_savana_-Colombia-8.jpg",
+   "autor": "Rogier Klappe",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "tyrannus-tyrannus": {
+   "archivo": "fotos/tyrannus-tyrannus.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Eastern_kingbird_on_the_hunt_%2856948%29.jpg",
+   "autor": "Rhododendrites",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "upucerthia-albigula": {
+   "archivo": "fotos/upucerthia-albigula.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Upucerthia_albigula_-Peru-8.jpg",
+   "autor": "Dick Culbert from Gibsons, B.C., Canada",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "upucerthia-dumetaria": {
+   "archivo": "fotos/upucerthia-dumetaria.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Scale-throated_earthcreeper.jpg",
+   "autor": "Brian Ralphs from Berkhamsted, Hertfordshire, UK",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "upucerthia-ruficaudus": {
+   "archivo": "fotos/upucerthia-ruficaudus.webp",
+   "pagina": "https://www.inaturalist.org/photos/632882615",
+   "autor": "Álvaro Parra Valdivia",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "upucerthia-saturatior": {
+   "archivo": "fotos/upucerthia-saturatior.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Upucerthia_saturatior_-_Patagonian_Forest_Earthcreeper.jpg",
+   "autor": "Ignacio Hernández",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "upucerthia-validirostris": {
+   "archivo": "fotos/upucerthia-validirostris.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Upucerthia_validirostris_65143036.jpg",
+   "autor": "thibaudaronson",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "vanellus-chilensis": {
+   "archivo": "fotos/vanellus-chilensis.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Southern_lapwing_%28Vanellus_chilensis_chilensis%29_Chiloe.jpg",
+   "autor": "Charles J. Sharp Alternative names Charles James Sharp",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "vanellus-resplendens": {
+   "archivo": "fotos/vanellus-resplendens.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Andean_Lapwing_%28Vanellus_resplendens%29_on_the_ground%2C_side_view.jpg",
+   "autor": "Patty McGann",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "veniliornis-lignarius": {
+   "archivo": "fotos/veniliornis-lignarius.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Carpinterito.jpg",
+   "autor": "Elbocha60",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "volatinia-jacarina": {
+   "archivo": "fotos/volatinia-jacarina.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Tiziu.jpg",
+   "autor": "Dario Sanches",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "vultur-gryphus": {
+   "archivo": "fotos/vultur-gryphus.webp",
+   "pagina": "https://www.inaturalist.org/photos/609672080",
+   "autor": "Sergio Garrido Villa",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "iNaturalist (vía GBIF)",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "xenospingus-concolor": {
+   "archivo": "fotos/xenospingus-concolor.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Xenospingus_concolor_-_Slender-billed_Finch%3B_Ica%2C_Peru.jpg",
+   "autor": "Jon Irvine",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "xolmis-pyrope": {
+   "archivo": "fotos/xolmis-pyrope.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Fire-eyed_diucon_%28Pyrope_pyrope%29_Chiloe.jpg",
+   "autor": "Charles J. Sharp Alternative names Charles James Sharp",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "zenaida-auriculata": {
+   "archivo": "fotos/zenaida-auriculata.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Aruba-Zenaida-auriculata.JPG",
+   "autor": "Bjørn Christian Tørrissen",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "zenaida-meloda": {
+   "archivo": "fotos/zenaida-meloda.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:West_Peruvian_Dove_RWD2.jpg",
+   "autor": "DickDaniels",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  },
+  "zonotrichia-capensis": {
+   "archivo": "fotos/zonotrichia-capensis.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Zonotrichia_capensis_-Buenos_Aires%2C_Argentina-8.jpg",
+   "autor": "dfaulder",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
+  }
+ },
+ "sin_foto": {
+  "attagis-malouinus": "Commons: nido, huevo, ejemplar muerto, dibujo, cautiverio u otro; iNaturalist: sin foto CC0, CC BY o CC BY-SA",
+  "burhinus-superciliaris": "Commons: ave sensible y la foto tiene coordenadas; iNaturalist: sin foto CC0, CC BY o CC BY-SA",
+  "charadrius-alticola": "Commons: sin foto en Wikidata; iNaturalist: sin foto CC0, CC BY o CC BY-SA",
+  "charadrius-collaris": "Commons: sin foto en Wikidata; iNaturalist: sin foto CC0, CC BY o CC BY-SA",
+  "charadrius-falklandicus": "Commons: sin foto en Wikidata; iNaturalist: sin foto CC0, CC BY o CC BY-SA",
+  "charadrius-nivosus": "Commons: ave sensible y la foto tiene coordenadas; iNaturalist: sin foto CC0, CC BY o CC BY-SA",
+  "eudromia-elegans": "revisada a ojo: ninguna foto disponible sirve (lejos, colonia de nidos o no se ve el ave)",
+  "eudyptes-chrysolophus": "revisada a ojo: ninguna foto disponible sirve (lejos, colonia de nidos o no se ve el ave)",
+  "ixobrychus-involucris": "Commons: sin foto en Wikidata; iNaturalist: sin foto CC0, CC BY o CC BY-SA",
+  "macronectes-giganteus": "revisada a ojo: ninguna foto disponible sirve (lejos, colonia de nidos o no se ve el ave)",
+  "mareca-sibilatrix": "revisada a ojo: ninguna foto disponible sirve (lejos, colonia de nidos o no se ve el ave)",
+  "nesofregetta-fuliginosa": "Commons: sin foto en Wikidata; iNaturalist: sin foto CC0, CC BY o CC BY-SA",
+  "numenius-borealis": "Commons: nido, huevo, ejemplar muerto, dibujo, cautiverio u otro; iNaturalist: sin foto CC0, CC BY o CC BY-SA",
+  "phaethon-lepturus": "revisada a ojo: ninguna foto disponible sirve (lejos, colonia de nidos o no se ve el ave)",
+  "phoebastria-irrorata": "revisada a ojo: ninguna foto disponible sirve (lejos, colonia de nidos o no se ve el ave)",
+  "rallus-antarcticus": "Commons: nido, huevo, ejemplar muerto, dibujo, cautiverio u otro; iNaturalist: sin foto CC0, CC BY o CC BY-SA",
+  "riparia-riparia": "Commons: revisada a mano y descartada; iNaturalist: sin foto CC0, CC BY o CC BY-SA",
+  "sicalis-raimondii": "Commons: nido, huevo, ejemplar muerto, dibujo, cautiverio u otro; iNaturalist: sin foto CC0, CC BY o CC BY-SA",
+  "sula-sula": "revisada a ojo: ninguna foto disponible sirve (lejos, colonia de nidos o no se ve el ave)",
+  "sula-variegata": "revisada a ojo: ninguna foto disponible sirve (lejos, colonia de nidos o no se ve el ave)",
+  "sylviorthorhynchus-desmursii": "revisada a ojo: ninguna foto disponible sirve (lejos, colonia de nidos o no se ve el ave)",
+  "systellura-longirostris": "revisada a ojo: ninguna foto disponible sirve (lejos, colonia de nidos o no se ve el ave)",
+  "tyto-furcata": "revisada a ojo: ninguna foto disponible sirve (lejos, colonia de nidos o no se ve el ave)",
+  "xema-sabini": "revisada a ojo: ninguna foto disponible sirve (lejos, colonia de nidos o no se ve el ave)"
+ }
+}
