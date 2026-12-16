@@ -1134,11 +1134,11 @@
   },
   "elaenia-albiceps": {
    "archivo": "fotos/elaenia-albiceps.webp",
-   "pagina": "https://commons.wikimedia.org/wiki/File:In_the_trail_to_Pogog_03%2C_Elaenia_albiceps.jpg",
-   "autor": "JimSPeru",
-   "licencia": "CC BY-SA 4.0",
-   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "fuente": "Wikimedia Commons",
+   "pagina": "https://www.inaturalist.org/photos/607830771",
+   "autor": "ferferrari",
+   "licencia": "CC0 1.0",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fuente": "iNaturalist (vía GBIF)",
    "fecha": "2026-12-16",
    "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
   },
