@@ -6,9 +6,9 @@ Idea: moderna e institucional, con **fotos reales grandes** y poco texto. Los co
 
 ## Paletas (temas)
 
-Hay **cuatro paletas claras**, una por ave del sur, y un **modo noche** con los colores del cóndor. La app parte con **Siete colores**. Todo se cambia en **Ajustes** (engranaje en la portada). **Chucao** se activa cuando la persona anota su primer chucao. Ver un ave a distancia no premia acercarse ni sacar fotos de cerca.
+Hay **cuatro paletas claras**, una por ave del sur, y un modo oscuro llamado **Noche de cóndor**: negro con el collar blanco del cóndor como acento. La app parte con **Siete colores**. Todo se cambia en **Ajustes** (engranaje en la portada). **Chucao** se activa cuando la persona anota su primer chucao. Ver un ave a distancia no premia acercarse ni sacar fotos de cerca.
 
-| Rol | Uso | Siete colores | Carpintero negro | Cisne de cuello negro | Chucao | Noche (cóndor) |
+| Rol | Uso | Siete colores | Carpintero negro | Cisne de cuello negro | Chucao | Noche de cóndor |
 | --- | --- | --- | --- | --- | --- | --- |
 | id de especie | | `tachuris-rubrigastra` | `campephilus-magellanicus` | `cygnus-melancoryphus` | `scelorchilus-rubecula` | `vultur-gryphus` |
 | frase | | Los totorales del sur | Cresta roja en el bosque de lenga y coihue | Los ríos y humedales de Valdivia y Llanquihue | El bosque húmedo de Chiloé | Las alturas de la cordillera |
@@ -36,7 +36,7 @@ Hay **cuatro paletas claras**, una por ave del sur, y un **modo noche** con los 
 ## Ajustes
 
 - **Tu plumaje**: abre "Elige tus colores".
-- **Modo noche** (colores del cóndor): Automático (sigue al teléfono, por defecto) / Siempre / Nunca.
+- **Noche de cóndor** (modo oscuro, subtítulo "Negro con collar blanco"): Automático (sigue al teléfono, por defecto) / Siempre / Nunca.
 - **Tamaño de letra**: Normal / Grande / Muy grande (escala 1 / 1.15 / 1.3).
 - **Letra más fácil de leer**: cambia el texto a Atkinson Hyperlegible (SIL OFL).
 - **Créditos y licencias** y **Privacidad** ("Tus avistamientos quedan en tu teléfono").
