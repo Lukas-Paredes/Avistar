@@ -91,3 +91,7 @@ Propuesta "Mascota", aprobada por Lucas el 16 dic 2026. Es un **sistema de forma
 
 - Las fotos de la maqueta son de Wikimedia Commons (CC BY y CC BY-SA, créditos en la maqueta). Siete colores: Hector Bottai, CC BY-SA 4.0. Carpintero negro: Serge Ouachée, CC BY-SA 3.0. Cisne: Jason Quinn, CC BY-SA 3.0. Cóndor: Martin St-Amant, CC BY-SA 3.0.
 - Imagen para compartir con foto CC BY-SA: la imagen resultante queda CC BY-SA y debe llevar el crédito. Si la persona usa su propia foto, no hay problema.
+
+## Recursos propios
+
+Qué reemplaza a cada recurso genérico (tarjetas, chips, checks, listas, íconos), cómo se completa el álbum y el fondo propio de cada plumaje: ver `docs/RECURSOS_PROPIOS.md`.
