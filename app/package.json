@@ -20,6 +20,7 @@
     "expo-notifications": "~58.1.11",
     "expo-router": "~58.1.0",
     "expo-sharing": "~58.0.24",
+    "expo-splash-screen": "~58.0.15",
     "expo-status-bar": "~58.0.6",
     "maplibre-gl": "^5.24.2",
     "react": "19.3.0",

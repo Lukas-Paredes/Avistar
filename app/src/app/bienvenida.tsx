@@ -2,6 +2,7 @@
 // 1) qué es Avistar, 2) dónde vives (ubicación o región), 3) tu primera ave en un minuto (+ avisos, si quieres).
 // Todo queda en el teléfono.
 import { Ionicons } from '@expo/vector-icons';
+import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
@@ -68,9 +69,15 @@ export default function Bienvenida() {
   return (
     <ScrollView style={{ flex: 1, backgroundColor: color.fondo }}
       contentContainerStyle={{ paddingTop: insets.top + 24, paddingBottom: insets.bottom + 24, paddingHorizontal: 22, gap: 18, flexGrow: 1 }}>
-      <Logo alto={28} />
+      {paso > 0 && <Logo alto={28} />}
       {paso === 0 && (
         <>
+          <View style={{ alignItems: 'center', gap: 6, marginTop: 8 }}>
+            <View style={{ width: 132, height: 132, borderRadius: 34, backgroundColor: '#1E2B57', alignItems: 'center', justifyContent: 'center' }}>
+              <Image source={require('../../assets/logo.png')} style={{ width: 104, height: 104 }} contentFit="contain" accessibilityLabel="Chucao, logo de Avistar" />
+            </View>
+            <Text style={{ fontSize: 26, fontWeight: '800', color: color.texto }}>Avistar</Text>
+          </View>
           <Text style={{ fontSize: 32, fontWeight: '800', lineHeight: 36, color: color.texto }} accessibilityRole="header">Sal a ver aves y llena tu álbum</Text>
           <View style={{ gap: 14 }}>
             <Punto icono="leaf-outline" texto="Parques, reservas y humedales de Chile, con más detalle en La Araucanía, Los Ríos y Los Lagos." />

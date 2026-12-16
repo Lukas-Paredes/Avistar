@@ -27,18 +27,19 @@ export function Pluma({ alto = 30, colores, raquis }: { alto?: number; colores?:
 }
 
 /**
- * LUGAR PARA EL LOGO. Cuando esté el logo definitivo (chucao), guardar el archivo en app/assets/logo.png
- * y cambiar esta línea por: const LOGO_IMAGEN = require('../../assets/logo.png');
- * Se usa en la bienvenida y en Explorar. El ícono de la app está aparte, en app.json (assets/icon.png y android-icon-*.png).
+ * Logo: chucao hecho por Lucas con Gemini (16 dic 2026), a partir de fotos CC0 (ver /mnt/project-files/logo/ORIGEN.txt).
+ * assets/logo.png = chucao en color, fondo transparente. Se usa en la bienvenida y en Explorar. El ícono de la app está aparte, en app.json (assets/icon.png y android-icon-*.png).
  */
-const LOGO_IMAGEN: number | null = null;
+const LOGO_IMAGEN: number | null = require('../../assets/logo.png');
+/** Silueta blanca del chucao, para ir sobre fondos oscuros (marco de compartir). */
+export const LOGO_BLANCO: number = require('../../assets/logo_blanco.png');
 
 /** Marca escrita: logo (o pluma mientras no haya logo) + "avistar". */
 export function Logo({ alto = 22, claro }: { alto?: number; claro?: boolean }) {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-      {LOGO_IMAGEN ? <Image source={LOGO_IMAGEN} style={{ width: alto * 1.2, height: alto * 1.2 }} contentFit="contain" /> : <Pluma alto={alto} />}
-      <Text style={{ fontWeight: '800', fontSize: alto * 0.75, color: claro ? '#FFFFFF' : color.texto }}>avistar</Text>
+      {LOGO_IMAGEN ? <Image source={claro ? LOGO_BLANCO : LOGO_IMAGEN} style={{ width: alto * 1.4, height: alto * 1.4 }} contentFit="contain" accessibilityLabel="Chucao, logo de Avistar" /> : <Pluma alto={alto} />}
+      <Text style={{ fontWeight: '800', fontSize: alto * 0.75, color: claro ? '#FFFFFF' : color.texto }}>Avistar</Text>
     </View>
   );
 }

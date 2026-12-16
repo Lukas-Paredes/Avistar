@@ -14,7 +14,7 @@ import { useEstado } from '../../almacen/Estado';
 import { Boton, s } from '../../componentes/ui';
 import { especie, fuenteFoto, lugar } from '../../datos';
 import { Image } from 'expo-image';
-import { FranjaPlumaje, Pluma } from '../../componentes/Marca';
+import { FranjaPlumaje, LOGO_BLANCO, Pluma } from '../../componentes/Marca';
 import { color } from '../../tema';
 import { pasito } from '../../almacen/Preferencias';
 
@@ -73,8 +73,8 @@ export default function Compartir() {
         {foto ? <Image source={foto} style={{ position: 'absolute', width: '100%', height: '100%' }} contentFit="cover" />
           : <View style={{ position: 'absolute', top: 0, bottom: 120, left: 0, right: 0, alignItems: 'center', justifyContent: 'center' }}><Pluma alto={120} raquis={color.osc} /></View>}
         <View style={{ position: 'absolute', top: 14, left: 14, flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: color.osc, borderRadius: 99, paddingVertical: 6, paddingLeft: 8, paddingRight: 12 }}>
-          <Pluma alto={18} raquis={color.osc} />
-          <Text style={{ fontSize: 15, fontWeight: '800', color: '#FFFFFF' }}>avistar</Text>
+          <Image source={LOGO_BLANCO} style={{ width: 22, height: 22 }} contentFit="contain" />
+          <Text style={{ fontSize: 15, fontWeight: '800', color: '#FFFFFF' }}>Avistar</Text>
         </View>
         <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: color.osc, paddingHorizontal: 16, paddingTop: 14, paddingBottom: 12, gap: 3 }}>
           <Text style={{ fontSize: 12, fontWeight: '700', letterSpacing: 1, color: color.acentoClaro }}>AVISTÉ UN</Text>

@@ -12,7 +12,9 @@ import { useUbicacion } from '../../almacen/Ubicacion';
 import { Anillo } from '../../componentes/Anillo';
 import { BotonCercania, nombreSinTipo, TIPO_LUGAR } from '../../componentes/Cercania';
 import { FotoAve } from '../../componentes/FotoAve';
-import { BarraQueCrece, Logo } from '../../componentes/Marca';
+import { Image } from 'expo-image';
+import { BarraQueCrece } from '../../componentes/Marca';
+const LOGO = require('../../../assets/logo.png');
 import { FotoLugar } from '../../componentes/Tarjetas';
 import { Text } from '../../componentes/Texto';
 import { especies, lugaresVisibles, MESES, mesActual } from '../../datos';
@@ -213,7 +215,10 @@ export default function Inicio() {
       {/* Título, zona y configuración */}
       <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, gap: 10 }}>
         <View style={{ flex: 1, gap: 2 }}>
-          <Text style={{ fontSize: 30, fontWeight: '800', color: color.texto }} accessibilityRole="header">Explorar</Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <Image source={LOGO} style={{ width: 38, height: 38 }} contentFit="contain" accessibilityLabel="Avistar" />
+            <Text style={{ fontSize: 30, fontWeight: '800', color: color.texto }} accessibilityRole="header">Explorar</Text>
+          </View>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
             <Ionicons name="location-outline" size={14} color={color.textoSuave} />
             <Text style={{ fontSize: 14, color: color.textoSuave }}>{zona ?? 'Sur de Chile'}</Text>
