@@ -159,14 +159,20 @@ def descargar_commons(todas: bool = False) -> None:
             hechas["categorias"][cat] = archivos_de_categoria(cat)
             df.guardar_json(ruta, hechas)
     for lugar in lugares(todas):
+        validas = 0
         for titulo in candidatos(lugar, items):
+            # Basta con 3 fotos que pasen las reglas (para poder descartar a ojo).
+            if validas >= 3:
+                break
             if titulo in hechas["paginas"]:
+                validas += df.revisar_commons(titulo, hechas["paginas"][titulo], False, excluir=EXCLUIR)[0] is not None
                 continue
             url = f"{df.COMMONS}/wiki/{urllib.parse.quote(titulo.replace(' ', '_'))}"
             codigo, cuerpo = df.curl(url)
             info = df.leer_pagina_commons(cuerpo.decode("utf-8", "replace")) if codigo == "200" else {}
             info["codigo"] = codigo
             hechas["paginas"][titulo] = info
+            validas += df.revisar_commons(titulo, info, False, excluir=EXCLUIR)[0] is not None
             df.guardar_json(ruta, hechas)
             time.sleep(0.5)
     print(f"Commons: {len(hechas['paginas'])} páginas")
