@@ -7,6 +7,8 @@ La app lee los datos reales de `datos/procesados/`. `app/scripts/preparar-datos.
 | `especies.json` | Tarea 3 (más `foto` en Tarea 5 y `ficha` en Tarea 6) | El de `docs/ESPECIES.md` (PR #2): `{version_formato, fuentes, especies: [...]}`, campos `nombre_comun`, `conservacion.chile`, `sonido`, etc. La app agrega dos campos opcionales: `foto` (mismo formato que `sonido`) y `ficha` (texto). |
 | `lugares.geojson` | Tarea 2 | El de `docs/LUGARES.md` (PR #3): GeoJSON con `id`, `nombre`, `tipo`, `region`, `superficie_ha`, `centro`. |
 | `presencia.json` | Tarea 4 | Ver abajo. |
+| `zonas_aves.geojson` | Humedales y zonas (OSM, ODbL) | Igual que `lugares.geojson`, `tipo` puede ser `humedal`. La app lo copia aparte a `zonas.json` y lo junta con los lugares al mostrar. Ver `docs/ZONAS_AVES.md`. |
+| `zona_piloto.json` | Aves de la zona piloto | `especies[id].clase`: `habitual`, `ocasional` o `rareza`. La app lo agrega a cada ave como `zona_piloto`. Ver `docs/ZONA_PILOTO.md`. |
 
 ## `presencia.json` (Tarea 4)
 

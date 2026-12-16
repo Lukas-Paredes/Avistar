@@ -48,6 +48,14 @@ Se calculan con los conteos de todo Chile por mes (mismo filtro de licencias). P
 
 GBIF rechaza direcciones web muy largas, así que el borde de cada lugar se simplifica (algoritmo de Douglas-Peucker) hasta caber en unos 1.700 caracteres. En `lugares.json` queda la geometría exacta que se usó y la tolerancia (en grados; 0,01° ≈ 1 km). Islotes muy chicos de un lugar con muchas islas pueden quedar fuera. Si GBIF rechaza la forma simplificada, se mandan sus partes por separado; si aun así la rechaza, se usa el contorno convexo de cada parte (tolerancia `-2`; hoy solo **Parque Pumalín**, cuyo borde así queda más amplio e incluye mar y alrededores).
 
+## Aves amenazadas en lugares chicos
+
+En lugares de menos de 1.000 ha no se guardan filas de especies sensibles (`SENSIBLE_MIN_HA`): un lugar chico casi marca el punto exacto. Ver `docs/ZONAS_AVES.md`.
+
+## Humedales y zonas de OpenStreetMap
+
+`descargar` también pide los lugares de `zonas_aves.geojson` (conteos en `datos/fuentes/gbif/presencia/zonas_aves.json`) y `armar` los junta en el mismo `presencia.json`.
+
 ## Cómo actualizar
 
 ```bash

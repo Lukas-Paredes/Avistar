@@ -6,7 +6,7 @@ import { useEstado } from '../../almacen/Estado';
 import { FotoAve } from '../../componentes/FotoAve';
 import { SelectorLugar } from '../../componentes/SelectorLugar';
 import { AvisoEjemplo, Boton, Etiqueta, s, Seccion } from '../../componentes/ui';
-import { avesDelMes, HAY_PRESENCIA, lugar, MESES, mesActual, TEXTO_NIVEL } from '../../datos';
+import { avesDelMes, HAY_PRESENCIA, lugar, MESES, mesActual, SENSIBLE_MIN_HA, TEXTO_NIVEL } from '../../datos';
 import { enlaceEntradas } from '../../datos/entradas';
 import { color } from '../../tema';
 
@@ -36,6 +36,9 @@ export default function PantallaLugar() {
         <Text style={s.textoSuave}>
           {p.categoria_fuente ?? p.tipo} · {p.region}{superficie ? ` · ${ha(superficie)}` : ''}
         </Text>
+        {p.fuente === 'OpenStreetMap' && (
+          <Text style={s.textoSuave}>Borde del lugar: © colaboradores de OpenStreetMap (licencia ODbL).</Text>
+        )}
         <Boton texto={cambiando ? 'Cerrar' : 'Cambiar de lugar'} secundario onPress={() => setCambiando(!cambiando)} />
         {cambiando && (
           <SelectorLugar alElegir={(id) => { if (id) elegirLugar(id); setCambiando(false); }} />
@@ -86,6 +89,9 @@ export default function PantallaLugar() {
                   <Etiqueta nivel={nivel} />
                 </Pressable>
               ))}
+              {(superficie ?? 0) < SENSIBLE_MIN_HA && (
+                <Text style={s.textoSuave}>Para cuidar a las aves amenazadas, en lugares chicos no mostramos cuáles se han visto.</Text>
+              )}
             </>
           )}
         </Seccion>

@@ -1,6 +1,6 @@
 # Otras capas útiles para el mapa (propuesta)
 
-Ninguna de estas se agregó todavía. Solo entra una capa si su licencia permite uso comercial (ver [REGLAS_DE_DATOS_Y_FOTOS.md](REGLAS_DE_DATOS_Y_FOTOS.md)). Revisado el 2026-12-15.
+**2026-12-16:** se agregaron humedales, santuarios y otras zonas de OpenStreetMap para la zona piloto (ver [ZONAS_AVES.md](ZONAS_AVES.md)). Las demás siguen sin agregarse. Solo entra una capa si su licencia permite uso comercial (ver [REGLAS_DE_DATOS_Y_FOTOS.md](REGLAS_DE_DATOS_Y_FOTOS.md)). Revisado el 2026-12-15.
 
 | Capa | Para qué sirve | Fuente | Licencia | ¿Se puede usar? |
 | --- | --- | --- | --- | --- |

@@ -1,0 +1,2454 @@
+{
+ "zona": "La Araucanía, Los Ríos y Los Lagos",
+ "fuente": "GBIF.org (2026-12-16), conteos por región (GADM) y mes; ver docs/ZONA_PILOTO.md",
+ "especies": {
+  "actitis-macularius": {
+   "clase": "rareza",
+   "registros": 2,
+   "meses_con_registros": 2,
+   "regiones": [
+    "Región de La Araucanía"
+   ]
+  },
+  "agelasticus-thilius": {
+   "clase": "habitual",
+   "registros": 6141,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "agriornis-lividus": {
+   "clase": "habitual",
+   "registros": 322,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "agriornis-montanus": {
+   "clase": "habitual",
+   "registros": 62,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "anairetes-parulus": {
+   "clase": "habitual",
+   "registros": 25972,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "anas-bahamensis": {
+   "clase": "habitual",
+   "registros": 72,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "anas-flavirostris": {
+   "clase": "habitual",
+   "registros": 17100,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "anas-georgica": {
+   "clase": "habitual",
+   "registros": 14081,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "anous-stolidus": {
+   "clase": "rareza",
+   "registros": 1,
+   "meses_con_registros": 1,
+   "regiones": [
+    "Región de Los Lagos"
+   ]
+  },
+  "anthus-correndera": {
+   "clase": "habitual",
+   "registros": 3081,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "anthus-hellmayri": {
+   "clase": "habitual",
+   "registros": 164,
+   "meses_con_registros": 9,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "aphrastura-spinicauda": {
+   "clase": "habitual",
+   "registros": 17137,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "aptenodytes-forsteri": {
+   "clase": "rareza",
+   "registros": 1,
+   "meses_con_registros": 1,
+   "regiones": [
+    "Región de Los Ríos"
+   ]
+  },
+  "ardea-alba": {
+   "clase": "habitual",
+   "registros": 10653,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "ardea-cocoi": {
+   "clase": "habitual",
+   "registros": 2940,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "arenaria-interpres": {
+   "clase": "habitual",
+   "registros": 273,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "asio-flammeus": {
+   "clase": "habitual",
+   "registros": 2218,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "asthenes-anthoides": {
+   "clase": "habitual",
+   "registros": 117,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos"
+   ]
+  },
+  "asthenes-pyrrholeuca": {
+   "clase": "habitual",
+   "registros": 119,
+   "meses_con_registros": 9,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "athene-cunicularia": {
+   "clase": "habitual",
+   "registros": 652,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "attagis-malouinus": {
+   "clase": "rareza",
+   "registros": 2,
+   "meses_con_registros": 1,
+   "regiones": [
+    "Región de Los Lagos"
+   ]
+  },
+  "bartramia-longicauda": {
+   "clase": "rareza",
+   "registros": 1,
+   "meses_con_registros": 1,
+   "regiones": [
+    "Región de Los Lagos"
+   ]
+  },
+  "bubo-magellanicus": {
+   "clase": "habitual",
+   "registros": 140,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "bubulcus-ibis": {
+   "clase": "habitual",
+   "registros": 3613,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "buteo-albigula": {
+   "clase": "habitual",
+   "registros": 604,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "buteo-polyosoma": {
+   "clase": "habitual",
+   "registros": 5602,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "buteo-ventralis": {
+   "clase": "habitual",
+   "registros": 872,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "calidris-alba": {
+   "clase": "habitual",
+   "registros": 659,
+   "meses_con_registros": 11,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "calidris-bairdii": {
+   "clase": "habitual",
+   "registros": 1670,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "calidris-canutus": {
+   "clase": "habitual",
+   "registros": 239,
+   "meses_con_registros": 10,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "calidris-fuscicollis": {
+   "clase": "ocasional",
+   "registros": 32,
+   "meses_con_registros": 8,
+   "regiones": [
+    "Región de Los Lagos"
+   ]
+  },
+  "calidris-mauri": {
+   "clase": "rareza",
+   "registros": 2,
+   "meses_con_registros": 2,
+   "regiones": [
+    "Región de Los Lagos"
+   ]
+  },
+  "calidris-melanotos": {
+   "clase": "ocasional",
+   "registros": 22,
+   "meses_con_registros": 6,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos"
+   ]
+  },
+  "calidris-minutilla": {
+   "clase": "ocasional",
+   "registros": 6,
+   "meses_con_registros": 3,
+   "regiones": [
+    "Región de Los Lagos"
+   ]
+  },
+  "calidris-pusilla": {
+   "clase": "habitual",
+   "registros": 82,
+   "meses_con_registros": 8,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos"
+   ]
+  },
+  "calidris-virgata": {
+   "clase": "habitual",
+   "registros": 89,
+   "meses_con_registros": 9,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "callipepla-californica": {
+   "clase": "habitual",
+   "registros": 2582,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "campephilus-magellanicus": {
+   "clase": "habitual",
+   "registros": 2471,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "caracara-plancus": {
+   "clase": "habitual",
+   "registros": 12109,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "cathartes-aura": {
+   "clase": "habitual",
+   "registros": 16040,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "charadrius-modestus": {
+   "clase": "habitual",
+   "registros": 1785,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "charadrius-semipalmatus": {
+   "clase": "ocasional",
+   "registros": 20,
+   "meses_con_registros": 9,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos"
+   ]
+  },
+  "chionis-albus": {
+   "clase": "ocasional",
+   "registros": 11,
+   "meses_con_registros": 4,
+   "regiones": [
+    "Región de Los Lagos"
+   ]
+  },
+  "chloephaga-hybrida": {
+   "clase": "habitual",
+   "registros": 378,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de Los Lagos"
+   ]
+  },
+  "chloephaga-melanoptera": {
+   "clase": "rareza",
+   "registros": 1,
+   "meses_con_registros": 1,
+   "regiones": [
+    "Región de Los Ríos"
+   ]
+  },
+  "chloephaga-picta": {
+   "clase": "habitual",
+   "registros": 146,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "chloephaga-poliocephala": {
+   "clase": "habitual",
+   "registros": 1600,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "chroicocephalus-cirrocephalus": {
+   "clase": "rareza",
+   "registros": 1,
+   "meses_con_registros": 1,
+   "regiones": [
+    "Región de Los Ríos"
+   ]
+  },
+  "chroicocephalus-maculipennis": {
+   "clase": "habitual",
+   "registros": 28906,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "chroicocephalus-serranus": {
+   "clase": "habitual",
+   "registros": 243,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos"
+   ]
+  },
+  "cinclodes-fuscus": {
+   "clase": "habitual",
+   "registros": 2161,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "cinclodes-nigrofumosus": {
+   "clase": "ocasional",
+   "registros": 7,
+   "meses_con_registros": 5,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Ríos"
+   ]
+  },
+  "cinclodes-oustaleti": {
+   "clase": "habitual",
+   "registros": 2494,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "cinclodes-patagonicus": {
+   "clase": "habitual",
+   "registros": 21140,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "circus-cinereus": {
+   "clase": "habitual",
+   "registros": 2105,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "cistothorus-platensis": {
+   "clase": "habitual",
+   "registros": 7673,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "colaptes-pitius": {
+   "clase": "habitual",
+   "registros": 13316,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "colorhamphus-parvirostris": {
+   "clase": "habitual",
+   "registros": 8765,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "columba-livia": {
+   "clase": "habitual",
+   "registros": 13109,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "columbina-picui": {
+   "clase": "habitual",
+   "registros": 754,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "coragyps-atratus": {
+   "clase": "habitual",
+   "registros": 38939,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "coscoroba-coscoroba": {
+   "clase": "habitual",
+   "registros": 1199,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "curaeus-curaeus": {
+   "clase": "habitual",
+   "registros": 19614,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "cyanoliseus-patagonus": {
+   "clase": "ocasional",
+   "registros": 3,
+   "meses_con_registros": 3,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos"
+   ]
+  },
+  "cygnus-melancoryphus": {
+   "clase": "habitual",
+   "registros": 10247,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "daption-capense": {
+   "clase": "ocasional",
+   "registros": 6,
+   "meses_con_registros": 6,
+   "regiones": [
+    "Región de Los Lagos"
+   ]
+  },
+  "dendrocygna-autumnalis": {
+   "clase": "rareza",
+   "registros": 4,
+   "meses_con_registros": 1,
+   "regiones": [
+    "Región de Los Ríos"
+   ]
+  },
+  "dendrocygna-viduata": {
+   "clase": "rareza",
+   "registros": 2,
+   "meses_con_registros": 2,
+   "regiones": [
+    "Región de Los Lagos"
+   ]
+  },
+  "diomedea-epomophora": {
+   "clase": "rareza",
+   "registros": 2,
+   "meses_con_registros": 2,
+   "regiones": [
+    "Región de Los Lagos"
+   ]
+  },
+  "diomedea-exulans": {
+   "clase": "rareza",
+   "registros": 3,
+   "meses_con_registros": 2,
+   "regiones": [
+    "Región de Los Lagos"
+   ]
+  },
+  "diomedea-sanfordi": {
+   "clase": "rareza",
+   "registros": 3,
+   "meses_con_registros": 2,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "diuca-diuca": {
+   "clase": "habitual",
+   "registros": 5835,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "egretta-caerulea": {
+   "clase": "rareza",
+   "registros": 1,
+   "meses_con_registros": 1,
+   "regiones": [
+    "Región de Los Lagos"
+   ]
+  },
+  "egretta-thula": {
+   "clase": "habitual",
+   "registros": 10208,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "elaenia-albiceps": {
+   "clase": "habitual",
+   "registros": 30524,
+   "meses_con_registros": 10,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "elanus-leucurus": {
+   "clase": "habitual",
+   "registros": 5621,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "enicognathus-ferrugineus": {
+   "clase": "habitual",
+   "registros": 7985,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "enicognathus-leptorhynchus": {
+   "clase": "habitual",
+   "registros": 16985,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "eudyptes-chrysocome": {
+   "clase": "rareza",
+   "registros": 1,
+   "meses_con_registros": 1,
+   "regiones": [
+    "Región de Los Lagos"
+   ]
+  },
+  "eugralla-paradoxa": {
+   "clase": "habitual",
+   "registros": 6250,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "falco-femoralis": {
+   "clase": "habitual",
+   "registros": 634,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "falco-peregrinus": {
+   "clase": "habitual",
+   "registros": 849,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "falco-sparverius": {
+   "clase": "habitual",
+   "registros": 6008,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "fulica-armillata": {
+   "clase": "habitual",
+   "registros": 9963,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "fulica-leucoptera": {
+   "clase": "habitual",
+   "registros": 2772,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "fulica-rufifrons": {
+   "clase": "habitual",
+   "registros": 1245,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "fulmarus-glacialoides": {
+   "clase": "habitual",
+   "registros": 132,
+   "meses_con_registros": 10,
+   "regiones": [
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "gallinago-magellanica": {
+   "clase": "habitual",
+   "registros": 2657,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "gallinago-stricklandii": {
+   "clase": "ocasional",
+   "registros": 14,
+   "meses_con_registros": 4,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos"
+   ]
+  },
+  "gallinula-chloropus": {
+   "clase": "habitual",
+   "registros": 151,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "gallinula-melanops": {
+   "clase": "habitual",
+   "registros": 1299,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "geositta-cunicularia": {
+   "clase": "habitual",
+   "registros": 288,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "geositta-rufipennis": {
+   "clase": "habitual",
+   "registros": 121,
+   "meses_con_registros": 10,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Ríos"
+   ]
+  },
+  "geospizopsis-unicolor": {
+   "clase": "habitual",
+   "registros": 58,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "geranoaetus-melanoleucus": {
+   "clase": "habitual",
+   "registros": 331,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "glaucidium-nana": {
+   "clase": "habitual",
+   "registros": 5572,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "haematopus-ater": {
+   "clase": "habitual",
+   "registros": 2060,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "haematopus-leucopodus": {
+   "clase": "habitual",
+   "registros": 416,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos"
+   ]
+  },
+  "haematopus-palliatus": {
+   "clase": "habitual",
+   "registros": 7379,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "heteronetta-atricapilla": {
+   "clase": "habitual",
+   "registros": 88,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "himantopus-melanurus": {
+   "clase": "habitual",
+   "registros": 1896,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "hirundinea-ferruginea": {
+   "clase": "ocasional",
+   "registros": 30,
+   "meses_con_registros": 3,
+   "regiones": [
+    "Región de La Araucanía"
+   ]
+  },
+  "hirundo-rustica": {
+   "clase": "habitual",
+   "registros": 302,
+   "meses_con_registros": 11,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "hymenops-perspicillatus": {
+   "clase": "habitual",
+   "registros": 7291,
+   "meses_con_registros": 11,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "larosterna-inca": {
+   "clase": "habitual",
+   "registros": 150,
+   "meses_con_registros": 11,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "larus-dominicanus": {
+   "clase": "habitual",
+   "registros": 30852,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "laterallus-jamaicensis": {
+   "clase": "habitual",
+   "registros": 84,
+   "meses_con_registros": 11,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "leptasthenura-aegithaloides": {
+   "clase": "habitual",
+   "registros": 7569,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "lessonia-rufa": {
+   "clase": "habitual",
+   "registros": 3436,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "leucocarbo-atriceps": {
+   "clase": "habitual",
+   "registros": 4786,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "leucocarbo-bougainvilliorum": {
+   "clase": "habitual",
+   "registros": 312,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "leucophaeus-modestus": {
+   "clase": "habitual",
+   "registros": 654,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "leucophaeus-pipixcan": {
+   "clase": "habitual",
+   "registros": 2255,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "leucophaeus-scoresbii": {
+   "clase": "habitual",
+   "registros": 878,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "limosa-haemastica": {
+   "clase": "habitual",
+   "registros": 3115,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "lophonetta-specularioides": {
+   "clase": "ocasional",
+   "registros": 19,
+   "meses_con_registros": 9,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Ríos"
+   ]
+  },
+  "macronectes-giganteus": {
+   "clase": "habitual",
+   "registros": 245,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "macronectes-halli": {
+   "clase": "habitual",
+   "registros": 86,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "mareca-sibilatrix": {
+   "clase": "habitual",
+   "registros": 9282,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "megaceryle-torquata": {
+   "clase": "habitual",
+   "registros": 7247,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "melanodera-xanthogramma": {
+   "clase": "habitual",
+   "registros": 471,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "merganetta-armata": {
+   "clase": "habitual",
+   "registros": 631,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "metriopelia-aymara": {
+   "clase": "rareza",
+   "registros": 1,
+   "meses_con_registros": 1,
+   "regiones": [
+    "Región de Los Lagos"
+   ]
+  },
+  "metriopelia-melanoptera": {
+   "clase": "ocasional",
+   "registros": 16,
+   "meses_con_registros": 5,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "milvago-chimango": {
+   "clase": "ocasional",
+   "registros": 24,
+   "meses_con_registros": 9,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos"
+   ]
+  },
+  "mimus-patagonicus": {
+   "clase": "ocasional",
+   "registros": 27,
+   "meses_con_registros": 7,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "mimus-thenca": {
+   "clase": "habitual",
+   "registros": 17191,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "mimus-triurus": {
+   "clase": "habitual",
+   "registros": 73,
+   "meses_con_registros": 9,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "molothrus-bonariensis": {
+   "clase": "habitual",
+   "registros": 6541,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "muscisaxicola-albilora": {
+   "clase": "habitual",
+   "registros": 292,
+   "meses_con_registros": 9,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "muscisaxicola-capistratus": {
+   "clase": "ocasional",
+   "registros": 9,
+   "meses_con_registros": 5,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "muscisaxicola-cinereus": {
+   "clase": "rareza",
+   "registros": 3,
+   "meses_con_registros": 2,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Ríos"
+   ]
+  },
+  "muscisaxicola-flavinucha": {
+   "clase": "habitual",
+   "registros": 129,
+   "meses_con_registros": 8,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "muscisaxicola-frontalis": {
+   "clase": "rareza",
+   "registros": 1,
+   "meses_con_registros": 1,
+   "regiones": [
+    "Región de La Araucanía"
+   ]
+  },
+  "muscisaxicola-maclovianus": {
+   "clase": "habitual",
+   "registros": 2247,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "muscisaxicola-maculirostris": {
+   "clase": "ocasional",
+   "registros": 32,
+   "meses_con_registros": 5,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "muscisaxicola-rufivertex": {
+   "clase": "rareza",
+   "registros": 1,
+   "meses_con_registros": 1,
+   "regiones": [
+    "Región de Los Ríos"
+   ]
+  },
+  "myiopsitta-monachus": {
+   "clase": "habitual",
+   "registros": 80,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos"
+   ]
+  },
+  "netta-peposaca": {
+   "clase": "habitual",
+   "registros": 295,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "nothoprocta-perdicaria": {
+   "clase": "habitual",
+   "registros": 1789,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "notiochelidon-cyanoleuca": {
+   "clase": "habitual",
+   "registros": 8918,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "numenius-phaeopus": {
+   "clase": "habitual",
+   "registros": 10806,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "nycticorax-nycticorax": {
+   "clase": "habitual",
+   "registros": 6009,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "nycticryphes-semicollaris": {
+   "clase": "ocasional",
+   "registros": 4,
+   "meses_con_registros": 3,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Ríos"
+   ]
+  },
+  "oceanites-oceanicus": {
+   "clase": "ocasional",
+   "registros": 27,
+   "meses_con_registros": 10,
+   "regiones": [
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "oceanites-pincoyae": {
+   "clase": "ocasional",
+   "registros": 26,
+   "meses_con_registros": 8,
+   "regiones": [
+    "Región de Los Lagos"
+   ]
+  },
+  "oreopholus-ruficollis": {
+   "clase": "ocasional",
+   "registros": 7,
+   "meses_con_registros": 3,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos"
+   ]
+  },
+  "oreotrochilus-leucopleurus": {
+   "clase": "ocasional",
+   "registros": 27,
+   "meses_con_registros": 7,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "oxyura-ferruginea": {
+   "clase": "habitual",
+   "registros": 537,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "oxyura-vittata": {
+   "clase": "habitual",
+   "registros": 1204,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "pachyptila-belcheri": {
+   "clase": "ocasional",
+   "registros": 5,
+   "meses_con_registros": 3,
+   "regiones": [
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "pandion-haliaetus": {
+   "clase": "ocasional",
+   "registros": 39,
+   "meses_con_registros": 11,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Ríos"
+   ]
+  },
+  "parabuteo-unicinctus": {
+   "clase": "habitual",
+   "registros": 2432,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "pardirallus-sanguinolentus": {
+   "clase": "habitual",
+   "registros": 3066,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "passer-domesticus": {
+   "clase": "habitual",
+   "registros": 32293,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "patagioenas-araucana": {
+   "clase": "habitual",
+   "registros": 18226,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "patagona-gigas": {
+   "clase": "ocasional",
+   "registros": 31,
+   "meses_con_registros": 8,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Ríos"
+   ]
+  },
+  "pelecanoides-garnotii": {
+   "clase": "rareza",
+   "registros": 3,
+   "meses_con_registros": 2,
+   "regiones": [
+    "Región de Los Ríos"
+   ]
+  },
+  "pelecanoides-magellani": {
+   "clase": "habitual",
+   "registros": 55,
+   "meses_con_registros": 11,
+   "regiones": [
+    "Región de Los Lagos"
+   ]
+  },
+  "pelecanoides-urinatrix": {
+   "clase": "rareza",
+   "registros": 1,
+   "meses_con_registros": 1,
+   "regiones": [
+    "Región de Los Lagos"
+   ]
+  },
+  "pelecanus-thagus": {
+   "clase": "habitual",
+   "registros": 5113,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "petrochelidon-pyrrhonota": {
+   "clase": "ocasional",
+   "registros": 3,
+   "meses_con_registros": 3,
+   "regiones": [
+    "Región de Los Lagos"
+   ]
+  },
+  "phalacrocorax-brasilianus": {
+   "clase": "habitual",
+   "registros": 24539,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "phalacrocorax-gaimardi": {
+   "clase": "habitual",
+   "registros": 3047,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "phalacrocorax-magellanicus": {
+   "clase": "habitual",
+   "registros": 627,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "phalaropus-fulicarius": {
+   "clase": "ocasional",
+   "registros": 17,
+   "meses_con_registros": 6,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "phalaropus-tricolor": {
+   "clase": "habitual",
+   "registros": 99,
+   "meses_con_registros": 9,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "phasianus-colchicus": {
+   "clase": "ocasional",
+   "registros": 8,
+   "meses_con_registros": 7,
+   "regiones": [
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "phleocryptes-melanops": {
+   "clase": "habitual",
+   "registros": 2855,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "phoenicopterus-chilensis": {
+   "clase": "habitual",
+   "registros": 1097,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "phrygilus-gayi": {
+   "clase": "ocasional",
+   "registros": 13,
+   "meses_con_registros": 7,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos"
+   ]
+  },
+  "phrygilus-patagonicus": {
+   "clase": "habitual",
+   "registros": 16636,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "phytotoma-rara": {
+   "clase": "habitual",
+   "registros": 8325,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "pitangus-sulphuratus": {
+   "clase": "ocasional",
+   "registros": 4,
+   "meses_con_registros": 3,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos"
+   ]
+  },
+  "platalea-ajaja": {
+   "clase": "rareza",
+   "registros": 1,
+   "meses_con_registros": 1,
+   "regiones": [
+    "Región de La Araucanía"
+   ]
+  },
+  "plegadis-chihi": {
+   "clase": "habitual",
+   "registros": 1424,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "pluvialis-dominica": {
+   "clase": "ocasional",
+   "registros": 33,
+   "meses_con_registros": 9,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "pluvialis-squatarola": {
+   "clase": "habitual",
+   "registros": 82,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos"
+   ]
+  },
+  "podiceps-major": {
+   "clase": "habitual",
+   "registros": 7792,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "podiceps-occipitalis": {
+   "clase": "habitual",
+   "registros": 2564,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "podilymbus-podiceps": {
+   "clase": "habitual",
+   "registros": 4785,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "porphyrospiza-alaudina": {
+   "clase": "ocasional",
+   "registros": 33,
+   "meses_con_registros": 11,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "porzana-spiloptera": {
+   "clase": "ocasional",
+   "registros": 35,
+   "meses_con_registros": 5,
+   "regiones": [
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "procellaria-aequinoctialis": {
+   "clase": "ocasional",
+   "registros": 49,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "procellaria-westlandica": {
+   "clase": "ocasional",
+   "registros": 8,
+   "meses_con_registros": 6,
+   "regiones": [
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "progne-tapera": {
+   "clase": "rareza",
+   "registros": 1,
+   "meses_con_registros": 1,
+   "regiones": [
+    "Región de Los Lagos"
+   ]
+  },
+  "pseudocolopteryx-citreola": {
+   "clase": "ocasional",
+   "registros": 22,
+   "meses_con_registros": 3,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Ríos"
+   ]
+  },
+  "pterodroma-externa": {
+   "clase": "rareza",
+   "registros": 3,
+   "meses_con_registros": 1,
+   "regiones": [
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "pteroptochos-tarnii": {
+   "clase": "habitual",
+   "registros": 7628,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "puffinus-assimilis": {
+   "clase": "ocasional",
+   "registros": 27,
+   "meses_con_registros": 9,
+   "regiones": [
+    "Región de Los Lagos"
+   ]
+  },
+  "puffinus-creatopus": {
+   "clase": "habitual",
+   "registros": 387,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "puffinus-griseus": {
+   "clase": "habitual",
+   "registros": 944,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "puffinus-puffinus": {
+   "clase": "ocasional",
+   "registros": 6,
+   "meses_con_registros": 5,
+   "regiones": [
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "pygarrhichas-albogularis": {
+   "clase": "habitual",
+   "registros": 6418,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "rauenia-bonariensis": {
+   "clase": "rareza",
+   "registros": 6,
+   "meses_con_registros": 2,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Ríos"
+   ]
+  },
+  "rhopospina-fruticeti": {
+   "clase": "habitual",
+   "registros": 116,
+   "meses_con_registros": 9,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "riparia-riparia": {
+   "clase": "ocasional",
+   "registros": 38,
+   "meses_con_registros": 7,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "rollandia-rolland": {
+   "clase": "habitual",
+   "registros": 3616,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "rynchops-niger": {
+   "clase": "habitual",
+   "registros": 1773,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "saltator-aurantiirostris": {
+   "clase": "rareza",
+   "registros": 1,
+   "meses_con_registros": 1,
+   "regiones": [
+    "Región de Los Ríos"
+   ]
+  },
+  "scelorchilus-rubecula": {
+   "clase": "habitual",
+   "registros": 20865,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "scytalopus-fuscus": {
+   "clase": "ocasional",
+   "registros": 31,
+   "meses_con_registros": 8,
+   "regiones": [
+    "Región de La Araucanía"
+   ]
+  },
+  "scytalopus-magellanicus": {
+   "clase": "habitual",
+   "registros": 12899,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "sephanoides-sephaniodes": {
+   "clase": "habitual",
+   "registros": 39436,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "sicalis-auriventris": {
+   "clase": "ocasional",
+   "registros": 5,
+   "meses_con_registros": 3,
+   "regiones": [
+    "Región de La Araucanía"
+   ]
+  },
+  "sicalis-flaveola": {
+   "clase": "habitual",
+   "registros": 1977,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "sicalis-luteola": {
+   "clase": "habitual",
+   "registros": 19323,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "spatula-cyanoptera": {
+   "clase": "habitual",
+   "registros": 2557,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "spatula-discors": {
+   "clase": "rareza",
+   "registros": 7,
+   "meses_con_registros": 1,
+   "regiones": [
+    "Región de Los Lagos"
+   ]
+  },
+  "spatula-platalea": {
+   "clase": "habitual",
+   "registros": 1518,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "spatula-versicolor": {
+   "clase": "habitual",
+   "registros": 896,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "speculanas-specularis": {
+   "clase": "habitual",
+   "registros": 988,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "spheniscus-humboldti": {
+   "clase": "habitual",
+   "registros": 198,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "spheniscus-magellanicus": {
+   "clase": "habitual",
+   "registros": 745,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "spinus-barbatus": {
+   "clase": "habitual",
+   "registros": 23862,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "spinus-uropygialis": {
+   "clase": "ocasional",
+   "registros": 4,
+   "meses_con_registros": 4,
+   "regiones": [
+    "Región de La Araucanía"
+   ]
+  },
+  "stercorarius-chilensis": {
+   "clase": "habitual",
+   "registros": 153,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "stercorarius-parasiticus": {
+   "clase": "habitual",
+   "registros": 80,
+   "meses_con_registros": 8,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "sterna-hirundinacea": {
+   "clase": "habitual",
+   "registros": 3136,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "sterna-hirundo": {
+   "clase": "rareza",
+   "registros": 2,
+   "meses_con_registros": 2,
+   "regiones": [
+    "Región de Los Lagos"
+   ]
+  },
+  "sterna-paradisaea": {
+   "clase": "rareza",
+   "registros": 2,
+   "meses_con_registros": 2,
+   "regiones": [
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "sterna-trudeaui": {
+   "clase": "habitual",
+   "registros": 1905,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "strix-rufipes": {
+   "clase": "habitual",
+   "registros": 1322,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "sturnella-loyca": {
+   "clase": "habitual",
+   "registros": 16661,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "sula-variegata": {
+   "clase": "habitual",
+   "registros": 1929,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "sylviorthorhynchus-desmursii": {
+   "clase": "habitual",
+   "registros": 10822,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "systellura-longirostris": {
+   "clase": "habitual",
+   "registros": 565,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "tachuris-rubrigastra": {
+   "clase": "habitual",
+   "registros": 3149,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "tachycineta-leucopyga": {
+   "clase": "habitual",
+   "registros": 36773,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "tachyeres-patachonicus": {
+   "clase": "habitual",
+   "registros": 1599,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "tachyeres-pteneres": {
+   "clase": "habitual",
+   "registros": 3069,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "thalassarche-chrysostoma": {
+   "clase": "rareza",
+   "registros": 1,
+   "meses_con_registros": 1,
+   "regiones": [
+    "Región de Los Lagos"
+   ]
+  },
+  "thalassarche-melanophris": {
+   "clase": "habitual",
+   "registros": 471,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "thalassarche-salvini": {
+   "clase": "ocasional",
+   "registros": 12,
+   "meses_con_registros": 5,
+   "regiones": [
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "thalasseus-elegans": {
+   "clase": "habitual",
+   "registros": 781,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "thalasseus-sandvicensis": {
+   "clase": "rareza",
+   "registros": 1,
+   "meses_con_registros": 1,
+   "regiones": [
+    "Región de Los Lagos"
+   ]
+  },
+  "theristicus-melanopis": {
+   "clase": "habitual",
+   "registros": 54686,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "thinocorus-orbignyianus": {
+   "clase": "ocasional",
+   "registros": 13,
+   "meses_con_registros": 7,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "thinocorus-rumicivorus": {
+   "clase": "habitual",
+   "registros": 50,
+   "meses_con_registros": 10,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "tringa-flavipes": {
+   "clase": "habitual",
+   "registros": 2950,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "tringa-melanoleuca": {
+   "clase": "habitual",
+   "registros": 3713,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "tringa-semipalmata": {
+   "clase": "ocasional",
+   "registros": 18,
+   "meses_con_registros": 7,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Ríos"
+   ]
+  },
+  "tringa-solitaria": {
+   "clase": "rareza",
+   "registros": 1,
+   "meses_con_registros": 1,
+   "regiones": [
+    "Región de Los Lagos"
+   ]
+  },
+  "troglodytes-musculus": {
+   "clase": "habitual",
+   "registros": 33654,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "turdus-chiguanco": {
+   "clase": "ocasional",
+   "registros": 11,
+   "meses_con_registros": 4,
+   "regiones": [
+    "Región de La Araucanía"
+   ]
+  },
+  "turdus-falcklandii": {
+   "clase": "habitual",
+   "registros": 44049,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "tyrannus-savana": {
+   "clase": "ocasional",
+   "registros": 18,
+   "meses_con_registros": 4,
+   "regiones": [
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "tyrannus-tyrannus": {
+   "clase": "rareza",
+   "registros": 1,
+   "meses_con_registros": 1,
+   "regiones": [
+    "Región de Los Lagos"
+   ]
+  },
+  "tyto-furcata": {
+   "clase": "habitual",
+   "registros": 1315,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "upucerthia-dumetaria": {
+   "clase": "ocasional",
+   "registros": 7,
+   "meses_con_registros": 4,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "upucerthia-saturatior": {
+   "clase": "habitual",
+   "registros": 383,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "vanellus-chilensis": {
+   "clase": "habitual",
+   "registros": 65071,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "veniliornis-lignarius": {
+   "clase": "habitual",
+   "registros": 6127,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "vultur-gryphus": {
+   "clase": "habitual",
+   "registros": 790,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "xolmis-pyrope": {
+   "clase": "habitual",
+   "registros": 23943,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "zenaida-auriculata": {
+   "clase": "habitual",
+   "registros": 10600,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "zonotrichia-capensis": {
+   "clase": "habitual",
+   "registros": 26849,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  }
+ }
+}

@@ -26,6 +26,8 @@ python3 herramientas/validar_licencias.py     # revisa que todo dato tenga fuent
 python3 herramientas/procesar_snaspe.py       # Snaspe.zip (BCN) → datos/procesados/lugares.geojson
 python3 herramientas/validar_lugares.py       # cada lugar con nombre, región y polígono válido
 python3 herramientas/calcular_presencia.py armar   # conteos GBIF → datos/procesados/presencia.json (+ meses en especies.json)
+python3 herramientas/procesar_zonas_aves.py   # humedales y zonas OSM (zona piloto) → datos/procesados/zonas_aves.geojson
+python3 herramientas/aves_zona_piloto.py armar     # qué aves se ven en La Araucanía, Los Ríos y Los Lagos → zona_piloto.json
 ```
 
 ## Reglas duras (no se negocian)
