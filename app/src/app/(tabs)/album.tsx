@@ -3,17 +3,20 @@ import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useMemo, useRef, useState } from 'react';
-import { FlatList, Pressable, ScrollView, TextInput, useWindowDimensions, View } from 'react-native';
+import { FlatList, Pressable, ScrollView, Switch, TextInput, useWindowDimensions, View } from 'react-native';
 import { useEstado } from '../../almacen/Estado';
 import { useGuardadas } from '../../almacen/Guardadas';
 import { GrillaLugares, useOrdenCercania } from '../../componentes/Cercania';
 import { Pluma } from '../../componentes/Marca';
 import { Lamina } from '../../componentes/Lamina';
+import { gruposDeBusqueda } from '../../datos/busqueda';
+import { Pestanas, Segmentos } from '../../componentes/Pestanas';
 import { Text } from '../../componentes/Texto';
 import { buscarEspecies, especie, especies, especiesDelSur, fuenteFoto, lugar, lugaresVisibles, MESES } from '../../datos';
 import { FotoAve } from '../../componentes/FotoAve';
 import { aveDePortada } from '../../datos/explorar';
-import { LOGROS, logrado } from '../../datos/logros';
+import { aveDeLogro, ejemplosDeLogro, LOGROS, logrado } from '../../datos/logros';
+import { Medalla } from '../../componentes/Medalla';
 import mundosJson from '../../datos/reales/mundos.json';
 import type { Especie } from '../../datos/tipos';
 import { color, letra, temaActual } from '../../tema';
@@ -24,15 +27,6 @@ const MUNDOS = (mundosJson as { mundos: Mundo[] }).mundos;
 const MUNDO_DE = (mundosJson as { especies: Record<string, string[]> }).especies;
 type Vista = 'mundos' | 'parques' | 'todas';
 
-function Chip({ texto, activo, onPress }: { texto: string; activo: boolean; onPress: () => void }) {
-  return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: activo }}
-      style={{ paddingHorizontal: 14, minHeight: 48, justifyContent: 'center', borderRadius: 22, borderWidth: 1, borderColor: activo ? color.activo : color.borde,
-        backgroundColor: activo ? color.activo : color.tarjeta }}>
-      <Text style={{ fontSize: 14, fontWeight: '700', color: activo ? color.activoTexto : color.texto }}>{texto}</Text>
-    </Pressable>
-  );
-}
 
 export default function Album() {
   const { vistas, avistamientos } = useEstado();
@@ -65,13 +59,14 @@ export default function Album() {
   if (seccion === 'guardadas') datos = buscando ? datos.filter((e) => guardadas.has(e.id)) : especies.filter((e) => guardadas.has(e.id));
   const m = MUNDOS.find((x) => x.id === mundo);
 
+  const selectorSeccion = (
+    <Pestanas desplazable valor={seccion} onCambio={setSeccion}
+      opciones={[['laminas', 'Láminas', vistas.size], ['logros', 'Logros', logros], ['postales', 'Postales'], ['guardadas', 'Guardadas', guardadas.size]] as const} />
+  );
+
   const cabecera = (
     <View style={{ gap: 12 }}>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }} accessibilityRole="tablist">
-        {([['laminas', 'Láminas'], ['logros', 'Logros'], ['postales', 'Postales'], ['guardadas', 'Guardadas']] as const).map(([k, n]) => (
-          <Chip key={k} texto={n} activo={seccion === k} onPress={() => setSeccion(k)} />
-        ))}
-      </ScrollView>
+      {selectorSeccion}
       <Pressable onPress={() => router.push('/logros')} accessibilityRole="button" accessibilityLabel={`Tu plumaje: ${logros} de 7 logros`}
         style={{ flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: color.osc, borderRadius: 20, padding: 12 }}>
         <Pluma alto={36} colores={LOGROS.map((l, i) => (logrado(l, avistamientos) ? temaActual.plumaje[i] : 'rgba(255,255,255,0.25)'))} raquis={color.osc} />
@@ -98,14 +93,8 @@ export default function Album() {
         <EstadoVacio tipo="buscando" chico titulo="Tu álbum está buscando" texto="Sal a terreno y marca tu primera ave. Aquí se pega su lámina." />
       )}
       {!buscando && seccion === 'laminas' && (
-        <View accessibilityRole="tablist" style={{ flexDirection: 'row', alignSelf: 'flex-start', backgroundColor: color.tarjeta, borderRadius: 999, padding: 3, borderWidth: 1, borderColor: color.borde }}>
-          {([['mundos', 'Mundos'], ['parques', 'Parques'], ['todas', 'Todas']] as const).map(([k, n]) => (
-            <Pressable key={k} onPress={() => setVista(k)} accessibilityRole="tab" accessibilityState={{ selected: vista === k }}
-              style={{ minHeight: 48, paddingHorizontal: 16, borderRadius: 999, justifyContent: 'center', backgroundColor: vista === k ? color.osc : 'transparent' }}>
-              <Text style={{ fontSize: 14, fontWeight: '700', color: vista === k ? '#FFFFFF' : color.texto }}>{n}</Text>
-            </Pressable>
-          ))}
-        </View>
+        <Segmentos valor={vista} onCambio={setVista}
+          opciones={[['mundos', 'Mundos', 'planet-outline'], ['parques', 'Parques', 'leaf-outline'], ['todas', 'Todas', 'grid-outline']] as const} />
       )}
 
       {!buscando && seccion === 'laminas' && vista === 'mundos' && (
@@ -138,9 +127,13 @@ export default function Album() {
       )}
 
       {!buscando && seccion === 'laminas' && vista === 'todas' && (
-        <View style={{ flexDirection: 'row', gap: 8 }}>
-          <Chip texto="Del sur" activo={soloSur} onPress={() => setSoloSur(true)} />
-          <Chip texto="Todo Chile" activo={!soloSur} onPress={() => setSoloSur(false)} />
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 48 }}>
+          <View style={{ flex: 1 }}>
+            <Text style={{ fontSize: 16, fontWeight: '700', color: color.texto }}>Solo aves del sur</Text>
+            <Text style={{ fontSize: 13, color: color.textoSuave }}>{soloSur ? `${delSur.length} de La Araucanía, Los Ríos y Los Lagos` : `Todo Chile: ${especies.length} aves`}</Text>
+          </View>
+          <Switch value={soloSur} onValueChange={setSoloSur} accessibilityLabel="Solo aves del sur"
+            trackColor={{ false: color.borde, true: color.bosque }} thumbColor="#FFFFFF" />
         </View>
       )}
 
@@ -151,35 +144,59 @@ export default function Album() {
         </View>
       )}
 
+      {buscando && gruposDeBusqueda(q).length > 0 && (
+        <Text style={{ fontSize: 14, color: color.textoSuave }}>Incluye {gruposDeBusqueda(q).map((g) => g.nombre.toLowerCase()).join(' y ')}.</Text>
+      )}
       {buscando && datos.length === 0 && <Text style={{ fontSize: 17, color: color.textoSuave }}>No encontramos esa ave. Prueba con otro nombre.</Text>}
     </View>
   );
 
   if (seccion === 'logros' || seccion === 'postales') {
     const pestanas = (
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }} accessibilityRole="tablist">
-        {([['laminas', 'Láminas'], ['logros', 'Logros'], ['postales', 'Postales'], ['guardadas', 'Guardadas']] as const).map(([k, n]) => (
-          <Chip key={k} texto={n} activo={seccion === k} onPress={() => setSeccion(k)} />
-        ))}
-      </ScrollView>
+      selectorSeccion
     );
     return (
       <ScrollView style={{ flex: 1, backgroundColor: color.fondo }} contentContainerStyle={{ padding: 16, gap: 10, paddingBottom: 24 }}>
         {pestanas}
-        {seccion === 'logros' && LOGROS.map((l, i) => {
-          const ok = logrado(l, avistamientos);
+        {seccion === 'logros' && (() => {
+          const hechos = LOGROS.filter((l) => logrado(l, avistamientos)).length;
           return (
-            <Pressable key={l.id} onPress={() => router.push('/logros')} accessibilityRole="button" accessibilityLabel={`${l.titulo}${ok ? ', logrado' : ''}`}
-              style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 64, padding: 12, borderRadius: 16, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde }}>
-              <View style={{ width: 14, height: 40, borderRadius: 7, backgroundColor: ok ? temaActual.plumaje[i] : color.borde }} />
-              <View style={{ flex: 1 }}>
-                <Text style={{ fontSize: 16, fontWeight: '800', color: color.texto }}>{l.titulo}</Text>
-                <Text style={{ fontSize: 14, color: color.textoSuave }} numberOfLines={2}>{ok ? 'Logrado' : `${l.progreso(avistamientos)} de ${l.meta}`}</Text>
+            <>
+              <Pressable onPress={() => router.push('/logros')} accessibilityRole="button" accessibilityLabel={`Tu plumaje: ${hechos} de ${LOGROS.length} logros`}
+                style={{ flexDirection: 'row', alignItems: 'center', gap: 14, padding: 14, borderRadius: 20, backgroundColor: color.osc }}>
+                <Pluma alto={56} colores={LOGROS.map((x, i) => (logrado(x, avistamientos) ? temaActual.plumaje[i] : 'rgba(255,255,255,0.25)'))} raquis={color.osc} />
+                <View style={{ flex: 1 }}>
+                  <Text style={{ fontSize: 13, fontWeight: '800', color: color.acentoClaro }}>TU PLUMAJE</Text>
+                  <Text style={{ fontSize: 20, fontWeight: '800', color: '#FFFFFF' }}>{hechos} de {LOGROS.length} medallas</Text>
+                  <Text style={{ fontSize: 14, color: 'rgba(255,255,255,0.85)' }}>Cada medalla pinta una franja de tu pluma.</Text>
+                </View>
+              </Pressable>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 18, marginTop: 6 }}>
+                {LOGROS.map((l, i) => {
+                  const ok = logrado(l, avistamientos);
+                  const p = l.progreso(avistamientos);
+                  const ejemplos = ejemplosDeLogro(l, 3);
+                  return (
+                    <Pressable key={l.id} onPress={() => router.push('/logros')} accessibilityRole="button"
+                      accessibilityLabel={`${l.titulo}. ${ok ? 'Medalla ganada' : `${p} de ${l.meta}`}`}
+                      style={{ width: '48%', alignItems: 'center', gap: 4, paddingVertical: 12, paddingHorizontal: 8, borderRadius: 20, backgroundColor: color.tarjeta,
+                        borderWidth: ok ? 2 : 1, borderColor: ok ? temaActual.plumaje[i % 7] : color.borde }}>
+                      <Medalla ave={aveDeLogro(l, vistas)} pct={(p / l.meta) * 100} ganada={ok} tinte={temaActual.plumaje[i % 7]} tam={112} numero={i + 1} />
+                      <Text style={{ fontSize: 16, fontWeight: '800', color: color.texto, textAlign: 'center' }} numberOfLines={2}>{l.titulo}</Text>
+                      <Text style={{ fontSize: 14, fontWeight: '700', color: ok ? color.bosque : color.textoSuave }}>
+                        {ok ? '¡Ganada!' : l.meta - p === 1 ? 'Te falta 1' : `Te faltan ${l.meta - p}`}
+                      </Text>
+                      {!l.lugarDe && ejemplos.length > 0 && (
+                        <Text style={{ fontSize: 13, color: color.textoSuave, textAlign: 'center' }} numberOfLines={2}>{ejemplos.join(', ')}…</Text>
+                      )}
+                      {l.lugarDe && <Text style={{ fontSize: 13, color: color.textoSuave, textAlign: 'center' }} numberOfLines={2}>{l.meta} aves en un mismo lugar</Text>}
+                    </Pressable>
+                  );
+                })}
               </View>
-              <Ionicons name="chevron-forward" size={20} color={color.textoSuave} />
-            </Pressable>
+            </>
           );
-        })}
+        })()}
         {seccion === 'postales' && avistamientos.length === 0 && (
           <EstadoVacio tipo="buscando" titulo="Sin postales todavía" texto="Cuando marques un avistamiento, aquí queda su postal para compartir." />
         )}

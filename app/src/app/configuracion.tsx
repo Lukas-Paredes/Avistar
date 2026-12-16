@@ -1,49 +1,45 @@
-// Configuración: Tu plumaje, modo oscuro automático, tamaño y tipo de letra, créditos y privacidad.
+// Configuración como el menú de opciones de un juego: todo en una pantalla, sin listas largas.
+// Arriba los plumajes en cuadrados; abajo una cuadrícula de baldosas que se prenden y apagan al tocarlas.
 // Todo se guarda solo en el teléfono.
 import { Ionicons } from '@expo/vector-icons';
+import * as Haptics from 'expo-haptics';
+import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { Pressable, ScrollView, View } from 'react-native';
+import { Platform, Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
 import { useAjustes, type TamanoLetra } from '../almacen/Ajustes';
-import { Pluma } from '../componentes/Marca';
-import { Text } from '../componentes/Texto';
-import { color, TEMAS } from '../tema';
 import { activarAvisos, desactivarAvisos } from '../almacen/Avisos';
 import { useEstado } from '../almacen/Estado';
-import { usePrefs } from '../almacen/Preferencias';
+import { cambiarPrefs, usePrefs } from '../almacen/Preferencias';
+import { Text } from '../componentes/Texto';
+import { especie, fuenteFoto } from '../datos';
+import { color, ORDEN_TEMAS, TEMAS } from '../tema';
 
-function Opciones<T extends string>({ valor, opciones, alElegir }: { valor: T; opciones: { v: T; t: string }[]; alElegir: (v: T) => void }) {
-  return (
-    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-      {opciones.map((o) => (
-        <Pressable key={o.v} onPress={() => alElegir(o.v)} accessibilityRole="radio" accessibilityState={{ selected: valor === o.v }}
-          style={{ minHeight: 48, justifyContent: 'center', paddingHorizontal: 16, borderRadius: 99,
-            backgroundColor: valor === o.v ? color.activo : color.tarjeta, borderWidth: valor === o.v ? 0 : 1, borderColor: color.riel }}>
-          <Text style={{ fontSize: 14, fontWeight: '600', color: valor === o.v ? color.activoTexto : color.texto }}>{o.t}</Text>
-        </Pressable>
-      ))}
-    </View>
-  );
-}
+type Icono = React.ComponentProps<typeof Ionicons>['name'];
+const toque = () => { if (Platform.OS !== 'web') Haptics.selectionAsync().catch(() => {}); };
 
-function Bloque({ titulo, detalle, children }: { titulo: string; detalle?: string; children?: React.ReactNode }) {
+const LETRAS: { v: TamanoLetra; t: string; tam: number }[] = [
+  { v: 'normal', t: 'Normal', tam: 26 }, { v: 'grande', t: 'Grande', tam: 34 }, { v: 'muy_grande', t: 'Muy grande', tam: 42 },
+];
+
+/** Baldosa cuadrada. `encendida` = interruptor prendido (fondo oscuro); sin valor = botón que abre algo. */
+function Baldosa({ lado, icono, titulo, estado, encendida, centro, onPress, etiqueta }: {
+  lado: number; icono?: Icono; titulo: string; estado?: string; encendida?: boolean; centro?: React.ReactNode; onPress: () => void; etiqueta: string;
+}) {
+  const on = encendida === true;
   return (
-    <View style={{ backgroundColor: color.tarjeta, borderRadius: 20, padding: 14, gap: 10, borderWidth: 1, borderColor: color.borde }}>
-      <View>
-        <Text style={{ fontSize: 17, fontWeight: '800', color: color.texto }}>{titulo}</Text>
-        {detalle && <Text style={{ fontSize: 13, color: color.textoSuave }}>{detalle}</Text>}
+    <Pressable onPress={() => { toque(); onPress(); }} accessibilityLabel={etiqueta}
+      accessibilityRole={encendida === undefined ? 'button' : 'switch'} accessibilityState={encendida === undefined ? undefined : { checked: on }}
+      style={({ pressed }) => ({ width: lado, height: lado, borderRadius: 18, padding: 10, justifyContent: 'space-between',
+        backgroundColor: on ? color.osc : color.tarjeta, borderWidth: on ? 0 : 1, borderColor: color.borde, transform: [{ scale: pressed ? 0.96 : 1 }] })}>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+        {centro ?? <Ionicons name={icono ?? 'ellipse'} size={26} color={on ? color.acento : color.bosque} />}
+        {estado && (
+          <View style={{ borderRadius: 8, paddingHorizontal: 6, paddingVertical: 2, backgroundColor: on ? color.acento : color.borde }}>
+            <Text style={{ fontSize: 11, fontWeight: '800', color: on ? color.acentoTexto : color.textoSuave }}>{estado}</Text>
+          </View>
+        )}
       </View>
-      {children}
-    </View>
-  );
-}
-
-function Fila({ icono, texto, onPress }: { icono: keyof typeof Ionicons.glyphMap; texto: string; onPress: () => void }) {
-  return (
-    <Pressable onPress={onPress} accessibilityRole="button"
-      style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56, backgroundColor: color.tarjeta, borderRadius: 18, paddingHorizontal: 14, borderWidth: 1, borderColor: color.borde }}>
-      <Ionicons name={icono} size={22} color={color.bosque} />
-      <Text style={{ flex: 1, fontSize: 16, fontWeight: '600', color: color.texto }}>{texto}</Text>
-      <Ionicons name="chevron-forward" size={20} color={color.textoSuave} />
+      <Text style={{ fontSize: 14, lineHeight: 17, fontWeight: '800', color: on ? '#FFFFFF' : color.texto }} numberOfLines={2}>{titulo}</Text>
     </Pressable>
   );
 }
@@ -52,43 +48,66 @@ export default function Configuracion() {
   const { ajustes, cambiar } = useAjustes();
   const prefs = usePrefs();
   const { vistas } = useEstado();
-  const paleta = TEMAS[ajustes.paleta];
+  const { width } = useWindowDimensions();
+  const ancho = Math.min(width, 480) - 32;
+  const ladoPlumaje = (ancho - 3 * 10) / 4;
+  const lado = (ancho - 2 * 10) / 3;
+  const letra = LETRAS.find((l) => l.v === ajustes.letra) ?? LETRAS[0];
+  const siguienteLetra = LETRAS[(LETRAS.indexOf(letra) + 1) % LETRAS.length];
+
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: color.fondo }} contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 32 }}>
-      <Pressable onPress={() => router.push('/colores')} accessibilityRole="button" accessibilityLabel={`Tu plumaje: ${paleta.nombre}. Cambiar`}
-        style={{ flexDirection: 'row', alignItems: 'center', gap: 14, backgroundColor: color.tarjeta, borderRadius: 20, padding: 14, borderWidth: 1, borderColor: color.borde }}>
-        <Pluma alto={42} colores={paleta.plumaje} raquis={color.tarjeta} />
-        <View style={{ flex: 1 }}>
-          <Text style={{ fontSize: 17, fontWeight: '800', color: color.texto }}>Tu plumaje</Text>
-          <Text style={{ fontSize: 13, color: color.textoSuave }}>{paleta.nombre}</Text>
+    <ScrollView style={{ flex: 1, backgroundColor: color.fondo }} contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 28, alignItems: 'center' }}>
+      <View style={{ width: ancho, gap: 12 }}>
+        <Text style={{ fontSize: 13, fontWeight: '800', letterSpacing: 1, color: color.textoSuave }}>TU PLUMAJE</Text>
+        <View style={{ flexDirection: 'row', gap: 10 }} accessibilityRole="radiogroup">
+          {ORDEN_TEMAS.map((id) => {
+            const t = TEMAS[id];
+            const e = especie(t.ave);
+            const foto = e ? fuenteFoto(e) : undefined;
+            const bloqueada = !!t.activaCon && !vistas.has(t.activaCon);
+            const enUso = ajustes.paleta === id;
+            return (
+              <Pressable key={id} disabled={bloqueada} onPress={() => { toque(); cambiar({ paleta: id }); }}
+                accessibilityRole="radio" accessibilityState={{ selected: enUso, disabled: bloqueada }} accessibilityLabel={`Plumaje ${t.nombre}`}
+                style={{ width: ladoPlumaje, gap: 5, opacity: bloqueada ? 0.45 : 1 }}>
+                <View style={{ width: ladoPlumaje, height: ladoPlumaje, borderRadius: 18, overflow: 'hidden', backgroundColor: color.borde,
+                  borderWidth: 3, borderColor: enUso ? color.acento : 'transparent' }}>
+                  {foto && <Image source={foto} style={{ flex: 1 }} contentFit="cover" />}
+                  <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 10, flexDirection: 'row' }}>
+                    {t.plumaje.map((c, i) => <View key={i} style={{ flex: 1, backgroundColor: c }} />)}
+                  </View>
+                  {enUso && (
+                    <View style={{ position: 'absolute', top: 5, right: 5, width: 22, height: 22, borderRadius: 11, backgroundColor: color.acento, alignItems: 'center', justifyContent: 'center' }}>
+                      <Ionicons name="checkmark" size={15} color={color.acentoTexto} />
+                    </View>
+                  )}
+                </View>
+                <Text style={{ fontSize: 12, lineHeight: 14, textAlign: 'center', fontWeight: enUso ? '800' : '600', color: enUso ? color.texto : color.textoSuave }} numberOfLines={2}>{t.nombre}</Text>
+              </Pressable>
+            );
+          })}
         </View>
-        <Text style={{ fontSize: 14, fontWeight: '700', color: color.bosque }}>Cambiar</Text>
-      </Pressable>
 
-      <Bloque titulo="Modo oscuro automático" detalle="Usa Noche de cóndor cuando tu teléfono está en modo oscuro.">
-        <Opciones<'si' | 'no'> valor={ajustes.oscuroAuto ? 'si' : 'no'} alElegir={(v) => cambiar({ oscuroAuto: v === 'si' })}
-          opciones={[{ v: 'si', t: 'Sí' }, { v: 'no', t: 'No' }]} />
-      </Bloque>
+        <Text style={{ fontSize: 13, fontWeight: '800', letterSpacing: 1, color: color.textoSuave, marginTop: 6 }}>OPCIONES</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+          <Baldosa lado={lado} icono="moon" titulo="Modo oscuro automático" estado={ajustes.oscuroAuto ? 'Sí' : 'No'} encendida={ajustes.oscuroAuto}
+            etiqueta="Modo oscuro automático: Noche de cóndor si tu teléfono está oscuro" onPress={() => cambiar({ oscuroAuto: !ajustes.oscuroAuto })} />
+          <Baldosa lado={lado} titulo={`Letra ${letra.t.toLowerCase()}`} etiqueta={`Tamaño de letra: ${letra.t}. Tocar para ${siguienteLetra.t}`}
+            centro={<Text style={{ fontSize: letra.tam, lineHeight: letra.tam + 2, fontWeight: '800', color: color.bosque }}>Aa</Text>}
+            estado={`${LETRAS.indexOf(letra) + 1}/3`} onPress={() => cambiar({ letra: siguienteLetra.v })} />
+          <Baldosa lado={lado} icono="glasses" titulo="Letra fácil de leer" estado={ajustes.legible ? 'Sí' : 'No'} encendida={ajustes.legible}
+            etiqueta="Letra fácil de leer (Atkinson Hyperlegible)" onPress={() => cambiar({ legible: !ajustes.legible })} />
+          <Baldosa lado={lado} icono="notifications" titulo="Avisos de aves" estado={prefs.avisos ? 'Sí' : 'No'} encendida={prefs.avisos}
+            etiqueta="Avisos de aves, máximo 2 por semana" onPress={() => { if (prefs.avisos) desactivarAvisos(); else activarAvisos(vistas); }} />
+          <Baldosa lado={lado} icono="play-circle" titulo="Ver la bienvenida" etiqueta="Ver la bienvenida otra vez"
+            onPress={() => { cambiarPrefs({ bienvenida: false }); router.replace('/'); }} />
+          <Baldosa lado={lado} icono="ribbon" titulo="Créditos y licencias" etiqueta="Créditos y licencias" onPress={() => router.push('/creditos')} />
+        </View>
 
-      <Bloque titulo="Tamaño de letra">
-        <Opciones<TamanoLetra> valor={ajustes.letra} alElegir={(v) => cambiar({ letra: v })}
-          opciones={[{ v: 'normal', t: 'Normal' }, { v: 'grande', t: 'Grande' }, { v: 'muy_grande', t: 'Muy grande' }]} />
-      </Bloque>
-
-      <Bloque titulo="Letra más fácil de leer" detalle="Cambia el texto a Atkinson Hyperlegible, pensada para leer mejor.">
-        <Opciones<'no' | 'si'> valor={ajustes.legible ? 'si' : 'no'} alElegir={(v) => cambiar({ legible: v === 'si' })}
-          opciones={[{ v: 'no', t: 'No' }, { v: 'si', t: 'Sí' }]} />
-      </Bloque>
-
-      <Bloque titulo="Avisos" detalle="Máximo 2 por semana: el lunes, aves de temporada; el jueves, un plan para el fin de semana. Salen de tu mismo teléfono.">
-        <Opciones<'si' | 'no'> valor={prefs.avisos ? 'si' : 'no'} alElegir={(v) => { if (v === 'si') activarAvisos(vistas); else desactivarAvisos(); }}
-          opciones={[{ v: 'si', t: 'Sí' }, { v: 'no', t: 'No' }]} />
-      </Bloque>
-
-      <Fila icono="information-circle-outline" texto="Créditos y licencias" onPress={() => router.push('/creditos')} />
-      <View style={{ flexDirection: 'row', gap: 10, padding: 6 }}>
-        <Ionicons name="lock-closed-outline" size={18} color={color.textoSuave} />
-        <Text style={{ flex: 1, fontSize: 13, color: color.textoSuave }}>Privacidad: tus avistamientos y tu configuración quedan solo en tu teléfono.</Text>
+        <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center', marginTop: 4 }}>
+          <Ionicons name="lock-closed" size={14} color={color.textoSuave} />
+          <Text style={{ flex: 1, fontSize: 13, color: color.textoSuave }}>Todo queda solo en tu teléfono. Avisos: máximo 2 por semana.</Text>
+        </View>
       </View>
     </ScrollView>
   );

@@ -17,6 +17,19 @@ const especies = leer('especies.json');
 const fotosDir = path.join(destino, 'fotos');
 fs.rmSync(fotosDir, { recursive: true, force: true });
 const requires = [];
+const proporciones = [];
+/** Ancho y alto de un .webp leyendo su cabecera (sin librerías). */
+function medidasWebp(archivo) {
+  const b = fs.readFileSync(archivo);
+  const tipo = b.toString('ascii', 12, 16);
+  if (tipo === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+  if (tipo === 'VP8L') {
+    const [b0, b1, b2, b3] = [b[21], b[22], b[23], b[24]];
+    return [1 + (((b1 & 0x3f) << 8) | b0), 1 + (((b3 & 0xf) << 10) | (b2 << 2) | ((b1 & 0xc0) >> 6))];
+  }
+  if (tipo === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+  return null;
+}
 if (existe('fotos.json')) {
   const fotos = leer('fotos.json').fotos || {};
   fs.mkdirSync(fotosDir, { recursive: true });
@@ -29,11 +42,15 @@ if (existe('fotos.json')) {
     e.foto = { archivo: `local:${e.id}`, pagina: f.pagina, autor: f.autor, licencia: f.licencia,
       licencia_url: f.licencia_url, fuente: f.fuente, fecha: f.fecha, cambios: f.cambios };
     requires.push(`  ${JSON.stringify(e.id)}: require('./fotos/${e.id}.webp'),`);
+    const m = medidasWebp(origenFoto);
+    if (m && m[1]) proporciones.push(`  ${JSON.stringify(e.id)}: ${(m[0] / m[1]).toFixed(3)},`);
   }
 }
 fs.writeFileSync(path.join(destino, 'fotos.generado.ts'),
   `// ARCHIVO GENERADO por scripts/preparar-datos.js. No editar.\n` +
-  `export const FOTOS: Record<string, number> = {\n${requires.join('\n')}\n};\n`);
+  `export const FOTOS: Record<string, number> = {\n${requires.join('\n')}\n};\n` +
+  `/** Ancho dividido por alto de cada foto (para no cortar el ave en las miniaturas). */\n` +
+  `export const PROPORCION: Record<string, number> = {\n${proporciones.join('\n')}\n};\n`);
 // Qué aves se ven en la zona piloto (herramientas/aves_zona_piloto.py).
 const zona = existe('zona_piloto.json') ? leer('zona_piloto.json').especies : {};
 escribir('especies.json', {

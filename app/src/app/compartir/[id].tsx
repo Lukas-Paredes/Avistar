@@ -8,12 +8,12 @@ import { Animated, Platform, Pressable, Share, View } from 'react-native';
 import { useMenosMovimiento } from '../../almacen/MenosMovimiento';
 import { Confeti } from '../../componentes/Confeti';
 import { useMisFotos } from '../../almacen/MisFotos';
+import { FotoSinCorte } from '../../componentes/FotoSinCorte';
 import { Text } from '../../componentes/Texto';
 import { captureRef } from 'react-native-view-shot';
 import { useEstado } from '../../almacen/Estado';
 import { Boton, s } from '../../componentes/ui';
-import { especie, fuenteFoto, lugar } from '../../datos';
-import { Image } from 'expo-image';
+import { especie, fuenteFoto, lugar, proporcionFoto } from '../../datos';
 import { FranjaPlumaje } from '../../componentes/Marca';
 import { Bosque, percha } from '../../componentes/chucao/Bosque';
 import { Chucao } from '../../componentes/chucao/Chucao';
@@ -75,7 +75,7 @@ export default function Compartir() {
         { rotate: pegar.interpolate({ inputRange: [0, 1], outputRange: ['-4deg', '0deg'] }) }], opacity: pegar.interpolate({ inputRange: [0, 0.3, 1], outputRange: [0, 1, 1] }) }}>
       <View ref={marco} collapsable={false} accessible accessibilityLabel={texto}
         style={{ width: '100%', maxWidth: 420, alignSelf: 'center', aspectRatio: 4 / 5, borderRadius: 18, overflow: 'hidden', backgroundColor: color.osc }}>
-        {foto ? <Image source={foto} style={{ position: 'absolute', width: '100%', height: '100%' }} contentFit="cover" />
+        {foto ? <FotoSinCorte source={foto} proporcion={miFoto ? undefined : proporcionFoto(e.id)} style={{ position: 'absolute', width: '100%', height: '100%' }} />
           : <SinFoto />}
         <View style={{ position: 'absolute', top: 14, left: 14, flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: color.osc, borderRadius: 99, paddingVertical: 6, paddingLeft: 8, paddingRight: 12 }}>
           <Chucao tamano={26} tinta="#FFFFFF" borde={color.osc} />

@@ -6,7 +6,8 @@ import lugaresJson from './reales/lugares.json';
 import zonasJson from './reales/zonas.json';
 import presenciaJson from './reales/presencia.json';
 import textosJson from './reales/textos.json';
-import { FOTOS } from './reales/fotos.generado';
+import { buscarAves, normalizar } from './busqueda';
+import { FOTOS, PROPORCION } from './reales/fotos.generado';
 import type { ArchivoEspecies, ColeccionLugares, Lugar, Nivel, Presencia, SeleccionLugar, TextoAve } from './tipos';
 
 export const DATOS_DE_EJEMPLO = false;
@@ -55,13 +56,9 @@ const textosPorId = new Map((textosJson as { textos: TextoAve[] }).textos.map((t
 export const textoDe = (id: string) => textosPorId.get(id);
 
 /** Quita tildes y mayúsculas para buscar. */
-export const normalizar = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-export function buscarEspecies(q: string) {
-  const n = normalizar(q.trim());
-  if (!n) return especies;
-  return especies.filter((e) =>
-    [e.nombre_comun, e.nombre_cientifico, ...(e.otros_nombres ?? [])].some((x) => normalizar(x).includes(n)));
-}
+export { normalizar } from './busqueda';
+/** Busca con palabras comunes ("búho", "loro"), sin acentos y perdonando faltas. Ver datos/busqueda.ts. */
+export const buscarEspecies = (q: string) => buscarAves(especies, q);
 export function buscarLugares(q: string) {
   const n = normalizar(q.trim());
   return n ? lugaresVisibles.filter((l) => normalizar(l.properties.nombre).includes(n)) : lugaresVisibles;
@@ -114,6 +111,9 @@ export function nivelEn(lugarId: string | null, especieId: string, mes: number):
 }
 
 /** Imagen del ave para <Image>: la foto incluida en la app, o una dirección web. */
+/** Ancho / alto de la foto del ave (sin dato si no hay foto). */
+export const proporcionFoto = (id: string): number | undefined => PROPORCION[id];
+
 export function fuenteFoto(e: { id: string; foto?: { archivo: string } | null }) {
   if (FOTOS[e.id]) return FOTOS[e.id];
   const a = e.foto?.archivo;

@@ -2,10 +2,10 @@
 import { Stack } from 'expo-router';
 import { ScrollView, View } from 'react-native';
 import { useEstado } from '../almacen/Estado';
-import { FotoAve } from '../componentes/FotoAve';
+import { Medalla } from '../componentes/Medalla';
 import { BarraQueCrece, Pluma } from '../componentes/Marca';
 import { Text } from '../componentes/Texto';
-import { aveDeLogro, LOGROS, logrado, nombreLugarLogro } from '../datos/logros';
+import { aveDeLogro, ejemplosDeLogro, LOGROS, logrado, nombreLugarLogro } from '../datos/logros';
 import { color, temaActual } from '../tema';
 
 export default function Logros() {
@@ -27,7 +27,7 @@ export default function Logros() {
           <View key={l.id} accessible accessibilityLabel={`${l.titulo}. ${p} de ${l.meta}. ${l.frase}`}
             style={{ flexDirection: 'row', gap: 12, padding: 12, borderRadius: 18, backgroundColor: color.tarjeta, borderWidth: 1,
               borderColor: hechos[i] ? temaActual.plumaje[i] : color.borde }}>
-            {e && <View style={{ width: 64 }}><FotoAve especie={e} vista={hechos[i]} alto={64} atenuar={!hechos[i]} /></View>}
+            <Medalla ave={e} pct={(p / l.meta) * 100} ganada={hechos[i]} tinte={temaActual.plumaje[i]} tam={76} />
             <View style={{ flex: 1, gap: 4 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                 <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: hechos[i] ? temaActual.plumaje[i] : color.borde }} />
@@ -39,6 +39,11 @@ export default function Logros() {
               </View>
               <Text style={{ fontSize: 14, lineHeight: 19, color: color.textoSuave }}>{l.frase}</Text>
               {lugar && <Text style={{ fontSize: 13, fontWeight: '700', color: color.texto }}>En {lugar}</Text>}
+              {!l.lugarDe && (
+                <Text style={{ fontSize: 13, color: color.textoSuave }} numberOfLines={2}>
+                  Cuentan: {ejemplosDeLogro(l, 5).join(', ')}{l.aves().length > 5 ? ' y más' : ''}.
+                </Text>
+              )}
             </View>
           </View>
         );
