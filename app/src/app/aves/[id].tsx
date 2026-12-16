@@ -1,5 +1,5 @@
-// Aves de un lugar (propuesta de 4 pantallas, pantalla 2): una ave por pantalla, se desliza hacia arriba.
-// Lleva foto, nombre, si se ve este mes, canto y "La vi". Tocar la foto abre la ficha.
+// Aves de un lugar: una ave por pantalla, se pasan de lado.
+// Lleva foto, nombre, si se ve este mes, canto y "Marcar avistamiento". Tocar la foto abre la ficha.
 // En lugares chicos no se muestran especies sensibles o amenazadas (regla de ubicaciones sensibles).
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
@@ -45,11 +45,12 @@ export default function AvesDelLugar() {
         ref={lista}
         data={aves}
         keyExtractor={(a) => a.especie.id}
+        horizontal
         pagingEnabled
-        showsVerticalScrollIndicator={false}
+        showsHorizontalScrollIndicator={false}
         onViewableItemsChanged={alVer}
         viewabilityConfig={{ itemVisiblePercentThreshold: 60 }}
-        getItemLayout={(_, i) => ({ length: height, offset: height * i, index: i })}
+        getItemLayout={(_, i) => ({ length: width, offset: width * i, index: i })}
         initialNumToRender={2}
         windowSize={3}
         renderItem={({ item: a, index }) => {
@@ -78,7 +79,7 @@ export default function AvesDelLugar() {
                 {index < aves.length - 1 && (
                   <Pressable onPress={() => lista.current?.scrollToIndex({ index: index + 1, animated: true })} accessibilityRole="button"
                     accessibilityLabel="Siguiente ave" style={{ alignSelf: 'center', minHeight: 48, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                    <Ionicons name="chevron-up" size={18} color="#FFFFFF" />
+                    <Ionicons name="chevron-forward" size={18} color="#FFFFFF" />
                     <Text style={{ color: '#FFFFFF', fontSize: 14, fontWeight: '700' }}>Siguiente ave</Text>
                   </Pressable>
                 )}

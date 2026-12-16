@@ -27,10 +27,9 @@ export default function Pestanas() {
         headerTitleStyle: { fontFamily: fuente.titulo, fontSize: 26 },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: 'Inicio', headerShown: false, tabBarIcon: icono('home-outline') }} />
-      <Tabs.Screen name="explorar" options={{ title: 'Explorar', headerTitle: 'Explorador', tabBarIcon: icono('search') }} />
-      <Tabs.Screen name="cerca" options={{ title: 'Cerca de ti', tabBarIcon: icono('navigate-outline') }} />
+      <Tabs.Screen name="index" options={{ title: 'Explorar', headerShown: false, tabBarIcon: icono('compass-outline') }} />
       <Tabs.Screen name="album" options={{ title: 'Mi álbum', tabBarIcon: icono('book-outline') }} />
+      <Tabs.Screen name="pajarera" options={{ title: 'Pajarera', tabBarIcon: icono('people-outline') }} />
     </Tabs>
   );
 }

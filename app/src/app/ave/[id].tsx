@@ -131,6 +131,7 @@ export default function FichaAve() {
               <Text style={{ fontSize: 12, color: color.textoSuave }}>Canto: {e.sonido.autor} · {e.sonido.licencia}</Text>
             </View>
           )}
+          {!e.sonido && <Text style={{ fontSize: 14, color: color.textoSuave }}>Aún sin canto: todavía no encontramos una grabación con licencia libre.</Text>}
 
           {/* Pestañas de la ficha */}
           <View accessibilityRole="tablist" style={{ flexDirection: 'row', backgroundColor: color.tarjeta, borderRadius: 999, padding: 4, borderWidth: 1, borderColor: color.borde }}>

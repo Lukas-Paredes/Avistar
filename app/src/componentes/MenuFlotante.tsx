@@ -9,7 +9,7 @@ import { Pluma } from './Marca';
 import { Text } from './Texto';
 
 const ICONOS: Record<string, keyof typeof Ionicons.glyphMap> = {
-  index: 'home-outline', explorar: 'search', cerca: 'navigate-outline', album: 'book-outline',
+  index: 'compass-outline', album: 'book-outline', pajarera: 'people-outline',
 };
 
 const sombra = Platform.select({
@@ -41,7 +41,7 @@ export function MenuFlotante({ state, descriptors, emitter, navigateToTab, inset
           );
         })}
       </View>
-      <Pressable onPress={() => router.push('/anotar')} accessibilityRole="button" accessibilityLabel="Anotar un avistamiento"
+      <Pressable onPress={() => router.push('/anotar')} accessibilityRole="button" accessibilityLabel="Marcar avistamiento"
         style={{ width: 60, height: 60, borderRadius: 30, backgroundColor: color.acento, alignItems: 'center', justifyContent: 'center', ...sombra }}>
         <Pluma alto={30} colores={Array(7).fill(color.acentoTexto)} raquis={color.acento} />
       </Pressable>

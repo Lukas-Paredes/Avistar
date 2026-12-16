@@ -24,8 +24,8 @@
   },
   "aeronautes-andecolus": {
    "archivo": "fotos/aeronautes-andecolus.webp",
-   "pagina": "https://www.inaturalist.org/photos/553064121",
-   "autor": "Darío De la Fuente",
+   "pagina": "https://www.inaturalist.org/photos/116531637",
+   "autor": "Jan Ebr & Ivana Ebrová",
    "licencia": "CC BY 4.0",
    "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
    "fuente": "iNaturalist (vía GBIF)",
@@ -464,10 +464,10 @@
   },
   "calidris-fuscicollis": {
    "archivo": "fotos/calidris-fuscicollis.webp",
-   "pagina": "https://www.inaturalist.org/photos/618562502",
-   "autor": "Charlie O'Brien",
-   "licencia": "CC0 1.0",
-   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "pagina": "https://www.inaturalist.org/photos/385528972",
+   "autor": "Christoph Moning",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
    "fuente": "iNaturalist (vía GBIF)",
    "fecha": "2026-12-16",
    "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
@@ -594,8 +594,8 @@
   },
   "chaetura-pelagica": {
    "archivo": "fotos/chaetura-pelagica.webp",
-   "pagina": "https://www.inaturalist.org/photos/625548338",
-   "autor": "Anthony Batista",
+   "pagina": "https://www.inaturalist.org/photos/644486923",
+   "autor": "Brent Cox",
    "licencia": "CC BY 4.0",
    "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
    "fuente": "iNaturalist (vía GBIF)",
@@ -1054,10 +1054,10 @@
   },
   "diomedea-antipodensis": {
    "archivo": "fotos/diomedea-antipodensis.webp",
-   "pagina": "https://www.inaturalist.org/photos/614963614",
-   "autor": "Patrick Connolly",
-   "licencia": "CC BY 4.0",
-   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "pagina": "https://www.inaturalist.org/photos/615913471",
+   "autor": "Alan Weakley",
+   "licencia": "CC0 1.0",
+   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
    "fuente": "iNaturalist (vía GBIF)",
    "fecha": "2026-12-16",
    "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
@@ -1214,10 +1214,10 @@
   },
   "eulidia-yarrellii": {
    "archivo": "fotos/eulidia-yarrellii.webp",
-   "pagina": "https://www.inaturalist.org/photos/353857419",
-   "autor": "Allan Harris",
-   "licencia": "CC0 1.0",
-   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "pagina": "https://www.inaturalist.org/photos/248658874",
+   "autor": "Tristan Jobin",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
    "fuente": "iNaturalist (vía GBIF)",
    "fecha": "2026-12-16",
    "cambios": "achicada a 640 px y convertida a WebP, sin metadatos"
@@ -1574,7 +1574,7 @@
   },
   "halobaena-caerulea": {
    "archivo": "fotos/halobaena-caerulea.webp",
-   "pagina": "https://www.inaturalist.org/photos/464137840",
+   "pagina": "https://www.inaturalist.org/photos/453535120",
    "autor": "Ingvild Riska",
    "licencia": "CC BY 4.0",
    "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
@@ -3034,7 +3034,7 @@
   },
   "pterodroma-heraldica": {
    "archivo": "fotos/pterodroma-heraldica.webp",
-   "pagina": "https://www.inaturalist.org/photos/691210276",
+   "pagina": "https://www.inaturalist.org/photos/691211906",
    "autor": "Patrick Connolly",
    "licencia": "CC BY 4.0",
    "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
@@ -3724,8 +3724,8 @@
   },
   "sternula-antillarum": {
    "archivo": "fotos/sternula-antillarum.webp",
-   "pagina": "https://www.inaturalist.org/photos/630201195",
-   "autor": "Jackie T",
+   "pagina": "https://www.inaturalist.org/photos/641616257",
+   "autor": "Brandon Johnson",
    "licencia": "CC BY 4.0",
    "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
    "fuente": "iNaturalist (vía GBIF)",
@@ -4204,8 +4204,8 @@
   },
   "vultur-gryphus": {
    "archivo": "fotos/vultur-gryphus.webp",
-   "pagina": "https://www.inaturalist.org/photos/609672080",
-   "autor": "Sergio Garrido Villa",
+   "pagina": "https://www.inaturalist.org/photos/619065233",
+   "autor": "Álvaro Parra Valdivia",
    "licencia": "CC BY 4.0",
    "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
    "fuente": "iNaturalist (vía GBIF)",
