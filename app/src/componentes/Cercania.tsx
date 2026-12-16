@@ -14,6 +14,19 @@ import { Text } from './Texto';
 export const nombreSinTipo = (n: string) =>
   n.replace(/^(Sitio RHRAP |Santuario de la Naturaleza |Bien Nacional Protegido |Parque Nacional |Reserva Nacional |Monumento Natural |Área Marina y Costera Protegida (de Múltiples Usos )?)+/i, '');
 
+/** Qué es el lugar, en palabras simples, para no confundir "Chiloé" (la isla) con el Parque Nacional Chiloé. */
+export function tipoLugar(l: Lugar): string {
+  const n = l.properties.nombre;
+  if (/^Parque Nacional/i.test(n) || l.properties.tipo === 'parque') return 'Parque nacional';
+  if (/^Reserva Nacional/i.test(n)) return 'Reserva nacional';
+  if (/^Monumento Natural/i.test(n) || l.properties.tipo === 'monumento') return 'Monumento natural';
+  if (/^Santuario/i.test(n)) return 'Santuario de la naturaleza';
+  if (/humedal|laguna|estuario|bahía|marisma|desembocadura/i.test(n) || (l.properties.tipo as string) === 'humedal') return 'Humedal';
+  if (l.properties.tipo === 'reserva') return 'Área protegida';
+  return 'Lugar';
+}
+const esAreaProtegida = (l: Lugar) => tipoLugar(l) !== 'Humedal' && tipoLugar(l) !== 'Lugar';
+
 /** Un lugar como cuadro: foto arriba, nombre y a cuántos km (o su región). */
 export function CuadroLugar({ lugar, km, detalle }: { lugar: Lugar; km?: number; detalle?: string }) {
   const p = lugar.properties;
@@ -24,6 +37,9 @@ export function CuadroLugar({ lugar, km, detalle }: { lugar: Lugar; km?: number;
         borderWidth: 1, borderColor: color.borde, opacity: pressed ? 0.85 : 1 })}>
       <FotoLugar lugar={lugar} alto={104} sinTexto />
       <View style={{ paddingHorizontal: 10, paddingVertical: 8, gap: 2, minHeight: 64 }}>
+        <Text style={{ fontSize: 11, fontWeight: '800', letterSpacing: 0.6, color: esAreaProtegida(lugar) ? color.bosque : color.textoSuave }} numberOfLines={1}>
+          {tipoLugar(lugar).toUpperCase()}
+        </Text>
         <Text style={{ fontSize: 15, fontWeight: '700', lineHeight: 19, color: color.texto }} numberOfLines={2}>{nombreSinTipo(p.nombre)}</Text>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
           {km != null && <Ionicons name="navigate" size={12} color={color.bosque} />}
@@ -43,11 +59,17 @@ export function GrillaLugares({ lista, detalle }: { lista: Lugar[]; detalle?: (l
   );
 }
 
-/** Ordena por cercanía si sabemos dónde estás; si no, deja el orden que venía. */
+/** Parques, reservas y monumentos primero (son el corazón del viaje); después humedales y otros.
+ *  Dentro de cada grupo, por cercanía si sabemos dónde estás; si no, deja el orden que venía. */
 export function useOrdenCercania() {
   const { distancias } = useUbicacion();
-  return (lista: Lugar[]) =>
-    distancias ? lista.slice().sort((a, b) => (distancias.get(a.properties.id) ?? 1e9) - (distancias.get(b.properties.id) ?? 1e9)) : lista;
+  return (lista: Lugar[]) => {
+    const km = (l: Lugar) => distancias?.get(l.properties.id) ?? 1e9;
+    const grupo = (l: Lugar) => (esAreaProtegida(l) ? 0 : 1);
+    return lista.map((l, i) => [l, i] as const)
+      .sort(([a, i], [b, j]) => grupo(a) - grupo(b) || (distancias ? km(a) - km(b) : i - j))
+      .map(([l]) => l);
+  };
 }
 
 /** Botón amable para usar tu ubicación. Desaparece cuando ya la tenemos. */

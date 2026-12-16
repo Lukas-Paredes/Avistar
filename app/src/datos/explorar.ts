@@ -244,10 +244,15 @@ export function avesMasCercanas(distancias: Map<string, number>, mes: number) {
 
 /** Foto de reemplazo para un lugar sin foto: un ave muy probable ahí este mes (nunca una sensible o amenazada). */
 const portadas = new Map<string, Especie | null>();
+const portadasUsadas = new Set<string>();
 export function aveDePortadaDeLugar(lugarId: string): Especie | null {
   if (!portadas.has(lugarId)) {
+    // Cada lugar con un ave distinta: así los humedales sin foto no muestran todos el mismo chincol.
     const todas = avesDelLugar(lugarId, mesActual()).filter((a) => a.especie.foto && !a.especie.sensible);
-    portadas.set(lugarId, (todas.find((a) => a.nivelMes === 'muy_probable') ?? todas[0])?.especie ?? null);
+    const libres = todas.filter((a) => !portadasUsadas.has(a.especie.id));
+    const e = (libres.find((a) => a.nivelMes === 'muy_probable') ?? libres[0] ?? todas[0])?.especie ?? null;
+    if (e) portadasUsadas.add(e.id);
+    portadas.set(lugarId, e);
   }
   return portadas.get(lugarId)!;
 }

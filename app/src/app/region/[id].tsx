@@ -115,7 +115,7 @@ export default function Region() {
       {sinZona.length > 0 && <Bloque lista={sinZona} />}
       {grupos.map(({ z, ls }) => (
         <View key={z} style={{ gap: 10 }}>
-          <Seccion titulo={z} detalle={`${ls.length} ${ls.length === 1 ? 'lugar' : 'lugares'}`} />
+          <Seccion titulo={`Provincia de ${z}`} detalle={`${ls.length} ${ls.length === 1 ? 'lugar' : 'lugares'}`} />
           <Bloque lista={ls} />
         </View>
       ))}
