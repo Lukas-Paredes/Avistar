@@ -8,6 +8,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { nombreSinTipo } from '../../componentes/Cercania';
+import { Pestanas } from '../../componentes/Pestanas';
+import { FotoLugar } from '../../componentes/Tarjetas';
 import { Text } from '../../componentes/Texto';
 import { especie, fuenteFoto, lugar, mesActual } from '../../datos';
 import { avesDelLugar, esDestacado, lugaresDelSur } from '../../datos/explorar';
@@ -122,15 +124,10 @@ export default function Pajarera() {
       )}
 
       {/* Pestañas */}
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16, gap: 8 }} accessibilityRole="tablist">
-        {([['vuelo', 'En vuelo'], ['mas', 'Más aleteos'], ['guard', 'Guardadas'], ['perfil', 'Mi perfil']] as const).map(([k, n]) => (
-          <Pressable key={k} onPress={() => setSeg(k)} accessibilityRole="tab" accessibilityState={{ selected: seg === k }}
-            style={{ minHeight: 48, paddingHorizontal: 16, borderRadius: 999, justifyContent: 'center', backgroundColor: seg === k ? color.osc : color.tarjeta,
-              borderWidth: 1, borderColor: seg === k ? color.osc : color.borde }}>
-            <Text style={{ fontSize: 14, fontWeight: '700', color: seg === k ? '#FFFFFF' : color.texto }}>{n}</Text>
-          </Pressable>
-        ))}
-      </ScrollView>
+      <View style={{ marginHorizontal: 16 }}>
+        <Pestanas desplazable valor={seg} onCambio={setSeg}
+          opciones={[['vuelo', 'En vuelo'], ['mas', 'Más aleteos'], ['guard', 'Guardadas', guardados.size], ['perfil', 'Mi perfil']] as const} />
+      </View>
 
       {seg === 'perfil' ? <Perfil /> : (
         <View style={{ gap: 12 }}>
@@ -139,14 +136,23 @@ export default function Pajarera() {
               : seg === 'mas' ? 'Las fotos con más aleteos de siempre.' : 'Fotos de otros que te gustaron. Solo tú las ves.'}
           </Text>
           {seg !== 'guard' && (
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16, gap: 8 }}>
-              {[null, ...PARQUES].map((p) => (
-                <Pressable key={p ?? 'todos'} onPress={() => setParque(p)} accessibilityRole="button" accessibilityState={{ selected: parque === p }}
-                  style={{ minHeight: 48, paddingHorizontal: 14, borderRadius: 999, justifyContent: 'center', borderWidth: 1.5,
-                    borderColor: parque === p ? color.activo : color.borde, backgroundColor: parque === p ? color.activo : 'transparent' }}>
-                  <Text style={{ fontSize: 14, fontWeight: '700', color: parque === p ? color.activoTexto : color.texto }}>{p ? corto(p) : 'Todos los parques'}</Text>
-                </Pressable>
-              ))}
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16, gap: 6 }}>
+              {[null, ...PARQUES].map((p) => {
+                const activo = parque === p;
+                const l = p ? lugar(p) : undefined;
+                return (
+                  <Pressable key={p ?? 'todos'} onPress={() => setParque(p)} accessibilityRole="button" accessibilityState={{ selected: activo }}
+                    accessibilityLabel={p ? corto(p) : 'Todos los parques'} style={{ width: 76, alignItems: 'center', gap: 5 }}>
+                    <View style={{ width: 68, height: 68, borderRadius: 20, overflow: 'hidden', borderWidth: 3, borderColor: activo ? color.acento : 'transparent',
+                      backgroundColor: color.osc, alignItems: 'center', justifyContent: 'center' }}>
+                      {l ? <FotoLugar lugar={l} alto={62} sinTexto /> : <Ionicons name="earth" size={28} color={color.acentoClaro} />}
+                    </View>
+                    <Text style={{ fontSize: 12, lineHeight: 15, textAlign: 'center', fontWeight: activo ? '800' : '600', color: activo ? color.texto : color.textoSuave }} numberOfLines={2}>
+                      {p ? corto(p) : 'Todos'}
+                    </Text>
+                  </Pressable>
+                );
+              })}
             </ScrollView>
           )}
           {seg === 'vuelo' && (!parque || parque === ADIVINA.lugar) && <QueAve voto={voto} setVoto={setVoto} />}
@@ -218,10 +224,10 @@ function QueAve({ voto, setVoto }: { voto: string | null; setVoto: (v: string) =
           {corto(ADIVINA.lugar)} · ayer · {voto ? (voto === e.nombre_comun ? `Confirmada: ${e.nombre_comun}` : `Por confirmar. La mayoría dice ${e.nombre_comun}`) : `Por confirmar · ${votos} de 3`}
         </Text>
         {!voto && (
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 8 }}>
             {ADIVINA.opciones.map((o) => (
               <Pressable key={o} onPress={() => setVoto(o)} accessibilityRole="button"
-                style={{ minHeight: 48, paddingHorizontal: 14, borderRadius: 999, justifyContent: 'center', borderWidth: 1.5, borderColor: color.borde }}>
+                style={{ width: '48.5%', minHeight: 52, paddingHorizontal: 12, borderRadius: 12, justifyContent: 'center', borderWidth: 1.5, borderColor: color.borde, backgroundColor: color.tarjeta }}>
                 <Text style={{ fontWeight: '700', color: color.texto }}>{o}</Text>
               </Pressable>
             ))}

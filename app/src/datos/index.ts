@@ -6,7 +6,7 @@ import lugaresJson from './reales/lugares.json';
 import zonasJson from './reales/zonas.json';
 import presenciaJson from './reales/presencia.json';
 import textosJson from './reales/textos.json';
-import { FOTOS } from './reales/fotos.generado';
+import { FOTOS, PROPORCION } from './reales/fotos.generado';
 import type { ArchivoEspecies, ColeccionLugares, Lugar, Nivel, Presencia, SeleccionLugar, TextoAve } from './tipos';
 
 export const DATOS_DE_EJEMPLO = false;
@@ -114,6 +114,9 @@ export function nivelEn(lugarId: string | null, especieId: string, mes: number):
 }
 
 /** Imagen del ave para <Image>: la foto incluida en la app, o una dirección web. */
+/** Ancho / alto de la foto del ave (sin dato si no hay foto). */
+export const proporcionFoto = (id: string): number | undefined => PROPORCION[id];
+
 export function fuenteFoto(e: { id: string; foto?: { archivo: string } | null }) {
   if (FOTOS[e.id]) return FOTOS[e.id];
   const a = e.foto?.archivo;

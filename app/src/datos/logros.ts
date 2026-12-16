@@ -76,7 +76,18 @@ export const logrosNuevos = (antes: Avistamiento[], despues: Avistamiento[]) =>
 /** Foto de ejemplo: un ave del grupo con foto, de preferencia del sur. */
 export function aveDeLogro(l: Logro, vistas?: Set<string>): Especie | undefined {
   const aves = l.aves().filter((e) => e.foto);
-  return aves.find((e) => vistas?.has(e.id)) ?? aves.find((e) => !e.sensible && e.zona_piloto) ?? aves[0];
+  const vista = aves.find((e) => vistas?.has(e.id));
+  if (vista) return vista;
+  // Los de lugar comparten grupo: cada uno muestra un ave distinta del sur.
+  const k = l.lugarDe ? LOGROS.indexOf(l) * 7 : 0;
+  const sur = aves.filter((e) => !e.sensible && e.zona_piloto === 'habitual');
+  return sur[k % Math.max(1, sur.length)] ?? aves[0];
+}
+
+/** Nombres de ejemplo de un logro: primero las aves habituales del sur, que es donde más se ven. */
+export function ejemplosDeLogro(l: Logro, n = 3): string[] {
+  const peso = (e: Especie) => (e.zona_piloto === 'habitual' ? 0 : e.zona_piloto ? 1 : 2) + (e.foto ? 0 : 3);
+  return l.aves().filter((e) => !e.sensible).sort((a, b) => peso(a) - peso(b)).slice(0, n).map((e) => e.nombre_comun ?? e.nombre_cientifico);
 }
 
 export const nombreLugarLogro = (id: string | null) => (id ? lugar(id)?.properties.nombre ?? null : null);

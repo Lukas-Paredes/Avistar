@@ -2,7 +2,6 @@
 // Lleva foto, nombre, si se ve este mes, canto y "Marcar avistamiento". Tocar la foto abre la ficha.
 // En lugares chicos no se muestran especies sensibles o amenazadas (regla de ubicaciones sensibles).
 import { Ionicons } from '@expo/vector-icons';
-import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useRef, useState } from 'react';
 import { FlatList, Pressable, useWindowDimensions, View } from 'react-native';
@@ -11,8 +10,9 @@ import { useEstado } from '../../almacen/Estado';
 import { useMisFotos } from '../../almacen/MisFotos';
 import { Canto } from '../../componentes/Canto';
 import { nombreSinTipo } from '../../componentes/Cercania';
+import { FotoSinCorte } from '../../componentes/FotoSinCorte';
 import { Text } from '../../componentes/Texto';
-import { fuenteFoto, lugar, MESES, mesActual, SENSIBLE_MIN_HA } from '../../datos';
+import { fuenteFoto, lugar, MESES, mesActual, proporcionFoto, SENSIBLE_MIN_HA } from '../../datos';
 import { avesDelLugar, type AveEnLugar } from '../../datos/explorar';
 import { color } from '../../tema';
 
@@ -61,7 +61,7 @@ export default function AvesDelLugar() {
             <View style={{ height, width }}>
               <Pressable onPress={() => router.push(`/ave/${e.id}`)} accessibilityRole="button" accessibilityLabel={`Ver ficha de ${e.nombre_comun}`}
                 style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}>
-                {foto && <Image source={foto} style={{ width: '100%', height: '100%' }} contentFit="cover" />}
+                {foto && <FotoSinCorte source={foto} proporcion={misFotos[e.id] ? undefined : proporcionFoto(e.id)} centroAlto={0.4} style={{ width: '100%', height: '100%' }} />}
               </Pressable>
               <View pointerEvents="box-none" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 20, paddingTop: 28, paddingBottom: insets.bottom + 20, gap: 8, backgroundColor: 'rgba(0,0,0,0.5)' }}>
                 {vistas.has(e.id) && <Text style={{ color: '#FFFFFF', fontWeight: '700', fontSize: 13 }}>✓ Ya la viste</Text>}

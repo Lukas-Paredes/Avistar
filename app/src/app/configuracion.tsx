@@ -1,50 +1,67 @@
-// Configuración: Tu plumaje, modo oscuro automático, tamaño y tipo de letra, créditos y privacidad.
+// Configuración: una lista compacta, como la de ajustes del teléfono.
+// Cada ajuste en una fila: título a la izquierda (con una línea gris chica si hace falta) e interruptor a la derecha.
 // Todo se guarda solo en el teléfono.
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { Pressable, ScrollView, View } from 'react-native';
+import type { ReactNode } from 'react';
+import { Pressable, ScrollView, Switch, View } from 'react-native';
 import { useAjustes, type TamanoLetra } from '../almacen/Ajustes';
-import { Pluma } from '../componentes/Marca';
-import { Text } from '../componentes/Texto';
-import { color, TEMAS } from '../tema';
 import { activarAvisos, desactivarAvisos } from '../almacen/Avisos';
 import { useEstado } from '../almacen/Estado';
 import { usePrefs } from '../almacen/Preferencias';
+import { Pluma } from '../componentes/Marca';
+import { Text } from '../componentes/Texto';
+import { color, TEMAS } from '../tema';
 
-function Opciones<T extends string>({ valor, opciones, alElegir }: { valor: T; opciones: { v: T; t: string }[]; alElegir: (v: T) => void }) {
+/** Grupo de filas en una sola tarjeta, con líneas finas entre filas. */
+function Grupo({ titulo, children }: { titulo?: string; children: ReactNode }) {
+  const filas = (Array.isArray(children) ? children : [children]).filter(Boolean);
   return (
-    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-      {opciones.map((o) => (
-        <Pressable key={o.v} onPress={() => alElegir(o.v)} accessibilityRole="radio" accessibilityState={{ selected: valor === o.v }}
-          style={{ minHeight: 48, justifyContent: 'center', paddingHorizontal: 16, borderRadius: 99,
-            backgroundColor: valor === o.v ? color.activo : color.tarjeta, borderWidth: valor === o.v ? 0 : 1, borderColor: color.riel }}>
-          <Text style={{ fontSize: 14, fontWeight: '600', color: valor === o.v ? color.activoTexto : color.texto }}>{o.t}</Text>
+    <View style={{ gap: 6 }}>
+      {titulo && <Text style={{ fontSize: 13, fontWeight: '700', color: color.textoSuave, marginLeft: 6 }}>{titulo.toUpperCase()}</Text>}
+      <View style={{ backgroundColor: color.tarjeta, borderRadius: 16, borderWidth: 1, borderColor: color.borde, overflow: 'hidden' }}>
+        {filas.map((f, i) => (
+          <View key={i} style={{ borderTopWidth: i ? 1 : 0, borderColor: color.borde }}>{f}</View>
+        ))}
+      </View>
+    </View>
+  );
+}
+
+function Fila({ titulo, detalle, derecha, onPress, etiqueta }: { titulo: string; detalle?: string; derecha?: ReactNode; onPress?: () => void; etiqueta?: string }) {
+  const cuerpo = (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56, paddingHorizontal: 14, paddingVertical: 8 }}>
+      <View style={{ flex: 1 }}>
+        <Text style={{ fontSize: 16, fontWeight: '600', color: color.texto }}>{titulo}</Text>
+        {detalle && <Text style={{ fontSize: 13, color: color.textoSuave }} numberOfLines={1}>{detalle}</Text>}
+      </View>
+      {derecha}
+    </View>
+  );
+  return onPress ? <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={etiqueta ?? titulo}>{cuerpo}</Pressable> : cuerpo;
+}
+
+function Interruptor({ valor, alCambiar, etiqueta }: { valor: boolean; alCambiar: (v: boolean) => void; etiqueta: string }) {
+  return (
+    <Switch value={valor} onValueChange={alCambiar} accessibilityLabel={etiqueta}
+      trackColor={{ false: color.borde, true: color.bosque }} thumbColor="#FFFFFF" ios_backgroundColor={color.borde} />
+  );
+}
+
+/** Tamaño de letra: tres "A" de distinto tamaño, en un selector chico. */
+function SelectorLetra({ valor, alElegir }: { valor: TamanoLetra; alElegir: (v: TamanoLetra) => void }) {
+  const op: { v: TamanoLetra; t: string; tam: number }[] = [
+    { v: 'normal', t: 'Normal', tam: 14 }, { v: 'grande', t: 'Grande', tam: 18 }, { v: 'muy_grande', t: 'Muy grande', tam: 22 },
+  ];
+  return (
+    <View style={{ flexDirection: 'row', borderRadius: 12, borderWidth: 1, borderColor: color.borde, overflow: 'hidden' }} accessibilityRole="radiogroup">
+      {op.map((o) => (
+        <Pressable key={o.v} onPress={() => alElegir(o.v)} accessibilityRole="radio" accessibilityState={{ selected: valor === o.v }} accessibilityLabel={o.t}
+          style={{ width: 48, height: 48, alignItems: 'center', justifyContent: 'center', backgroundColor: valor === o.v ? color.activo : 'transparent' }}>
+          <Text style={{ fontSize: o.tam, fontWeight: '800', color: valor === o.v ? color.activoTexto : color.texto }}>A</Text>
         </Pressable>
       ))}
     </View>
-  );
-}
-
-function Bloque({ titulo, detalle, children }: { titulo: string; detalle?: string; children?: React.ReactNode }) {
-  return (
-    <View style={{ backgroundColor: color.tarjeta, borderRadius: 20, padding: 14, gap: 10, borderWidth: 1, borderColor: color.borde }}>
-      <View>
-        <Text style={{ fontSize: 17, fontWeight: '800', color: color.texto }}>{titulo}</Text>
-        {detalle && <Text style={{ fontSize: 13, color: color.textoSuave }}>{detalle}</Text>}
-      </View>
-      {children}
-    </View>
-  );
-}
-
-function Fila({ icono, texto, onPress }: { icono: keyof typeof Ionicons.glyphMap; texto: string; onPress: () => void }) {
-  return (
-    <Pressable onPress={onPress} accessibilityRole="button"
-      style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56, backgroundColor: color.tarjeta, borderRadius: 18, paddingHorizontal: 14, borderWidth: 1, borderColor: color.borde }}>
-      <Ionicons name={icono} size={22} color={color.bosque} />
-      <Text style={{ flex: 1, fontSize: 16, fontWeight: '600', color: color.texto }}>{texto}</Text>
-      <Ionicons name="chevron-forward" size={20} color={color.textoSuave} />
-    </Pressable>
   );
 }
 
@@ -53,42 +70,41 @@ export default function Configuracion() {
   const prefs = usePrefs();
   const { vistas } = useEstado();
   const paleta = TEMAS[ajustes.paleta];
+  const flecha = <Ionicons name="chevron-forward" size={20} color={color.textoSuave} />;
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: color.fondo }} contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 32 }}>
-      <Pressable onPress={() => router.push('/colores')} accessibilityRole="button" accessibilityLabel={`Tu plumaje: ${paleta.nombre}. Cambiar`}
-        style={{ flexDirection: 'row', alignItems: 'center', gap: 14, backgroundColor: color.tarjeta, borderRadius: 20, padding: 14, borderWidth: 1, borderColor: color.borde }}>
-        <Pluma alto={42} colores={paleta.plumaje} raquis={color.tarjeta} />
-        <View style={{ flex: 1 }}>
-          <Text style={{ fontSize: 17, fontWeight: '800', color: color.texto }}>Tu plumaje</Text>
-          <Text style={{ fontSize: 13, color: color.textoSuave }}>{paleta.nombre}</Text>
-        </View>
-        <Text style={{ fontSize: 14, fontWeight: '700', color: color.bosque }}>Cambiar</Text>
-      </Pressable>
+    <ScrollView style={{ flex: 1, backgroundColor: color.fondo }} contentContainerStyle={{ padding: 16, gap: 18, paddingBottom: 32 }}>
+      <Grupo titulo="Apariencia">
+        <Pressable onPress={() => router.push('/colores')} accessibilityRole="button" accessibilityLabel={`Tu plumaje: ${paleta.nombre}. Cambiar`}
+          style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 64, paddingHorizontal: 14 }}>
+          <Pluma alto={34} colores={paleta.plumaje} raquis={color.tarjeta} />
+          <View style={{ flex: 1 }}>
+            <Text style={{ fontSize: 16, fontWeight: '600', color: color.texto }}>Tu plumaje</Text>
+            <Text style={{ fontSize: 13, color: color.textoSuave }}>{paleta.nombre}</Text>
+          </View>
+          {flecha}
+        </Pressable>
+        <Fila titulo="Modo oscuro automático" detalle="Noche de cóndor si tu teléfono está oscuro"
+          derecha={<Interruptor valor={ajustes.oscuroAuto} alCambiar={(v) => cambiar({ oscuroAuto: v })} etiqueta="Modo oscuro automático" />} />
+      </Grupo>
 
-      <Bloque titulo="Modo oscuro automático" detalle="Usa Noche de cóndor cuando tu teléfono está en modo oscuro.">
-        <Opciones<'si' | 'no'> valor={ajustes.oscuroAuto ? 'si' : 'no'} alElegir={(v) => cambiar({ oscuroAuto: v === 'si' })}
-          opciones={[{ v: 'si', t: 'Sí' }, { v: 'no', t: 'No' }]} />
-      </Bloque>
+      <Grupo titulo="Lectura">
+        <Fila titulo="Tamaño de letra" derecha={<SelectorLetra valor={ajustes.letra} alElegir={(v) => cambiar({ letra: v })} />} />
+        <Fila titulo="Letra fácil de leer" detalle="Atkinson Hyperlegible"
+          derecha={<Interruptor valor={ajustes.legible} alCambiar={(v) => cambiar({ legible: v })} etiqueta="Letra fácil de leer" />} />
+      </Grupo>
 
-      <Bloque titulo="Tamaño de letra">
-        <Opciones<TamanoLetra> valor={ajustes.letra} alElegir={(v) => cambiar({ letra: v })}
-          opciones={[{ v: 'normal', t: 'Normal' }, { v: 'grande', t: 'Grande' }, { v: 'muy_grande', t: 'Muy grande' }]} />
-      </Bloque>
+      <Grupo titulo="Avisos">
+        <Fila titulo="Avisos de aves" detalle="Máximo 2 por semana: lunes y jueves"
+          derecha={<Interruptor valor={prefs.avisos} alCambiar={(v) => { if (v) activarAvisos(vistas); else desactivarAvisos(); }} etiqueta="Avisos de aves, máximo 2 por semana" />} />
+      </Grupo>
 
-      <Bloque titulo="Letra más fácil de leer" detalle="Cambia el texto a Atkinson Hyperlegible, pensada para leer mejor.">
-        <Opciones<'no' | 'si'> valor={ajustes.legible ? 'si' : 'no'} alElegir={(v) => cambiar({ legible: v === 'si' })}
-          opciones={[{ v: 'no', t: 'No' }, { v: 'si', t: 'Sí' }]} />
-      </Bloque>
+      <Grupo>
+        <Fila titulo="Créditos y licencias" onPress={() => router.push('/creditos')} derecha={flecha} />
+      </Grupo>
 
-      <Bloque titulo="Avisos" detalle="Máximo 2 por semana: el lunes, aves de temporada; el jueves, un plan para el fin de semana. Salen de tu mismo teléfono.">
-        <Opciones<'si' | 'no'> valor={prefs.avisos ? 'si' : 'no'} alElegir={(v) => { if (v === 'si') activarAvisos(vistas); else desactivarAvisos(); }}
-          opciones={[{ v: 'si', t: 'Sí' }, { v: 'no', t: 'No' }]} />
-      </Bloque>
-
-      <Fila icono="information-circle-outline" texto="Créditos y licencias" onPress={() => router.push('/creditos')} />
-      <View style={{ flexDirection: 'row', gap: 10, padding: 6 }}>
-        <Ionicons name="lock-closed-outline" size={18} color={color.textoSuave} />
-        <Text style={{ flex: 1, fontSize: 13, color: color.textoSuave }}>Privacidad: tus avistamientos y tu configuración quedan solo en tu teléfono.</Text>
+      <View style={{ flexDirection: 'row', gap: 8, paddingHorizontal: 6 }}>
+        <Ionicons name="lock-closed-outline" size={16} color={color.textoSuave} />
+        <Text style={{ flex: 1, fontSize: 13, color: color.textoSuave }}>Tus avistamientos y tu configuración quedan solo en tu teléfono.</Text>
       </View>
     </ScrollView>
   );

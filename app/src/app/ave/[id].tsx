@@ -3,6 +3,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Linking, Pressable, ScrollView, View } from 'react-native';
+import { Pestanas } from '../../componentes/Pestanas';
 import { Text } from '../../componentes/Texto';
 import { useEstado } from '../../almacen/Estado';
 import { useUbicacion } from '../../almacen/Ubicacion';
@@ -159,14 +160,7 @@ export default function FichaAve() {
           </Pressable>
 
           {/* Pestañas de la ficha */}
-          <View accessibilityRole="tablist" style={{ flexDirection: 'row', backgroundColor: color.tarjeta, borderRadius: 999, padding: 4, borderWidth: 1, borderColor: color.borde }}>
-            {([['conocer', 'Conocer'], ['donde', 'Dónde verla'], ['vive', 'Cómo vive']] as const).map(([k, n]) => (
-              <Pressable key={k} onPress={() => setPestana(k)} accessibilityRole="tab" accessibilityState={{ selected: pestana === k }}
-                style={{ flex: 1, minHeight: 48, borderRadius: 999, alignItems: 'center', justifyContent: 'center', backgroundColor: pestana === k ? color.osc : 'transparent' }}>
-                <Text style={{ fontSize: 15, fontWeight: '700', color: pestana === k ? '#FFFFFF' : color.texto }}>{n}</Text>
-              </Pressable>
-            ))}
-          </View>
+          <Pestanas opciones={[['conocer', 'Conocer'], ['donde', 'Dónde verla'], ['vive', 'Cómo vive']] as const} valor={pestana} onCambio={setPestana} />
 
           {pestana === 'conocer' && (
             <View style={{ gap: 14 }}>

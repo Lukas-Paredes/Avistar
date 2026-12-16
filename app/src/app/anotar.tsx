@@ -13,6 +13,7 @@ import { Canto } from '../componentes/Canto';
 import { useUbicacion } from '../almacen/Ubicacion';
 import { nombreSinTipo } from '../componentes/Cercania';
 import { FotoAve } from '../componentes/FotoAve';
+import { DiaCalendario } from '../componentes/Pestanas';
 import { Text } from '../componentes/Texto';
 import { avesDelMes, buscarEspecies, buscarLugares, especie, HAY_PRESENCIA, lugar, lugaresVisibles, MESES, mesActual, nivelEn } from '../datos';
 import { textoDistancia } from '../datos/geo';
@@ -207,19 +208,11 @@ export default function Anotar() {
               <Fila titulo="Cuándo" valor={textoFecha(fecha)} abierto={abierto === 'cuando'} onCambiar={() => setAbierto(abierto === 'cuando' ? null : 'cuando')} />
               {abierto === 'cuando' && (
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
-                  {dias.map((d, i) => {
-                    const activo = d.toDateString() === fecha.toDateString();
-                    return (
-                      <Pressable key={i} onPress={() => { setFecha(d); setAbierto(null); setConfirmar(false); }} accessibilityRole="button"
-                        accessibilityState={{ selected: activo }} accessibilityLabel={textoFecha(d)}
-                        style={{ minHeight: 48, paddingHorizontal: 14, justifyContent: 'center', borderRadius: 999, borderWidth: 1.5,
-                          borderColor: activo ? color.activo : color.borde, backgroundColor: activo ? color.activo : 'transparent' }}>
-                        <Text style={{ fontWeight: '700', color: activo ? color.activoTexto : color.texto }}>
-                          {i === 0 ? 'Hoy' : i === 1 ? 'Ayer' : `${DIAS[d.getDay()].slice(0, 3)} ${d.getDate()}`}
-                        </Text>
-                      </Pressable>
-                    );
-                  })}
+                  {dias.map((d, i) => (
+                    <DiaCalendario key={i} fecha={d} activo={d.toDateString() === fecha.toDateString()} etiqueta={textoFecha(d)}
+                      arriba={i === 0 ? 'hoy' : i === 1 ? 'ayer' : undefined}
+                      onPress={() => { setFecha(d); setAbierto(null); setConfirmar(false); }} />
+                  ))}
                 </ScrollView>
               )}
 

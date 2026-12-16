@@ -1,4 +1,4 @@
-// Explorador: buscar un ave o un lugar, colecciones en chips, regiones con foto y el resto de Chile.
+// Explorador: buscar un ave o un lugar, colecciones en baldosas con foto, regiones con foto y el resto de Chile.
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
@@ -10,7 +10,8 @@ import { BotonCercania } from '../componentes/Cercania';
 import { textoDistancia } from '../datos/geo';
 import { TarjetaAve } from '../componentes/Tarjetas';
 import { Text } from '../componentes/Texto';
-import { buscarEspecies, buscarLugares } from '../datos';
+import { buscarEspecies, buscarLugares, especie, especies, fuenteFoto } from '../datos';
+import type { Especie } from '../datos/tipos';
 import {
   COLECCIONES, especiesDeRegion, fichaLugar, lugarDePortada, lugaresDeRegion, nombreCorto, PILOTO, REGIONES, slug,
 } from '../datos/explorar';
@@ -22,12 +23,40 @@ const fotoDeLugar = (id?: string) => {
   return a?.startsWith('local:') ? FOTOS_LUGARES[a.slice(6)] : a ? { uri: a } : undefined;
 };
 
-export function Chip({ texto, activo, onPress }: { texto: string; activo?: boolean; onPress: () => void }) {
+/** Una foto distinta para cada colección: un ave habitual del sur, con foto y no sensible. */
+const portadasColecciones = (() => {
+  let hecho: Record<string, Especie | undefined> | undefined;
+  return () => {
+    if (hecho) return hecho;
+    const usadas = new Set<string>();
+    hecho = {};
+    for (const c of COLECCIONES) {
+      // Una foto no revela dónde está el ave, así que aquí también sirven las amenazadas (van al final).
+      const lista = [...c.ids()].map((id) => especie(id)).filter((e): e is Especie => !!e?.foto);
+      const peso = (e: Especie) => (e.zona_piloto === 'habitual' ? 0 : 1) + (e.sensible ? 2 : 0);
+      lista.sort((x, y) => peso(x) - peso(y));
+      const e = lista.find((x) => !usadas.has(x.id)) ?? lista[0];
+      if (e) usadas.add(e.id);
+      hecho[c.id] = e;
+    }
+    return hecho;
+  };
+})();
+
+/** Colección como baldosa con foto, en grilla de dos (como las portadas de una guía). */
+function Baldosa({ titulo, cuenta, ave, onPress }: { titulo: string; cuenta: number; ave?: Especie; onPress: () => void }) {
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: !!activo }}
-      style={{ minHeight: 48, justifyContent: 'center', paddingHorizontal: 16, borderRadius: 99,
-        backgroundColor: activo ? color.activo : color.tarjeta, borderWidth: activo ? 0 : 1, borderColor: color.riel }}>
-      <Text style={{ fontSize: 14, fontWeight: '600', color: activo ? color.activoTexto : color.texto }}>{texto}</Text>
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${titulo}, ${cuenta} aves`}
+      style={{ width: '48.5%', height: 64, flexDirection: 'row', alignItems: 'center', borderRadius: 14, overflow: 'hidden', backgroundColor: color.tarjeta,
+        borderWidth: 1, borderColor: color.borde }}>
+      <View style={{ width: 64, height: 64, backgroundColor: color.osc, alignItems: 'center', justifyContent: 'center' }}>
+        {ave ? <Image source={fuenteFoto(ave)} style={{ width: 64, height: 64 }} contentFit="cover" />
+          : <Ionicons name="albums" size={24} color={color.acentoClaro} />}
+      </View>
+      <View style={{ flex: 1, paddingHorizontal: 10 }}>
+        <Text style={{ fontSize: 13, lineHeight: 16, fontWeight: '800', color: color.texto }} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.85}>{titulo}</Text>
+        <Text style={{ fontSize: 12, color: color.textoSuave }}>{cuenta} aves</Text>
+      </View>
     </Pressable>
   );
 }
@@ -128,9 +157,11 @@ export default function Explorar() {
           </Pressable>
 
           <Titulo texto="Colecciones" />
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-            {COLECCIONES.map((c) => <Chip key={c.id} texto={c.titulo} onPress={() => router.push(`/coleccion/${c.id}`)} />)}
-            <Chip texto="Todas las aves" onPress={() => router.push('/coleccion/todas')} />
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 8 }}>
+            {COLECCIONES.map((c) => (
+              <Baldosa key={c.id} titulo={c.titulo} cuenta={c.ids().size} ave={portadasColecciones()[c.id]} onPress={() => router.push(`/coleccion/${c.id}`)} />
+            ))}
+            <Baldosa titulo="Todas las aves" cuenta={especies.length} ave={especie('scelorchilus-rubecula')} onPress={() => router.push('/coleccion/todas')} />
           </View>
 
           <Pressable onPress={() => setVerResto(!verResto)} accessibilityRole="button" accessibilityState={{ expanded: verResto }}

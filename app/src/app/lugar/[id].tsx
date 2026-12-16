@@ -3,9 +3,9 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { FlatList, Linking, Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
-import { Image } from 'expo-image';
 import { useMisFotos } from '../../almacen/MisFotos';
 import { Canto } from '../../componentes/Canto';
+import { FotoSinCorte } from '../../componentes/FotoSinCorte';
 import { Text } from '../../componentes/Texto';
 import { useEstado } from '../../almacen/Estado';
 import { useUbicacion } from '../../almacen/Ubicacion';
@@ -15,7 +15,7 @@ import { textoDistancia } from '../../datos/geo';
 import type { Lugar } from '../../datos/tipos';
 import { Creditos, LineaCredito } from '../../componentes/Creditos';
 import { FotoLugar, Progreso, TarjetaAve } from '../../componentes/Tarjetas';
-import { fuenteFoto, lugar, MESES, mesActual, SENSIBLE_MIN_HA } from '../../datos';
+import { fuenteFoto, lugar, MESES, mesActual, proporcionFoto, SENSIBLE_MIN_HA } from '../../datos';
 import { enlaceEntradas } from '../../datos/entradas';
 import { avesDelLugar, type AveEnLugar, fichaLugar, nombreCorto, regionesDe, aveDePortadaDeLugar } from '../../datos/explorar';
 import { comoLlegar, TIPO_LUGAR as TIPO } from '../../componentes/Cercania';
@@ -32,7 +32,7 @@ function TarjetaAveDeLado({ a, lugarId, ancho, mes, vista, miFoto }: { a: AveEnL
   return (
     <View style={{ width: ancho, borderRadius: 20, overflow: 'hidden', backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde }}>
       <Pressable onPress={() => router.push(`/ave/${e.id}`)} accessibilityRole="button" accessibilityLabel={`Ver ficha de ${e.nombre_comun}`}>
-        {foto && <Image source={foto} style={{ width: '100%', height: 230 }} contentFit="cover" />}
+        {foto && <FotoSinCorte source={foto} proporcion={miFoto ? undefined : proporcionFoto(e.id)} style={{ width: '100%', height: 230 }} />}
       </Pressable>
       <View style={{ padding: 12, gap: 8 }}>
         <View>
