@@ -1,0 +1,310 @@
+{
+ "_nota": "Fotos revisadas a ojo y descartadas (nido, ave muerta o en la mano, dibujo, cebo, o el ave casi no se ve). Clave: id de especie; valor: páginas descartadas.",
+ "aeronautes-andecolus": [
+  "https://www.inaturalist.org/photos/353288174"
+ ],
+ "anairetes-reguloides": [
+  "https://commons.wikimedia.org/wiki/File:Anairetes_reguloides_1847.jpg"
+ ],
+ "arenaria-interpres": [
+  "https://www.inaturalist.org/photos/606717255"
+ ],
+ "asio-flammeus": [
+  "https://www.inaturalist.org/photos/609010461"
+ ],
+ "attagis-malouinus": [
+  "https://www.inaturalist.org/photos/23278874"
+ ],
+ "bartramia-longicauda": [
+  "https://www.inaturalist.org/photos/605526670"
+ ],
+ "catamenia-analis": [
+  "https://www.inaturalist.org/photos/354353012"
+ ],
+ "chloephaga-melanoptera": [
+  "https://www.inaturalist.org/photos/609675558"
+ ],
+ "chroicocephalus-serranus": [
+  "https://www.inaturalist.org/photos/609674067"
+ ],
+ "coragyps-atratus": [
+  "https://www.inaturalist.org/photos/609425885"
+ ],
+ "dendrocygna-viduata": [
+  "https://www.inaturalist.org/photos/605769597"
+ ],
+ "egretta-thula": [
+  "https://www.inaturalist.org/photos/609470308"
+ ],
+ "elaenia-albiceps": [
+  "https://www.inaturalist.org/photos/605083909"
+ ],
+ "elanus-leucurus": [
+  "https://www.inaturalist.org/photos/611111087"
+ ],
+ "eudyptula-minor": [
+  "https://www.inaturalist.org/photos/605302889"
+ ],
+ "eugralla-paradoxa": [
+  "https://www.inaturalist.org/photos/366773279",
+  "https://www.inaturalist.org/photos/366773283",
+  "https://www.inaturalist.org/photos/366773281"
+ ],
+ "fregata-magnificens": [
+  "https://commons.wikimedia.org/wiki/File:Fregata_magnificens_-Galapagos%2C_Ecuador_-male-8_%281%29.jpg"
+ ],
+ "fregetta-tropica": [
+  "https://www.inaturalist.org/photos/605478416"
+ ],
+ "fulica-gigantea": [
+  "https://www.inaturalist.org/photos/569674687"
+ ],
+ "fulmarus-glacialoides": [
+  "https://www.inaturalist.org/photos/653203493"
+ ],
+ "geospizopsis-unicolor": [
+  "https://www.inaturalist.org/photos/699847477"
+ ],
+ "halobaena-caerulea": [
+  "https://commons.wikimedia.org/wiki/File:Halobaena_caerulea.jpg"
+ ],
+ "leucocarbo-atriceps": [
+  "https://www.inaturalist.org/photos/608439773"
+ ],
+ "macronectes-halli": [
+  "https://www.inaturalist.org/photos/609663222"
+ ],
+ "mimus-thenca": [
+  "https://www.inaturalist.org/photos/605657911"
+ ],
+ "nothoprocta-perdicaria": [
+  "https://www.inaturalist.org/photos/620763565"
+ ],
+ "oceanodroma-markhami": [
+  "https://www.inaturalist.org/photos/490656099"
+ ],
+ "oreotrochilus-estella": [
+  "https://www.inaturalist.org/photos/629421795"
+ ],
+ "oxyura-vittata": [
+  "https://www.inaturalist.org/photos/609470198"
+ ],
+ "pachyptila-belcheri": [
+  "https://commons.wikimedia.org/wiki/File:Slender-billed_Prion_Close.jpg"
+ ],
+ "pelagodroma-marina": [
+  "https://www.inaturalist.org/photos/614961883"
+ ],
+ "phaethon-lepturus": [
+  "https://www.inaturalist.org/photos/610103497",
+  "https://commons.wikimedia.org/wiki/File:Phaethon_lepturus%2C_Seychelles.jpg",
+  "https://www.inaturalist.org/photos/610103509"
+ ],
+ "phoebastria-irrorata": [
+  "https://www.inaturalist.org/photos/608683081",
+  "https://commons.wikimedia.org/wiki/File:Waved_albatross_courtship.jpg",
+  "https://www.inaturalist.org/photos/608683102"
+ ],
+ "pluvianellus-socialis": [
+  "https://www.inaturalist.org/photos/385099401"
+ ],
+ "podiceps-occipitalis": [
+  "https://www.inaturalist.org/photos/626038859"
+ ],
+ "pterodroma-lessonii": [
+  "https://www.inaturalist.org/photos/605769487"
+ ],
+ "pterodroma-nigripennis": [
+  "https://www.inaturalist.org/photos/623836709"
+ ],
+ "pterodroma-ultima": [
+  "https://commons.wikimedia.org/wiki/File:Murphy%27s_petrel%2C_Ducie_island5.jpg"
+ ],
+ "puffinus-creatopus": [
+  "https://www.inaturalist.org/photos/481552735"
+ ],
+ "pygoscelis-adeliae": [
+  "https://www.inaturalist.org/photos/605665462"
+ ],
+ "recurvirostra-andina": [
+  "https://www.inaturalist.org/photos/609676358"
+ ],
+ "rhea-pennata": [
+  "https://www.inaturalist.org/photos/609673789"
+ ],
+ "rollandia-rolland": [
+  "https://www.inaturalist.org/photos/609428842"
+ ],
+ "sicalis-lutea": [
+  "https://www.inaturalist.org/photos/354623448"
+ ],
+ "sicalis-raimondii": [
+  "https://www.inaturalist.org/photos/248662825"
+ ],
+ "stercorarius-longicaudus": [
+  "https://www.inaturalist.org/photos/668183670"
+ ],
+ "sterna-hirundinacea": [
+  "https://www.inaturalist.org/photos/608435352"
+ ],
+ "sula-nebouxii": [
+  "https://commons.wikimedia.org/wiki/File:Alcatraz_Patiazul.jpg"
+ ],
+ "sula-variegata": [
+  "https://www.inaturalist.org/photos/605487350",
+  "https://commons.wikimedia.org/wiki/File:Peruvian_Booby.JPG",
+  "https://www.inaturalist.org/photos/609471830"
+ ],
+ "sylviorthorhynchus-desmursii": [
+  "https://www.inaturalist.org/photos/476355482",
+  "https://www.inaturalist.org/photos/476355511",
+  "https://www.inaturalist.org/photos/476355534"
+ ],
+ "systellura-longirostris": [
+  "https://www.inaturalist.org/photos/614326334",
+  "https://commons.wikimedia.org/wiki/File:Systellura_longirostris_%28Guardacaminos_andino%29_-_Flickr_-_Alejandro_Bayer.jpg",
+  "https://www.inaturalist.org/photos/618075356"
+ ],
+ "thaumastura-cora": [
+  "https://www.inaturalist.org/photos/471857068"
+ ],
+ "troglodytes-musculus": [
+  "https://www.inaturalist.org/photos/609672700"
+ ],
+ "turdus-chiguanco": [
+  "https://www.inaturalist.org/photos/629381969"
+ ],
+ "tyto-furcata": [
+  "https://www.inaturalist.org/photos/606340988",
+  "https://www.inaturalist.org/photos/607423163",
+  "https://www.inaturalist.org/photos/607423180"
+ ],
+ "vanellus-chilensis": [
+  "https://www.inaturalist.org/photos/609462735"
+ ],
+ "vanellus-resplendens": [
+  "https://www.inaturalist.org/photos/354871256"
+ ],
+ "vultur-gryphus": [
+  "https://www.inaturalist.org/photos/609672462",
+  "https://www.inaturalist.org/photos/609672398"
+ ],
+ "xema-sabini": [
+  "https://www.inaturalist.org/photos/651055831",
+  "https://commons.wikimedia.org/wiki/File:Sabine%27s_gull_%2853706724037%29.jpg",
+  "https://www.inaturalist.org/photos/651055835"
+ ],
+ "zonotrichia-capensis": [
+  "https://www.inaturalist.org/photos/609673595"
+ ],
+ "asthenes-humicola": [
+  "https://www.inaturalist.org/photos/691147417",
+  "https://www.inaturalist.org/photos/494417395"
+ ],
+ "calidris-fuscicollis": [
+  "https://commons.wikimedia.org/wiki/File:White-rumped_Sandpiper.jpg"
+ ],
+ "charadrius-vociferus": [
+  "https://commons.wikimedia.org/wiki/File:Juvenile_killdeer.jpg"
+ ],
+ "circus-cinereus": [
+  "https://commons.wikimedia.org/wiki/File:Cinereous_Harrier_%28Circus_cinereus%29_%2815771717750%29.jpg"
+ ],
+ "dendrocygna-bicolor": [
+  "https://commons.wikimedia.org/wiki/File:Marrecas-caneleiras_-_Dendrocygna_bicolor.jpg"
+ ],
+ "eremobius-phoenicurus": [
+  "https://www.inaturalist.org/photos/365630922",
+  "https://www.inaturalist.org/photos/365630924"
+ ],
+ "eudromia-elegans": [
+  "https://www.inaturalist.org/photos/365427074",
+  "https://www.inaturalist.org/photos/365427079"
+ ],
+ "eudyptes-chrysolophus": [
+  "https://commons.wikimedia.org/wiki/File:Macaroni_Penguins_%28js%29.jpg",
+  "https://www.inaturalist.org/photos/537053999"
+ ],
+ "eulidia-yarrellii": [
+  "https://commons.wikimedia.org/wiki/File:Eulidia_yarrellii.jpg"
+ ],
+ "falco-peregrinus": [
+  "https://commons.wikimedia.org/wiki/File:Faucon_pelerin_7_mai.jpg"
+ ],
+ "falco-sparverius": [
+  "https://commons.wikimedia.org/wiki/File:American_Kestrel_%28Falco_sparverius%29_%2814547482002%29.jpg"
+ ],
+ "haplochelidon-andecola": [
+  "https://commons.wikimedia.org/wiki/File:Orochelidon_andecola_64826749.jpg"
+ ],
+ "macronectes-giganteus": [
+  "https://www.inaturalist.org/photos/613449862",
+  "https://www.inaturalist.org/photos/699559010"
+ ],
+ "mareca-sibilatrix": [
+  "https://www.inaturalist.org/photos/609468442",
+  "https://www.inaturalist.org/photos/609468540"
+ ],
+ "melanodera-xanthogramma": [
+  "https://commons.wikimedia.org/wiki/File:Yellow-bridled_finch_male.jpg"
+ ],
+ "metriopelia-melanoptera": [
+  "https://commons.wikimedia.org/wiki/File:Black-winged_Ground-dove.jpg"
+ ],
+ "muscisaxicola-flavinucha": [
+  "https://www.inaturalist.org/photos/630918988",
+  "https://www.inaturalist.org/photos/630918995"
+ ],
+ "nesofregetta-fuliginosa": [
+  "https://www.inaturalist.org/photos/395655266"
+ ],
+ "pelecanoides-magellani": [
+  "https://www.inaturalist.org/photos/751133339"
+ ],
+ "pteroptochos-tarnii": [
+  "https://commons.wikimedia.org/wiki/File:Black-throated_Huet-huet.jpg"
+ ],
+ "puffinus-nativitatis": [
+  "https://commons.wikimedia.org/wiki/File:Puffinus_nav_flying.JPG"
+ ],
+ "puffinus-puffinus": [
+  "https://commons.wikimedia.org/wiki/File:Manx_Shearwater.JPG"
+ ],
+ "pygoscelis-papua": [
+  "https://commons.wikimedia.org/wiki/File:00_2114_Antarktis_-_Cuverville_Island.jpg"
+ ],
+ "riparia-riparia": [
+  "https://commons.wikimedia.org/wiki/File:Riparia_riparia.jpg",
+  "https://www.inaturalist.org/photos/569856241"
+ ],
+ "spheniscus-humboldti": [
+  "https://www.inaturalist.org/photos/605487297"
+ ],
+ "sternula-antillarum": [
+  "https://commons.wikimedia.org/wiki/File:Sternula_antillarum_-Atlantic_coast%2C_New_Jersey%2C_USA-8_%281%29.jpg"
+ ],
+ "sula-granti": [
+  "https://commons.wikimedia.org/wiki/File:SulaGranti.JPG"
+ ],
+ "sula-sula": [
+  "https://commons.wikimedia.org/wiki/File:Sula_sula_by_Gregg_Yan_01.jpg",
+  "https://www.inaturalist.org/photos/604669303"
+ ],
+ "tinamotis-pentlandii": [
+  "https://www.inaturalist.org/photos/702786605"
+ ],
+ "_sin_foto": [
+  "eudromia-elegans",
+  "eudyptes-chrysolophus",
+  "macronectes-giganteus",
+  "mareca-sibilatrix",
+  "phaethon-lepturus",
+  "phoebastria-irrorata",
+  "sula-sula",
+  "sula-variegata",
+  "sylviorthorhynchus-desmursii",
+  "systellura-longirostris",
+  "tyto-furcata",
+  "xema-sabini"
+ ]
+}
