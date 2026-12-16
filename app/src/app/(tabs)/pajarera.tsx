@@ -9,22 +9,45 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { nombreSinTipo } from '../../componentes/Cercania';
 import { Text } from '../../componentes/Texto';
-import { especie, fuenteFoto, lugar } from '../../datos';
+import { especie, fuenteFoto, lugar, mesActual } from '../../datos';
+import { avesDelLugar, esDestacado, lugaresDelSur } from '../../datos/explorar';
+import { semana } from '../../datos/temporada';
+import { elegirFotoSuelta } from '../../almacen/MisFotos';
 import type { Especie } from '../../datos/tipos';
 import { color } from '../../tema';
 
 type Post = { id: string; ave: string; lugar: string; persona: string; aleteos: number; cuando: string };
 
-// Personas de ejemplo (nombres inventados) y aves reales de la app.
-const FEED: Post[] = [
+// Personas de ejemplo (nombres inventados) y aves reales de la app. El muro se arma con aves que de verdad
+// son muy probables este mes en parques destacados del sur, y cambia cada semana (8 de un pozo grande).
+const PERSONAS = ['Camila', 'Tomás', 'Javiera', 'Diego', 'Antonia', 'Martín', 'Sofía', 'Benjamín', 'Isidora', 'Vicente', 'Florencia', 'Matías'];
+const CUANDO = ['ayer', 'ayer', 'hace 2 días', 'hace 2 días', 'hace 3 días', 'hace 4 días', 'hace 5 días', 'hace 6 días'];
+function armarMuro(): Post[] {
+  const mes = mesActual();
+  const sem = semana();
+  const pozo: { ave: string; lugar: string }[] = [];
+  for (const l of lugaresDelSur().filter((x) => x.properties.tipo === 'parque' || esDestacado(x))) {
+    for (const a of avesDelLugar(l.properties.id, mes)) {
+      if (a.nivelMes === 'muy_probable' && a.especie.foto && !a.especie.sensible) pozo.push({ ave: a.especie.id, lugar: l.properties.id });
+    }
+  }
+  const usadas = new Set<string>();
+  const muro: Post[] = [];
+  for (let k = 0; muro.length < 8 && k < pozo.length; k++) {
+    const x = pozo[(sem * 37 + k * 101) % pozo.length];
+    if (usadas.has(x.ave)) continue;
+    usadas.add(x.ave);
+    const n = muro.length;
+    muro.push({ id: `s${sem}-${x.ave}`, ave: x.ave, lugar: x.lugar, persona: `${PERSONAS[(sem + n * 5) % PERSONAS.length]} (ejemplo)`,
+      aleteos: 12 + ((sem * 13 + n * 29) % 80), cuando: CUANDO[n] });
+  }
+  return muro.length ? muro : FEED_FIJO;
+}
+const FEED_FIJO: Post[] = [
   { id: 'p1', ave: 'scelorchilus-rubecula', lugar: 'parque-nacional-puyehue', persona: 'Camila (ejemplo)', aleteos: 34, cuando: 'ayer' },
   { id: 'p2', ave: 'campephilus-magellanicus', lugar: 'parque-nacional-conguillio', persona: 'Tomás (ejemplo)', aleteos: 81, cuando: 'ayer' },
-  { id: 'p3', ave: 'tachuris-rubrigastra', lugar: 'parque-nacional-chiloe', persona: 'Javiera (ejemplo)', aleteos: 57, cuando: 'ayer' },
-  { id: 'p4', ave: 'sephanoides-sephaniodes', lugar: 'parque-nacional-vicente-perez-rosales', persona: 'Diego (ejemplo)', aleteos: 22, cuando: 'hace 2 días' },
-  { id: 'p5', ave: 'cygnus-melancoryphus', lugar: 'parque-nacional-chiloe', persona: 'Antonia (ejemplo)', aleteos: 46, cuando: 'hace 2 días' },
-  { id: 'p6', ave: 'aphrastura-spinicauda', lugar: 'parque-nacional-alerce-andino', persona: 'Martín (ejemplo)', aleteos: 19, cuando: 'hace 3 días' },
-  { id: 'p7', ave: 'megaceryle-torquata', lugar: 'parque-nacional-puyehue', persona: 'Sofía (ejemplo)', aleteos: 63, cuando: 'hace 3 días' },
 ];
+const FEED = armarMuro();
 // Historias de amigos (de ejemplo): el ave que cada uno vio hace poco. Al tocar se abre la historia del ave.
 const HISTORIAS = [
   { persona: 'Camila', ave: 'tachuris-rubrigastra' }, { persona: 'Tomás', ave: 'campephilus-magellanicus' },
@@ -222,13 +245,16 @@ function Perfil() {
           <Text style={{ fontSize: 14, color: color.textoSuave }}>0 fotos subidas · 0 aleteos recibidos</Text>
         </View>
       </View>
-      <Pressable onPress={() => router.push('/anotar')} accessibilityRole="button"
+      <Pressable onPress={async () => {
+          const uri = await elegirFotoSuelta();
+          if (uri) router.push(`/anotar?foto=${encodeURIComponent(uri)}`);
+        }} accessibilityRole="button" accessibilityLabel="Subir foto: elige una foto de tu galería"
         style={{ minHeight: 56, borderRadius: 999, backgroundColor: color.acento, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8 }}>
         <Ionicons name="add" size={22} color={color.acentoTexto} />
         <Text style={{ fontSize: 17, fontWeight: '800', color: color.acentoTexto }}>Subir foto</Text>
       </Pressable>
       <Text style={{ fontSize: 14, lineHeight: 20, color: color.textoSuave }}>
-        En la muestra, "Subir foto" te lleva a marcar un avistamiento, donde puedes agregar tu foto. Tu foto queda solo en tu teléfono hasta que exista la Pajarera de verdad, y siempre decides tú qué compartes.
+        En la muestra, "Subir foto" te pide una foto de tu galería y después qué ave es. Queda en tu lámina y solo en tu teléfono hasta que exista la Pajarera de verdad, y siempre decides tú qué compartes.
       </Text>
     </View>
   );

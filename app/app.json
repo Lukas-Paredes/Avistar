@@ -41,6 +41,12 @@
           "cameraPermission": "Avistar usa la cámara solo si sacas una foto para tu lámina. Queda en tu teléfono.",
           "microphonePermission": false
         }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#1E2B57"
+        }
       ]
     ],
     "scheme": "avistar",

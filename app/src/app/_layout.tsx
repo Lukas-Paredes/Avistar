@@ -4,17 +4,32 @@ import {
   Figtree_400Regular, Figtree_400Regular_Italic, Figtree_500Medium, Figtree_600SemiBold, Figtree_700Bold,
 } from '@expo-google-fonts/figtree';
 import { useFonts } from 'expo-font';
+import { router } from 'expo-router';
 import { Stack } from 'expo-router/stack';
+import * as Notifications from 'expo-notifications';
+import { useEffect } from 'react';
+import { Platform } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { ProveedorAjustes, useAjustes } from '../almacen/Ajustes';
 import { ProveedorEstado } from '../almacen/Estado';
 import { ProveedorUbicacion } from '../almacen/Ubicacion';
 import { color, fuente } from '../tema';
 
+/** Al tocar un aviso, abre la pantalla que nombra (un ave o un lugar). */
+function AbrirAviso() {
+  const r = Notifications.useLastNotificationResponse();
+  useEffect(() => {
+    const url = r?.notification.request.content.data?.url;
+    if (typeof url === 'string' && url.startsWith('/')) router.push(url as never);
+  }, [r]);
+  return null;
+}
+
 function Navegacion({ clave }: { clave: string }) {
   const { noche } = useAjustes();
   return (
     <>
+      {Platform.OS !== 'web' && <AbrirAviso />}
       <StatusBar style={noche ? 'light' : 'dark'} />
       <Stack
         key={clave}
@@ -43,6 +58,8 @@ function Navegacion({ clave }: { clave: string }) {
         <Stack.Screen name="logros" options={{ title: 'Tu plumaje' }} />
         <Stack.Screen name="logro/[id]" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'fade' }} />
         <Stack.Screen name="aves/[id]" options={{ headerShown: false }} />
+        <Stack.Screen name="oido" options={{ title: 'Entrena el oído' }} />
+        <Stack.Screen name="terreno/[id]" options={{ title: 'Modo terreno' }} />
         <Stack.Screen name="bienvenida" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'fade' }} />
         <Stack.Screen name="historia/[id]" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'fade' }} />
       </Stack>

@@ -3,8 +3,10 @@
 // Nada se comparte solo: la persona elige con quién, desde el menú de su teléfono.
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import * as Sharing from 'expo-sharing';
-import { useRef, useState } from 'react';
-import { Platform, Pressable, Share, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { Animated, Platform, Pressable, Share, View } from 'react-native';
+import { useMenosMovimiento } from '../../almacen/MenosMovimiento';
+import { Confeti } from '../../componentes/Confeti';
 import { useMisFotos } from '../../almacen/MisFotos';
 import { Text } from '../../componentes/Texto';
 import { captureRef } from 'react-native-view-shot';
@@ -14,12 +16,17 @@ import { especie, fuenteFoto, lugar } from '../../datos';
 import { Image } from 'expo-image';
 import { FranjaPlumaje, Pluma } from '../../componentes/Marca';
 import { color } from '../../tema';
+import { pasito } from '../../almacen/Preferencias';
 
 export default function Compartir() {
   const { id, nueva } = useLocalSearchParams<{ id: string; nueva?: string }>();
   const { avistamientos } = useEstado();
   const misFotos = useMisFotos();
   const marco = useRef<any>(null);
+  const menos = useMenosMovimiento();
+  // La lámina "se pega": llega un poco más grande y girada, y se asienta.
+  const pegar = useRef(new Animated.Value(nueva && !menos ? 0 : 1)).current;
+  useEffect(() => { if (nueva && !menos) Animated.spring(pegar, { toValue: 1, friction: 5, tension: 60, useNativeDriver: true }).start(); }, [nueva, menos, pegar]);
   const [mensaje, setMensaje] = useState<string | null>(null);
   const a = avistamientos.find((x) => x.id === id);
   const e = a ? especie(a.especie) : undefined;
@@ -39,8 +46,10 @@ export default function Compartir() {
       if (Platform.OS !== 'web' && (await Sharing.isAvailableAsync())) {
         const uri = await captureRef(marco, { format: 'png', quality: 1 });
         await Sharing.shareAsync(uri, { mimeType: 'image/png', dialogTitle: texto });
+        pasito('postal');
       } else {
         await Share.share({ message: texto });
+        pasito('postal');
       }
     } catch {
       setMensaje('No se pudo compartir. Intenta de nuevo.');
@@ -49,6 +58,7 @@ export default function Compartir() {
 
   return (
     <View style={[s.pantalla, s.contenido]}>
+      {nueva && !menos && <Confeti />}
       <Stack.Screen options={{ title: nueva ? '¡Pah!' : 'Compartir' }} />
       {nueva && (
         <View accessible accessibilityLiveRegion="polite" style={{ gap: 2 }}>
@@ -56,6 +66,8 @@ export default function Compartir() {
           <Text style={{ fontSize: 16, color: color.textoSuave }}>{e.nombre_comun} es tu ave n° {numero}.</Text>
         </View>
       )}
+      <Animated.View style={{ transform: [{ scale: pegar.interpolate({ inputRange: [0, 1], outputRange: [1.12, 1] }) },
+        { rotate: pegar.interpolate({ inputRange: [0, 1], outputRange: ['-4deg', '0deg'] }) }], opacity: pegar.interpolate({ inputRange: [0, 0.3, 1], outputRange: [0, 1, 1] }) }}>
       <View ref={marco} collapsable={false} accessible accessibilityLabel={texto}
         style={{ width: '100%', maxWidth: 420, alignSelf: 'center', aspectRatio: 4 / 5, borderRadius: 18, overflow: 'hidden', backgroundColor: color.osc }}>
         {foto ? <Image source={foto} style={{ position: 'absolute', width: '100%', height: '100%' }} contentFit="cover" />
@@ -75,6 +87,7 @@ export default function Compartir() {
           </View>
         </View>
       </View>
+      </Animated.View>
       <Boton texto="Compartir" onPress={compartir} etiqueta="Compartir esta imagen" />
       <Pressable onPress={() => router.navigate('/album')} accessibilityRole="button"
         style={{ minHeight: 52, borderRadius: 999, borderWidth: 1.5, borderColor: color.borde, alignItems: 'center', justifyContent: 'center' }}>

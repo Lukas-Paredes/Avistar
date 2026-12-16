@@ -7,6 +7,7 @@ import { Pressable, View } from 'react-native';
 import { Text } from './Texto';
 import type { Credito } from '../datos/tipos';
 import { color } from '../tema';
+import { pasito } from '../almacen/Preferencias';
 
 /** `sobreFoto`: versión clara para ir encima de una foto (aves del parque, historias). */
 export function Canto({ sonido, nombre, sobreFoto }: { sonido: Credito; nombre: string; sobreFoto?: boolean }) {
@@ -19,6 +20,7 @@ export function Canto({ sonido, nombre, sobreFoto }: { sonido: Credito; nombre: 
   return (
     <Pressable
       onPress={() => {
+        pasito('canto');
         if (sonando) return player.pause();
         if (!cargado.current) { player.replace({ uri: sonido.archivo }); cargado.current = true; }
         if (estado.didJustFinish || (estado.duration && estado.currentTime >= estado.duration)) player.seekTo(0);

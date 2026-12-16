@@ -1,7 +1,7 @@
 // Ficha de un parque: foto, descripción corta, entradas y su álbum de aves.
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { FlatList, Linking, Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
 import { Image } from 'expo-image';
 import { useMisFotos } from '../../almacen/MisFotos';
@@ -20,6 +20,7 @@ import { enlaceEntradas } from '../../datos/entradas';
 import { avesDelLugar, type AveEnLugar, fichaLugar, nombreCorto, regionesDe, aveDePortadaDeLugar } from '../../datos/explorar';
 import { comoLlegar, TIPO_LUGAR as TIPO } from '../../componentes/Cercania';
 import { color } from '../../tema';
+import { pasito } from '../../almacen/Preferencias';
 
 const NIVEL: Record<string, string> = { muy_probable: 'Muy probable', a_veces: 'A veces', rara: 'Rara' };
 
@@ -61,6 +62,7 @@ export default function Parque() {
   const misFotos = useMisFotos();
   const ancho = useWindowDimensions().width;
   const l = lugar(id);
+  useEffect(() => { pasito('parque'); }, []);
   if (!l) return <Text>No encontramos este lugar.</Text>;
   const p = l.properties;
   const mes = mesActual();
@@ -130,6 +132,11 @@ export default function Parque() {
           </Pressable>
         )}
       </View>
+      <Pressable onPress={() => router.push(`/terreno/${p.id}`)} accessibilityRole="button" accessibilityLabel="Modo terreno: las 10 aves más probables, marcar con un toque"
+        style={{ flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center', minHeight: 52, borderRadius: 999, backgroundColor: color.osc }}>
+        <Ionicons name="binoculars-outline" size={20} color="#FFFFFF" />
+        <Text style={{ color: '#FFFFFF', fontWeight: '800', fontSize: 16 }}>Estoy aquí: modo terreno</Text>
+      </Pressable>
       <View style={{ flexDirection: 'row', gap: 10 }}>
         <Pressable onPress={() => Linking.openURL(comoLlegar(l))} accessibilityRole="link" accessibilityLabel="Cómo llegar. Se abre Google Maps"
           style={{ flex: 1, flexDirection: 'row', gap: 6, alignItems: 'center', justifyContent: 'center', minHeight: 48,

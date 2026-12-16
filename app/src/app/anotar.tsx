@@ -3,11 +3,12 @@
 // La ubicación solo se usa en memoria para sugerir y ordenar lugares.
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, TextInput, View } from 'react-native';
+import * as Haptics from 'expo-haptics';
 import { Image } from 'expo-image';
 import { useEstado } from '../almacen/Estado';
-import { ponerMiFoto, quitarMiFoto, useMisFotos } from '../almacen/MisFotos';
+import { ponerMiFoto, ponerMiFotoDesdeUri, quitarMiFoto, useMisFotos } from '../almacen/MisFotos';
 import { Canto } from '../componentes/Canto';
 import { useUbicacion } from '../almacen/Ubicacion';
 import { nombreSinTipo } from '../componentes/Cercania';
@@ -17,6 +18,7 @@ import { avesDelMes, buscarEspecies, buscarLugares, especie, HAY_PRESENCIA, luga
 import { textoDistancia } from '../datos/geo';
 import { logrosNuevos } from '../datos/logros';
 import { color, letra } from '../tema';
+import { pasito } from '../almacen/Preferencias';
 
 const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 function textoFecha(d: Date) {
@@ -55,28 +57,25 @@ function BotonChico({ icono, texto, onPress }: { icono: keyof typeof Ionicons.gl
 }
 
 export default function Anotar() {
-  const params = useLocalSearchParams<{ especie?: string; lugar?: string }>();
+  const params = useLocalSearchParams<{ especie?: string; lugar?: string; foto?: string }>();
   const { anotar, avistamientos } = useEstado();
   const misFotos = useMisFotos();
   const { distancias } = useUbicacion();
   const mes = mesActual();
 
-  // Lugar sugerido: el que viene de la pantalla anterior; si no, el más cercano SOLO si estás dentro o a menos de 1 km.
-  // Si el más cercano queda lejos, no se elige solo: se pide (un chucao no debe quedar en un humedal a 4 km).
-  const sugerido = useMemo(() => {
-    if (params.lugar) return params.lugar;
+  // El lugar NUNCA se pone solo: viene de la pantalla del parque donde estabas, o lo eliges tú.
+  // Si diste tu ubicación, se SUGIERE el más cercano y tú lo confirmas con un toque.
+  const cercano = useMemo(() => {
     if (!distancias) return null;
     let mejor: string | null = null; let km = Infinity;
     for (const l of lugaresVisibles) { const d = distancias.get(l.properties.id) ?? Infinity; if (d < km) { km = d; mejor = l.properties.id; } }
-    return km < 1 ? mejor : null;
-  }, [params.lugar, distancias]);
+    return mejor ? { id: mejor, km } : null;
+  }, [distancias]);
 
   const [especieId, setEspecieId] = useState(params.especie ?? '');
-  const [lugarId, setLugarId] = useState<string | null>(sugerido);
+  const [lugarId, setLugarId] = useState<string | null>(params.lugar ?? null);
   const [lugarTexto, setLugarTexto] = useState('');
   const [lugarTocado, setLugarTocado] = useState(false);
-  // La ubicación puede llegar un poco después: si aún no eliges, se usa el lugar sugerido.
-  useEffect(() => { if (!lugarTocado && sugerido && !lugarId) setLugarId(sugerido); }, [sugerido, lugarTocado, lugarId]);
   const [fecha, setFecha] = useState(new Date());
   const [abierto, setAbierto] = useState<'cuando' | 'donde' | null>(null);
   const [qAve, setQAve] = useState('');
@@ -110,12 +109,29 @@ export default function Anotar() {
     if (esRara && !confirmar) return setConfirmar(true);
     const f = new Date(fecha); const ahora = new Date(); f.setHours(ahora.getHours(), ahora.getMinutes());
     const nuevo = { especie: elegida.id, lugar: lugarId, lugarTexto: lugarId ? undefined : lugarTexto.trim() || undefined, fecha: f.toISOString() };
+    // Si venía con una foto elegida en "Subir foto", queda como tu foto de esta ave.
+    if (params.foto && !misFotos[elegida.id]) ponerMiFotoDesdeUri(elegida.id, params.foto);
     const id = await anotar(nuevo);
+    pasito('marcar');
+    if (Platform.OS !== 'web') Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
     // Si con esta ave ganas un logro, primero la celebración; si no, compartir.
     const ganados = logrosNuevos(avistamientos, [{ ...nuevo, id }, ...avistamientos]);
     const primera = !avistamientos.some((a) => a.especie === elegida.id);
     router.replace(ganados.length ? `/logro/${ganados[0].id}?av=${id}` : `/compartir/${id}${primera ? '?nueva=1' : ''}`);
   }
+
+  const sugerencia = !lugarId && !lugarTexto.trim() && cercano ? (
+    <Pressable onPress={() => { setLugarTocado(true); setLugarId(cercano.id); setAbierto(null); setConfirmar(false); }} accessibilityRole="button"
+      accessibilityLabel={`Sí, fue en ${lugar(cercano.id)?.properties.nombre}`}
+      style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 56, padding: 12, borderRadius: 14, backgroundColor: color.aviso }}>
+      <Ionicons name="location-outline" size={20} color={color.texto} />
+      <View style={{ flex: 1 }}>
+        <Text style={{ fontSize: 15, color: color.texto }}>¿Fue en {nombreSinTipo(lugar(cercano.id)?.properties.nombre ?? '')}?</Text>
+        <Text style={{ fontSize: 13, color: color.textoSuave }}>Es el más cercano ({textoDistancia(cercano.km)})</Text>
+      </View>
+      <Text style={{ fontSize: 15, fontWeight: '800', color: color.bosque }}>Sí, aquí</Text>
+    </Pressable>
+  ) : null;
 
   const selectorLugar = (
     <View style={{ gap: 4 }}>
@@ -150,7 +166,14 @@ export default function Anotar() {
           {!elegida ? (
             <>
               <Text style={{ fontSize: 24, fontWeight: '800', color: color.texto }} accessibilityRole="header">¿Qué ave viste?</Text>
+              {params.foto && (
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                  <Image source={{ uri: params.foto }} style={{ width: 72, height: 72, borderRadius: 12 }} accessibilityLabel="Tu foto" />
+                  <Text style={{ flex: 1, fontSize: 15, color: color.textoSuave }}>Elige qué ave es tu foto.</Text>
+                </View>
+              )}
               <Fila titulo="Dónde" valor={nombreLugar} abierto={abierto === 'donde'} onCambiar={() => setAbierto(abierto === 'donde' ? null : 'donde')} />
+              {sugerencia}
               {abierto === 'donde' && selectorLugar}
               <TextInput value={qAve} onChangeText={setQAve} placeholder="Busca por nombre" placeholderTextColor={color.textoSuave}
                 accessibilityLabel="Buscar ave por nombre" style={entrada} autoFocus={!lugarId} />
@@ -201,6 +224,7 @@ export default function Anotar() {
               )}
 
               <Fila titulo="Dónde" valor={nombreLugar} abierto={abierto === 'donde'} onCambiar={() => setAbierto(abierto === 'donde' ? null : 'donde')} />
+              {sugerencia}
               {abierto === 'donde' && !lugarId && !lugarTexto.trim() && (
                 <Text style={{ fontSize: 15, color: color.textoSuave }}>Elige el parque o humedal donde la viste. Están ordenados del más cercano al más lejano.</Text>
               )}
@@ -210,7 +234,12 @@ export default function Anotar() {
 
               <View style={{ paddingVertical: 10, borderTopWidth: 1, borderColor: color.borde, gap: 8 }}>
                 <Text style={{ fontSize: 13, fontWeight: '700', color: color.textoSuave }}>Tu foto (opcional)</Text>
-                {misFotos[elegida.id] ? (
+                {params.foto && !misFotos[elegida.id] ? (
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                    <Image source={{ uri: params.foto }} style={{ width: 64, height: 64, borderRadius: 12 }} />
+                    <Text style={{ flex: 1, fontSize: 15, color: color.texto }}>Esta foto quedará en tu lámina y en la postal.</Text>
+                  </View>
+                ) : misFotos[elegida.id] ? (
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
                     <Image source={{ uri: misFotos[elegida.id] }} style={{ width: 64, height: 64, borderRadius: 12 }} />
                     <Text style={{ flex: 1, fontSize: 15, color: color.texto }}>Queda en tu lámina y en la postal.</Text>

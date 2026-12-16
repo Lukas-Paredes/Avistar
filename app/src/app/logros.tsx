@@ -3,7 +3,7 @@ import { Stack } from 'expo-router';
 import { ScrollView, View } from 'react-native';
 import { useEstado } from '../almacen/Estado';
 import { FotoAve } from '../componentes/FotoAve';
-import { Pluma } from '../componentes/Marca';
+import { BarraQueCrece, Pluma } from '../componentes/Marca';
 import { Text } from '../componentes/Texto';
 import { aveDeLogro, LOGROS, logrado, nombreLugarLogro } from '../datos/logros';
 import { color, temaActual } from '../tema';
@@ -35,7 +35,7 @@ export default function Logros() {
                 <Text style={{ fontSize: 13, fontWeight: '700', color: color.textoSuave }}>{p}/{l.meta}</Text>
               </View>
               <View style={{ height: 6, borderRadius: 3, backgroundColor: color.borde, overflow: 'hidden' }}>
-                <View style={{ width: `${(p / l.meta) * 100}%`, height: '100%', backgroundColor: hechos[i] ? temaActual.plumaje[i] : color.bosque }} />
+                <BarraQueCrece pct={(p / l.meta) * 100} color={hechos[i] ? temaActual.plumaje[i] : color.bosque} retraso={i * 80} alto={100} />
               </View>
               <Text style={{ fontSize: 14, lineHeight: 19, color: color.textoSuave }}>{l.frase}</Text>
               {lugar && <Text style={{ fontSize: 13, fontWeight: '700', color: color.texto }}>En {lugar}</Text>}

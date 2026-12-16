@@ -1,39 +1,19 @@
 // Celebración al ganar un logro (docs/REDISENO_2.md §5): fondo oscuro, confeti, el ave en un anillo de colores.
 // Sin sonido por ahora: falta uno con licencia libre (se agrega con su fila en LICENCIAS.md).
 import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useRef } from 'react';
-import { Animated, Dimensions, Easing, Pressable, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useEstado } from '../../almacen/Estado';
 import { useMenosMovimiento } from '../../almacen/MenosMovimiento';
 import { Anillo } from '../../componentes/Anillo';
+import { Confeti } from '../../componentes/Confeti';
 import { FotoAve } from '../../componentes/FotoAve';
 import { Text } from '../../componentes/Texto';
 import { especie } from '../../datos';
 import { LOGROS } from '../../datos/logros';
-import { color, temaActual } from '../../tema';
+import { color } from '../../tema';
 
 const TALLAS = ['Vas volando.', 'Esto ya es en serio.', 'Ojo de terreno, como los buenos.', 'Bien avistado.'];
-
-function Confeti() {
-  const { width, height } = Dimensions.get('window');
-  const piezas = useRef(Array.from({ length: 36 }, (_, i) => ({
-    x: Math.random() * width, d: 1800 + Math.random() * 1600, r: Math.random() * 360, c: temaActual.plumaje[i % 7], v: new Animated.Value(0),
-  }))).current;
-  useEffect(() => {
-    Animated.parallel(piezas.map((p) => Animated.timing(p.v, { toValue: 1, duration: p.d, easing: Easing.out(Easing.quad), useNativeDriver: true }))).start();
-  }, [piezas]);
-  return (
-    <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}>
-      {piezas.map((p, i) => (
-        <Animated.View key={i} style={{ position: 'absolute', left: p.x, top: -20, width: 8, height: 14, borderRadius: 2, backgroundColor: p.c,
-          opacity: p.v.interpolate({ inputRange: [0, 0.8, 1], outputRange: [1, 1, 0] }),
-          transform: [{ translateY: p.v.interpolate({ inputRange: [0, 1], outputRange: [0, height * 0.85] }) },
-            { rotate: p.v.interpolate({ inputRange: [0, 1], outputRange: [`${p.r}deg`, `${p.r + 540}deg`] }) }] }} />
-      ))}
-    </View>
-  );
-}
 
 export default function Celebracion() {
   const { id, av } = useLocalSearchParams<{ id: string; av?: string }>();

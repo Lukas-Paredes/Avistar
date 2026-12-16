@@ -1,6 +1,7 @@
 // Aves guardadas con la estrella (☆ Guardar). Solo en el teléfono.
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSyncExternalStore } from 'react';
+import { pasito } from './Preferencias';
 
 const CLAVE = 'avistar.guardadas.v1';
 let guardadas = new Set<string>();
@@ -10,7 +11,7 @@ AsyncStorage.getItem(CLAVE).then((t) => { if (t) { guardadas = new Set(JSON.pars
 
 export function alternarGuardada(id: string) {
   const nuevo = new Set(guardadas);
-  if (nuevo.has(id)) nuevo.delete(id); else nuevo.add(id);
+  if (nuevo.has(id)) nuevo.delete(id); else { nuevo.add(id); pasito('guardar'); }
   guardadas = nuevo;
   avisar();
   AsyncStorage.setItem(CLAVE, JSON.stringify([...guardadas])).catch(() => {});
