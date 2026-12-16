@@ -31,7 +31,9 @@
           "locationWhenInUsePermission": "Avistar usa tu ubicación solo para saber en qué parque estás. No sale de tu teléfono."
         }
       ],
-      "expo-audio"
+      "expo-audio",
+      "expo-sharing",
+      "expo-image"
     ],
     "scheme": "avistar",
     "experiments": {

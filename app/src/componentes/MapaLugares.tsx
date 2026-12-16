@@ -8,7 +8,10 @@ const WebView = WebViewOriginal as unknown as ComponentType<any>;
 import { coleccionLugares } from '../datos';
 import { mapaHtml } from './mapaHtml';
 
-export interface MapaRef { centrar: (lon: number, lat: number, marcar?: boolean) => void }
+export interface MapaRef {
+  centrar: (lon: number, lat: number, marcar?: boolean) => void;
+  encuadrar: (oeste: number, sur: number, este: number, norte: number) => void;
+}
 export interface MapaProps { alElegirLugar: (id: string) => void }
 
 export const MapaLugares = forwardRef<MapaRef, MapaProps>(function MapaLugares({ alElegirLugar }, ref) {
@@ -16,6 +19,7 @@ export const MapaLugares = forwardRef<MapaRef, MapaProps>(function MapaLugares({
   const html = useMemo(() => mapaHtml(coleccionLugares), []);
   useImperativeHandle(ref, () => ({
     centrar: (lon, lat, marcar) => web.current?.injectJavaScript(`window.centrar(${lon},${lat},${!!marcar});true;`),
+    encuadrar: (o, s, e, n) => web.current?.injectJavaScript(`window.encuadrar(${o},${s},${e},${n});true;`),
   }));
   return (
     <WebView

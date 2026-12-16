@@ -1,24 +1,59 @@
+import { AtkinsonHyperlegible_400Regular, AtkinsonHyperlegible_400Regular_Italic, AtkinsonHyperlegible_700Bold } from '@expo-google-fonts/atkinson-hyperlegible';
+import { BricolageGrotesque_600SemiBold, BricolageGrotesque_800ExtraBold } from '@expo-google-fonts/bricolage-grotesque';
+import {
+  Figtree_400Regular, Figtree_400Regular_Italic, Figtree_500Medium, Figtree_600SemiBold, Figtree_700Bold,
+} from '@expo-google-fonts/figtree';
+import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router/stack';
 import { StatusBar } from 'expo-status-bar';
+import { ProveedorAjustes, useAjustes } from '../almacen/Ajustes';
 import { ProveedorEstado } from '../almacen/Estado';
-import { color } from '../tema';
+import { ProveedorUbicacion } from '../almacen/Ubicacion';
+import { color, fuente } from '../tema';
 
-export default function Raiz() {
+function Navegacion({ clave }: { clave: string }) {
+  const { noche } = useAjustes();
   return (
-    <ProveedorEstado>
-      <StatusBar style="dark" />
+    <>
+      <StatusBar style={noche ? 'light' : 'dark'} />
       <Stack
+        key={clave}
         screenOptions={{
           headerStyle: { backgroundColor: color.fondo },
           headerTintColor: color.bosque,
-          headerTitleStyle: { fontWeight: '700' },
+          headerTitleStyle: { fontFamily: fuente.titulo },
+          headerShadowVisible: false,
           contentStyle: { backgroundColor: color.fondo },
         }}
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="ave/[id]" options={{ title: 'Ficha del ave' }} />
-        <Stack.Screen name="anotar" options={{ title: 'La vi', presentation: 'modal' }} />
+        <Stack.Screen name="ave/[id]" options={{ title: '' }} />
+        <Stack.Screen name="anotar" options={{ title: 'Anotar avistamiento', presentation: 'modal' }} />
+        <Stack.Screen name="compartir/[id]" options={{ title: 'Compartir' }} />
+        <Stack.Screen name="lugar/[id]" options={{ title: '' }} />
+        <Stack.Screen name="region/[id]" options={{ title: '' }} />
+        <Stack.Screen name="coleccion/[id]" options={{ title: '' }} />
+        <Stack.Screen name="buscar-parque" options={{ title: 'Buscar un lugar' }} />
+        <Stack.Screen name="creditos" options={{ title: 'Créditos y privacidad' }} />
+        <Stack.Screen name="configuracion" options={{ title: 'Configuración' }} />
+        <Stack.Screen name="colores" options={{ title: '' }} />
       </Stack>
+    </>
+  );
+}
+
+export default function Raiz() {
+  const [cargadas] = useFonts({
+    BricolageGrotesque_600SemiBold, BricolageGrotesque_800ExtraBold,
+    Figtree_400Regular, Figtree_400Regular_Italic, Figtree_500Medium, Figtree_600SemiBold, Figtree_700Bold,
+    AtkinsonHyperlegible_400Regular, AtkinsonHyperlegible_400Regular_Italic, AtkinsonHyperlegible_700Bold,
+  });
+  if (!cargadas) return null;
+  return (
+    <ProveedorEstado>
+      <ProveedorUbicacion>
+        <ProveedorAjustes>{(clave) => <Navegacion clave={clave} />}</ProveedorAjustes>
+      </ProveedorUbicacion>
     </ProveedorEstado>
   );
 }

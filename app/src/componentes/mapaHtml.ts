@@ -26,7 +26,7 @@ var baseChile = ${JSON.stringify(MAPA_BASE_CHILE)};
 var relieve = ${JSON.stringify(RELIEVE)};
 function avisar(msg){var t=JSON.stringify(msg);
   if(window.ReactNativeWebView){window.ReactNativeWebView.postMessage(t)}else{window.parent.postMessage(t,'*')}}
-var mapa = new maplibregl.Map({container:'m', style:'${ESTILO_MAPA}', center:[-71,-36], zoom:3.4,
+var mapa = new maplibregl.Map({container:'m', style:'${ESTILO_MAPA}', center:[-72.6,-40.3], zoom:5.6,
   attributionControl:{compact:false}});
 // Sin internet (común en parques): si el mapa en línea no carga, se usa el mapa de Chile
 // que viene dentro de la app (regiones, vecinos, lagos) y los lugares se siguen viendo.
@@ -74,12 +74,15 @@ mapa.on('style.load', function(){
   var puntos={type:'FeatureCollection',features:lugares.features.map(function(f){
     return {type:'Feature',properties:f.properties,geometry:{type:'Point',coordinates:f.properties.centro}}})};
   mapa.addSource('centros',{type:'geojson',data:puntos});
-  mapa.addLayer({id:'punto',type:'circle',source:'centros',paint:{'circle-radius':['match',['get','tipo'],'humedal',7,9],'circle-color':COLOR_LUGAR,'circle-stroke-color':'#fff','circle-stroke-width':2}});
-  if(!respaldo) mapa.addLayer({id:'nombre',type:'symbol',source:'centros',layout:{'text-field':['get','nombre'],'text-offset':[0,1.3],'text-anchor':'top','text-size':14,'text-font':['Noto Sans Bold']},
+  // Menos ruido: de lejos solo se ven parques y reservas; humedales y nombres aparecen al acercarse.
+  var GRANDE=['match',['get','tipo'],['parque','reserva','monumento'],true,false];
+  mapa.addLayer({id:'punto',type:'circle',source:'centros',filter:GRANDE,paint:{'circle-radius':['interpolate',['linear'],['zoom'],4,4,9,9],'circle-color':COLOR_LUGAR,'circle-stroke-color':'#fff','circle-stroke-width':2}});
+  mapa.addLayer({id:'punto_chico',type:'circle',source:'centros',minzoom:8,filter:['!',GRANDE],paint:{'circle-radius':6,'circle-color':COLOR_LUGAR,'circle-stroke-color':'#fff','circle-stroke-width':1.5}});
+  if(!respaldo) mapa.addLayer({id:'nombre',type:'symbol',source:'centros',minzoom:7.5,layout:{'text-field':['get','nombre'],'text-offset':[0,1.1],'text-anchor':'top','text-size':12,'text-max-width':9,'text-optional':true,'text-font':['Noto Sans Bold']},
     paint:{'text-color':'#1D2420','text-halo-color':'#fff','text-halo-width':2}});
   if(clicsListos){avisar({tipo:'listo'});return;}
   clicsListos=true;
-  ['relleno','punto','nombre'].forEach(function(c){
+  ['relleno','punto','punto_chico','nombre'].forEach(function(c){
     mapa.on('click',c,function(e){avisar({tipo:'lugar',id:e.features[0].properties.id})});
     mapa.on('mouseenter',c,function(){mapa.getCanvas().style.cursor='pointer'});
     mapa.on('mouseleave',c,function(){mapa.getCanvas().style.cursor=''});
@@ -87,8 +90,9 @@ mapa.on('style.load', function(){
   avisar({tipo:'listo'});
 });
 var yo=null;
+window.encuadrar=function(o,s,e,n){ mapa.fitBounds([[o,s],[e,n]],{padding:30,duration:800}); };
 window.centrar=function(lon,lat,marcar){
-  mapa.flyTo({center:[lon,lat],zoom:9});
+  mapa.flyTo({center:[lon,lat],zoom:7.6});
   if(marcar){ if(yo) yo.remove(); yo=new maplibregl.Marker({color:'#8A4B12'}).setLngLat([lon,lat]).addTo(mapa); }
 };
 </script></body></html>`;

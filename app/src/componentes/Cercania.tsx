@@ -1,0 +1,80 @@
+// Lugares en cuadrícula (no en una fila que corre hacia el lado) y el botón para ordenarlos por cercanía.
+import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
+import { Pressable, View } from 'react-native';
+import { useUbicacion } from '../almacen/Ubicacion';
+import { textoDistancia } from '../datos/geo';
+import { nombreCorto } from '../datos/explorar';
+import type { Lugar } from '../datos/tipos';
+import { color } from '../tema';
+import { FotoLugar } from './Tarjetas';
+import { Text } from './Texto';
+
+export const nombreSinTipo = (n: string) =>
+  n.replace(/^(Parque Nacional|Reserva Nacional|Monumento Natural|Santuario de la Naturaleza|Sitio RHRAP) /, '');
+
+/** Un lugar como cuadro: foto arriba, nombre y a cuántos km (o su región). */
+export function CuadroLugar({ lugar, km, detalle }: { lugar: Lugar; km?: number; detalle?: string }) {
+  const p = lugar.properties;
+  const abajo = [km != null ? textoDistancia(km) : null, detalle ?? (km != null ? null : nombreCorto(p.region.split(',')[0]))].filter(Boolean).join(' · ');
+  return (
+    <Pressable onPress={() => router.push(`/lugar/${p.id}`)} accessibilityRole="button" accessibilityLabel={`${p.nombre}, ${abajo}`}
+      style={({ pressed }) => ({ width: '47%', flexGrow: 1, maxWidth: '49%', backgroundColor: color.tarjeta, borderRadius: 18, overflow: 'hidden',
+        borderWidth: 1, borderColor: color.borde, opacity: pressed ? 0.85 : 1 })}>
+      <FotoLugar lugar={lugar} alto={104} sinTexto />
+      <View style={{ paddingHorizontal: 10, paddingVertical: 8, gap: 2, minHeight: 64 }}>
+        <Text style={{ fontSize: 15, fontWeight: '700', lineHeight: 19, color: color.texto }} numberOfLines={2}>{nombreSinTipo(p.nombre)}</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+          {km != null && <Ionicons name="navigate" size={12} color={color.bosque} />}
+          <Text style={{ fontSize: 13, fontWeight: km != null ? '700' : '400', color: km != null ? color.bosque : color.textoSuave }} numberOfLines={1}>{abajo}</Text>
+        </View>
+      </View>
+    </Pressable>
+  );
+}
+
+export function GrillaLugares({ lista, detalle }: { lista: Lugar[]; detalle?: (l: Lugar) => string }) {
+  const { distancias } = useUbicacion();
+  return (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+      {lista.map((l) => <CuadroLugar key={l.properties.id} lugar={l} km={distancias?.get(l.properties.id)} detalle={detalle?.(l)} />)}
+    </View>
+  );
+}
+
+/** Ordena por cercanía si sabemos dónde estás; si no, deja el orden que venía. */
+export function useOrdenCercania() {
+  const { distancias } = useUbicacion();
+  return (lista: Lugar[]) =>
+    distancias ? lista.slice().sort((a, b) => (distancias.get(a.properties.id) ?? 1e9) - (distancias.get(b.properties.id) ?? 1e9)) : lista;
+}
+
+/** Botón amable para usar tu ubicación. Desaparece cuando ya la tenemos. */
+export function BotonCercania({ texto = 'Ver los más cercanos a ti' }: { texto?: string }) {
+  const { estado, pedir } = useUbicacion();
+  if (estado === 'lista') {
+    return (
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+        <Ionicons name="navigate" size={14} color={color.textoSuave} />
+        <Text style={{ fontSize: 13, color: color.textoSuave, flexShrink: 1 }}>Ordenados por cercanía. Tu ubicación no sale de tu teléfono.</Text>
+      </View>
+    );
+  }
+  const buscando = estado === 'buscando';
+  return (
+    <View style={{ gap: 6 }}>
+      <Pressable onPress={pedir} disabled={buscando} accessibilityRole="button"
+        accessibilityLabel={`${texto}. Usa tu ubicación solo en el teléfono`}
+        style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 48, borderRadius: 14,
+          borderWidth: 1.5, borderColor: color.activo, backgroundColor: color.tarjeta, opacity: pressed || buscando ? 0.7 : 1 })}>
+        <Ionicons name="navigate-outline" size={18} color={color.bosque} />
+        <Text style={{ fontSize: 15, fontWeight: '700', color: color.bosque }}>{buscando ? 'Buscando dónde estás…' : texto}</Text>
+      </Pressable>
+      <Text style={{ fontSize: 12, color: color.textoSuave, textAlign: 'center' }}>
+        {estado === 'negada' ? 'No diste permiso de ubicación. Puedes activarlo en los ajustes del teléfono.'
+          : estado === 'error' ? 'No pudimos saber dónde estás. Intenta al aire libre.'
+          : 'Usamos tu ubicación solo en el teléfono, nunca sale de ahí.'}
+      </Text>
+    </View>
+  );
+}

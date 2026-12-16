@@ -1,0 +1,74 @@
+// Compartir un avistamiento como imagen con un marco simple: ave, lugar y fecha.
+// No incluye coordenadas: solo el nombre del lugar (o "Chile" si fue fuera de un parque).
+// Nada se comparte solo: la persona elige con quién, desde el menú de su teléfono.
+import { Stack, useLocalSearchParams } from 'expo-router';
+import * as Sharing from 'expo-sharing';
+import { useRef, useState } from 'react';
+import { Platform, Share, View } from 'react-native';
+import { Text } from '../../componentes/Texto';
+import { captureRef } from 'react-native-view-shot';
+import { useEstado } from '../../almacen/Estado';
+import { Boton, s } from '../../componentes/ui';
+import { especie, fuenteFoto, lugar } from '../../datos';
+import { Image } from 'expo-image';
+import { FranjaPlumaje, Pluma } from '../../componentes/Marca';
+import { color } from '../../tema';
+
+export default function Compartir() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const { avistamientos } = useEstado();
+  const marco = useRef<any>(null);
+  const [mensaje, setMensaje] = useState<string | null>(null);
+  const a = avistamientos.find((x) => x.id === id);
+  const e = a ? especie(a.especie) : undefined;
+  if (!a || !e) return <Text style={s.texto}>No encontramos esta anotación.</Text>;
+  const donde = a.lugar ? lugar(a.lugar)?.properties.nombre ?? 'Chile' : 'Chile';
+  const fecha = new Date(a.fecha).toLocaleDateString('es-CL', { day: 'numeric', month: 'short', year: 'numeric' });
+  const foto = fuenteFoto(e);
+  // Número de esta ave en el álbum: orden en que se anotó cada ave por primera vez.
+  const orden = [...new Set([...avistamientos].sort((x, y) => x.fecha.localeCompare(y.fecha)).map((x) => x.especie))];
+  const numero = orden.indexOf(e.id) + 1;
+  const texto = `Avisté ${e.nombre_comun} (${e.nombre_cientifico}) en ${donde} con Avistar.`;
+
+  async function compartir() {
+    setMensaje(null);
+    try {
+      if (Platform.OS !== 'web' && (await Sharing.isAvailableAsync())) {
+        const uri = await captureRef(marco, { format: 'png', quality: 1 });
+        await Sharing.shareAsync(uri, { mimeType: 'image/png', dialogTitle: texto });
+      } else {
+        await Share.share({ message: texto });
+      }
+    } catch {
+      setMensaje('No se pudo compartir. Intenta de nuevo.');
+    }
+  }
+
+  return (
+    <View style={[s.pantalla, s.contenido]}>
+      <Stack.Screen options={{ title: 'Compartir' }} />
+      <View ref={marco} collapsable={false} accessible accessibilityLabel={texto}
+        style={{ width: '100%', maxWidth: 420, alignSelf: 'center', aspectRatio: 4 / 5, borderRadius: 18, overflow: 'hidden', backgroundColor: color.osc }}>
+        {foto ? <Image source={foto} style={{ position: 'absolute', width: '100%', height: '100%' }} contentFit="cover" />
+          : <View style={{ position: 'absolute', top: 0, bottom: 120, left: 0, right: 0, alignItems: 'center', justifyContent: 'center' }}><Pluma alto={120} raquis={color.osc} /></View>}
+        <View style={{ position: 'absolute', top: 14, left: 14, flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: color.osc, borderRadius: 99, paddingVertical: 6, paddingLeft: 8, paddingRight: 12 }}>
+          <Pluma alto={18} raquis={color.osc} />
+          <Text style={{ fontSize: 15, fontWeight: '800', color: '#FFFFFF' }}>avistar</Text>
+        </View>
+        <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: color.osc, paddingHorizontal: 16, paddingTop: 14, paddingBottom: 12, gap: 3 }}>
+          <Text style={{ fontSize: 12, fontWeight: '700', letterSpacing: 1, color: color.acentoClaro }}>AVISTÉ UN</Text>
+          <Text style={{ fontSize: 36, fontWeight: '800', lineHeight: 38, color: '#FFFFFF' }} numberOfLines={2}>{e.nombre_comun}</Text>
+          <Text style={{ fontSize: 15, color: '#FFFFFF' }}>{donde} · {fecha}</Text>
+          <View style={{ marginTop: 8 }}><FranjaPlumaje redonda /></View>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 8, marginTop: 4 }}>
+            <Text style={{ fontSize: 11, color: '#FFFFFF', opacity: 0.85 }}>Ave n° {numero} de mi álbum</Text>
+            {e.foto && <Text style={{ fontSize: 11, color: '#FFFFFF', opacity: 0.85, flexShrink: 1, textAlign: 'right' }} numberOfLines={1}>Foto: {e.foto.autor}, {e.foto.licencia}</Text>}
+          </View>
+        </View>
+      </View>
+      <Boton texto="Compartir" onPress={compartir} etiqueta="Compartir esta imagen" />
+      {mensaje && <Text style={s.texto}>{mensaje}</Text>}
+      <Text style={s.textoSuave}>Se comparte solo esta imagen: el ave, el lugar y la fecha. Nunca tu ubicación exacta. La foto lleva el nombre de su autor y su licencia.</Text>
+    </View>
+  );
+}

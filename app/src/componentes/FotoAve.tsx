@@ -1,25 +1,34 @@
-import { Text, View } from 'react-native';
+// Foto del ave. Siempre se ve la foto (para aprender cómo es); si aún no la has visto,
+// la foto queda más clara y sin sello. Si todavía no hay foto con licencia, un espacio con su nombre.
 import { Ionicons } from '@expo/vector-icons';
+import { Image } from 'expo-image';
+import { View } from 'react-native';
+import { Text } from './Texto';
+import { fuenteFoto } from '../datos';
 import type { Especie } from '../datos/tipos';
 import { color } from '../tema';
 
-/** Espacio para la foto del ave. Si no la ha visto, se muestra en silueta. */
-export function FotoAve({ especie, vista, alto = 96 }: { especie: Especie; vista: boolean; alto?: number }) {
-  // Las fotos reales (Tarea 5) llegarán en especie.foto; por ahora, espacio reservado.
+export function FotoAve({ especie, vista, alto = 96, redondeo = 12, atenuar = true }: { especie: Especie; vista: boolean; alto?: number; redondeo?: number; atenuar?: boolean }) {
+  const foto = fuenteFoto(especie);
   return (
     <View
       accessible
-      accessibilityLabel={vista ? `Foto de ${especie.nombre_comun} (pendiente)` : `${especie.nombre_comun}, aún no la ves: silueta`}
-      style={{
-        height: alto,
-        borderRadius: 12,
-        backgroundColor: vista ? color.bosqueClaro : '#ECE8E0',
-        alignItems: 'center',
-        justifyContent: 'center',
-      }}
+      accessibilityLabel={`${especie.nombre_comun}${foto ? '' : ', foto en camino'}${vista ? ', ya la viste' : ''}`}
+      style={{ height: alto, borderRadius: redondeo, overflow: 'hidden', backgroundColor: vista ? color.bosqueClaro : '#ECE8E0' }}
     >
-      <Ionicons name="leaf" size={alto * 0.45} color={vista ? color.bosque : color.silueta} />
-      {vista && <Text style={{ fontSize: 12, color: color.textoSuave }}>foto pendiente</Text>}
+      {foto ? (
+        <Image source={foto} style={{ flex: 1, opacity: vista || !atenuar ? 1 : 0.7 }} contentFit="cover" cachePolicy="disk" transition={150} />
+      ) : (
+        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 2 }}>
+          <Ionicons name="leaf" size={Math.min(alto * 0.35, 64)} color={vista ? color.bosque : color.silueta} />
+          {alto >= 80 && <Text style={{ fontSize: 12, color: color.textoSuave }}>foto en camino</Text>}
+        </View>
+      )}
+      {vista && (
+        <View style={{ position: 'absolute', top: 6, right: 6, backgroundColor: color.acento, borderWidth: 1.5, borderColor: color.osc, borderRadius: 999, padding: 3 }}>
+          <Ionicons name="checkmark" size={Math.max(14, alto * 0.12)} color={color.acentoTexto} />
+        </View>
+      )}
     </View>
   );
 }

@@ -1,0 +1,212 @@
+// Formas de explorar: por región, por parque y por colecciones de aves.
+// Todo sale de datos con fuente (lugares de la BCN, presencia de GBIF, lista de especies).
+// No hay colecciones inventadas: por ejemplo "aves urbanas" no está porque no hay un dato confiable.
+import fichasJson from './reales/lugares_fichas.json';
+import { esVisible, especie, especies, lugar, lugares, lugaresVisibles, presenciaDe, seleccionDe } from './index';
+import type { Especie, FichaLugar, Lugar, Nivel } from './tipos';
+
+const fichas = new Map((fichasJson as FichaLugar[]).map((f) => [f.lugar, f]));
+export const fichaLugar = (id: string) => fichas.get(id);
+
+// ---------- Regiones (de norte a sur) ----------
+export const REGIONES = [
+  'Región de Arica y Parinacota', 'Región de Tarapacá', 'Región de Antofagasta', 'Región de Atacama',
+  'Región de Coquimbo', 'Región de Valparaíso', 'Región Metropolitana', "Región del Libertador Bernardo O'Higgins",
+  'Región del Maule', 'Región de Ñuble', 'Región del Biobío', 'Región de La Araucanía', 'Región de Los Ríos',
+  'Región de Los Lagos', 'Región de Aysén del General Carlos Ibáñez del Campo', 'Región de Magallanes y Antártica Chilena',
+];
+/** Zona piloto (La Araucanía, Los Ríos y Los Lagos): va primero. */
+export const PILOTO = ['Región de La Araucanía', 'Región de Los Ríos', 'Región de Los Lagos'];
+
+export const nombreCorto = (region: string) =>
+  region.replace(/^Región (de |del )?/, '').replace(' del General Carlos Ibáñez del Campo', '').replace(' y Antártica Chilena', '')
+    .replace('Libertador Bernardo ', '');
+export const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+/** Región principal de un lugar (si la fuente da dos, la primera). */
+export const regionDe = (l: Lugar) => l.properties.region.split(',')[0].trim();
+export const regionPorSlug = (s: string) => REGIONES.find((r) => slug(r) === s);
+export const regionesDe = (l: Lugar) => l.properties.region.split(',').map((r) => r.trim());
+/** Lugares de una región. Un parque que cruza dos regiones aparece en las dos. */
+export const lugaresDeRegion = (region: string) => lugaresVisibles.filter((l) => regionesDe(l).includes(region));
+/** Para ordenar: destacados primero, después el puntaje de la selección (o cuántas aves tiene). */
+export const puntaje = (l: Lugar) => {
+  const s = seleccionDe(l.properties.id);
+  return s ? (s.destacado ? 1e6 : 0) + s.puntaje : presenciaDe({ lugar: l.properties.id }).length;
+};
+export const esDestacado = (l: Lugar) => !!seleccionDe(l.properties.id)?.destacado;
+/** Aves frecuentes (algún mes muy probables o a veces); si no hay selección, todas las registradas. */
+export const avesFrecuentes = (l: Lugar) => seleccionDe(l.properties.id)?.especies_frecuentes ?? presenciaDe({ lugar: l.properties.id }).length;
+
+// ---------- Aves de cada lugar ----------
+const ORDEN: Record<Nivel, number> = { muy_probable: 0, a_veces: 1, rara: 2 };
+const mejor = (niveles: (Nivel | null)[]) =>
+  niveles.filter(Boolean).sort((a, b) => ORDEN[a as Nivel] - ORDEN[b as Nivel])[0] as Nivel | undefined;
+
+export interface AveEnLugar { especie: Especie; nivelMes: Nivel | null; mejorNivel: Nivel; meses: number[] }
+
+/** Todas las aves registradas en un lugar (cualquier mes), las más fáciles de ver primero. */
+export function avesDelLugar(lugarId: string, mes: number): AveEnLugar[] {
+  return presenciaDe({ lugar: lugarId })
+    .map((p) => {
+      const e = especie(p.especie);
+      const m = mejor(p.porMes);
+      if (!e || !m) return null;
+      return {
+        especie: e, nivelMes: p.porMes[mes - 1], mejorNivel: m,
+        meses: p.porMes.map((n, i) => (n ? i + 1 : 0)).filter(Boolean),
+      };
+    })
+    .filter((x): x is AveEnLugar => !!x)
+    .sort((a, b) =>
+      (a.nivelMes ? ORDEN[a.nivelMes] : 3) - (b.nivelMes ? ORDEN[b.nivelMes] : 3) ||
+      ORDEN[a.mejorNivel] - ORDEN[b.mejorNivel] ||
+      a.especie.nombre_comun.localeCompare(b.especie.nombre_comun, 'es'));
+}
+
+/** Dónde encontrar un ave: lugares donde se ha registrado, con sus meses. Solo a nivel de lugar. */
+export function dondeVerAve(especieId: string) {
+  return presenciaDe({ especie: especieId })
+    .map((p) => {
+      const l = lugar(p.lugar);
+      const m = mejor(p.porMes);
+      if (!l || !m || !esVisible(l)) return null;
+      const meses = p.porMes.map((n, i) => (n ? i + 1 : 0)).filter(Boolean);
+      const buenos = p.porMes.filter((n) => n === 'muy_probable').length;
+      return { lugar: l, mejorNivel: m, meses, porMes: p.porMes, buenos };
+    })
+    .filter((x): x is NonNullable<typeof x> => !!x)
+    .sort((a, b) => ORDEN[a.mejorNivel] - ORDEN[b.mejorNivel] || b.buenos - a.buenos || b.meses.length - a.meses.length);
+}
+
+const idsDeLugares = (ls: Lugar[]) => {
+  const set = new Set<string>();
+  for (const l of ls) for (const p of presenciaDe({ lugar: l.properties.id })) if (p.porMes.some(Boolean)) set.add(p.especie);
+  return set;
+};
+const cacheRegion = new Map<string, Set<string>>();
+export function especiesDeRegion(region: string) {
+  if (!cacheRegion.has(region)) cacheRegion.set(region, idsDeLugares(lugaresDeRegion(region)));
+  return cacheRegion.get(region)!;
+}
+
+// ---------- Colecciones de aves ----------
+export interface Coleccion { id: string; titulo: string; detalle: string; fuente: string; ids: () => Set<string> }
+
+const MARINAS = new Set([
+  'Spheniscidae', 'Diomedeidae', 'Procellariidae', 'Hydrobatidae', 'Oceanitidae', 'Pelecanoididae', 'Sulidae',
+  'Phalacrocoracidae', 'Pelecanidae', 'Laridae', 'Stercorariidae', 'Fregatidae', 'Phaethontidae', 'Haematopodidae', 'Chionidae',
+]);
+/** Calcula una sola vez y guarda (las listas no cambian mientras la app está abierta). */
+const unaVez = <T,>(f: () => T) => { let v: T | undefined; return () => (v ??= f()); };
+const porFiltro = (f: (e: Especie) => boolean) => unaVez(() => new Set(especies.filter(f).map((e) => e.id)));
+const union = (regiones: string[]) => unaVez(() => {
+  const s = new Set<string>();
+  regiones.forEach((r) => especiesDeRegion(r).forEach((id) => s.add(id)));
+  return s;
+});
+
+export const COLECCIONES: Coleccion[] = [
+  { id: 'sur', titulo: 'Aves del sur', detalle: 'Las que se ven en La Araucanía, Los Ríos y Los Lagos', fuente: 'Registros en esas tres regiones desde el año 2000 (GBIF, docs/ZONA_PILOTO.md)', ids: porFiltro((e) => !!e.zona_piloto) },
+  { id: 'endemicas', titulo: 'Solo en Chile', detalle: 'Aves endémicas: no viven en ningún otro país', fuente: 'Lista de especies (MMA y Wikidata)', ids: porFiltro((e) => e.endemica === true) },
+  { id: 'patagonia', titulo: 'Aves de la Patagonia', detalle: 'Aysén y Magallanes', fuente: 'Registros en los parques de esas regiones (GBIF)', ids: union(['Región de Aysén del General Carlos Ibáñez del Campo', 'Región de Magallanes y Antártica Chilena']) },
+  { id: 'altiplano', titulo: 'Aves del norte grande', detalle: 'Arica y Parinacota, Tarapacá y Antofagasta', fuente: 'Registros en los parques de esas regiones (GBIF)', ids: union(['Región de Arica y Parinacota', 'Región de Tarapacá', 'Región de Antofagasta']) },
+  { id: 'marinas', titulo: 'Aves de mar y costa', detalle: 'Pingüinos, albatros, gaviotas, piqueros, cormoranes y más', fuente: 'Según la familia de cada ave', ids: porFiltro((e) => MARINAS.has(e.familia ?? '')) },
+  { id: 'verano', titulo: 'Llegan en verano', detalle: 'Migratorias que pasan el verano en Chile', fuente: 'Meses con registros en Chile (GBIF)', ids: porFiltro((e) => e.estatus === 'visitante_estival') },
+  { id: 'amenazadas', titulo: 'Amenazadas', detalle: 'En peligro crítico, en peligro o vulnerables en Chile. Míralas siempre de lejos', fuente: 'Clasificación de especies (MMA)', ids: porFiltro((e) => ['CR', 'EN', 'VU'].includes(e.conservacion.chile?.categoria ?? '')) },
+];
+// ---------- Tipos de ave (según su familia, dato de GBIF) ----------
+const familias = (...f: string[]) => { const s = new Set(f); return porFiltro((e) => s.has(e.familia ?? '')); };
+const T = (id: string, titulo: string, detalle: string, ...f: string[]): Coleccion =>
+  ({ id: `tipo-${id}`, titulo, detalle, fuente: `Según la familia de cada ave (GBIF): ${f.join(', ')}`, ids: familias(...f) });
+export const TIPOS: Coleccion[] = [
+  T('pajaros', 'Pájaros', 'Chucao, rayadito, zorzal, chincol, golondrinas y más',
+    'Tyrannidae', 'Furnariidae', 'Thraupidae', 'Hirundinidae', 'Rhinocryptidae', 'Icteridae', 'Fringillidae', 'Mimidae', 'Motacillidae',
+    'Turdidae', 'Cotingidae', 'Troglodytidae', 'Passerellidae', 'Passeridae'),
+  T('rapaces', 'Rapaces y búhos', 'Águilas, halcones, cóndor, jotes, búhos y lechuzas',
+    'Accipitridae', 'Falconidae', 'Cathartidae', 'Pandionidae', 'Strigidae', 'Tytonidae'),
+  T('patos', 'Patos, cisnes y taguas', 'Patos, cisnes, caiquenes, taguas y blanquillos', 'Anatidae', 'Podicipedidae', 'Rallidae'),
+  T('garzas', 'Garzas, bandurrias y flamencos', 'Aves de patas largas de humedales y lagunas', 'Ardeidae', 'Threskiornithidae', 'Phoenicopteridae'),
+  T('playeras', 'Aves playeras', 'Chorlos, playeros, pilpilenes y perdicitas',
+    'Scolopacidae', 'Charadriidae', 'Recurvirostridae', 'Thinocoridae', 'Burhinidae', 'Pluvianellidae', 'Rostratulidae', 'Haematopodidae', 'Chionidae'),
+  T('marinas', 'Aves marinas', 'Pingüinos, albatros, petreles, gaviotas, piqueros y cormoranes',
+    'Spheniscidae', 'Diomedeidae', 'Procellariidae', 'Hydrobatidae', 'Oceanitidae', 'Pelecanoididae', 'Sulidae', 'Phalacrocoracidae',
+    'Pelecanidae', 'Laridae', 'Stercorariidae', 'Fregatidae', 'Phaethontidae'),
+  T('picaflores', 'Picaflores y vencejos', 'Las más chicas y rápidas', 'Trochilidae', 'Apodidae'),
+  T('loros', 'Loros y palomas', 'Cachañas, choroyes, tórtolas y torcazas', 'Psittacidae', 'Columbidae'),
+  T('carpinteros', 'Carpinteros y martín pescador', 'Carpintero negro, pitío, carpinterito y martín pescador', 'Picidae', 'Alcedinidae'),
+  T('perdices', 'Perdices, codornices y ñandú', 'Aves que caminan más de lo que vuelan', 'Tinamidae', 'Odontophoridae', 'Phasianidae', 'Rheidae'),
+  T('otras', 'Otras aves', 'Cuclillos, gallinas ciegas y más', 'Cuculidae', 'Caprimulgidae'),
+];
+export const coleccion = (id: string) => COLECCIONES.find((c) => c.id === id) ?? TIPOS.find((c) => c.id === id);
+
+// ---------- Para la portada ----------
+const cacheLugaresMes = new Map<string, number>();
+/** En cuántos lugares del sur es muy probable ver el ave este mes. */
+export function lugaresDelSurEsteMes(especieId: string, mes: number) {
+  const k = `${especieId}-${mes}`;
+  if (!cacheLugaresMes.has(k)) {
+    cacheLugaresMes.set(k, presenciaDe({ especie: especieId }).filter((p) => {
+      const l = lugar(p.lugar);
+      return l && regionesDe(l).some((r) => PILOTO.includes(r)) && p.porMes[mes - 1] === 'muy_probable';
+    }).length);
+  }
+  return cacheLugaresMes.get(k)!;
+}
+
+/** Aves del sur fáciles de ver este mes, con foto (las más repartidas primero). */
+export function avesParaVerAhora(mes: number, cuantas = 10) {
+  return especies
+    .filter((e) => e.zona_piloto && e.foto)
+    .map((e) => ({ e, n: lugaresDelSurEsteMes(e.id, mes) }))
+    .filter((x) => x.n > 0)
+    .sort((a, b) => b.n - a.n)
+    .slice(0, cuantas)
+    .map((x) => x.e);
+}
+
+/** Aves muy probables este mes en lugares a menos de `km` de ti (las que están en más lugares cercanos primero). */
+export function avesCercaEsteMes(distancias: Map<string, number>, mes: number, km = 50, cuantas = 10) {
+  const cuenta = new Map<string, number>();
+  distancias.forEach((d, lugarId) => {
+    const l = lugar(lugarId);
+    if (d > km || !l || !esVisible(l)) return;
+    for (const p of presenciaDe({ lugar: lugarId })) if (p.porMes[mes - 1] === 'muy_probable') cuenta.set(p.especie, (cuenta.get(p.especie) ?? 0) + 1);
+  });
+  return [...cuenta].map(([id, n]) => ({ e: especie(id), n })).filter((x): x is { e: Especie; n: number } => !!x.e?.foto)
+    .sort((a, b) => b.n - a.n).slice(0, cuantas).map((x) => x.e);
+}
+
+/** Ave con foto que representa una colección (la registrada en más lugares). `usadas` evita repetir la misma foto en dos colecciones. */
+export function aveDePortada(ids: Set<string>, usadas?: Set<string>) {
+  const e = [...ids].map((id) => especie(id)).filter((x): x is Especie => !!x?.foto && !usadas?.has(x.id))
+    .sort((a, b) => presenciaDe({ especie: b.id }).length - presenciaDe({ especie: a.id }).length)[0];
+  if (e) usadas?.add(e.id);
+  return e;
+}
+
+/** Lugar con foto que representa una región (parques primero, luego los con más aves). */
+const cachePortada = new Map<string, Lugar | undefined>();
+export function lugarDePortada(region: string) {
+  if (!cachePortada.has(region)) cachePortada.set(region, lugarDePortadaSinCache(region));
+  return cachePortada.get(region);
+}
+function lugarDePortadaSinCache(region: string) {
+  return lugaresDeRegion(region).filter((l) => fichaLugar(l.properties.id)?.foto)
+    .sort((a, b) => Number(b.properties.tipo === 'parque') - Number(a.properties.tipo === 'parque') ||
+      presenciaDe({ lugar: b.properties.id }).length - presenciaDe({ lugar: a.properties.id }).length)[0];
+}
+
+/** Lugares de la zona piloto: primero los con foto, después los con más aves registradas. */
+let cacheSur: Lugar[] | null = null;
+export function lugaresDelSur() {
+  if (!cacheSur) {
+    cacheSur = lugaresVisibles.filter((l) => regionesDe(l).some((r) => PILOTO.includes(r)))
+      .sort((a, b) => Number(!!fichaLugar(b.properties.id)?.foto) - Number(!!fichaLugar(a.properties.id)?.foto) || puntaje(b) - puntaje(a));
+  }
+  return cacheSur;
+}
+
+
+/** Subzona dentro de Los Lagos (Chiloé, Llanquihue y Osorno, Patagonia Verde), según la selección de lugares. */
+export const subzonaDe = (l: Lugar) => seleccionDe(l.properties.id)?.subzona ?? null;

@@ -1,11 +1,13 @@
 // Punto único de acceso a los datos. Son los datos reales de datos/procesados/,
 // copiados a src/datos/reales/ por scripts/preparar-datos.js (npm install o npm run datos).
+import seleccionJson from './reales/lugares_seleccion.json';
 import especiesJson from './reales/especies.json';
 import lugaresJson from './reales/lugares.json';
 import zonasJson from './reales/zonas.json';
 import presenciaJson from './reales/presencia.json';
 import textosJson from './reales/textos.json';
-import type { ArchivoEspecies, ColeccionLugares, Nivel, Presencia, TextoAve } from './tipos';
+import { FOTOS } from './reales/fotos.generado';
+import type { ArchivoEspecies, ColeccionLugares, Lugar, Nivel, Presencia, SeleccionLugar, TextoAve } from './tipos';
 
 export const DATOS_DE_EJEMPLO = false;
 /** En lugares más chicos que esto no se muestran especies amenazadas (igual que
@@ -29,10 +31,25 @@ const todos = [
 export const lugares = [...todos].sort((a, b) =>
   a.properties.nombre.localeCompare(b.properties.nombre, 'es'),
 );
-export const coleccionLugares: ColeccionLugares = { type: 'FeatureCollection', features: todos };
+// Lugares que se muestran en listas y mapa: los chicos o con pocos datos quedan fuera (docs/LUGARES_SELECCION.md).
+const seleccion = new Map((seleccionJson as { lugares: SeleccionLugar[] }).lugares.map((s) => [s.lugar, s]));
+export const seleccionDe = (id: string) => seleccion.get(id);
+export const esVisible = (l: Lugar) => seleccion.size === 0 || seleccion.get(l.properties.id)?.mostrar !== false;
+export const lugaresVisibles = lugares.filter(esVisible);
+export const coleccionLugares: ColeccionLugares = { type: 'FeatureCollection', features: todos.filter(esVisible) };
 const presencia = presenciaJson as Presencia[];
 /** false mientras no llegue la Tarea 4 (qué aves hay en cada lugar y mes). */
 export const HAY_PRESENCIA = presencia.length > 0;
+const presenciaPorLugar = new Map<string, Presencia[]>();
+const presenciaPorEspecie = new Map<string, Presencia[]>();
+for (const p of presencia) {
+  if (!presenciaPorLugar.has(p.lugar)) presenciaPorLugar.set(p.lugar, []);
+  presenciaPorLugar.get(p.lugar)!.push(p);
+  if (!presenciaPorEspecie.has(p.especie)) presenciaPorEspecie.set(p.especie, []);
+  presenciaPorEspecie.get(p.especie)!.push(p);
+}
+export const presenciaDe = (q: { lugar?: string; especie?: string }) =>
+  (q.lugar ? presenciaPorLugar.get(q.lugar) : presenciaPorEspecie.get(q.especie ?? '')) ?? [];
 export const fuenteTextos = (textosJson as { fuente: { licencia: string; licencia_url: string } }).fuente;
 const textosPorId = new Map((textosJson as { textos: TextoAve[] }).textos.map((t) => [t.id, t]));
 export const textoDe = (id: string) => textosPorId.get(id);
@@ -47,7 +64,7 @@ export function buscarEspecies(q: string) {
 }
 export function buscarLugares(q: string) {
   const n = normalizar(q.trim());
-  return n ? lugares.filter((l) => normalizar(l.properties.nombre).includes(n)) : lugares;
+  return n ? lugaresVisibles.filter((l) => normalizar(l.properties.nombre).includes(n)) : lugaresVisibles;
 }
 
 const especiesPorId = new Map(especies.map((e) => [e.id, e]));
@@ -94,4 +111,11 @@ export function nivelEn(lugarId: string | null, especieId: string, mes: number):
   if (!lugarId) return null;
   const p = presencia.find((x) => x.lugar === lugarId && x.especie === especieId);
   return p?.porMes[mes - 1] ?? null;
+}
+
+/** Imagen del ave para <Image>: la foto incluida en la app, o una dirección web. */
+export function fuenteFoto(e: { id: string; foto?: { archivo: string } | null }) {
+  if (FOTOS[e.id]) return FOTOS[e.id];
+  const a = e.foto?.archivo;
+  return a && /^https?:/.test(a) ? { uri: a } : undefined;
 }

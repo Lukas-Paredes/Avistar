@@ -1,0 +1,73 @@
+// Marca de Avistar: la pluma con las 7 franjas de la paleta en uso y "Tu plumaje" (avance en 7 barras).
+import { View } from 'react-native';
+import Svg, { ClipPath, Defs, G, Path, Rect } from 'react-native-svg';
+import { COLECCIONES } from '../datos/explorar';
+import { color, plumajeSobreOsc, temaActual } from '../tema';
+import { Text } from './Texto';
+
+const PLUMA = 'M20 2 C34 12 34 36 22 52 L20 58 L18 52 C6 36 6 12 20 2 Z';
+let n = 0;
+
+/** Ícono de pluma: 7 franjas de color y el raquis (línea central). */
+export function Pluma({ alto = 30, colores, raquis }: { alto?: number; colores?: string[]; raquis?: string }) {
+  const id = `pl${++n}`;
+  const c = colores ?? temaActual.plumaje;
+  return (
+    <Svg width={(alto * 40) / 60} height={alto} viewBox="0 0 40 60">
+      <Defs><ClipPath id={id}><Path d={PLUMA} /></ClipPath></Defs>
+      <G clipPath={`url(#${id})`}>
+        {c.map((k, i) => <Rect key={i} x={0} y={4 + i * 7.43} width={40} height={8} fill={k} />)}
+      </G>
+      <Path d="M20 6 L20 58" stroke={raquis ?? temaActual.fondo} strokeWidth={1.6} />
+    </Svg>
+  );
+}
+
+/** Marca escrita: pluma + "avistar". */
+export function Logo({ alto = 22, claro }: { alto?: number; claro?: boolean }) {
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+      <Pluma alto={alto} />
+      <Text style={{ fontWeight: '800', fontSize: alto * 0.75, color: claro ? '#FFFFFF' : color.texto }}>avistar</Text>
+    </View>
+  );
+}
+
+/** "Tu plumaje": una barra por colección, cada una se llena con las aves vistas de su grupo. Va sobre la franja osc. */
+export function Plumaje({ vistas }: { vistas: Set<string> }) {
+  const colores = plumajeSobreOsc();
+  const barras = COLECCIONES.slice(0, 7).map((c) => {
+    const ids = c.ids();
+    const v = [...ids].filter((id) => vistas.has(id)).length;
+    return { id: c.id, titulo: c.titulo, v, total: ids.size };
+  });
+  return (
+    <View style={{ gap: 8 }} accessible accessibilityLabel={`Tu plumaje: ${vistas.size} aves avistadas. ${barras.map((b) => `${b.titulo}: ${b.v} de ${b.total}`).join('. ')}`}>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+          <Pluma alto={15} raquis={temaActual.osc} />
+          <Text style={{ fontSize: 13, color: '#FFFFFF' }}>Tu plumaje</Text>
+        </View>
+        <Text style={{ fontSize: 13, color: '#FFFFFF' }}>
+          <Text style={{ fontWeight: '800', fontSize: 17, color: '#FFFFFF' }}>{vistas.size}</Text> {vistas.size === 1 ? 'ave avistada' : 'aves avistadas'}
+        </Text>
+      </View>
+      <View style={{ flexDirection: 'row', gap: 4 }}>
+        {barras.map((b, i) => (
+          <View key={b.id} style={{ flex: 1, height: 9, borderRadius: 99, backgroundColor: 'rgba(255,255,255,0.22)', overflow: 'hidden' }}>
+            <View style={{ width: `${b.total ? Math.max((b.v / b.total) * 100, b.v ? 8 : 0) : 0}%`, height: 9, backgroundColor: colores[i] }} />
+          </View>
+        ))}
+      </View>
+    </View>
+  );
+}
+
+/** Franja fina con los 7 colores (bajo la foto de la ficha y en la imagen para compartir). */
+export function FranjaPlumaje({ alto = 6, redonda }: { alto?: number; redonda?: boolean }) {
+  return (
+    <View style={{ flexDirection: 'row', height: alto, borderRadius: redonda ? 99 : 0, overflow: 'hidden' }}>
+      {plumajeSobreOsc().map((c, i) => <View key={i} style={{ flex: 1, backgroundColor: c }} />)}
+    </View>
+  );
+}

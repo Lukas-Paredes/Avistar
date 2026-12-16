@@ -1,10 +1,15 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router/js-tabs';
-import type { ColorValue } from 'react-native';
-import { color } from '../../tema';
+import { View } from 'react-native';
+import { color, fuente } from '../../tema';
 
+// Pestaña activa: pastilla con fondo de marca e ícono claro (docs/IDENTIDAD.md).
 const icono = (nombre: keyof typeof Ionicons.glyphMap) =>
-  ({ color: c, size }: { color: ColorValue; size: number }) => <Ionicons name={nombre} size={size} color={c as string} />;
+  ({ focused }: { focused: boolean }) => (
+    <View style={{ borderRadius: 99, paddingHorizontal: 16, paddingVertical: 4, backgroundColor: focused ? color.activo : 'transparent' }}>
+      <Ionicons name={nombre} size={22} color={focused ? color.activoTexto : color.textoSuave} />
+    </View>
+  );
 
 export default function Pestanas() {
   return (
@@ -12,17 +17,18 @@ export default function Pestanas() {
       screenOptions={{
         tabBarActiveTintColor: color.bosque,
         tabBarInactiveTintColor: color.textoSuave,
-        tabBarStyle: { backgroundColor: color.tarjeta, height: 64, paddingBottom: 8 },
-        tabBarLabelStyle: { fontSize: 14, fontWeight: '600' },
+        tabBarStyle: { backgroundColor: color.tarjeta, borderTopColor: color.borde, height: 72, paddingTop: 6, paddingBottom: 10 },
+        tabBarLabelStyle: { fontSize: 12, fontFamily: fuente.semi },
         headerStyle: { backgroundColor: color.fondo },
-        headerTintColor: color.bosque,
-        headerTitleStyle: { fontWeight: '700', fontSize: 22 },
+        headerShadowVisible: false,
+        headerTintColor: color.texto,
+        headerTitleStyle: { fontFamily: fuente.titulo, fontSize: 26 },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: 'Mapa', tabBarIcon: icono('map') }} />
-      <Tabs.Screen name="lugar" options={{ title: 'Lugar', tabBarIcon: icono('location') }} />
-      <Tabs.Screen name="album" options={{ title: 'Álbum', tabBarIcon: icono('book') }} />
-      <Tabs.Screen name="perfil" options={{ title: 'Perfil', tabBarIcon: icono('person') }} />
+      <Tabs.Screen name="index" options={{ title: 'Inicio', headerShown: false, tabBarIcon: icono('home-outline') }} />
+      <Tabs.Screen name="explorar" options={{ title: 'Explorar', headerTitle: 'Explorador', tabBarIcon: icono('search') }} />
+      <Tabs.Screen name="mapa" options={{ title: 'Mapa', tabBarIcon: icono('map-outline') }} />
+      <Tabs.Screen name="album" options={{ title: 'Mi álbum', tabBarIcon: icono('book-outline') }} />
     </Tabs>
   );
 }

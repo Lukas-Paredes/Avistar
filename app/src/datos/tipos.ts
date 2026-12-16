@@ -11,6 +11,9 @@ export interface Credito {
   autor: string;
   licencia: string; // solo licencias con uso comercial (sin NC ni ND)
   fecha?: string;
+  licencia_url?: string | null;
+  fuente?: string;
+  cambios?: string;
 }
 
 /** Especie, igual que datos/procesados/especies.json (ver docs/ESPECIES.md). */
@@ -56,6 +59,7 @@ export interface PropiedadesLugar {
   /** [longitud, latitud] */
   centro: [number, number];
   superficie_ha: number | null;
+  superficie_calculada_ha?: number | null;
   /** Categoría según la fuente (Parque, Reserva, Monumento, Santuario). */
   categoria_fuente?: string;
   /** 'OpenStreetMap' para humedales y zonas de datos/procesados/zonas_aves.geojson (ODbL); vacío = SNASPE (BCN). */
@@ -102,4 +106,25 @@ export interface TextoAve {
   licencia_url: string;
   modificado: boolean;
   resumen: string;
+}
+
+/** Foto y descripción de cada lugar (datos/procesados/lugares_fichas.json). */
+export interface FichaLugar {
+  lugar: string;
+  foto: Credito | null;
+  descripcion: { texto: string; titulo?: string; url?: string; historial?: string; licencia: string } | null;
+}
+
+/** Selección de lugares (datos/procesados/lugares_seleccion.json, docs/LUGARES_SELECCION.md). */
+export interface SeleccionLugar {
+  lugar: string;
+  mostrar: boolean;
+  motivo: string;
+  destacado: boolean;
+  /** Solo en Los Lagos: "Chiloé", "Llanquihue y Osorno" o "Patagonia Verde". */
+  subzona: string | null;
+  puntaje: number;
+  especies: number;
+  /** Aves que algún mes son muy probables o a veces. */
+  especies_frecuentes: number;
 }

@@ -2,7 +2,8 @@
 // Guarda el lugar (parque) y no las coordenadas exactas.
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Linking, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { Linking, Pressable, ScrollView, TextInput, View } from 'react-native';
+import { Text } from '../componentes/Texto';
 import { useEstado } from '../almacen/Estado';
 import { AvisoEjemplo, Boton, s, Seccion } from '../componentes/ui';
 import { SelectorLugar } from '../componentes/SelectorLugar';
@@ -36,9 +37,9 @@ export default function Anotar() {
   async function guardar() {
     if (!elegida) return;
     if (esRara && !pedirConfirmar) return setPedirConfirmar(true);
-    await anotar({ especie: elegida.id, lugar: lugarId });
-    if (router.canGoBack()) router.back();
-    else router.replace('/album');
+    const id = await anotar({ especie: elegida.id, lugar: lugarId });
+    // Queda anotada; se ofrece compartirla (la persona decide si comparte o no).
+    router.replace(`/compartir/${id}`);
   }
 
   return (
@@ -58,8 +59,9 @@ export default function Anotar() {
             value={busqueda}
             onChangeText={setBusqueda}
             placeholder="Busca por nombre"
+            placeholderTextColor={color.textoSuave}
             accessibilityLabel="Buscar ave por nombre"
-            style={{ fontSize: letra.normal, borderWidth: 1, borderColor: color.borde, borderRadius: 10, padding: 12, backgroundColor: color.fondo }}
+            style={{ fontSize: letra.normal, borderWidth: 1, borderColor: color.borde, borderRadius: 10, padding: 12, backgroundColor: color.fondo, color: color.texto }}
           />
           {!busqueda && lugarId && HAY_PRESENCIA && <Text style={s.textoSuave}>Mostrando las aves de {lugar(lugarId)?.properties.nombre} en {MESES[mes - 1]}.</Text>}
           {elegida && !opciones.some((e) => e.id === elegida.id) && (
