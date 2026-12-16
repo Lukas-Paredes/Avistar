@@ -1,7 +1,7 @@
 // Bosque del sur en papel recortado (coigües, nalcas, helechos, volcán). Formas en formas.json.
 // Se dibuja pegado abajo y recortado a lo ancho/alto (como una foto "cover").
 import { memo } from 'react';
-import Svg, { Circle, Path } from 'react-native-svg';
+import Svg, { Circle, G, Path } from 'react-native-svg';
 import formas from './formas.json';
 
 const B = formas.bosque;
@@ -16,8 +16,13 @@ export const Bosque = memo(function Bosque({ ancho, alto, paleta = 'dia' }: { an
         if ('circulo' in c && c.circulo) return <Circle key={i} cx={c.circulo[0]} cy={c.circulo[1]} r={c.circulo[2]} fill={f} />;
         if ('trazo' in c && c.trazo) return <Path key={i} d={c.d} stroke={f} strokeWidth={c.trazo} fill="none" strokeLinecap="round" />;
         if (c.rol === 'cielo') return <Path key={i} d={c.d} fill={f} />;
-        // Borde color cielo: el corte de papel entre capas.
-        return <Path key={i} d={c.d} fill={f} stroke={pal.corte} strokeWidth={2.4} strokeLinejoin="round" />;
+        // Borde color cielo detrás de cada capa: el corte de papel (el relleno va encima, como paint-order: stroke).
+        return (
+          <G key={i}>
+            <Path d={c.d} fill={pal.corte} stroke={pal.corte} strokeWidth={2.4} strokeLinejoin="round" />
+            <Path d={c.d} fill={f} />
+          </G>
+        );
       })}
     </Svg>
   );

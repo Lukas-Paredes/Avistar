@@ -79,11 +79,11 @@
    "siete": {
     "colaAtras": "#1E2B57",
     "cuerpo": "#6E7A22",
-    "flancos": "#3B5BA5",
-    "mejilla": "#F2D044",
+    "flancos": "#9AA3B0",
+    "mejilla": "#A9B1BD",
     "pecho": "#D2452D",
     "zigzag": "#FFFFFF",
-    "ceja": "#E98B2A",
+    "ceja": "#F2D044",
     "pico": "#1E2B57",
     "ojo": "#FFFFFF",
     "pupila": "#1B1B1F"
@@ -91,8 +91,8 @@
    "carpintero": {
     "colaAtras": "#17171A",
     "cuerpo": "#3A3A40",
-    "flancos": "#6E6E76",
-    "mejilla": "#9A9AA2",
+    "flancos": "#9AA3B0",
+    "mejilla": "#A9B1BD",
     "pecho": "#C8202F",
     "zigzag": "#FFFFFF",
     "ceja": "#E85A4F",

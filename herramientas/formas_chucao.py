@@ -49,9 +49,9 @@ CHUCAO = {
     "trajes": {
         "natural": {"colaAtras": "#5E4C36", "cuerpo": "#7D6A4C", "flancos": "#9AA3B0", "mejilla": "#A9B1BD", "pecho": "#DD6B2E",
                      "zigzag": "#FFFFFF", "ceja": "#DD6B2E", "pico": "#6D727C", "ojo": "#FFFFFF", "pupila": "#1B1B1F"},
-        "siete": {"colaAtras": "#1E2B57", "cuerpo": "#6E7A22", "flancos": "#3B5BA5", "mejilla": "#F2D044", "pecho": "#D2452D",
-                   "zigzag": "#FFFFFF", "ceja": "#E98B2A", "pico": "#1E2B57", "ojo": "#FFFFFF", "pupila": "#1B1B1F"},
-        "carpintero": {"colaAtras": "#17171A", "cuerpo": "#3A3A40", "flancos": "#6E6E76", "mejilla": "#9A9AA2", "pecho": "#C8202F",
+        "siete": {"colaAtras": "#1E2B57", "cuerpo": "#6E7A22", "flancos": "#9AA3B0", "mejilla": "#A9B1BD", "pecho": "#D2452D",
+                   "zigzag": "#FFFFFF", "ceja": "#F2D044", "pico": "#1E2B57", "ojo": "#FFFFFF", "pupila": "#1B1B1F"},
+        "carpintero": {"colaAtras": "#17171A", "cuerpo": "#3A3A40", "flancos": "#9AA3B0", "mejilla": "#A9B1BD", "pecho": "#C8202F",
                         "zigzag": "#FFFFFF", "ceja": "#E85A4F", "pico": "#6E6E76", "ojo": "#FFFFFF", "pupila": "#1B1B1F"},
         "noche": {"colaAtras": "#5E5D5A", "cuerpo": "#8E8C88", "flancos": "#C9C6BF", "mejilla": "#E0DDD6", "pecho": "#B9524A",
                    "zigzag": "#F4F1EA", "ceja": "#F2B4A0", "pico": "#5E5D5A", "ojo": "#F4F1EA", "pupila": "#111214"},
