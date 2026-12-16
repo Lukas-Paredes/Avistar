@@ -1,5 +1,4 @@
 // Mi álbum: lo tuyo, en casa. Láminas (Mundos, Parques o Todas), Logros, Salidas (dudas por resolver y postales) y Guardadas.
-// Minijuego del día cuando quieras: sin rachas ni presión.
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
@@ -79,19 +78,6 @@ export default function Album() {
           <Text style={{ fontSize: 16, fontWeight: '800', color: '#FFFFFF' }}>{logros === 0 ? 'Gana logros para pintarlo' : `${logros} de 7 franjas`}</Text>
         </View>
         <Ionicons name="chevron-forward" size={20} color="#FFFFFF" />
-      </Pressable>
-
-      {/* Minijuego del día: cuando quieras, sin rachas. Un solo minijuego (5 cantos del sur). */}
-      <Pressable onPress={() => router.push('/oido')} accessibilityRole="button" accessibilityLabel="Minijuego del día: 5 cantos del sur. Cuando quieras, sin rachas."
-        style={{ flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: color.tarjeta, borderRadius: 20, padding: 12, borderWidth: 1, borderColor: color.borde }}>
-        <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: color.acento, alignItems: 'center', justifyContent: 'center' }}>
-          <Ionicons name="musical-notes" size={22} color={color.acentoTexto} />
-        </View>
-        <View style={{ flex: 1 }}>
-          <Text style={{ fontSize: 16, fontWeight: '800', color: color.texto }}>Minijuego del día</Text>
-          <Text style={{ fontSize: 13, color: color.textoSuave }}>5 cantos del sur · cuando quieras, sin rachas</Text>
-        </View>
-        <Ionicons name="chevron-forward" size={20} color={color.textoSuave} />
       </Pressable>
 
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: color.tarjeta, borderRadius: 16, paddingHorizontal: 14, borderWidth: 1.5, borderColor: color.riel }}>

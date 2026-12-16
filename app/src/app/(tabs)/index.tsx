@@ -23,6 +23,7 @@ import { prefsListas, leerPrefs, cambiarPrefs, usePrefs } from '../../almacen/Pr
 import { programarAvisos } from '../../almacen/Avisos';
 import { despedidas, llegadas, semana } from '../../datos/temporada';
 import { Chucao } from '../../componentes/chucao/Chucao';
+import { hoy, nivelDe, useJuegos } from '../../almacen/Juegos';
 import { color } from '../../tema';
 
 function Seccion({ texto, accion, onPress }: { texto: string; accion?: string; onPress?: () => void }) {
@@ -152,6 +153,10 @@ export default function Inicio() {
     && e.meses_presente?.includes(mes) && (e.zona_piloto === 'habitual' || e.zona_piloto === 'ocasional') && e.foto && !e.sensible)
     .sort((a, b) => Number(nuevas.has(b.id) || seVan.has(b.id)) - Number(nuevas.has(a.id) || seVan.has(a.id))), [mes, nuevas, seVan]);
 
+  const juegos = useJuegos();
+  const nivel = nivelDe(juegos.puntos);
+  const hayNovedad = !juegos.dias[hoy()];
+
   return (
     <View style={{ flex: 1, backgroundColor: color.fondo }}>
     {/* Franja fija bajo la hora del teléfono: lo que sube al deslizar no queda detrás de la hora (como Instagram). */}
@@ -169,9 +174,15 @@ export default function Inicio() {
             <Text style={{ fontSize: 14, color: color.textoSuave }}>{zona ?? 'Sur de Chile'}</Text>
           </View>
         </View>
-        <Pressable onPress={() => router.push('/configuracion')} accessibilityRole="button" accessibilityLabel="Configuración"
-          style={{ width: 48, height: 48, borderRadius: 99, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde, alignItems: 'center', justifyContent: 'center' }}>
-          <Ionicons name="settings-outline" size={22} color={color.texto} />
+        {/* Tu perfil: nivel, juego del día, avisos y misiones. El puntito avisa si hay algo nuevo (sin números que presionen). */}
+        <Pressable onPress={() => router.push('/perfil')} accessibilityRole="button"
+          accessibilityLabel={`Tu perfil, nivel ${nivel.n}${hayNovedad ? '. Hay algo nuevo' : ''}`}
+          style={{ width: 52, height: 52, borderRadius: 26, backgroundColor: color.osc, alignItems: 'center', justifyContent: 'center' }}>
+          <Ionicons name="person" size={24} color="#FFFFFF" />
+          <View style={{ position: 'absolute', bottom: -3, right: -3, minWidth: 22, height: 22, borderRadius: 11, paddingHorizontal: 4, backgroundColor: color.acento, borderWidth: 2, borderColor: color.fondo, alignItems: 'center', justifyContent: 'center' }}>
+            <Text style={{ fontSize: 11, fontWeight: '800', color: color.acentoTexto }}>{nivel.n}</Text>
+          </View>
+          {hayNovedad && <View style={{ position: 'absolute', top: 0, right: 0, width: 13, height: 13, borderRadius: 7, backgroundColor: '#D9483B', borderWidth: 2, borderColor: color.fondo }} />}
         </Pressable>
       </View>
 
