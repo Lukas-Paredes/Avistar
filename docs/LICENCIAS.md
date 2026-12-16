@@ -37,3 +37,14 @@ El validador (`python3 herramientas/validar_licencias.py`) revisa que cada archi
 | `lugares_fichas.json`, `lugares_fotos/*.webp` | Wikimedia Commons: foto de cada lugar (la de Wikidata o una de su categoría de Commons); licencia, autor y enlace revisados foto por foto y guardados en `lugares_fichas.json` (ver `docs/LUGARES_FICHAS.md`) | Autor indicado en cada foto | CC0, dominio público, CC BY o CC BY-SA (según cada foto; las demás se descartan) | https://commons.wikimedia.org/ | 2026-12-16 |
 | `lugares_fichas.json` | Wikipedia en español: primeras oraciones del artículo de cada lugar (título, enlace, revisión e historial guardados en cada lugar) | Colaboradores de Wikipedia (lista completa en el historial de cada artículo) | CC BY-SA 4.0 | https://es.wikipedia.org/ | 2026-12-16 |
 | `lugares_fichas.json` | Wikidata: qué foto, categoría de Commons y artículo de Wikipedia corresponden a cada lugar | Colaboradores de Wikidata | CC0 1.0 | https://www.wikidata.org/ | 2026-12-16 |
+
+## Recursos de la app (no son datos)
+
+Letras y bibliotecas que van dentro de la app. Todas permiten uso comercial.
+
+| Recurso | Fuente | Autor | Licencia | Enlace | Fecha |
+| --- | --- | --- | --- | --- | --- |
+| Letra Bricolage Grotesque (títulos), paquete `@expo-google-fonts/bricolage-grotesque` | Google Fonts | Mathieu Triay | SIL Open Font License 1.1 | https://fonts.google.com/specimen/Bricolage+Grotesque | 2026-12-16 |
+| Letra Figtree (texto), paquete `@expo-google-fonts/figtree` | Google Fonts | Erik Kennedy | SIL Open Font License 1.1 | https://fonts.google.com/specimen/Figtree | 2026-12-16 |
+| Letra Atkinson Hyperlegible ("Letra más fácil de leer"), paquete `@expo-google-fonts/atkinson-hyperlegible` | Google Fonts | Braille Institute of America | SIL Open Font License 1.1 | https://fonts.google.com/specimen/Atkinson+Hyperlegible | 2026-12-16 |
+| Motor de mapas MapLibre GL JS 5 | MapLibre | Colaboradores de MapLibre | BSD 3-Clause | https://github.com/maplibre/maplibre-gl-js | 2026-12-15 |
