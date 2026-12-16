@@ -2,7 +2,8 @@
 // la foto queda más clara y sin sello. Si todavía no hay foto con licencia, un espacio con su nombre.
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from './Texto';
 import { fuenteFoto } from '../datos';
 import type { Especie } from '../datos/tipos';
 import { color } from '../tema';
@@ -24,8 +25,8 @@ export function FotoAve({ especie, vista, alto = 96, redondeo = 12, atenuar = tr
         </View>
       )}
       {vista && (
-        <View style={{ position: 'absolute', top: 6, right: 6, backgroundColor: color.bosque, borderRadius: 999, padding: 3 }}>
-          <Ionicons name="checkmark" size={Math.max(14, alto * 0.12)} color="#fff" />
+        <View style={{ position: 'absolute', top: 6, right: 6, backgroundColor: color.acento, borderWidth: 1.5, borderColor: color.osc, borderRadius: 999, padding: 3 }}>
+          <Ionicons name="checkmark" size={Math.max(14, alto * 0.12)} color={color.acentoTexto} />
         </View>
       )}
     </View>

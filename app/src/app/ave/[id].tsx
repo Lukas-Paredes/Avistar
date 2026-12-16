@@ -2,10 +2,12 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Linking, Pressable, ScrollView, Text, View } from 'react-native';
+import { Linking, Pressable, ScrollView, View } from 'react-native';
+import { Text } from '../../componentes/Texto';
 import { useEstado } from '../../almacen/Estado';
 import { Canto } from '../../componentes/Canto';
-import { Creditos, LineaCredito } from '../../componentes/Creditos';
+import { LineaCredito } from '../../componentes/Creditos';
+import { FranjaPlumaje } from '../../componentes/Marca';
 import { FotoAve } from '../../componentes/FotoAve';
 import { especie, MESES, mesActual, TEXTO_NIVEL, textoDe } from '../../datos';
 import { dondeVerAve, nombreCorto, regionDe } from '../../datos/explorar';
@@ -14,14 +16,6 @@ import { color, nivelColor } from '../../tema';
 const CATEGORIA: Record<string, string> = {
   CR: 'En peligro crítico', EN: 'En peligro', VU: 'Vulnerable', NT: 'Casi amenazada', LC: 'Preocupación menor', DD: 'Datos insuficientes',
 };
-
-function Etiqueta({ texto, fuerte }: { texto: string; fuerte?: boolean }) {
-  return (
-    <View style={{ paddingHorizontal: 12, paddingVertical: 6, borderRadius: 999, backgroundColor: fuerte ? color.tierra : color.bosqueClaro }}>
-      <Text style={{ fontSize: 14, fontWeight: '700', color: fuerte ? '#fff' : color.bosque }}>{texto}</Text>
-    </View>
-  );
-}
 
 /** 12 cuadritos: en qué meses se ha visto en ese lugar. */
 function Meses({ porMes }: { porMes: (string | null)[] }) {
@@ -41,100 +35,131 @@ function Meses({ porMes }: { porMes: (string | null)[] }) {
   );
 }
 
+const ESTATUS: Record<string, string> = {
+  residente: 'Todo el año', visitante_estival: 'Llega en verano', visitante_invernal: 'Llega en invierno',
+};
+
 export default function FichaAve() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { vistas } = useEstado();
   const [leerMas, setLeerMas] = useState(false);
   const [masLugares, setMasLugares] = useState(false);
+  const [verCreditos, setVerCreditos] = useState(false);
   const e = especie(id);
   if (!e) return <Text>No encontramos esta ave.</Text>;
   const vista = vistas.has(e.id);
   const texto = textoDe(e.id);
   const donde = dondeVerAve(e.id);
+  const mes = mesActual();
+  const esteMes = donde.filter((d) => d.porMes[mes - 1]);
+  const muyProbable = esteMes.filter((d) => d.porMes[mes - 1] === 'muy_probable');
   const chile = e.conservacion.chile?.categoria;
+  const cat = chile ?? e.conservacion.uicn?.categoria;
+  const linea = [e.estatus ? ESTATUS[e.estatus] : null, e.endemica ? 'Solo en Chile' : null, cat ? CATEGORIA[cat] ?? cat : null].filter(Boolean).join(' · ');
+  const corto = (n: string) => n.replace(/^(Parque Nacional|Reserva Nacional|Monumento Natural|Santuario de la Naturaleza|Sitio RHRAP) /, '');
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: color.fondo }} contentContainerStyle={{ paddingBottom: 32 }}>
-      <Stack.Screen options={{ title: e.nombre_comun }} />
-      <FotoAve especie={e} vista={vista} alto={300} redondeo={0} atenuar={false} />
-      <View style={{ padding: 16, gap: 14 }}>
-        <View>
-          <Text style={{ fontSize: 32, fontWeight: '800', color: color.texto }} accessibilityRole="header">{e.nombre_comun}</Text>
-          <Text style={{ fontSize: 17, fontStyle: 'italic', color: color.textoSuave }}>{e.nombre_cientifico}</Text>
-        </View>
-
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-          {e.endemica && <Etiqueta texto="Solo en Chile" />}
-          {e.estatus === 'visitante_estival' && <Etiqueta texto="Llega en verano" />}
-          {e.estatus === 'visitante_invernal' && <Etiqueta texto="Llega en invierno" />}
-          {e.estatus === 'residente' && <Etiqueta texto="Todo el año" />}
-          {chile && ['CR', 'EN', 'VU'].includes(chile) && <Etiqueta texto={CATEGORIA[chile]} fuerte />}
-        </View>
-
-        {e.sonido && <Canto sonido={e.sonido} nombre={e.nombre_comun} />}
-
-        {vista ? (
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-            <Ionicons name="checkmark-circle" size={26} color={color.bosque} />
-            <Text style={{ fontSize: 18, fontWeight: '700', color: color.bosque }}>Ya la viste</Text>
+    <View style={{ flex: 1, backgroundColor: color.fondo }}>
+      <Stack.Screen options={{ title: '' }} />
+      <ScrollView contentContainerStyle={{ paddingBottom: 24 }}>
+        <FotoAve especie={e} vista={vista} alto={280} redondeo={0} atenuar={false} />
+        <FranjaPlumaje />
+        <View style={{ padding: 16, gap: 14 }}>
+          <View>
+            <Text style={{ fontSize: 34, fontWeight: '800', lineHeight: 36, color: color.texto }} accessibilityRole="header">{e.nombre_comun}</Text>
+            <Text style={{ fontSize: 15, fontStyle: 'italic', color: color.textoSuave, marginTop: 2 }}>{e.nombre_cientifico}</Text>
           </View>
-        ) : (
-          <Pressable onPress={() => router.push(`/anotar?especie=${e.id}`)} accessibilityRole="button" accessibilityLabel={`La vi: anotar ${e.nombre_comun}`}
-            style={{ flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center', minHeight: 54, borderRadius: 14, borderWidth: 2, borderColor: color.bosque, backgroundColor: color.tarjeta }}>
-            <Ionicons name="checkmark-circle-outline" size={24} color={color.bosque} />
-            <Text style={{ fontSize: 18, fontWeight: '800', color: color.bosque }}>La vi</Text>
-          </Pressable>
-        )}
+          {linea.length > 0 && (
+            <Text style={{ fontSize: 15, fontWeight: '600', color: chile && ['CR', 'EN', 'VU'].includes(chile) ? color.tierra : color.texto }}>{linea}</Text>
+          )}
 
-        {texto && (
-          <View style={{ gap: 4 }}>
-            <Text style={{ fontSize: 17, lineHeight: 25, color: color.texto }} numberOfLines={leerMas ? undefined : 4}>{texto.resumen}</Text>
-            <Pressable onPress={() => setLeerMas(!leerMas)} accessibilityRole="button" style={{ minHeight: 36, justifyContent: 'center', alignSelf: 'flex-start' }}>
-              <Text style={{ color: color.bosque, fontWeight: '700' }}>{leerMas ? 'Leer menos' : 'Leer más'}</Text>
-            </Pressable>
-          </View>
-        )}
-
-        <Text style={{ fontSize: 24, fontWeight: '800', color: color.texto }} accessibilityRole="header">Dónde encontrarla</Text>
-        {e.sensible && <Text style={{ fontSize: 15, color: color.textoSuave }}>Ave sensible: mostramos solo el parque, nunca el punto exacto. Mírala de lejos.</Text>}
-        {donde.length === 0 && <Text style={{ fontSize: 17, color: color.textoSuave }}>Todavía no hay registros abiertos de esta ave en los parques del mapa.</Text>}
-        {(masLugares ? donde : donde.slice(0, 5)).map((d) => (
-          <Pressable key={d.lugar.properties.id} onPress={() => router.push(`/lugar/${d.lugar.properties.id}`)} accessibilityRole="button"
-            accessibilityLabel={`${d.lugar.properties.nombre}, ${TEXTO_NIVEL[d.mejorNivel]}`}
-            style={{ backgroundColor: color.tarjeta, borderRadius: 14, padding: 12, gap: 8, borderWidth: 1, borderColor: color.borde }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-              <View style={{ flex: 1 }}>
-                <Text style={{ fontSize: 17, fontWeight: '700', color: color.texto }}>{d.lugar.properties.nombre}</Text>
-                <Text style={{ fontSize: 14, color: color.textoSuave }}>{nombreCorto(regionDe(d.lugar))}</Text>
-              </View>
-              <Text style={{ fontSize: 14, fontWeight: '800', color: nivelColor[d.mejorNivel] }}>{TEXTO_NIVEL[d.mejorNivel]}</Text>
-              <Ionicons name="chevron-forward" size={20} color={color.bosque} />
+          <View style={{ flexDirection: 'row', gap: 10 }}>
+            {e.sonido && <Canto sonido={e.sonido} nombre={e.nombre_comun} />}
+            <View style={{ flex: 1, minHeight: 64, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.riel, borderRadius: 16, paddingHorizontal: 12, paddingVertical: 8, justifyContent: 'center' }}>
+              <Text style={{ fontSize: 20, fontWeight: '800', color: color.texto }}>{esteMes.length} {esteMes.length === 1 ? 'lugar' : 'lugares'}</Text>
+              <Text style={{ fontSize: 12, color: color.textoSuave }}>para verla este mes</Text>
             </View>
-            <Meses porMes={d.porMes} />
-          </Pressable>
-        ))}
-        {donde.length > 5 && (
-          <Pressable onPress={() => setMasLugares(!masLugares)} accessibilityRole="button" style={{ minHeight: 40, justifyContent: 'center' }}>
-            <Text style={{ color: color.bosque, fontWeight: '700' }}>{masLugares ? 'Ver menos' : `Ver los ${donde.length} lugares`}</Text>
-          </Pressable>
-        )}
+          </View>
 
-        <View style={{ gap: 4 }}>
-          <Text style={{ fontSize: 15, color: color.textoSuave }}>Familia {e.familia ?? 'sin dato'}{chile ? ` · En Chile: ${CATEGORIA[chile] ?? chile}` : ''}{e.conservacion.uicn ? ` · Mundo: ${CATEGORIA[e.conservacion.uicn.categoria] ?? e.conservacion.uicn.categoria}` : ''}</Text>
+          {muyProbable.length > 0 && (
+            <>
+              <Text style={{ fontSize: 14, fontWeight: '700', color: color.texto }}>Muy probable en {MESES[mes - 1].toLowerCase()} en</Text>
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6 }}>
+                {muyProbable.slice(0, 8).map((d) => (
+                  <Pressable key={d.lugar.properties.id} onPress={() => router.push(`/lugar/${d.lugar.properties.id}`)} accessibilityRole="button"
+                    accessibilityLabel={d.lugar.properties.nombre}
+                    style={{ minHeight: 44, justifyContent: 'center', paddingHorizontal: 16, borderRadius: 99, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.riel }}>
+                    <Text style={{ fontSize: 14, fontWeight: '600', color: color.texto }}>{corto(d.lugar.properties.nombre)}</Text>
+                  </Pressable>
+                ))}
+              </ScrollView>
+            </>
+          )}
+
+          {texto && (
+            <View style={{ gap: 2 }}>
+              <Text style={{ fontSize: 16, lineHeight: 23, color: color.texto }} numberOfLines={leerMas ? undefined : 3}>{texto.resumen}</Text>
+              <Pressable onPress={() => setLeerMas(!leerMas)} accessibilityRole="button" style={{ minHeight: 36, justifyContent: 'center', alignSelf: 'flex-start' }}>
+                <Text style={{ color: color.bosque, fontWeight: '700', fontSize: 14 }}>{leerMas ? 'Leer menos' : 'Leer más'}</Text>
+              </Pressable>
+            </View>
+          )}
+
+          <Text style={{ fontSize: 18, fontWeight: '800', color: color.texto }} accessibilityRole="header">Dónde encontrarla</Text>
+          {e.sensible && <Text style={{ fontSize: 14, color: color.textoSuave }}>Ave sensible: mostramos solo el parque, nunca el punto exacto. Mírala de lejos.</Text>}
+          {donde.length === 0 && <Text style={{ fontSize: 15, color: color.textoSuave }}>Todavía no hay registros abiertos de esta ave en los lugares del mapa.</Text>}
+          {(masLugares ? donde : donde.slice(0, 3)).map((d) => (
+            <Pressable key={d.lugar.properties.id} onPress={() => router.push(`/lugar/${d.lugar.properties.id}`)} accessibilityRole="button"
+              accessibilityLabel={`${d.lugar.properties.nombre}, ${TEXTO_NIVEL[d.mejorNivel]}`}
+              style={{ backgroundColor: color.tarjeta, borderRadius: 16, padding: 12, gap: 8, borderWidth: 1, borderColor: color.borde }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                <View style={{ flex: 1 }}>
+                  <Text style={{ fontSize: 16, fontWeight: '700', color: color.texto }}>{d.lugar.properties.nombre}</Text>
+                  <Text style={{ fontSize: 13, color: color.textoSuave }}>{nombreCorto(regionDe(d.lugar))}</Text>
+                </View>
+                <Text style={{ fontSize: 13, fontWeight: '700', color: nivelColor[d.mejorNivel] }}>{d.mejorNivel === 'muy_probable' ? '● ' : ''}{TEXTO_NIVEL[d.mejorNivel]}</Text>
+                <Ionicons name="chevron-forward" size={20} color={color.bosque} />
+              </View>
+              <Meses porMes={d.porMes} />
+            </Pressable>
+          ))}
+          {donde.length > 3 && (
+            <Pressable onPress={() => setMasLugares(!masLugares)} accessibilityRole="button" style={{ minHeight: 44, justifyContent: 'center' }}>
+              <Text style={{ color: color.bosque, fontWeight: '700' }}>{masLugares ? 'Ver menos' : `Ver los ${donde.length} lugares`}</Text>
+            </Pressable>
+          )}
+
+          <Pressable onPress={() => setVerCreditos(!verCreditos)} accessibilityRole="button" style={{ minHeight: 36, justifyContent: 'center' }}>
+            <Text style={{ fontSize: 12, color: color.textoSuave }}>
+              {e.foto ? `Foto: ${e.foto.autor}, ${e.foto.licencia} · ` : ''}<Text style={{ fontSize: 12, color: color.textoSuave, textDecorationLine: 'underline' }}>{verCreditos ? 'Ocultar créditos' : 'Créditos'}</Text>
+            </Text>
+          </Pressable>
+          {verCreditos && (
+            <View style={{ gap: 6 }}>
+              {e.foto && <LineaCredito texto={`Foto: ${e.foto.autor} · ${e.foto.licencia}${e.foto.fuente ? ` · ${e.foto.fuente}` : ''}${e.foto.cambios ? ` · ${e.foto.cambios}` : ''}`} />}
+              {e.foto?.pagina && <Enlace texto="Ver la foto original" url={e.foto.pagina} />}
+              {e.sonido && <LineaCredito texto={`Canto: ${e.sonido.autor} · ${e.sonido.licencia}`} />}
+              {e.sonido?.pagina && <Enlace texto="Ver la grabación original" url={e.sonido.pagina} />}
+              {texto && <LineaCredito texto={`Texto: Wikipedia, «${texto.titulo}»${texto.modificado ? ' (modificado)' : ''} · ${texto.licencia}`} />}
+              {texto && <Enlace texto="Ver autores del texto" url={texto.historial} />}
+              <LineaCredito texto={`Familia ${e.familia ?? 'sin dato'}. Dónde y cuándo: registros de GBIF (CC0 y CC BY 4.0). Datos: MMA y Wikidata.`} />
+              <LineaCredito texto="Escucha el canto para aprender; no lo pongas en terreno para atraer aves." />
+            </View>
+          )}
         </View>
+      </ScrollView>
 
-        <Creditos>
-          {e.foto && <LineaCredito texto={`Foto: ${e.foto.autor} · ${e.foto.licencia}${e.foto.fuente ? ` · ${e.foto.fuente}` : ''}${e.foto.licencia?.includes('BY') ? ' · achicada para la app' : ''}`} />}
-          {e.foto?.pagina && <Enlace texto="Ver la foto original" url={e.foto.pagina} />}
-          {e.sonido && <LineaCredito texto={`Canto: ${e.sonido.autor} · ${e.sonido.licencia}`} />}
-          {e.sonido?.pagina && <Enlace texto="Ver la grabación original" url={e.sonido.pagina} />}
-          {texto && <LineaCredito texto={`Texto: Wikipedia, «${texto.titulo}»${texto.modificado ? ' (modificado)' : ''} · ${texto.licencia}`} />}
-          {texto && <Enlace texto="Ver autores del texto" url={texto.historial} />}
-          <LineaCredito texto="Dónde y cuándo: registros de GBIF (CC0 y CC BY 4.0). Datos: MMA y Wikidata." />
-          <LineaCredito texto="Escucha el canto para aprender; no lo pongas en terreno para atraer aves." />
-        </Creditos>
+      {/* Anotar avistamiento, fijo abajo */}
+      <View style={{ paddingHorizontal: 16, paddingTop: 10, paddingBottom: 12, gap: 6, backgroundColor: color.fondo, borderTopWidth: 1, borderColor: color.borde }}>
+        <Pressable onPress={() => router.push(`/anotar?especie=${e.id}`)} accessibilityRole="button" accessibilityLabel={`Anotar avistamiento de ${e.nombre_comun}`}
+          style={({ pressed }) => ({ minHeight: 54, borderRadius: 18, backgroundColor: color.acento, borderWidth: 1.5, borderColor: color.osc,
+            alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8, opacity: pressed ? 0.85 : 1 })}>
+          {vista && <Ionicons name="checkmark-circle" size={22} color={color.acentoTexto} />}
+          <Text style={{ fontSize: 18, fontWeight: '800', color: color.acentoTexto }}>{vista ? 'Ya la viste · Anotar otra vez' : 'Anotar avistamiento'}</Text>
+        </Pressable>
+        <Text style={{ fontSize: 12, color: color.textoSuave, textAlign: 'center' }}>Avista a distancia. Si se va, se fue.</Text>
       </View>
-    </ScrollView>
+    </View>
   );
 }
 

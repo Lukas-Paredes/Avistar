@@ -2,7 +2,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Stack } from 'expo-router';
 import { useState } from 'react';
-import { FlatList, Text, TextInput, View } from 'react-native';
+import { FlatList, TextInput, View } from 'react-native';
+import { Text } from '../componentes/Texto';
 import { useEstado } from '../almacen/Estado';
 import { TarjetaParque } from '../componentes/Tarjetas';
 import { buscarLugares, mesActual } from '../datos';

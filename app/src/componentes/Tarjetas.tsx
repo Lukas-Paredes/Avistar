@@ -1,7 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
+import { Text } from './Texto';
 import { TEXTO_NIVEL } from '../datos';
 import { fichaLugar } from '../datos/explorar';
 import { FOTOS_LUGARES } from '../datos/reales/lugares_fotos.generado';
@@ -57,7 +58,7 @@ export function FotoLugar({ lugar, alto, sinTexto }: { lugar: Lugar; alto: numbe
     <Image source={foto} style={{ height: alto, width: '100%' }} contentFit="cover" cachePolicy="disk"
       accessibilityLabel={`Foto de ${lugar.properties.nombre}`} />
   ) : (
-    <View style={{ height: alto, backgroundColor: color.bosque, justifyContent: 'flex-end', padding: 12 }}>
+    <View style={{ height: alto, backgroundColor: color.osc, justifyContent: 'flex-end', padding: 12 }}>
       <Ionicons name="image-outline" size={28} color="rgba(255,255,255,0.5)" style={{ position: 'absolute', top: 12, right: 12 }} />
       {!sinTexto && <Text style={{ color: 'rgba(255,255,255,0.7)', fontSize: 13 }}>Foto en camino</Text>}
     </View>

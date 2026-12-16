@@ -2,7 +2,8 @@
 // Mostrar autor y licencia es obligatorio, pero no tiene que tapar la foto ni el texto.
 import { Ionicons } from '@expo/vector-icons';
 import { useState, type ReactNode } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
+import { Text } from './Texto';
 import { color } from '../tema';
 
 export function Creditos({ children, claro }: { children: ReactNode; claro?: boolean }) {

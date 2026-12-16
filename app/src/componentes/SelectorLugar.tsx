@@ -1,6 +1,7 @@
 // Buscador de lugares (son más de 100: no caben como botones).
 import { useState } from 'react';
-import { Pressable, Text, TextInput, View } from 'react-native';
+import { Pressable, TextInput, View } from 'react-native';
+import { Text } from './Texto';
 import { buscarLugares } from '../datos';
 import { color, letra } from '../tema';
 import { s } from './ui';

@@ -1,6 +1,7 @@
 // Créditos, licencias y privacidad (lo que antes estaba en Perfil).
 import { useState } from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
+import { Text } from '../componentes/Texto';
 import { useEstado } from '../almacen/Estado';
 import { Boton, s, Seccion } from '../componentes/ui';
 import { color } from '../tema';

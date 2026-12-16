@@ -106,3 +106,41 @@ export const COLECCIONES: Coleccion[] = [
   { id: 'amenazadas', titulo: 'Amenazadas', detalle: 'En peligro crítico, en peligro o vulnerables en Chile. Míralas siempre de lejos', fuente: 'Clasificación de especies (MMA)', ids: porFiltro((e) => ['CR', 'EN', 'VU'].includes(e.conservacion.chile?.categoria ?? '')) },
 ];
 export const coleccion = (id: string) => COLECCIONES.find((c) => c.id === id);
+
+// ---------- Para la portada ----------
+const cacheLugaresMes = new Map<string, number>();
+/** En cuántos lugares del sur es muy probable ver el ave este mes. */
+export function lugaresDelSurEsteMes(especieId: string, mes: number) {
+  const k = `${especieId}-${mes}`;
+  if (!cacheLugaresMes.has(k)) {
+    cacheLugaresMes.set(k, presenciaDe({ especie: especieId }).filter((p) => {
+      const l = lugar(p.lugar);
+      return l && regionesDe(l).some((r) => PILOTO.includes(r)) && p.porMes[mes - 1] === 'muy_probable';
+    }).length);
+  }
+  return cacheLugaresMes.get(k)!;
+}
+
+/** Aves del sur fáciles de ver este mes, con foto (las más repartidas primero). */
+export function avesParaVerAhora(mes: number, cuantas = 10) {
+  return especies
+    .filter((e) => e.zona_piloto && e.foto)
+    .map((e) => ({ e, n: lugaresDelSurEsteMes(e.id, mes) }))
+    .filter((x) => x.n > 0)
+    .sort((a, b) => b.n - a.n)
+    .slice(0, cuantas)
+    .map((x) => x.e);
+}
+
+/** Ave con foto que representa una colección (la registrada en más lugares). */
+export function aveDePortada(ids: Set<string>) {
+  return [...ids].map((id) => especie(id)).filter((e): e is Especie => !!e?.foto)
+    .sort((a, b) => presenciaDe({ especie: b.id }).length - presenciaDe({ especie: a.id }).length)[0];
+}
+
+/** Lugar con foto que representa una región (parques primero, luego los con más aves). */
+export function lugarDePortada(region: string) {
+  return lugaresDeRegion(region).filter((l) => fichaLugar(l.properties.id)?.foto)
+    .sort((a, b) => Number(b.properties.tipo === 'parque') - Number(a.properties.tipo === 'parque') ||
+      presenciaDe({ lugar: b.properties.id }).length - presenciaDe({ lugar: a.properties.id }).length)[0];
+}

@@ -2,7 +2,8 @@
 import * as Location from 'expo-location';
 import { router } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../../componentes/Texto';
 import { useEstado } from '../../almacen/Estado';
 import { AvisoEjemplo, Boton, s } from '../../componentes/ui';
 import { MapaLugares, type MapaRef } from '../../componentes/MapaLugares';

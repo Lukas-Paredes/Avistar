@@ -2,13 +2,15 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { FlatList, Pressable, Text, TextInput, View } from 'react-native';
+import { FlatList, Pressable, TextInput, View } from 'react-native';
+import { Text } from '../../componentes/Texto';
 import { useEstado } from '../../almacen/Estado';
 import { FotoAve } from '../../componentes/FotoAve';
 import { Progreso, TarjetaAve } from '../../componentes/Tarjetas';
 import { buscarEspecies, especie, especies, especiesDelSur } from '../../datos';
 import { COLECCIONES } from '../../datos/explorar';
-import { color, letra } from '../../tema';
+import { color, letra, temaActual } from '../../tema';
+import { Pluma } from '../../componentes/Marca';
 
 export default function Album() {
   const { vistas } = useEstado();
@@ -22,13 +24,22 @@ export default function Album() {
 
   const cabecera = (
     <View style={{ gap: 14, marginBottom: 4 }}>
+      <Pressable onPress={() => router.push('/colores')} accessibilityRole="button" accessibilityLabel={`Tu plumaje: ${temaActual.nombre}. Cambiar`}
+        style={{ flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: color.osc, borderRadius: 20, padding: 14 }}>
+        <Pluma alto={36} raquis={color.osc} />
+        <View style={{ flex: 1 }}>
+          <Text style={{ fontSize: 13, color: color.acentoClaro, fontWeight: '700' }}>TU PLUMAJE</Text>
+          <Text style={{ fontSize: 17, fontWeight: '800', color: '#FFFFFF' }}>{temaActual.nombre}</Text>
+        </View>
+        <Text style={{ fontSize: 14, fontWeight: '700', color: '#FFFFFF' }}>Cambiar</Text>
+      </Pressable>
       <View style={{ flexDirection: 'row', gap: 8 }}>
         {[{ v: true, t: 'Del sur' }, { v: false, t: 'Todo Chile' }].map(({ v, t: txt }) => (
           <Pressable key={txt} onPress={() => setSoloSur(v)} accessibilityRole="button" accessibilityState={{ selected: soloSur === v }}
             accessibilityLabel={v ? 'Ver aves de La Araucanía, Los Ríos y Los Lagos' : 'Ver todas las aves de Chile'}
             style={{ paddingHorizontal: 16, minHeight: 44, justifyContent: 'center', borderRadius: 22, borderWidth: 1, borderColor: color.borde,
-              backgroundColor: soloSur === v ? color.bosque : color.tarjeta }}>
-            <Text style={{ fontSize: 16, fontWeight: '700', color: soloSur === v ? '#fff' : color.texto }}>{txt}</Text>
+              backgroundColor: soloSur === v ? color.activo : color.tarjeta }}>
+            <Text style={{ fontSize: 16, fontWeight: '700', color: soloSur === v ? color.activoTexto : color.texto }}>{txt}</Text>
           </Pressable>
         ))}
       </View>

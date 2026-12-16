@@ -2,7 +2,8 @@
 // Guarda el lugar (parque) y no las coordenadas exactas.
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Linking, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { Linking, Pressable, ScrollView, TextInput, View } from 'react-native';
+import { Text } from '../componentes/Texto';
 import { useEstado } from '../almacen/Estado';
 import { AvisoEjemplo, Boton, s, Seccion } from '../componentes/ui';
 import { SelectorLugar } from '../componentes/SelectorLugar';

@@ -1,6 +1,7 @@
 // Una colección de aves (por ejemplo "Solo en Chile"): álbum con foto y nombre de cada ave.
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { FlatList, Text, View } from 'react-native';
+import { FlatList, View } from 'react-native';
+import { Text } from '../../componentes/Texto';
 import { useEstado } from '../../almacen/Estado';
 import { Creditos, LineaCredito } from '../../componentes/Creditos';
 import { Progreso, TarjetaAve } from '../../componentes/Tarjetas';

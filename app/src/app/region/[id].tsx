@@ -1,6 +1,7 @@
 // Una región: sus parques, reservas y monumentos, con foto y progreso de aves vistas.
 import { Stack, useLocalSearchParams } from 'expo-router';
-import { FlatList, Text, View } from 'react-native';
+import { FlatList, View } from 'react-native';
+import { Text } from '../../componentes/Texto';
 import { useEstado } from '../../almacen/Estado';
 import { Progreso, TarjetaParque } from '../../componentes/Tarjetas';
 import { avesDelLugar, especiesDeRegion, lugaresDeRegion, nombreCorto, regionPorSlug, fichaLugar } from '../../datos/explorar';

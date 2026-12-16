@@ -3,7 +3,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
 import { useRef } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
+import { Text } from './Texto';
 import type { Credito } from '../datos/tipos';
 import { color } from '../tema';
 
@@ -24,12 +25,12 @@ export function Canto({ sonido, nombre }: { sonido: Credito; nombre: string }) {
       }}
       accessibilityRole="button"
       accessibilityLabel={sonando ? `Detener el canto de ${nombre}` : `Escuchar el canto de ${nombre}`}
-      style={{ flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: color.bosque, borderRadius: 999, paddingVertical: 10, paddingLeft: 10, paddingRight: 20, alignSelf: 'flex-start' }}
+      style={{ flex: 1, minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.riel, borderRadius: 16, paddingHorizontal: 12, paddingVertical: 10 }}
     >
-      <View style={{ backgroundColor: '#fff', borderRadius: 999, width: 40, height: 40, alignItems: 'center', justifyContent: 'center' }}>
-        <Ionicons name={sonando ? 'pause' : 'play'} size={22} color={color.bosque} />
+      <View style={{ backgroundColor: color.activo, borderRadius: 999, width: 40, height: 40, alignItems: 'center', justifyContent: 'center' }}>
+        <Ionicons name={sonando ? 'pause' : 'play'} size={20} color={color.activoTexto} />
       </View>
-      <Text style={{ color: '#fff', fontSize: 17, fontWeight: '700' }}>{sonando ? 'Escuchando…' : cargando ? 'Cargando…' : 'Escuchar su canto'}</Text>
+      <Text style={{ color: color.texto, fontSize: 16, fontWeight: '700', flexShrink: 1 }}>{sonando ? 'Escuchando…' : cargando ? 'Cargando…' : 'Cómo suena'}</Text>
     </Pressable>
   );
 }
