@@ -15,3 +15,7 @@ La app lee los datos reales de `datos/procesados/`. `app/scripts/preparar-datos.
 Lista de `{ "lugar": id, "especie": id, "porMes": [12 valores] }`, enero primero. Cada valor es `"muy_probable"`, `"a_veces"`, `"rara"` o `null` (sin registros). Nunca coordenadas: solo lugar.
 
 Mientras no exista `datos/procesados/presencia.json`, la app dice "Pronto" donde iría la lista de aves por lugar. También lee `textos_wikipedia.json` (ver `docs/TEXTOS.md`) para la historia de cada ave.
+
+## `lugares_seleccion.json` (qué lugares mostrar)
+
+Un registro por cada lugar de `lugares.geojson` y `zonas_aves.geojson`: `mostrar`, `motivo`, `destacado`, `subzona` (solo Los Lagos: Chiloé, Llanquihue y Osorno, Patagonia Verde), `puntaje` (para ordenar), `especies`, `especies_frecuentes` (el número que conviene mostrar), `registros`, `meses_con_datos`, `con_foto`, `conteo_aproximado`. Detalle en `docs/LUGARES_SELECCION.md`.
