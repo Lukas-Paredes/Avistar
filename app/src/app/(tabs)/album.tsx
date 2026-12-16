@@ -1,4 +1,4 @@
-// Mi álbum (docs/REDISENO_2.md §4): Mundos (por defecto), Parques o Todas. Tarjetas que se dan vuelta.
+// Mi álbum: Láminas (Mundos, Parques o Todas), Logros, Postales (tus avistamientos para compartir) y Por ver.
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
@@ -9,7 +9,8 @@ import { GrillaLugares, useOrdenCercania } from '../../componentes/Cercania';
 import { Pluma } from '../../componentes/Marca';
 import { Lamina } from '../../componentes/Lamina';
 import { Text } from '../../componentes/Texto';
-import { buscarEspecies, especies, especiesDelSur, fuenteFoto, lugaresVisibles } from '../../datos';
+import { buscarEspecies, especie, especies, especiesDelSur, fuenteFoto, lugar, lugaresVisibles, MESES } from '../../datos';
+import { FotoAve } from '../../componentes/FotoAve';
 import { aveDePortada } from '../../datos/explorar';
 import { LOGROS, logrado } from '../../datos/logros';
 import mundosJson from '../../datos/reales/mundos.json';
@@ -36,6 +37,7 @@ export default function Album() {
   const ordenCercania = useOrdenCercania();
   const [q, setQ] = useState('');
   const [vista, setVista] = useState<Vista>('mundos');
+  const [seccion, setSeccion] = useState<'laminas' | 'logros' | 'postales' | 'porver'>('laminas');
   const [mundo, setMundo] = useState(MUNDOS[0]?.id ?? '');
   const [soloSur, setSoloSur] = useState(true);
   const delSur = useMemo(() => especiesDelSur(), []);
@@ -57,10 +59,16 @@ export default function Album() {
   else if (vista === 'todas') datos = soloSur ? delSur : especies;
   // Primero las vistas, después las por avistar (cada grupo en su orden).
   if (!buscando) datos = [...datos.filter((e) => vistas.has(e.id)), ...datos.filter((e) => !vistas.has(e.id))];
+  if (seccion === 'porver') datos = datos.filter((e) => !vistas.has(e.id));
   const m = MUNDOS.find((x) => x.id === mundo);
 
   const cabecera = (
     <View style={{ gap: 12 }}>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }} accessibilityRole="tablist">
+        {([['laminas', 'Láminas'], ['logros', 'Logros'], ['postales', 'Postales'], ['porver', 'Por ver']] as const).map(([k, n]) => (
+          <Chip key={k} texto={n} activo={seccion === k} onPress={() => setSeccion(k)} />
+        ))}
+      </ScrollView>
       <Pressable onPress={() => router.push('/logros')} accessibilityRole="button" accessibilityLabel={`Tu plumaje: ${logros} de 7 logros`}
         style={{ flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: color.osc, borderRadius: 20, padding: 12 }}>
         <Pluma alto={36} colores={LOGROS.map((l, i) => (logrado(l, avistamientos) ? temaActual.plumaje[i] : 'rgba(255,255,255,0.25)'))} raquis={color.osc} />
@@ -140,6 +148,55 @@ export default function Album() {
       {buscando && datos.length === 0 && <Text style={{ fontSize: 17, color: color.textoSuave }}>No encontramos esa ave. Prueba con otro nombre.</Text>}
     </View>
   );
+
+  if (seccion === 'logros' || seccion === 'postales') {
+    const pestanas = (
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }} accessibilityRole="tablist">
+        {([['laminas', 'Láminas'], ['logros', 'Logros'], ['postales', 'Postales'], ['porver', 'Por ver']] as const).map(([k, n]) => (
+          <Chip key={k} texto={n} activo={seccion === k} onPress={() => setSeccion(k)} />
+        ))}
+      </ScrollView>
+    );
+    return (
+      <ScrollView style={{ flex: 1, backgroundColor: color.fondo }} contentContainerStyle={{ padding: 16, gap: 10, paddingBottom: 24 }}>
+        {pestanas}
+        {seccion === 'logros' && LOGROS.map((l, i) => {
+          const ok = logrado(l, avistamientos);
+          return (
+            <Pressable key={l.id} onPress={() => router.push('/logros')} accessibilityRole="button" accessibilityLabel={`${l.titulo}${ok ? ', logrado' : ''}`}
+              style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 64, padding: 12, borderRadius: 16, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde }}>
+              <View style={{ width: 14, height: 40, borderRadius: 7, backgroundColor: ok ? temaActual.plumaje[i] : color.borde }} />
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontSize: 16, fontWeight: '800', color: color.texto }}>{l.titulo}</Text>
+                <Text style={{ fontSize: 14, color: color.textoSuave }} numberOfLines={2}>{ok ? 'Logrado' : `${l.progreso(avistamientos)} de ${l.meta}`}</Text>
+              </View>
+              <Ionicons name="chevron-forward" size={20} color={color.textoSuave} />
+            </Pressable>
+          );
+        })}
+        {seccion === 'postales' && avistamientos.length === 0 && (
+          <Text style={{ fontSize: 16, lineHeight: 22, color: color.textoSuave }}>Cuando marques un avistamiento, aquí queda su postal para compartir.</Text>
+        )}
+        {seccion === 'postales' && avistamientos.map((a) => {
+          const e = especie(a.especie);
+          if (!e) return null;
+          const d = new Date(a.fecha);
+          const donde = a.lugar ? lugar(a.lugar)?.properties.nombre : a.lugarTexto;
+          return (
+            <Pressable key={a.id} onPress={() => router.push(`/compartir/${a.id}`)} accessibilityRole="button" accessibilityLabel={`Postal de ${e.nombre_comun}`}
+              style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 10, borderRadius: 16, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde }}>
+              <View style={{ width: 64 }}><FotoAve especie={e} vista alto={64} atenuar={false} /></View>
+              <View style={{ flex: 1 }}>
+                <Text style={{ fontSize: 16, fontWeight: '800', color: color.texto }}>{e.nombre_comun}</Text>
+                <Text style={{ fontSize: 14, color: color.textoSuave }} numberOfLines={1}>{d.getDate()} de {MESES[d.getMonth()].toLowerCase()}{donde ? ` · ${donde}` : ''}</Text>
+              </View>
+              <Ionicons name="share-outline" size={22} color={color.texto} />
+            </Pressable>
+          );
+        })}
+      </ScrollView>
+    );
+  }
 
   return (
     <ScrollView style={{ flex: 1, backgroundColor: color.fondo }} contentContainerStyle={{ paddingVertical: 16, paddingBottom: 24 }} keyboardShouldPersistTaps="handled">
