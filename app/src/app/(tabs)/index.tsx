@@ -1,5 +1,5 @@
-// Portada (docs/REDISENO_2.md §2): historias, un parque al frente, avance al próximo logro,
-// "Este mes en (parque)", más parques y humedales cerca. Pocas cifras, muchas fotos.
+// Explorar (etapa 1 de la fórmula): buscador + Mapa, historias, "Cerca de ti" con parques que pasan de lado,
+// aves del mes, desafío del mes, ave incógnita del día y regiones. Pocas cifras, muchas fotos.
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useMemo, useRef, useState } from 'react';
@@ -18,8 +18,9 @@ import { especies, lugaresVisibles, MESES, mesActual } from '../../datos';
 import { textoDistancia } from '../../datos/geo';
 import { aveDeLogro, proximoLogro } from '../../datos/logros';
 import {
-  avesCercaEsteMes, avesDelLugar, avesParaVerAhora, esDestacado, fichaLugar, lugaresDelSur, nombreCorto, regionDe, subzonaDe,
+  avesCercaEsteMes, avesDelLugar, avesParaVerAhora, esDestacado, fichaLugar, lugaresDelSur, nombreCorto, PILOTO, regionDe, slug, subzonaDe,
 } from '../../datos/explorar';
+import { Canto } from '../../componentes/Canto';
 import type { Especie, Lugar } from '../../datos/tipos';
 import { color } from '../../tema';
 
@@ -95,17 +96,23 @@ export default function Inicio() {
   const muyProb = delParque.filter((a) => a.nivelMes === 'muy_probable');
   const avesParque = muyProb.length >= 4 ? muyProb : delParque;
   const logro = proximoLogro(avistamientos);
+  // Ave incógnita del día: cambia cada día; con foto y canto, nunca aves sensibles.
+  const incognita = useMemo(() => {
+    const op = avesParaVerAhora(mes).filter((e) => e.foto && e.sonido && !e.sensible);
+    const dia = Math.floor(Date.now() / 864e5);
+    return op.length ? op[dia % op.length] : undefined;
+  }, [mes]);
   const aveLogro = logro ? aveDeLogro(logro, vistas) : undefined;
 
   return (
     <View style={{ flex: 1, backgroundColor: color.fondo }}>
     {/* Franja fija bajo la hora del teléfono: lo que sube al deslizar no queda detrás de la hora (como Instagram). */}
-    <View style={{ position: 'absolute', top: 0, left: 0, right: 0, height: arriba, backgroundColor: color.fondo, zIndex: 10 }} />
+    <View style={{ position: 'absolute', top: 0, left: 0, right: 0, height: arriba, backgroundColor: color.fondo, zIndex: 10, elevation: 10 }} />
     <ScrollView style={{ flex: 1, marginTop: arriba }} contentContainerStyle={{ paddingBottom: 16, paddingTop: 8 }}>
-      {/* Marca y zona */}
+      {/* Título, zona y configuración */}
       <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, gap: 10 }}>
         <View style={{ flex: 1, gap: 2 }}>
-          <Logo alto={26} />
+          <Text style={{ fontSize: 30, fontWeight: '800', color: color.texto }} accessibilityRole="header">Explorar</Text>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
             <Ionicons name="location-outline" size={14} color={color.textoSuave} />
             <Text style={{ fontSize: 14, color: color.textoSuave }}>{zona ? `Cerca de ${zona}` : 'Sur de Chile'}</Text>
@@ -114,6 +121,20 @@ export default function Inicio() {
         <Pressable onPress={() => router.push('/configuracion')} accessibilityRole="button" accessibilityLabel="Configuración"
           style={{ width: 48, height: 48, borderRadius: 99, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde, alignItems: 'center', justifyContent: 'center' }}>
           <Ionicons name="settings-outline" size={22} color={color.texto} />
+        </Pressable>
+      </View>
+
+      {/* Buscador y mapa */}
+      <View style={{ flexDirection: 'row', gap: 10, paddingHorizontal: 16, marginTop: 14 }}>
+        <Pressable onPress={() => router.push('/buscar')} accessibilityRole="search" accessibilityLabel="Buscar un ave o un lugar"
+          style={{ flex: 1, minHeight: 52, borderRadius: 999, borderWidth: 1.5, borderColor: color.riel, backgroundColor: color.tarjeta,
+            flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16 }}>
+          <Ionicons name="search" size={20} color={color.textoSuave} />
+          <Text style={{ fontSize: 16, color: color.textoSuave }}>Buscar un ave o un lugar</Text>
+        </Pressable>
+        <Pressable onPress={() => router.push('/mapa')} accessibilityRole="button" accessibilityLabel="Ver el mapa"
+          style={{ minHeight: 52, paddingHorizontal: 18, borderRadius: 999, backgroundColor: color.osc, alignItems: 'center', justifyContent: 'center' }}>
+          <Text style={{ fontSize: 16, fontWeight: '800', color: '#FFFFFF' }}>Mapa</Text>
         </Pressable>
       </View>
 
@@ -130,7 +151,8 @@ export default function Inicio() {
         ))}
       </ScrollView>
 
-      {/* Parques que pasan de lado: frase de la estación, nombre, distancia y tipo */}
+      {/* Cerca de ti: parques que pasan de lado, con la frase de la estación, distancia y tipo */}
+      <Seccion texto="Cerca de ti" accion="Ver todos" onPress={() => router.push('/cerca')} />
       <FlatList
         ref={pager}
         data={parques}
@@ -141,17 +163,16 @@ export default function Inicio() {
         onViewableItemsChanged={alVer}
         viewabilityConfig={{ itemVisiblePercentThreshold: 60 }}
         getItemLayout={(_, i) => ({ length: ancho, offset: ancho * i, index: i })}
-        style={{ marginTop: 16 }}
         renderItem={({ item: l, index }) => (
           <View style={{ width: ancho, paddingHorizontal: 16 }}>
-            <View style={{ height: 470, borderRadius: 28, overflow: 'hidden', backgroundColor: color.osc }}>
+            <View style={{ height: 400, borderRadius: 28, overflow: 'hidden', backgroundColor: color.osc }}>
               <Pressable onPress={() => router.push(`/lugar/${l.properties.id}`)} accessibilityRole="button" accessibilityLabel={`Ficha de ${l.properties.nombre}`}
                 style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}>
-                <FotoLugar lugar={l} alto={470} sinTexto />
+                <FotoLugar lugar={l} alto={400} sinTexto />
               </Pressable>
               <View pointerEvents="none" style={{ padding: 18, gap: 2, backgroundColor: 'rgba(0,0,0,0.35)' }}>
                 <Text style={{ fontSize: 13, fontWeight: '800', color: color.acentoClaro }}>{estacion.titulo}</Text>
-                <Text style={{ fontSize: 22, fontWeight: '800', lineHeight: 26, color: '#FFFFFF' }}>{estacion.frase}</Text>
+                <Text style={{ fontSize: 19, fontWeight: '800', lineHeight: 23, color: '#FFFFFF' }}>{estacion.frase}</Text>
               </View>
               <View pointerEvents="box-none" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, padding: 18, gap: 6, backgroundColor: 'rgba(0,0,0,0.45)' }}>
                 <Text style={{ fontSize: 26, fontWeight: '800', lineHeight: 30, color: '#FFFFFF' }} numberOfLines={2}>{nombreSinTipo(l.properties.nombre)}</Text>
@@ -181,10 +202,11 @@ export default function Inicio() {
       />
       {!distancias && <View style={{ paddingHorizontal: 16, marginTop: 10 }}><BotonCercania texto="Ordenar por cercanía" /></View>}
 
-      {/* Avance al próximo logro */}
+      {/* Desafío del mes: el próximo logro */}
+      {logro && <Seccion texto={`Desafío de ${MESES[mes - 1].toLowerCase()}`} />}
       {logro && (
         <Pressable onPress={() => router.push('/logros')} accessibilityRole="button" accessibilityLabel={`Próximo logro: ${logro.titulo}`}
-          style={{ marginHorizontal: 16, marginTop: 14, flexDirection: 'row', alignItems: 'center', gap: 12, padding: 10, borderRadius: 18,
+          style={{ marginHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 12, padding: 10, borderRadius: 18,
             backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde, minHeight: 56 }}>
           {aveLogro && <View style={{ width: 48 }}><FotoAve especie={aveLogro} vista={false} alto={48} atenuar={false} /></View>}
           <View style={{ flex: 1, gap: 6 }}>
@@ -200,7 +222,7 @@ export default function Inicio() {
       {/* Este mes en (el lugar que estás mirando) */}
       {parque && avesParque.length > 0 && (
         <>
-          <Seccion texto={`Este mes en ${nombreSinTipo(parque.properties.nombre)}`} accion="Ver todas" onPress={() => router.push(`/aves/${parque.properties.id}`)} />
+          <Seccion texto={`Aves de ${MESES[mes - 1].toLowerCase()} en ${nombreSinTipo(parque.properties.nombre)}`} accion="Ver todas" onPress={() => router.push(`/aves/${parque.properties.id}`)} />
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16, gap: 12 }}>
             {avesParque.slice(0, 12).map(({ especie: e }) => (
               <Pressable key={e.id} onPress={() => router.push(`/ave/${e.id}`)} accessibilityRole="button" accessibilityLabel={e.nombre_comun}
@@ -215,6 +237,24 @@ export default function Inicio() {
         </>
       )}
 
+      {incognita && <AveIncognita e={incognita} />}
+
+      {/* Regiones del sur y el resto de Chile */}
+      <Seccion texto="Por región" />
+      <View style={{ paddingHorizontal: 16, gap: 8 }}>
+        {PILOTO.map((r) => (
+          <Pressable key={r} onPress={() => router.push(`/region/${slug(r)}`)} accessibilityRole="button" accessibilityLabel={nombreCorto(r)}
+            style={{ minHeight: 56, borderRadius: 16, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde,
+              flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, gap: 8 }}>
+            <Text style={{ flex: 1, fontSize: 17, fontWeight: '700', color: color.texto }}>{nombreCorto(r)}</Text>
+            <Ionicons name="chevron-forward" size={20} color={color.textoSuave} />
+          </Pressable>
+        ))}
+        <Pressable onPress={() => router.push('/buscar')} accessibilityRole="button" style={{ minHeight: 48, justifyContent: 'center' }}>
+          <Text style={{ color: color.bosque, fontWeight: '700', fontSize: 15 }}>Todo Chile ›</Text>
+        </Pressable>
+      </View>
+
       <Pressable onPress={() => router.push('/creditos')} accessibilityRole="button"
         style={{ flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'center', marginTop: 24, minHeight: 48 }}>
         <Ionicons name="information-circle-outline" size={16} color={color.textoSuave} />
@@ -222,5 +262,32 @@ export default function Inicio() {
       </Pressable>
     </ScrollView>
     </View>
+  );
+}
+
+/** Ave incógnita del día: una foto muy de cerca y su canto. Al tocar "Ver cuál es" aparece el nombre. Nunca silueta. */
+function AveIncognita({ e }: { e: Especie }) {
+  const [ver, setVer] = useState(false);
+  return (
+    <>
+      <Seccion texto="Ave incógnita del día" />
+      <View style={{ marginHorizontal: 16, borderRadius: 20, overflow: 'hidden', backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde }}>
+        <View style={{ height: 200, overflow: 'hidden' }}>
+          <View style={{ transform: [{ scale: ver ? 1 : 2.2 }] }}>
+            <FotoAve especie={e} vista={false} alto={200} redondeo={0} atenuar={false} />
+          </View>
+        </View>
+        <View style={{ padding: 14, gap: 10 }}>
+          <Text style={{ fontSize: 17, fontWeight: '800', color: color.texto }}>{ver ? e.nombre_comun : '¿Qué ave es? Escucha su canto y mira de cerca.'}</Text>
+          <View style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
+            {e.sonido && <Canto sonido={e.sonido} nombre={ver ? e.nombre_comun : 'el ave incógnita'} />}
+            <Pressable onPress={() => (ver ? router.push(`/ave/${e.id}`) : setVer(true))} accessibilityRole="button"
+              style={{ flex: 1, minHeight: 52, borderRadius: 999, backgroundColor: color.acento, alignItems: 'center', justifyContent: 'center' }}>
+              <Text style={{ fontSize: 16, fontWeight: '800', color: color.acentoTexto }}>{ver ? 'Ver su ficha' : 'Ver cuál es'}</Text>
+            </Pressable>
+          </View>
+        </View>
+      </View>
+    </>
   );
 }

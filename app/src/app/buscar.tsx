@@ -4,18 +4,18 @@ import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, TextInput, View } from 'react-native';
-import { useEstado } from '../../almacen/Estado';
-import { useUbicacion } from '../../almacen/Ubicacion';
-import { BotonCercania } from '../../componentes/Cercania';
-import { textoDistancia } from '../../datos/geo';
-import { TarjetaAve } from '../../componentes/Tarjetas';
-import { Text } from '../../componentes/Texto';
-import { buscarEspecies, buscarLugares } from '../../datos';
+import { useEstado } from '../almacen/Estado';
+import { useUbicacion } from '../almacen/Ubicacion';
+import { BotonCercania } from '../componentes/Cercania';
+import { textoDistancia } from '../datos/geo';
+import { TarjetaAve } from '../componentes/Tarjetas';
+import { Text } from '../componentes/Texto';
+import { buscarEspecies, buscarLugares } from '../datos';
 import {
   COLECCIONES, especiesDeRegion, fichaLugar, lugarDePortada, lugaresDeRegion, nombreCorto, PILOTO, REGIONES, slug,
-} from '../../datos/explorar';
-import { FOTOS_LUGARES } from '../../datos/reales/lugares_fotos.generado';
-import { color } from '../../tema';
+} from '../datos/explorar';
+import { FOTOS_LUGARES } from '../datos/reales/lugares_fotos.generado';
+import { color } from '../tema';
 
 const fotoDeLugar = (id?: string) => {
   const a = id ? fichaLugar(id)?.foto?.archivo : undefined;

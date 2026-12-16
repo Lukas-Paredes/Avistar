@@ -38,6 +38,8 @@ function Navegacion({ clave }: { clave: string }) {
         <Stack.Screen name="configuracion" options={{ title: 'Configuración' }} />
         <Stack.Screen name="colores" options={{ title: '' }} />
         <Stack.Screen name="mapa" options={{ title: 'Mapa' }} />
+        <Stack.Screen name="buscar" options={{ title: 'Buscar' }} />
+        <Stack.Screen name="cerca" options={{ title: 'Cerca de ti' }} />
         <Stack.Screen name="logros" options={{ title: 'Tu plumaje' }} />
         <Stack.Screen name="logro/[id]" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'fade' }} />
         <Stack.Screen name="aves/[id]" options={{ headerShown: false, animation: 'slide_from_bottom' }} />

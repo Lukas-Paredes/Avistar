@@ -7,17 +7,17 @@ import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { FlatList, Pressable, View } from 'react-native';
-import { useUbicacion } from '../../almacen/Ubicacion';
-import { BotonCercania, nombreSinTipo, useOrdenCercania } from '../../componentes/Cercania';
-import { Text } from '../../componentes/Texto';
-import { lugaresVisibles, MESES, mesActual, TEXTO_NIVEL } from '../../datos';
-import { FotoAve } from '../../componentes/FotoAve';
-import { useEstado } from '../../almacen/Estado';
-import { avesFrecuentes, avesMasCercanas, avesParaVerAhora, esDestacado, fichaLugar, lugaresDelSur, nombreCorto, regionDe } from '../../datos/explorar';
-import { textoDistancia } from '../../datos/geo';
-import { FOTOS_LUGARES } from '../../datos/reales/lugares_fotos.generado';
-import type { Especie, Lugar, Nivel } from '../../datos/tipos';
-import { color, nivelColor } from '../../tema';
+import { useUbicacion } from '../almacen/Ubicacion';
+import { BotonCercania, nombreSinTipo, useOrdenCercania } from '../componentes/Cercania';
+import { Text } from '../componentes/Texto';
+import { lugaresVisibles, MESES, mesActual, TEXTO_NIVEL } from '../datos';
+import { FotoAve } from '../componentes/FotoAve';
+import { useEstado } from '../almacen/Estado';
+import { avesFrecuentes, avesMasCercanas, avesParaVerAhora, esDestacado, fichaLugar, lugaresDelSur, nombreCorto, regionDe } from '../datos/explorar';
+import { textoDistancia } from '../datos/geo';
+import { FOTOS_LUGARES } from '../datos/reales/lugares_fotos.generado';
+import type { Especie, Lugar, Nivel } from '../datos/tipos';
+import { color, nivelColor } from '../tema';
 
 type Filtro = 'todos' | 'parques' | 'humedales';
 const FILTROS: { id: Filtro; texto: string }[] = [
