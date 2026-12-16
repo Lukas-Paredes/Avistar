@@ -12,13 +12,14 @@ import { useUbicacion } from '../almacen/Ubicacion';
 import { Canto } from '../componentes/Canto';
 import { nombreSinTipo } from '../componentes/Cercania';
 import { Chucao } from '../componentes/chucao/Chucao';
+import { Image } from 'expo-image';
 import { FotoAve } from '../componentes/FotoAve';
 import { FotoLugar } from '../componentes/Tarjetas';
 import { Text } from '../componentes/Texto';
-import { buscarLugares, lugar, lugaresVisibles, MESES, mesActual, TEXTO_NIVEL, textoDe } from '../datos';
+import { buscarLugares, especie, fuenteFoto, lugar, lugaresVisibles, MESES, mesActual, TEXTO_NIVEL, textoDe } from '../datos';
 import { esDestacado, lugaresDelSur, nombreCorto, regionDe } from '../datos/explorar';
 import { textoDistancia } from '../datos/geo';
-import { candidatas, COLORES, DONDES, ejemploDeSonido, HAY_PISTAS, pistaDe, SONIDOS, TAMANOS, type Candidata, type Color, type Donde, type Respuestas, type Sonido, type Tamano } from '../datos/pistas';
+import { candidatas, COLORES, DONDES, ejemploDeSonido, HAY_PISTAS, pistaDe, SONIDOS, TAMANOS, tamanoDe, type Candidata, type Color, type Donde, type Respuestas, type Sonido, type Tamano } from '../datos/pistas';
 import type { Especie } from '../datos/tipos';
 import { color, nivelColor } from '../tema';
 
@@ -33,21 +34,28 @@ function Titulo({ texto, sub }: { texto: string; sub?: string }) {
   );
 }
 
-/** Opción grande que se marca al tocar. `extra` va a la derecha (por ejemplo, un botón para oír un ejemplo). */
-function Opcion({ titulo, detalle, activo, onPress, extra, izquierda }: { titulo: string; detalle?: string; activo: boolean; onPress: () => void; extra?: React.ReactNode; izquierda?: React.ReactNode }) {
+/** Baldosa cuadrada con foto de un ave de ejemplo y una o dos palabras. "Fotito con cosas nomás": nada de párrafos. */
+function Baldosa({ titulo, pie, especieId, icono, activo, onPress, extra, ancho = '48%', alto = 118, swatch }: {
+  titulo: string; pie?: string; especieId?: string; icono?: keyof typeof Ionicons.glyphMap; activo: boolean; onPress: () => void; extra?: React.ReactNode; ancho?: `${number}%`; alto?: number; swatch?: string;
+}) {
+  const e = especieId ? especie(especieId) : undefined;
+  const foto = e ? fuenteFoto(e) : undefined;
   return (
-    // El botón de oír va FUERA del Pressable (un botón no puede ir dentro de otro): la fila es una View y la parte que se toca, un Pressable.
-    <View style={{ minHeight: 64, borderRadius: 18, borderWidth: 1.5, borderColor: activo ? color.activo : color.borde, backgroundColor: activo ? color.activo : color.tarjeta,
-        flexDirection: 'row', alignItems: 'center', gap: 12, paddingRight: extra ? 10 : 0 }}>
-      <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: activo }} accessibilityLabel={`${titulo}${detalle ? `: ${detalle}` : ''}`}
-        style={{ flex: 1, minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 10 }}>
-        {izquierda}
-        <View style={{ flex: 1 }}>
-          <Text style={{ fontSize: 17, fontWeight: '800', color: activo ? color.activoTexto : color.texto }}>{titulo}</Text>
-          {detalle && <Text style={{ fontSize: 13, color: activo ? color.activoTexto : color.textoSuave }}>{detalle}</Text>}
+    <View style={{ width: ancho, flexGrow: 1, borderRadius: 18, overflow: 'hidden', borderWidth: 2.5, borderColor: activo ? color.acento : color.borde, backgroundColor: color.tarjeta }}>
+      <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: activo }} accessibilityLabel={`${titulo}${pie ? `, ${pie}` : ''}${e ? `, ejemplo ${e.nombre_comun}` : ''}`}
+        style={{ height: alto, justifyContent: 'flex-end' }}>
+        {foto ? <Image source={foto} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} contentFit="cover" />
+          : swatch ? <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: swatch }} />
+          : <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: activo ? color.activo : color.osc, alignItems: 'flex-end', paddingTop: 8, paddingRight: 10 }}>{icono && <Ionicons name={icono} size={34} color={color.acentoClaro} />}</View>}
+        {(foto || swatch) && <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 56, backgroundColor: swatch ? 'rgba(0,0,0,0.35)' : 'rgba(0,0,0,0.55)' }} />}
+        {foto && icono && <View style={{ position: 'absolute', top: 8, left: 8, width: 30, height: 30, borderRadius: 15, backgroundColor: 'rgba(0,0,0,0.5)', alignItems: 'center', justifyContent: 'center' }}><Ionicons name={icono} size={17} color="#FFFFFF" /></View>}
+        {activo && <View style={{ position: 'absolute', top: 8, right: 8, width: 26, height: 26, borderRadius: 13, backgroundColor: color.acento, alignItems: 'center', justifyContent: 'center' }}><Ionicons name="checkmark" size={17} color={color.acentoTexto} /></View>}
+        <View style={{ padding: 10 }}>
+          <Text style={{ fontSize: 16, lineHeight: 19, fontWeight: '800', color: '#FFFFFF' }} numberOfLines={2}>{titulo}</Text>
+          {pie && <Text style={{ fontSize: 12, color: 'rgba(255,255,255,0.85)' }} numberOfLines={1}>{pie}</Text>}
         </View>
       </Pressable>
-      {extra}
+      {extra && <View style={{ padding: 8 }}>{extra}</View>}
     </View>
   );
 }
@@ -62,21 +70,31 @@ function BotonGrande({ texto, onPress, desactivado, secundario }: { texto: strin
   );
 }
 
-function Puerta({ icono, titulo, detalle, onPress }: { icono: keyof typeof Ionicons.glyphMap; titulo: string; detalle: string; onPress: () => void }) {
+/** Un solo ⓘ al final: la licencia exige nombrar al autor, pero no hace falta que se lea antes que el ave. */
+function Creditos({ e }: { e: Especie }) {
+  const [abierto, setAbierto] = useState(false);
+  if (!e.foto && !e.sonido) return null;
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${titulo}. ${detalle}`}
-      style={{ minHeight: 84, borderRadius: 22, borderWidth: 1.5, borderColor: color.borde, backgroundColor: color.tarjeta, flexDirection: 'row', alignItems: 'center', gap: 14, padding: 16 }}>
-      <View style={{ width: 52, height: 52, borderRadius: 16, backgroundColor: color.osc, alignItems: 'center', justifyContent: 'center' }}>
-        <Ionicons name={icono} size={26} color={color.acentoClaro} />
-      </View>
-      <View style={{ flex: 1 }}>
-        <Text style={{ fontSize: 18, fontWeight: '800', color: color.texto }}>{titulo}</Text>
-        <Text style={{ fontSize: 14, color: color.textoSuave }}>{detalle}</Text>
-      </View>
-      <Ionicons name="chevron-forward" size={20} color={color.textoSuave} />
+    <Pressable onPress={() => setAbierto(!abierto)} accessibilityRole="button" accessibilityLabel={abierto ? 'Ocultar créditos' : 'Ver créditos de la foto y el canto'} style={{ flexDirection: 'row', gap: 6, alignItems: 'center', minHeight: 32 }}>
+      <Ionicons name="information-circle-outline" size={16} color={color.textoSuave} />
+      <Text style={{ flex: 1, fontSize: 11, color: color.textoSuave }} numberOfLines={abierto ? 4 : 1}>
+        {abierto ? [e.foto && `Foto: ${e.foto.autor}, ${e.foto.licencia}`, e.sonido && `Canto: ${e.sonido.autor}, ${e.sonido.licencia}`].filter(Boolean).join(' · ') : 'Créditos'}
+      </Text>
     </Pressable>
   );
 }
+
+function Pista({ icono, texto }: { icono: keyof typeof Ionicons.glyphMap; texto: string }) {
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, minHeight: 30, borderRadius: 999, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde }}>
+      <Ionicons name={icono} size={15} color={color.bosque} /><Text style={{ fontSize: 13, fontWeight: '700', color: color.texto }}>{texto}</Text>
+    </View>
+  );
+}
+
+const EJEMPLO_TAMANO: Record<Tamano, string | undefined> = { chincol: 'zonotrichia-capensis', zorzal: 'turdus-falcklandii', paloma: 'patagioenas-araucana', gallina: undefined, grande: 'cygnus-melancoryphus' };
+const EJEMPLO_DONDE: Record<Donde, string> = { suelo: 'scelorchilus-rubecula', arbusto: 'zonotrichia-capensis', tronco: 'pygarrhichas-albogularis', arbol: 'enicognathus-ferrugineus', cielo: 'milvago-chimango', agua: 'cygnus-melancoryphus' };
+const ICONO_DONDE: Record<Donde, keyof typeof Ionicons.glyphMap> = { suelo: 'arrow-down', arbusto: 'leaf', tronco: 'git-commit', arbol: 'arrow-up', cielo: 'cloud', agua: 'water' };
 
 const nivelTexto = (n: Candidata['nivel'], mes: number) =>
   n === 'muy_probable' ? `● Muy probable aquí en ${MESES[mes - 1].toLowerCase()}` : n ? `${TEXTO_NIVEL[n]} en ${MESES[mes - 1].toLowerCase()}` : 'Sin registros en este lugar';
@@ -168,14 +186,17 @@ export default function Identificar() {
       <View style={{ flex: 1, backgroundColor: color.fondo }}>
         <Stack.Screen options={{ title: '' }} />
         <ScrollView contentContainerStyle={{ padding: 16, gap: 10, paddingBottom: 32 }}>
-          <Titulo texto="¿Qué ave es?" sub="Sin cámara ni magia: tres o cuatro toques." />
-          <Puerta icono="ear-outline" titulo="La escuché" detalle="Cómo sonaba y de dónde venía" onPress={() => empezar('oi')} />
-          <Puerta icono="eye-outline" titulo="La vi" detalle="Tamaño, colores y dónde estaba" onPress={() => empezar('vi')} />
-          <Puerta icono="search-outline" titulo="Sé su nombre" detalle='Escribe "chucao" o "tucúquere"' onPress={() => router.push('/buscar')} />
-          {l && <Puerta icono="images-outline" titulo={`Hojear las de ${nombreLugar}`} detalle="Fotos, las más probables primero" onPress={() => router.push(`/lugar/${l.properties.id}`)} />}
-          <View style={{ flexDirection: 'row', gap: 10, padding: 12, borderRadius: 16, backgroundColor: color.aviso, marginTop: 6 }}>
-            <Ionicons name="volume-low-outline" size={22} color={color.texto} />
-            <Text style={{ flex: 1, fontSize: 14, color: color.texto }}>Escucha los cantos con audífonos o bajito. Son para comparar, nunca para llamar al ave. Si se va, se fue.</Text>
+          <Titulo texto="¿Qué ave es?" sub="Tres o cuatro toques." />
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+            <Baldosa titulo="La escuché" pie="cómo sonaba" especieId="scelorchilus-rubecula" icono="ear" activo={false} alto={150} onPress={() => empezar('oi')} />
+            <Baldosa titulo="La vi" pie="tamaño y colores" especieId="tachuris-rubrigastra" icono="eye" activo={false} alto={150} onPress={() => empezar('vi')} />
+            <Baldosa titulo="Sé su nombre" pie="chucao, tucúquere…" icono="search" activo={false} alto={110} onPress={() => router.push('/buscar')} />
+            {l ? <Baldosa titulo={`Hojear ${nombreLugar}`} pie="fotos, las probables primero" icono="images" activo={false} alto={110} onPress={() => router.push(`/lugar/${l.properties.id}`)} />
+              : <View style={{ width: '48%', flexGrow: 1 }} />}
+          </View>
+          <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center', marginTop: 4 }}>
+            <Ionicons name="volume-low-outline" size={18} color={color.textoSuave} />
+            <Text style={{ flex: 1, fontSize: 13, color: color.textoSuave }}>Cantos bajito, para comparar. Nunca para llamar al ave.</Text>
           </View>
         </ScrollView>
       </View>
@@ -193,7 +214,7 @@ export default function Identificar() {
         <Stack.Screen options={{ title: '' }} />
         <ScrollView contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 32 }} keyboardShouldPersistTaps="handled">
           {cabecera}
-          <Titulo texto="¿Dónde estás?" sub="Solo el parque o humedal, nunca el punto exacto. Las aves de ahí en este mes salen primero." />
+          <Titulo texto="¿Dónde estás?" sub="Solo el parque, nunca el punto exacto." />
           {l && !eligiendoLugar && (
             <View style={{ borderRadius: 20, overflow: 'hidden', backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde }}>
               <FotoLugar lugar={l} alto={130} sinTexto />
@@ -237,15 +258,17 @@ export default function Identificar() {
         <Stack.Screen options={{ title: '' }} />
         <ScrollView contentContainerStyle={{ padding: 16, gap: 10, paddingBottom: 32 }}>
           {cabecera}
-          <Titulo texto="¿Cómo sonaba?" sub="Toca ▶ para oír un ejemplo de cada tipo (bajito)." />
-          {SONIDOS.map((s) => {
-            const ej = ejemploDeSonido(s.id, lugarId, mes);
-            return (
-              <Opcion key={s.id} titulo={s.titulo} detalle={s.detalle} activo={sonido === s.id} onPress={() => setSonido(s.id)}
-                extra={ej?.sonido ? <View style={{ width: 120 }}><Canto sonido={ej.sonido} nombre={`ejemplo: ${ej.nombre_comun}`} sobreFoto={sonido === s.id} /></View> : undefined} />
-            );
-          })}
-          <Opcion titulo="No sé" detalle="me muestra todas" activo={sonido === 'nose'} onPress={() => setSonido('nose')} />
+          <Titulo texto="¿Cómo sonaba?" sub="Toca ▶ y compara." />
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+            {SONIDOS.map((s) => {
+              const ej = ejemploDeSonido(s.id, lugarId, mes);
+              return (
+                <Baldosa key={s.id} titulo={s.titulo} pie={s.detalle} especieId={ej?.id ?? s.ejemplo} activo={sonido === s.id} onPress={() => setSonido(s.id)}
+                  extra={ej?.sonido ? <Canto sonido={ej.sonido} nombre={`ejemplo: ${ej.nombre_comun}`} /> : undefined} />
+              );
+            })}
+            <Baldosa titulo="No sé" pie="muéstrame todas" icono="help" activo={sonido === 'nose'} onPress={() => setSonido('nose')} />
+          </View>
         </ScrollView>
         {pie(<BotonGrande texto="Siguiente" desactivado={!sonido} onPress={() => setPaso('deDonde')} />)}
       </View>
@@ -257,12 +280,12 @@ export default function Identificar() {
         <Stack.Screen options={{ title: '' }} />
         <ScrollView contentContainerStyle={{ padding: 16, gap: 10, paddingBottom: 32 }}>
           {cabecera}
-          <Titulo texto={paso === 'deDonde' ? '¿De dónde venía?' : '¿Dónde estaba?'} sub="Más o menos; no importa si te equivocas." />
+          <Titulo texto={paso === 'deDonde' ? '¿De dónde venía?' : '¿Dónde estaba?'} sub="Más o menos." />
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
             {DONDES.map((d) => (
-              <View key={d.id} style={{ width: '48%', flexGrow: 1 }}><Opcion titulo={d.titulo} detalle={d.detalle} activo={donde === d.id} onPress={() => setDonde(d.id)} /></View>
+              <Baldosa key={d.id} titulo={d.titulo} pie={d.detalle} especieId={EJEMPLO_DONDE[d.id]} icono={ICONO_DONDE[d.id]} activo={donde === d.id} alto={104} ancho="31%" onPress={() => setDonde(d.id)} />
             ))}
-            <View style={{ width: '48%', flexGrow: 1 }}><Opcion titulo="No sé" activo={donde === 'nose'} onPress={() => setDonde('nose')} /></View>
+            <Baldosa titulo="No sé" icono="help" activo={donde === 'nose'} alto={104} ancho="31%" onPress={() => setDonde('nose')} />
           </View>
         </ScrollView>
         {pie(<BotonGrande texto="Ver candidatas" desactivado={!donde} onPress={() => { setI(0); setPaso('candidatas'); }} />)}
@@ -277,8 +300,10 @@ export default function Identificar() {
         <Stack.Screen options={{ title: '' }} />
         <ScrollView contentContainerStyle={{ padding: 16, gap: 10, paddingBottom: 32 }}>
           {cabecera}
-          <Titulo texto="¿De qué tamaño?" sub="Compárala con un ave que conozcas. Si no aparece, prueba el tamaño de al lado." />
-          {TAMANOS.map((t) => <Opcion key={t.id} titulo={t.titulo} detalle={t.detalle} activo={tamano === t.id} onPress={() => setTamano(t.id)} />)}
+          <Titulo texto="¿De qué tamaño?" sub="Más o menos como…" />
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+            {TAMANOS.map((t) => <Baldosa key={t.id} titulo={t.titulo.replace(/^Como (un|una) /, '')} pie={t.detalle} especieId={EJEMPLO_TAMANO[t.id]} icono={t.id === 'gallina' ? 'egg-outline' : undefined} activo={tamano === t.id} onPress={() => setTamano(t.id)} />)}
+          </View>
         </ScrollView>
         {pie(<BotonGrande texto={tamano ? 'Siguiente' : 'No me fijé, siguiente'} onPress={() => setPaso('colores')} />)}
       </View>
@@ -291,13 +316,10 @@ export default function Identificar() {
         <Stack.Screen options={{ title: '' }} />
         <ScrollView contentContainerStyle={{ padding: 16, gap: 10, paddingBottom: 32 }}>
           {cabecera}
-          <Titulo texto="¿Qué colores viste?" sub="Hasta dos, solo los que estés seguro." />
+          <Titulo texto="¿Qué colores?" sub="Hasta dos." />
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
             {COLORES.map((c) => (
-              <View key={c.id} style={{ width: '48%', flexGrow: 1 }}>
-                <Opcion titulo={c.titulo} activo={colores.includes(c.id)} onPress={() => tog(c.id)}
-                  izquierda={<View style={{ width: 30, height: 30, borderRadius: 15, backgroundColor: c.hex, borderWidth: 1.5, borderColor: 'rgba(0,0,0,0.2)' }} />} />
-              </View>
+              <Baldosa key={c.id} titulo={c.titulo} swatch={c.hex} activo={colores.includes(c.id)} alto={84} ancho="31%" onPress={() => tog(c.id)} />
             ))}
           </View>
         </ScrollView>
@@ -326,7 +348,7 @@ export default function Identificar() {
             </>
           ) : (
             <>
-              <Titulo texto={lista.length === 1 ? 'Parece ser esta' : `Se parecen a lo que ${modo === 'oi' ? 'oíste' : 'viste'}`} sub={resumen} />
+              <Titulo texto={lista.length === 1 ? 'Parece ser esta' : '¿Cuál se parece?'} sub={resumen} />
               {ampliar && <Text style={{ fontSize: 13, fontWeight: '700', color: color.tierra }}>Buscando en toda la región, no solo en este lugar.</Text>}
               {lista.slice(0, 12).map((c, k) => (
                 <View key={c.especie.id} style={{ flexDirection: 'row', gap: 12, padding: 10, borderRadius: 20, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde, alignItems: 'center' }}>
@@ -347,10 +369,9 @@ export default function Identificar() {
                   </View>
                 </View>
               ))}
-              <Text style={{ fontSize: 13, color: color.textoSuave }}>
-                {lista.length > 12 ? `${lista.length} candidatas; aquí las 12 más probables. ` : ''}Ordenadas por lo probable que son en {tituloLugar} este mes.
-                {res.sinPista > 0 ? ` Otras ${res.sinPista} aves de aquí aún no tienen esa pista.` : ''}
-              </Text>
+              {(lista.length > 12 || res.sinPista > 0) && <Text style={{ fontSize: 12, color: color.textoSuave }}>
+                {lista.length > 12 ? `Las 12 más probables de ${lista.length}. ` : ''}{res.sinPista > 0 ? `${res.sinPista} aves de aquí aún sin esa pista.` : ''}
+              </Text>}
             </>
           )}
           <BotonGrande texto={duda ? 'Sigue siendo una duda' : 'Ninguna. Guardar la duda'} secundario onPress={duda ? () => router.back() : guardarLaDuda} />
@@ -382,13 +403,19 @@ export default function Identificar() {
           <Text style={{ fontSize: 14, fontWeight: '700', color: c.nivel ? nivelColor[c.nivel] : color.textoSuave }}>{nivelTexto(c.nivel, mes)}</Text>
           {e.sonido ? <View style={{ flexDirection: 'row' }}><Canto sonido={e.sonido} nombre={e.nombre_comun} /></View>
             : <Text style={{ fontSize: 14, color: color.textoSuave }}>Aún no tenemos una grabación con licencia libre de esta ave.</Text>}
-          {texto?.bloques?.reconocer?.[0] && (
-            <View style={{ gap: 4 }}>
-              <Text style={{ fontSize: 17, fontWeight: '800', color: color.texto }}>Cómo reconocerla</Text>
-              <Text style={{ fontSize: 15, lineHeight: 21, color: color.texto }} numberOfLines={5}>{texto.bloques.reconocer[0].texto}</Text>
+          {/* Pistas cortas con nuestras palabras (pistas.json), no párrafos copiados: colores, tamaño, dónde y cómo suena. */}
+          {p && (
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+              {p.colores.map((cId) => { const cc = COLORES.find((x) => x.id === cId); return cc ? (
+                <View key={cId} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingRight: 10, borderRadius: 999, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde }}>
+                  <View style={{ width: 28, height: 28, borderRadius: 14, backgroundColor: cc.hex }} /><Text style={{ fontSize: 13, fontWeight: '700', color: color.texto }}>{cc.titulo}</Text>
+                </View>) : null; })}
+              {tamanoDe(e.id) && <Pista icono="resize" texto={TAMANOS.find((x) => x.id === tamanoDe(e.id))?.titulo.replace(/^Como (un|una) /, 'como $1 ') ?? ''} />}
+              {p.donde.slice(0, 2).map((d) => <Pista key={d} icono={ICONO_DONDE[d]} texto={DONDES.find((x) => x.id === d)?.titulo.toLowerCase() ?? d} />)}
+              {p.sonido.slice(0, 2).map((s) => <Pista key={s} icono="ear" texto={SONIDOS.find((x) => x.id === s)?.titulo.toLowerCase() ?? s} />)}
             </View>
           )}
-          {e.foto && <Text style={{ fontSize: 11, color: color.textoSuave }}>Foto: {e.foto.autor}, {e.foto.licencia}{e.sonido ? ` · Canto: ${e.sonido.autor}, ${e.sonido.licencia}` : ''}</Text>}
+          <Creditos e={e} />
         </View>
       </ScrollView>
       {pie(<>
