@@ -6,9 +6,11 @@ Idea: moderna e institucional, con **fotos reales grandes** y poco texto. Los co
 
 ## Paletas (temas)
 
-Hay **cuatro paletas claras**, una por ave del sur, y un modo oscuro llamado **Noche de cóndor**: negro con el collar blanco del cóndor como acento. La app parte con **Siete colores**. Todo se cambia en **Ajustes** (engranaje en la portada). **Chucao** se activa cuando la persona anota su primer chucao. Ver un ave a distancia no premia acercarse ni sacar fotos de cerca.
+Se llaman **plumajes**. Hay **cuatro básicos, todos disponibles desde el inicio** (Lucas, 16 dic 2026): **Siete colores** (por defecto), **Chucao**, **Carpintero negro** y **Noche de cóndor**, que es el modo oscuro y siempre está disponible. Por ahora no se desbloquea nada; eso se decide después. El **cisne de cuello negro** queda definido para más adelante y no aparece en la app todavía.
 
-| Rol | Uso | Siete colores | Carpintero negro | Cisne de cuello negro | Chucao | Noche de cóndor |
+Si el teléfono está en modo oscuro y "Modo oscuro automático" está activo (por defecto), la app usa Noche de cóndor.
+
+| Rol | Uso | Siete colores | Carpintero negro | Cisne (más adelante) | Chucao | Noche de cóndor |
 | --- | --- | --- | --- | --- | --- | --- |
 | id de especie | | `tachuris-rubrigastra` | `campephilus-magellanicus` | `cygnus-melancoryphus` | `scelorchilus-rubecula` | `vultur-gryphus` |
 | frase | | Los totorales del sur | Cresta roja en el bosque de lenga y coihue | Los ríos y humedales de Valdivia y Llanquihue | El bosque húmedo de Chiloé | Las alturas de la cordillera |
@@ -35,8 +37,8 @@ Hay **cuatro paletas claras**, una por ave del sur, y un modo oscuro llamado **N
 
 ## Ajustes
 
-- **Tu plumaje**: abre "Elige tus colores".
-- **Noche de cóndor** (modo oscuro, subtítulo "Negro con collar blanco"): Automático (sigue al teléfono, por defecto) / Siempre / Nunca.
+- **Tu plumaje**: abre "Elige tu plumaje", con los cuatro plumajes básicos. Noche de cóndor muestra su franja sobre fondo oscuro.
+- **Modo oscuro automático** (activo por defecto): usa Noche de cóndor cuando el teléfono está oscuro.
 - **Tamaño de letra**: Normal / Grande / Muy grande (escala 1 / 1.15 / 1.3).
 - **Letra más fácil de leer**: cambia el texto a Atkinson Hyperlegible (SIL OFL).
 - **Créditos y licencias** y **Privacidad** ("Tus avistamientos quedan en tu teléfono").
@@ -67,7 +69,7 @@ Reglas de contraste (revisadas con WCAG y simulación de daltonismo):
 - **Parque**: foto grande, título 22 px, chips de mes, 3 cajas (muy probables en `osc`, a veces, raras) y lista con miniaturas.
 - **Ficha del ave**: foto ≈270 px con franja de plumaje abajo, nombre, científico, una sola línea de datos ("Todo el año · Residente · Preocupación menor"), "Cómo suena", "N lugares para verla este mes", lugares en chips, crédito de foto en una línea. Botón **Anotar avistamiento** fijo abajo y debajo la frase "Avista a distancia. Si se va, se fue."
 - **Compartir** (4:5): foto a sangre, pastilla "avistar" con la pluma arriba a la izquierda y franja `osc` abajo con "Avisté un", el nombre del ave, el lugar y la fecha, la franja de plumaje, "Ave n° X de mi álbum" y el crédito de la foto. Nunca coordenadas: solo parque o región.
-- **Elige tus colores**: una tarjeta por ave con foto redonda, nombre, lugar ("Los totorales del sur", "El bosque del sur", "El bosque húmedo"), franja de 7 colores y la acción en el mismo lugar: "En uso", "Usar" o "Se activa con tu primer chucao".
+- **Elige tu plumaje**: una tarjeta por plumaje con foto redonda, nombre, frase, franja de 7 colores y la acción en el mismo lugar ("En uso" o "Usar").
 - Esquinas: tarjetas 18 a 22 px, chips y pestaña activa redondos. Toques de al menos 44 px.
 
 ## Ojo con licencias
