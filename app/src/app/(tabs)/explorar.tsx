@@ -42,9 +42,12 @@ export default function Explorar() {
   const buscando = q.trim().length >= 2;
   const aves = useMemo(() => (buscando ? buscarEspecies(q).slice(0, 30) : []), [q, buscando]);
   const sitios = useMemo(() => (buscando ? buscarLugares(q).slice(0, 8) : []), [q, buscando]);
-  const resto = REGIONES.filter((r) => !PILOTO.includes(r) && lugaresDeRegion(r).length > 0);
   const [verResto, setVerResto] = useState(false);
   const { distancias } = useUbicacion();
+  const kmRegion = (r: string) => (distancias ? Math.min(...lugaresDeRegion(r).map((l) => distancias.get(l.properties.id) ?? Infinity)) : 0);
+  // Con tu ubicación, también el resto de Chile va de la región más cercana a la más lejana.
+  const resto = REGIONES.filter((r) => !PILOTO.includes(r) && lugaresDeRegion(r).length > 0)
+    .map((r) => ({ r, km: kmRegion(r) })).sort((a, b) => a.km - b.km).map((x) => x.r);
   // Las 3 regiones del sur son las protagonistas: con tu ubicación, la más cercana primero.
   const protas = PILOTO.map((r) => ({
     r, km: distancias ? Math.min(...lugaresDeRegion(r).map((l) => distancias.get(l.properties.id) ?? Infinity)) : undefined,
@@ -148,7 +151,9 @@ export default function Explorar() {
                 accessibilityLabel={`${nombreCorto(r)}, ${n} lugares, ${v} de ${ids.size} aves vistas`}
                 style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 52, paddingHorizontal: 14, borderBottomWidth: 1, borderColor: color.borde }}>
                 <Text style={{ flex: 1, fontSize: 16, fontWeight: '700', color: color.texto }}>{nombreCorto(r)}</Text>
-                <Text style={{ fontSize: 13, color: color.textoSuave }}>{ids.size} aves · {n} {n === 1 ? 'lugar' : 'lugares'}</Text>
+                <Text style={{ fontSize: 13, color: color.textoSuave }}>
+                  {distancias ? `${textoDistancia(kmRegion(r))} · ` : ''}{ids.size} aves · {n} {n === 1 ? 'lugar' : 'lugares'}
+                </Text>
                 <Ionicons name="chevron-forward" size={18} color={color.bosque} />
               </Pressable>
             );

@@ -10,7 +10,7 @@ const CLAVE = 'avistar.avistamientos.v1';
 interface Estado {
   avistamientos: Avistamiento[];
   vistas: Set<string>;
-  anotar: (a: Omit<Avistamiento, 'id' | 'fecha'>) => Promise<string>;
+  anotar: (a: Omit<Avistamiento, 'id' | 'fecha'> & { fecha?: string }) => Promise<string>;
   borrarTodo: () => Promise<void>;
   lugarElegido: string;
   elegirLugar: (id: string) => void;
@@ -34,7 +34,7 @@ export function ProveedorEstado({ children }: { children: ReactNode }) {
   const anotar = useCallback<Estado['anotar']>(
     async (a) => {
       const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-      await guardar([{ ...a, id, fecha: new Date().toISOString() }, ...avistamientos]);
+      await guardar([{ ...a, id, fecha: a.fecha ?? new Date().toISOString() }, ...avistamientos]);
       return id;
     },
     [avistamientos, guardar],

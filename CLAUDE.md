@@ -29,6 +29,7 @@ python3 herramientas/calcular_presencia.py armar   # conteos GBIF → datos/proc
 python3 herramientas/procesar_zonas_aves.py   # humedales y zonas OSM (zona piloto) → datos/procesados/zonas_aves.geojson
 python3 herramientas/aves_zona_piloto.py armar     # qué aves se ven en La Araucanía, Los Ríos y Los Lagos → zona_piloto.json
 python3 herramientas/seleccionar_lugares.py   # qué lugares se muestran, destacados y subzonas → lugares_seleccion.json
+python3 herramientas/armar_mundos.py          # mundos del álbum por ave → mundos.json
 ```
 
 ## Reglas duras (no se negocian)

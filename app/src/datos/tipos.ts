@@ -92,6 +92,8 @@ export interface Avistamiento {
   especie: string;
   /** id del lugar, o null si fue fuera de todo lugar ("otro sector"). */
   lugar: string | null;
+  /** Nombre escrito a mano cuando fue en "Otro lugar" (nunca coordenadas). */
+  lugarTexto?: string;
   fecha: string; // ISO
   nota?: string;
 }
@@ -106,6 +108,10 @@ export interface TextoAve {
   licencia_url: string;
   modificado: boolean;
   resumen: string;
+  /** Secciones de Wikipedia repartidas por bloque de la ficha (preparar-datos.js). */
+  bloques?: Partial<Record<'reconocer' | 'habitat' | 'vive' | 'estado' | 'sabias', { titulo: string; texto: string }[]>>;
+  /** Largo en cm sacado del texto ("mide 18 cm"), o null. */
+  tamano?: string | null;
 }
 
 /** Foto y descripción de cada lugar (datos/procesados/lugares_fichas.json). */

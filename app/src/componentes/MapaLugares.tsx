@@ -9,7 +9,7 @@ import { coleccionLugares } from '../datos';
 import { mapaHtml } from './mapaHtml';
 
 export interface MapaRef {
-  centrar: (lon: number, lat: number, marcar?: boolean) => void;
+  centrar: (lon: number, lat: number, marcar?: boolean, zoom?: number) => void;
   encuadrar: (oeste: number, sur: number, este: number, norte: number) => void;
 }
 export interface MapaProps { alElegirLugar: (id: string) => void }
@@ -18,7 +18,7 @@ export const MapaLugares = forwardRef<MapaRef, MapaProps>(function MapaLugares({
   const web = useRef<{ injectJavaScript: (js: string) => void }>(null);
   const html = useMemo(() => mapaHtml(coleccionLugares), []);
   useImperativeHandle(ref, () => ({
-    centrar: (lon, lat, marcar) => web.current?.injectJavaScript(`window.centrar(${lon},${lat},${!!marcar});true;`),
+    centrar: (lon, lat, marcar, zoom) => web.current?.injectJavaScript(`window.centrar(${lon},${lat},${!!marcar},${zoom ?? 0});true;`),
     encuadrar: (o, s, e, n) => web.current?.injectJavaScript(`window.encuadrar(${o},${s},${e},${n});true;`),
   }));
   return (

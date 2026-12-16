@@ -1,19 +1,19 @@
-// Pestaña Mapa: parte en el sur (o donde estás, si das tu ubicación) y no muestra todo de una.
+// Mapa (se abre desde la ficha de un lugar con "Ver en el mapa"): parte en ese lugar, o en el sur, o donde estás.
 // Arriba se elige la zona; abajo, los lugares más cercanos con sus km. Tocar un lugar abre su ficha.
 import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
-import { useEstado } from '../../almacen/Estado';
-import { useUbicacion } from '../../almacen/Ubicacion';
-import { BotonCercania, nombreSinTipo } from '../../componentes/Cercania';
-import { MapaLugares, type MapaRef } from '../../componentes/MapaLugares';
-import { Text } from '../../componentes/Texto';
-import { lugaresVisibles } from '../../datos';
-import { lugaresDeRegion, nombreCorto, PILOTO } from '../../datos/explorar';
-import { textoDistancia } from '../../datos/geo';
-import type { Lugar } from '../../datos/tipos';
-import { color } from '../../tema';
+import { useEstado } from '../almacen/Estado';
+import { useUbicacion } from '../almacen/Ubicacion';
+import { BotonCercania, nombreSinTipo } from '../componentes/Cercania';
+import { MapaLugares, type MapaRef } from '../componentes/MapaLugares';
+import { Text } from '../componentes/Texto';
+import { lugar, lugaresVisibles } from '../datos';
+import { lugaresDeRegion, nombreCorto, PILOTO } from '../datos/explorar';
+import { textoDistancia } from '../datos/geo';
+import type { Lugar } from '../datos/tipos';
+import { color } from '../tema';
 
 const GRANDES = new Set(['parque', 'reserva', 'monumento']);
 
@@ -40,6 +40,16 @@ export default function Mapa() {
   const { elegirLugar } = useEstado();
   const { distancias, punto, pedir } = useUbicacion();
   const yaCentrado = useRef(false);
+  const { lugar: lugarId } = useLocalSearchParams<{ lugar?: string }>();
+  const elegido = lugarId ? lugar(lugarId) : undefined;
+
+  // Si vienes desde un lugar, el mapa parte ahí.
+  useEffect(() => {
+    if (!elegido) return;
+    yaCentrado.current = true;
+    const t = setTimeout(() => mapa.current?.centrar(elegido.properties.centro[0], elegido.properties.centro[1], false, 9), 900);
+    return () => clearTimeout(t);
+  }, [elegido]);
 
   const abrirLugar = useCallback((id: string) => {
     elegirLugar(id);
@@ -64,6 +74,7 @@ export default function Mapa() {
 
   return (
     <View style={{ flex: 1, backgroundColor: color.fondo }}>
+      <Stack.Screen options={{ title: elegido ? 'En el mapa' : 'Mapa' }} />
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }}
         contentContainerStyle={{ paddingHorizontal: 12, paddingVertical: 8, gap: 8 }}>
         <Chip texto="Cerca de ti" icono="navigate" onPress={cercaDeTi} />

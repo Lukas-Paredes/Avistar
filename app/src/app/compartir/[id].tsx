@@ -22,7 +22,7 @@ export default function Compartir() {
   const a = avistamientos.find((x) => x.id === id);
   const e = a ? especie(a.especie) : undefined;
   if (!a || !e) return <Text style={s.texto}>No encontramos esta anotación.</Text>;
-  const donde = a.lugar ? lugar(a.lugar)?.properties.nombre ?? 'Chile' : 'Chile';
+  const donde = a.lugar ? lugar(a.lugar)?.properties.nombre ?? 'Chile' : a.lugarTexto || 'Chile';
   const fecha = new Date(a.fecha).toLocaleDateString('es-CL', { day: 'numeric', month: 'short', year: 'numeric' });
   const foto = fuenteFoto(e);
   // Número de esta ave en el álbum: orden en que se anotó cada ave por primera vez.

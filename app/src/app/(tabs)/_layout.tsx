@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router/js-tabs';
 import { View } from 'react-native';
+import { MenuFlotante } from '../../componentes/MenuFlotante';
 import { color, fuente } from '../../tema';
 
 // Pestaña activa: pastilla con fondo de marca e ícono claro (docs/IDENTIDAD.md).
@@ -14,6 +15,7 @@ const icono = (nombre: keyof typeof Ionicons.glyphMap) =>
 export default function Pestanas() {
   return (
     <Tabs
+      tabBar={(p) => <MenuFlotante {...p} />}
       screenOptions={{
         tabBarActiveTintColor: color.bosque,
         tabBarInactiveTintColor: color.textoSuave,
@@ -27,7 +29,7 @@ export default function Pestanas() {
     >
       <Tabs.Screen name="index" options={{ title: 'Inicio', headerShown: false, tabBarIcon: icono('home-outline') }} />
       <Tabs.Screen name="explorar" options={{ title: 'Explorar', headerTitle: 'Explorador', tabBarIcon: icono('search') }} />
-      <Tabs.Screen name="mapa" options={{ title: 'Mapa', tabBarIcon: icono('map-outline') }} />
+      <Tabs.Screen name="cerca" options={{ title: 'Cerca de ti', tabBarIcon: icono('navigate-outline') }} />
       <Tabs.Screen name="album" options={{ title: 'Mi álbum', tabBarIcon: icono('book-outline') }} />
     </Tabs>
   );

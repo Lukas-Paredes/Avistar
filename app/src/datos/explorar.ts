@@ -2,7 +2,7 @@
 // Todo sale de datos con fuente (lugares de la BCN, presencia de GBIF, lista de especies).
 // No hay colecciones inventadas: por ejemplo "aves urbanas" no está porque no hay un dato confiable.
 import fichasJson from './reales/lugares_fichas.json';
-import { esVisible, especie, especies, lugar, lugares, lugaresVisibles, presenciaDe, seleccionDe } from './index';
+import { esVisible, especie, especies, lugar, lugares, lugaresVisibles, mesActual, presenciaDe, seleccionDe } from './index';
 import type { Especie, FichaLugar, Lugar, Nivel } from './tipos';
 
 const fichas = new Map((fichasJson as FichaLugar[]).map((f) => [f.lugar, f]));
@@ -108,12 +108,12 @@ const union = (regiones: string[]) => unaVez(() => {
 
 export const COLECCIONES: Coleccion[] = [
   { id: 'sur', titulo: 'Aves del sur', detalle: 'Las que se ven en La Araucanía, Los Ríos y Los Lagos', fuente: 'Registros en esas tres regiones desde el año 2000 (GBIF, docs/ZONA_PILOTO.md)', ids: porFiltro((e) => !!e.zona_piloto) },
-  { id: 'endemicas', titulo: 'Solo en Chile', detalle: 'Aves endémicas: no viven en ningún otro país', fuente: 'Lista de especies (MMA y Wikidata)', ids: porFiltro((e) => e.endemica === true) },
+  { id: 'endemicas', titulo: 'Solo existen en Chile', detalle: 'Aves endémicas: no viven en ningún otro país del mundo', fuente: 'Lista de especies (MMA y Wikidata)', ids: porFiltro((e) => e.endemica === true) },
   { id: 'patagonia', titulo: 'Aves de la Patagonia', detalle: 'Aysén y Magallanes', fuente: 'Registros en los parques de esas regiones (GBIF)', ids: union(['Región de Aysén del General Carlos Ibáñez del Campo', 'Región de Magallanes y Antártica Chilena']) },
-  { id: 'altiplano', titulo: 'Aves del norte grande', detalle: 'Arica y Parinacota, Tarapacá y Antofagasta', fuente: 'Registros en los parques de esas regiones (GBIF)', ids: union(['Región de Arica y Parinacota', 'Región de Tarapacá', 'Región de Antofagasta']) },
   { id: 'marinas', titulo: 'Aves de mar y costa', detalle: 'Pingüinos, albatros, gaviotas, piqueros, cormoranes y más', fuente: 'Según la familia de cada ave', ids: porFiltro((e) => MARINAS.has(e.familia ?? '')) },
   { id: 'verano', titulo: 'Llegan en verano', detalle: 'Migratorias que pasan el verano en Chile', fuente: 'Meses con registros en Chile (GBIF)', ids: porFiltro((e) => e.estatus === 'visitante_estival') },
   { id: 'amenazadas', titulo: 'Amenazadas', detalle: 'En peligro crítico, en peligro o vulnerables en Chile. Míralas siempre de lejos', fuente: 'Clasificación de especies (MMA)', ids: porFiltro((e) => ['CR', 'EN', 'VU'].includes(e.conservacion.chile?.categoria ?? '')) },
+  { id: 'altiplano', titulo: 'Aves del norte grande', detalle: 'Arica y Parinacota, Tarapacá y Antofagasta', fuente: 'Registros en los parques de esas regiones (GBIF)', ids: union(['Región de Arica y Parinacota', 'Región de Tarapacá', 'Región de Antofagasta']) },
 ];
 // ---------- Tipos de ave (según su familia, dato de GBIF) ----------
 const familias = (...f: string[]) => { const s = new Set(f); return porFiltro((e) => s.has(e.familia ?? '')); };
@@ -208,5 +208,46 @@ export function lugaresDelSur() {
 }
 
 
-/** Subzona dentro de Los Lagos (Chiloé, Llanquihue y Osorno, Patagonia Verde), según la selección de lugares. */
-export const subzonaDe = (l: Lugar) => seleccionDe(l.properties.id)?.subzona ?? null;
+/** Provincia dentro de Los Lagos, a partir de la subzona de la selección de lugares. */
+/** Provincia de Los Lagos (Osorno, Llanquihue, Chiloé, Palena). Chiloé y Patagonia Verde (= Palena) vienen de la selección; el resto se aproxima por latitud. */
+export const subzonaDe = (l: Lugar) => {
+  const z = seleccionDe(l.properties.id)?.subzona ?? null;
+  if (z === 'Chiloé') return 'Chiloé';
+  if (z === 'Patagonia Verde') return 'Palena';
+  if (!/Los Lagos/.test(l.properties.region)) return z;
+  // Resto de Los Lagos: provincia aproximada por la ubicación del centro del lugar.
+  const [lon, lat] = l.properties.centro;
+  if (lat < -41.78 && lon < -73.3) return 'Chiloé';
+  if (lat < -41.85) return 'Palena';
+  if (lat > -41.0) return 'Osorno';
+  return 'Llanquihue';
+};
+
+/** Para cada ave probable este mes (muy probable o a veces): el lugar visible más cercano donde verla y a cuántos km.
+ *  Ordenadas de la más cercana a la más lejana. Solo a nivel de lugar, nunca un punto exacto. */
+export function avesMasCercanas(distancias: Map<string, number>, mes: number) {
+  const mejor = new Map<string, { km: number; lugar: Lugar; nivel: Nivel }>();
+  for (const l of lugaresVisibles) {
+    const km = distancias.get(l.properties.id);
+    if (km == null) continue;
+    for (const p of presenciaDe({ lugar: l.properties.id })) {
+      const nivel = p.porMes[mes - 1];
+      if (nivel !== 'muy_probable' && nivel !== 'a_veces') continue;
+      const ya = mejor.get(p.especie);
+      if (!ya || km < ya.km - 0.01 || (Math.abs(km - ya.km) <= 0.01 && nivel === 'muy_probable')) mejor.set(p.especie, { km, lugar: l, nivel });
+    }
+  }
+  return [...mejor].map(([id, x]) => ({ e: especie(id), ...x }))
+    .filter((x): x is typeof x & { e: Especie } => !!x.e)
+    .sort((a, b) => a.km - b.km || Number(b.nivel === 'muy_probable') - Number(a.nivel === 'muy_probable'));
+}
+
+/** Foto de reemplazo para un lugar sin foto: un ave muy probable ahí este mes (nunca una sensible o amenazada). */
+const portadas = new Map<string, Especie | null>();
+export function aveDePortadaDeLugar(lugarId: string): Especie | null {
+  if (!portadas.has(lugarId)) {
+    const todas = avesDelLugar(lugarId, mesActual()).filter((a) => a.especie.foto && !a.especie.sensible);
+    portadas.set(lugarId, (todas.find((a) => a.nivelMes === 'muy_probable') ?? todas[0])?.especie ?? null);
+  }
+  return portadas.get(lugarId)!;
+}
