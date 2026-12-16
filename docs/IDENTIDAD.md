@@ -1,36 +1,50 @@
 # Identidad visual de Avistar
 
-Aprobada por Lucas el 16 dic 2026 ("Propuesta 3"). Maqueta: https://claude.ai/artifact/Y6yy2pyjdQmtT2yzNYDixT
+Aprobada por Lucas el 16 dic 2026 ("Propuesta 3"). Ese mismo día pidió las aves más lindas de Los Lagos (sale la cachaña, entran el carpintero negro y el cisne), un modo noche con un ave oscura y una pantalla de Ajustes. Maqueta: https://claude.ai/artifact/Y6yy2pyjdQmtT2yzNYDixT
 
 Idea: moderna e institucional, con **fotos reales grandes** y poco texto. Los colores salen del plumaje de aves chilenas y cada persona elige su paleta. El avance se llama **"Tu plumaje"**.
 
 ## Paletas (temas)
 
-La app parte con **Siete colores**. Las otras se eligen en "Elige tus colores" (en Mi álbum o Perfil). **Chucao** se activa cuando la persona anota su primer chucao (ver un ave, no acercarse: no hay premio por distancia ni por foto de cerca).
+Hay **cuatro paletas claras**, una por ave del sur, y un **modo noche** con los colores del cóndor. La app parte con **Siete colores**. Todo se cambia en **Ajustes** (engranaje en la portada). **Chucao** se activa cuando la persona anota su primer chucao. Ver un ave a distancia no premia acercarse ni sacar fotos de cerca.
 
-| Rol | Uso | Siete colores | Cachaña | Chucao |
-| --- | --- | --- | --- | --- |
-| `osc` | Marca: franjas, botones oscuros, chip activo, pestaña activa (ícono blanco) | `#1E2B57` | `#1C3F2C` | `#3A2A20` |
-| `acento` | Botón principal ("Anotar avistamiento", Explorador de aves) | `#F2D044` | `#B3261E` | `#E08A55` |
-| `acentoTexto` | Texto sobre `acento` | `#1E2B57` | `#FFFFFF` | `#2A1C14` |
-| `acentoClaro` | Texto chico o números sobre `osc` | `#F2D044` | `#F0A49B` | `#F0B48A` |
-| `fondo` | Fondo de pantallas | `#F8F7F2` | `#F5F6F1` | `#F8F4EF` |
-| `tarjeta` | Tarjetas y barra inferior | `#FFFFFF` | `#FFFFFF` | `#FFFFFF` |
-| `texto` | Texto principal | `#151A2E` | `#14201B` | `#21170F` |
-| `textoSuave` | Texto secundario | `#545A6B` | `#515C55` | `#5F544B` |
-| `linea` | Divisores decorativos | `#E3E2DA` | `#E1E4DC` | `#E8E0D7` |
-| `riel` | Bordes de controles y chips (3:1) | `#868F83` | `#868F83` | `#8A857A` |
-| `ok` | "Muy probable" | `#1B6B4F` | `#1B6B4F` | `#1B6B4F` |
+| Rol | Uso | Siete colores | Carpintero negro | Cisne de cuello negro | Chucao | Noche (cóndor) |
+| --- | --- | --- | --- | --- | --- | --- |
+| id de especie | | `tachuris-rubrigastra` | `campephilus-magellanicus` | `cygnus-melancoryphus` | `scelorchilus-rubecula` | `vultur-gryphus` |
+| frase | | Los totorales del sur | Cresta roja en el bosque de lenga y coihue | Los ríos y humedales de Valdivia y Llanquihue | El bosque húmedo de Chiloé | Las alturas de la cordillera |
+| `osc` | Marca: franjas y botones oscuros | `#1E2B57` | `#17171A` | `#0E2233` | `#3A2A20` | `#26272C` |
+| `acento` | Botón principal | `#F2D044` | `#C8202F` | `#D7263D` | `#E08A55` | `#F4F1EA` |
+| `acentoTexto` | Texto sobre `acento` | `#1E2B57` | `#FFFFFF` | `#FFFFFF` | `#2A1C14` | `#141416` |
+| `acentoClaro` | Texto chico o números sobre `osc` | `#F2D044` | `#FF8A80` | `#FF9AA2` | `#F0B48A` | `#F2B4A0` |
+| `fondo` | Fondo de pantallas | `#F8F7F2` | `#F7F6F4` | `#F5F8FA` | `#F8F4EF` | `#111214` |
+| `tarjeta` | Tarjetas, barra inferior y botones redondos | `#FFFFFF` | `#FFFFFF` | `#FFFFFF` | `#FFFFFF` | `#1C1D21` |
+| `texto` | Texto principal | `#151A2E` | `#141416` | `#101C26` | `#21170F` | `#F2F1EE` |
+| `textoSuave` | Texto secundario | `#545A6B` | `#55565C` | `#4E5B66` | `#5F544B` | `#B3B3BA` |
+| `linea` | Divisores decorativos | `#E3E2DA` | `#E4E3E0` | `#DFE6EB` | `#E8E0D7` | `#2C2D33` |
+| `riel` | Bordes de controles y chips (3:1) | `#868F83` | `#86868C` | `#84909A` | `#8A857A` | `#6E7078` |
+| `ok` | "Muy probable" | `#1B6B4F` | `#1B6B4F` | `#1B6B4F` | `#1B6B4F` | `#6FD3A5` |
+| chip activo | Chip, pestaña y botón "Usar" activos (fondo / texto) | `osc` / `#FFFFFF` | `osc` / `#FFFFFF` | `osc` / `#FFFFFF` | `osc` / `#FFFFFF` | `#F4F1EA` / `#141416` |
 
 **Plumaje** (7 colores, en orden; barra de avance, franja bajo la foto de la ficha, franja de la imagen para compartir e ícono):
 
 - Siete colores: `#1E2B57` `#3B5BA5` `#6E7A22` `#7F8A22` `#D4A800` `#E98B2A` `#D2452D`
-- Cachaña: `#1C3F2C` `#3F7A3A` `#7FA94A` `#6F8A3A` `#8A8F88` `#C2413A` `#8E1F22`
+- Carpintero negro: `#17171A` `#3A3A40` `#6E6E76` `#9A9AA2` `#E85A4F` `#C8202F` `#8E1420`
+- Cisne de cuello negro: `#101418` `#1D4466` `#2F6690` `#6F97B5` `#9AAFBF` `#D7263D` `#8C1C2B`
 - Chucao: `#3A2A20` `#6B4A33` `#8A5A3A` `#B8502A` `#E08A55` `#7C8590` `#6B7580`
+- Noche: `#F4F1EA` `#C9C6BF` `#8E8C88` `#5E5D5A` `#B9524A` `#F2B4A0` `#E0DDD6` (en modo noche se usa este, sea cual sea la paleta clara)
+
+## Ajustes
+
+- **Tu plumaje**: abre "Elige tus colores".
+- **Modo noche** (colores del cóndor): Automático (sigue al teléfono, por defecto) / Siempre / Nunca.
+- **Tamaño de letra**: Normal / Grande / Muy grande (escala 1 / 1.15 / 1.3).
+- **Letra más fácil de leer**: cambia el texto a Atkinson Hyperlegible (SIL OFL).
+- **Créditos y licencias** y **Privacidad** ("Tus avistamientos quedan en tu teléfono").
 
 Reglas de contraste (revisadas con WCAG y simulación de daltonismo):
 - Botón con `acento` amarillo o naranja: borde de 1.5 px en `osc` (si no, no se distingue del fondo).
-- En Cachaña, nunca rojo `acento` sobre `osc` verde: usar `acentoClaro`.
+- Rojo `acento` (carpintero, cisne) sobre `osc`: solo en superficies grandes; para texto chico sobre `osc` usar `acentoClaro`.
+- Modo noche revisado: texto/fondo 16.6, textoSuave/tarjeta 8.1, ok/fondo 10.3, riel/tarjeta 3.4.
 - "Muy probable" lleva un punto (●) y "A veces" no: no depender solo del color.
 - En la barra "Tu plumaje" sobre `osc`, un color igual a `osc` se reemplaza por `acentoClaro`.
 
@@ -58,5 +72,5 @@ Reglas de contraste (revisadas con WCAG y simulación de daltonismo):
 
 ## Ojo con licencias
 
-- Las fotos de la maqueta son de Wikimedia Commons (CC BY y CC BY-SA, créditos en la maqueta). Siete colores: Hector Bottai, CC BY-SA 4.0.
+- Las fotos de la maqueta son de Wikimedia Commons (CC BY y CC BY-SA, créditos en la maqueta). Siete colores: Hector Bottai, CC BY-SA 4.0. Carpintero negro: Serge Ouachée, CC BY-SA 3.0. Cisne: Jason Quinn, CC BY-SA 3.0. Cóndor: Martin St-Amant, CC BY-SA 3.0.
 - Imagen para compartir con foto CC BY-SA: la imagen resultante queda CC BY-SA y debe llevar el crédito. Si la persona usa su propia foto, no hay problema.
