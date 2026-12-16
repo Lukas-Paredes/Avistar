@@ -7,6 +7,7 @@ import { Text } from '../../componentes/Texto';
 import { useEstado } from '../../almacen/Estado';
 import { useUbicacion } from '../../almacen/Ubicacion';
 import { ponerMiFoto, quitarMiFoto, useMisFotos } from '../../almacen/MisFotos';
+import { alternarGuardada, useGuardadas } from '../../almacen/Guardadas';
 import { Image } from 'expo-image';
 import { BotonCercania, nombreSinTipo } from '../../componentes/Cercania';
 import { textoDistancia } from '../../datos/geo';
@@ -56,6 +57,7 @@ export default function FichaAve() {
   const [verCreditos, setVerCreditos] = useState(false);
   const [elegirFoto, setElegirFoto] = useState(false);
   const misFotos = useMisFotos();
+  const guardadas = useGuardadas();
   const e = especie(id);
   if (!e) return <Text>No encontramos esta ave.</Text>;
   const vista = vistas.has(e.id);
@@ -111,9 +113,18 @@ export default function FichaAve() {
         )}
         <FranjaPlumaje />
         <View style={{ padding: 16, gap: 14 }}>
-          <View>
-            <Text style={{ fontSize: 34, fontWeight: '800', lineHeight: 36, color: color.texto }} accessibilityRole="header">{e.nombre_comun}</Text>
-            <Text style={{ fontSize: 15, fontStyle: 'italic', color: color.textoSuave, marginTop: 2 }}>{e.nombre_cientifico}</Text>
+          <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 10 }}>
+            <View style={{ flex: 1 }}>
+              <Text style={{ fontSize: 34, fontWeight: '800', lineHeight: 36, color: color.texto }} accessibilityRole="header">{e.nombre_comun}</Text>
+              <Text style={{ fontSize: 15, fontStyle: 'italic', color: color.textoSuave, marginTop: 2 }}>{e.nombre_cientifico}</Text>
+            </View>
+            <Pressable onPress={() => alternarGuardada(e.id)} accessibilityRole="button" accessibilityState={{ selected: guardadas.has(e.id) }}
+              accessibilityLabel={guardadas.has(e.id) ? 'Quitar de guardadas' : 'Guardar esta ave'}
+              style={{ minHeight: 48, paddingHorizontal: 14, borderRadius: 999, borderWidth: 1.5, borderColor: guardadas.has(e.id) ? color.acento : color.borde,
+                backgroundColor: guardadas.has(e.id) ? color.acento : 'transparent', flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+              <Ionicons name={guardadas.has(e.id) ? 'star' : 'star-outline'} size={18} color={guardadas.has(e.id) ? color.acentoTexto : color.texto} />
+              <Text style={{ fontWeight: '800', color: guardadas.has(e.id) ? color.acentoTexto : color.texto }}>{guardadas.has(e.id) ? 'Guardada' : 'Guardar'}</Text>
+            </Pressable>
           </View>
           {chips.length > 0 && (
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
@@ -132,6 +143,20 @@ export default function FichaAve() {
             </View>
           )}
           {!e.sonido && <Text style={{ fontSize: 14, color: color.textoSuave }}>Aún sin canto: todavía no encontramos una grabación con licencia libre.</Text>}
+
+          {/* ¿Dónde la encuentro? El lugar más cercano para verla, a la vista sin buscar */}
+          <Pressable onPress={() => setPestana('donde')} accessibilityRole="button"
+            accessibilityLabel={masCerca ? `Dónde la encuentro: ${masCerca.lugar.properties.nombre}, ${textoDistancia(masCerca.km)}` : 'Dónde la encuentro'}
+            style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 56, paddingHorizontal: 14, borderRadius: 16, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde }}>
+            <Ionicons name="navigate-outline" size={20} color={color.bosque} />
+            <View style={{ flex: 1 }}>
+              <Text style={{ fontSize: 16, fontWeight: '800', color: color.texto }}>¿Dónde la encuentro?</Text>
+              <Text style={{ fontSize: 13, color: color.textoSuave }} numberOfLines={1}>
+                {masCerca ? `Más cerca: ${corto(masCerca.lugar.properties.nombre)}, ${textoDistancia(masCerca.km)}` : `${esteMes.length} ${esteMes.length === 1 ? 'lugar' : 'lugares'} para verla este mes`}
+              </Text>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color={color.textoSuave} />
+          </Pressable>
 
           {/* Pestañas de la ficha */}
           <View accessibilityRole="tablist" style={{ flexDirection: 'row', backgroundColor: color.tarjeta, borderRadius: 999, padding: 4, borderWidth: 1, borderColor: color.borde }}>

@@ -5,6 +5,7 @@ import { router } from 'expo-router';
 import { useMemo, useRef, useState } from 'react';
 import { FlatList, Pressable, ScrollView, TextInput, useWindowDimensions, View } from 'react-native';
 import { useEstado } from '../../almacen/Estado';
+import { useGuardadas } from '../../almacen/Guardadas';
 import { GrillaLugares, useOrdenCercania } from '../../componentes/Cercania';
 import { Pluma } from '../../componentes/Marca';
 import { Lamina } from '../../componentes/Lamina';
@@ -34,10 +35,11 @@ function Chip({ texto, activo, onPress }: { texto: string; activo: boolean; onPr
 
 export default function Album() {
   const { vistas, avistamientos } = useEstado();
+  const guardadas = useGuardadas();
   const ordenCercania = useOrdenCercania();
   const [q, setQ] = useState('');
   const [vista, setVista] = useState<Vista>('mundos');
-  const [seccion, setSeccion] = useState<'laminas' | 'logros' | 'postales' | 'porver'>('laminas');
+  const [seccion, setSeccion] = useState<'laminas' | 'logros' | 'postales' | 'guardadas'>('laminas');
   const [mundo, setMundo] = useState(MUNDOS[0]?.id ?? '');
   const [soloSur, setSoloSur] = useState(true);
   const delSur = useMemo(() => especiesDelSur(), []);
@@ -59,13 +61,13 @@ export default function Album() {
   else if (vista === 'todas') datos = soloSur ? delSur : especies;
   // Primero las vistas, después las por avistar (cada grupo en su orden).
   if (!buscando) datos = [...datos.filter((e) => vistas.has(e.id)), ...datos.filter((e) => !vistas.has(e.id))];
-  if (seccion === 'porver') datos = datos.filter((e) => !vistas.has(e.id));
+  if (seccion === 'guardadas') datos = buscando ? datos.filter((e) => guardadas.has(e.id)) : especies.filter((e) => guardadas.has(e.id));
   const m = MUNDOS.find((x) => x.id === mundo);
 
   const cabecera = (
     <View style={{ gap: 12 }}>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }} accessibilityRole="tablist">
-        {([['laminas', 'Láminas'], ['logros', 'Logros'], ['postales', 'Postales'], ['porver', 'Por ver']] as const).map(([k, n]) => (
+        {([['laminas', 'Láminas'], ['logros', 'Logros'], ['postales', 'Postales'], ['guardadas', 'Guardadas']] as const).map(([k, n]) => (
           <Chip key={k} texto={n} activo={seccion === k} onPress={() => setSeccion(k)} />
         ))}
       </ScrollView>
@@ -91,7 +93,7 @@ export default function Album() {
         )}
       </View>
 
-      {!buscando && (
+      {!buscando && seccion === 'laminas' && (
         <View accessibilityRole="tablist" style={{ flexDirection: 'row', alignSelf: 'flex-start', backgroundColor: color.tarjeta, borderRadius: 999, padding: 3, borderWidth: 1, borderColor: color.borde }}>
           {([['mundos', 'Mundos'], ['parques', 'Parques'], ['todas', 'Todas']] as const).map(([k, n]) => (
             <Pressable key={k} onPress={() => setVista(k)} accessibilityRole="tab" accessibilityState={{ selected: vista === k }}
@@ -102,7 +104,7 @@ export default function Album() {
         </View>
       )}
 
-      {!buscando && vista === 'mundos' && (
+      {!buscando && seccion === 'laminas' && vista === 'mundos' && (
         <>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10 }}
             contentInset={{ left: 16, right: 16 }} contentOffset={{ x: -16, y: 0 }}>
@@ -131,14 +133,14 @@ export default function Album() {
         </>
       )}
 
-      {!buscando && vista === 'todas' && (
+      {!buscando && seccion === 'laminas' && vista === 'todas' && (
         <View style={{ flexDirection: 'row', gap: 8 }}>
           <Chip texto="Del sur" activo={soloSur} onPress={() => setSoloSur(true)} />
           <Chip texto="Todo Chile" activo={!soloSur} onPress={() => setSoloSur(false)} />
         </View>
       )}
 
-      {!buscando && vista === 'parques' && (
+      {!buscando && seccion === 'laminas' && vista === 'parques' && (
         <View style={{ gap: 10 }}>
           <Text style={{ fontSize: 15, color: color.textoSuave }}>Cada lugar tiene su álbum con las aves que se ven ahí.</Text>
           <GrillaLugares lista={ordenCercania(lugaresVisibles)} />
@@ -152,7 +154,7 @@ export default function Album() {
   if (seccion === 'logros' || seccion === 'postales') {
     const pestanas = (
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }} accessibilityRole="tablist">
-        {([['laminas', 'Láminas'], ['logros', 'Logros'], ['postales', 'Postales'], ['porver', 'Por ver']] as const).map(([k, n]) => (
+        {([['laminas', 'Láminas'], ['logros', 'Logros'], ['postales', 'Postales'], ['guardadas', 'Guardadas']] as const).map(([k, n]) => (
           <Chip key={k} texto={n} activo={seccion === k} onPress={() => setSeccion(k)} />
         ))}
       </ScrollView>
@@ -201,9 +203,12 @@ export default function Album() {
   return (
     <ScrollView style={{ flex: 1, backgroundColor: color.fondo }} contentContainerStyle={{ paddingVertical: 16, paddingBottom: 24 }} keyboardShouldPersistTaps="handled">
       <View style={{ paddingHorizontal: 16 }}>{cabecera}</View>
-      {!(vista === 'parques' && !buscando) && datos.length > 0 && (
+      {seccion === 'guardadas' && datos.length === 0 && (
+        <Text style={{ marginHorizontal: 16, marginTop: 12, fontSize: 16, lineHeight: 22, color: color.textoSuave }}>Toca ☆ Guardar en la ficha de un ave y aquí la tienes a mano.</Text>
+      )}
+      {(seccion === 'guardadas' || !(vista === 'parques' && !buscando)) && datos.length > 0 && (
         <>
-          {!buscando && vista === 'mundos' && (
+          {!buscando && seccion === 'laminas' && vista === 'mundos' && (
             <View style={{ marginHorizontal: 16, marginTop: 8, height: 6, borderRadius: 3, backgroundColor: color.borde, overflow: 'hidden' }}
               accessible accessibilityLabel={`${datos.filter((e) => vistas.has(e.id)).length} de ${datos.length} vistas`}>
               <View style={{ width: `${(datos.filter((e) => vistas.has(e.id)).length / datos.length) * 100}%`, height: '100%', backgroundColor: color.bosque }} />

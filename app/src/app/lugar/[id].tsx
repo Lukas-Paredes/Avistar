@@ -109,10 +109,10 @@ export default function Parque() {
           </Pressable>
         )}
       </View>
-      <Pressable onPress={() => router.push(`/aves/${p.id}`)} accessibilityRole="button" accessibilityLabel={`Ver las aves de ${p.nombre}, una por pantalla`}
+      <Pressable onPress={() => router.push(`/aves/${p.id}`)} accessibilityRole="button" accessibilityLabel={`Qué aves puedes ver en ${p.nombre}`}
         style={{ flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center', minHeight: 52, borderRadius: 999, backgroundColor: color.osc }}>
         <Ionicons name="albums-outline" size={20} color="#FFFFFF" />
-        <Text style={{ color: '#FFFFFF', fontWeight: '800', fontSize: 16 }}>Ver sus aves, una por una</Text>
+        <Text style={{ color: '#FFFFFF', fontWeight: '800', fontSize: 16 }}>Qué aves puedes ver</Text>
       </Pressable>
       <View style={{ flexDirection: 'row', gap: 10 }}>
         <Pressable onPress={() => Linking.openURL(comoLlegar(l))} accessibilityRole="link" accessibilityLabel="Cómo llegar. Se abre Google Maps"
@@ -125,7 +125,7 @@ export default function Parque() {
           style={{ flex: 1, flexDirection: 'row', gap: 6, alignItems: 'center', justifyContent: 'center', minHeight: 48,
             borderRadius: 16, borderWidth: 1, borderColor: color.riel, backgroundColor: color.tarjeta }}>
           <Ionicons name="map-outline" size={20} color={color.bosque} />
-          <Text style={{ color: color.bosque, fontWeight: '800', fontSize: 15 }}>Ver en el mapa</Text>
+          <Text style={{ color: color.bosque, fontWeight: '800', fontSize: 15 }}>Mapa (beta)</Text>
         </Pressable>
       </View>
 

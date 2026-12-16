@@ -72,13 +72,10 @@ export default function Inicio() {
     const aves = (cerca.length >= 3 ? cerca : avesParaVerAhora(mes).filter((e) => !e.sensible && e.foto)).slice(0, 3);
     const llega = especies.find((e) => e.estatus === 'visitante_estival' && e.meses_presente?.includes(mes) && e.zona_piloto === 'habitual'
       && e.foto && !e.sensible && !aves.includes(e));
-    const historias: Historia[] = [
-      ...aves.slice(0, 2).map((e) => ({ clave: `ave:${e.id}`, titulo: e.nombre_comun, ave: e })),
-      parque ? { clave: `lugar:${parque.properties.id}`, titulo: nombreSinTipo(parque.properties.nombre), lugar: parque } : null,
-      llega ? { clave: `ave:${llega.id}`, titulo: llega.nombre_comun, ave: llega } : null,
-      humedales[0] ? { clave: `lugar:${humedales[0].properties.id}`, titulo: nombreSinTipo(humedales[0].properties.nombre), lugar: humedales[0] } : null,
-      aves[2] ? { clave: `ave:${aves[2].id}`, titulo: aves[2].nombre_comun, ave: aves[2] } : null,
-    ].filter(Boolean) as Historia[];
+    // Historias: solo aves (las del mes cerca, más las que llegan por la temporada). Los lugares ya están en "Cerca de ti".
+    const masAves = avesParaVerAhora(mes).filter((e) => !e.sensible && e.foto && !aves.includes(e) && e !== llega);
+    const historias: Historia[] = [...aves, ...(llega ? [llega] : []), ...masAves].slice(0, 7)
+      .map((e) => ({ clave: `ave:${e.id}`, titulo: e.nombre_comun, ave: e }));
     return { parques: lista, humedales, historias };
   }, [distancias, mes]);
 
@@ -96,6 +93,9 @@ export default function Inicio() {
   const muyProb = delParque.filter((a) => a.nivelMes === 'muy_probable');
   const avesParque = muyProb.length >= 4 ? muyProb : delParque;
   const logro = proximoLogro(avistamientos);
+  // Aves de temporada: solo las que van y vienen (visitantes de verano o de invierno) y que están aquí este mes.
+  const temporada = useMemo(() => especies.filter((e) => (e.estatus === 'visitante_estival' || e.estatus === 'visitante_invernal')
+    && e.meses_presente?.includes(mes) && (e.zona_piloto === 'habitual' || e.zona_piloto === 'ocasional') && e.foto && !e.sensible), [mes]);
   // Ave incógnita del día: cambia cada día; con foto y canto, nunca aves sensibles.
   const incognita = useMemo(() => {
     const op = avesParaVerAhora(mes).filter((e) => e.foto && e.sonido && !e.sensible);
@@ -138,15 +138,16 @@ export default function Inicio() {
         </Pressable>
       </View>
 
-      {/* Historias */}
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16, gap: 12, paddingTop: 16 }}>
+      {/* Historias: aves del mes; al tocar se abre su historia */}
+      <Seccion texto={`Aves de ${MESES[mes - 1].toLowerCase()}`} />
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16, gap: 12 }}>
         {historias.map((h) => (
           <Pressable key={h.clave} accessibilityRole="button" accessibilityLabel={`Historia: ${h.titulo}`} style={{ width: 76, alignItems: 'center', gap: 4 }}
             onPress={() => { marcarHistoria(h.clave); router.push(h.ave ? `/historia/${h.ave.id}` : `/lugar/${h.lugar!.properties.id}`); }}>
             <Anillo tam={72} visto={abiertas.has(h.clave)} redondo={!!h.ave}>
               {h.ave ? <FotoAve especie={h.ave} vista={false} alto={62} redondeo={0} atenuar={false} /> : <FotoLugar lugar={h.lugar!} alto={62} sinTexto />}
             </Anillo>
-            <Text style={{ fontSize: 12, color: color.texto, textAlign: 'center' }} numberOfLines={1}>{h.titulo}</Text>
+            <Text style={{ fontSize: 12, color: color.texto, textAlign: 'center' }} numberOfLines={2}>{h.titulo}</Text>
           </Pressable>
         ))}
       </ScrollView>
@@ -222,9 +223,29 @@ export default function Inicio() {
       {/* Este mes en (el lugar que estás mirando) */}
       {parque && avesParque.length > 0 && (
         <>
-          <Seccion texto={`Aves de ${MESES[mes - 1].toLowerCase()} en ${nombreSinTipo(parque.properties.nombre)}`} accion="Ver todas" onPress={() => router.push(`/aves/${parque.properties.id}`)} />
+          <Seccion texto={`Este mes en ${nombreSinTipo(parque.properties.nombre)}`} accion="Ver todas" onPress={() => router.push(`/aves/${parque.properties.id}`)} />
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16, gap: 12 }}>
             {avesParque.slice(0, 12).map(({ especie: e }) => (
+              <Pressable key={e.id} onPress={() => router.push(`/ave/${e.id}`)} accessibilityRole="button" accessibilityLabel={e.nombre_comun}
+                style={{ width: 80, alignItems: 'center', gap: 4 }}>
+                <View style={{ width: 76, height: 76, borderRadius: 38, overflow: 'hidden' }}>
+                  <FotoAve especie={e} vista={vistas.has(e.id)} alto={76} redondeo={38} atenuar={false} />
+                </View>
+                <Text style={{ fontSize: 12, color: color.texto, textAlign: 'center' }} numberOfLines={2}>{e.nombre_comun}</Text>
+              </Pressable>
+            ))}
+          </ScrollView>
+        </>
+      )}
+
+      {temporada.length > 0 && (
+        <>
+          <Seccion texto="Aves de temporada" />
+          <Text style={{ fontSize: 14, color: color.textoSuave, paddingHorizontal: 16, marginTop: -6, marginBottom: 10 }}>
+            {estacion.titulo.startsWith('Verano') || estacion.titulo.startsWith('Primavera') ? 'Llegaron a pasar el verano en el sur. Después se van.' : 'Llegaron a pasar el invierno en el sur. Después se van.'}
+          </Text>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16, gap: 12 }}>
+            {temporada.slice(0, 12).map((e) => (
               <Pressable key={e.id} onPress={() => router.push(`/ave/${e.id}`)} accessibilityRole="button" accessibilityLabel={e.nombre_comun}
                 style={{ width: 80, alignItems: 'center', gap: 4 }}>
                 <View style={{ width: 76, height: 76, borderRadius: 38, overflow: 'hidden' }}>
@@ -265,29 +286,57 @@ export default function Inicio() {
   );
 }
 
-/** Ave incógnita del día: una foto muy de cerca y su canto. Al tocar "Ver cuál es" aparece el nombre. Nunca silueta. */
+/** Ave incógnita del día (minijuego): una foto muy de cerca y su canto, 4 opciones. Al elegir: ¡Pah! y su nombre. Nunca silueta. */
 function AveIncognita({ e }: { e: Especie }) {
-  const [ver, setVer] = useState(false);
+  const [elegida, setElegida] = useState<string | null>(null);
+  const opciones = useMemo(() => {
+    // 3 aves más del sur, con foto, elegidas según el día; en orden fijo para el día.
+    const otras = especies.filter((x) => x.id !== e.id && x.foto && !x.sensible && x.zona_piloto === 'habitual');
+    const dia = Math.floor(Date.now() / 864e5);
+    const tres = [...new Set([0, 1, 2, 3].map((k) => otras[(dia * 7 + k * 53) % otras.length]).filter(Boolean))].slice(0, 3);
+    const todas = [e, ...tres];
+    return todas.sort((a, b) => ((a.id.length * 31 + dia) % 7) - ((b.id.length * 31 + dia) % 7));
+  }, [e]);
+  const listo = elegida != null;
+  const acerto = elegida === e.id;
   return (
     <>
-      <Seccion texto="Ave incógnita del día" />
+      <Seccion texto="Minijuego del día" />
       <View style={{ marginHorizontal: 16, borderRadius: 20, overflow: 'hidden', backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde }}>
         <View style={{ height: 200, overflow: 'hidden' }}>
-          <View style={{ transform: [{ scale: ver ? 1 : 2.2 }] }}>
+          <View style={{ transform: [{ scale: listo ? 1 : 2.6 }] }}>
             <FotoAve especie={e} vista={false} alto={200} redondeo={0} atenuar={false} />
           </View>
         </View>
         <View style={{ padding: 14, gap: 10 }}>
-          <Text style={{ fontSize: 17, fontWeight: '800', color: color.texto }}>{ver ? e.nombre_comun : '¿Qué ave es? Escucha su canto y mira de cerca.'}</Text>
-          <View style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
-            {e.sonido && <Canto sonido={e.sonido} nombre={ver ? e.nombre_comun : 'el ave incógnita'} />}
-            <Pressable onPress={() => (ver ? router.push(`/ave/${e.id}`) : setVer(true))} accessibilityRole="button"
-              style={{ flex: 1, minHeight: 52, borderRadius: 999, backgroundColor: color.acento, alignItems: 'center', justifyContent: 'center' }}>
-              <Text style={{ fontSize: 16, fontWeight: '800', color: color.acentoTexto }}>{ver ? 'Ver su ficha' : 'Ver cuál es'}</Text>
+          {listo ? (
+            <View accessibilityLiveRegion="polite">
+              <Text style={{ fontSize: 22, fontWeight: '800', color: acerto ? nivelColorOk : color.texto }}>{acerto ? '¡Pah! Le achuntaste.' : 'Casi.'}</Text>
+              <Text style={{ fontSize: 17, fontWeight: '700', color: color.texto }}>Era {e.nombre_comun}.</Text>
+            </View>
+          ) : (
+            <Text style={{ fontSize: 16, fontWeight: '700', color: color.texto }}>Mira de cerca y escucha su canto. ¿Cuál es?</Text>
+          )}
+          {e.sonido && <View style={{ flexDirection: 'row' }}><Canto sonido={e.sonido} nombre={listo ? e.nombre_comun : 'el ave incógnita'} /></View>}
+          {!listo && (
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+              {opciones.map((o) => (
+                <Pressable key={o.id} onPress={() => setElegida(o.id)} accessibilityRole="button"
+                  style={{ minHeight: 48, flexGrow: 1, flexBasis: '45%', paddingHorizontal: 12, borderRadius: 14, justifyContent: 'center', borderWidth: 1.5, borderColor: color.borde }}>
+                  <Text style={{ fontSize: 15, fontWeight: '700', color: color.texto }}>{o.nombre_comun}</Text>
+                </Pressable>
+              ))}
+            </View>
+          )}
+          {listo && (
+            <Pressable onPress={() => router.push(`/ave/${e.id}`)} accessibilityRole="button"
+              style={{ minHeight: 52, borderRadius: 999, backgroundColor: color.acento, alignItems: 'center', justifyContent: 'center' }}>
+              <Text style={{ fontSize: 16, fontWeight: '800', color: color.acentoTexto }}>Ver su ficha</Text>
             </Pressable>
-          </View>
+          )}
         </View>
       </View>
     </>
   );
 }
+const nivelColorOk = '#1B6B4F';

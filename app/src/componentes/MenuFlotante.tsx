@@ -5,7 +5,6 @@ import { router } from 'expo-router';
 import type { BottomTabBarProps } from 'expo-router/build/react-navigation/bottom-tabs/types';
 import { Platform, Pressable, View } from 'react-native';
 import { color } from '../tema';
-import { Pluma } from './Marca';
 import { Text } from './Texto';
 
 const ICONOS: Record<string, keyof typeof Ionicons.glyphMap> = {
@@ -42,8 +41,9 @@ export function MenuFlotante({ state, descriptors, emitter, navigateToTab, inset
         })}
       </View>
       <Pressable onPress={() => router.push('/anotar')} accessibilityRole="button" accessibilityLabel="Marcar avistamiento"
-        style={{ width: 60, height: 60, borderRadius: 30, backgroundColor: color.acento, alignItems: 'center', justifyContent: 'center', ...sombra }}>
-        <Pluma alto={30} colores={Array(7).fill(color.acentoTexto)} raquis={color.acento} />
+        style={{ height: 60, paddingHorizontal: 16, borderRadius: 30, backgroundColor: color.acento, flexDirection: 'row', gap: 4, alignItems: 'center', justifyContent: 'center', ...sombra }}>
+        <Ionicons name="add" size={28} color={color.acentoTexto} />
+        <Text style={{ fontSize: 16, fontWeight: '800', color: color.acentoTexto }}>Marcar</Text>
       </Pressable>
     </View>
   );
