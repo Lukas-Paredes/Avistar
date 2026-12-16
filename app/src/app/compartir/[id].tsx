@@ -152,7 +152,7 @@ function SinFoto() {
   return (
     <View style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0 }} onLayout={(e) => setCaja({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height - 110 })}>
       {caja.w > 0 && <Bosque ancho={caja.w} alto={caja.h} />}
-      {caja.w > 0 && <Chucao tamano={t} pose="alerta" borde="#6B4A33" parpadea={false} style={{ position: 'absolute', left: p.x - t * 0.6, top: p.y - t * 0.8 }} />}
+      {caja.w > 0 && <Chucao tamano={t} pose="alerta" borde="#6B4A33" parpadea={false} style={{ position: 'absolute', left: p.x - t * 0.6, top: p.y - t * 1.42 }} />}
     </View>
   );
 }

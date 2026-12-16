@@ -37,15 +37,19 @@ export function Intro({ alTerminar }: { alTerminar: () => void }) {
     return () => clearTimeout(tarea);
   }, []);
 
+  // Parte recién cuando el paisaje ya se dibujó una vez (si no, el primer cuadro se traba en teléfonos lentos).
+  const [dibujado, setDibujado] = useState(false);
   useEffect(() => {
+    if (!dibujado) return;
     if (menos) { t.setValue(1); letras.setValue(1); setListo(true); return; }
-    Animated.sequence([
-      Animated.delay(250),
-      Animated.timing(t, { toValue: 1, duration: 2600, easing: Easing.inOut(Easing.cubic), useNativeDriver: false }),
-    ]).start();
-    Animated.timing(letras, { toValue: 1, duration: 700, delay: 2300, easing: Easing.out(Easing.quad), useNativeDriver: true }).start(() => setListo(true));
+    const a = Animated.parallel([
+      Animated.timing(t, { toValue: 1, duration: 4200, easing: Easing.bezier(0.33, 0, 0.25, 1), useNativeDriver: true }),
+      Animated.timing(letras, { toValue: 1, duration: 900, delay: 3300, easing: Easing.out(Easing.quad), useNativeDriver: true }),
+    ]);
+    a.start(() => setListo(true));
+    return () => a.stop();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [menos]);
+  }, [menos, dibujado]);
 
   const puede = listo && cargado;
   useEffect(() => {
@@ -69,28 +73,31 @@ export function Intro({ alTerminar }: { alTerminar: () => void }) {
   const tam = Math.min(150, 112 * p.escala);
   // El chucao parte grande al centro (como en el splash) y termina en su tronco.
   const desdeX = W / 2 - (p.x - tam * 0.6 + tam / 2);
-  const desdeY = H / 2 - (p.y - tam * 0.8 + tam / 2);
+  const desdeY = H / 2 - (p.y - tam * 1.42 + tam / 2);
 
   return (
     <Animated.View style={[StyleSheet.absoluteFill, { opacity: todo, backgroundColor: NOCHE, zIndex: 100, elevation: 100 }]}>
       <Pressable style={StyleSheet.absoluteFill} onPress={salir} accessibilityRole="button"
         accessibilityLabel={puede ? 'Avistar. Toca para comenzar' : 'Avistar. Cargando'}>
         {/* Cielo: noche → aurora → día */}
-        <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: AURORA, opacity: t.interpolate({ inputRange: [0, 0.35, 0.6, 1], outputRange: [0, 1, 0.6, 0] }) }]} />
-        <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: DIA, opacity: t.interpolate({ inputRange: [0, 0.5, 1], outputRange: [0, 0, 1] }) }]} />
-        {/* Sol que sube por detrás del volcán */}
-        <Animated.View style={{ position: 'absolute', left: sol.x - sol.r, top: sol.y - sol.r, width: sol.r * 2, height: sol.r * 2, borderRadius: sol.r,
-          backgroundColor: t.interpolate({ inputRange: [0, 0.5, 1], outputRange: ['#E8743B', '#F2A13A', '#F2D044'] }),
-          transform: [{ translateY: t.interpolate({ inputRange: [0, 1], outputRange: [H * 0.32, 0] }) }] }} />
-        {/* Paisaje: volcán, cerros y bosque, primero en sombra y después de día */}
-        <Animated.View style={[StyleSheet.absoluteFill, { opacity: t.interpolate({ inputRange: [0, 0.2], outputRange: [0, 1], extrapolate: 'clamp' }) }]}>
+        <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: AURORA, opacity: t.interpolate({ inputRange: [0, 0.4, 0.75, 1], outputRange: [0, 0.9, 0.5, 0] }) }]} />
+        <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: DIA, opacity: t.interpolate({ inputRange: [0, 0.45, 1], outputRange: [0, 0.1, 1] }) }]} />
+        {/* Sol que se levanta despacio detrás del volcán: naranjo abajo, amarillo arriba (dos discos que se funden) */}
+        <Animated.View style={{ position: 'absolute', left: sol.x - sol.r, top: sol.y - sol.r, width: sol.r * 2, height: sol.r * 2,
+          transform: [{ translateY: t.interpolate({ inputRange: [0, 1], outputRange: [H * 0.3, 0] }) }] }}>
+          <View style={{ position: 'absolute', width: sol.r * 2, height: sol.r * 2, borderRadius: sol.r, backgroundColor: '#E8743B' }} />
+          <Animated.View style={{ position: 'absolute', width: sol.r * 2, height: sol.r * 2, borderRadius: sol.r, backgroundColor: '#F2D044',
+            opacity: t.interpolate({ inputRange: [0, 0.45, 1], outputRange: [0, 0.2, 1] }) }} />
+        </Animated.View>
+        {/* Paisaje: el bosque en sombra queda abajo y el de día aparece encima, a la par del sol */}
+        <View style={StyleSheet.absoluteFill} onLayout={() => requestAnimationFrame(() => requestAnimationFrame(() => setDibujado(true)))}>
+          <Bosque ancho={W} alto={H} paleta="noche" parte="frente" />
+        </View>
+        <Animated.View style={[StyleSheet.absoluteFill, { opacity: t.interpolate({ inputRange: [0, 0.25, 0.9], outputRange: [0, 0.15, 1], extrapolate: 'clamp' }) }]}>
           <Bosque ancho={W} alto={H} paleta="dia" parte="frente" />
         </Animated.View>
-        <Animated.View style={[StyleSheet.absoluteFill, { opacity: t.interpolate({ inputRange: [0, 0.15, 0.75], outputRange: [0, 1, 0], extrapolate: 'clamp' }) }]}>
-          <Bosque ancho={W} alto={H} paleta="noche" parte="frente" />
-        </Animated.View>
         {/* Chucao: de grande al centro a chiquito en su tronco */}
-        <Animated.View style={{ position: 'absolute', left: p.x - tam * 0.6, top: p.y - tam * 0.8, width: tam, height: tam,
+        <Animated.View style={{ position: 'absolute', left: p.x - tam * 0.6, top: p.y - tam * 1.42, width: tam, height: tam,
           transform: [
             { translateX: t.interpolate({ inputRange: [0, 0.55, 1], outputRange: [desdeX, desdeX * 0.3, 0] }) },
             { translateY: t.interpolate({ inputRange: [0, 0.55, 0.8, 1], outputRange: [desdeY, desdeY * 0.25, -tam * 0.25, 0] }) },
