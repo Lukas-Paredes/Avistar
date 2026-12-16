@@ -11,7 +11,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#F4EFE6",
+        "backgroundColor": "#1E2B57",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -40,6 +40,21 @@
           "photosPermission": "Avistar usa tus fotos solo si eliges una para tu lámina. Queda en tu teléfono.",
           "cameraPermission": "Avistar usa la cámara solo si sacas una foto para tu lámina. Queda en tu teléfono.",
           "microphonePermission": false
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#1E2B57"
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 240,
+          "resizeMode": "contain",
+          "backgroundColor": "#1E2B57"
         }
       ]
     ],

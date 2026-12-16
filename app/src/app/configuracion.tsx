@@ -7,6 +7,9 @@ import { useAjustes, type TamanoLetra } from '../almacen/Ajustes';
 import { Pluma } from '../componentes/Marca';
 import { Text } from '../componentes/Texto';
 import { color, TEMAS } from '../tema';
+import { activarAvisos, desactivarAvisos } from '../almacen/Avisos';
+import { useEstado } from '../almacen/Estado';
+import { usePrefs } from '../almacen/Preferencias';
 
 function Opciones<T extends string>({ valor, opciones, alElegir }: { valor: T; opciones: { v: T; t: string }[]; alElegir: (v: T) => void }) {
   return (
@@ -47,6 +50,8 @@ function Fila({ icono, texto, onPress }: { icono: keyof typeof Ionicons.glyphMap
 
 export default function Configuracion() {
   const { ajustes, cambiar } = useAjustes();
+  const prefs = usePrefs();
+  const { vistas } = useEstado();
   const paleta = TEMAS[ajustes.paleta];
   return (
     <ScrollView style={{ flex: 1, backgroundColor: color.fondo }} contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 32 }}>
@@ -73,6 +78,11 @@ export default function Configuracion() {
       <Bloque titulo="Letra más fácil de leer" detalle="Cambia el texto a Atkinson Hyperlegible, pensada para leer mejor.">
         <Opciones<'no' | 'si'> valor={ajustes.legible ? 'si' : 'no'} alElegir={(v) => cambiar({ legible: v === 'si' })}
           opciones={[{ v: 'no', t: 'No' }, { v: 'si', t: 'Sí' }]} />
+      </Bloque>
+
+      <Bloque titulo="Avisos" detalle="Máximo 2 por semana: el lunes, aves de temporada; el jueves, un plan para el fin de semana. Salen de tu mismo teléfono.">
+        <Opciones<'si' | 'no'> valor={prefs.avisos ? 'si' : 'no'} alElegir={(v) => { if (v === 'si') activarAvisos(vistas); else desactivarAvisos(); }}
+          opciones={[{ v: 'si', t: 'Sí' }, { v: 'no', t: 'No' }]} />
       </Bloque>
 
       <Fila icono="information-circle-outline" texto="Créditos y licencias" onPress={() => router.push('/creditos')} />

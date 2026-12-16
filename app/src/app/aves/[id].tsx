@@ -73,7 +73,7 @@ export default function AvesDelLugar() {
                   {e.sonido ? <Canto sonido={e.sonido} nombre={e.nombre_comun} sobreFoto /> : null}
                   <Pressable onPress={() => router.push(`/anotar?especie=${e.id}&lugar=${l.properties.id}`)} accessibilityRole="button" accessibilityLabel={`Marcar avistamiento de ${e.nombre_comun}`}
                     style={{ flex: 1, minHeight: 52, borderRadius: 999, backgroundColor: color.acento, alignItems: 'center', justifyContent: 'center' }}>
-                    <Text style={{ fontSize: 17, fontWeight: '800', color: color.acentoTexto }}>Marcar avistamiento</Text>
+                    <Text style={{ fontSize: 17, fontWeight: '800', color: color.acentoTexto }} numberOfLines={1}>+ Marcar</Text>
                   </Pressable>
                 </View>
                 {index < aves.length - 1 && (
@@ -83,7 +83,7 @@ export default function AvesDelLugar() {
                     <Text style={{ color: '#FFFFFF', fontSize: 14, fontWeight: '700' }}>Siguiente ave</Text>
                   </Pressable>
                 )}
-                <Text style={{ color: 'rgba(255,255,255,0.7)', fontSize: 11 }} numberOfLines={1}>
+                <Text style={{ color: 'rgba(255,255,255,0.7)', fontSize: 13 }} numberOfLines={1}>
                   {misFotos[e.id] ? 'Tu foto' : e.foto ? `Foto: ${e.foto.autor}, ${e.foto.licencia}` : ''}
                 </Text>
               </View>

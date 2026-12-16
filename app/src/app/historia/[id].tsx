@@ -64,8 +64,11 @@ export default function Historia() {
       </View>
       <View pointerEvents="box-none" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, padding: 20, paddingBottom: insets.bottom + 24, gap: 10,
         backgroundColor: 'rgba(0,0,0,0.55)' }}>
-        <Text style={{ color: '#FFFFFF', fontSize: 30, fontWeight: '800' }} accessibilityRole="header">{l.titulo}</Text>
-        <Text style={{ color: '#FFFFFF', fontSize: 18, lineHeight: 25 }}>{l.texto}</Text>
+        {/* Al pasar de lámina, el lector de pantalla lee la nueva. */}
+        <View accessible accessibilityLiveRegion="polite" style={{ gap: 10 }}>
+          <Text style={{ color: '#FFFFFF', fontSize: 30, fontWeight: '800' }} accessibilityRole="header">{l.titulo}</Text>
+          <Text style={{ color: '#FFFFFF', fontSize: 18, lineHeight: 25 }}>{l.texto}</Text>
+        </View>
         {l.canto && e.sonido && <View style={{ flexDirection: 'row' }}><Canto sonido={e.sonido} nombre={e.nombre_comun} /></View>}
         <View style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
           <Pressable onPress={() => router.replace(`/ave/${e.id}`)} accessibilityRole="button"
@@ -76,7 +79,7 @@ export default function Historia() {
             style={{ minHeight: 48, paddingHorizontal: 16, borderRadius: 999, backgroundColor: color.acento, justifyContent: 'center' }}>
             <Text style={{ color: color.acentoTexto, fontWeight: '800' }}>+ Marcar</Text>
           </Pressable>
-          <Text style={{ flex: 1, color: 'rgba(255,255,255,0.75)', fontSize: 11 }} numberOfLines={2}>
+          <Text style={{ flex: 1, color: 'rgba(255,255,255,0.75)', fontSize: 13 }} numberOfLines={2}>
             {e.foto ? `Foto: ${e.foto.autor}, ${e.foto.licencia}. ` : ''}{t ? `Texto: Wikipedia (adaptado), ${t.licencia}.` : ''}
           </Text>
         </View>

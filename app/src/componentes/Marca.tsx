@@ -1,5 +1,8 @@
 // Marca de Avistar: la pluma con las 7 franjas de la paleta en uso y "Tu plumaje" (avance en 7 barras).
-import { View } from 'react-native';
+import { Image } from 'expo-image';
+import { useEffect, useRef } from 'react';
+import { Animated, Easing, View } from 'react-native';
+import { useMenosMovimiento } from '../almacen/MenosMovimiento';
 import Svg, { ClipPath, Defs, G, Path, Rect } from 'react-native-svg';
 import { COLECCIONES } from '../datos/explorar';
 import { color, plumajeSobreOsc, temaActual } from '../tema';
@@ -23,14 +26,33 @@ export function Pluma({ alto = 30, colores, raquis }: { alto?: number; colores?:
   );
 }
 
-/** Marca escrita: pluma + "avistar". */
+/**
+ * Logo: chucao hecho por Lucas con Gemini (16 dic 2026), a partir de fotos CC0 (ver /mnt/project-files/logo/ORIGEN.txt).
+ * assets/logo.png = chucao en color, fondo transparente. Se usa en la bienvenida y en Explorar. El ícono de la app está aparte, en app.json (assets/icon.png y android-icon-*.png).
+ */
+const LOGO_IMAGEN: number | null = require('../../assets/logo.png');
+/** Silueta blanca del chucao, para ir sobre fondos oscuros (marco de compartir). */
+export const LOGO_BLANCO: number = require('../../assets/logo_blanco.png');
+
+/** Marca escrita: logo (o pluma mientras no haya logo) + "avistar". */
 export function Logo({ alto = 22, claro }: { alto?: number; claro?: boolean }) {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-      <Pluma alto={alto} />
-      <Text style={{ fontWeight: '800', fontSize: alto * 0.75, color: claro ? '#FFFFFF' : color.texto }}>avistar</Text>
+      {LOGO_IMAGEN ? <Image source={claro ? LOGO_BLANCO : LOGO_IMAGEN} style={{ width: alto * 1.4, height: alto * 1.4 }} contentFit="contain" accessibilityLabel="Chucao, logo de Avistar" /> : <Pluma alto={alto} />}
+      <Text style={{ fontWeight: '800', fontSize: alto * 0.75, color: claro ? '#FFFFFF' : color.texto }}>Avistar</Text>
     </View>
   );
+}
+
+/** Barra que crece desde cero al aparecer (y al sumar un ave). Sin animación si se pidió menos movimiento. */
+export function BarraQueCrece({ pct, color: c, retraso = 0, alto }: { pct: number; color: string; retraso?: number; alto?: number }) {
+  const menos = useMenosMovimiento();
+  const v = useRef(new Animated.Value(menos ? pct : 0)).current;
+  useEffect(() => {
+    if (menos) { v.setValue(pct); return; }
+    Animated.timing(v, { toValue: pct, duration: 700, delay: retraso, easing: Easing.out(Easing.cubic), useNativeDriver: false }).start();
+  }, [pct, menos, retraso, v]);
+  return <Animated.View style={{ width: v.interpolate({ inputRange: [0, 100], outputRange: ['0%', '100%'] }), height: alto ?? 9, backgroundColor: c }} />;
 }
 
 /** "Tu plumaje": una barra por colección, cada una se llena con las aves vistas de su grupo. Va sobre la franja osc. */
@@ -55,7 +77,7 @@ export function Plumaje({ vistas }: { vistas: Set<string> }) {
       <View style={{ flexDirection: 'row', gap: 4 }}>
         {barras.map((b, i) => (
           <View key={b.id} style={{ flex: 1, height: 9, borderRadius: 99, backgroundColor: 'rgba(255,255,255,0.22)', overflow: 'hidden' }}>
-            <View style={{ width: `${b.total ? Math.max((b.v / b.total) * 100, b.v ? 8 : 0) : 0}%`, height: 9, backgroundColor: colores[i] }} />
+            <BarraQueCrece pct={b.total ? Math.max((b.v / b.total) * 100, b.v ? 8 : 0) : 0} color={colores[i]} retraso={i * 70} />
           </View>
         ))}
       </View>

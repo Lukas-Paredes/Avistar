@@ -29,7 +29,21 @@ export async function ponerMiFoto(especieId: string, desde: 'camara' | 'galeria'
   const opciones: ImagePicker.ImagePickerOptions = { mediaTypes: ['images'], allowsEditing: true, aspect: [1, 1], quality: 0.7, exif: false };
   const r = desde === 'camara' ? await ImagePicker.launchCameraAsync(opciones) : await ImagePicker.launchImageLibraryAsync(opciones);
   if (r.canceled || !r.assets?.[0]) return false;
-  let uri = r.assets[0].uri;
+  ponerMiFotoDesdeUri(especieId, r.assets[0].uri);
+  return true;
+}
+
+/** Elige una foto de la galería SIN ave todavía (para "Subir foto"): devuelve su dirección o null. */
+export async function elegirFotoSuelta(): Promise<string | null> {
+  const permiso = await ImagePicker.requestMediaLibraryPermissionsAsync();
+  if (!permiso.granted) return null;
+  const r = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], allowsEditing: true, aspect: [1, 1], quality: 0.7, exif: false });
+  return r.canceled || !r.assets?.[0] ? null : r.assets[0].uri;
+}
+
+/** Copia una foto ya elegida a la carpeta de la app y la deja como lámina del ave. */
+export function ponerMiFotoDesdeUri(especieId: string, origen: string) {
+  let uri = origen;
   if (Platform.OS !== 'web') {
     const dir = new Directory(Paths.document, 'mis-fotos');
     if (!dir.exists) dir.create({ intermediates: true });
@@ -40,7 +54,6 @@ export async function ponerMiFoto(especieId: string, desde: 'camara' | 'galeria'
     if (vieja) try { new File(vieja).delete(); } catch { /* ya no estaba */ }
   }
   guardar({ ...fotos, [especieId]: uri });
-  return true;
 }
 
 export function quitarMiFoto(especieId: string) {

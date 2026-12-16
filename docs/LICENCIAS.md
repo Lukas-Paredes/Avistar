@@ -50,3 +50,7 @@ Letras y bibliotecas que van dentro de la app. Todas permiten uso comercial.
 | Letra Figtree (texto), paquete `@expo-google-fonts/figtree` | Google Fonts | Erik Kennedy | SIL Open Font License 1.1 | https://fonts.google.com/specimen/Figtree | 2026-12-16 |
 | Letra Atkinson Hyperlegible ("Letra más fácil de leer"), paquete `@expo-google-fonts/atkinson-hyperlegible` | Google Fonts | Braille Institute of America | SIL Open Font License 1.1 | https://fonts.google.com/specimen/Atkinson+Hyperlegible | 2026-12-16 |
 | Motor de mapas MapLibre GL JS 5 | MapLibre | Colaboradores de MapLibre | BSD 3-Clause | https://github.com/maplibre/maplibre-gl-js | 2026-12-15 |
+
+## Marca de la app (fuera de `datos/procesados/`)
+
+- `app/assets/icon.png`, `android-icon-*.png`, `splash-icon.png`, `favicon.png`, `logo.png`, `logo_blanco.png`: logo del chucao, propiedad de Avistar. Lo hizo Lucas con Gemini el 2026-12-16 a partir de dos fotos de referencia CC0 1.0 de Ricardo Barrientos en iNaturalist (https://www.inaturalist.org/photos/629699330 y https://www.inaturalist.org/photos/629699381). Al ser CC0, el logo no hereda condiciones de licencia. Originales en `/mnt/project-files/logo/`.
