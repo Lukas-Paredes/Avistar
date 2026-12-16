@@ -1,0 +1,32 @@
+{
+  "_nota": "Curaduría a mano para herramientas/seleccionar_lugares.py. 'destacados': lugares vitrina de cada región (solo se marcan si además pasan la regla de calidad). 'ocultar': lugares que se esconden a mano, con el motivo. 'mostrar': lugares que se muestran aunque no pasen la regla, con el motivo. Ver docs/LUGARES_SELECCION.md.",
+  "destacados": {
+    "Región de La Araucanía": [
+      "parque-nacional-conguillio",
+      "reserva-nacional-malalcahuello",
+      "monumento-natural-cerro-nielol",
+      "parque-nacional-huerquehue",
+      "parque-nacional-nahuelbuta"
+    ],
+    "Región de Los Ríos": [
+      "santuario-de-la-naturaleza-rio-cruces-y-chorocamayo",
+      "parque-nacional-puyehue",
+      "parque-nacional-villarrica",
+      "reserva-costera-valdiviana",
+      "reserva-biologica-huilo-huilo"
+    ],
+    "Región de Los Lagos": [
+      "parque-nacional-vicente-perez-rosales",
+      "parque-nacional-alerce-andino",
+      "parque-pumalin",
+      "parque-nacional-chiloe",
+      "parque-tantauco",
+      "santuario-de-la-naturaleza-lagos-huillinco-y-cucao",
+      "sitio-rhrap-humedales-de-maullin"
+    ]
+  },
+  "ocultar": {},
+  "mostrar": {
+    "santuario-de-la-naturaleza-humedal-bahia-de-quinchao": "santuario oficial y el único lugar de la isla de Quinchao; 848 registros repartidos en los 12 meses y 47 especies frecuentes, apenas bajo el mínimo de 50"
+  }
+}
