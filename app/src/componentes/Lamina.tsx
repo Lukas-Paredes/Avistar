@@ -27,16 +27,16 @@ export function Lamina({ especie: e, alto: ALTO = 220 }: { especie: Especie; alt
         : <FotoAve especie={e} vista={vista} alto={ALTO - 58} redondeo={0} />}
       {miFoto && (
         <View style={{ position: 'absolute', top: 8, right: 8, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999, backgroundColor: color.acento }}>
-          <Text style={{ fontSize: 11, fontWeight: '800', color: color.acentoTexto }}>Tu foto</Text>
+          <Text style={{ fontSize: 12, fontWeight: '800', color: color.acentoTexto }}>Tu foto</Text>
         </View>
       )}
       {!vista && (
         <View style={{ position: 'absolute', top: 8, left: 8, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999, backgroundColor: 'rgba(0,0,0,0.55)' }}>
-          <Text style={{ fontSize: 11, fontWeight: '700', color: '#FFFFFF' }}>Por avistar</Text>
+          <Text style={{ fontSize: 12, fontWeight: '700', color: '#FFFFFF' }}>Por avistar</Text>
         </View>
       )}
       <View style={{ paddingHorizontal: 10, paddingVertical: 6 }}>
-        <Text style={{ fontSize: 11, fontWeight: '700', color: color.textoSuave }}>N° {n}</Text>
+        <Text style={{ fontSize: 12, fontWeight: '700', color: color.textoSuave }}>N° {n}</Text>
         <Text style={{ fontSize: 15, fontWeight: '700', color: vista ? color.texto : color.textoSuave }} numberOfLines={1}>{e.nombre_comun}</Text>
       </View>
     </Pressable>

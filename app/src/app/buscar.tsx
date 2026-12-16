@@ -60,7 +60,7 @@ export default function Explorar() {
         <TextInput value={q} onChangeText={setQ} placeholder="Chucao, Puyehue, humedal…" placeholderTextColor={color.textoSuave}
           accessibilityLabel="Buscar un ave o un lugar" style={{ flex: 1, fontSize: 16, paddingVertical: 13, color: color.texto }} />
         {q.length > 0 && (
-          <Pressable onPress={() => setQ('')} accessibilityRole="button" accessibilityLabel="Borrar búsqueda" style={{ padding: 6 }}>
+          <Pressable onPress={() => setQ('')} accessibilityRole="button" accessibilityLabel="Borrar búsqueda" style={{ width: 48, height: 48, alignItems: "center", justifyContent: "center" }}>
             <Ionicons name="close-circle" size={20} color={color.textoSuave} />
           </Pressable>
         )}

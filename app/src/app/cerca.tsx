@@ -54,7 +54,7 @@ export default function Cerca() {
     <View style={{ flexDirection: 'row', backgroundColor: color.tarjeta, borderRadius: 14, borderWidth: 1, borderColor: color.borde, padding: 4 }}>
       {[{ v: false, t: 'Lugares' }, { v: true, t: 'Aves' }].map(({ v, t: txt }) => (
         <Pressable key={txt} onPress={() => setVerAves(v)} accessibilityRole="button" accessibilityState={{ selected: verAves === v }}
-          style={{ flex: 1, minHeight: 42, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: verAves === v ? color.activo : 'transparent' }}>
+          style={{ flex: 1, minHeight: 48, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: verAves === v ? color.activo : 'transparent' }}>
           <Text style={{ fontSize: 15, fontWeight: '800', color: verAves === v ? color.activoTexto : color.texto }}>{txt}</Text>
         </Pressable>
       ))}

@@ -2,7 +2,8 @@
 // aves del mes, desafío del mes, ave incógnita del día y regiones. Pocas cifras, muchas fotos.
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { useMemo, useRef, useState } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useEstado } from '../../almacen/Estado';
@@ -22,6 +23,7 @@ import {
 } from '../../datos/explorar';
 import { Canto } from '../../componentes/Canto';
 import type { Especie, Lugar } from '../../datos/tipos';
+import { CLAVE_BIENVENIDA } from '../bienvenida';
 import { color } from '../../tema';
 
 function Seccion({ texto, accion, onPress }: { texto: string; accion?: string; onPress?: () => void }) {
@@ -54,6 +56,11 @@ export default function Inicio() {
   const abiertas = useHistoriasAbiertas();
   const mes = mesActual();
   const km = (l: Lugar) => distancias?.get(l.properties.id);
+  // Primera vez: bienvenida (una sola vez; si ya marcaste algo, no se muestra).
+  useEffect(() => {
+    AsyncStorage.getItem(CLAVE_BIENVENIDA).then((v) => { if (!v && avistamientos.length === 0) router.push('/bienvenida'); }).catch(() => {});
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const { parques, humedales, historias } = useMemo(() => {
     const orden = (ls: Lugar[]) => (distancias ? ls.slice().sort((a, b) => (distancias.get(a.properties.id) ?? 1e9) - (distancias.get(b.properties.id) ?? 1e9)) : ls);
@@ -62,7 +69,8 @@ export default function Inicio() {
     // Sin ubicación: un parque destacado del sur con foto.
     // Pasan de lado: parques nacionales y lugares destacados. Sin ubicación, primero los que tienen foto.
     const destacados = orden(base.filter((l) => l.properties.tipo !== 'parque' && esDestacado(l)));
-    const todos = distancias ? orden([...parques, ...destacados]) : [...parques, ...destacados].sort((a, b) => Number(!!fichaLugar(b.properties.id)?.foto) - Number(!!fichaLugar(a.properties.id)?.foto));
+    // Con ubicación: todos los lugares visibles (también humedales), del más cercano al más lejano, como en /cerca.
+    const todos = distancias ? orden(base) : [...parques, ...destacados].sort((a, b) => Number(!!fichaLugar(b.properties.id)?.foto) - Number(!!fichaLugar(a.properties.id)?.foto));
     const lista = todos.slice(0, 12);
     const parque = lista[0];
     const humedales = orden(base.filter((l) => l.properties.tipo === 'humedal')).slice(0, 3);
@@ -87,7 +95,9 @@ export default function Inicio() {
     if (viewableItems[0]?.index != null) setPagina(viewableItems[0].index);
   }).current;
   const estacion = ESTACIONES[Math.floor((mes % 12) / 3)];
-  const zona = parques[0] && distancias ? (subzonaDe(parques[0]) ?? nombreCorto(regionDe(parques[0]))) : null;
+  // "Provincia de Llanquihue" (no "Cerca de Llanquihue", que se confunde con la ciudad).
+  const sub = parques[0] && distancias ? subzonaDe(parques[0]) : null;
+  const zona = parques[0] && distancias ? (sub ? `Provincia de ${sub}` : nombreCorto(regionDe(parques[0]))) : null;
   const delParque = parque ? avesDelLugar(parque.properties.id, mes).filter((a) => a.especie.foto && (a.nivelMes === 'muy_probable' || a.nivelMes === 'a_veces')) : [];
   // Primero las muy probables; si son pocas, se suman las que se ven a veces.
   const muyProb = delParque.filter((a) => a.nivelMes === 'muy_probable');
@@ -115,7 +125,7 @@ export default function Inicio() {
           <Text style={{ fontSize: 30, fontWeight: '800', color: color.texto }} accessibilityRole="header">Explorar</Text>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
             <Ionicons name="location-outline" size={14} color={color.textoSuave} />
-            <Text style={{ fontSize: 14, color: color.textoSuave }}>{zona ? `Cerca de ${zona}` : 'Sur de Chile'}</Text>
+            <Text style={{ fontSize: 14, color: color.textoSuave }}>{zona ?? 'Sur de Chile'}</Text>
           </View>
         </View>
         <Pressable onPress={() => router.push('/configuracion')} accessibilityRole="button" accessibilityLabel="Configuración"
@@ -147,7 +157,7 @@ export default function Inicio() {
             <Anillo tam={72} visto={abiertas.has(h.clave)} redondo={!!h.ave}>
               {h.ave ? <FotoAve especie={h.ave} vista={false} alto={62} redondeo={0} atenuar={false} /> : <FotoLugar lugar={h.lugar!} alto={62} sinTexto />}
             </Anillo>
-            <Text style={{ fontSize: 12, color: color.texto, textAlign: 'center' }} numberOfLines={2}>{h.titulo}</Text>
+            <Text style={{ fontSize: 13, color: color.texto, textAlign: 'center' }} numberOfLines={2}>{h.titulo}</Text>
           </Pressable>
         ))}
       </ScrollView>
@@ -164,7 +174,11 @@ export default function Inicio() {
         onViewableItemsChanged={alVer}
         viewabilityConfig={{ itemVisiblePercentThreshold: 60 }}
         getItemLayout={(_, i) => ({ length: ancho, offset: ancho * i, index: i })}
-        renderItem={({ item: l, index }) => (
+        renderItem={({ item: l, index }) => {
+          const nAves = avesDelLugar(l.properties.id, mes).filter((a) => a.nivelMes === 'muy_probable').length;
+          const arribaTitulo = index === 0 ? estacion.titulo : `En ${MESES[mes - 1].toLowerCase()}`;
+          const arribaFrase = index === 0 ? estacion.frase : nAves > 0 ? `${nAves} aves muy probables de ver` : 'Pocos registros de aves este mes';
+          return (
           <View style={{ width: ancho, paddingHorizontal: 16 }}>
             <View style={{ height: 400, borderRadius: 28, overflow: 'hidden', backgroundColor: color.osc }}>
               <Pressable onPress={() => router.push(`/lugar/${l.properties.id}`)} accessibilityRole="button" accessibilityLabel={`Ficha de ${l.properties.nombre}`}
@@ -172,8 +186,8 @@ export default function Inicio() {
                 <FotoLugar lugar={l} alto={400} sinTexto />
               </Pressable>
               <View pointerEvents="none" style={{ padding: 18, gap: 2, backgroundColor: 'rgba(0,0,0,0.35)' }}>
-                <Text style={{ fontSize: 13, fontWeight: '800', color: color.acentoClaro }}>{estacion.titulo}</Text>
-                <Text style={{ fontSize: 19, fontWeight: '800', lineHeight: 23, color: '#FFFFFF' }}>{estacion.frase}</Text>
+                <Text style={{ fontSize: 13, fontWeight: '800', color: color.acentoClaro }}>{arribaTitulo}</Text>
+                <Text style={{ fontSize: 19, fontWeight: '800', lineHeight: 23, color: '#FFFFFF' }}>{arribaFrase}</Text>
               </View>
               <View pointerEvents="box-none" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, padding: 18, gap: 6, backgroundColor: 'rgba(0,0,0,0.45)' }}>
                 <Text style={{ fontSize: 26, fontWeight: '800', lineHeight: 30, color: '#FFFFFF' }} numberOfLines={2}>{nombreSinTipo(l.properties.nombre)}</Text>
@@ -186,7 +200,7 @@ export default function Inicio() {
                 <View style={{ flexDirection: 'row', gap: 10 }}>
                   <Pressable onPress={() => router.push(`/lugar/${l.properties.id}`)} accessibilityRole="button" accessibilityLabel={`Ver ${l.properties.nombre}: sus aves y cómo llegar`}
                     style={{ flex: 1, minHeight: 52, borderRadius: 999, backgroundColor: color.acento, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 6 }}>
-                    <Text style={{ fontSize: 17, fontWeight: '800', color: color.acentoTexto }}>Ver el parque</Text>
+                    <Text style={{ fontSize: 17, fontWeight: '800', color: color.acentoTexto }}>{l.properties.tipo === 'parque' ? 'Ver el parque' : 'Ver el lugar'}</Text>
                     <Ionicons name="arrow-forward" size={18} color={color.acentoTexto} />
                   </Pressable>
                   {index < parques.length - 1 && (
@@ -199,12 +213,13 @@ export default function Inicio() {
               </View>
             </View>
           </View>
-        )}
+          );
+        }}
       />
       {!distancias && <View style={{ paddingHorizontal: 16, marginTop: 10 }}><BotonCercania texto="Ordenar por cercanía" /></View>}
 
-      {/* Desafío del mes: el próximo logro */}
-      {logro && <Seccion texto={`Desafío de ${MESES[mes - 1].toLowerCase()}`} />}
+      {/* Tu próximo logro */}
+      {logro && <Seccion texto="Tu próximo logro" accion="Ver todos" onPress={() => router.push('/logros')} />}
       {logro && (
         <Pressable onPress={() => router.push('/logros')} accessibilityRole="button" accessibilityLabel={`Próximo logro: ${logro.titulo}`}
           style={{ marginHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 12, padding: 10, borderRadius: 18,
@@ -223,7 +238,7 @@ export default function Inicio() {
       {/* Este mes en (el lugar que estás mirando) */}
       {parque && avesParque.length > 0 && (
         <>
-          <Seccion texto={`Este mes en ${nombreSinTipo(parque.properties.nombre)}`} accion="Ver todas" onPress={() => router.push(`/aves/${parque.properties.id}`)} />
+          <Seccion texto={`Este mes en ${nombreSinTipo(parque.properties.nombre)}`} accion="Ver todas" onPress={() => router.push(`/lugar/${parque.properties.id}`)} />
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16, gap: 12 }}>
             {avesParque.slice(0, 12).map(({ especie: e }) => (
               <Pressable key={e.id} onPress={() => router.push(`/ave/${e.id}`)} accessibilityRole="button" accessibilityLabel={e.nombre_comun}
@@ -231,7 +246,7 @@ export default function Inicio() {
                 <View style={{ width: 76, height: 76, borderRadius: 38, overflow: 'hidden' }}>
                   <FotoAve especie={e} vista={vistas.has(e.id)} alto={76} redondeo={38} atenuar={false} />
                 </View>
-                <Text style={{ fontSize: 12, color: color.texto, textAlign: 'center' }} numberOfLines={2}>{e.nombre_comun}</Text>
+                <Text style={{ fontSize: 13, color: color.texto, textAlign: 'center' }} numberOfLines={2}>{e.nombre_comun}</Text>
               </Pressable>
             ))}
           </ScrollView>
@@ -251,7 +266,7 @@ export default function Inicio() {
                 <View style={{ width: 76, height: 76, borderRadius: 38, overflow: 'hidden' }}>
                   <FotoAve especie={e} vista={vistas.has(e.id)} alto={76} redondeo={38} atenuar={false} />
                 </View>
-                <Text style={{ fontSize: 12, color: color.texto, textAlign: 'center' }} numberOfLines={2}>{e.nombre_comun}</Text>
+                <Text style={{ fontSize: 13, color: color.texto, textAlign: 'center' }} numberOfLines={2}>{e.nombre_comun}</Text>
               </Pressable>
             ))}
           </ScrollView>
@@ -288,15 +303,20 @@ export default function Inicio() {
 
 /** Ave incógnita del día (minijuego): una foto muy de cerca y su canto, 4 opciones. Al elegir: ¡Pah! y su nombre. Nunca silueta. */
 function AveIncognita({ e }: { e: Especie }) {
-  const [elegida, setElegida] = useState<string | null>(null);
+  // Recuerda la respuesta del día (solo en el teléfono): al volver, no se puede jugar de nuevo hasta mañana.
+  const dia = Math.floor(Date.now() / 864e5);
+  const [elegida, setElegidaEstado] = useState<string | null>(null);
+  useEffect(() => {
+    AsyncStorage.getItem(CLAVE_MINIJUEGO).then((v) => { const x = v ? JSON.parse(v) : null; if (x?.dia === dia) setElegidaEstado(x.elegida); }).catch(() => {});
+  }, [dia]);
+  const setElegida = (id: string) => { setElegidaEstado(id); AsyncStorage.setItem(CLAVE_MINIJUEGO, JSON.stringify({ dia, elegida: id })).catch(() => {}); };
   const opciones = useMemo(() => {
     // 3 aves más del sur, con foto, elegidas según el día; en orden fijo para el día.
     const otras = especies.filter((x) => x.id !== e.id && x.foto && !x.sensible && x.zona_piloto === 'habitual');
-    const dia = Math.floor(Date.now() / 864e5);
     const tres = [...new Set([0, 1, 2, 3].map((k) => otras[(dia * 7 + k * 53) % otras.length]).filter(Boolean))].slice(0, 3);
     const todas = [e, ...tres];
     return todas.sort((a, b) => ((a.id.length * 31 + dia) % 7) - ((b.id.length * 31 + dia) % 7));
-  }, [e]);
+  }, [e, dia]);
   const listo = elegida != null;
   const acerto = elegida === e.id;
   return (
@@ -304,10 +324,12 @@ function AveIncognita({ e }: { e: Especie }) {
       <Seccion texto="Minijuego del día" />
       <View style={{ marginHorizontal: 16, borderRadius: 20, overflow: 'hidden', backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde }}>
         <View style={{ height: 200, overflow: 'hidden' }}>
-          <View style={{ transform: [{ scale: listo ? 1 : 2.6 }] }}>
+          {/* De cerca, pero sin cortar tanto que el ave quede fuera (antes 2.6). */}
+          <View style={{ transform: [{ scale: listo ? 1 : 1.7 }] }}>
             <FotoAve especie={e} vista={false} alto={200} redondeo={0} atenuar={false} />
           </View>
         </View>
+        {e.foto && <Text style={{ fontSize: 12, color: color.textoSuave, paddingHorizontal: 14, paddingTop: 6 }} numberOfLines={1}>Foto: {e.foto.autor} · {e.foto.licencia}</Text>}
         <View style={{ padding: 14, gap: 10 }}>
           {listo ? (
             <View accessibilityLiveRegion="polite">
@@ -340,3 +362,4 @@ function AveIncognita({ e }: { e: Especie }) {
   );
 }
 const nivelColorOk = '#1B6B4F';
+const CLAVE_MINIJUEGO = 'avistar.minijuego.v1';

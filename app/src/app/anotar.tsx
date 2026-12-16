@@ -1,11 +1,14 @@
-// "La vi" (docs/REDISENO_2.md §6): hoja corta abajo con el ave, cuándo y dónde.
+// Marcar avistamiento (docs/REDISENO_2.md §6): hoja corta abajo con el ave, cuándo y dónde.
 // Se guarda solo en el teléfono, con el lugar (id o nombre escrito), nunca coordenadas.
 // La ubicación solo se usa en memoria para sugerir y ordenar lugares.
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, TextInput, View } from 'react-native';
+import { Image } from 'expo-image';
 import { useEstado } from '../almacen/Estado';
+import { ponerMiFoto, quitarMiFoto, useMisFotos } from '../almacen/MisFotos';
+import { Canto } from '../componentes/Canto';
 import { useUbicacion } from '../almacen/Ubicacion';
 import { nombreSinTipo } from '../componentes/Cercania';
 import { FotoAve } from '../componentes/FotoAve';
@@ -41,19 +44,31 @@ function Fila({ titulo, valor, onCambiar, abierto }: { titulo: string; valor: st
   );
 }
 
+function BotonChico({ icono, texto, onPress }: { icono: keyof typeof Ionicons.glyphMap; texto: string; onPress: () => void }) {
+  return (
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`Agregar foto desde ${texto.toLowerCase()}`}
+      style={{ flex: 1, minHeight: 48, flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center', borderRadius: 999, borderWidth: 1.5, borderColor: color.borde }}>
+      <Ionicons name={icono} size={20} color={color.texto} />
+      <Text style={{ fontWeight: '700', color: color.texto }}>{texto}</Text>
+    </Pressable>
+  );
+}
+
 export default function Anotar() {
   const params = useLocalSearchParams<{ especie?: string; lugar?: string }>();
   const { anotar, avistamientos } = useEstado();
+  const misFotos = useMisFotos();
   const { distancias } = useUbicacion();
   const mes = mesActual();
 
-  // Lugar sugerido: el que viene de la pantalla anterior; si no, el más cercano (si diste tu ubicación).
+  // Lugar sugerido: el que viene de la pantalla anterior; si no, el más cercano SOLO si estás dentro o a menos de 1 km.
+  // Si el más cercano queda lejos, no se elige solo: se pide (un chucao no debe quedar en un humedal a 4 km).
   const sugerido = useMemo(() => {
     if (params.lugar) return params.lugar;
     if (!distancias) return null;
     let mejor: string | null = null; let km = Infinity;
     for (const l of lugaresVisibles) { const d = distancias.get(l.properties.id) ?? Infinity; if (d < km) { km = d; mejor = l.properties.id; } }
-    return mejor;
+    return km < 1 ? mejor : null;
   }, [params.lugar, distancias]);
 
   const [especieId, setEspecieId] = useState(params.especie ?? '');
@@ -91,13 +106,15 @@ export default function Anotar() {
 
   async function guardar() {
     if (!elegida) return;
+    if (!lugarId && !lugarTexto.trim()) { setOtro(false); return setAbierto('donde'); }
     if (esRara && !confirmar) return setConfirmar(true);
     const f = new Date(fecha); const ahora = new Date(); f.setHours(ahora.getHours(), ahora.getMinutes());
     const nuevo = { especie: elegida.id, lugar: lugarId, lugarTexto: lugarId ? undefined : lugarTexto.trim() || undefined, fecha: f.toISOString() };
     const id = await anotar(nuevo);
     // Si con esta ave ganas un logro, primero la celebración; si no, compartir.
     const ganados = logrosNuevos(avistamientos, [{ ...nuevo, id }, ...avistamientos]);
-    router.replace(ganados.length ? `/logro/${ganados[0].id}?av=${id}` : `/compartir/${id}`);
+    const primera = !avistamientos.some((a) => a.especie === elegida.id);
+    router.replace(ganados.length ? `/logro/${ganados[0].id}?av=${id}` : `/compartir/${id}${primera ? '?nueva=1' : ''}`);
   }
 
   const selectorLugar = (
@@ -184,7 +201,31 @@ export default function Anotar() {
               )}
 
               <Fila titulo="Dónde" valor={nombreLugar} abierto={abierto === 'donde'} onCambiar={() => setAbierto(abierto === 'donde' ? null : 'donde')} />
+              {abierto === 'donde' && !lugarId && !lugarTexto.trim() && (
+                <Text style={{ fontSize: 15, color: color.textoSuave }}>Elige el parque o humedal donde la viste. Están ordenados del más cercano al más lejano.</Text>
+              )}
               {abierto === 'donde' && selectorLugar}
+
+              {elegida.sonido && <View style={{ flexDirection: 'row' }}><Canto sonido={elegida.sonido} nombre={elegida.nombre_comun} /></View>}
+
+              <View style={{ paddingVertical: 10, borderTopWidth: 1, borderColor: color.borde, gap: 8 }}>
+                <Text style={{ fontSize: 13, fontWeight: '700', color: color.textoSuave }}>Tu foto (opcional)</Text>
+                {misFotos[elegida.id] ? (
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                    <Image source={{ uri: misFotos[elegida.id] }} style={{ width: 64, height: 64, borderRadius: 12 }} />
+                    <Text style={{ flex: 1, fontSize: 15, color: color.texto }}>Queda en tu lámina y en la postal.</Text>
+                    <Pressable onPress={() => quitarMiFoto(elegida.id)} accessibilityRole="button" accessibilityLabel="Quitar mi foto"
+                      style={{ minHeight: 48, paddingHorizontal: 14, justifyContent: 'center' }}>
+                      <Text style={{ fontWeight: '700', color: color.bosque }}>Quitar</Text>
+                    </Pressable>
+                  </View>
+                ) : (
+                  <View style={{ flexDirection: 'row', gap: 8 }}>
+                    {Platform.OS !== 'web' && <BotonChico icono="camera-outline" texto="Cámara" onPress={() => ponerMiFoto(elegida.id, 'camara')} />}
+                    <BotonChico icono="images-outline" texto="Galería" onPress={() => ponerMiFoto(elegida.id, 'galeria')} />
+                  </View>
+                )}
+              </View>
 
               {confirmar && (
                 <View style={{ backgroundColor: color.aviso, borderRadius: 12, padding: 12 }} accessibilityLiveRegion="assertive">

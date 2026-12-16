@@ -1,10 +1,11 @@
 // Compartir un avistamiento como imagen con un marco simple: ave, lugar y fecha.
 // No incluye coordenadas: solo el nombre del lugar (o "Chile" si fue fuera de un parque).
 // Nada se comparte solo: la persona elige con quién, desde el menú de su teléfono.
-import { Stack, useLocalSearchParams } from 'expo-router';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
 import * as Sharing from 'expo-sharing';
 import { useRef, useState } from 'react';
-import { Platform, Share, View } from 'react-native';
+import { Platform, Pressable, Share, View } from 'react-native';
+import { useMisFotos } from '../../almacen/MisFotos';
 import { Text } from '../../componentes/Texto';
 import { captureRef } from 'react-native-view-shot';
 import { useEstado } from '../../almacen/Estado';
@@ -15,8 +16,9 @@ import { FranjaPlumaje, Pluma } from '../../componentes/Marca';
 import { color } from '../../tema';
 
 export default function Compartir() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, nueva } = useLocalSearchParams<{ id: string; nueva?: string }>();
   const { avistamientos } = useEstado();
+  const misFotos = useMisFotos();
   const marco = useRef<any>(null);
   const [mensaje, setMensaje] = useState<string | null>(null);
   const a = avistamientos.find((x) => x.id === id);
@@ -24,7 +26,8 @@ export default function Compartir() {
   if (!a || !e) return <Text style={s.texto}>No encontramos esta anotación.</Text>;
   const donde = a.lugar ? lugar(a.lugar)?.properties.nombre ?? 'Chile' : a.lugarTexto || 'Chile';
   const fecha = new Date(a.fecha).toLocaleDateString('es-CL', { day: 'numeric', month: 'short', year: 'numeric' });
-  const foto = fuenteFoto(e);
+  const miFoto = misFotos[e.id];
+  const foto = miFoto ? { uri: miFoto } : fuenteFoto(e);
   // Número de esta ave en el álbum: orden en que se anotó cada ave por primera vez.
   const orden = [...new Set([...avistamientos].sort((x, y) => x.fecha.localeCompare(y.fecha)).map((x) => x.especie))];
   const numero = orden.indexOf(e.id) + 1;
@@ -46,7 +49,13 @@ export default function Compartir() {
 
   return (
     <View style={[s.pantalla, s.contenido]}>
-      <Stack.Screen options={{ title: 'Compartir' }} />
+      <Stack.Screen options={{ title: nueva ? '¡Pah!' : 'Compartir' }} />
+      {nueva && (
+        <View accessible accessibilityLiveRegion="polite" style={{ gap: 2 }}>
+          <Text style={{ fontSize: 26, fontWeight: '800', color: color.texto }} accessibilityRole="header">¡Pah! Nueva en tu álbum</Text>
+          <Text style={{ fontSize: 16, color: color.textoSuave }}>{e.nombre_comun} es tu ave n° {numero}.</Text>
+        </View>
+      )}
       <View ref={marco} collapsable={false} accessible accessibilityLabel={texto}
         style={{ width: '100%', maxWidth: 420, alignSelf: 'center', aspectRatio: 4 / 5, borderRadius: 18, overflow: 'hidden', backgroundColor: color.osc }}>
         {foto ? <Image source={foto} style={{ position: 'absolute', width: '100%', height: '100%' }} contentFit="cover" />
@@ -62,13 +71,17 @@ export default function Compartir() {
           <View style={{ marginTop: 8 }}><FranjaPlumaje redonda /></View>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 8, marginTop: 4 }}>
             <Text style={{ fontSize: 11, color: '#FFFFFF', opacity: 0.85 }}>Ave n° {numero} de mi álbum</Text>
-            {e.foto && <Text style={{ fontSize: 11, color: '#FFFFFF', opacity: 0.85, flexShrink: 1, textAlign: 'right' }} numberOfLines={1}>Foto: {e.foto.autor}, {e.foto.licencia}</Text>}
+            {miFoto ? <Text style={{ fontSize: 11, color: '#FFFFFF', opacity: 0.85 }}>Foto: mía</Text> : e.foto && <Text style={{ fontSize: 11, color: '#FFFFFF', opacity: 0.85, flexShrink: 1, textAlign: 'right' }} numberOfLines={1}>Foto: {e.foto.autor}, {e.foto.licencia}</Text>}
           </View>
         </View>
       </View>
       <Boton texto="Compartir" onPress={compartir} etiqueta="Compartir esta imagen" />
+      <Pressable onPress={() => router.navigate('/album')} accessibilityRole="button"
+        style={{ minHeight: 52, borderRadius: 999, borderWidth: 1.5, borderColor: color.borde, alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 16, fontWeight: '800', color: color.texto }}>Ver mi álbum</Text>
+      </Pressable>
       {mensaje && <Text style={s.texto}>{mensaje}</Text>}
-      <Text style={s.textoSuave}>Se comparte solo esta imagen: el ave, el lugar y la fecha. Nunca tu ubicación exacta. La foto lleva el nombre de su autor y su licencia.</Text>
+      <Text style={s.textoSuave}>Se comparte solo esta imagen: el ave, el lugar y la fecha. Nunca tu ubicación exacta. Si la foto no es tuya, lleva el nombre de su autor y su licencia.</Text>
     </View>
   );
 }

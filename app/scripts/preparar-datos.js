@@ -92,6 +92,7 @@ const BLOQUES = [
   ['vive', /comporta|aliment|dieta|reproduc|ecolog|costumbr|h[aá]bito|conducta|nid|anida|canto|historia natural|depredador/i],
 ];
 const NIDOS = /nid|anida|reproduc|cr[ií]a/i;
+const COMO_SE_VE = /plumaje|plumas|coloraci[oó]n|mide|\d\s?cm\b|pico|patas|cola |dorso|vientre|pecho|garganta|cabeza|alas|ceja|ojos|negr[oa]|blanc[oa]|grisáce|pardo|rojiz|amarill/i;
 function bloquesDe(id, secciones) {
   const out = {};
   for (const s of secciones || []) {
@@ -122,6 +123,16 @@ escribir('textos.json', {
     .filter((t) => t.wikipedia && t.wikipedia.resumen)
     .map(({ id, wikipedia: w }) => {
       const bloques = bloquesDe(id, w.secciones);
+      // Sin sección de descripción: se juntan las frases del mismo artículo que hablan de cómo se ve
+      // (plumaje, colores, tamaño, pico...). Es el mismo texto de Wikipedia, solo elegido; no se inventa nada.
+      if (!bloques.reconocer) {
+        const frases = [w.resumen, ...(w.secciones || []).filter((s) => s && s.texto && !/sistem[aá]tica|taxonom|subespecie|filogen/i.test(s.titulo)
+          && !(sensibles.has(id) && NIDOS.test(s.titulo))).map((s) => s.texto)]
+          .join(' ').split(/(?<=[a-záéíóúñ)]{2}[.])\s+/)
+          .filter((f) => f.length > 30 && f.length < 400 && COMO_SE_VE.test(f) && !/incubaci|huevo|nid|pollue|cr[ií]a|anida|reproduc|aliment|come |es una especie|conocid[oa] como|denomina|familia |g[eé]nero /i.test(f));
+        const unicas = [...new Set(frases)].slice(0, 4);
+        if (unicas.length >= 2) bloques.reconocer = [{ titulo: 'Cómo se ve', texto: unicas.join(' ') }];
+      }
       return {
         id, titulo: w.titulo, url: w.url, historial: w.historial,
         licencia: w.licencia, licencia_url: w.licencia_url, modificado: w.modificado, resumen: w.resumen,
