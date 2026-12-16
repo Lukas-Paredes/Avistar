@@ -1,0 +1,34 @@
+# Baja de nuevo las fotos de aves en mejor calidad (herramientas/fotos_hd.py) desde un
+# servidor con internet abierto (Commons no se alcanza desde el ambiente de Claude).
+# Se activa al cambiar herramientas/fotos_hd.pedido en una rama claude/**, y sube el
+# resultado a esa misma rama. Nunca corre en main ni escribe en main.
+# Aprobado por Lucas con tarjeta el 16 dic 2026.
+name: fotos-hd
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["herramientas/fotos_hd.pedido"]
+permissions:
+  contents: write
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - name: Fotos en mejor calidad (1 por segundo, sin insistir ante 429)
+        run: python3 herramientas/fotos_hd.py $(cat herramientas/fotos_hd.pedido)
+      - run: python3 herramientas/validar_licencias.py && python3 -m pytest -q
+      - name: Subir a la misma rama
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add datos/procesados/fotos datos/procesados/fotos.json docs/FOTOS_CALIDAD.md
+          git commit -m "Fotos de aves en mejor calidad (fotos_hd.py)" || exit 0
+          git push origin HEAD:${{ github.ref_name }}
