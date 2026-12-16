@@ -1,7 +1,8 @@
 {
  "_nota": "Fotos revisadas a ojo y descartadas (nido, ave muerta o en la mano, dibujo, cebo, o el ave casi no se ve). Clave: id de especie; valor: páginas descartadas.",
  "aeronautes-andecolus": [
-  "https://www.inaturalist.org/photos/353288174"
+  "https://www.inaturalist.org/photos/353288174",
+  "https://www.inaturalist.org/photos/553064121"
  ],
  "anairetes-reguloides": [
   "https://commons.wikimedia.org/wiki/File:Anairetes_reguloides_1847.jpg"
@@ -68,7 +69,8 @@
   "https://www.inaturalist.org/photos/699847477"
  ],
  "halobaena-caerulea": [
-  "https://commons.wikimedia.org/wiki/File:Halobaena_caerulea.jpg"
+  "https://commons.wikimedia.org/wiki/File:Halobaena_caerulea.jpg",
+  "https://www.inaturalist.org/photos/464137840"
  ],
  "leucocarbo-atriceps": [
   "https://www.inaturalist.org/photos/608439773"
@@ -230,7 +232,8 @@
   "https://www.inaturalist.org/photos/537053999"
  ],
  "eulidia-yarrellii": [
-  "https://commons.wikimedia.org/wiki/File:Eulidia_yarrellii.jpg"
+  "https://commons.wikimedia.org/wiki/File:Eulidia_yarrellii.jpg",
+  "https://www.inaturalist.org/photos/353857419"
  ],
  "falco-peregrinus": [
   "https://commons.wikimedia.org/wiki/File:Faucon_pelerin_7_mai.jpg"
@@ -317,5 +320,8 @@
  ],
  "pterodroma-heraldica": [
   "https://www.inaturalist.org/photos/691210276"
+ ],
+ "diomedea-antipodensis": [
+  "https://www.inaturalist.org/photos/614963614"
  ]
 }
