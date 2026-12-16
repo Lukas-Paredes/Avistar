@@ -32,6 +32,9 @@ CAPAS = [  # (capa, conteos de GBIF, origen)
 ]
 PRESENCIA = PROCESADOS / "presencia.json"
 FICHAS = PROCESADOS / "lugares_fichas.json"
+# Evidencia por lugar (visitas, personas, años; ver herramientas/verificar_lugares.py
+# y docs/LUGARES_VERIFICADOS.md). Si el archivo no está, se usa la regla anterior.
+EVIDENCIA = PROCESADOS / "lugares_evidencia.json"
 CURADURIA = RAIZ / "herramientas" / "lugares_destacados.json"
 SALIDA = PROCESADOS / "lugares_seleccion.json"
 
@@ -48,6 +51,11 @@ OSM_MIN_HA = 20
 OSM_MIN_REGISTROS = 500
 OSM_MIN_FRECUENTES = 50
 OSM_MIN_MESES = 10
+# Con evidencia (regla vigente desde el 16 dic 2026): en vez de pedir muchas
+# especies, se pide que el lugar esté "comprobado" (muchas visitas de muchas
+# personas, varios años) y que tenga aves que casi seguro se ven.
+OSM_MIN_SEGURAS = 10
+OSM_MIN_FRECUENTES_CON_EVIDENCIA = 20
 # Dos zonas de OSM a menos de esta distancia (centro a centro) o una dentro de
 # otra: se muestra solo la de más especies frecuentes.
 OSM_CERCANIA_KM = 3.0
@@ -108,6 +116,8 @@ def pasa_regla(l: dict) -> tuple[bool, str]:
     fr, meses = l["especies_frecuentes"], l["meses_con_datos"]
     if l["registros"] == 0:
         return False, "Sin registros de aves con licencia abierta"
+    if l.get("evidencia"):
+        return pasa_regla_con_evidencia(l)
     if l["origen"] == "snaspe":
         if fr < SNASPE_MIN_FRECUENTES:
             return False, f"Pocos datos: {fr} especies frecuentes (mínimo {SNASPE_MIN_FRECUENTES})"
@@ -123,6 +133,31 @@ def pasa_regla(l: dict) -> tuple[bool, str]:
     if meses < OSM_MIN_MESES:
         return False, f"Datos de pocos meses: {meses} (mínimo {OSM_MIN_MESES})"
     return True, "Humedal o zona con muchas aves y visitas todo el año"
+
+
+def pasa_regla_con_evidencia(l: dict) -> tuple[bool, str]:
+    fr, meses, ev = l["especies_frecuentes"], l["meses_con_datos"], l["evidencia"]
+    if ev == "sin_evidencia":
+        return False, l["motivo_evidencia"]
+    if l["origen"] == "snaspe":
+        if fr < SNASPE_MIN_FRECUENTES:
+            return False, f"Pocos datos: {fr} especies frecuentes (mínimo {SNASPE_MIN_FRECUENTES})"
+        if meses < SNASPE_MIN_MESES:
+            return False, f"Datos de pocos meses: {meses} (mínimo {SNASPE_MIN_MESES})"
+        if ev == "dudoso":
+            return True, ("Área protegida del Estado, pero con pocas visitas anotadas: la lista de aves "
+                          f"es aproximada ({l['motivo_evidencia'][len('Pocos datos: '):]})")
+        return True, "Área protegida del Estado con datos comprobados"
+    if l["superficie_ha"] < OSM_MIN_HA:
+        return False, f"Muy chico: {l['superficie_ha']:.0f} ha (mínimo {OSM_MIN_HA})"
+    if ev == "dudoso":
+        return False, l["motivo_evidencia"]
+    if l["aves_seguras"] < OSM_MIN_SEGURAS:
+        return False, (f"Pocas aves que casi seguro se ven: {l['aves_seguras']} "
+                       f"(mínimo {OSM_MIN_SEGURAS})")
+    if fr < OSM_MIN_FRECUENTES_CON_EVIDENCIA:
+        return False, f"Pocas especies frecuentes: {fr} (mínimo {OSM_MIN_FRECUENTES_CON_EVIDENCIA})"
+    return True, f"Humedal o zona comprobada: {l['motivo_evidencia']}"
 
 
 def seleccionar(lugares: list[dict], curaduria: dict) -> list[dict]:
@@ -152,7 +187,9 @@ def seleccionar(lugares: list[dict], curaduria: dict) -> list[dict]:
                 l["mostrar"], l["motivo"] = True, f"Mostrado a mano: {motivo}"
     destacados = {i for ids in curaduria.get("destacados", {}).values() for i in ids}
     for l in lugares:
-        l["destacado"] = l["id"] in destacados and l["mostrar"]
+        # Un lugar vitrina tiene que estar comprobado (si hay evidencia).
+        l["destacado"] = (l["id"] in destacados and l["mostrar"]
+                          and l.get("evidencia") in (None, "comprobado"))
     return lugares
 
 
@@ -160,6 +197,7 @@ def cargar() -> list[dict]:
     presencia = leer(PRESENCIA)
     todas, frec = frecuentes_por_lugar(presencia)
     fichas = {f["lugar"]: f for f in leer(FICHAS)} if FICHAS.exists() else {}
+    evid = {e["lugar"]: e for e in leer(EVIDENCIA)["lugares"]} if EVIDENCIA.exists() else {}
     lugares = []
     for capa, conteo, origen in CAPAS:
         conteos = leer(conteo)["lugares"] if conteo.exists() else {}
@@ -176,12 +214,23 @@ def cargar() -> list[dict]:
                  # Borde reemplazado por su contorno convexo al pedir a GBIF: el
                  # conteo incluye alrededores (ver docs/PRESENCIA.md).
                  "conteo_aproximado": c.get("tolerancia_grados") == -2}
+            e = evid.get(p["id"])
+            if e:
+                l.update({"evidencia": e["evidencia"], "motivo_evidencia": e["motivo"],
+                          "aves_seguras": e["aves_seguras"], "visitas": e["visitas"],
+                          "observadores": e["observadores"]})
             lugares.append(l)
     return lugares
 
 
 CAMPOS = ["lugar", "mostrar", "motivo", "destacado", "subzona", "puntaje", "especies",
-          "especies_frecuentes", "registros", "meses_con_datos", "con_foto", "conteo_aproximado"]
+          "especies_frecuentes", "registros", "meses_con_datos", "con_foto", "conteo_aproximado",
+          "evidencia", "aves_seguras", "visitas", "observadores"]
+
+
+def puntaje(l: dict) -> int:
+    # Los dudosos van al final de su región.
+    return 0 if l.get("evidencia") == "dudoso" else l["especies_frecuentes"]
 
 
 def salida(lugares: list[dict]) -> dict:
@@ -189,17 +238,20 @@ def salida(lugares: list[dict]) -> dict:
     for l in sorted(lugares, key=lambda l: l["id"]):
         filas.append({"lugar": l["id"], "mostrar": l["mostrar"], "motivo": l["motivo"],
                       "destacado": l["destacado"], "subzona": subzona(l["region"], l["centro"]),
-                      "puntaje": l["especies_frecuentes"], "especies": l["especies"],
+                      "puntaje": puntaje(l), "especies": l["especies"],
                       "especies_frecuentes": l["especies_frecuentes"], "registros": l["registros"],
                       "meses_con_datos": l["meses_con_datos"], "con_foto": l["con_foto"],
-                      "conteo_aproximado": l["conteo_aproximado"]})
+                      "conteo_aproximado": l["conteo_aproximado"],
+                      "evidencia": l.get("evidencia"), "aves_seguras": l.get("aves_seguras"),
+                      "visitas": l.get("visitas"), "observadores": l.get("observadores")})
     return {
-        "version_formato": 1,
+        "version_formato": 2,
         "regla": {
             "snaspe": {"min_especies_frecuentes": SNASPE_MIN_FRECUENTES, "min_meses": SNASPE_MIN_MESES},
-            "osm": {"min_ha": OSM_MIN_HA, "min_registros": OSM_MIN_REGISTROS,
-                    "min_especies_frecuentes": OSM_MIN_FRECUENTES, "min_meses": OSM_MIN_MESES,
+            "osm": {"min_ha": OSM_MIN_HA, "evidencia": "comprobado", "min_aves_seguras": OSM_MIN_SEGURAS,
+                    "min_especies_frecuentes": OSM_MIN_FRECUENTES_CON_EVIDENCIA,
                     "cercania_km": OSM_CERCANIA_KM},
+            "evidencia": "docs/LUGARES_VERIFICADOS.md",
             "detalle": "docs/LUGARES_SELECCION.md",
         },
         "lugares": filas,

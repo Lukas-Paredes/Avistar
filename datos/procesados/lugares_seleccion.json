@@ -1,5 +1,5 @@
 {
- "version_formato": 1,
+ "version_formato": 2,
  "regla": {
   "snaspe": {
    "min_especies_frecuentes": 20,
@@ -7,18 +7,19 @@
   },
   "osm": {
    "min_ha": 20,
-   "min_registros": 500,
-   "min_especies_frecuentes": 50,
-   "min_meses": 10,
+   "evidencia": "comprobado",
+   "min_aves_seguras": 10,
+   "min_especies_frecuentes": 20,
    "cercania_km": 3.0
   },
+  "evidencia": "docs/LUGARES_VERIFICADOS.md",
   "detalle": "docs/LUGARES_SELECCION.md"
  },
  "lugares": [
   {
    "lugar": "area-marina-y-costera-protegida-fiordo-comau",
    "mostrar": false,
-   "motivo": "Pocos registros: 9 (mínimo 500)",
+   "motivo": "Casi nadie ha anotado aves aquí: 2 visitas de 3 personas",
    "destacado": false,
    "subzona": "Patagonia Verde",
    "puntaje": 0,
@@ -27,12 +28,16 @@
    "registros": 9,
    "meses_con_datos": 2,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 0,
+   "visitas": 2,
+   "observadores": 3
   },
   {
    "lugar": "area-marina-y-costera-protegida-lafken-mapu-lahual",
    "mostrar": false,
-   "motivo": "Pocos registros: 51 (mínimo 500)",
+   "motivo": "Casi nadie ha anotado aves aquí: 7 visitas de 5 personas",
    "destacado": false,
    "subzona": "Llanquihue y Osorno",
    "puntaje": 6,
@@ -41,12 +46,16 @@
    "registros": 51,
    "meses_con_datos": 4,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 6,
+   "visitas": 7,
+   "observadores": 5
   },
   {
    "lugar": "bien-nacional-protegido-cerro-illi",
    "mostrar": false,
-   "motivo": "Pocos registros: 200 (mínimo 500)",
+   "motivo": "Casi nadie ha anotado aves aquí: 11 visitas de 2 personas",
    "destacado": false,
    "subzona": null,
    "puntaje": 21,
@@ -55,12 +64,16 @@
    "registros": 200,
    "meses_con_datos": 3,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 23,
+   "visitas": 11,
+   "observadores": 2
   },
   {
    "lugar": "bien-nacional-protegido-fundo-putrihuen",
    "mostrar": false,
-   "motivo": "Pocos registros: 12 (mínimo 500)",
+   "motivo": "Casi nadie ha anotado aves aquí: 1 visitas de 1 personas",
    "destacado": false,
    "subzona": "Chiloé",
    "puntaje": 0,
@@ -69,7 +82,11 @@
    "registros": 12,
    "meses_con_datos": 1,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 0,
+   "visitas": 1,
+   "observadores": 1
   },
   {
    "lugar": "bien-nacional-protegido-predio-pellaifa",
@@ -83,7 +100,11 @@
    "registros": 0,
    "meses_con_datos": 0,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 0,
+   "visitas": 0,
+   "observadores": 0
   },
   {
    "lugar": "bien-nacional-protegido-villa-las-araucarias",
@@ -97,12 +118,16 @@
    "registros": 0,
    "meses_con_datos": 0,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 0,
+   "visitas": 0,
+   "observadores": 0
   },
   {
    "lugar": "circuito-humedales-pudeto-bajo",
    "mostrar": true,
-   "motivo": "Humedal o zona con muchas aves y visitas todo el año",
+   "motivo": "Humedal o zona comprobada: 302 visitas de 204 personas en 15 años",
    "destacado": false,
    "subzona": "Chiloé",
    "puntaje": 80,
@@ -111,7 +136,11 @@
    "registros": 4881,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 19,
+   "visitas": 302,
+   "observadores": 204
   },
   {
    "lugar": "estero-quitralco",
@@ -119,32 +148,40 @@
    "motivo": "Pocos datos: 19 especies frecuentes (mínimo 20)",
    "destacado": false,
    "subzona": null,
-   "puntaje": 19,
+   "puntaje": 0,
    "especies": 45,
    "especies_frecuentes": 19,
    "registros": 108,
    "meses_con_datos": 7,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "dudoso",
+   "aves_seguras": 16,
+   "visitas": 13,
+   "observadores": 7
   },
   {
    "lugar": "fundo-huinay",
    "mostrar": false,
-   "motivo": "Pocos registros: 194 (mínimo 500)",
+   "motivo": "Pocos datos: 23 visitas",
    "destacado": false,
    "subzona": "Patagonia Verde",
-   "puntaje": 22,
+   "puntaje": 0,
    "especies": 46,
    "especies_frecuentes": 22,
    "registros": 194,
    "meses_con_datos": 9,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "dudoso",
+   "aves_seguras": 18,
+   "visitas": 23,
+   "observadores": 13
   },
   {
    "lugar": "humedal-boroa",
    "mostrar": false,
-   "motivo": "Pocos registros: 1 (mínimo 500)",
+   "motivo": "Casi nadie ha anotado aves aquí: 1 visitas de 1 personas",
    "destacado": false,
    "subzona": null,
    "puntaje": 0,
@@ -153,7 +190,11 @@
    "registros": 1,
    "meses_con_datos": 1,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 0,
+   "visitas": 1,
+   "observadores": 1
   },
   {
    "lugar": "humedal-boyeco",
@@ -167,12 +208,16 @@
    "registros": 0,
    "meses_con_datos": 0,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 0,
+   "visitas": 0,
+   "observadores": 0
   },
   {
    "lugar": "humedal-de-aituy",
-   "mostrar": false,
-   "motivo": "Pocos registros: 295 (mínimo 500)",
+   "mostrar": true,
+   "motivo": "Humedal o zona comprobada: 31 visitas de 35 personas en 5 años",
    "destacado": false,
    "subzona": "Chiloé",
    "puntaje": 22,
@@ -181,12 +226,16 @@
    "registros": 295,
    "meses_con_datos": 11,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 26,
+   "visitas": 31,
+   "observadores": 35
   },
   {
    "lugar": "humedal-desembocadura-rio-queule",
    "mostrar": false,
-   "motivo": "Pocos registros: 56 (mínimo 500)",
+   "motivo": "Casi nadie ha anotado aves aquí: 7 visitas de 9 personas",
    "destacado": false,
    "subzona": null,
    "puntaje": 5,
@@ -195,7 +244,11 @@
    "registros": 56,
    "meses_con_datos": 4,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 8,
+   "visitas": 7,
+   "observadores": 9
   },
   {
    "lugar": "humedal-las-lajas",
@@ -209,12 +262,16 @@
    "registros": 8032,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 35,
+   "visitas": 359,
+   "observadores": 170
   },
   {
    "lugar": "humedal-lepihue",
    "mostrar": true,
-   "motivo": "Humedal o zona con muchas aves y visitas todo el año",
+   "motivo": "Humedal o zona comprobada: 188 visitas de 121 personas en 9 años",
    "destacado": false,
    "subzona": "Llanquihue y Osorno",
    "puntaje": 84,
@@ -223,7 +280,11 @@
    "registros": 3959,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 31,
+   "visitas": 188,
+   "observadores": 121
   },
   {
    "lugar": "humedal-los-helechos",
@@ -237,12 +298,16 @@
    "registros": 725,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 15,
+   "visitas": 95,
+   "observadores": 61
   },
   {
    "lugar": "humedal-marino-bahia-lenca",
    "mostrar": true,
-   "motivo": "Humedal o zona con muchas aves y visitas todo el año",
+   "motivo": "Humedal o zona comprobada: 272 visitas de 114 personas en 11 años",
    "destacado": false,
    "subzona": "Llanquihue y Osorno",
    "puntaje": 71,
@@ -251,12 +316,16 @@
    "registros": 3590,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 17,
+   "visitas": 272,
+   "observadores": 114
   },
   {
    "lugar": "humedal-pumalal",
    "mostrar": false,
-   "motivo": "Pocos registros: 17 (mínimo 500)",
+   "motivo": "Casi nadie ha anotado aves aquí: 3 visitas de 3 personas",
    "destacado": false,
    "subzona": null,
    "puntaje": 0,
@@ -265,12 +334,16 @@
    "registros": 17,
    "meses_con_datos": 3,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 0,
+   "visitas": 3,
+   "observadores": 3
   },
   {
    "lugar": "humedal-quenuir",
    "mostrar": true,
-   "motivo": "Humedal o zona con muchas aves y visitas todo el año",
+   "motivo": "Humedal o zona comprobada: 321 visitas de 138 personas en 14 años",
    "destacado": false,
    "subzona": "Llanquihue y Osorno",
    "puntaje": 108,
@@ -279,7 +352,11 @@
    "registros": 7677,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 37,
+   "visitas": 321,
+   "observadores": 138
   },
   {
    "lugar": "humedal-quinchao",
@@ -293,7 +370,11 @@
    "registros": 831,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 18,
+   "visitas": 56,
+   "observadores": 43
   },
   {
    "lugar": "humedal-reina-sofia",
@@ -307,7 +388,11 @@
    "registros": 0,
    "meses_con_datos": 0,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 0,
+   "visitas": 0,
+   "observadores": 0
   },
   {
    "lugar": "humedal-san-pedro",
@@ -321,7 +406,11 @@
    "registros": 0,
    "meses_con_datos": 0,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 0,
+   "visitas": 0,
+   "observadores": 0
   },
   {
    "lugar": "humedal-tocoihue",
@@ -329,18 +418,22 @@
    "motivo": "Muy chico: 5 ha (mínimo 20)",
    "destacado": false,
    "subzona": "Chiloé",
-   "puntaje": 3,
+   "puntaje": 0,
    "especies": 41,
    "especies_frecuentes": 3,
    "registros": 87,
    "meses_con_datos": 7,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "dudoso",
+   "aves_seguras": 11,
+   "visitas": 9,
+   "observadores": 11
   },
   {
    "lugar": "humedal-urbano-antinir",
-   "mostrar": false,
-   "motivo": "Pocas especies frecuentes: 41 (mínimo 50)",
+   "mostrar": true,
+   "motivo": "Humedal o zona comprobada: 109 visitas de 28 personas en 10 años",
    "destacado": false,
    "subzona": "Llanquihue y Osorno",
    "puntaje": 41,
@@ -349,12 +442,16 @@
    "registros": 1219,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 18,
+   "visitas": 109,
+   "observadores": 28
   },
   {
    "lugar": "humedal-urbano-caicaen",
-   "mostrar": false,
-   "motivo": "Pocas especies frecuentes: 38 (mínimo 50)",
+   "mostrar": true,
+   "motivo": "Humedal o zona comprobada: 59 visitas de 17 personas en 10 años",
    "destacado": false,
    "subzona": "Llanquihue y Osorno",
    "puntaje": 38,
@@ -363,7 +460,11 @@
    "registros": 696,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 18,
+   "visitas": 59,
+   "observadores": 17
   },
   {
    "lugar": "humedal-urbano-collilelfu-equil",
@@ -377,7 +478,11 @@
    "registros": 0,
    "meses_con_datos": 0,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 0,
+   "visitas": 0,
+   "observadores": 0
   },
   {
    "lugar": "humedal-urbano-estero-coihueco",
@@ -391,12 +496,16 @@
    "registros": 1968,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 19,
+   "visitas": 271,
+   "observadores": 27
   },
   {
    "lugar": "humedal-urbano-estero-lircay",
    "mostrar": true,
-   "motivo": "Humedal o zona con muchas aves y visitas todo el año",
+   "motivo": "Humedal o zona comprobada: 266 visitas de 57 personas en 9 años",
    "destacado": false,
    "subzona": null,
    "puntaje": 59,
@@ -405,7 +514,11 @@
    "registros": 4159,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 28,
+   "visitas": 266,
+   "observadores": 57
   },
   {
    "lugar": "humedal-urbano-estero-quellon",
@@ -413,13 +526,17 @@
    "motivo": "Muy chico: 5 ha (mínimo 20)",
    "destacado": false,
    "subzona": "Chiloé",
-   "puntaje": 12,
+   "puntaje": 0,
    "especies": 31,
    "especies_frecuentes": 12,
    "registros": 97,
    "meses_con_datos": 5,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "dudoso",
+   "aves_seguras": 12,
+   "visitas": 10,
+   "observadores": 11
   },
   {
    "lugar": "humedal-urbano-krahmer",
@@ -433,12 +550,16 @@
    "registros": 990,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 16,
+   "visitas": 118,
+   "observadores": 42
   },
   {
    "lugar": "humedal-urbano-la-marina",
    "mostrar": false,
-   "motivo": "Muy chico: 2 ha (mínimo 20)",
+   "motivo": "Casi nadie ha anotado aves aquí: 2 visitas de 2 personas",
    "destacado": false,
    "subzona": "Llanquihue y Osorno",
    "puntaje": 0,
@@ -447,7 +568,11 @@
    "registros": 22,
    "meses_con_datos": 2,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 0,
+   "visitas": 2,
+   "observadores": 2
   },
   {
    "lugar": "humedal-urbano-la-marina-sur",
@@ -461,12 +586,16 @@
    "registros": 986,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 22,
+   "visitas": 92,
+   "observadores": 49
   },
   {
    "lugar": "humedal-urbano-la-poza-y-delta-del-trancura-lago-villarrica",
    "mostrar": true,
-   "motivo": "Humedal o zona con muchas aves y visitas todo el año",
+   "motivo": "Humedal o zona comprobada: 1345 visitas de 513 personas en 25 años",
    "destacado": false,
    "subzona": null,
    "puntaje": 74,
@@ -475,12 +604,16 @@
    "registros": 12462,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 18,
+   "visitas": 1345,
+   "observadores": 513
   },
   {
    "lugar": "humedal-urbano-labranza-alto-camino-mollulco",
    "mostrar": true,
-   "motivo": "Humedal o zona con muchas aves y visitas todo el año",
+   "motivo": "Humedal o zona comprobada: 86 visitas de 39 personas en 5 años",
    "destacado": false,
    "subzona": null,
    "puntaje": 67,
@@ -489,7 +622,11 @@
    "registros": 1752,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 33,
+   "visitas": 86,
+   "observadores": 39
   },
   {
    "lugar": "humedal-urbano-laguna-de-huiscapi",
@@ -503,12 +640,16 @@
    "registros": 569,
    "meses_con_datos": 11,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 23,
+   "visitas": 47,
+   "observadores": 21
   },
   {
    "lugar": "humedal-urbano-laguna-temuco",
    "mostrar": false,
-   "motivo": "Pocos registros: 81 (mínimo 500)",
+   "motivo": "Casi nadie ha anotado aves aquí: 5 visitas de 6 personas",
    "destacado": false,
    "subzona": null,
    "puntaje": 0,
@@ -517,7 +658,11 @@
    "registros": 81,
    "meses_con_datos": 5,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 8,
+   "visitas": 5,
+   "observadores": 6
   },
   {
    "lugar": "humedal-urbano-las-obras",
@@ -531,40 +676,52 @@
    "registros": 0,
    "meses_con_datos": 0,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 0,
+   "visitas": 0,
+   "observadores": 0
   },
   {
    "lugar": "humedal-urbano-las-quemas",
    "mostrar": false,
-   "motivo": "Pocas especies frecuentes: 41 (mínimo 50)",
+   "motivo": "Pocos datos: 4 años con datos",
    "destacado": false,
    "subzona": "Llanquihue y Osorno",
-   "puntaje": 41,
+   "puntaje": 0,
    "especies": 59,
    "especies_frecuentes": 41,
    "registros": 653,
    "meses_con_datos": 11,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "dudoso",
+   "aves_seguras": 33,
+   "visitas": 37,
+   "observadores": 11
   },
   {
    "lugar": "humedal-urbano-mallinco-abtao-lawal",
    "mostrar": false,
-   "motivo": "Pocos registros: 265 (mínimo 500)",
+   "motivo": "Pocos datos: 27 visitas",
    "destacado": false,
    "subzona": "Llanquihue y Osorno",
-   "puntaje": 23,
+   "puntaje": 0,
    "especies": 48,
    "especies_frecuentes": 23,
    "registros": 265,
    "meses_con_datos": 10,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "dudoso",
+   "aves_seguras": 17,
+   "visitas": 27,
+   "observadores": 13
   },
   {
    "lugar": "humedal-urbano-mallolafquen",
    "mostrar": true,
-   "motivo": "Humedal o zona con muchas aves y visitas todo el año",
+   "motivo": "Humedal o zona comprobada: 1901 visitas de 487 personas en 23 años",
    "destacado": false,
    "subzona": null,
    "puntaje": 83,
@@ -573,7 +730,11 @@
    "registros": 25349,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 21,
+   "visitas": 1901,
+   "observadores": 487
   },
   {
    "lugar": "humedal-urbano-pargua",
@@ -587,7 +748,11 @@
    "registros": 508,
    "meses_con_datos": 10,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 25,
+   "visitas": 36,
+   "observadores": 44
   },
   {
    "lugar": "humedal-urbano-parque-luis-ebel",
@@ -601,7 +766,11 @@
    "registros": 2032,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 20,
+   "visitas": 178,
+   "observadores": 69
   },
   {
    "lugar": "humedal-urbano-pichi-llay-llay",
@@ -615,7 +784,11 @@
    "registros": 0,
    "meses_con_datos": 0,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 0,
+   "visitas": 0,
+   "observadores": 0
   },
   {
    "lugar": "humedal-urbano-quebrada-gramado",
@@ -623,18 +796,22 @@
    "motivo": "Muy chico: 3 ha (mínimo 20)",
    "destacado": false,
    "subzona": "Llanquihue y Osorno",
-   "puntaje": 9,
+   "puntaje": 0,
    "especies": 24,
    "especies_frecuentes": 9,
    "registros": 94,
    "meses_con_datos": 11,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "dudoso",
+   "aves_seguras": 11,
+   "visitas": 23,
+   "observadores": 13
   },
   {
    "lugar": "humedal-urbano-rio-cautin-sector-antumalen",
    "mostrar": true,
-   "motivo": "Humedal o zona con muchas aves y visitas todo el año",
+   "motivo": "Humedal o zona comprobada: 53 visitas de 32 personas en 11 años",
    "destacado": false,
    "subzona": null,
    "puntaje": 65,
@@ -643,7 +820,11 @@
    "registros": 965,
    "meses_con_datos": 11,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 30,
+   "visitas": 53,
+   "observadores": 32
   },
   {
    "lugar": "humedal-urbano-rupallan",
@@ -657,12 +838,16 @@
    "registros": 0,
    "meses_con_datos": 0,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 0,
+   "visitas": 0,
+   "observadores": 0
   },
   {
    "lugar": "humedal-urbano-san-rafael",
    "mostrar": false,
-   "motivo": "Pocos registros: 246 (mínimo 500)",
+   "motivo": "Casi nadie ha anotado aves aquí: 14 visitas de 2 personas",
    "destacado": false,
    "subzona": "Llanquihue y Osorno",
    "puntaje": 29,
@@ -671,12 +856,16 @@
    "registros": 246,
    "meses_con_datos": 7,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 30,
+   "visitas": 14,
+   "observadores": 2
   },
   {
    "lugar": "humedal-urbano-sistema-de-humedales-ovejeria",
    "mostrar": false,
-   "motivo": "Muy chico: 17 ha (mínimo 20)",
+   "motivo": "Casi nadie ha anotado aves aquí: 1 visitas de 1 personas",
    "destacado": false,
    "subzona": "Llanquihue y Osorno",
    "puntaje": 0,
@@ -685,12 +874,16 @@
    "registros": 15,
    "meses_con_datos": 1,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 0,
+   "visitas": 1,
+   "observadores": 1
   },
   {
    "lugar": "humedal-urbano-valle-volcanes",
    "mostrar": true,
-   "motivo": "Humedal o zona con muchas aves y visitas todo el año",
+   "motivo": "Humedal o zona comprobada: 99 visitas de 16 personas en 9 años",
    "destacado": false,
    "subzona": "Llanquihue y Osorno",
    "puntaje": 50,
@@ -699,12 +892,16 @@
    "registros": 1060,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 23,
+   "visitas": 99,
+   "observadores": 16
   },
   {
    "lugar": "humedal-urbano-vegas-de-chivilcan",
    "mostrar": true,
-   "motivo": "Humedal o zona con muchas aves y visitas todo el año",
+   "motivo": "Humedal o zona comprobada: 79 visitas de 58 personas en 15 años",
    "destacado": false,
    "subzona": null,
    "puntaje": 63,
@@ -713,7 +910,11 @@
    "registros": 1142,
    "meses_con_datos": 11,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 30,
+   "visitas": 79,
+   "observadores": 58
   },
   {
    "lugar": "humedal-urbano-villa-el-lago",
@@ -727,12 +928,16 @@
    "registros": 0,
    "meses_con_datos": 0,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 0,
+   "visitas": 0,
+   "observadores": 0
   },
   {
    "lugar": "humedales-urbanos-bosque-miraflores-las-mulatas-guacamayo",
    "mostrar": true,
-   "motivo": "Humedal o zona con muchas aves y visitas todo el año",
+   "motivo": "Humedal o zona comprobada: 97 visitas de 60 personas en 17 años",
    "destacado": false,
    "subzona": null,
    "puntaje": 58,
@@ -741,12 +946,16 @@
    "registros": 918,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 19,
+   "visitas": 97,
+   "observadores": 60
   },
   {
    "lugar": "monumento-natural-cerro-nielol",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": true,
    "subzona": null,
    "puntaje": 48,
@@ -755,7 +964,11 @@
    "registros": 5802,
    "meses_con_datos": 12,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 20,
+   "visitas": 467,
+   "observadores": 315
   },
   {
    "lugar": "monumento-natural-cinco-hermanos",
@@ -763,18 +976,22 @@
    "motivo": "Pocos datos: 4 especies frecuentes (mínimo 20)",
    "destacado": false,
    "subzona": null,
-   "puntaje": 4,
+   "puntaje": 0,
    "especies": 30,
    "especies_frecuentes": 4,
    "registros": 64,
    "meses_con_datos": 6,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "dudoso",
+   "aves_seguras": 6,
+   "visitas": 9,
+   "observadores": 10
   },
   {
    "lugar": "monumento-natural-contulmo",
    "mostrar": false,
-   "motivo": "Pocos datos: 0 especies frecuentes (mínimo 20)",
+   "motivo": "Casi nadie ha anotado aves aquí: 1 visitas de 1 personas",
    "destacado": false,
    "subzona": null,
    "puntaje": 0,
@@ -783,12 +1000,16 @@
    "registros": 9,
    "meses_con_datos": 1,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 0,
+   "visitas": 1,
+   "observadores": 1
   },
   {
    "lugar": "monumento-natural-cueva-del-milodon",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 27,
@@ -797,12 +1018,16 @@
    "registros": 481,
    "meses_con_datos": 10,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 15,
+   "visitas": 79,
+   "observadores": 69
   },
   {
    "lugar": "monumento-natural-dos-lagunas",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 38,
@@ -811,12 +1036,16 @@
    "registros": 650,
    "meses_con_datos": 11,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 17,
+   "visitas": 70,
+   "observadores": 49
   },
   {
    "lugar": "monumento-natural-el-morado",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 66,
@@ -825,12 +1054,16 @@
    "registros": 2395,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 27,
+   "visitas": 183,
+   "observadores": 141
   },
   {
    "lugar": "monumento-natural-isla-cachagua",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 70,
@@ -839,7 +1072,11 @@
    "registros": 3392,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 14,
+   "visitas": 278,
+   "observadores": 314
   },
   {
    "lugar": "monumento-natural-islotes-de-punihuil",
@@ -853,7 +1090,11 @@
    "registros": 93,
    "meses_con_datos": 7,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 8,
+   "visitas": 56,
+   "observadores": 16
   },
   {
    "lugar": "monumento-natural-la-portada",
@@ -867,12 +1108,16 @@
    "registros": 0,
    "meses_con_datos": 0,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 0,
+   "visitas": 0,
+   "observadores": 0
   },
   {
    "lugar": "monumento-natural-laguna-de-los-cisnes",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 60,
@@ -881,12 +1126,16 @@
    "registros": 1235,
    "meses_con_datos": 10,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 16,
+   "visitas": 127,
+   "observadores": 133
   },
   {
    "lugar": "monumento-natural-lahuen-nadi",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": "Llanquihue y Osorno",
    "puntaje": 57,
@@ -895,12 +1144,16 @@
    "registros": 4154,
    "meses_con_datos": 12,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 23,
+   "visitas": 328,
+   "observadores": 325
   },
   {
    "lugar": "monumento-natural-los-pinguinos",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 33,
@@ -909,12 +1162,16 @@
    "registros": 5167,
    "meses_con_datos": 11,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 12,
+   "visitas": 818,
+   "observadores": 636
   },
   {
    "lugar": "monumento-natural-paposo-norte",
    "mostrar": false,
-   "motivo": "Pocos datos: 1 especies frecuentes (mínimo 20)",
+   "motivo": "Casi nadie ha anotado aves aquí: 4 visitas de 7 personas",
    "destacado": false,
    "subzona": null,
    "puntaje": 1,
@@ -923,12 +1180,16 @@
    "registros": 24,
    "meses_con_datos": 3,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 1,
+   "visitas": 4,
+   "observadores": 7
   },
   {
    "lugar": "monumento-natural-pichasca",
    "mostrar": false,
-   "motivo": "Pocos datos: 2 especies frecuentes (mínimo 20)",
+   "motivo": "Casi nadie ha anotado aves aquí: 6 visitas de 8 personas",
    "destacado": false,
    "subzona": null,
    "puntaje": 2,
@@ -937,7 +1198,11 @@
    "registros": 27,
    "meses_con_datos": 5,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 2,
+   "visitas": 6,
+   "observadores": 8
   },
   {
    "lugar": "monumento-natural-quebrada-de-cardones",
@@ -951,12 +1216,16 @@
    "registros": 180,
    "meses_con_datos": 12,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 14,
+   "visitas": 116,
+   "observadores": 139
   },
   {
    "lugar": "monumento-natural-salar-de-surire",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 32,
@@ -965,12 +1234,16 @@
    "registros": 479,
    "meses_con_datos": 11,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 16,
+   "visitas": 114,
+   "observadores": 59
   },
   {
    "lugar": "parque-ecologico-y-cultural-rucamanque",
-   "mostrar": false,
-   "motivo": "Pocos registros: 497 (mínimo 500)",
+   "mostrar": true,
+   "motivo": "Humedal o zona comprobada: 36 visitas de 31 personas en 12 años",
    "destacado": false,
    "subzona": null,
    "puntaje": 35,
@@ -979,12 +1252,16 @@
    "registros": 497,
    "meses_con_datos": 11,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 22,
+   "visitas": 36,
+   "observadores": 31
   },
   {
    "lugar": "parque-nacional-alberto-agostini",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 53,
@@ -993,12 +1270,16 @@
    "registros": 2722,
    "meses_con_datos": 11,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 14,
+   "visitas": 514,
+   "observadores": 216
   },
   {
    "lugar": "parque-nacional-alerce-andino",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": true,
    "subzona": "Llanquihue y Osorno",
    "puntaje": 54,
@@ -1007,12 +1288,16 @@
    "registros": 5139,
    "meses_con_datos": 12,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 16,
+   "visitas": 535,
+   "observadores": 381
   },
   {
    "lugar": "parque-nacional-alerce-costero",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 26,
@@ -1021,12 +1306,16 @@
    "registros": 353,
    "meses_con_datos": 10,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 22,
+   "visitas": 37,
+   "observadores": 38
   },
   {
    "lugar": "parque-nacional-bernardo-ohiggins",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 93,
@@ -1035,12 +1324,16 @@
    "registros": 53491,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 15,
+   "visitas": 9540,
+   "observadores": 3014
   },
   {
    "lugar": "parque-nacional-bosque-fray-jorge",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 70,
@@ -1049,12 +1342,16 @@
    "registros": 4031,
    "meses_con_datos": 12,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 28,
+   "visitas": 385,
+   "observadores": 195
   },
   {
    "lugar": "parque-nacional-cabo-de-hornos",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 51,
@@ -1063,12 +1360,16 @@
    "registros": 2175,
    "meses_con_datos": 8,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 13,
+   "visitas": 353,
+   "observadores": 203
   },
   {
    "lugar": "parque-nacional-chiloe",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": true,
    "subzona": "Chiloé",
    "puntaje": 26,
@@ -1077,12 +1378,16 @@
    "registros": 242,
    "meses_con_datos": 8,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 17,
+   "visitas": 51,
+   "observadores": 23
   },
   {
    "lugar": "parque-nacional-conguillio",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": true,
    "subzona": null,
    "puntaje": 87,
@@ -1091,7 +1396,11 @@
    "registros": 9862,
    "meses_con_datos": 12,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 22,
+   "visitas": 1193,
+   "observadores": 479
   },
   {
    "lugar": "parque-nacional-corcovado",
@@ -1099,32 +1408,40 @@
    "motivo": "Pocos datos: 14 especies frecuentes (mínimo 20)",
    "destacado": false,
    "subzona": "Patagonia Verde",
-   "puntaje": 14,
+   "puntaje": 0,
    "especies": 48,
    "especies_frecuentes": 14,
    "registros": 151,
    "meses_con_datos": 8,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "dudoso",
+   "aves_seguras": 16,
+   "visitas": 23,
+   "observadores": 16
   },
   {
    "lugar": "parque-nacional-hornopiren",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado, pero con pocas visitas anotadas: la lista de aves es aproximada (18 visitas)",
    "destacado": false,
    "subzona": "Patagonia Verde",
-   "puntaje": 20,
+   "puntaje": 0,
    "especies": 41,
    "especies_frecuentes": 20,
    "registros": 145,
    "meses_con_datos": 6,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "dudoso",
+   "aves_seguras": 16,
+   "visitas": 18,
+   "observadores": 16
   },
   {
    "lugar": "parque-nacional-huerquehue",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": true,
    "subzona": null,
    "puntaje": 66,
@@ -1133,12 +1450,16 @@
    "registros": 2502,
    "meses_con_datos": 12,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 15,
+   "visitas": 316,
+   "observadores": 212
   },
   {
    "lugar": "parque-nacional-isla-guamblin",
    "mostrar": false,
-   "motivo": "Pocos datos: 0 especies frecuentes (mínimo 20)",
+   "motivo": "Casi nadie ha anotado aves aquí: 1 visitas de 0 personas",
    "destacado": false,
    "subzona": null,
    "puntaje": 0,
@@ -1147,7 +1468,11 @@
    "registros": 1,
    "meses_con_datos": 1,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 0,
+   "visitas": 1,
+   "observadores": 0
   },
   {
    "lugar": "parque-nacional-isla-magdalena",
@@ -1155,18 +1480,22 @@
    "motivo": "Pocos datos: 8 especies frecuentes (mínimo 20)",
    "destacado": false,
    "subzona": null,
-   "puntaje": 8,
+   "puntaje": 0,
    "especies": 28,
    "especies_frecuentes": 8,
    "registros": 74,
    "meses_con_datos": 7,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "dudoso",
+   "aves_seguras": 8,
+   "visitas": 14,
+   "observadores": 10
   },
   {
    "lugar": "parque-nacional-juan-fernandez",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 31,
@@ -1175,12 +1504,16 @@
    "registros": 1495,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 13,
+   "visitas": 403,
+   "observadores": 127
   },
   {
    "lugar": "parque-nacional-la-campana",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 66,
@@ -1189,7 +1522,11 @@
    "registros": 14231,
    "meses_con_datos": 12,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 30,
+   "visitas": 796,
+   "observadores": 543
   },
   {
    "lugar": "parque-nacional-lago-carlota",
@@ -1203,12 +1540,16 @@
    "registros": 0,
    "meses_con_datos": 0,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 0,
+   "visitas": 0,
+   "observadores": 0
   },
   {
    "lugar": "parque-nacional-laguna-del-laja",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 98,
@@ -1217,7 +1558,11 @@
    "registros": 3020,
    "meses_con_datos": 12,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 25,
+   "visitas": 265,
+   "observadores": 128
   },
   {
    "lugar": "parque-nacional-laguna-san-rafael",
@@ -1231,12 +1576,16 @@
    "registros": 0,
    "meses_con_datos": 0,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 0,
+   "visitas": 0,
+   "observadores": 0
   },
   {
    "lugar": "parque-nacional-lauca",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 91,
@@ -1245,12 +1594,16 @@
    "registros": 40603,
    "meses_con_datos": 12,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 21,
+   "visitas": 4581,
+   "observadores": 882
   },
   {
    "lugar": "parque-nacional-llanos-de-challe",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 70,
@@ -1259,7 +1612,11 @@
    "registros": 2083,
    "meses_con_datos": 11,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 15,
+   "visitas": 284,
+   "observadores": 170
   },
   {
    "lugar": "parque-nacional-llullaillaco",
@@ -1267,13 +1624,17 @@
    "motivo": "Pocos datos: 11 especies frecuentes (mínimo 20)",
    "destacado": false,
    "subzona": null,
-   "puntaje": 11,
+   "puntaje": 0,
    "especies": 30,
    "especies_frecuentes": 11,
    "registros": 89,
    "meses_con_datos": 5,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "dudoso",
+   "aves_seguras": 11,
+   "visitas": 15,
+   "observadores": 3
   },
   {
    "lugar": "parque-nacional-morro-moreno",
@@ -1281,18 +1642,22 @@
    "motivo": "Pocos datos: 9 especies frecuentes (mínimo 20)",
    "destacado": false,
    "subzona": null,
-   "puntaje": 9,
+   "puntaje": 0,
    "especies": 25,
    "especies_frecuentes": 9,
    "registros": 76,
    "meses_con_datos": 10,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "dudoso",
+   "aves_seguras": 11,
+   "visitas": 18,
+   "observadores": 12
   },
   {
    "lugar": "parque-nacional-nahuelbuta",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": true,
    "subzona": null,
    "puntaje": 53,
@@ -1301,12 +1666,16 @@
    "registros": 2111,
    "meses_con_datos": 12,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 21,
+   "visitas": 209,
+   "observadores": 135
   },
   {
    "lugar": "parque-nacional-nevado-tres-cruces",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 36,
@@ -1315,12 +1684,16 @@
    "registros": 1005,
    "meses_con_datos": 11,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 15,
+   "visitas": 128,
+   "observadores": 70
   },
   {
    "lugar": "parque-nacional-pali-aike",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 59,
@@ -1329,12 +1702,16 @@
    "registros": 2100,
    "meses_con_datos": 10,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 17,
+   "visitas": 259,
+   "observadores": 232
   },
   {
    "lugar": "parque-nacional-palmas-de-cocalan",
    "mostrar": false,
-   "motivo": "Pocos datos: 0 especies frecuentes (mínimo 20)",
+   "motivo": "Casi nadie ha anotado aves aquí: 1 visitas de 1 personas",
    "destacado": false,
    "subzona": null,
    "puntaje": 0,
@@ -1343,12 +1720,16 @@
    "registros": 11,
    "meses_con_datos": 1,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 0,
+   "visitas": 1,
+   "observadores": 1
   },
   {
    "lugar": "parque-nacional-pan-de-azucar",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 46,
@@ -1357,12 +1738,16 @@
    "registros": 796,
    "meses_con_datos": 12,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 22,
+   "visitas": 139,
+   "observadores": 81
   },
   {
    "lugar": "parque-nacional-puyehue",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": true,
    "subzona": null,
    "puntaje": 64,
@@ -1371,12 +1756,16 @@
    "registros": 9776,
    "meses_con_datos": 12,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 17,
+   "visitas": 1233,
+   "observadores": 446
   },
   {
    "lugar": "parque-nacional-queulat",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 33,
@@ -1385,12 +1774,16 @@
    "registros": 931,
    "meses_con_datos": 12,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 13,
+   "visitas": 163,
+   "observadores": 143
   },
   {
    "lugar": "parque-nacional-radal-7-tazas",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 35,
@@ -1399,12 +1792,16 @@
    "registros": 715,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 19,
+   "visitas": 101,
+   "observadores": 68
   },
   {
    "lugar": "parque-nacional-rapa-nui",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 20,
@@ -1413,26 +1810,34 @@
    "registros": 3514,
    "meses_con_datos": 12,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 7,
+   "visitas": 949,
+   "observadores": 433
   },
   {
    "lugar": "parque-nacional-tictoc-golfo-corcovado",
    "mostrar": false,
-   "motivo": "Pocos registros: 94 (mínimo 500)",
+   "motivo": "Pocos datos: 20 visitas, 9 personas",
    "destacado": false,
    "subzona": "Patagonia Verde",
-   "puntaje": 8,
+   "puntaje": 0,
    "especies": 26,
    "especies_frecuentes": 8,
    "registros": 94,
    "meses_con_datos": 9,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "dudoso",
+   "aves_seguras": 11,
+   "visitas": 20,
+   "observadores": 9
   },
   {
    "lugar": "parque-nacional-tolhuaca",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 53,
@@ -1441,12 +1846,16 @@
    "registros": 560,
    "meses_con_datos": 9,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 29,
+   "visitas": 44,
+   "observadores": 35
   },
   {
    "lugar": "parque-nacional-torres-del-paine",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 91,
@@ -1455,12 +1864,16 @@
    "registros": 61764,
    "meses_con_datos": 12,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 17,
+   "visitas": 9146,
+   "observadores": 2423
   },
   {
    "lugar": "parque-nacional-vicente-perez-rosales",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": true,
    "subzona": "Llanquihue y Osorno",
    "puntaje": 66,
@@ -1469,12 +1882,16 @@
    "registros": 13710,
    "meses_con_datos": 12,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 18,
+   "visitas": 2097,
+   "observadores": 840
   },
   {
    "lugar": "parque-nacional-villarrica",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": true,
    "subzona": null,
    "puntaje": 75,
@@ -1483,12 +1900,16 @@
    "registros": 5428,
    "meses_con_datos": 12,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 19,
+   "visitas": 667,
+   "observadores": 312
   },
   {
    "lugar": "parque-nacional-volcan-isluga",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 78,
@@ -1497,7 +1918,11 @@
    "registros": 1335,
    "meses_con_datos": 12,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 13,
+   "visitas": 179,
+   "observadores": 71
   },
   {
    "lugar": "parque-nacional-yendegaia",
@@ -1505,18 +1930,22 @@
    "motivo": "Pocos datos: 6 especies frecuentes (mínimo 20)",
    "destacado": false,
    "subzona": null,
-   "puntaje": 6,
+   "puntaje": 0,
    "especies": 26,
    "especies_frecuentes": 6,
    "registros": 40,
    "meses_con_datos": 6,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "dudoso",
+   "aves_seguras": 2,
+   "visitas": 22,
+   "observadores": 12
   },
   {
    "lugar": "parque-oncol",
-   "mostrar": false,
-   "motivo": "Pocas especies frecuentes: 39 (mínimo 50)",
+   "mostrar": true,
+   "motivo": "Humedal o zona comprobada: 187 visitas de 169 personas en 18 años",
    "destacado": false,
    "subzona": null,
    "puntaje": 39,
@@ -1525,12 +1954,16 @@
    "registros": 1606,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 15,
+   "visitas": 187,
+   "observadores": 169
   },
   {
    "lugar": "parque-pumalin",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": true,
    "subzona": "Patagonia Verde",
    "puntaje": 79,
@@ -1539,12 +1972,16 @@
    "registros": 16969,
    "meses_con_datos": 12,
    "con_foto": true,
-   "conteo_aproximado": true
+   "conteo_aproximado": true,
+   "evidencia": "comprobado",
+   "aves_seguras": 19,
+   "visitas": 1689,
+   "observadores": 195
   },
   {
    "lugar": "parque-tantauco",
    "mostrar": true,
-   "motivo": "Humedal o zona con muchas aves y visitas todo el año",
+   "motivo": "Humedal o zona comprobada: 189 visitas de 94 personas en 16 años",
    "destacado": true,
    "subzona": "Chiloé",
    "puntaje": 66,
@@ -1553,12 +1990,16 @@
    "registros": 1359,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 18,
+   "visitas": 189,
+   "observadores": 94
   },
   {
    "lugar": "parque-tepuhueico",
    "mostrar": true,
-   "motivo": "Humedal o zona con muchas aves y visitas todo el año",
+   "motivo": "Humedal o zona comprobada: 476 visitas de 252 personas en 15 años",
    "destacado": false,
    "subzona": "Chiloé",
    "puntaje": 75,
@@ -1567,12 +2008,16 @@
    "registros": 4896,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 21,
+   "visitas": 476,
+   "observadores": 252
   },
   {
    "lugar": "reserva-biologica-huilo-huilo",
    "mostrar": true,
-   "motivo": "Humedal o zona con muchas aves y visitas todo el año",
+   "motivo": "Humedal o zona comprobada: 543 visitas de 215 personas en 15 años",
    "destacado": true,
    "subzona": null,
    "puntaje": 56,
@@ -1581,12 +2026,16 @@
    "registros": 3331,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 14,
+   "visitas": 543,
+   "observadores": 215
   },
   {
    "lugar": "reserva-costera-punta-curinanco",
    "mostrar": true,
-   "motivo": "Humedal o zona con muchas aves y visitas todo el año",
+   "motivo": "Humedal o zona comprobada: 149 visitas de 142 personas en 15 años",
    "destacado": false,
    "subzona": null,
    "puntaje": 60,
@@ -1595,12 +2044,16 @@
    "registros": 1786,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 17,
+   "visitas": 149,
+   "observadores": 142
   },
   {
    "lugar": "reserva-costera-valdiviana",
    "mostrar": true,
-   "motivo": "Humedal o zona con muchas aves y visitas todo el año",
+   "motivo": "Humedal o zona comprobada: 374 visitas de 143 personas en 19 años",
    "destacado": true,
    "subzona": null,
    "puntaje": 84,
@@ -1609,12 +2062,16 @@
    "registros": 3636,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 15,
+   "visitas": 374,
+   "observadores": 143
   },
   {
    "lugar": "reserva-nacional-alacalufes",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 35,
@@ -1623,26 +2080,34 @@
    "registros": 872,
    "meses_con_datos": 11,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 14,
+   "visitas": 289,
+   "observadores": 68
   },
   {
    "lugar": "reserva-nacional-alto-biobio",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado, pero con pocas visitas anotadas: la lista de aves es aproximada (22 visitas)",
    "destacado": false,
    "subzona": null,
-   "puntaje": 33,
+   "puntaje": 0,
    "especies": 69,
    "especies_frecuentes": 33,
    "registros": 274,
    "meses_con_datos": 7,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "dudoso",
+   "aves_seguras": 26,
+   "visitas": 22,
+   "observadores": 18
   },
   {
    "lugar": "reserva-nacional-altos-de-lircay",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 78,
@@ -1651,7 +2116,11 @@
    "registros": 5913,
    "meses_con_datos": 12,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 23,
+   "visitas": 492,
+   "observadores": 314
   },
   {
    "lugar": "reserva-nacional-altos-de-pemehue",
@@ -1665,12 +2134,16 @@
    "registros": 0,
    "meses_con_datos": 0,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 0,
+   "visitas": 0,
+   "observadores": 0
   },
   {
    "lugar": "reserva-nacional-cerro-castillo",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 84,
@@ -1679,7 +2152,11 @@
    "registros": 3610,
    "meses_con_datos": 12,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 17,
+   "visitas": 640,
+   "observadores": 262
   },
   {
    "lugar": "reserva-nacional-china-muerta",
@@ -1693,12 +2170,16 @@
    "registros": 0,
    "meses_con_datos": 0,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 0,
+   "visitas": 0,
+   "observadores": 0
   },
   {
    "lugar": "reserva-nacional-coihaique",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 45,
@@ -1707,12 +2188,16 @@
    "registros": 997,
    "meses_con_datos": 12,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 18,
+   "visitas": 133,
+   "observadores": 95
   },
   {
    "lugar": "reserva-nacional-el-yali",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 109,
@@ -1721,12 +2206,16 @@
    "registros": 6877,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 30,
+   "visitas": 353,
+   "observadores": 181
   },
   {
    "lugar": "reserva-nacional-federico-albert",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 27,
@@ -1735,7 +2224,11 @@
    "registros": 242,
    "meses_con_datos": 10,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 15,
+   "visitas": 30,
+   "observadores": 25
   },
   {
    "lugar": "reserva-nacional-futaleufu",
@@ -1743,13 +2236,17 @@
    "motivo": "Pocos datos: 12 especies frecuentes (mínimo 20)",
    "destacado": false,
    "subzona": "Patagonia Verde",
-   "puntaje": 12,
+   "puntaje": 0,
    "especies": 38,
    "especies_frecuentes": 12,
    "registros": 90,
    "meses_con_datos": 6,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "dudoso",
+   "aves_seguras": 14,
+   "visitas": 16,
+   "observadores": 15
   },
   {
    "lugar": "reserva-nacional-isla-mocha",
@@ -1757,13 +2254,17 @@
    "motivo": "Pocos datos: 14 especies frecuentes (mínimo 20)",
    "destacado": false,
    "subzona": null,
-   "puntaje": 14,
+   "puntaje": 0,
    "especies": 50,
    "especies_frecuentes": 14,
    "registros": 104,
    "meses_con_datos": 5,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "dudoso",
+   "aves_seguras": 11,
+   "visitas": 14,
+   "observadores": 9
   },
   {
    "lugar": "reserva-nacional-katalalixar",
@@ -1771,18 +2272,22 @@
    "motivo": "Pocos datos: 3 especies frecuentes (mínimo 20)",
    "destacado": false,
    "subzona": null,
-   "puntaje": 3,
+   "puntaje": 0,
    "especies": 17,
    "especies_frecuentes": 3,
    "registros": 40,
    "meses_con_datos": 7,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "dudoso",
+   "aves_seguras": 2,
+   "visitas": 27,
+   "observadores": 5
   },
   {
    "lugar": "reserva-nacional-la-chimba",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 20,
@@ -1791,12 +2296,16 @@
    "registros": 334,
    "meses_con_datos": 12,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 12,
+   "visitas": 52,
+   "observadores": 19
   },
   {
    "lugar": "reserva-nacional-lago-cochrane",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 59,
@@ -1805,12 +2314,16 @@
    "registros": 979,
    "meses_con_datos": 10,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 12,
+   "visitas": 137,
+   "observadores": 89
   },
   {
    "lugar": "reserva-nacional-lago-jeinimeni",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 43,
@@ -1819,12 +2332,16 @@
    "registros": 773,
    "meses_con_datos": 10,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 18,
+   "visitas": 145,
+   "observadores": 75
   },
   {
    "lugar": "reserva-nacional-lago-las-torres",
    "mostrar": false,
-   "motivo": "Pocos datos: 0 especies frecuentes (mínimo 20)",
+   "motivo": "Casi nadie ha anotado aves aquí: 2 visitas de 3 personas",
    "destacado": false,
    "subzona": null,
    "puntaje": 0,
@@ -1833,12 +2350,16 @@
    "registros": 10,
    "meses_con_datos": 2,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 0,
+   "visitas": 2,
+   "observadores": 3
   },
   {
    "lugar": "reserva-nacional-lago-palena",
    "mostrar": false,
-   "motivo": "Pocos datos: 1 especies frecuentes (mínimo 20)",
+   "motivo": "Casi nadie ha anotado aves aquí: 2 visitas de 2 personas",
    "destacado": false,
    "subzona": "Patagonia Verde",
    "puntaje": 1,
@@ -1847,12 +2368,16 @@
    "registros": 22,
    "meses_con_datos": 1,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 0,
+   "visitas": 2,
+   "observadores": 2
   },
   {
    "lugar": "reserva-nacional-lago-penuelas",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 98,
@@ -1861,12 +2386,16 @@
    "registros": 5571,
    "meses_con_datos": 12,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 34,
+   "visitas": 521,
+   "observadores": 264
   },
   {
    "lugar": "reserva-nacional-lago-rosselot",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 29,
@@ -1875,12 +2404,16 @@
    "registros": 322,
    "meses_con_datos": 9,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 16,
+   "visitas": 37,
+   "observadores": 34
   },
   {
    "lugar": "reserva-nacional-laguna-de-torca",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 82,
@@ -1889,12 +2422,16 @@
    "registros": 4136,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 34,
+   "visitas": 228,
+   "observadores": 145
   },
   {
    "lugar": "reserva-nacional-laguna-parrillar",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 41,
@@ -1903,12 +2440,16 @@
    "registros": 924,
    "meses_con_datos": 10,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 19,
+   "visitas": 90,
+   "observadores": 77
   },
   {
    "lugar": "reserva-nacional-las-chinchillas",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 54,
@@ -1917,7 +2458,11 @@
    "registros": 2690,
    "meses_con_datos": 12,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 21,
+   "visitas": 307,
+   "observadores": 69
   },
   {
    "lugar": "reserva-nacional-las-guaitecas",
@@ -1925,18 +2470,22 @@
    "motivo": "Pocos datos: 5 especies frecuentes (mínimo 20)",
    "destacado": false,
    "subzona": null,
-   "puntaje": 5,
+   "puntaje": 0,
    "especies": 20,
    "especies_frecuentes": 5,
    "registros": 62,
    "meses_con_datos": 5,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "dudoso",
+   "aves_seguras": 4,
+   "visitas": 22,
+   "observadores": 5
   },
   {
    "lugar": "reserva-nacional-las-vicunas",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 71,
@@ -1945,12 +2494,16 @@
    "registros": 2273,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 19,
+   "visitas": 490,
+   "observadores": 200
   },
   {
    "lugar": "reserva-nacional-llanquihue",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": "Llanquihue y Osorno",
    "puntaje": 37,
@@ -1959,12 +2512,16 @@
    "registros": 937,
    "meses_con_datos": 12,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 17,
+   "visitas": 110,
+   "observadores": 67
   },
   {
    "lugar": "reserva-nacional-los-bellotos",
    "mostrar": false,
-   "motivo": "Pocos datos: 3 especies frecuentes (mínimo 20)",
+   "motivo": "Casi nadie ha anotado aves aquí: 4 visitas de 6 personas",
    "destacado": false,
    "subzona": null,
    "puntaje": 3,
@@ -1973,12 +2530,16 @@
    "registros": 44,
    "meses_con_datos": 3,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 1,
+   "visitas": 4,
+   "observadores": 6
   },
   {
    "lugar": "reserva-nacional-los-flamencos",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 60,
@@ -1987,12 +2548,16 @@
    "registros": 7534,
    "meses_con_datos": 12,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 9,
+   "visitas": 1488,
+   "observadores": 829
   },
   {
    "lugar": "reserva-nacional-los-huemules",
    "mostrar": false,
-   "motivo": "Pocos datos: 0 especies frecuentes (mínimo 20)",
+   "motivo": "Casi nadie ha anotado aves aquí: 1 visitas de 1 personas",
    "destacado": false,
    "subzona": null,
    "puntaje": 0,
@@ -2001,7 +2566,11 @@
    "registros": 11,
    "meses_con_datos": 1,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 0,
+   "visitas": 1,
+   "observadores": 1
   },
   {
    "lugar": "reserva-nacional-los-queules",
@@ -2015,7 +2584,11 @@
    "registros": 0,
    "meses_con_datos": 0,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 0,
+   "visitas": 0,
+   "observadores": 0
   },
   {
    "lugar": "reserva-nacional-los-ruiles",
@@ -2029,12 +2602,16 @@
    "registros": 0,
    "meses_con_datos": 0,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 0,
+   "visitas": 0,
+   "observadores": 0
   },
   {
    "lugar": "reserva-nacional-magallanes",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 51,
@@ -2043,12 +2620,16 @@
    "registros": 2204,
    "meses_con_datos": 12,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 13,
+   "visitas": 362,
+   "observadores": 278
   },
   {
    "lugar": "reserva-nacional-malalcahuello",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": true,
    "subzona": null,
    "puntaje": 38,
@@ -2057,12 +2638,16 @@
    "registros": 588,
    "meses_con_datos": 12,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 19,
+   "visitas": 108,
+   "observadores": 90
   },
   {
    "lugar": "reserva-nacional-malleco",
    "mostrar": false,
-   "motivo": "Pocos datos: 0 especies frecuentes (mínimo 20)",
+   "motivo": "Casi nadie ha anotado aves aquí: 6 visitas de 4 personas",
    "destacado": false,
    "subzona": null,
    "puntaje": 0,
@@ -2071,12 +2656,16 @@
    "registros": 13,
    "meses_con_datos": 4,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 0,
+   "visitas": 6,
+   "observadores": 4
   },
   {
    "lugar": "reserva-nacional-mocho-choshuenco",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 43,
@@ -2085,7 +2674,11 @@
    "registros": 897,
    "meses_con_datos": 11,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 19,
+   "visitas": 112,
+   "observadores": 45
   },
   {
    "lugar": "reserva-nacional-nalcas",
@@ -2093,18 +2686,22 @@
    "motivo": "Pocos datos: 14 especies frecuentes (mínimo 20)",
    "destacado": false,
    "subzona": null,
-   "puntaje": 14,
+   "puntaje": 0,
    "especies": 35,
    "especies_frecuentes": 14,
    "registros": 95,
    "meses_con_datos": 4,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "dudoso",
+   "aves_seguras": 14,
+   "visitas": 22,
+   "observadores": 15
   },
   {
    "lugar": "reserva-nacional-nonguen",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 39,
@@ -2113,12 +2710,16 @@
    "registros": 1396,
    "meses_con_datos": 12,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 21,
+   "visitas": 148,
+   "observadores": 103
   },
   {
    "lugar": "reserva-nacional-nuble",
    "mostrar": false,
-   "motivo": "Pocos datos: 9 especies frecuentes (mínimo 20)",
+   "motivo": "Casi nadie ha anotado aves aquí: 6 visitas de 4 personas",
    "destacado": false,
    "subzona": null,
    "puntaje": 9,
@@ -2127,12 +2728,16 @@
    "registros": 47,
    "meses_con_datos": 4,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 4,
+   "visitas": 6,
+   "observadores": 4
   },
   {
    "lugar": "reserva-nacional-pampa-de-tamarugal",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 26,
@@ -2141,12 +2746,16 @@
    "registros": 561,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 16,
+   "visitas": 176,
+   "observadores": 122
   },
   {
    "lugar": "reserva-nacional-pinguino-de-humboldt",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 52,
@@ -2155,7 +2764,11 @@
    "registros": 5136,
    "meses_con_datos": 12,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 13,
+   "visitas": 615,
+   "observadores": 305
   },
   {
    "lugar": "reserva-nacional-radal-7-tazas",
@@ -2163,13 +2776,17 @@
    "motivo": "Pocos datos: 2 especies frecuentes (mínimo 20)",
    "destacado": false,
    "subzona": null,
-   "puntaje": 2,
+   "puntaje": 0,
    "especies": 22,
    "especies_frecuentes": 2,
    "registros": 44,
    "meses_con_datos": 7,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "dudoso",
+   "aves_seguras": 6,
+   "visitas": 13,
+   "observadores": 10
   },
   {
    "lugar": "reserva-nacional-ralco",
@@ -2177,18 +2794,22 @@
    "motivo": "Pocos datos: 19 especies frecuentes (mínimo 20)",
    "destacado": false,
    "subzona": null,
-   "puntaje": 19,
+   "puntaje": 0,
    "especies": 45,
    "especies_frecuentes": 19,
    "registros": 98,
    "meses_con_datos": 3,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "dudoso",
+   "aves_seguras": 14,
+   "visitas": 8,
+   "observadores": 5
   },
   {
    "lugar": "reserva-nacional-rio-blanco",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 44,
@@ -2197,12 +2818,16 @@
    "registros": 843,
    "meses_con_datos": 11,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 20,
+   "visitas": 121,
+   "observadores": 49
   },
   {
    "lugar": "reserva-nacional-rio-clarillo",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 61,
@@ -2211,12 +2836,16 @@
    "registros": 3792,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 22,
+   "visitas": 328,
+   "observadores": 224
   },
   {
    "lugar": "reserva-nacional-rio-los-cipreses",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 73,
@@ -2225,12 +2854,16 @@
    "registros": 3696,
    "meses_con_datos": 12,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 21,
+   "visitas": 333,
+   "observadores": 198
   },
   {
    "lugar": "reserva-nacional-rio-simpson",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 40,
@@ -2239,12 +2872,16 @@
    "registros": 1072,
    "meses_con_datos": 12,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 16,
+   "visitas": 146,
+   "observadores": 126
   },
   {
    "lugar": "reserva-nacional-robleria-cobre-de-lonch",
    "mostrar": false,
-   "motivo": "Pocos datos: 0 especies frecuentes (mínimo 20)",
+   "motivo": "Casi nadie ha anotado aves aquí: 2 visitas de 2 personas",
    "destacado": false,
    "subzona": null,
    "puntaje": 0,
@@ -2253,12 +2890,16 @@
    "registros": 26,
    "meses_con_datos": 2,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 0,
+   "visitas": 2,
+   "observadores": 2
   },
   {
    "lugar": "reserva-nacional-trapananda",
    "mostrar": false,
-   "motivo": "Pocos datos: 0 especies frecuentes (mínimo 20)",
+   "motivo": "Casi nadie ha anotado aves aquí: 1 visitas de 1 personas",
    "destacado": false,
    "subzona": null,
    "puntaje": 0,
@@ -2267,12 +2908,16 @@
    "registros": 6,
    "meses_con_datos": 1,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 0,
+   "visitas": 1,
+   "observadores": 1
   },
   {
    "lugar": "reserva-nacional-villarrica",
    "mostrar": true,
-   "motivo": "Área protegida del Estado con datos suficientes",
+   "motivo": "Área protegida del Estado con datos comprobados",
    "destacado": false,
    "subzona": null,
    "puntaje": 33,
@@ -2281,21 +2926,29 @@
    "registros": 487,
    "meses_con_datos": 11,
    "con_foto": true,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 17,
+   "visitas": 100,
+   "observadores": 23
   },
   {
    "lugar": "santuario-de-la-naturaleza-humedal-bahia-curaco-de-velez",
    "mostrar": false,
-   "motivo": "Pocos registros: 52 (mínimo 500)",
+   "motivo": "Pocos datos: 13 visitas",
    "destacado": false,
    "subzona": "Chiloé",
-   "puntaje": 6,
+   "puntaje": 0,
    "especies": 22,
    "especies_frecuentes": 6,
    "registros": 52,
    "meses_con_datos": 6,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "dudoso",
+   "aves_seguras": 5,
+   "visitas": 13,
+   "observadores": 11
   },
   {
    "lugar": "santuario-de-la-naturaleza-humedal-bahia-de-quinchao",
@@ -2309,12 +2962,16 @@
    "registros": 848,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 18,
+   "visitas": 60,
+   "observadores": 45
   },
   {
    "lugar": "santuario-de-la-naturaleza-humedal-de-cutipay",
    "mostrar": true,
-   "motivo": "Humedal o zona con muchas aves y visitas todo el año",
+   "motivo": "Humedal o zona comprobada: 159 visitas de 88 personas en 11 años",
    "destacado": false,
    "subzona": null,
    "puntaje": 59,
@@ -2323,12 +2980,16 @@
    "registros": 2328,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 27,
+   "visitas": 159,
+   "observadores": 88
   },
   {
    "lugar": "santuario-de-la-naturaleza-humedales-de-angachilla",
    "mostrar": true,
-   "motivo": "Humedal o zona con muchas aves y visitas todo el año",
+   "motivo": "Humedal o zona comprobada: 1645 visitas de 393 personas en 20 años",
    "destacado": false,
    "subzona": null,
    "puntaje": 82,
@@ -2337,21 +2998,29 @@
    "registros": 17593,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 20,
+   "visitas": 1645,
+   "observadores": 393
   },
   {
    "lugar": "santuario-de-la-naturaleza-humedales-de-la-cuenca-de-chepu",
    "mostrar": false,
-   "motivo": "Pocos registros: 95 (mínimo 500)",
+   "motivo": "Pocos datos: 11 visitas",
    "destacado": false,
    "subzona": "Chiloé",
-   "puntaje": 8,
+   "puntaje": 0,
    "especies": 41,
    "especies_frecuentes": 8,
    "registros": 95,
    "meses_con_datos": 7,
    "con_foto": false,
-   "conteo_aproximado": true
+   "conteo_aproximado": true,
+   "evidencia": "dudoso",
+   "aves_seguras": 11,
+   "visitas": 11,
+   "observadores": 13
   },
   {
    "lugar": "santuario-de-la-naturaleza-humedales-del-rio-maullin",
@@ -2365,12 +3034,16 @@
    "registros": 21440,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 14,
+   "visitas": 2153,
+   "observadores": 387
   },
   {
    "lugar": "santuario-de-la-naturaleza-lagos-huillinco-y-cucao",
    "mostrar": true,
-   "motivo": "Humedal o zona con muchas aves y visitas todo el año",
+   "motivo": "Humedal o zona comprobada: 657 visitas de 382 personas en 26 años",
    "destacado": true,
    "subzona": "Chiloé",
    "puntaje": 84,
@@ -2379,26 +3052,34 @@
    "registros": 4955,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 17,
+   "visitas": 657,
+   "observadores": 382
   },
   {
    "lugar": "santuario-de-la-naturaleza-llancahue",
    "mostrar": false,
-   "motivo": "Pocos registros: 330 (mínimo 500)",
+   "motivo": "Pocos datos: 29 visitas",
    "destacado": false,
    "subzona": null,
-   "puntaje": 30,
+   "puntaje": 0,
    "especies": 36,
    "especies_frecuentes": 30,
    "registros": 330,
    "meses_con_datos": 11,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "dudoso",
+   "aves_seguras": 20,
+   "visitas": 29,
+   "observadores": 28
   },
   {
    "lugar": "santuario-de-la-naturaleza-parque-katalapi",
-   "mostrar": false,
-   "motivo": "Pocas especies frecuentes: 37 (mínimo 50)",
+   "mostrar": true,
+   "motivo": "Humedal o zona comprobada: 96 visitas de 59 personas en 12 años",
    "destacado": false,
    "subzona": "Llanquihue y Osorno",
    "puntaje": 37,
@@ -2407,12 +3088,16 @@
    "registros": 1135,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 22,
+   "visitas": 96,
+   "observadores": 59
   },
   {
    "lugar": "santuario-de-la-naturaleza-rio-cruces-y-chorocamayo",
    "mostrar": true,
-   "motivo": "Humedal o zona con muchas aves y visitas todo el año",
+   "motivo": "Humedal o zona comprobada: 1441 visitas de 318 personas en 21 años",
    "destacado": true,
    "subzona": null,
    "puntaje": 76,
@@ -2421,12 +3106,16 @@
    "registros": 28037,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 39,
+   "visitas": 1441,
+   "observadores": 318
   },
   {
    "lugar": "santuario-de-la-naturaleza-turberas-de-aucar",
    "mostrar": false,
-   "motivo": "Pocos registros: 44 (mínimo 500)",
+   "motivo": "Casi nadie ha anotado aves aquí: 3 visitas de 3 personas",
    "destacado": false,
    "subzona": "Chiloé",
    "puntaje": 0,
@@ -2435,7 +3124,11 @@
    "registros": 44,
    "meses_con_datos": 3,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 4,
+   "visitas": 3,
+   "observadores": 3
   },
   {
    "lugar": "santuario-de-la-naturaleza-turberas-de-pulpito",
@@ -2449,7 +3142,11 @@
    "registros": 0,
    "meses_con_datos": 0,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 0,
+   "visitas": 0,
+   "observadores": 0
   },
   {
    "lugar": "santuario-de-la-naturaleza-turberas-de-punta-lapa",
@@ -2463,12 +3160,16 @@
    "registros": 0,
    "meses_con_datos": 0,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 0,
+   "visitas": 0,
+   "observadores": 0
   },
   {
    "lugar": "santuario-de-la-naturaleza-valle-de-cochamo",
-   "mostrar": false,
-   "motivo": "Pocas especies frecuentes: 46 (mínimo 50)",
+   "mostrar": true,
+   "motivo": "Humedal o zona comprobada: 156 visitas de 77 personas en 17 años",
    "destacado": false,
    "subzona": "Llanquihue y Osorno",
    "puntaje": 46,
@@ -2477,12 +3178,16 @@
    "registros": 1168,
    "meses_con_datos": 8,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 15,
+   "visitas": 156,
+   "observadores": 77
   },
   {
    "lugar": "santuario-el-cani",
-   "mostrar": false,
-   "motivo": "Pocas especies frecuentes: 36 (mínimo 50)",
+   "mostrar": true,
+   "motivo": "Humedal o zona comprobada: 108 visitas de 81 personas en 11 años",
    "destacado": false,
    "subzona": null,
    "puntaje": 36,
@@ -2491,12 +3196,16 @@
    "registros": 1099,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 18,
+   "visitas": 108,
+   "observadores": 81
   },
   {
    "lugar": "sistema-de-humedales-hornopiren",
    "mostrar": true,
-   "motivo": "Humedal o zona con muchas aves y visitas todo el año",
+   "motivo": "Humedal o zona comprobada: 659 visitas de 258 personas en 17 años",
    "destacado": false,
    "subzona": "Patagonia Verde",
    "puntaje": 90,
@@ -2505,7 +3214,11 @@
    "registros": 6703,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 20,
+   "visitas": 659,
+   "observadores": 258
   },
   {
    "lugar": "sistema-de-humedales-urbanos-sector-isla-teja",
@@ -2519,12 +3232,16 @@
    "registros": 18062,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 13,
+   "visitas": 2405,
+   "observadores": 245
   },
   {
    "lugar": "sitio-ramsar-humedales-de-monkul",
    "mostrar": true,
-   "motivo": "Humedal o zona con muchas aves y visitas todo el año",
+   "motivo": "Humedal o zona comprobada: 57 visitas de 39 personas en 6 años",
    "destacado": false,
    "subzona": null,
    "puntaje": 69,
@@ -2533,12 +3250,16 @@
    "registros": 849,
    "meses_con_datos": 10,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 28,
+   "visitas": 57,
+   "observadores": 39
   },
   {
    "lugar": "sitio-rhrap-humedal-de-chullec",
    "mostrar": true,
-   "motivo": "Humedal o zona con muchas aves y visitas todo el año",
+   "motivo": "Humedal o zona comprobada: 126 visitas de 73 personas en 16 años",
    "destacado": false,
    "subzona": "Chiloé",
    "puntaje": 53,
@@ -2547,12 +3268,16 @@
    "registros": 2011,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 21,
+   "visitas": 126,
+   "observadores": 73
   },
   {
    "lugar": "sitio-rhrap-humedal-de-pullao",
    "mostrar": true,
-   "motivo": "Humedal o zona con muchas aves y visitas todo el año",
+   "motivo": "Humedal o zona comprobada: 222 visitas de 102 personas en 17 años",
    "destacado": false,
    "subzona": "Chiloé",
    "puntaje": 82,
@@ -2561,12 +3286,16 @@
    "registros": 4770,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 37,
+   "visitas": 222,
+   "observadores": 102
   },
   {
    "lugar": "sitio-rhrap-humedal-de-quinchao",
    "mostrar": false,
-   "motivo": "Pocos registros: 18 (mínimo 500)",
+   "motivo": "Casi nadie ha anotado aves aquí: 5 visitas de 4 personas",
    "destacado": false,
    "subzona": "Chiloé",
    "puntaje": 0,
@@ -2575,12 +3304,16 @@
    "registros": 18,
    "meses_con_datos": 3,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 0,
+   "visitas": 5,
+   "observadores": 4
   },
   {
    "lugar": "sitio-rhrap-humedal-de-rilan",
    "mostrar": true,
-   "motivo": "Humedal o zona con muchas aves y visitas todo el año",
+   "motivo": "Humedal o zona comprobada: 55 visitas de 37 personas en 14 años",
    "destacado": false,
    "subzona": "Chiloé",
    "puntaje": 59,
@@ -2589,26 +3322,34 @@
    "registros": 932,
    "meses_con_datos": 11,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 26,
+   "visitas": 55,
+   "observadores": 37
   },
   {
    "lugar": "sitio-rhrap-humedal-de-teguel",
    "mostrar": false,
-   "motivo": "Pocos registros: 475 (mínimo 500)",
+   "motivo": "Pocos datos: 24 visitas",
    "destacado": false,
    "subzona": "Chiloé",
-   "puntaje": 43,
+   "puntaje": 0,
    "especies": 61,
    "especies_frecuentes": 43,
    "registros": 475,
    "meses_con_datos": 9,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "dudoso",
+   "aves_seguras": 29,
+   "visitas": 24,
+   "observadores": 30
   },
   {
    "lugar": "sitio-rhrap-humedal-marino-de-coihuin",
    "mostrar": true,
-   "motivo": "Humedal o zona con muchas aves y visitas todo el año",
+   "motivo": "Humedal o zona comprobada: 1912 visitas de 456 personas en 21 años",
    "destacado": false,
    "subzona": "Llanquihue y Osorno",
    "puntaje": 78,
@@ -2617,12 +3358,16 @@
    "registros": 21637,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 16,
+   "visitas": 1912,
+   "observadores": 456
   },
   {
    "lugar": "sitio-rhrap-humedal-san-juan",
-   "mostrar": false,
-   "motivo": "Pocas especies frecuentes: 42 (mínimo 50)",
+   "mostrar": true,
+   "motivo": "Humedal o zona comprobada: 64 visitas de 42 personas en 12 años",
    "destacado": false,
    "subzona": "Chiloé",
    "puntaje": 42,
@@ -2631,12 +3376,16 @@
    "registros": 594,
    "meses_con_datos": 11,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 18,
+   "visitas": 64,
+   "observadores": 42
   },
   {
    "lugar": "sitio-rhrap-humedales-de-maullin",
    "mostrar": true,
-   "motivo": "Humedal o zona con muchas aves y visitas todo el año",
+   "motivo": "Humedal o zona comprobada: 701 visitas de 247 personas en 18 años",
    "destacado": true,
    "subzona": "Llanquihue y Osorno",
    "puntaje": 118,
@@ -2645,12 +3394,16 @@
    "registros": 16395,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 38,
+   "visitas": 701,
+   "observadores": 247
   },
   {
    "lugar": "sitio-rhrap-humedales-orientales-de-chiloe",
    "mostrar": true,
-   "motivo": "Humedal o zona con muchas aves y visitas todo el año",
+   "motivo": "Humedal o zona comprobada: 1199 visitas de 439 personas en 23 años",
    "destacado": false,
    "subzona": "Chiloé",
    "puntaje": 79,
@@ -2659,7 +3412,11 @@
    "registros": 11287,
    "meses_con_datos": 12,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "comprobado",
+   "aves_seguras": 14,
+   "visitas": 1199,
+   "observadores": 439
   },
   {
    "lugar": "vegas-de-mahuidanche",
@@ -2673,7 +3430,11 @@
    "registros": 0,
    "meses_con_datos": 0,
    "con_foto": false,
-   "conteo_aproximado": false
+   "conteo_aproximado": false,
+   "evidencia": "sin_evidencia",
+   "aves_seguras": 0,
+   "visitas": 0,
+   "observadores": 0
   }
  ]
 }
