@@ -132,6 +132,17 @@ export default function Parque() {
           </Pressable>
         )}
       </View>
+      <Pressable onPress={() => router.push(`/identificar?lugar=${p.id}`)} accessibilityRole="button" accessibilityLabel="¿Qué ave es? La escuché, la vi o sé su nombre"
+        style={{ flexDirection: 'row', gap: 10, alignItems: 'center', minHeight: 64, borderRadius: 20, backgroundColor: color.osc, paddingHorizontal: 14 }}>
+        <View style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: color.acento, alignItems: 'center', justifyContent: 'center' }}>
+          <Text style={{ fontSize: 22, fontWeight: '800', color: color.acentoTexto }}>?</Text>
+        </View>
+        <View style={{ flex: 1 }}>
+          <Text style={{ color: '#FFFFFF', fontWeight: '800', fontSize: 17 }}>¿Qué ave es?</Text>
+          <Text style={{ color: 'rgba(255,255,255,0.85)', fontSize: 13 }}>La escuché · La vi · Sé su nombre</Text>
+        </View>
+        <Ionicons name="chevron-forward" size={20} color="#FFFFFF" />
+      </Pressable>
       <Pressable onPress={() => router.push(`/terreno/${p.id}`)} accessibilityRole="button" accessibilityLabel="Modo terreno: las 10 aves más probables, marcar con un toque"
         style={{ flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center', minHeight: 52, borderRadius: 999, backgroundColor: color.osc }}>
         <Ionicons name="binoculars-outline" size={20} color="#FFFFFF" />

@@ -59,7 +59,9 @@ function Navegacion({ clave }: { clave: string }) {
         <Stack.Screen name="logros" options={{ title: 'Tu plumaje' }} />
         <Stack.Screen name="logro/[id]" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'fade' }} />
         <Stack.Screen name="aves/[id]" options={{ headerShown: false }} />
-        <Stack.Screen name="oido" options={{ title: 'Entrena el oído' }} />
+        <Stack.Screen name="oido" options={{ title: 'Minijuego del día' }} />
+        <Stack.Screen name="identificar" options={{ title: '' }} />
+        <Stack.Screen name="duda-guardada" options={{ title: '' }} />
         <Stack.Screen name="terreno/[id]" options={{ title: 'Modo terreno' }} />
         <Stack.Screen name="bienvenida" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'fade' }} />
         <Stack.Screen name="historia/[id]" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'fade' }} />

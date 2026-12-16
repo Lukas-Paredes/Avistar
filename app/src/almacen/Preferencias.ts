@@ -4,7 +4,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSyncExternalStore } from 'react';
 
 export type Paso = 'canto' | 'guardar' | 'parque' | 'marcar' | 'postal' | 'minijuego' | 'oido';
-export type Prefs = { region: string | null; avisos: boolean; inicio: string | null; pasos: Paso[]; bienvenida: boolean; cercano?: { id: string; km: number } | null };
+export type Prefs = { region: string | null; avisos: boolean; planFinde?: boolean; inicio: string | null; pasos: Paso[]; bienvenida: boolean; cercano?: { id: string; km: number } | null };
 
 const CLAVE = 'avistar.prefs.v1';
 let prefs: Prefs = { region: null, avisos: false, inicio: null, pasos: [], bienvenida: false };

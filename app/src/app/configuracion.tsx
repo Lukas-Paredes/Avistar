@@ -7,7 +7,7 @@ import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { Platform, Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
 import { useAjustes, type TamanoLetra } from '../almacen/Ajustes';
-import { activarAvisos, desactivarAvisos } from '../almacen/Avisos';
+import { activarAvisos, desactivarAvisos, programarAvisos } from '../almacen/Avisos';
 import { useEstado } from '../almacen/Estado';
 import { cambiarPrefs, usePrefs } from '../almacen/Preferencias';
 import { Text } from '../componentes/Texto';
@@ -97,8 +97,11 @@ export default function Configuracion() {
             estado={`${LETRAS.indexOf(letra) + 1}/3`} onPress={() => cambiar({ letra: siguienteLetra.v })} />
           <Baldosa lado={lado} icono="glasses" titulo="Letra fácil de leer" estado={ajustes.legible ? 'Sí' : 'No'} encendida={ajustes.legible}
             etiqueta="Letra fácil de leer (Atkinson Hyperlegible)" onPress={() => cambiar({ legible: !ajustes.legible })} />
-          <Baldosa lado={lado} icono="notifications" titulo="Avisos de aves" estado={prefs.avisos ? 'Sí' : 'No'} encendida={prefs.avisos}
-            etiqueta="Avisos de aves, máximo 2 por semana" onPress={() => { if (prefs.avisos) desactivarAvisos(); else activarAvisos(vistas); }} />
+          <Baldosa lado={lado} icono="notifications" titulo="Aves de temporada" estado={prefs.avisos ? 'Sí' : 'No'} encendida={prefs.avisos}
+            etiqueta="Aviso de aves de temporada: solo cuando llega o se va un ave que te falta, unas pocas veces al año" onPress={() => { if (prefs.avisos) desactivarAvisos(); else activarAvisos(vistas); }} />
+          <Baldosa lado={lado} icono="calendar" titulo="Plan de fin de semana" estado={prefs.avisos && prefs.planFinde ? 'Sí' : 'No'} encendida={!!(prefs.avisos && prefs.planFinde)}
+            etiqueta="Aviso del jueves con un lugar cercano y cuántas aves te faltan ahí; necesita avisos encendidos"
+            onPress={() => { if (!prefs.avisos) { activarAvisos(vistas).then(() => { cambiarPrefs({ planFinde: true }); programarAvisos(vistas); }); } else { cambiarPrefs({ planFinde: !prefs.planFinde }); programarAvisos(vistas); } }} />
           <Baldosa lado={lado} icono="play-circle" titulo="Ver la bienvenida" etiqueta="Ver la bienvenida otra vez"
             onPress={() => { cambiarPrefs({ bienvenida: false }); router.replace('/'); }} />
           <Baldosa lado={lado} icono="ribbon" titulo="Créditos y licencias" etiqueta="Créditos y licencias" onPress={() => router.push('/creditos')} />
@@ -106,7 +109,7 @@ export default function Configuracion() {
 
         <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center', marginTop: 4 }}>
           <Ionicons name="lock-closed" size={14} color={color.textoSuave} />
-          <Text style={{ flex: 1, fontSize: 13, color: color.textoSuave }}>Todo queda solo en tu teléfono. Avisos: máximo 2 por semana.</Text>
+          <Text style={{ flex: 1, fontSize: 13, color: color.textoSuave }}>Todo queda solo en tu teléfono. Avisos solo por temporada, sin rachas.</Text>
         </View>
       </View>
     </ScrollView>
