@@ -1,5 +1,11 @@
 [
  {
+  "lugar": "estero-quitralco",
+  "wikidata": null,
+  "foto": null,
+  "descripcion": null
+ },
+ {
   "lugar": "monumento-natural-cerro-nielol",
   "wikidata": "http://www.wikidata.org/entity/Q5065022",
   "foto": {
@@ -26,6 +32,12 @@
   }
  },
  {
+  "lugar": "monumento-natural-cinco-hermanos",
+  "wikidata": null,
+  "foto": null,
+  "descripcion": null
+ },
+ {
   "lugar": "monumento-natural-contulmo",
   "wikidata": "http://www.wikidata.org/entity/Q9035024",
   "foto": null,
@@ -41,6 +53,70 @@
    "modificado": "solo las primeras oraciones del artículo, sin notas",
    "fecha": "2026-12-16"
   }
+ },
+ {
+  "lugar": "monumento-natural-cueva-del-milodon",
+  "wikidata": "http://www.wikidata.org/entity/Q1483271",
+  "foto": {
+   "archivo": "lugares_fotos/monumento-natural-cueva-del-milodon.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Milodon_cave.JPG",
+   "autor": "Remi Jouan",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "El monumento natural Cueva del Milodón es un monumento natural conformado por tres cuevas en la Zona Austral de Chile, donde fueron hallados restos de milodones, mamíferos herbívoros de grandes dimensiones que se extinguieron, probablemente, a fines del Pleistoceno. El monumento se encuentra a 24 kilómetros al norte de Puerto Natales, en la Provincia de Última Esperanza (Región de Magallanes y de la Antártica Chilena), y a 3 kilómetros de las aguas del fiordo Eberhard.",
+   "titulo": "Monumento natural Cueva del Milodón",
+   "url": "https://es.wikipedia.org/wiki/Monumento_natural_Cueva_del_Milod%C3%B3n",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Monumento_natural_Cueva_del_Milod%C3%B3n&action=history",
+   "revision": 172133955,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "monumento-natural-dos-lagunas",
+  "wikidata": "http://www.wikidata.org/entity/Q6023314",
+  "foto": {
+   "archivo": "lugares_fotos/monumento-natural-dos-lagunas.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Lago_El_Toro_Monumento_Nacional_Dos_Lagunas.jpg",
+   "autor": "Chile28882",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "El Monumento Natural Dos Lagunas es una área silvestre protegida del sur de Chile, ubicada en la Región de Aysén. Fue creado por el Decreto Supremo N° 160 del 13 de octubre de 1982, y tiene una superficie de 180.07 há. Se encuentra a 20 km al oriente de la ciudad de Coyhaique, en la comuna del mismo nombre. El acceso terrestre es desde Coyhaique a través del camino internacional a Cochiquera Alto. La zona es relativamente ventosa, con vientos predominantes del oeste, y precipitaciones que fluctúan entre los 500 y 700 mm al año, con nieve en invierno.",
+   "titulo": "Monumento natural Dos Lagunas",
+   "url": "https://es.wikipedia.org/wiki/Monumento_natural_Dos_Lagunas",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Monumento_natural_Dos_Lagunas&action=history",
+   "revision": 167358070,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "monumento-natural-el-morado",
+  "wikidata": null,
+  "foto": null,
+  "descripcion": null
+ },
+ {
+  "lugar": "monumento-natural-isla-cachagua",
+  "wikidata": null,
+  "foto": null,
+  "descripcion": null
  },
  {
   "lugar": "monumento-natural-islotes-de-punihuil",
@@ -61,6 +137,58 @@
    "url": "https://es.wikipedia.org/wiki/Monumento_natural_Islotes_de_Pu%C3%B1ihuil",
    "historial": "https://es.wikipedia.org/w/index.php?title=Monumento_natural_Islotes_de_Pu%C3%B1ihuil&action=history",
    "revision": 167357765,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "monumento-natural-la-portada",
+  "wikidata": "http://www.wikidata.org/entity/Q2478790",
+  "foto": {
+   "archivo": "lugares_fotos/monumento-natural-la-portada.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:MonumentoNaturalLaPortada%284%29.jpg",
+   "autor": "Marcos Escalier from Antofagasta, Chile.",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "El monumento natural La Portada es uno de los 15 monumentos naturales comprendidos dentro de las áreas silvestres protegidas de Chile, que se ubica a 18 km al norte de la ciudad de Antofagasta. En el área destaca la presencia de un farellón y arco natural denominado La Portada, una secuencia de rocas sedimentarias marinas fosilíferas ubicada en el litoral sobre la formación geológica La Negra. Además, la unidad cuenta con senderos para excursionismo, un museo y un restaurante. En Chile existe otra estructura similar pero más pequeña, en el balneario de Pucatrihue (provincia de Osorno).",
+   "titulo": "Monumento natural La Portada",
+   "url": "https://es.wikipedia.org/wiki/Monumento_natural_La_Portada",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Monumento_natural_La_Portada&action=history",
+   "revision": 175633501,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "monumento-natural-laguna-de-los-cisnes",
+  "wikidata": "http://www.wikidata.org/entity/Q6023322",
+  "foto": {
+   "archivo": "lugares_fotos/monumento-natural-laguna-de-los-cisnes.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Estromatolitos_Monumento_Natural_Laguna_de_Los_Cisnes_04.jpg",
+   "autor": "Natalia Reyes Escobar",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "El Monumento natural Laguna de los Cisnes es un monumento natural ubicado en el lago de Los Cisnes perteneciente a la provincia de Tierra del Fuego, que posee una superficie protegida de 25,3 hectáreas. Fue creado como parque nacional de Turismo, por el Decreto n.º 207 del 22 de abril de 1982 del Ministerio de Agricultura. El 13 de octubre de 1982, a través del Decreto n.º 160 del Ministerio de Agricultura, fue desafectado de la calidad de parque nacional y declarado Monumento Natural. Tiene una superficie de 25,3 hectáreas, que corresponden a los 7 islotes interiores del lago de Los Cisnes.",
+   "titulo": "Monumento natural Laguna de los Cisnes",
+   "url": "https://es.wikipedia.org/wiki/Monumento_natural_Laguna_de_los_Cisnes",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Monumento_natural_Laguna_de_los_Cisnes&action=history",
+   "revision": 170647856,
    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
    "licencia": "CC BY-SA 4.0",
    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
@@ -93,6 +221,113 @@
    "modificado": "solo las primeras oraciones del artículo, sin notas",
    "fecha": "2026-12-16"
   }
+ },
+ {
+  "lugar": "monumento-natural-los-pinguinos",
+  "wikidata": "http://www.wikidata.org/entity/Q6683083",
+  "foto": {
+   "archivo": "lugares_fotos/monumento-natural-los-pinguinos.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Islamagdalena.jpg",
+   "autor": "Kfbs06",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "Monumento Natural Los Pingüinos es una área silvestre protegida de Chile. Abarca 97 hectáreas, de las cuales 85 corresponden a la Isla Magdalena y 12 a la Isla Marta. Es administrada por la CONAF. Fue creado en 1966 como un parque nacional, pero en 1982 se reclasifico en monumento natural. Es una de las pingüineras más importantes del sur de Chile. Entre los años 2001 y 2002 se realizó un censo que registró una población de pingüinos de magallanes sobre los 60 000 ejemplares. Además alberga otras especies como el cormorán, gaviotas y lobos marinos.",
+   "titulo": "Monumento natural Los Pingüinos",
+   "url": "https://es.wikipedia.org/wiki/Monumento_natural_Los_Ping%C3%BCinos",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Monumento_natural_Los_Ping%C3%BCinos&action=history",
+   "revision": 170579388,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "monumento-natural-paposo-norte",
+  "wikidata": "http://www.wikidata.org/entity/Q51840337",
+  "foto": null,
+  "descripcion": {
+   "texto": "La Reserva nacional de Paposo es un área protegida por el estado de Chile que se encuentra ubicada en la región de Antofagasta, se ubica a 65 km al norte del pueblo de Paposo. Esta reserva se caracteriza por ser fitogeográficamente rodeada por un ambiente árido representativo de esta zona norte del país. Contiene alrededor de 115 especies de flora diferente y el 32% corresponde a flora con algún grado de problema en su conservación.",
+   "titulo": "Reserva Natural de Paposo",
+   "url": "https://es.wikipedia.org/wiki/Reserva_Natural_de_Paposo",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Reserva_Natural_de_Paposo&action=history",
+   "revision": 174219301,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "monumento-natural-pichasca",
+  "wikidata": null,
+  "foto": null,
+  "descripcion": null
+ },
+ {
+  "lugar": "monumento-natural-quebrada-de-cardones",
+  "wikidata": "http://www.wikidata.org/entity/Q7269883",
+  "foto": {
+   "archivo": "lugares_fotos/monumento-natural-quebrada-de-cardones.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Browningia_candelaris.jpg",
+   "autor": "Michael Lejeune",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "El monumento natural Quebrada de Cardones es un espacio natural protegido por el decreto 64 promulgado el 1 de julio de 2009 como monumento natural de Chile.",
+   "titulo": "Monumento natural Quebrada de Cardones",
+   "url": "https://es.wikipedia.org/wiki/Monumento_natural_Quebrada_de_Cardones",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Monumento_natural_Quebrada_de_Cardones&action=history",
+   "revision": 156127776,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "monumento-natural-salar-de-surire",
+  "wikidata": "http://www.wikidata.org/entity/Q2944468",
+  "foto": {
+   "archivo": "lugares_fotos/monumento-natural-salar-de-surire.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Salar_de_Surire_banner.jpg",
+   "autor": "Vicunhas_in_Chile.jpg : M M derivative work: Inkey",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "El Monumento Natural Salar de Surire es una área silvestre protegida de Chile, creada en 1983. Se ubica en la comuna de Putre, en la región de Arica y Parinacota, y abarca 11 298 hectáreas en los Andes, a 4200 m s. n. m. Su paisaje está dominado por el Salar de Surire, lagunas salinas y el cerro Oquecollo.",
+   "titulo": "Monumento natural Salar de Surire",
+   "url": "https://es.wikipedia.org/wiki/Monumento_natural_Salar_de_Surire",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Monumento_natural_Salar_de_Surire&action=history",
+   "revision": 167773474,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "parque-nacional-alberto-agostini",
+  "wikidata": null,
+  "foto": null,
+  "descripcion": null
  },
  {
   "lugar": "parque-nacional-alerce-andino",
@@ -139,6 +374,64 @@
    "url": "https://es.wikipedia.org/wiki/Parque_nacional_Alerce_Costero",
    "historial": "https://es.wikipedia.org/w/index.php?title=Parque_nacional_Alerce_Costero&action=history",
    "revision": 176765735,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "parque-nacional-bernardo-ohiggins",
+  "wikidata": null,
+  "foto": null,
+  "descripcion": null
+ },
+ {
+  "lugar": "parque-nacional-bosque-fray-jorge",
+  "wikidata": "http://www.wikidata.org/entity/Q1702870",
+  "foto": {
+   "archivo": "lugares_fotos/parque-nacional-bosque-fray-jorge.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Aguilucho.jpg",
+   "autor": "Germano1982",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "Parque Nacional Fray Jorge es un parque nacional chileno, ubicado en la comuna de Ovalle, Región de Coquimbo, cerca de la ciudad de Ovalle. Fue creado en 1941, durante el gobierno de Juan Antonio Ríos con el fin de preservar uno de los ecosistemas relicto más exclusivos de Chile. El Parque se ubica en el sector costero, frente al océano Pacífico, sobre la Cordillera de Talinay; su principal atractivo es ser un lugar con características de bosque frondoso junto al desierto de Atacama, el más árido del planeta.",
+   "titulo": "Parque nacional Bosque Fray Jorge",
+   "url": "https://es.wikipedia.org/wiki/Parque_nacional_Bosque_Fray_Jorge",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Parque_nacional_Bosque_Fray_Jorge&action=history",
+   "revision": 175550475,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "parque-nacional-cabo-de-hornos",
+  "wikidata": "http://www.wikidata.org/entity/Q338542",
+  "foto": {
+   "archivo": "lugares_fotos/parque-nacional-cabo-de-hornos.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Hermite.Islands.JPG",
+   "autor": "Butterfly voyages",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "El Parque Nacional Cabo de Hornos es un parque nacional de Chile establecido el 26 de abril de 1945 por Decreto Supremo N.º 995. Abarca 63 093 ha en los archipiélagos Hermite y Wollaston, en el extremo meridional de Chile, entre las latitudes 55°28' y 55°59' S, y forma parte del núcleo de la Reserva de la Biósfera Cabo de Hornos. Administrativamente se sitúa en la provincia Antártica Chilena, en la Región de Magallanes y de la Antártica Chilena. La superficie del parque es de 63 093 ha. En la mayor parte del parque crecen bosques con las hayas del sur.",
+   "titulo": "Parque nacional Cabo de Hornos",
+   "url": "https://es.wikipedia.org/wiki/Parque_nacional_Cabo_de_Hornos",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Parque_nacional_Cabo_de_Hornos&action=history",
+   "revision": 175550340,
    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
    "licencia": "CC BY-SA 4.0",
    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
@@ -277,14 +570,260 @@
   }
  },
  {
+  "lugar": "parque-nacional-isla-guamblin",
+  "wikidata": "http://www.wikidata.org/entity/Q1702897",
+  "foto": {
+   "archivo": "lugares_fotos/parque-nacional-isla-guamblin.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:ISS006-E-5658_-_View_of_Chile.jpg",
+   "autor": "Earth Science and Remote Sensing Unit , Lyndon B. Johnson Space Center",
+   "licencia": "Dominio público",
+   "licencia_url": null,
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "El Parque Nacional Isla Guamblín ocupa la totalidad de la isla homónima, ubicada en la Región de Aysén. Su declaración de área silvestre protegida se llevó a cabo con el fin de proteger la biodiversidad de su flora y fauna y la pureza de sus paisajes. La mayoría de quienes la visitan lo hacen en forma aérea, principalmente, porque atracar en ella es casi imposible, debido a la bravura de su mar y lo irregular de su geografía.",
+   "titulo": "Parque nacional Isla Guamblin",
+   "url": "https://es.wikipedia.org/wiki/Parque_nacional_Isla_Guamblin",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Parque_nacional_Isla_Guamblin&action=history",
+   "revision": 175550272,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "parque-nacional-isla-magdalena",
+  "wikidata": "http://www.wikidata.org/entity/Q1651325",
+  "foto": {
+   "archivo": "lugares_fotos/parque-nacional-isla-magdalena.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Puerto_Gaviota_en_contexto.jpg",
+   "autor": "Lin linao",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "El Parque Nacional Isla Magdalena es un área natural protegida en Chile situada en la comuna de Cisnes, provincia de Aysén, que protege casi íntegramente la homónima isla Magdalena y algunas pequeñas islas situadas al norte. El parque no cuenta con infraestructura o personal del Conaf. La única instalación humana es una caleta de pescadores conocida como Puerto Gaviota ubicada en el sur de la isla. Creado originalmente como una Reserva Forestal la década de 1960 y declarado parque nacional el 11 de julio de 1983, por el Ministerio de Agricultura mediante el Decreto Nº 301.",
+   "titulo": "Parque nacional Isla Magdalena",
+   "url": "https://es.wikipedia.org/wiki/Parque_nacional_Isla_Magdalena",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Parque_nacional_Isla_Magdalena&action=history",
+   "revision": 175550275,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "parque-nacional-juan-fernandez",
+  "wikidata": null,
+  "foto": null,
+  "descripcion": null
+ },
+ {
+  "lugar": "parque-nacional-la-campana",
+  "wikidata": "http://www.wikidata.org/entity/Q1306110",
+  "foto": {
+   "archivo": "lugares_fotos/parque-nacional-la-campana.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Jubaea_chilensis_%28scott.zona%29_001.jpg",
+   "autor": "Scott Zona from Miami, Florida, USA",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "El parque nacional La Campana es un área silvestre protegida por el Estado de Chile en la Región de Valparaíso. Constituye una de las áreas naturales más representativas de la flora y fauna de la zona central del país. Además, la Unesco ha declarado este parque, en conjunto con el área del lago Peñuelas, reserva de la biosfera. Se trata de un área con una notable biodiversidad florística, puesto que cerca del 20 % de las especies vegetales presentes en todo Chile están representadas de manera natural en este parque.",
+   "titulo": "Parque nacional La Campana",
+   "url": "https://es.wikipedia.org/wiki/Parque_nacional_La_Campana",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Parque_nacional_La_Campana&action=history",
+   "revision": 175550418,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "parque-nacional-lago-carlota",
+  "wikidata": null,
+  "foto": null,
+  "descripcion": null
+ },
+ {
+  "lugar": "parque-nacional-laguna-del-laja",
+  "wikidata": "http://www.wikidata.org/entity/Q16911654",
+  "foto": {
+   "archivo": "lugares_fotos/parque-nacional-laguna-del-laja.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Laguna_Laja.jpg",
+   "autor": "Diego Alarcón",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "El Parque Nacional Laguna del Laja se encuentra en la precordillera andina de la región del Bio Bio, dentro de la comuna de Antuco ubicada en la provincia homónima. Dentro de él se reúnen tres atractivos naturales: el Río Laja, el Volcán Antuco y la Laguna del Laja. Una de las cosas que más llama la atención de quienes visitan el parque son los vestigios que a simple vista se pueden apreciar de las violentas erupciones volcánicas ocurridas hace siglos. Antiguamente los pehuenches que habitaban la zona usaban el paso Antuco para traficar productos desde y hacia la pampa argentina.",
+   "titulo": "Parque nacional Laguna del Laja",
+   "url": "https://es.wikipedia.org/wiki/Parque_nacional_Laguna_del_Laja",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Parque_nacional_Laguna_del_Laja&action=history",
+   "revision": 175550485,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "parque-nacional-laguna-san-rafael",
+  "wikidata": "http://www.wikidata.org/entity/Q1703052",
+  "foto": {
+   "archivo": "lugares_fotos/parque-nacional-laguna-san-rafael.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Lago_Gral._Carrera_01.JPG",
+   "autor": "Jorge Morales Piderit",
+   "licencia": "Dominio público",
+   "licencia_url": null,
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "El Parque Nacional Laguna San Rafael es un parque nacional chileno, ubicado en la región de Aysén. Este parque nacional, se caracteriza por ser el más grande de la región de Aysén, con 1 742 000 ha de extensión, de las cuales cerca de 400 000 ha corresponden a los hielos milenarios de los Campos de Hielo Norte. También dentro del parque se encuentra el monte San Valentín, con una altura aprox. de 4058 m s. n. m. El gran atractivo del parque es la laguna San Rafael y el ventisquero del mismo nombre que desagua en dicha laguna.",
+   "titulo": "Parque nacional Laguna San Rafael",
+   "url": "https://es.wikipedia.org/wiki/Parque_nacional_Laguna_San_Rafael",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Parque_nacional_Laguna_San_Rafael&action=history",
+   "revision": 175550278,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "parque-nacional-lauca",
+  "wikidata": "http://www.wikidata.org/entity/Q935435",
+  "foto": {
+   "archivo": "lugares_fotos/parque-nacional-lauca.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Guanaco%2C_Lauca_National_Park.jpg",
+   "autor": "Bernard Gagnon",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "El Parque Nacional Lauca (del aimara: jjyghgu'a ‘pasto acuático’) es un área protegida chilena ubicada en la región de Arica y Parinacota.",
+   "titulo": "Parque nacional Lauca",
+   "url": "https://es.wikipedia.org/wiki/Parque_nacional_Lauca",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Parque_nacional_Lauca&action=history",
+   "revision": 175550248,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "parque-nacional-llanos-de-challe",
+  "wikidata": "http://www.wikidata.org/entity/Q1703007",
+  "foto": {
+   "archivo": "lugares_fotos/parque-nacional-llanos-de-challe.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:LLanosdechalleporfelipecancino.jpg",
+   "autor": "felipecancino",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "El Parque nacional Llanos de Challe es un área natural protegida en Chile, localizado en la costa de la III Región de Atacama. Posee 45.708 hectáreas. Creado por el Decreto N.º 946 del 29 de julio de 1994. El parque presenta un ecosistema desértico costero, que forma el hábitat de raras y bellas especies de plantas, incluyendo a la especie Bomarea ovallei en estado vulnerable, conocida localmente como Garra de león.",
+   "titulo": "Parque nacional Llanos de Challe",
+   "url": "https://es.wikipedia.org/wiki/Parque_nacional_Llanos_de_Challe",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Parque_nacional_Llanos_de_Challe&action=history",
+   "revision": 176241799,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "parque-nacional-llullaillaco",
+  "wikidata": "http://www.wikidata.org/entity/Q1702889",
+  "foto": {
+   "archivo": "lugares_fotos/parque-nacional-llullaillaco.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Llullaillaco_1.jpg",
+   "autor": "Lion Hirth (User:Prissantenbär)",
+   "licencia": "Dominio público",
+   "licencia_url": null,
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "El Parque Nacional Llullaillaco es un parque nacional chileno localizado en la parte suroriental de la II Región de Antofagasta a 275 km de la ciudad de Antofagasta, en las alturas de la Cordillera de Los Andes. Posee una extensión de 268 670 hectáreas.",
+   "titulo": "Parque nacional Llullaillaco",
+   "url": "https://es.wikipedia.org/wiki/Parque_nacional_Llullaillaco",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Parque_nacional_Llullaillaco&action=history",
+   "revision": 175550224,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "parque-nacional-morro-moreno",
+  "wikidata": "http://www.wikidata.org/entity/Q16616378",
+  "foto": {
+   "archivo": "lugares_fotos/parque-nacional-morro-moreno.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Morro_moreno.jpg",
+   "autor": "Municipalidad de Antofagasta",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "El parque nacional Morro Moreno es uno de los 46 parques nacionales comprendidos dentro de las áreas silvestres protegidas de Chile, que se ubica a 65 km al norte de la ciudad de Antofagasta. Fue creado mediante decreto supremo el 15 de abril de 2010.",
+   "titulo": "Parque nacional Morro Moreno",
+   "url": "https://es.wikipedia.org/wiki/Parque_nacional_Morro_Moreno",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Parque_nacional_Morro_Moreno&action=history",
+   "revision": 175550227,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
   "lugar": "parque-nacional-nahuelbuta",
   "wikidata": "http://www.wikidata.org/entity/Q1702917",
   "foto": {
    "archivo": "lugares_fotos/parque-nacional-nahuelbuta.webp",
-   "pagina": "https://commons.wikimedia.org/wiki/File:AraucariaCHILE.jpg",
-   "autor": "Roberto Antonio Ancavil Ñ:",
-   "licencia": "CC0 1.0",
-   "licencia_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Araucaria_araucana_Nahuelbuta.jpg",
+   "autor": "Gnzlndrs",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
    "fuente": "Wikimedia Commons",
    "fecha": "2026-12-16",
    "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
@@ -295,6 +834,90 @@
    "url": "https://es.wikipedia.org/wiki/Parque_nacional_Nahuelbuta",
    "historial": "https://es.wikipedia.org/w/index.php?title=Parque_nacional_Nahuelbuta&action=history",
    "revision": 175550367,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "parque-nacional-nevado-tres-cruces",
+  "wikidata": "http://www.wikidata.org/entity/Q1702747",
+  "foto": {
+   "archivo": "lugares_fotos/parque-nacional-nevado-tres-cruces.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Laguna_Santa_Rosa.jpg",
+   "autor": "bitacoreta",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "El Parque nacional Nevado Tres Cruces es un parque nacional ubicado en la III Región de Atacama. Los dos sectores en que está dividido el parque, se encuentran inmersos entre las cordilleras de Domeyko y Claudio Gay. Desde cualquiera de ellos es posible apreciar la concentración de altas cumbres existentes en el lugar, siendo el Ojos del Salado, el volcán más alto del mundo con 6.879 m s. n. m., la más atractiva. El parque fue concebido como tal con el fin de proteger el ecosistema altoandino y a su escasa, pero interesante, flora y fauna.",
+   "titulo": "Parque nacional Nevado Tres Cruces",
+   "url": "https://es.wikipedia.org/wiki/Parque_nacional_Nevado_Tres_Cruces",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Parque_nacional_Nevado_Tres_Cruces&action=history",
+   "revision": 175550255,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "parque-nacional-pali-aike",
+  "wikidata": "http://www.wikidata.org/entity/Q1367137",
+  "foto": {
+   "archivo": "lugares_fotos/parque-nacional-pali-aike.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Cueva_de_Pali-Aike.jpg",
+   "autor": "Jpfergoy",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "El Parque Nacional Pali-Aike es un área protegida en la Comuna de San Gregorio, Provincia de Magallanes, Región de Magallanes y de la Antártica Chilena, que cubre la parte chilena del campo volcánico Pali Aike. Es frecuentado principalmente por vulcanólogos, geofísicos, arqueólogos y por quienes gustan del trekking o quieren recorrer sus alturas. Esto se debe a que una de sus mayores atracciones es que gran parte de sus terrenos están cubiertos por lava basáltica, lo que determina sus características geológicas y la vida que en él se desarrolló.",
+   "titulo": "Parque nacional Pali Aike",
+   "url": "https://es.wikipedia.org/wiki/Parque_nacional_Pali_Aike",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Parque_nacional_Pali_Aike&action=history",
+   "revision": 175550344,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "parque-nacional-palmas-de-cocalan",
+  "wikidata": null,
+  "foto": null,
+  "descripcion": null
+ },
+ {
+  "lugar": "parque-nacional-pan-de-azucar",
+  "wikidata": "http://www.wikidata.org/entity/Q1236744",
+  "foto": {
+   "archivo": "lugares_fotos/parque-nacional-pan-de-azucar.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Pan_de_Azucar_National_Park.jpg",
+   "autor": "Aaron Bornstein",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "El parque nacional Pan de Azúcar está situado 30 km al norte de Chañaral y a 194 km al norte de Copiapó en Chile y fue creado en 1985, mediante DS 527 del Ministerio de Bienes Nacionales. Abarca un área de 43.764 ha. Es notable a causa de la abundancia relativa de especies: existen más de 27 especies de cactus, de los cuales 21 son endémicos para este sector, como aquellas identificadas por el género Copiapoa (Copiapoa cinerascens, C. cinerea, C. budwillii, entre otras) en la región. La ausencia de precipitaciones se compensa gracias a las brumas marinas.",
+   "titulo": "Parque nacional Pan de Azúcar",
+   "url": "https://es.wikipedia.org/wiki/Parque_nacional_Pan_de_Az%C3%BAcar",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Parque_nacional_Pan_de_Az%C3%BAcar&action=history",
+   "revision": 175849086,
    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
    "licencia": "CC BY-SA 4.0",
    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
@@ -329,6 +952,64 @@
   }
  },
  {
+  "lugar": "parque-nacional-queulat",
+  "wikidata": "http://www.wikidata.org/entity/Q1703011",
+  "foto": {
+   "archivo": "lugares_fotos/parque-nacional-queulat.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Parque_Nacional_Queulat%2C_Laguna_El_Puma.JPG",
+   "autor": "NatalieBecerra",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "El parque nacional Queulat (del chono Queolat ‘sonido de cascadas’) es un parque nacional chileno, administrado por la Corporación Nacional Forestal. Se encuentra en la región de Aysén del General Carlos Ibáñez del Campo, dividida entre las comunas de Cisnes y Lago Verde. Es uno de los parques naturales más emblemáticos de la Patagonia, al contener algunas de las áreas menos alteradas por la humanidad en la región. Cuenta con una escarpada geografía, frondosos bosques, caídas de agua, fiordos y ríos, lo que lo ha convertido en un importante atractivo turístico de la región de Aysén.",
+   "titulo": "Parque nacional Queulat",
+   "url": "https://es.wikipedia.org/wiki/Parque_nacional_Queulat",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Parque_nacional_Queulat&action=history",
+   "revision": 175550287,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "parque-nacional-radal-7-tazas",
+  "wikidata": null,
+  "foto": null,
+  "descripcion": null
+ },
+ {
+  "lugar": "parque-nacional-rapa-nui",
+  "wikidata": "http://www.wikidata.org/entity/Q1763364",
+  "foto": {
+   "archivo": "lugares_fotos/parque-nacional-rapa-nui.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Osterinsel_Krater-Rano_Kao.jpg",
+   "autor": "ProfessorX",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "El Parque Nacional Rapa Nui es una reserva arqueológica que forma parte de la comuna de la isla de Pascua, localizada en República de Chile. Este territorio es conocido por preservar las aldeas ceremoniales ancestrales y petroglifos de los antiguos nativos de Rapa Nui, en donde también se pueden encontrar cuevas con pinturas rupestres, altares de la época y zonas arqueológicas. Se divide en 9 paños independientes considerando a los islotes (Motus) como uno solo.",
+   "titulo": "Parque nacional Rapa Nui",
+   "url": "https://es.wikipedia.org/wiki/Parque_nacional_Rapa_Nui",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Parque_nacional_Rapa_Nui&action=history",
+   "revision": 174668506,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
   "lugar": "parque-nacional-tolhuaca",
   "wikidata": "http://www.wikidata.org/entity/Q1702795",
   "foto": {
@@ -347,6 +1028,32 @@
    "url": "https://es.wikipedia.org/wiki/Parque_nacional_Tolhuaca",
    "historial": "https://es.wikipedia.org/w/index.php?title=Parque_nacional_Tolhuaca&action=history",
    "revision": 175550370,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "parque-nacional-torres-del-paine",
+  "wikidata": "http://www.wikidata.org/entity/Q901646",
+  "foto": {
+   "archivo": "lugares_fotos/parque-nacional-torres-del-paine.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Torres_del_Paine%2C_Laguna_Azul_09.jpg",
+   "autor": "LBM1948",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "El parque nacional Torres del Paine es una de las áreas silvestres protegidas más importantes de Chile. Se encuentra ubicado entre la Cordillera de los Andes y la estepa Patagónica, en la Comuna de Torres del Paine, provincia de Última Esperanza, entre los 51° de latitud sur y 72° 57′ de longitud oeste, distante unos 60 km de Puerto Natales y a 301,2 km de Punta Arenas. Fue creado el año 1959 y es administrado por la Corporación Nacional Forestal.",
+   "titulo": "Parque nacional Torres del Paine",
+   "url": "https://es.wikipedia.org/wiki/Parque_nacional_Torres_del_Paine",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Parque_nacional_Torres_del_Paine&action=history",
+   "revision": 176386074,
    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
    "licencia": "CC BY-SA 4.0",
    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
@@ -407,6 +1114,58 @@
   }
  },
  {
+  "lugar": "parque-nacional-volcan-isluga",
+  "wikidata": "http://www.wikidata.org/entity/Q1702875",
+  "foto": {
+   "archivo": "lugares_fotos/parque-nacional-volcan-isluga.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Diplostephium_meyenii.jpg",
+   "autor": "Matt Berger",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "El Parque nacional Volcán Isluga es un parque nacional chileno ubicado en la Región de Tarapacá, situado a una altitud promedio de 4.000 m s. n. m., que abarca 174.744 ha distribuidas en las comunas de Colchane, Camiña y Huara. Se creó en 1967, pero sus límites actuales fueron fijados en 1985. En general el relieve del parque es bastante regular. Las mayores alturas las registran los cerros Quimsachata de 5.400 m s. n. m., Tatajachura de 5.252 m s. n. m. y Latarama de 5.207 m s. n. m.",
+   "titulo": "Parque nacional Volcán Isluga",
+   "url": "https://es.wikipedia.org/wiki/Parque_nacional_Volc%C3%A1n_Isluga",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Parque_nacional_Volc%C3%A1n_Isluga&action=history",
+   "revision": 175550497,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "parque-nacional-yendegaia",
+  "wikidata": "http://www.wikidata.org/entity/Q15867509",
+  "foto": {
+   "archivo": "lugares_fotos/parque-nacional-yendegaia.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:05-01-14_Parque_Yendegaia_%2811820082835%29.jpg",
+   "autor": "tu Foto con el Presidente",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "El Parque nacional Yendegaia es un parque nacional de Chile, el cual protege una muestra representativa de los ecosistemas del sector más austral de la Patagonia chilena, en el extremo austral de América del Sur. Se ubica en la Región de Magallanes y de la Antártica Chilena, específicamente en el sector centro-sur de la isla Grande de Tierra del Fuego, la mayor del archipiélago fueguino. Sus principales atractivos residen en las características prístinas que aún el área mantiene, lo que conlleva la supervivencia de las especies características de la fauna fueguina.",
+   "titulo": "Parque nacional Yendegaia",
+   "url": "https://es.wikipedia.org/wiki/Parque_nacional_Yendegaia",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Parque_nacional_Yendegaia&action=history",
+   "revision": 175550348,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
   "lugar": "parque-pumalin",
   "wikidata": "http://www.wikidata.org/entity/Q239518",
   "foto": {
@@ -433,6 +1192,12 @@
   }
  },
  {
+  "lugar": "reserva-nacional-alacalufes",
+  "wikidata": null,
+  "foto": null,
+  "descripcion": null
+ },
+ {
   "lugar": "reserva-nacional-alto-biobio",
   "wikidata": "http://www.wikidata.org/entity/Q2900904",
   "foto": {
@@ -451,6 +1216,84 @@
    "url": "https://es.wikipedia.org/wiki/Reserva_nacional_Alto_Biob%C3%ADo",
    "historial": "https://es.wikipedia.org/w/index.php?title=Reserva_nacional_Alto_Biob%C3%ADo&action=history",
    "revision": 167792923,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "reserva-nacional-altos-de-lircay",
+  "wikidata": "http://www.wikidata.org/entity/Q4736971",
+  "foto": {
+   "archivo": "lugares_fotos/reserva-nacional-altos-de-lircay.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Vilchesw.jpg",
+   "autor": "Daniel Santander;",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "La Reserva Nacional Altos de Lircay es un área silvestre protegida chilena, enclavada en la precordillera andina de la Región del Maule.",
+   "titulo": "Reserva nacional Altos de Lircay",
+   "url": "https://es.wikipedia.org/wiki/Reserva_nacional_Altos_de_Lircay",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Reserva_nacional_Altos_de_Lircay&action=history",
+   "revision": 170684643,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "reserva-nacional-altos-de-pemehue",
+  "wikidata": "http://www.wikidata.org/entity/Q6106265",
+  "foto": {
+   "archivo": "lugares_fotos/reserva-nacional-altos-de-pemehue.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Altosdepemehue.jpg",
+   "autor": "Rolando Edgardo Martinez Solar",
+   "licencia": "CC BY 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "La reserva nacional Altos de Pemehue está ubicada en la comuna de Quilaco, perteneciente a la región del Biobío, en Chile.",
+   "titulo": "Reserva nacional Altos de Pemehue",
+   "url": "https://es.wikipedia.org/wiki/Reserva_nacional_Altos_de_Pemehue",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Reserva_nacional_Altos_de_Pemehue&action=history",
+   "revision": 167357411,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "reserva-nacional-cerro-castillo",
+  "wikidata": "http://www.wikidata.org/entity/Q3738207",
+  "foto": {
+   "archivo": "lugares_fotos/reserva-nacional-cerro-castillo.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Cerro_Castillo.jpg",
+   "autor": "Ahti Heinla",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "El Parque nacional Cerro Castillo es un área silvestre protegida de la Patagonia chilena, ubicado en la región de Aysén y distribuido entre las comunas de Coyhaique y Río Ibáñez. Corresponde a un lugar de especial protección por su belleza escénica y por tener como uno de sus principales habitantes a una de las mayores poblaciones de huemules, ciervos cuya conservación se encuentra en estado crítico. Su primera protección oficial fue al crearse la Reserva Forestal Cerro Castillo, el 19 de junio de 1970, durante el gobierno del presidente Eduardo Frei Montalva.",
+   "titulo": "Parque nacional Cerro Castillo",
+   "url": "https://es.wikipedia.org/wiki/Parque_nacional_Cerro_Castillo",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Parque_nacional_Cerro_Castillo&action=history",
+   "revision": 175550263,
    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
    "licencia": "CC BY-SA 4.0",
    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
@@ -485,6 +1328,75 @@
   }
  },
  {
+  "lugar": "reserva-nacional-coihaique",
+  "wikidata": "http://www.wikidata.org/entity/Q5180013",
+  "foto": {
+   "archivo": "lugares_fotos/reserva-nacional-coihaique.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Reserva_Coyhaique_-_Flickr_-_v.requesens.jpg",
+   "autor": "Valentina Requesens from Viña del Mar, Chile",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "La Reserva Nacional Coyhaique es un área silvestre protegida chilena. Está ubicada al norte de la capital regional, a 3 kilómetros desde el límite urbano. Creada en 1948, es una de las unidades más antiguas de la región. Con una superficie de 2150 hectáreas, sus límites actuales fueron definidos en el año 1980.",
+   "titulo": "Reserva nacional Coyhaique",
+   "url": "https://es.wikipedia.org/wiki/Reserva_nacional_Coyhaique",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Reserva_nacional_Coyhaique&action=history",
+   "revision": 167358190,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "reserva-nacional-el-yali",
+  "wikidata": "http://www.wikidata.org/entity/Q5352354",
+  "foto": null,
+  "descripcion": {
+   "texto": "El Yali es una Reserva Nacional ubicada en Chile, en la comuna de Santo Domingo (provincia de San Antonio, región de Valparaíso). Corresponde a un humedal, es decir, una zona húmeda o inundada; temporal o permantemente. Se compone de 13 cuerpos y cursos de agua. Tiene relevancia internacional como sitio Ramsar. Es el sitio Ramsar N.º 878, declarado en 1996; y corresponde a uno de los 16 sitios Ramsar de Chile (al año 2025). Posee diversos valores ambientales y culturales.",
+   "titulo": "Reserva nacional El Yali",
+   "url": "https://es.wikipedia.org/wiki/Reserva_nacional_El_Yali",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Reserva_nacional_El_Yali&action=history",
+   "revision": 171296143,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "reserva-nacional-federico-albert",
+  "wikidata": "http://www.wikidata.org/entity/Q5440953",
+  "foto": {
+   "archivo": "lugares_fotos/reserva-nacional-federico-albert.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Entrada_parque_f_albert.JPG",
+   "autor": "User:Xarucoponce",
+   "licencia": "CC BY 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "La Reserva Nacional Federico Albert es una reserva natural ubicada en las cercanías de la comunidad de Chanco, en Chile. Su nombre se debe a que el biólogo alemán Federico Albert salvó a la ciudad de Chanco de ser perdida por el avance de las dunas mediante un estudio de plan de forestación en este lugar. Su plan consistió en colocar árboles, cuyas raíces se agarraran fácilmente del suelo, y que no necesitasen mucha agua para vivir, formando de esta forma una barrera natural contra el avance de las dunas.",
+   "titulo": "Reserva nacional Federico Albert",
+   "url": "https://es.wikipedia.org/wiki/Reserva_nacional_Federico_Albert",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Reserva_nacional_Federico_Albert&action=history",
+   "revision": 167357253,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
   "lugar": "reserva-nacional-futaleufu",
   "wikidata": "http://www.wikidata.org/entity/Q5510463",
   "foto": {
@@ -511,6 +1423,153 @@
   }
  },
  {
+  "lugar": "reserva-nacional-isla-mocha",
+  "wikidata": "http://www.wikidata.org/entity/Q6081476",
+  "foto": {
+   "archivo": "lugares_fotos/reserva-nacional-isla-mocha.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Isla_Mocha_1.jpg",
+   "autor": "Javiertorresrossi",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "La Reserva Nacional de Isla Mocha tiene una superficie de 2.367,95 ha, y ocupa alrededor del 45% de la Isla Mocha, una isla situada frente a las costas de la provincia de Arauco en la Región del Biobío, Chile. La Reserva fue creada como tal en el año 1988, no obstante que el reconocimiento de la importancia de protegerla data del año 1979, año en el cual fue declarada Area de Protección.",
+   "titulo": "Reserva nacional Isla Mocha",
+   "url": "https://es.wikipedia.org/wiki/Reserva_nacional_Isla_Mocha",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Reserva_nacional_Isla_Mocha&action=history",
+   "revision": 167910299,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "reserva-nacional-katalalixar",
+  "wikidata": "http://www.wikidata.org/entity/Q2900511",
+  "foto": null,
+  "descripcion": {
+   "texto": "La Reserva Nacional Katalalixar es una reserva natural de Chile ubicada en la comuna de Tortel, Provincia Capitán Prat, Región de Aysén del General Carlos Ibáñez del Campo. Se encuentra entre el Campo de hielo Patagónico Norte y el Campo de hielo Patagónico Sur. La reserva fue creada en 1983 y no posee infraestructura de ningún tipo. Cubre un área de 674.500 hectáreas de bosque subpolar magallánico y posee mayor biodiversidad que otras áreas del sur de Chile.",
+   "titulo": "Reserva nacional Katalalixar",
+   "url": "https://es.wikipedia.org/wiki/Reserva_nacional_Katalalixar",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Reserva_nacional_Katalalixar&action=history",
+   "revision": 161752386,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "reserva-nacional-la-chimba",
+  "wikidata": "http://www.wikidata.org/entity/Q6461787",
+  "foto": {
+   "archivo": "lugares_fotos/reserva-nacional-la-chimba.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Quebrada_La_Chimba.jpg",
+   "autor": "Municipalidad de Antofagasta",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "La reserva nacional La Chimba es una de las 52 reservas naturales comprendidas dentro de las áreas silvestres protegidas de Chile, que se ubica a 15 km al norte de la ciudad de Antofagasta. Se extiende en los faldeos occidentales de la Cordillera de la Costa. La degradación antrópica del sector motivó a la creación de la reserva nacional por parte del Ministerio de Agricultura, mediante el decreto n.º 71 del 12 de mayo de 1988, el cual fue publicado en el Diario Oficial el 13 de julio del mismo año.",
+   "titulo": "Reserva nacional La Chimba",
+   "url": "https://es.wikipedia.org/wiki/Reserva_nacional_La_Chimba",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Reserva_nacional_La_Chimba&action=history",
+   "revision": 161123532,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "reserva-nacional-lago-cochrane",
+  "wikidata": "http://www.wikidata.org/entity/Q51836393",
+  "foto": {
+   "archivo": "lugares_fotos/reserva-nacional-lago-cochrane.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Tamango_01.jpg",
+   "autor": "LBM1948",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "La reserva nacional Lago Cochrane (o Lago Tamango) fue una reserva nacional de Chile, ubicada en la región de Aysén. Esta área protegida tenía una superficie de 6.925 hectáreas, confinada entre tres grandes cerros: Tamango (1.722 m s. n. m.), Tamanguito (1.485 m s. n. m.) y Húngaro (1.214 m s. n. m.). El río Cochrane y el lago del mismo nombre son sus límites naturales al sureste. Fue desafectado de su categoría de reserva nacional el Decreto N.º 98 del 25 de octubre de 2018, el cual también creó el parque nacional Patagonia, el cual integró a los terrenos de la exreserva Lago Cochrane.",
+   "titulo": "Reserva nacional Lago Cochrane",
+   "url": "https://es.wikipedia.org/wiki/Reserva_nacional_Lago_Cochrane",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Reserva_nacional_Lago_Cochrane&action=history",
+   "revision": 171450033,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "reserva-nacional-lago-jeinimeni",
+  "wikidata": "http://www.wikidata.org/entity/Q6472222",
+  "foto": {
+   "archivo": "lugares_fotos/reserva-nacional-lago-jeinimeni.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Jeinimeni_Lago.jpg",
+   "autor": "Mario Otárola Alfaro",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "La reserva nacional Lago Jeinimeni fue una reserva natural de Chile, que estaba ubicada en las comunas de Chile Chico y Cochrane en la región de Aysén. Tenía una superficie total es de 161 100 hectáreas.",
+   "titulo": "Reserva nacional Lago Jeinimeni",
+   "url": "https://es.wikipedia.org/wiki/Reserva_nacional_Lago_Jeinimeni",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Reserva_nacional_Lago_Jeinimeni&action=history",
+   "revision": 167792786,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "reserva-nacional-lago-las-torres",
+  "wikidata": "http://www.wikidata.org/entity/Q51837073",
+  "foto": {
+   "archivo": "lugares_fotos/reserva-nacional-lago-las-torres.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Lago_torres.jpg",
+   "autor": "JoseluisPincheira",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "La Reserva nacional Lago las Torres (Chile) es una de las áreas silvestres protegidas por la Corporación Nacional Forestal, más conocida como Conaf. Dicha zona está localizada en el kilómetro 120 del camino longitudinal Austral Norte, entre las comunas de Coyhaique y Lago Verde que pertenecen a la provincia de Coyhaique en la Xl región de Aysén del General Carlos Ibáñez del Campo, región que conforma la Zona Austral del país. Actualmente la reserva posee una superficie de 16.516 hectáreas.",
+   "titulo": "Reserva nacional Lago Las Torres",
+   "url": "https://es.wikipedia.org/wiki/Reserva_nacional_Lago_Las_Torres",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Reserva_nacional_Lago_Las_Torres&action=history",
+   "revision": 175909290,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
   "lugar": "reserva-nacional-lago-palena",
   "wikidata": "http://www.wikidata.org/entity/Q54834350",
   "foto": null,
@@ -520,6 +1579,150 @@
    "url": "https://es.wikipedia.org/wiki/Reserva_nacional_Lago_Palena",
    "historial": "https://es.wikipedia.org/w/index.php?title=Reserva_nacional_Lago_Palena&action=history",
    "revision": 174735659,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "reserva-nacional-lago-penuelas",
+  "wikidata": "http://www.wikidata.org/entity/Q1800387",
+  "foto": {
+   "archivo": "lugares_fotos/reserva-nacional-lago-penuelas.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:National_Reserve_Lago_Pe%C3%B1uelas%2C_Valparaiso_Region.jpg",
+   "autor": "Andrea Agostini",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "La reserva nacional Lago Peñuelas se encuentra en la región de Valparaíso en Chile. Fue declarada área protegida en el año 1952 con el fin de proteger a la cuenca tributaria el embalse o tranque Peñuelas, construido a fines del siglo XIX y comienzos del XX. Tiene una extensión de 9260 hectáreas.",
+   "titulo": "Reserva nacional Lago Peñuelas",
+   "url": "https://es.wikipedia.org/wiki/Reserva_nacional_Lago_Pe%C3%B1uelas",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Reserva_nacional_Lago_Pe%C3%B1uelas&action=history",
+   "revision": 167809815,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "reserva-nacional-lago-rosselot",
+  "wikidata": "http://www.wikidata.org/entity/Q6472276",
+  "foto": null,
+  "descripcion": {
+   "texto": "La reserva nacional Lago Rosselot está ubicada a 268 km al norte de Coyhaique, en la localidad de La Junta, comuna de Cisnes, provincia de Aysén, Región de Aysén del General Carlos Ibáñez del Campo en Chile. Fue creada mediante DS n.º 524 del 31 de octubre de 1968 como parque nacional y luego, desafectada y recategorizada como reserva nacional el 13 de octubre de 1983. Abarca una superficie de 12.700 hectáreas.",
+   "titulo": "Reserva nacional Lago Rosselot",
+   "url": "https://es.wikipedia.org/wiki/Reserva_nacional_Lago_Rosselot",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Reserva_nacional_Lago_Rosselot&action=history",
+   "revision": 121233323,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "reserva-nacional-laguna-de-torca",
+  "wikidata": null,
+  "foto": null,
+  "descripcion": null
+ },
+ {
+  "lugar": "reserva-nacional-laguna-parrillar",
+  "wikidata": "http://www.wikidata.org/entity/Q6472917",
+  "foto": {
+   "archivo": "lugares_fotos/reserva-nacional-laguna-parrillar.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:PANO_20180219_182239.jpg",
+   "autor": "Alvaro.galvez",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "La Reserva Nacional Laguna Parrillar es un recinto de patrimonio forestal de Chile que se encuentra bajo la protección de la Conaf (Corporación Nacional Forestal). Se encuentra ubicada en la Región de Magallanes y de la Antártica Chilena, a unos 52 km al sur de la comuna de Punta Arenas aproximadamente. Ostenta una superficie de 20.814 hectáreas, en la que se destaca la laguna del Parrillar, de la que el parque toma el nombre, la cual es la principal reserva de agua de Punta Arenas.",
+   "titulo": "Reserva nacional Laguna Parrillar",
+   "url": "https://es.wikipedia.org/wiki/Reserva_nacional_Laguna_Parrillar",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Reserva_nacional_Laguna_Parrillar&action=history",
+   "revision": 171177849,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "reserva-nacional-las-chinchillas",
+  "wikidata": "http://www.wikidata.org/entity/Q2900938",
+  "foto": {
+   "archivo": "lugares_fotos/reserva-nacional-las-chinchillas.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:3_deg%C3%BAs_%28Octodon_degus%29.jpg",
+   "autor": "Ailinne",
+   "licencia": "CC BY 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "La Reserva nacional Las Chinchillas es una reserva natural de Chile. Fue creada en 1983 y es el único lugar del país que se dedica a la conservación de este roedor que por su fina piel de alto valor comercial había sido explotado indiscriminadamente durante mucho tiempo, hasta ponerlo en peligro. En ella se pueden observar siete especies distintas de mamíferos nativos, así como la flora y fauna típica de la región. Se accede por la ruta que une Illapel con Combarbalá, al noreste de la ciudad.",
+   "titulo": "Reserva nacional Las Chinchillas",
+   "url": "https://es.wikipedia.org/wiki/Reserva_nacional_Las_Chinchillas",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Reserva_nacional_Las_Chinchillas&action=history",
+   "revision": 167356934,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "reserva-nacional-las-guaitecas",
+  "wikidata": "http://www.wikidata.org/entity/Q6492225",
+  "foto": {
+   "archivo": "lugares_fotos/reserva-nacional-las-guaitecas.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Aguas_del_Archipielago.jpg",
+   "autor": "Juan Pablo Delmas",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "La Reserva nacional Las Guaitecas es un área silvestre protegida de Chile. Se encuentra entre las comunas de Aysén y Cisnes ubicada en el sector de las Guaitecas con el archipiélago de los Chonos, región de Aysén del general Carlos Ibáñez del Campo. Fue creada el 28 de octubre de 1938. La localidad más próxima es Puerto Aguirre, en las Islas Huichas. Es una de las áreas verdes protegidas del país con mayor antigüedad. Abarca 1 097 975 ha de superficie, las que comprenden 40 islas e islotes.",
+   "titulo": "Reserva nacional Las Guaitecas",
+   "url": "https://es.wikipedia.org/wiki/Reserva_nacional_Las_Guaitecas",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Reserva_nacional_Las_Guaitecas&action=history",
+   "revision": 157122682,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "reserva-nacional-las-vicunas",
+  "wikidata": "http://www.wikidata.org/entity/Q2029360",
+  "foto": null,
+  "descripcion": {
+   "texto": "La Reserva Nacional Las Vicuñas tiene una superficie que alcanza las 209 131 hectáreas. Comprende la precordillera y el altiplano andino (4300 y 5800 m s. n. m.) del extremo sureste de la Región de Arica y Parinacota, Provincia de Parinacota, comuna de Putre, encontrándose al sur del Parque Nacional Lauca y al norte del Monumento Natural Salar de Surire. Esta reserva nacional representa no solo al altiplano, sino que tiene parte de su superficie en la estepa altoandina, ubicada en la precordillera.",
+   "titulo": "Reserva nacional Las Vicuñas",
+   "url": "https://es.wikipedia.org/wiki/Reserva_nacional_Las_Vicu%C3%B1as",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Reserva_nacional_Las_Vicu%C3%B1as&action=history",
+   "revision": 167356265,
    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
    "licencia": "CC BY-SA 4.0",
    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
@@ -546,6 +1749,122 @@
    "url": "https://es.wikipedia.org/wiki/Reserva_nacional_Llanquihue",
    "historial": "https://es.wikipedia.org/w/index.php?title=Reserva_nacional_Llanquihue&action=history",
    "revision": 167358040,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "reserva-nacional-los-bellotos",
+  "wikidata": null,
+  "foto": null,
+  "descripcion": null
+ },
+ {
+  "lugar": "reserva-nacional-los-flamencos",
+  "wikidata": "http://www.wikidata.org/entity/Q2029373",
+  "foto": {
+   "archivo": "lugares_fotos/reserva-nacional-los-flamencos.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Salar_de_Tara.jpg",
+   "autor": "Carlos Urzua",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "La Reserva Nacional los Flamencos fue creada en 1990 por la CONAF, posee 73 986,5 ha, se ubica en la cuenca del salar de Atacama, en la comuna de San Pedro de Atacama, Región de Antofagasta, en Chile. Esta Reserva está dividida en 7 sectores ubicados a diferentes alturas, cada uno con condiciones climáticas particulares, lo que provoca que cada sector posea diferente población vegetal y animal. Algunos sitios de la reserva poseen importancia arqueológica ya que en ellos se encuentran vestigios de pueblos precolombinos, como la Aldea de Tulor.",
+   "titulo": "Reserva nacional Los Flamencos",
+   "url": "https://es.wikipedia.org/wiki/Reserva_nacional_Los_Flamencos",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Reserva_nacional_Los_Flamencos&action=history",
+   "revision": 172331168,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "reserva-nacional-los-huemules",
+  "wikidata": null,
+  "foto": null,
+  "descripcion": null
+ },
+ {
+  "lugar": "reserva-nacional-los-queules",
+  "wikidata": "http://www.wikidata.org/entity/Q6683172",
+  "foto": {
+   "archivo": "lugares_fotos/reserva-nacional-los-queules.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Lapageria_rosea%2C_Gevuina_avellana.JPG",
+   "autor": "Lin linao",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "La Reserva Nacional Los Queules está ubicada en la comuna Pelluhue, región del Maule, Provincia de Cauquenes, Chile. Fue creada el 14 de marzo de 1995 para proteger una zona de bosque maulino que incluye queule o hualhual (Gomortega keule), una especie en peligro de extinción.",
+   "titulo": "Reserva nacional Los Queules",
+   "url": "https://es.wikipedia.org/wiki/Reserva_nacional_Los_Queules",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Reserva_nacional_Los_Queules&action=history",
+   "revision": 169525500,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "reserva-nacional-los-ruiles",
+  "wikidata": "http://www.wikidata.org/entity/Q2900248",
+  "foto": {
+   "archivo": "lugares_fotos/reserva-nacional-los-ruiles.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Entrada_Reserva_Los_Ruiles.JPG",
+   "autor": "Xarucoponce",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "La Reserva Nacional Los Ruiles se encuentra en la comuna de Chanco, en la Provincia de Cauquenes, Región del Maule de Chile. Esta Reserva Nacional contiene árboles y arbustos nativos únicos en la región, con el objetivo principal de proteger al ruil (Nothofagus alessandrii), una especie arbórea endémica en peligro crítico de extinción.",
+   "titulo": "Reserva nacional Los Ruiles",
+   "url": "https://es.wikipedia.org/wiki/Reserva_nacional_Los_Ruiles",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Reserva_nacional_Los_Ruiles&action=history",
+   "revision": 167357321,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "reserva-nacional-magallanes",
+  "wikidata": "http://www.wikidata.org/entity/Q6106272",
+  "foto": {
+   "archivo": "lugares_fotos/reserva-nacional-magallanes.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:%C3%81rboles_en_Punta_Arenas.jpg",
+   "autor": "Joaquín Rebolledo Aladro",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "La Reserva nacional Magallanes, es una reserva forestal e hídrica ubicada al poniente de la ciudad de Punta Arenas creada en el año 1932, y es administrada por Conaf.",
+   "titulo": "Reserva nacional Magallanes",
+   "url": "https://es.wikipedia.org/wiki/Reserva_nacional_Magallanes",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Reserva_nacional_Magallanes&action=history",
+   "revision": 176619541,
    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
    "licencia": "CC BY-SA 4.0",
    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
@@ -641,6 +1960,229 @@
    "url": "https://es.wikipedia.org/wiki/Reserva_nacional_Nalcas",
    "historial": "https://es.wikipedia.org/w/index.php?title=Reserva_nacional_Nalcas&action=history",
    "revision": 157683724,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "reserva-nacional-nonguen",
+  "wikidata": "http://www.wikidata.org/entity/Q6106162",
+  "foto": {
+   "archivo": "lugares_fotos/reserva-nacional-nonguen.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Reserva-nacional-nonguen-0.jpg",
+   "autor": "Juan Pincheira",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "El Parque Nacional Nonguén, que abarca 3055 hectáreas y está mayormente emplazado en la comuna de Chiguayante (aunque también ocupa parte de las comunas de Concepción y Hualqui), fue creado el 30 de diciembre de 2009, siendo la quinta reserva de la región del Biobío, y el 8 de mayo de 2020 fue recategorizado como parque nacional, convirtiéndose en el primero de su tipo existente en un sector periurbano de Chile.",
+   "titulo": "Parque nacional Nonguén",
+   "url": "https://es.wikipedia.org/wiki/Parque_nacional_Nongu%C3%A9n",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Parque_nacional_Nongu%C3%A9n&action=history",
+   "revision": 176511561,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "reserva-nacional-nuble",
+  "wikidata": "http://www.wikidata.org/entity/Q6106288",
+  "foto": {
+   "archivo": "lugares_fotos/reserva-nacional-nuble.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Huemul_verdadero.JPG",
+   "autor": "magical-world",
+   "licencia": "CC BY-SA 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "La reserva nacional Ñuble se encuentra en la precordillera andina, a 79 km de la ciudad de Chillán. Posee 75 078 ha, protegiendo una de las áreas de mayor diversidad biológica de Chile, resguardando especialmente al huemul, ciervo nativo de Chile y Argentina.",
+   "titulo": "Reserva nacional Ñuble",
+   "url": "https://es.wikipedia.org/wiki/Reserva_nacional_%C3%91uble",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Reserva_nacional_%C3%91uble&action=history",
+   "revision": 171587136,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "reserva-nacional-pampa-de-tamarugal",
+  "wikidata": null,
+  "foto": null,
+  "descripcion": null
+ },
+ {
+  "lugar": "reserva-nacional-pinguino-de-humboldt",
+  "wikidata": "http://www.wikidata.org/entity/Q958512",
+  "foto": {
+   "archivo": "lugares_fotos/reserva-nacional-pinguino-de-humboldt.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Pinguinos-Humboldt_Isla_Choros_Chile.JPG",
+   "autor": "Nyrkx",
+   "licencia": "Dominio público",
+   "licencia_url": null,
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "La reserva nacional Pingüino de Humboldt está compuesta por tres islas del denominado Archipiélago de Humboldt (Chañaral, Choros y Damas), ubicadas en el límite entre las regiones de Atacama y Coquimbo. Se ubica a unos 100 kilómetros al norte de La Serena en la Región de Coquimbo (Chile) y cuenta con una superficie total de 888,68 hectáreas. En punta de Choros es posible embarcarse hacia la isla Damas. En el trayecto se pueden divisar en la isla Choros, las Loberas, con una gran cantidad de lobos marinos, además de diversidad de aves, incluido el pingüino de Humboldt.",
+   "titulo": "Reserva nacional Pingüino de Humboldt",
+   "url": "https://es.wikipedia.org/wiki/Reserva_nacional_Ping%C3%BCino_de_Humboldt",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Reserva_nacional_Ping%C3%BCino_de_Humboldt&action=history",
+   "revision": 171353857,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "reserva-nacional-radal-7-tazas",
+  "wikidata": null,
+  "foto": null,
+  "descripcion": null
+ },
+ {
+  "lugar": "reserva-nacional-ralco",
+  "wikidata": "http://www.wikidata.org/entity/Q2900197",
+  "foto": {
+   "archivo": "lugares_fotos/reserva-nacional-ralco.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Laguna_La_Mula%2C_Reserva_Nacional_Ralco.jpg",
+   "autor": "Pazuag",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "La Reserva Nacional Ralco está ubicada en la comuna de Alto Biobío perteneciente a la Región del Biobío. La reserva fue creada el 9 de septiembre de 1987, se caracteriza por su paisaje andino con presencia de importantes bosques de araucarias y lengas. Existe la presencia de comunidades pehuenches que han utilizado ancestralmente los terrenos de la reserva para actividades ceremoniales, veranadas para sus animales y para recolectar piñones (fruto de la araucaria).",
+   "titulo": "Reserva nacional Ralco",
+   "url": "https://es.wikipedia.org/wiki/Reserva_nacional_Ralco",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Reserva_nacional_Ralco&action=history",
+   "revision": 167792814,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "reserva-nacional-rio-blanco",
+  "wikidata": "http://www.wikidata.org/entity/Q7386203",
+  "foto": {
+   "archivo": "lugares_fotos/reserva-nacional-rio-blanco.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Pradera_Haplopappus_multifolius_al_fondo_cerro_Pelado_%2830610180395%29.jpg",
+   "autor": "Patricio Novoa Quezada from Valparaíso, Chile",
+   "licencia": "CC BY 2.0",
+   "licencia_url": "https://creativecommons.org/licenses/by/2.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "La Reserva Nacional Río Blanco se ubica en la Región de Valparaíso, Chile. Abarca 10.175 hectáreas de superficie, en un sector cordillerano al este de la ciudad de Los Andes, en terrenos cercanos a la Ruta CH-60, de propiedad de la División Andina de Codelco.",
+   "titulo": "Reserva nacional Río Blanco",
+   "url": "https://es.wikipedia.org/wiki/Reserva_nacional_R%C3%ADo_Blanco",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Reserva_nacional_R%C3%ADo_Blanco&action=history",
+   "revision": 157659976,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "reserva-nacional-rio-clarillo",
+  "wikidata": null,
+  "foto": null,
+  "descripcion": null
+ },
+ {
+  "lugar": "reserva-nacional-rio-los-cipreses",
+  "wikidata": "http://www.wikidata.org/entity/Q5802956",
+  "foto": {
+   "archivo": "lugares_fotos/reserva-nacional-rio-los-cipreses.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Reserva_Rio_Cipreses_Hualo.jpg",
+   "autor": "Diego Alarcón",
+   "licencia": "CC BY-SA 3.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "La reserva nacional Río de Los Cipreses es una área protegida chilena ubicada en la cordillera de los Andes de la Región del Libertador General Bernardo O'Higgins, a 50 km de la ciudad de Rancagua. Se puede acceder a ella mediante la Carretera del Cobre y la Ruta del Ácido. Esta reserva fue creada en 1985. Actualmente es resguardada por la Corporación Nacional Forestal (CONAF) que busca potenciar el desarrollo del ecoturismo en las áreas silvestres protegidas de Chile.",
+   "titulo": "Reserva nacional Río de Los Cipreses",
+   "url": "https://es.wikipedia.org/wiki/Reserva_nacional_R%C3%ADo_de_Los_Cipreses",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Reserva_nacional_R%C3%ADo_de_Los_Cipreses&action=history",
+   "revision": 168710069,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "reserva-nacional-rio-simpson",
+  "wikidata": "http://www.wikidata.org/entity/Q2900491",
+  "foto": {
+   "archivo": "lugares_fotos/reserva-nacional-rio-simpson.webp",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Cerro_y_arboles_ubicados_en_la_Reserva_Nacional_del_Rio_Simpson.jpg",
+   "autor": "Maokru",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "fuente": "Wikimedia Commons",
+   "fecha": "2026-12-16",
+   "cambios": "achicada a 960 px y convertida a WebP, sin metadatos"
+  },
+  "descripcion": {
+   "texto": "Reserva Nacional Río Simpson es una reserva nacional, ubicada en la Región de Aysén del General Carlos Ibáñez del Campo, en el sur de Chile. Lleva el nombre del Río Simpson, tributario del Río Aysén. Es una de las áreas silvestres protegidas, administradas por la Corporación Nacional Forestal (CONAF). Conserva en su interior especies vegetales y animales que deben ser protegidas para garantizar su existencia en el futuro.",
+   "titulo": "Reserva nacional Río Simpson",
+   "url": "https://es.wikipedia.org/wiki/Reserva_nacional_R%C3%ADo_Simpson",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Reserva_nacional_R%C3%ADo_Simpson&action=history",
+   "revision": 167395761,
+   "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
+   "licencia": "CC BY-SA 4.0",
+   "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
+   "modificado": "solo las primeras oraciones del artículo, sin notas",
+   "fecha": "2026-12-16"
+  }
+ },
+ {
+  "lugar": "reserva-nacional-robleria-cobre-de-lonch",
+  "wikidata": null,
+  "foto": null,
+  "descripcion": null
+ },
+ {
+  "lugar": "reserva-nacional-trapananda",
+  "wikidata": "http://www.wikidata.org/entity/Q56316365",
+  "foto": null,
+  "descripcion": {
+   "texto": "La Reserva nacional Trapananda es una zona turística ubicada a unos 45 km de Coyhaique, en la región de Aysén del General Carlos Ibáñez del Campo, en Chile. Esta zona fue creada mediante un D.S N°357 el 27 de agosto del año 1992 y, tiene una superficie de 2305 ha. La reserva no cuenta con guardaparques. Existe solo un rústico refugio. En esta zona predomina una formación vegetal del tipo bosque caducifolio de Aysén y la lenga como su especie característica.",
+   "titulo": "Reserva nacional Trapananda",
+   "url": "https://es.wikipedia.org/wiki/Reserva_nacional_Trapananda",
+   "historial": "https://es.wikipedia.org/w/index.php?title=Reserva_nacional_Trapananda&action=history",
+   "revision": 175083452,
    "autores": "Colaboradores de Wikipedia (lista completa en el historial)",
    "licencia": "CC BY-SA 4.0",
    "licencia_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.es",
