@@ -10,8 +10,9 @@ import { color } from '../tema';
 import { FotoLugar } from './Tarjetas';
 import { Text } from './Texto';
 
+/** Nombre corto para listas: sin "Parque Nacional", "Sitio RHRAP", etc. (la categoría se muestra aparte). */
 export const nombreSinTipo = (n: string) =>
-  n.replace(/^(Parque Nacional|Reserva Nacional|Monumento Natural|Santuario de la Naturaleza|Sitio RHRAP) /, '');
+  n.replace(/^(Sitio RHRAP |Santuario de la Naturaleza |Bien Nacional Protegido |Parque Nacional |Reserva Nacional |Monumento Natural |Área Marina y Costera Protegida (de Múltiples Usos )?)+/i, '');
 
 /** Un lugar como cuadro: foto arriba, nombre y a cuántos km (o su región). */
 export function CuadroLugar({ lugar, km, detalle }: { lugar: Lugar; km?: number; detalle?: string }) {

@@ -156,10 +156,10 @@ export default function Inicio() {
         })}
       </View>
 
-      {/* Lugares en cuadrícula: los más cercanos si das tu ubicación; si no, los del sur */}
-      <Seccion texto={distancias ? 'Lugares cerca de ti' : 'Lugares del sur'} accion="Ver todos" onPress={() => router.navigate('/cerca')} />
+      {/* Parques nacionales en cuadrícula: los más cercanos si das tu ubicación; si no, los del sur */}
+      <Seccion texto={distancias ? 'Parques nacionales cerca de ti' : 'Parques nacionales del sur'} accion="Todos los lugares" onPress={() => router.navigate('/cerca')} />
       <View style={{ paddingHorizontal: 16, gap: 10 }}>
-        <GrillaLugares lista={ordenCercania(distancias ? lugaresVisibles : lugaresDelSur()).slice(0, 6)} />
+        <GrillaLugares lista={ordenCercania(distancias ? lugaresVisibles : lugaresDelSur()).filter((l) => l.properties.tipo === 'parque').slice(0, 6)} />
         <BotonCercania />
       </View>
 

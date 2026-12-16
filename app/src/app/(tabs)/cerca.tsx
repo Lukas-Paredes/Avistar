@@ -21,10 +21,10 @@ import { color, nivelColor } from '../../tema';
 
 type Filtro = 'todos' | 'parques' | 'humedales';
 const FILTROS: { id: Filtro; texto: string }[] = [
-  { id: 'todos', texto: 'Todos' }, { id: 'parques', texto: 'Parques y reservas' }, { id: 'humedales', texto: 'Humedales' },
+  { id: 'todos', texto: 'Todos' }, { id: 'parques', texto: 'Parques nacionales' }, { id: 'humedales', texto: 'Humedales' },
 ];
 const pasa = (f: Filtro, l: Lugar) =>
-  f === 'todos' || (f === 'humedales' ? l.properties.tipo === 'humedal' : l.properties.tipo !== 'humedal');
+  f === 'todos' || (f === 'humedales' ? l.properties.tipo === 'humedal' : l.properties.tipo === 'parque');
 
 function Foto({ l }: { l: Lugar }) {
   const a = fichaLugar(l.properties.id)?.foto?.archivo;

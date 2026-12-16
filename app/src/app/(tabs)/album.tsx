@@ -28,7 +28,7 @@ function Chip({ texto, activo, onPress }: { texto: string; activo: boolean; onPr
   );
 }
 
-function Grupo({ titulo, detalle, vistas, total, onPress }: { titulo: string; detalle: string; vistas: number; total: number; onPress: () => void }) {
+function Grupo({ titulo, detalle, vistas, total, onPress, sur }: { titulo: string; detalle: string; vistas: number; total: number; onPress: () => void; sur?: boolean }) {
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${titulo}. ${vistas} de ${total} aves vistas`}
       style={{ backgroundColor: color.tarjeta, borderRadius: 16, padding: 14, gap: 8, borderWidth: 1, borderColor: color.borde }}>
@@ -39,7 +39,7 @@ function Grupo({ titulo, detalle, vistas, total, onPress }: { titulo: string; de
         </View>
         <Ionicons name="chevron-forward" size={22} color={color.bosque} />
       </View>
-      <Progreso vistas={vistas} total={total} />
+      <Progreso vistas={vistas} total={total} deQue={sur ? 'aves del sur' : 'aves'} />
     </Pressable>
   );
 }
@@ -76,7 +76,7 @@ export default function Album() {
       const lista = modo === 'colecciones' ? COLECCIONES.filter((c) => !(soloSur && c.id === 'sur')) : TIPOS;
       return lista.map((c) => {
         const { n, v } = contar(c.ids());
-        return n ? <Grupo key={c.id} titulo={c.titulo} detalle={c.detalle} vistas={v} total={n} onPress={() => abrir(c.id)} /> : null;
+        return n ? <Grupo key={c.id} titulo={c.titulo} detalle={c.detalle} vistas={v} total={n} sur={soloSur} onPress={() => abrir(c.id)} /> : null;
       });
     }
     if (modo === 'region') {

@@ -4,20 +4,20 @@ import { router } from 'expo-router';
 import { Pressable, View } from 'react-native';
 import { Text } from './Texto';
 import { TEXTO_NIVEL } from '../datos';
-import { fichaLugar } from '../datos/explorar';
+import { aveDePortadaDeLugar, fichaLugar } from '../datos/explorar';
 import { FOTOS_LUGARES } from '../datos/reales/lugares_fotos.generado';
 import type { Especie, Lugar, Nivel } from '../datos/tipos';
 import { color, letra, nivelColor } from '../tema';
 import { FotoAve } from './FotoAve';
 
-export function Progreso({ vistas, total, claro, sinTexto }: { vistas: number; total: number; claro?: boolean; sinTexto?: boolean }) {
+export function Progreso({ vistas, total, claro, sinTexto, deQue = 'aves' }: { vistas: number; total: number; claro?: boolean; sinTexto?: boolean; deQue?: string }) {
   const pct = total ? Math.round((vistas / total) * 100) : 0;
   return (
-    <View accessible accessibilityLabel={`${vistas} de ${total} aves vistas`} style={{ gap: 4 }}>
+    <View accessible accessibilityLabel={`${vistas} de ${total} ${deQue} vistas`} style={{ gap: 4 }}>
       <View style={{ height: 10, borderRadius: 999, backgroundColor: claro ? 'rgba(255,255,255,0.3)' : color.borde, overflow: 'hidden' }}>
         <View style={{ width: `${Math.max(pct, vistas ? 3 : 0)}%`, height: '100%', backgroundColor: claro ? '#fff' : color.bosque, borderRadius: 999 }} />
       </View>
-      {!sinTexto && <Text style={{ fontSize: 14, color: claro ? '#fff' : color.textoSuave, fontWeight: '600' }}>{vistas} de {total} aves vistas</Text>}
+      {!sinTexto && <Text style={{ fontSize: 14, color: claro ? '#fff' : color.textoSuave, fontWeight: '600' }}>{vistas} de {total} {deQue} vistas</Text>}
     </View>
   );
 }
@@ -30,7 +30,10 @@ export function TarjetaAve({ especie, vista, nivel, lugarId }: { especie: Especi
         accessibilityLabel={`${especie.nombre_comun}${vista ? ', vista' : ''}${nivel ? `, ${TEXTO_NIVEL[nivel]} ahora` : ''}. Abrir ficha`}>
         <FotoAve especie={especie} vista={vista} alto={120} redondeo={0} />
         <View style={{ padding: 8, gap: 2 }}>
-          <Text style={{ fontSize: 16, fontWeight: '700', color: color.texto }} numberOfLines={2}>{especie.nombre_comun}</Text>
+          <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 2 }}>
+            <Text style={{ flex: 1, fontSize: 16, fontWeight: '700', color: color.texto }} numberOfLines={2}>{especie.nombre_comun}</Text>
+            <Ionicons name="chevron-forward" size={18} color={color.textoSuave} style={{ marginTop: 2 }} />
+          </View>
           {nivel ? (
             <Text style={{ fontSize: 13, fontWeight: '700', color: nivelColor[nivel] }}>{TEXTO_NIVEL[nivel]} ahora</Text>
           ) : (
@@ -57,6 +60,8 @@ export function FotoLugar({ lugar, alto, sinTexto }: { lugar: Lugar; alto: numbe
   return foto ? (
     <Image source={foto} style={{ height: alto, width: '100%' }} contentFit="cover" cachePolicy="disk"
       accessibilityLabel={`Foto de ${lugar.properties.nombre}`} />
+  ) : sinTexto && aveDePortadaDeLugar(lugar.properties.id) ? (
+    <FotoAve especie={aveDePortadaDeLugar(lugar.properties.id)!} vista={false} alto={alto} redondeo={0} atenuar={false} />
   ) : sinTexto ? (
     <View style={{ height: alto, backgroundColor: `${color.textoSuave}1F`, alignItems: 'center', justifyContent: 'center' }}>
       <Ionicons name={lugar.properties.tipo === 'humedal' ? 'water-outline' : 'leaf-outline'} size={30} color={color.textoSuave} />

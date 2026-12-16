@@ -6,14 +6,14 @@ import { Linking, Pressable, ScrollView, View } from 'react-native';
 import { Text } from '../../componentes/Texto';
 import { useEstado } from '../../almacen/Estado';
 import { useUbicacion } from '../../almacen/Ubicacion';
-import { BotonCercania } from '../../componentes/Cercania';
+import { BotonCercania, nombreSinTipo } from '../../componentes/Cercania';
 import { textoDistancia } from '../../datos/geo';
 import { Canto } from '../../componentes/Canto';
 import { LineaCredito } from '../../componentes/Creditos';
 import { FranjaPlumaje } from '../../componentes/Marca';
 import { FotoAve } from '../../componentes/FotoAve';
 import { especie, MESES, mesActual, TEXTO_NIVEL, textoDe } from '../../datos';
-import { dondeVerAve, nombreCorto, regionDe } from '../../datos/explorar';
+import { dondeVerAve, nombreCorto, PILOTO, regionDe, regionesDe } from '../../datos/explorar';
 import { color, nivelColor } from '../../tema';
 
 const CATEGORIA: Record<string, string> = {
@@ -23,6 +23,9 @@ const CATEGORIA: Record<string, string> = {
 /** 12 cuadritos: en qué meses se ha visto en ese lugar. */
 function Meses({ porMes }: { porMes: (string | null)[] }) {
   const mes = mesActual();
+  // Si hay registros los 12 meses, la barra no dice nada: mejor una frase. La barra queda solo para las de temporada.
+  if (porMes.every(Boolean))
+    return <Text style={{ fontSize: 13, color: color.textoSuave }}>Se ve todo el año</Text>;
   return (
     <View style={{ flexDirection: 'row', gap: 3 }} accessible
       accessibilityLabel={`Meses con registros: ${porMes.map((n, i) => (n ? MESES[i] : null)).filter(Boolean).join(', ')}`}>
@@ -53,7 +56,11 @@ export default function FichaAve() {
   if (!e) return <Text>No encontramos esta ave.</Text>;
   const vista = vistas.has(e.id);
   const texto = textoDe(e.id);
-  const donde = dondeVerAve(e.id);
+  // Con tu ubicación: del más cercano al más lejano. Sin ella: primero el sur (La Araucanía, Los Ríos, Los Lagos).
+  const dondeBase = dondeVerAve(e.id);
+  const donde = distancias
+    ? dondeBase.slice().sort((a, b) => (distancias.get(a.lugar.properties.id) ?? 1e9) - (distancias.get(b.lugar.properties.id) ?? 1e9))
+    : dondeBase.slice().sort((a, b) => Number(regionesDe(b.lugar).some((r) => PILOTO.includes(r))) - Number(regionesDe(a.lugar).some((r) => PILOTO.includes(r))));
   const mes = mesActual();
   const esteMes = donde.filter((d) => d.porMes[mes - 1]);
   const muyProbable = esteMes.filter((d) => d.porMes[mes - 1] === 'muy_probable');
@@ -66,7 +73,7 @@ export default function FichaAve() {
   const chile = e.conservacion.chile?.categoria;
   const cat = chile ?? e.conservacion.uicn?.categoria;
   const linea = [e.estatus ? ESTATUS[e.estatus] : null, e.endemica ? 'Solo en Chile' : null, cat ? CATEGORIA[cat] ?? cat : null].filter(Boolean).join(' · ');
-  const corto = (n: string) => n.replace(/^(Parque Nacional|Reserva Nacional|Monumento Natural|Santuario de la Naturaleza|Sitio RHRAP) /, '');
+  const corto = nombreSinTipo;
 
   return (
     <View style={{ flex: 1, backgroundColor: color.fondo }}>
@@ -104,6 +111,19 @@ export default function FichaAve() {
               </View>
             )}
           </View>
+
+          {texto && (
+            <View style={{ backgroundColor: color.tarjeta, borderRadius: 16, borderWidth: 1, borderColor: color.borde, padding: 14, gap: 8 }}>
+              <Text style={{ fontSize: 17, fontWeight: '800', color: color.texto }} accessibilityRole="header">Sobre esta ave</Text>
+              <Text style={{ fontSize: 16, lineHeight: 23, color: color.texto }} numberOfLines={leerMas ? undefined : 4}>{texto.resumen}</Text>
+              <Pressable onPress={() => setLeerMas(!leerMas)} accessibilityRole="button" accessibilityState={{ expanded: leerMas }}
+                style={{ minHeight: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, borderRadius: 12,
+                  borderWidth: 1.5, borderColor: color.activo }}>
+                <Ionicons name={leerMas ? 'chevron-up' : 'book-outline'} size={18} color={color.bosque} />
+                <Text style={{ color: color.bosque, fontWeight: '800', fontSize: 15 }}>{leerMas ? 'Leer menos' : 'Leer la descripción completa'}</Text>
+              </Pressable>
+            </View>
+          )}
 
           {cercanos.length > 0 ? (
             <View style={{ gap: 8 }}>
@@ -146,15 +166,6 @@ export default function FichaAve() {
             </>
           )}
 
-          {texto && (
-            <View style={{ gap: 2 }}>
-              <Text style={{ fontSize: 16, lineHeight: 23, color: color.texto }} numberOfLines={leerMas ? undefined : 3}>{texto.resumen}</Text>
-              <Pressable onPress={() => setLeerMas(!leerMas)} accessibilityRole="button" style={{ minHeight: 36, justifyContent: 'center', alignSelf: 'flex-start' }}>
-                <Text style={{ color: color.bosque, fontWeight: '700', fontSize: 14 }}>{leerMas ? 'Leer menos' : 'Leer más'}</Text>
-              </Pressable>
-            </View>
-          )}
-
           <Text style={{ fontSize: 18, fontWeight: '800', color: color.texto }} accessibilityRole="header">Dónde encontrarla</Text>
           {e.sensible && <Text style={{ fontSize: 14, color: color.textoSuave }}>Ave sensible: mostramos solo el parque, nunca el punto exacto. Mírala de lejos.</Text>}
           {donde.length === 0 && <Text style={{ fontSize: 15, color: color.textoSuave }}>Todavía no hay registros abiertos de esta ave en los lugares del mapa.</Text>}
@@ -164,8 +175,10 @@ export default function FichaAve() {
               style={{ backgroundColor: color.tarjeta, borderRadius: 16, padding: 12, gap: 8, borderWidth: 1, borderColor: color.borde }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                 <View style={{ flex: 1 }}>
-                  <Text style={{ fontSize: 16, fontWeight: '700', color: color.texto }}>{d.lugar.properties.nombre}</Text>
-                  <Text style={{ fontSize: 13, color: color.textoSuave }}>{nombreCorto(regionDe(d.lugar))}</Text>
+                  <Text style={{ fontSize: 16, fontWeight: '700', color: color.texto }}>{corto(d.lugar.properties.nombre)}</Text>
+                  <Text style={{ fontSize: 13, color: color.textoSuave }}>
+                    {distancias?.has(d.lugar.properties.id) ? `${textoDistancia(distancias.get(d.lugar.properties.id)!)} · ` : ''}{nombreCorto(regionDe(d.lugar))}
+                  </Text>
                 </View>
                 <Text style={{ fontSize: 13, fontWeight: '700', color: nivelColor[d.mejorNivel] }}>{d.mejorNivel === 'muy_probable' ? '● ' : ''}{TEXTO_NIVEL[d.mejorNivel]}</Text>
                 <Ionicons name="chevron-forward" size={20} color={color.bosque} />

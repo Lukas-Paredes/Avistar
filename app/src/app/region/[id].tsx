@@ -13,7 +13,7 @@ import { avesFrecuentes, esDestacado, especiesDeRegion, lugaresDeRegion, nombreC
 import type { Lugar } from '../../datos/tipos';
 import { color } from '../../tema';
 
-const SUBZONAS = ['Llanquihue y Osorno', 'Chiloé', 'Patagonia Verde'];
+const SUBZONAS = ['Osorno', 'Llanquihue', 'Chiloé', 'Palena'];
 
 function Seccion({ titulo, detalle }: { titulo: string; detalle?: string }) {
   return (
@@ -27,14 +27,29 @@ function Seccion({ titulo, detalle }: { titulo: string; detalle?: string }) {
 /** Destacados con foto grande; los demás lugares revisados, en una lista simple debajo. */
 function Bloque({ lista }: { lista: Lugar[] }) {
   const { distancias } = useUbicacion();
-  const grandes = lista.filter(esDestacado);
-  const otros = lista.filter((l) => !esDestacado(l));
-  // Si un grupo no tiene destacados, los 2 primeros van con foto igual, para que no quede solo una lista.
-  const cuadros = grandes.length ? grandes : otros.slice(0, 2);
-  const filas = grandes.length ? otros : otros.slice(2);
+  // Primero los parques nacionales, después los lugares destacados (populares) y al final el resto en lista.
+  const parques = lista.filter((l) => l.properties.tipo === 'parque');
+  const populares = lista.filter((l) => l.properties.tipo !== 'parque' && esDestacado(l));
+  const resto = lista.filter((l) => l.properties.tipo !== 'parque' && !esDestacado(l));
+  // Si un grupo no tiene ni parques ni destacados, los 2 primeros van con foto igual, para que no quede solo una lista.
+  const sinGrandes = !parques.length && !populares.length;
+  const cuadros = sinGrandes ? resto.slice(0, 2) : populares;
+  const filas = sinGrandes ? resto.slice(2) : resto;
+  const det = (l: Lugar) => `${avesFrecuentes(l)} aves`;
   return (
     <View style={{ gap: 10 }}>
-      <GrillaLugares lista={cuadros} detalle={(l) => `${avesFrecuentes(l)} aves frecuentes`} />
+      {parques.length > 0 && (
+        <>
+          <Text style={{ fontSize: 15, fontWeight: '800', color: color.textoSuave }}>Parques nacionales</Text>
+          <GrillaLugares lista={parques} detalle={det} />
+        </>
+      )}
+      {cuadros.length > 0 && (
+        <>
+          {!sinGrandes && <Text style={{ fontSize: 15, fontWeight: '800', color: color.textoSuave, marginTop: 4 }}>Lugares populares</Text>}
+          <GrillaLugares lista={cuadros} detalle={det} />
+        </>
+      )}
       {filas.length > 0 && (
         <View>
           <Text style={{ fontSize: 15, fontWeight: '800', color: color.textoSuave, marginTop: 4, marginBottom: 2 }}>Otros lugares</Text>
