@@ -8,6 +8,7 @@ import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { marcarHistoria } from '../../almacen/Historias';
 import { Canto } from '../../componentes/Canto';
+import { color } from '../../tema';
 import { Text } from '../../componentes/Texto';
 import { especie, fuenteFoto, MESES, textoDe } from '../../datos';
 
@@ -70,6 +71,10 @@ export default function Historia() {
           <Pressable onPress={() => router.replace(`/ave/${e.id}`)} accessibilityRole="button"
             style={{ minHeight: 48, paddingHorizontal: 16, borderRadius: 999, backgroundColor: '#FFFFFF', justifyContent: 'center' }}>
             <Text style={{ color: '#111', fontWeight: '800' }}>Ver ficha</Text>
+          </Pressable>
+          <Pressable onPress={() => router.replace(`/anotar?especie=${e.id}`)} accessibilityRole="button" accessibilityLabel={`Marcar avistamiento de ${e.nombre_comun}`}
+            style={{ minHeight: 48, paddingHorizontal: 16, borderRadius: 999, backgroundColor: color.acento, justifyContent: 'center' }}>
+            <Text style={{ color: color.acentoTexto, fontWeight: '800' }}>+ Marcar</Text>
           </Pressable>
           <Text style={{ flex: 1, color: 'rgba(255,255,255,0.75)', fontSize: 11 }} numberOfLines={2}>
             {e.foto ? `Foto: ${e.foto.autor}, ${e.foto.licencia}. ` : ''}{t ? `Texto: Wikipedia (adaptado), ${t.licencia}.` : ''}

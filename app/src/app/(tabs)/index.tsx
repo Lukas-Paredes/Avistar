@@ -72,13 +72,10 @@ export default function Inicio() {
     const aves = (cerca.length >= 3 ? cerca : avesParaVerAhora(mes).filter((e) => !e.sensible && e.foto)).slice(0, 3);
     const llega = especies.find((e) => e.estatus === 'visitante_estival' && e.meses_presente?.includes(mes) && e.zona_piloto === 'habitual'
       && e.foto && !e.sensible && !aves.includes(e));
-    const historias: Historia[] = [
-      ...aves.slice(0, 2).map((e) => ({ clave: `ave:${e.id}`, titulo: e.nombre_comun, ave: e })),
-      parque ? { clave: `lugar:${parque.properties.id}`, titulo: nombreSinTipo(parque.properties.nombre), lugar: parque } : null,
-      llega ? { clave: `ave:${llega.id}`, titulo: llega.nombre_comun, ave: llega } : null,
-      humedales[0] ? { clave: `lugar:${humedales[0].properties.id}`, titulo: nombreSinTipo(humedales[0].properties.nombre), lugar: humedales[0] } : null,
-      aves[2] ? { clave: `ave:${aves[2].id}`, titulo: aves[2].nombre_comun, ave: aves[2] } : null,
-    ].filter(Boolean) as Historia[];
+    // Historias: solo aves (las del mes cerca, más las que llegan por la temporada). Los lugares ya están en "Cerca de ti".
+    const masAves = avesParaVerAhora(mes).filter((e) => !e.sensible && e.foto && !aves.includes(e) && e !== llega);
+    const historias: Historia[] = [...aves, ...(llega ? [llega] : []), ...masAves].slice(0, 7)
+      .map((e) => ({ clave: `ave:${e.id}`, titulo: e.nombre_comun, ave: e }));
     return { parques: lista, humedales, historias };
   }, [distancias, mes]);
 
@@ -141,15 +138,16 @@ export default function Inicio() {
         </Pressable>
       </View>
 
-      {/* Historias */}
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16, gap: 12, paddingTop: 16 }}>
+      {/* Historias: aves del mes; al tocar se abre su historia */}
+      <Seccion texto={`Aves de ${MESES[mes - 1].toLowerCase()}`} />
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16, gap: 12 }}>
         {historias.map((h) => (
           <Pressable key={h.clave} accessibilityRole="button" accessibilityLabel={`Historia: ${h.titulo}`} style={{ width: 76, alignItems: 'center', gap: 4 }}
             onPress={() => { marcarHistoria(h.clave); router.push(h.ave ? `/historia/${h.ave.id}` : `/lugar/${h.lugar!.properties.id}`); }}>
             <Anillo tam={72} visto={abiertas.has(h.clave)} redondo={!!h.ave}>
               {h.ave ? <FotoAve especie={h.ave} vista={false} alto={62} redondeo={0} atenuar={false} /> : <FotoLugar lugar={h.lugar!} alto={62} sinTexto />}
             </Anillo>
-            <Text style={{ fontSize: 12, color: color.texto, textAlign: 'center' }} numberOfLines={1}>{h.titulo}</Text>
+            <Text style={{ fontSize: 12, color: color.texto, textAlign: 'center' }} numberOfLines={2}>{h.titulo}</Text>
           </Pressable>
         ))}
       </ScrollView>
@@ -225,7 +223,7 @@ export default function Inicio() {
       {/* Este mes en (el lugar que estás mirando) */}
       {parque && avesParque.length > 0 && (
         <>
-          <Seccion texto={`Aves de ${MESES[mes - 1].toLowerCase()} en ${nombreSinTipo(parque.properties.nombre)}`} accion="Ver todas" onPress={() => router.push(`/aves/${parque.properties.id}`)} />
+          <Seccion texto={`Este mes en ${nombreSinTipo(parque.properties.nombre)}`} accion="Ver todas" onPress={() => router.push(`/aves/${parque.properties.id}`)} />
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16, gap: 12 }}>
             {avesParque.slice(0, 12).map(({ especie: e }) => (
               <Pressable key={e.id} onPress={() => router.push(`/ave/${e.id}`)} accessibilityRole="button" accessibilityLabel={e.nombre_comun}
