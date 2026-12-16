@@ -13,7 +13,7 @@ export function Pluma({ alto = 30, colores, raquis }: { alto?: number; colores?:
   const id = `pl${++n}`;
   const c = colores ?? temaActual.plumaje;
   return (
-    <Svg width={(alto * 40) / 60} height={alto} viewBox="0 0 40 60" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+    <Svg width={(alto * 40) / 60} height={alto} viewBox="0 0 40 60">
       <Defs><ClipPath id={id}><Path d={PLUMA} /></ClipPath></Defs>
       <G clipPath={`url(#${id})`}>
         {c.map((k, i) => <Rect key={i} x={0} y={4 + i * 7.43} width={40} height={8} fill={k} />)}
