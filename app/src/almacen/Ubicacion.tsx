@@ -10,9 +10,11 @@ interface Ctx {
   estado: EstadoUbicacion;
   /** km desde tu ubicación a cada lugar (por id), o null si no la sabemos. */
   distancias: Map<string, number> | null;
+  /** [longitud, latitud] de tu ubicación, solo en memoria. */
+  punto: [number, number] | null;
   pedir: () => void;
 }
-const Contexto = createContext<Ctx>({ estado: 'sin_pedir', distancias: null, pedir: () => {} });
+const Contexto = createContext<Ctx>({ estado: 'sin_pedir', distancias: null, punto: null, pedir: () => {} });
 
 export function ProveedorUbicacion({ children }: { children: ReactNode }) {
   const [estado, setEstado] = useState<EstadoUbicacion>('sin_pedir');
@@ -55,7 +57,7 @@ export function ProveedorUbicacion({ children }: { children: ReactNode }) {
     return new Map(lugares.map((l) => [l.properties.id, distanciaKm(punto[0], punto[1], l)]));
   }, [punto]);
 
-  return <Contexto.Provider value={{ estado, distancias, pedir }}>{children}</Contexto.Provider>;
+  return <Contexto.Provider value={{ estado, distancias, punto, pedir }}>{children}</Contexto.Provider>;
 }
 
 export const useUbicacion = () => useContext(Contexto);

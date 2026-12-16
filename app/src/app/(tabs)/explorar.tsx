@@ -5,7 +5,10 @@ import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, TextInput, View } from 'react-native';
 import { useEstado } from '../../almacen/Estado';
-import { Progreso, TarjetaAve } from '../../componentes/Tarjetas';
+import { useUbicacion } from '../../almacen/Ubicacion';
+import { BotonCercania } from '../../componentes/Cercania';
+import { textoDistancia } from '../../datos/geo';
+import { TarjetaAve } from '../../componentes/Tarjetas';
 import { Text } from '../../componentes/Texto';
 import { buscarEspecies, buscarLugares } from '../../datos';
 import {
@@ -40,6 +43,12 @@ export default function Explorar() {
   const aves = useMemo(() => (buscando ? buscarEspecies(q).slice(0, 30) : []), [q, buscando]);
   const sitios = useMemo(() => (buscando ? buscarLugares(q).slice(0, 8) : []), [q, buscando]);
   const resto = REGIONES.filter((r) => !PILOTO.includes(r) && lugaresDeRegion(r).length > 0);
+  const [verResto, setVerResto] = useState(false);
+  const { distancias } = useUbicacion();
+  // Las 3 regiones del sur son las protagonistas: con tu ubicación, la más cercana primero.
+  const protas = PILOTO.map((r) => ({
+    r, km: distancias ? Math.min(...lugaresDeRegion(r).map((l) => distancias.get(l.properties.id) ?? Infinity)) : undefined,
+  })).sort((a, b) => (a.km ?? 0) - (b.km ?? 0));
 
   return (
     <ScrollView style={{ flex: 1, backgroundColor: color.fondo }} keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 32 }}>
@@ -66,7 +75,9 @@ export default function Explorar() {
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={{ fontSize: 16, fontWeight: '700', color: color.texto }} numberOfLines={2}>{l.properties.nombre}</Text>
-                <Text style={{ fontSize: 13, color: color.textoSuave }}>{nombreCorto(l.properties.region.split(',')[0])}</Text>
+                <Text style={{ fontSize: 13, color: color.textoSuave }}>
+                  {nombreCorto(l.properties.region.split(',')[0])}{distancias?.has(l.properties.id) ? ` · ${textoDistancia(distancias.get(l.properties.id)!)}` : ''}
+                </Text>
               </View>
               <Ionicons name="chevron-forward" size={20} color={color.bosque} />
             </Pressable>
@@ -79,51 +90,66 @@ export default function Explorar() {
         </>
       ) : (
         <>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
-            <Chip texto="Todas" activo onPress={() => router.push('/coleccion/todas')} />
-            {COLECCIONES.map((c) => <Chip key={c.id} texto={c.titulo.replace(/^Aves (del?|de la) /, '')} onPress={() => router.push(`/coleccion/${c.id}`)} />)}
-          </ScrollView>
-
-          <Titulo texto="El sur" />
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
-            {PILOTO.map((r) => {
-              const f = fotoDeLugar(lugarDePortada(r)?.properties.id);
-              const n = lugaresDeRegion(r).length;
-              return (
-                <Pressable key={r} onPress={() => router.push(`/region/${slug(r)}`)} accessibilityRole="button" accessibilityLabel={`${nombreCorto(r)}, ${n} lugares`}
-                  style={{ width: '47%', flexGrow: 1, height: 120, borderRadius: 18, overflow: 'hidden', backgroundColor: color.osc }}>
-                  {f && <Image source={f} style={{ position: 'absolute', width: '100%', height: '100%' }} contentFit="cover" />}
-                  <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingVertical: 8, paddingHorizontal: 12, backgroundColor: `${color.osc}D9` }}>
-                    <Text style={{ fontSize: 17, fontWeight: '800', color: '#FFFFFF' }}>{nombreCorto(r)}</Text>
-                    <Text style={{ fontSize: 12, color: '#FFFFFF' }}>{n} lugares</Text>
+          <Titulo texto="Elige una región" />
+          <Text style={{ fontSize: 14, color: color.textoSuave, marginTop: -8 }}>
+            {distancias ? 'La más cercana a ti primero.' : 'Partimos por el sur: La Araucanía, Los Ríos y Los Lagos.'}
+          </Text>
+          {protas.map(({ r, km }) => {
+            const f = fotoDeLugar(lugarDePortada(r)?.properties.id);
+            const n = lugaresDeRegion(r).length;
+            const ids = especiesDeRegion(r);
+            return (
+              <Pressable key={r} onPress={() => router.push(`/region/${slug(r)}`)} accessibilityRole="button"
+                accessibilityLabel={`${nombreCorto(r)}, ${n} lugares, ${ids.size} aves${km != null ? `, ${textoDistancia(km)}` : ''}`}
+                style={({ pressed }) => ({ height: 168, borderRadius: 22, overflow: 'hidden', backgroundColor: color.osc, opacity: pressed ? 0.9 : 1 })}>
+                {f && <Image source={f} style={{ position: 'absolute', width: '100%', height: '100%' }} contentFit="cover" />}
+                {km != null && (
+                  <View style={{ position: 'absolute', top: 10, right: 10, flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: color.tarjeta,
+                    borderRadius: 99, paddingHorizontal: 10, paddingVertical: 5 }}>
+                    <Ionicons name="navigate" size={13} color={color.bosque} />
+                    <Text style={{ fontSize: 13, fontWeight: '700', color: color.bosque }}>{km < 0.05 ? 'Estás aquí' : textoDistancia(km)}</Text>
                   </View>
-                </Pressable>
-              );
-            })}
-          </View>
+                )}
+                <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingVertical: 10, paddingHorizontal: 14, backgroundColor: `${color.osc}D9` }}>
+                  <Text style={{ fontSize: 24, fontWeight: '800', color: '#FFFFFF' }}>{nombreCorto(r)}</Text>
+                  <Text style={{ fontSize: 13, color: '#FFFFFF' }}>{ids.size} aves · {n} lugares</Text>
+                </View>
+              </Pressable>
+            );
+          })}
+          <BotonCercania texto="Ordenar por cercanía" />
           <Pressable onPress={() => router.push('/buscar-parque')} accessibilityRole="button"
             style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44 }}>
             <Ionicons name="leaf-outline" size={18} color={color.bosque} />
-            <Text style={{ fontSize: 15, fontWeight: '700', color: color.bosque }}>Ver todos los parques, reservas y humedales</Text>
+            <Text style={{ fontSize: 15, fontWeight: '700', color: color.bosque }}>{distancias ? 'Ver los lugares más cercanos' : 'Buscar un parque, reserva o humedal'}</Text>
           </Pressable>
 
-          <Titulo texto="Resto de Chile" />
-          {resto.map((r) => {
+          <Titulo texto="Colecciones" />
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+            {COLECCIONES.map((c) => <Chip key={c.id} texto={c.titulo} onPress={() => router.push(`/coleccion/${c.id}`)} />)}
+            <Chip texto="Todas las aves" onPress={() => router.push('/coleccion/todas')} />
+          </View>
+
+          <Pressable onPress={() => setVerResto(!verResto)} accessibilityRole="button" accessibilityState={{ expanded: verResto }}
+            style={{ flexDirection: 'row', alignItems: 'center', minHeight: 52, marginTop: 6, paddingHorizontal: 14, borderRadius: 16,
+              backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde }}>
+            <View style={{ flex: 1 }}>
+              <Text style={{ fontSize: 17, fontWeight: '800', color: color.texto }}>Resto de Chile</Text>
+              <Text style={{ fontSize: 13, color: color.textoSuave }}>{resto.length} regiones más</Text>
+            </View>
+            <Ionicons name={verResto ? 'chevron-up' : 'chevron-down'} size={22} color={color.bosque} />
+          </Pressable>
+          {verResto && resto.map((r) => {
+            const n = lugaresDeRegion(r).length;
             const ids = especiesDeRegion(r);
             const v = [...ids].filter((id) => vistas.has(id)).length;
-            const n = lugaresDeRegion(r).length;
             return (
               <Pressable key={r} onPress={() => router.push(`/region/${slug(r)}`)} accessibilityRole="button"
                 accessibilityLabel={`${nombreCorto(r)}, ${n} lugares, ${v} de ${ids.size} aves vistas`}
-                style={{ backgroundColor: color.tarjeta, borderRadius: 18, padding: 14, gap: 8, borderWidth: 1, borderColor: color.borde }}>
-                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                  <View style={{ flex: 1 }}>
-                    <Text style={{ fontSize: 18, fontWeight: '800', color: color.texto }}>{nombreCorto(r)}</Text>
-                    <Text style={{ fontSize: 13, color: color.textoSuave }}>{n} {n === 1 ? 'lugar' : 'lugares'}</Text>
-                  </View>
-                  <Ionicons name="chevron-forward" size={22} color={color.bosque} />
-                </View>
-                {ids.size > 0 && <Progreso vistas={v} total={ids.size} />}
+                style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 52, paddingHorizontal: 14, borderBottomWidth: 1, borderColor: color.borde }}>
+                <Text style={{ flex: 1, fontSize: 16, fontWeight: '700', color: color.texto }}>{nombreCorto(r)}</Text>
+                <Text style={{ fontSize: 13, color: color.textoSuave }}>{ids.size} aves · {n} {n === 1 ? 'lugar' : 'lugares'}</Text>
+                <Ionicons name="chevron-forward" size={18} color={color.bosque} />
               </Pressable>
             );
           })}

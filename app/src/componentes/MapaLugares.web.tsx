@@ -10,6 +10,7 @@ export const MapaLugares = forwardRef<MapaRef, MapaProps>(function MapaLugares({
   const html = useMemo(() => mapaHtml(coleccionLugares), []);
   useImperativeHandle(ref, () => ({
     centrar: (lon, lat, marcar) => (marco.current?.contentWindow as any)?.centrar?.(lon, lat, marcar),
+    encuadrar: (o, s, e, n) => (marco.current?.contentWindow as any)?.encuadrar?.(o, s, e, n),
   }));
   useEffect(() => {
     const oir = (e: MessageEvent) => {

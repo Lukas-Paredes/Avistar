@@ -11,9 +11,9 @@ import { BotonCercania, GrillaLugares, useOrdenCercania } from '../../componente
 import { FotoAve } from '../../componentes/FotoAve';
 import { Plumaje } from '../../componentes/Marca';
 import { Text } from '../../componentes/Texto';
-import { especie, especies, fuenteFoto, lugar, lugares, mesActual, textoDe } from '../../datos';
+import { especie, especies, fuenteFoto, lugar, lugares, MESES, mesActual, textoDe } from '../../datos';
 import {
-  aveDePortada, avesParaVerAhora, COLECCIONES, fichaLugar, lugarDePortada, lugaresDelSur, lugaresDeRegion, nombreCorto, PILOTO, slug,
+  aveDePortada, avesCercaEsteMes, avesParaVerAhora, COLECCIONES, fichaLugar, lugarDePortada, lugaresDelSur, lugaresDeRegion, nombreCorto, PILOTO, slug,
 } from '../../datos/explorar';
 import { FOTOS_LUGARES } from '../../datos/reales/lugares_fotos.generado';
 import { color, plumajeSobreOsc } from '../../tema';
@@ -43,7 +43,9 @@ function AveDelDia() {
   const lista = especies.filter((e) => e.foto && textoDe(e.id) && delSur.has(e.id));
   const e = lista[Math.floor(Date.now() / 86400000) % Math.max(lista.length, 1)];
   if (!e) return null;
-  const dato = textoDe(e.id)!.resumen.split(/(?<=\.)\s/)[0];
+  // Mejor un dato curioso que la definición ("es una especie de ave…"), que además a veces usa otro nombre común.
+  const frases = textoDe(e.id)!.resumen.split(/(?<=\.)\s+/).filter((f) => f.length > 30);
+  const dato = frases.find((f) => !/es una especie|^(El|La|Los|Las) [^.]*\(/.test(f)) ?? frases[0] ?? '';
   return (
     <Pressable onPress={() => router.push(`/ave/${e.id}`)} accessibilityRole="button" accessibilityLabel={`Ave del día: ${e.nombre_comun}. ${dato}`}
       style={{ marginHorizontal: 16, backgroundColor: color.tarjeta, borderRadius: 20, overflow: 'hidden', borderWidth: 1, borderColor: color.borde, flexDirection: 'row' }}>
@@ -63,7 +65,9 @@ export default function Inicio() {
   const { distancias } = useUbicacion();
   const ordenCercania = useOrdenCercania();
   const mes = mesActual();
-  const ahora = avesParaVerAhora(mes);
+  const cerca = distancias ? avesCercaEsteMes(distancias, mes) : [];
+  const ahora = cerca.length >= 3 ? cerca : avesParaVerAhora(mes);
+  const usadas = new Set<string>();
   const colores = plumajeSobreOsc();
   const portada = fotoDeLugar('parque-nacional-vicente-perez-rosales') ?? fotoDeLugar(lugarDePortada(PILOTO[2])?.properties.id);
 
@@ -102,14 +106,17 @@ export default function Inicio() {
         <Ionicons name="chevron-forward" size={24} color={color.acentoTexto} />
       </Pressable>
 
-      {/* Aves para ver ahora en el sur */}
+      {/* Aves muy probables este mes: cerca de ti si das tu ubicación; si no, en el sur */}
       {ahora.length > 0 && (
         <>
-          <Seccion texto="Las puedes ver ahora" accion="Ver más" onPress={() => router.push('/coleccion/sur')} />
+          <Seccion texto={distancias ? 'Cerca de ti este mes' : 'Este mes en el sur'} accion="Ver más" onPress={() => router.push('/coleccion/sur')} />
+          <Text style={{ fontSize: 14, color: color.textoSuave, paddingHorizontal: 16, marginTop: -6, marginBottom: 10 }}>
+            {distancias ? `Aves muy probables en ${MESES[mes - 1].toLowerCase()} a menos de 50 km de ti` : `Aves muy probables en ${MESES[mes - 1].toLowerCase()} en La Araucanía, Los Ríos y Los Lagos`}
+          </Text>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16, gap: 10 }}>
             {ahora.map((e) => (
               <Pressable key={e.id} onPress={() => router.push(`/ave/${e.id}`)} accessibilityRole="button"
-                accessibilityLabel={`${e.nombre_comun}. Muy probable en el sur este mes`} style={{ width: 136, gap: 4 }}>
+                accessibilityLabel={`${e.nombre_comun}. Muy probable este mes`} style={{ width: 136, gap: 4 }}>
                 <FotoAve especie={e} vista={vistas.has(e.id)} alto={150} redondeo={18} atenuar={false} />
                 <Text style={{ fontSize: 15, fontWeight: '700', color: color.texto }} numberOfLines={1}>{e.nombre_comun}</Text>
                 <Text style={{ fontSize: 12, fontWeight: '600', color: color.ok }}>● Muy probable</Text>
@@ -127,19 +134,21 @@ export default function Inicio() {
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10, paddingHorizontal: 16 }}>
         {COLECCIONES.map((c, i) => {
           const ids = c.ids();
-          const e = aveDePortada(ids);
+          const e = aveDePortada(ids, usadas);
           const v = [...ids].filter((id) => vistas.has(id)).length;
           return (
             <Pressable key={c.id} onPress={() => router.push(`/coleccion/${c.id}`)} accessibilityRole="button"
               accessibilityLabel={`${c.titulo}. ${v} de ${ids.size} aves vistas`}
-              style={{ width: '48%', flexGrow: 1, height: 104, borderRadius: 18, overflow: 'hidden', backgroundColor: color.osc }}>
-              {e && <Image source={fuenteFoto(e)} style={{ position: 'absolute', width: '100%', height: '100%' }} contentFit="cover" />}
-              <View style={{ position: 'absolute', left: 8, right: 8, bottom: 8, flexDirection: 'row' }}>
-                <View style={{ backgroundColor: color.osc, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 5, flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 1 }}>
+              style={{ width: '47%', flexGrow: 1, maxWidth: '49%', borderRadius: 18, overflow: 'hidden', backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde }}>
+              <View style={{ height: 96, backgroundColor: color.osc }}>
+                {e && <Image source={fuenteFoto(e)} style={{ width: '100%', height: '100%' }} contentFit="cover" />}
+              </View>
+              <View style={{ paddingHorizontal: 10, paddingVertical: 8, gap: 2 }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                   <View style={{ width: 8, height: 8, borderRadius: 99, backgroundColor: colores[i % 7] }} />
-                  <Text style={{ fontSize: 13, fontWeight: '700', color: '#FFFFFF', flexShrink: 1 }} numberOfLines={1}>{c.titulo}</Text>
-                  <Text style={{ fontSize: 12, color: color.acentoClaro }}>{v}/{ids.size}</Text>
+                  <Text style={{ fontSize: 15, fontWeight: '700', lineHeight: 19, color: color.texto, flex: 1 }} numberOfLines={2}>{c.titulo}</Text>
                 </View>
+                <Text style={{ fontSize: 13, color: color.textoSuave }}>{v} de {ids.size}</Text>
               </View>
             </Pressable>
           );

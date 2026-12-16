@@ -155,10 +155,23 @@ export function avesParaVerAhora(mes: number, cuantas = 10) {
     .map((x) => x.e);
 }
 
-/** Ave con foto que representa una colección (la registrada en más lugares). */
-export function aveDePortada(ids: Set<string>) {
-  return [...ids].map((id) => especie(id)).filter((e): e is Especie => !!e?.foto)
+/** Aves muy probables este mes en lugares a menos de `km` de ti (las que están en más lugares cercanos primero). */
+export function avesCercaEsteMes(distancias: Map<string, number>, mes: number, km = 50, cuantas = 10) {
+  const cuenta = new Map<string, number>();
+  distancias.forEach((d, lugarId) => {
+    if (d > km) return;
+    for (const p of presenciaDe({ lugar: lugarId })) if (p.porMes[mes - 1] === 'muy_probable') cuenta.set(p.especie, (cuenta.get(p.especie) ?? 0) + 1);
+  });
+  return [...cuenta].map(([id, n]) => ({ e: especie(id), n })).filter((x): x is { e: Especie; n: number } => !!x.e?.foto)
+    .sort((a, b) => b.n - a.n).slice(0, cuantas).map((x) => x.e);
+}
+
+/** Ave con foto que representa una colección (la registrada en más lugares). `usadas` evita repetir la misma foto en dos colecciones. */
+export function aveDePortada(ids: Set<string>, usadas?: Set<string>) {
+  const e = [...ids].map((id) => especie(id)).filter((x): x is Especie => !!x?.foto && !usadas?.has(x.id))
     .sort((a, b) => presenciaDe({ especie: b.id }).length - presenciaDe({ especie: a.id }).length)[0];
+  if (e) usadas?.add(e.id);
+  return e;
 }
 
 /** Lugar con foto que representa una región (parques primero, luego los con más aves). */
@@ -178,3 +191,9 @@ export function lugaresDelSur() {
   }
   return cacheSur;
 }
+
+/** Chiloé (Isla Grande y sus islas): al oeste de -73,3° y al sur de -41,81°. Calbuco y la costa continental quedan fuera. */
+export const enChiloe = (l: Lugar) => {
+  const [lon, lat] = l.properties.centro;
+  return regionDe(l) === 'Región de Los Lagos' && lon < -73.3 && lat < -41.81 && lat > -43.6;
+};

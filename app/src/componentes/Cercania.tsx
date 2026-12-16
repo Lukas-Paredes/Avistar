@@ -14,9 +14,9 @@ export const nombreSinTipo = (n: string) =>
   n.replace(/^(Parque Nacional|Reserva Nacional|Monumento Natural|Santuario de la Naturaleza|Sitio RHRAP) /, '');
 
 /** Un lugar como cuadro: foto arriba, nombre y a cuántos km (o su región). */
-export function CuadroLugar({ lugar, km }: { lugar: Lugar; km?: number }) {
+export function CuadroLugar({ lugar, km, detalle }: { lugar: Lugar; km?: number; detalle?: string }) {
   const p = lugar.properties;
-  const abajo = km != null ? textoDistancia(km) : nombreCorto(p.region.split(',')[0]);
+  const abajo = [km != null ? textoDistancia(km) : null, detalle ?? (km != null ? null : nombreCorto(p.region.split(',')[0]))].filter(Boolean).join(' · ');
   return (
     <Pressable onPress={() => router.push(`/lugar/${p.id}`)} accessibilityRole="button" accessibilityLabel={`${p.nombre}, ${abajo}`}
       style={({ pressed }) => ({ width: '47%', flexGrow: 1, maxWidth: '49%', backgroundColor: color.tarjeta, borderRadius: 18, overflow: 'hidden',
@@ -33,11 +33,11 @@ export function CuadroLugar({ lugar, km }: { lugar: Lugar; km?: number }) {
   );
 }
 
-export function GrillaLugares({ lista }: { lista: Lugar[] }) {
+export function GrillaLugares({ lista, detalle }: { lista: Lugar[]; detalle?: (l: Lugar) => string }) {
   const { distancias } = useUbicacion();
   return (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
-      {lista.map((l) => <CuadroLugar key={l.properties.id} lugar={l} km={distancias?.get(l.properties.id)} />)}
+      {lista.map((l) => <CuadroLugar key={l.properties.id} lugar={l} km={distancias?.get(l.properties.id)} detalle={detalle?.(l)} />)}
     </View>
   );
 }
