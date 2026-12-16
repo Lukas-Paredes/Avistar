@@ -1,0 +1,17 @@
+{
+ "_nota": "Fotos de lugares revisadas a ojo y descartadas (no muestra el lugar, collage u oscura). Clave: id del lugar.",
+ "monumento-natural-contulmo": [
+  "https://commons.wikimedia.org/wiki/File:Lophosoria_quadripinnata-env%C3%A9s.JPG",
+  "https://commons.wikimedia.org/wiki/File:Monumento_Natural_Contulmo.jpg"
+ ],
+ "parque-nacional-nahuelbuta": [
+  "https://commons.wikimedia.org/wiki/File:PNahuelbutacollage.png",
+  "https://commons.wikimedia.org/wiki/File:Alsodes_barroi.jpg"
+ ],
+ "reserva-nacional-futaleufu": [
+  "https://commons.wikimedia.org/wiki/File:Bosque_templado_Lluvioso_de_los_Andes_Australes.jpg"
+ ],
+ "parque-nacional-volcan-isluga": [
+  "https://commons.wikimedia.org/wiki/File:Isluga_National_Park_Panorama.jpg"
+ ]
+}
