@@ -2,7 +2,7 @@
 """Revisa datos/procesados/lugares.geojson: cada lugar con nombre, región y polígono válido.
 
 Uso:
-    python3 herramientas/validar_lugares.py [ruta.geojson]
+    python3 herramientas/validar_lugares.py [ruta.geojson]   (también sirve para datos/procesados/zonas_aves.geojson)
 
 Sale con código 0 si todo está bien y 1 si hay problemas (y los lista).
 """
@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from procesar_snaspe import SALIDA, anillo_valido, area_con_signo, punto_en_poligono  # noqa: E402
 
-TIPOS = {"parque", "reserva", "monumento", "otro"}
+TIPOS = {"parque", "reserva", "monumento", "humedal", "otro"}
 # Chile continental, insular (Rapa Nui, Juan Fernández, Salas y Gómez) y su mar.
 LON_MIN, LON_MAX = -110.0, -66.0
 LAT_MIN, LAT_MAX = -57.0, -17.0

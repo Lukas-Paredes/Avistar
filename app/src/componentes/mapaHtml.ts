@@ -32,6 +32,8 @@ var mapa = new maplibregl.Map({container:'m', style:'${ESTILO_MAPA}', center:[-7
 // que viene dentro de la app (regiones, vecinos, lagos) y los lugares se siguen viendo.
 // Descarga detallada por parque: pendiente.
 var MAR='#CFE0E6';
+// Humedales en azul agua; parques, reservas y demás zonas en verde bosque.
+var COLOR_LUGAR=['match',['get','tipo'],'humedal','#24607A','#1F4D3A'];
 var estiloSinInternet={version:8,sources:{base:{type:'geojson',data:baseChile}},layers:[
   {id:'mar',type:'background',paint:{'background-color':MAR}},
   {id:'vecinos',type:'fill',source:'base',filter:['==',['get','capa'],'pais'],paint:{'fill-color':'#E6E2D8'}},
@@ -65,13 +67,14 @@ var clicsListos=false;
 mapa.on('style.load', function(){
   agregarRelieve();
   if(mapa.getSource('lugares')) return;
-  mapa.addSource('lugares',{type:'geojson',data:lugares});
-  mapa.addLayer({id:'relleno',type:'fill',source:'lugares',paint:{'fill-color':'#1F4D3A','fill-opacity':0.35}});
-  mapa.addLayer({id:'borde',type:'line',source:'lugares',paint:{'line-color':'#1F4D3A','line-width':2}});
+  mapa.addSource('lugares',{type:'geojson',data:lugares,
+    attribution:'Áreas protegidas: BCN · Humedales y zonas: © colaboradores de OpenStreetMap (ODbL)'});
+  mapa.addLayer({id:'relleno',type:'fill',source:'lugares',paint:{'fill-color':COLOR_LUGAR,'fill-opacity':0.35}});
+  mapa.addLayer({id:'borde',type:'line',source:'lugares',paint:{'line-color':COLOR_LUGAR,'line-width':2}});
   var puntos={type:'FeatureCollection',features:lugares.features.map(function(f){
     return {type:'Feature',properties:f.properties,geometry:{type:'Point',coordinates:f.properties.centro}}})};
   mapa.addSource('centros',{type:'geojson',data:puntos});
-  mapa.addLayer({id:'punto',type:'circle',source:'centros',paint:{'circle-radius':9,'circle-color':'#1F4D3A','circle-stroke-color':'#fff','circle-stroke-width':2}});
+  mapa.addLayer({id:'punto',type:'circle',source:'centros',paint:{'circle-radius':['match',['get','tipo'],'humedal',7,9],'circle-color':COLOR_LUGAR,'circle-stroke-color':'#fff','circle-stroke-width':2}});
   if(!respaldo) mapa.addLayer({id:'nombre',type:'symbol',source:'centros',layout:{'text-field':['get','nombre'],'text-offset':[0,1.3],'text-anchor':'top','text-size':14,'text-font':['Noto Sans Bold']},
     paint:{'text-color':'#1D2420','text-halo-color':'#fff','text-halo-width':2}});
   if(clicsListos){avisar({tipo:'listo'});return;}
