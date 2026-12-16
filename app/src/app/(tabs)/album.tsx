@@ -6,7 +6,7 @@ import { FlatList, Pressable, Text, TextInput, View } from 'react-native';
 import { useEstado } from '../../almacen/Estado';
 import { FotoAve } from '../../componentes/FotoAve';
 import { Progreso, TarjetaAve } from '../../componentes/Tarjetas';
-import { buscarEspecies, especie, especies } from '../../datos';
+import { buscarEspecies, especie, especies, especiesDelSur } from '../../datos';
 import { COLECCIONES } from '../../datos/explorar';
 import { color, letra } from '../../tema';
 
@@ -15,10 +15,24 @@ export default function Album() {
   const [q, setQ] = useState('');
   const buscando = q.trim().length >= 2;
   const mias = [...vistas].map((id) => especie(id)!).filter(Boolean);
+  // Parte en el sur (La Araucanía, Los Ríos y Los Lagos); "Todo Chile" muestra las 450.
+  const [soloSur, setSoloSur] = useState(true);
+  const base = soloSur ? especiesDelSur() : especies;
+  const vistasBase = base.filter((e) => vistas.has(e.id)).length;
 
   const cabecera = (
     <View style={{ gap: 14, marginBottom: 4 }}>
-      <Progreso vistas={vistas.size} total={especies.length} />
+      <View style={{ flexDirection: 'row', gap: 8 }}>
+        {[{ v: true, t: 'Del sur' }, { v: false, t: 'Todo Chile' }].map(({ v, t: txt }) => (
+          <Pressable key={txt} onPress={() => setSoloSur(v)} accessibilityRole="button" accessibilityState={{ selected: soloSur === v }}
+            accessibilityLabel={v ? 'Ver aves de La Araucanía, Los Ríos y Los Lagos' : 'Ver todas las aves de Chile'}
+            style={{ paddingHorizontal: 16, minHeight: 44, justifyContent: 'center', borderRadius: 22, borderWidth: 1, borderColor: color.borde,
+              backgroundColor: soloSur === v ? color.bosque : color.tarjeta }}>
+            <Text style={{ fontSize: 16, fontWeight: '700', color: soloSur === v ? '#fff' : color.texto }}>{txt}</Text>
+          </Pressable>
+        ))}
+      </View>
+      <Progreso vistas={vistasBase} total={base.length} />
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: color.tarjeta, borderRadius: 14, paddingHorizontal: 12, borderWidth: 1, borderColor: color.borde }}>
         <Ionicons name="search" size={20} color={color.textoSuave} />
         <TextInput value={q} onChangeText={setQ} placeholder="Busca un ave" accessibilityLabel="Buscar ave por nombre"
@@ -65,7 +79,7 @@ export default function Album() {
   return (
     <View style={{ flex: 1, backgroundColor: color.fondo }}>
       <FlatList
-        data={buscando ? buscarEspecies(q) : []}
+        data={buscando ? buscarEspecies(q).filter((e) => !soloSur || e.zona_piloto) : []}
         keyExtractor={(e) => e.id}
         numColumns={2}
         columnWrapperStyle={{ gap: 12 }}

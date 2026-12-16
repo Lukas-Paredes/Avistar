@@ -97,7 +97,7 @@ const union = (regiones: string[]) => () => {
 };
 
 export const COLECCIONES: Coleccion[] = [
-  { id: 'sur', titulo: 'Aves del sur', detalle: 'La Araucanía, Los Ríos y Los Lagos', fuente: 'Registros en los parques de esas regiones (GBIF)', ids: union(PILOTO) },
+  { id: 'sur', titulo: 'Aves del sur', detalle: 'Las que se ven en La Araucanía, Los Ríos y Los Lagos', fuente: 'Registros en esas tres regiones desde el año 2000 (GBIF, docs/ZONA_PILOTO.md)', ids: porFiltro((e) => !!e.zona_piloto) },
   { id: 'endemicas', titulo: 'Solo en Chile', detalle: 'Aves endémicas: no viven en ningún otro país', fuente: 'Lista de especies (MMA y Wikidata)', ids: porFiltro((e) => e.endemica === true) },
   { id: 'patagonia', titulo: 'Aves de la Patagonia', detalle: 'Aysén y Magallanes', fuente: 'Registros en los parques de esas regiones (GBIF)', ids: union(['Región de Aysén del General Carlos Ibáñez del Campo', 'Región de Magallanes y Antártica Chilena']) },
   { id: 'altiplano', titulo: 'Aves del norte grande', detalle: 'Arica y Parinacota, Tarapacá y Antofagasta', fuente: 'Registros en los parques de esas regiones (GBIF)', ids: union(['Región de Arica y Parinacota', 'Región de Tarapacá', 'Región de Antofagasta']) },

@@ -59,6 +59,7 @@ export interface PropiedadesLugar {
   /** [longitud, latitud] */
   centro: [number, number];
   superficie_ha: number | null;
+  superficie_calculada_ha?: number | null;
   /** Categoría según la fuente (Parque, Reserva, Monumento, Santuario). */
   categoria_fuente?: string;
   /** 'OpenStreetMap' para humedales y zonas de datos/procesados/zonas_aves.geojson (ODbL); vacío = SNASPE (BCN). */

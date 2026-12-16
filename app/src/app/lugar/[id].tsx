@@ -6,7 +6,7 @@ import { FlatList, Linking, Pressable, Text, View } from 'react-native';
 import { useEstado } from '../../almacen/Estado';
 import { Creditos, LineaCredito } from '../../componentes/Creditos';
 import { FotoLugar, Progreso, TarjetaAve } from '../../componentes/Tarjetas';
-import { lugar, MESES, mesActual } from '../../datos';
+import { lugar, MESES, mesActual, SENSIBLE_MIN_HA } from '../../datos';
 import { enlaceEntradas } from '../../datos/entradas';
 import { avesDelLugar, fichaLugar, nombreCorto, regionesDe } from '../../datos/explorar';
 import { color } from '../../tema';
@@ -72,12 +72,15 @@ export default function Parque() {
         </Pressable>
       </View>
 
-      <Text style={{ fontSize: 24, fontWeight: '800', color: color.texto, marginTop: 8 }} accessibilityRole="header">Aves del parque</Text>
+      <Text style={{ fontSize: 24, fontWeight: '800', color: color.texto, marginTop: 8 }} accessibilityRole="header">{p.tipo === 'parque' ? 'Aves del parque' : 'Aves de este lugar'}</Text>
       <View style={{ flexDirection: 'row', gap: 8 }}>
         <Chip texto="Las puedes ver ahora" activo={soloMes} onPress={() => setSoloMes(true)} />
         <Chip texto="Todo el año" activo={!soloMes} onPress={() => setSoloMes(false)} />
       </View>
       {todas.length === 0 && <Text style={{ fontSize: 17, color: color.textoSuave }}>Aún no hay registros abiertos de aves en este lugar.</Text>}
+      {(p.superficie_ha ?? p.superficie_calculada_ha ?? 0) < SENSIBLE_MIN_HA && (
+        <Text style={{ fontSize: 15, color: color.textoSuave }}>Para cuidar a las aves amenazadas, en lugares chicos no mostramos cuáles se han visto.</Text>
+      )}
       {todas.length > 0 && aves.length === 0 && <Text style={{ fontSize: 17, color: color.textoSuave }}>No hay registros de aves en esta época. Mira "Todo el año".</Text>}
     </View>
   );
@@ -85,7 +88,9 @@ export default function Parque() {
   const pie = (
     <View style={{ marginTop: 16 }}>
       <Creditos>
-        <LineaCredito texto="Límites del lugar: Biblioteca del Congreso Nacional (uso libre citando la fuente)." />
+        <LineaCredito texto={p.fuente === 'OpenStreetMap'
+          ? 'Límites del lugar: © colaboradores de OpenStreetMap (licencia ODbL).'
+          : 'Límites del lugar: Biblioteca del Congreso Nacional (uso libre citando la fuente).'} />
         <LineaCredito texto="Qué aves hay y cuándo: registros de GBIF con licencia CC0 o CC BY 4.0." />
         {ficha?.foto && <LineaCredito texto={`Foto: ${ficha.foto.autor} · ${ficha.foto.licencia}`} />}
         {ficha?.descripcion && <LineaCredito texto={`Texto: Wikipedia${ficha.descripcion.titulo ? ` («${ficha.descripcion.titulo}»)` : ''} · ${ficha.descripcion.licencia}`} />}
