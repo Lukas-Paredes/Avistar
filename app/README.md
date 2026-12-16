@@ -31,6 +31,6 @@ El formato de los datos está en [`docs/FORMATO_DATOS_APP.md`](../docs/FORMATO_D
 ## APK de prueba (para instalar en el teléfono)
 
 Cada cambio en `main` (y cada PR que toca `app/`) arma una APK con GitHub Actions (`.github/workflows/apk.yml`).
-Para bajarla: GitHub > pestaña **Actions** > "APK de prueba" > la última ejecución en verde > **Artifacts** > `avistar-prueba-apk`.
-Se descomprime el .zip, se pasa el `.apk` al teléfono y se instala (Android pide permitir "instalar apps desconocidas").
+Enlace directo, siempre la última: https://github.com/Lukas-Paredes/Avistar/releases/download/apk-prueba/avistar-prueba.apk
+Se abre en el teléfono y se instala (Android pide permitir "instalar apps desconocidas").
 Va firmada con la llave de prueba: sirve para probar, no para Google Play.

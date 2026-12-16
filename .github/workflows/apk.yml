@@ -1,7 +1,8 @@
 name: APK de prueba
 
 # Arma una APK de prueba (Android) para instalar a mano en el teléfono.
-# Se descarga desde la pestaña "Actions" de GitHub > esta ejecución > "Artifacts".
+# Se publica con enlace directo (sin zip) en:
+# https://github.com/Lukas-Paredes/Avistar/releases/download/apk-prueba/avistar-prueba.apk
 # Va firmada con la llave de prueba de Expo: sirve para probar, NO para subir a Google Play
 # (la APK firmada para la tienda es la Tarea 11).
 
@@ -16,6 +17,9 @@ on:
 concurrency:
   group: apk-${{ github.ref }}
   cancel-in-progress: true
+
+permissions:
+  contents: write
 
 jobs:
   apk:
@@ -45,3 +49,14 @@ jobs:
           name: avistar-prueba-apk
           path: app/android/app/build/outputs/apk/release/app-release.apk
           retention-days: 30
+      - name: Publicar con enlace directo (Releases)
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/android/app/build/outputs/apk/release/app-release.apk avistar-prueba.apk
+          gh release delete apk-prueba --yes --cleanup-tag || true
+          gh release create apk-prueba avistar-prueba.apk --prerelease --target "${{ github.event.pull_request.head.sha || github.sha }}" \
+            --title "Avistar · APK de prueba" \
+            --notes "Versión de prueba para instalar a mano en Android (no es para Google Play). Se reemplaza con cada versión nueva."
