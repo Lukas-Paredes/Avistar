@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import { Pressable, Text, View } from 'react-native';
 import { TEXTO_NIVEL } from '../datos';
 import { fichaLugar } from '../datos/explorar';
+import { FOTOS_LUGARES } from '../datos/reales/lugares_fotos.generado';
 import type { Especie, Lugar, Nivel } from '../datos/tipos';
 import { color, letra, nivelColor } from '../tema';
 import { FotoAve } from './FotoAve';
@@ -50,9 +51,10 @@ export function TarjetaAve({ especie, vista, nivel, lugarId }: { especie: Especi
 
 /** Foto de un lugar, o un espacio con su nombre si todavía no hay foto con licencia. */
 export function FotoLugar({ lugar, alto, sinTexto }: { lugar: Lugar; alto: number; sinTexto?: boolean }) {
-  const foto = fichaLugar(lugar.properties.id)?.foto?.archivo;
+  const archivo = fichaLugar(lugar.properties.id)?.foto?.archivo;
+  const foto = archivo?.startsWith('local:') ? FOTOS_LUGARES[archivo.slice(6)] : archivo ? { uri: archivo } : undefined;
   return foto ? (
-    <Image source={{ uri: foto }} style={{ height: alto, width: '100%' }} contentFit="cover" cachePolicy="disk"
+    <Image source={foto} style={{ height: alto, width: '100%' }} contentFit="cover" cachePolicy="disk"
       accessibilityLabel={`Foto de ${lugar.properties.nombre}`} />
   ) : (
     <View style={{ height: alto, backgroundColor: color.bosque, justifyContent: 'flex-end', padding: 12 }}>

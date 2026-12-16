@@ -42,7 +42,24 @@ escribir('especies.json', {
 });
 
 // Foto y descripción de cada lugar (si ya existe el archivo).
-escribir('lugares_fichas.json', existe('lugares_fichas.json') ? leer('lugares_fichas.json') : []);
+// Fotos de lugares (datos/procesados/lugares_fotos/<id>.webp) → lugares_fotos.generado.ts con require fijo.
+const fichas = existe('lugares_fichas.json') ? leer('lugares_fichas.json') : [];
+const lugFotosDir = path.join(destino, 'lugares_fotos');
+fs.rmSync(lugFotosDir, { recursive: true, force: true });
+fs.mkdirSync(lugFotosDir, { recursive: true });
+const reqLugares = [];
+for (const f of fichas) {
+  if (!f.foto || !f.foto.archivo || /^https?:/.test(f.foto.archivo)) continue;
+  const o = path.join(origen, f.foto.archivo);
+  if (!fs.existsSync(o)) { f.foto = null; continue; }
+  fs.copyFileSync(o, path.join(lugFotosDir, `${f.lugar}.webp`));
+  reqLugares.push(`  ${JSON.stringify(f.lugar)}: require('./lugares_fotos/${f.lugar}.webp'),`);
+  f.foto.archivo = `local:${f.lugar}`;
+}
+fs.writeFileSync(path.join(destino, 'lugares_fotos.generado.ts'),
+  `// ARCHIVO GENERADO por scripts/preparar-datos.js. No editar.\n` +
+  `export const FOTOS_LUGARES: Record<string, number> = {\n${reqLugares.join('\n')}\n};\n`);
+escribir('lugares_fichas.json', fichas);
 
 escribir('lugares.json', leer('lugares.geojson'));
 

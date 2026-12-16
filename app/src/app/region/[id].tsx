@@ -3,7 +3,7 @@ import { Stack, useLocalSearchParams } from 'expo-router';
 import { FlatList, Text, View } from 'react-native';
 import { useEstado } from '../../almacen/Estado';
 import { Progreso, TarjetaParque } from '../../componentes/Tarjetas';
-import { avesDelLugar, especiesDeRegion, lugaresDeRegion, nombreCorto, regionPorSlug } from '../../datos/explorar';
+import { avesDelLugar, especiesDeRegion, lugaresDeRegion, nombreCorto, regionPorSlug, fichaLugar } from '../../datos/explorar';
 import { mesActual } from '../../datos';
 import { color } from '../../tema';
 
@@ -18,7 +18,8 @@ export default function Region() {
       const aves = avesDelLugar(l.properties.id, mes);
       return { l, total: aves.length, vistas: aves.filter((a) => vistas.has(a.especie.id)).length };
     })
-    .sort((a, b) => b.total - a.total);
+    // Primero los que tienen foto, después los que tienen más aves.
+    .sort((a, b) => Number(!!fichaLugar(b.l.properties.id)?.foto) - Number(!!fichaLugar(a.l.properties.id)?.foto) || b.total - a.total);
   const ids = especiesDeRegion(region);
   return (
     <View style={{ flex: 1, backgroundColor: color.fondo }}>

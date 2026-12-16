@@ -92,7 +92,7 @@ export default function Parque() {
           ? 'Límites del lugar: © colaboradores de OpenStreetMap (licencia ODbL).'
           : 'Límites del lugar: Biblioteca del Congreso Nacional (uso libre citando la fuente).'} />
         <LineaCredito texto="Qué aves hay y cuándo: registros de GBIF con licencia CC0 o CC BY 4.0." />
-        {ficha?.foto && <LineaCredito texto={`Foto: ${ficha.foto.autor} · ${ficha.foto.licencia}`} />}
+        {ficha?.foto && <LineaCredito texto={`Foto: ${ficha.foto.autor} · ${ficha.foto.licencia} · ${ficha.foto.fuente ?? ""}${ficha.foto.cambios ? ` (${ficha.foto.cambios})` : ""}`} />}
         {ficha?.descripcion && <LineaCredito texto={`Texto: Wikipedia${ficha.descripcion.titulo ? ` («${ficha.descripcion.titulo}»)` : ''} · ${ficha.descripcion.licencia}`} />}
       </Creditos>
     </View>
