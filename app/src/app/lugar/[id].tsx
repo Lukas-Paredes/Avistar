@@ -15,17 +15,8 @@ import { FotoLugar, Progreso, TarjetaAve } from '../../componentes/Tarjetas';
 import { lugar, MESES, mesActual, SENSIBLE_MIN_HA } from '../../datos';
 import { enlaceEntradas } from '../../datos/entradas';
 import { avesDelLugar, fichaLugar, nombreCorto, regionesDe, aveDePortadaDeLugar } from '../../datos/explorar';
+import { comoLlegar, TIPO_LUGAR as TIPO } from '../../componentes/Cercania';
 import { color } from '../../tema';
-
-const TIPO: Record<string, string> = { parque: 'Parque nacional', reserva: 'Reserva nacional', monumento: 'Monumento natural', humedal: 'Humedal' };
-
-/** "Cómo llegar": abre Google Maps (app o web) con el lugar como destino. Lo pide la persona y Maps usa su ubicación, no la app. */
-function comoLlegar(l: Lugar) {
-  const p = l.properties;
-  const porNombre = ['parque', 'reserva', 'monumento'].includes(p.tipo);
-  const destino = porNombre ? `${p.nombre}, ${nombreCorto(p.region.split(',')[0])}, Chile` : `${p.centro[1]},${p.centro[0]}`;
-  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destino)}`;
-}
 
 function Chip({ texto, activo, onPress }: { texto: string; activo: boolean; onPress: () => void }) {
   return (

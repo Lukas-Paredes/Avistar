@@ -1,109 +1,78 @@
-// Mi álbum: un buscador arriba y tus aves agrupadas como quieras (colección, tipo de ave, región o vistas / por ver).
+// Mi álbum (docs/REDISENO_2.md §4): Mundos (por defecto), Parques o Todas. Tarjetas que se dan vuelta.
 import { Ionicons } from '@expo/vector-icons';
+import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { useState } from 'react';
-import { FlatList, Pressable, TextInput, View } from 'react-native';
+import { useMemo, useState } from 'react';
+import { FlatList, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { useEstado } from '../../almacen/Estado';
-import { useUbicacion } from '../../almacen/Ubicacion';
+import { GrillaLugares, useOrdenCercania } from '../../componentes/Cercania';
 import { Pluma } from '../../componentes/Marca';
-import { Progreso, TarjetaAve } from '../../componentes/Tarjetas';
+import { TarjetaGiratoria } from '../../componentes/TarjetaGiratoria';
 import { Text } from '../../componentes/Texto';
-import { buscarEspecies, especies, especiesDelSur } from '../../datos';
-import { COLECCIONES, especiesDeRegion, lugaresDeRegion, nombreCorto, PILOTO, REGIONES, slug, TIPOS } from '../../datos/explorar';
+import { buscarEspecies, especies, especiesDelSur, fuenteFoto, lugaresVisibles } from '../../datos';
+import { aveDePortada } from '../../datos/explorar';
+import { LOGROS, logrado } from '../../datos/logros';
+import mundosJson from '../../datos/reales/mundos.json';
 import type { Especie } from '../../datos/tipos';
 import { color, letra, temaActual } from '../../tema';
 
-type Modo = 'colecciones' | 'tipo' | 'region' | 'vistas';
-const MODOS: { id: Modo; texto: string }[] = [
-  { id: 'colecciones', texto: 'Colecciones' }, { id: 'tipo', texto: 'Tipo de ave' }, { id: 'region', texto: 'Región' }, { id: 'vistas', texto: 'Vistas y por ver' },
-];
+type Mundo = { id: string; titulo: string; frase: string };
+const MUNDOS = (mundosJson as { mundos: Mundo[] }).mundos;
+const MUNDO_DE = (mundosJson as { especies: Record<string, string[]> }).especies;
+type Vista = 'mundos' | 'parques' | 'todas';
 
 function Chip({ texto, activo, onPress }: { texto: string; activo: boolean; onPress: () => void }) {
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: activo }}
-      style={{ paddingHorizontal: 14, minHeight: 44, justifyContent: 'center', borderRadius: 22, borderWidth: 1, borderColor: activo ? color.activo : color.borde,
+      style={{ paddingHorizontal: 14, minHeight: 40, justifyContent: 'center', borderRadius: 22, borderWidth: 1, borderColor: activo ? color.activo : color.borde,
         backgroundColor: activo ? color.activo : color.tarjeta }}>
-      <Text style={{ fontSize: 15, fontWeight: '700', color: activo ? color.activoTexto : color.texto }}>{texto}</Text>
-    </Pressable>
-  );
-}
-
-function Grupo({ titulo, detalle, vistas, total, onPress, sur }: { titulo: string; detalle: string; vistas: number; total: number; onPress: () => void; sur?: boolean }) {
-  return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${titulo}. ${vistas} de ${total} aves vistas`}
-      style={{ backgroundColor: color.tarjeta, borderRadius: 16, padding: 14, gap: 8, borderWidth: 1, borderColor: color.borde }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-        <View style={{ flex: 1 }}>
-          <Text style={{ fontSize: 18, fontWeight: '800', color: color.texto }}>{titulo}</Text>
-          <Text style={{ fontSize: 14, color: color.textoSuave }} numberOfLines={1}>{detalle}</Text>
-        </View>
-        <Ionicons name="chevron-forward" size={22} color={color.bosque} />
-      </View>
-      <Progreso vistas={vistas} total={total} deQue={sur ? 'aves del sur' : 'aves'} />
+      <Text style={{ fontSize: 14, fontWeight: '700', color: activo ? color.activoTexto : color.texto }}>{texto}</Text>
     </Pressable>
   );
 }
 
 export default function Album() {
-  const { vistas } = useEstado();
-  const { distancias } = useUbicacion();
+  const { vistas, avistamientos } = useEstado();
+  const ordenCercania = useOrdenCercania();
   const [q, setQ] = useState('');
-  const [modo, setModo] = useState<Modo>('colecciones');
-  const [verVistas, setVerVistas] = useState(true);
-  // Parte en el sur (La Araucanía, Los Ríos y Los Lagos); "Todo Chile" muestra las 450.
+  const [vista, setVista] = useState<Vista>('mundos');
+  const [mundo, setMundo] = useState(MUNDOS[0]?.id ?? '');
   const [soloSur, setSoloSur] = useState(true);
-  const base = soloSur ? especiesDelSur() : especies;
-  const enBase = new Set(base.map((e) => e.id));
-  const vistasBase = base.filter((e) => vistas.has(e.id)).length;
+  const delSur = useMemo(() => especiesDelSur(), []);
+  const enSur = useMemo(() => new Set(delSur.map((e) => e.id)), [delSur]);
+  const logros = LOGROS.filter((l) => logrado(l, avistamientos)).length;
+
+  // Mundos con las aves del sur (la zona piloto); portada = un ave del mundo con foto.
+  const porMundo = useMemo(() => Object.fromEntries(MUNDOS.map((m) => [m.id, delSur.filter((e) => MUNDO_DE[e.id]?.includes(m.id))])), [delSur]);
+  const usadas = useMemo(() => new Set<string>(), []);
+  const portadas = useMemo(() => Object.fromEntries(MUNDOS.map((m) => [m.id, aveDePortada(new Set(porMundo[m.id].map((e) => e.id)), usadas)])), [porMundo, usadas]);
+
   const buscando = q.trim().length >= 2;
-  const resultados = buscando ? buscarEspecies(q) : [];
-  const resultadosBase = resultados.filter((e) => enBase.has(e.id));
-  const fuera = resultados.length - resultadosBase.length;
-
-  const contar = (ids: Set<string>) => {
-    let n = 0, v = 0;
-    ids.forEach((id) => { if (enBase.has(id)) { n++; if (vistas.has(id)) v++; } });
-    return { n, v };
-  };
-  const abrir = (id: string) => router.push(`/coleccion/${id}${soloSur ? '?sur=1' : ''}`);
-
   let datos: Especie[] = [];
-  if (buscando) datos = resultadosBase;
-  else if (modo === 'vistas') datos = base.filter((e) => vistas.has(e.id) === verVistas);
-
-  const grupos = () => {
-    if (modo === 'colecciones' || modo === 'tipo') {
-      const lista = modo === 'colecciones' ? COLECCIONES.filter((c) => !(soloSur && c.id === 'sur')) : TIPOS;
-      return lista.map((c) => {
-        const { n, v } = contar(c.ids());
-        return n ? <Grupo key={c.id} titulo={c.titulo} detalle={c.detalle} vistas={v} total={n} sur={soloSur} onPress={() => abrir(c.id)} /> : null;
-      });
-    }
-    if (modo === 'region') {
-      const kmR = (r: string) => (distancias ? Math.min(...lugaresDeRegion(r).map((l) => distancias.get(l.properties.id) ?? Infinity)) : 0);
-      return (soloSur ? PILOTO : REGIONES).filter((r) => lugaresDeRegion(r).length > 0).sort((a, b) => kmR(a) - kmR(b)).map((r) => {
-        const { n, v } = contar(especiesDeRegion(r));
-        const l = lugaresDeRegion(r).length;
-        return <Grupo key={r} titulo={nombreCorto(r)} detalle={`${l} ${l === 1 ? 'lugar' : 'lugares'}`} vistas={v} total={n} onPress={() => router.push(`/region/${slug(r)}`)} />;
-      });
-    }
-    const nVistas = vistasBase;
-    return (
-      <View key="vistas" style={{ flexDirection: 'row', gap: 8 }}>
-        <Chip texto={`Ya vistas (${nVistas})`} activo={verVistas} onPress={() => setVerVistas(true)} />
-        <Chip texto={`Por ver (${base.length - nVistas})`} activo={!verVistas} onPress={() => setVerVistas(false)} />
-      </View>
-    );
-  };
+  if (buscando) datos = buscarEspecies(q).filter((e) => !soloSur || vista !== 'todas' || enSur.has(e.id));
+  else if (vista === 'mundos') datos = porMundo[mundo] ?? [];
+  else if (vista === 'todas') datos = soloSur ? delSur : especies;
+  // Primero las vistas, después las por avistar (cada grupo en su orden).
+  if (!buscando) datos = [...datos.filter((e) => vistas.has(e.id)), ...datos.filter((e) => !vistas.has(e.id))];
+  const m = MUNDOS.find((x) => x.id === mundo);
 
   const cabecera = (
     <View style={{ gap: 12, marginBottom: 4 }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: color.tarjeta, borderRadius: 16, paddingHorizontal: 14,
-        borderWidth: 1.5, borderColor: color.riel }}>
-        <Ionicons name="search" size={22} color={color.bosque} />
-        <TextInput value={q} onChangeText={setQ} placeholder="Busca un ave: chucao, cóndor, picaflor…" placeholderTextColor={color.textoSuave}
+      <Pressable onPress={() => router.push('/logros')} accessibilityRole="button" accessibilityLabel={`Tu plumaje: ${logros} de 7 logros`}
+        style={{ flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: color.osc, borderRadius: 20, padding: 12 }}>
+        <Pluma alto={36} colores={LOGROS.map((l, i) => (logrado(l, avistamientos) ? temaActual.plumaje[i] : 'rgba(255,255,255,0.25)'))} raquis={color.osc} />
+        <View style={{ flex: 1 }}>
+          <Text style={{ fontSize: 13, color: color.acentoClaro, fontWeight: '700' }}>TU PLUMAJE</Text>
+          <Text style={{ fontSize: 16, fontWeight: '800', color: '#FFFFFF' }}>{logros === 0 ? 'Gana logros para pintarlo' : `${logros} de 7 franjas`}</Text>
+        </View>
+        <Ionicons name="chevron-forward" size={20} color="#FFFFFF" />
+      </Pressable>
+
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: color.tarjeta, borderRadius: 16, paddingHorizontal: 14, borderWidth: 1.5, borderColor: color.riel }}>
+        <Ionicons name="search" size={20} color={color.bosque} />
+        <TextInput value={q} onChangeText={setQ} placeholder="Busca un ave: chucao, cóndor…" placeholderTextColor={color.textoSuave}
           accessibilityLabel="Buscar ave por nombre" returnKeyType="search" autoCorrect={false}
-          style={{ flex: 1, fontSize: letra.normal, paddingVertical: 13, color: color.texto }} />
+          style={{ flex: 1, fontSize: letra.normal, paddingVertical: 11, color: color.texto }} />
         {q.length > 0 && (
           <Pressable onPress={() => setQ('')} accessibilityRole="button" accessibilityLabel="Borrar búsqueda" style={{ padding: 6 }}>
             <Ionicons name="close-circle" size={22} color={color.textoSuave} />
@@ -111,62 +80,77 @@ export default function Album() {
         )}
       </View>
 
-      <View style={{ flexDirection: 'row', gap: 8 }}>
-        <Chip texto="Del sur" activo={soloSur} onPress={() => setSoloSur(true)} />
-        <Chip texto="Todo Chile" activo={!soloSur} onPress={() => setSoloSur(false)} />
-      </View>
-
-      {buscando ? (
-        <View style={{ gap: 6 }}>
-          <Text style={{ fontSize: 15, color: color.textoSuave }}>
-            {resultadosBase.length} {resultadosBase.length === 1 ? 'ave' : 'aves'} {soloSur ? 'del sur ' : ''}con «{q.trim()}»
-          </Text>
-          {soloSur && fuera > 0 && (
-            <Pressable onPress={() => setSoloSur(false)} accessibilityRole="button" style={{ minHeight: 40, justifyContent: 'center' }}>
-              <Text style={{ fontSize: 15, fontWeight: '700', color: color.bosque }}>Ver {fuera} más en Todo Chile</Text>
+      {!buscando && (
+        <View accessibilityRole="tablist" style={{ flexDirection: 'row', alignSelf: 'flex-start', backgroundColor: color.tarjeta, borderRadius: 999, padding: 3, borderWidth: 1, borderColor: color.borde }}>
+          {([['mundos', 'Mundos'], ['parques', 'Parques'], ['todas', 'Todas']] as const).map(([k, n]) => (
+            <Pressable key={k} onPress={() => setVista(k)} accessibilityRole="tab" accessibilityState={{ selected: vista === k }}
+              style={{ minHeight: 40, paddingHorizontal: 16, borderRadius: 999, justifyContent: 'center', backgroundColor: vista === k ? color.osc : 'transparent' }}>
+              <Text style={{ fontSize: 14, fontWeight: '700', color: vista === k ? '#FFFFFF' : color.texto }}>{n}</Text>
             </Pressable>
-          )}
+          ))}
         </View>
-      ) : (
+      )}
+
+      {!buscando && vista === 'mundos' && (
         <>
-          {q.trim().length === 1 && <Text style={{ fontSize: 14, color: color.textoSuave }}>Escribe una letra más…</Text>}
-          <Pressable onPress={() => router.push('/colores')} accessibilityRole="button" accessibilityLabel={`Tu plumaje: ${temaActual.nombre}. Cambiar`}
-            style={{ flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: color.osc, borderRadius: 20, padding: 14 }}>
-            <Pluma alto={36} raquis={color.osc} />
-            <View style={{ flex: 1 }}>
-              <Text style={{ fontSize: 13, color: color.acentoClaro, fontWeight: '700' }}>TU PLUMAJE</Text>
-              <Text style={{ fontSize: 17, fontWeight: '800', color: '#FFFFFF' }}>{temaActual.nombre}</Text>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10 }}
+            contentInset={{ left: 16, right: 16 }} contentOffset={{ x: -16, y: 0 }}>
+            <View style={{ width: 6 }} />
+            {MUNDOS.map((x) => {
+              const e = portadas[x.id];
+              const activo = x.id === mundo;
+              return (
+                <Pressable key={x.id} onPress={() => setMundo(x.id)} accessibilityRole="button" accessibilityState={{ selected: activo }} accessibilityLabel={x.titulo}
+                  style={{ width: 150, height: 110, borderRadius: 18, overflow: 'hidden', backgroundColor: color.osc, borderWidth: 3, borderColor: activo ? color.acento : 'transparent' }}>
+                  {e && <Image source={fuenteFoto(e)} style={{ position: 'absolute', width: '100%', height: '100%' }} contentFit="cover" />}
+                  <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, padding: 8, backgroundColor: 'rgba(0,0,0,0.5)' }}>
+                    <Text style={{ fontSize: 14, fontWeight: '800', color: '#FFFFFF' }} numberOfLines={1}>{x.titulo}</Text>
+                  </View>
+                </Pressable>
+              );
+            })}
+            <View style={{ width: 6 }} />
+          </ScrollView>
+          {m && (
+            <View style={{ gap: 2 }}>
+              <Text style={{ fontSize: 22, fontWeight: '800', color: color.texto }} accessibilityRole="header">{m.titulo}</Text>
+              <Text style={{ fontSize: 15, lineHeight: 21, color: color.textoSuave }}>{m.frase}</Text>
             </View>
-            <Text style={{ fontSize: 14, fontWeight: '700', color: '#FFFFFF' }}>Cambiar</Text>
-          </Pressable>
-          <Progreso vistas={vistasBase} total={base.length} />
-          <Text style={{ fontSize: 20, fontWeight: '800', color: color.texto, marginTop: 4 }}>Ordenar por</Text>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-            {MODOS.map((m) => <Chip key={m.id} texto={m.texto} activo={modo === m.id} onPress={() => setModo(m.id)} />)}
-          </View>
-          {grupos()}
-          {modo === 'vistas' && datos.length === 0 && (
-            <Text style={{ fontSize: 16, color: color.textoSuave }}>
-              {verVistas ? 'Todavía no anotas aves aquí. Abre un ave y toca "Anotar avistamiento".' : '¡Ya las viste todas!'}
-            </Text>
           )}
         </>
       )}
+
+      {!buscando && vista === 'todas' && (
+        <View style={{ flexDirection: 'row', gap: 8 }}>
+          <Chip texto="Del sur" activo={soloSur} onPress={() => setSoloSur(true)} />
+          <Chip texto="Todo Chile" activo={!soloSur} onPress={() => setSoloSur(false)} />
+        </View>
+      )}
+
+      {!buscando && vista === 'parques' && (
+        <View style={{ gap: 10 }}>
+          <Text style={{ fontSize: 15, color: color.textoSuave }}>Cada lugar tiene su álbum con las aves que se ven ahí.</Text>
+          <GrillaLugares lista={ordenCercania(lugaresVisibles)} />
+        </View>
+      )}
+
+      {buscando && datos.length === 0 && <Text style={{ fontSize: 17, color: color.textoSuave }}>No encontramos esa ave. Prueba con otro nombre.</Text>}
     </View>
   );
 
   return (
     <View style={{ flex: 1, backgroundColor: color.fondo }}>
       <FlatList
-        data={datos}
+        data={vista === 'parques' && !buscando ? [] : datos}
         keyExtractor={(e) => e.id}
         numColumns={2}
         columnWrapperStyle={{ gap: 12 }}
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 32 }}
+        contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 24 }}
         ListHeaderComponent={cabecera}
-        ListEmptyComponent={buscando ? <Text style={{ fontSize: 17, color: color.textoSuave }}>No encontramos esa ave. Prueba con otro nombre.</Text> : undefined}
-        renderItem={({ item }) => <View style={{ flex: 1, maxWidth: '50%' }}><TarjetaAve especie={item} vista={vistas.has(item.id)} /></View>}
+        initialNumToRender={8}
+        windowSize={7}
+        renderItem={({ item }) => <View style={{ flex: 1, maxWidth: '50%' }}><TarjetaGiratoria especie={item} /></View>}
       />
     </View>
   );

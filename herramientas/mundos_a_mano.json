@@ -1,0 +1,8 @@
+{
+  "_nota": "Correcciones a mano de mundos.json (manda sobre lo calculado). Lista vacía = sin mundo. Criterio: dónde la ve una persona común en el sur.",
+  "enicognathus-leptorhynchus": ["bosque", "ciudad"],
+  "zonotrichia-capensis": ["ciudad", "bosque", "cordillera"],
+  "sephanoides-sephaniodes": ["bosque", "ciudad"],
+  "turdus-falcklandii": ["ciudad", "bosque"],
+  "vanellus-chilensis": ["ciudad", "humedales"]
+}

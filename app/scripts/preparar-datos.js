@@ -80,16 +80,59 @@ escribir('zonas.json', {
   }),
 });
 
+// Textos por ave (Wikipedia, CC BY-SA 4.0). Las secciones se reparten en los bloques de la ficha
+// (docs/REDISENO_2.md §3.1). Sistemática, taxonomía y subespecies no se muestran.
 const textos = leer('textos_wikipedia.json');
+const sensibles = new Set(especies.especies.filter((e) => e.sensible).map((e) => e.id));
+const BLOQUES = [
+  ['estado', /conservaci|amenaza/i],
+  ['sabias', /cultura|etimolog|nombre|relaci[oó]n con|referencias/i],
+  ['reconocer', /descrip|caracter|plumaje|morfolog|aspecto|identific/i],
+  ['habitat', /distribu|h[aá]bitat/i],
+  ['vive', /comporta|aliment|dieta|reproduc|ecolog|costumbr|h[aá]bito|conducta|nid|anida|canto|historia natural|depredador/i],
+];
+const NIDOS = /nid|anida|reproduc|cr[ií]a/i;
+function bloquesDe(id, secciones) {
+  const out = {};
+  for (const s of secciones || []) {
+    if (!s || !s.texto || /sistem[aá]tica|taxonom|subespecie|filogen/i.test(s.titulo)) continue;
+    const b = BLOQUES.find(([, re]) => re.test(s.titulo));
+    if (!b) continue;
+    // Especies sensibles: nada sobre nidos o crianza (regla de ubicaciones sensibles).
+    if (sensibles.has(id) && NIDOS.test(s.titulo)) continue;
+    (out[b[0]] = out[b[0]] || []).push({ titulo: s.titulo, texto: s.texto });
+  }
+  return out;
+}
+// Tamaño en cm, solo si el texto dice "mide", "longitud", "largo" o "tamaño" en la misma frase.
+function tamanoDe(textos) {
+  for (const x of textos) {
+    for (const entera of (x || '').split(/(?<=\.)\s+/)) {
+      const frase = entera.split(/envergadura|alas? (?:abiertas|extendidas)/i)[0]; // la envergadura no es el largo
+      if (!/mide|longitud|largo|tama[ñn]o|talla/i.test(frase)) continue;
+      const m = frase.match(/(\d{1,3}(?:[,.]\d)?)(?:\s*(?:-|–|y|a)\s*(\d{1,3}(?:[,.]\d)?))?\s*cm\b/);
+      if (m) return m[2] ? `${m[1]}–${m[2]} cm` : `${m[1]} cm`;
+    }
+  }
+  return null;
+}
 escribir('textos.json', {
   fuente: textos.fuente,
   textos: textos.textos
     .filter((t) => t.wikipedia && t.wikipedia.resumen)
-    .map(({ id, wikipedia: w }) => ({
-      id, titulo: w.titulo, url: w.url, historial: w.historial,
-      licencia: w.licencia, licencia_url: w.licencia_url, modificado: w.modificado, resumen: w.resumen,
-    })),
+    .map(({ id, wikipedia: w }) => {
+      const bloques = bloquesDe(id, w.secciones);
+      return {
+        id, titulo: w.titulo, url: w.url, historial: w.historial,
+        licencia: w.licencia, licencia_url: w.licencia_url, modificado: w.modificado, resumen: w.resumen,
+        bloques, tamano: tamanoDe([...(bloques.reconocer || []).map((s) => s.texto), w.resumen]),
+      };
+    }),
 });
+
+// Mundos del álbum (herramientas/armar_mundos.py).
+const mundos = path.join(origen, 'mundos.json');
+escribir('mundos.json', fs.existsSync(mundos) ? JSON.parse(fs.readFileSync(mundos, 'utf8')) : { mundos: [], especies: {} });
 
 // Qué aves hay en cada lugar y mes: llega con la Tarea 4. Mientras, vacío.
 const presencia = path.join(origen, 'presencia.json');

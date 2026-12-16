@@ -79,3 +79,14 @@ export function BotonCercania({ texto = 'Ver los más cercanos a ti' }: { texto?
     </View>
   );
 }
+
+export const TIPO_LUGAR: Record<string, string> = { parque: 'Parque nacional', reserva: 'Reserva nacional', monumento: 'Monumento natural', humedal: 'Humedal' };
+
+/** "Cómo llegar": abre Google Maps (app o web) con el lugar como destino. Lo pide la persona y Maps usa su ubicación, no la app. */
+export function comoLlegar(l: Lugar) {
+  const p = l.properties;
+  const porNombre = ['parque', 'reserva', 'monumento'].includes(p.tipo);
+  const destino = porNombre ? `${p.nombre}, ${nombreCorto(p.region.split(',')[0])}, Chile` : `${p.centro[1]},${p.centro[0]}`;
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destino)}`;
+}
+

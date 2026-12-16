@@ -1,98 +1,201 @@
-// "La vi": anotar un avistamiento. Se guarda solo en el teléfono.
-// Guarda el lugar (parque) y no las coordenadas exactas.
+// "La vi" (docs/REDISENO_2.md §6): hoja corta abajo con el ave, cuándo y dónde.
+// Se guarda solo en el teléfono, con el lugar (id o nombre escrito), nunca coordenadas.
+// La ubicación solo se usa en memoria para sugerir y ordenar lugares.
+import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useMemo, useState } from 'react';
-import { Linking, Pressable, ScrollView, TextInput, View } from 'react-native';
-import { Text } from '../componentes/Texto';
+import { useEffect, useMemo, useState } from 'react';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { useEstado } from '../almacen/Estado';
-import { AvisoEjemplo, Boton, s, Seccion } from '../componentes/ui';
-import { SelectorLugar } from '../componentes/SelectorLugar';
-import { avesDelMes, buscarEspecies, especie, HAY_PRESENCIA, lugar, MESES, mesActual, nivelEn } from '../datos';
+import { useUbicacion } from '../almacen/Ubicacion';
+import { nombreSinTipo } from '../componentes/Cercania';
+import { FotoAve } from '../componentes/FotoAve';
+import { Text } from '../componentes/Texto';
+import { avesDelMes, buscarEspecies, buscarLugares, especie, HAY_PRESENCIA, lugar, lugaresVisibles, MESES, mesActual, nivelEn } from '../datos';
+import { textoDistancia } from '../datos/geo';
+import { logrosNuevos } from '../datos/logros';
 import { color, letra } from '../tema';
+
+const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+function textoFecha(d: Date) {
+  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  const x = new Date(d); x.setHours(0, 0, 0, 0);
+  const dif = Math.round((hoy.getTime() - x.getTime()) / 864e5);
+  const fecha = `${d.getDate()} de ${MESES[d.getMonth()].toLowerCase()}`;
+  return dif === 0 ? `Hoy, ${fecha}` : dif === 1 ? `Ayer, ${fecha}` : `${DIAS[d.getDay()][0].toUpperCase()}${DIAS[d.getDay()].slice(1)} ${fecha}`;
+}
+
+const entrada = { fontSize: letra.normal, borderWidth: 1.5, borderColor: color.borde, borderRadius: 12, padding: 12, backgroundColor: color.fondo, color: color.texto } as const;
+
+function Fila({ titulo, valor, onCambiar, abierto }: { titulo: string; valor: string; onCambiar: () => void; abierto: boolean }) {
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 10, borderTopWidth: 1, borderColor: color.borde }}>
+      <View style={{ flex: 1 }}>
+        <Text style={{ fontSize: 13, fontWeight: '700', color: color.textoSuave }}>{titulo}</Text>
+        <Text style={{ fontSize: 17, fontWeight: '700', color: color.texto }} numberOfLines={2}>{valor}</Text>
+      </View>
+      <Pressable onPress={onCambiar} accessibilityRole="button" accessibilityLabel={`${abierto ? 'Cerrar' : 'Cambiar'} ${titulo.toLowerCase()}`}
+        style={{ minHeight: 44, paddingHorizontal: 14, justifyContent: 'center', borderRadius: 999, borderWidth: 1.5, borderColor: color.borde }}>
+        <Text style={{ fontWeight: '700', color: color.texto }}>{abierto ? 'Listo' : 'Cambiar'}</Text>
+      </Pressable>
+    </View>
+  );
+}
 
 export default function Anotar() {
   const params = useLocalSearchParams<{ especie?: string; lugar?: string }>();
-  const { anotar, lugarElegido } = useEstado();
-  const [especieId, setEspecieId] = useState(params.especie ?? '');
-  const [lugarId, setLugarId] = useState<string | null>(params.lugar ?? lugarElegido ?? null);
-  const [busqueda, setBusqueda] = useState('');
-  const [pedirConfirmar, setPedirConfirmar] = useState(false);
-  const [cambiarLugar, setCambiarLugar] = useState(false);
+  const { anotar, avistamientos } = useEstado();
+  const { distancias } = useUbicacion();
   const mes = mesActual();
 
-  const opciones = useMemo(() => {
-    if (!busqueda.trim() && lugarId && HAY_PRESENCIA) {
-      const delLugar = avesDelMes(lugarId, mes).map((x) => x.especie);
-      if (delLugar.length) return delLugar;
-    }
-    // Son casi 500 aves: se muestran las primeras 30 que calzan con la búsqueda.
-    return buscarEspecies(busqueda).slice(0, 30);
-  }, [busqueda, lugarId, mes]);
+  // Lugar sugerido: el que viene de la pantalla anterior; si no, el más cercano (si diste tu ubicación).
+  const sugerido = useMemo(() => {
+    if (params.lugar) return params.lugar;
+    if (!distancias) return null;
+    let mejor: string | null = null; let km = Infinity;
+    for (const l of lugaresVisibles) { const d = distancias.get(l.properties.id) ?? Infinity; if (d < km) { km = d; mejor = l.properties.id; } }
+    return mejor;
+  }, [params.lugar, distancias]);
+
+  const [especieId, setEspecieId] = useState(params.especie ?? '');
+  const [lugarId, setLugarId] = useState<string | null>(sugerido);
+  const [lugarTexto, setLugarTexto] = useState('');
+  const [lugarTocado, setLugarTocado] = useState(false);
+  // La ubicación puede llegar un poco después: si aún no eliges, se usa el lugar sugerido.
+  useEffect(() => { if (!lugarTocado && sugerido && !lugarId) setLugarId(sugerido); }, [sugerido, lugarTocado, lugarId]);
+  const [fecha, setFecha] = useState(new Date());
+  const [abierto, setAbierto] = useState<'cuando' | 'donde' | null>(null);
+  const [qAve, setQAve] = useState('');
+  const [qLugar, setQLugar] = useState('');
+  const [otro, setOtro] = useState(false);
+  const [confirmar, setConfirmar] = useState(false);
 
   const elegida = especie(especieId);
-  const nivel = elegida ? nivelEn(lugarId, elegida.id, mes) : null;
-  // Sin datos de presencia (Tarea 4) no se puede saber si es rara: no se pregunta.
+  const nivel = elegida && lugarId ? nivelEn(lugarId, elegida.id, fecha.getMonth() + 1) : null;
   const esRara = HAY_PRESENCIA && !!elegida && !!lugarId && (nivel === 'rara' || nivel === null);
+
+  const aves = useMemo(() => {
+    if (!qAve.trim() && lugarId && HAY_PRESENCIA) {
+      const delLugar = avesDelMes(lugarId, mes).map((x) => x.especie);
+      if (delLugar.length) return delLugar.slice(0, 30);
+    }
+    return buscarEspecies(qAve).slice(0, 30);
+  }, [qAve, lugarId, mes]);
+
+  const lugares = useMemo(() => {
+    const l = buscarLugares(qLugar);
+    return (distancias ? l.slice().sort((a, b) => (distancias.get(a.properties.id) ?? 1e9) - (distancias.get(b.properties.id) ?? 1e9)) : l).slice(0, 8);
+  }, [qLugar, distancias]);
+
+  const dias = useMemo(() => Array.from({ length: 14 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - i); return d; }), []);
+  const nombreLugar = lugarId ? nombreSinTipo(lugar(lugarId)?.properties.nombre ?? '') : lugarTexto.trim() || 'Elige dónde';
 
   async function guardar() {
     if (!elegida) return;
-    if (esRara && !pedirConfirmar) return setPedirConfirmar(true);
-    const id = await anotar({ especie: elegida.id, lugar: lugarId });
-    // Queda anotada; se ofrece compartirla (la persona decide si comparte o no).
-    router.replace(`/compartir/${id}`);
+    if (esRara && !confirmar) return setConfirmar(true);
+    const f = new Date(fecha); const ahora = new Date(); f.setHours(ahora.getHours(), ahora.getMinutes());
+    const nuevo = { especie: elegida.id, lugar: lugarId, lugarTexto: lugarId ? undefined : lugarTexto.trim() || undefined, fecha: f.toISOString() };
+    const id = await anotar(nuevo);
+    // Si con esta ave ganas un logro, primero la celebración; si no, compartir.
+    const ganados = logrosNuevos(avistamientos, [{ ...nuevo, id }, ...avistamientos]);
+    router.replace(ganados.length ? `/logro/${ganados[0].id}?av=${id}` : `/compartir/${id}`);
   }
 
   return (
-    <ScrollView style={s.pantalla} keyboardShouldPersistTaps="handled">
-      <AvisoEjemplo />
-      <View style={s.contenido}>
-        <Seccion titulo="¿Dónde?">
-          <Text style={s.texto}>{lugarId ? lugar(lugarId)?.properties.nombre : 'Otro sector (fuera de un parque)'}</Text>
-          <Boton texto={cambiarLugar ? 'Cerrar' : 'Cambiar'} secundario onPress={() => setCambiarLugar(!cambiarLugar)} />
-          {cambiarLugar && (
-            <SelectorLugar conOtroSector alElegir={(id) => { setLugarId(id); setPedirConfirmar(false); setCambiarLugar(false); }} />
+    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.45)' }}>
+      <Pressable style={{ flex: 1 }} onPress={() => router.back()} accessibilityLabel="Cerrar" />
+      <View style={{ backgroundColor: color.tarjeta, borderTopLeftRadius: 24, borderTopRightRadius: 24, maxHeight: '88%', paddingBottom: 18 }}>
+        <View style={{ alignSelf: 'center', width: 40, height: 5, borderRadius: 3, backgroundColor: color.borde, marginTop: 8 }} />
+        <ScrollView contentContainerStyle={{ padding: 18, gap: 10 }} keyboardShouldPersistTaps="handled">
+          {!elegida ? (
+            <>
+              <Text style={{ fontSize: 24, fontWeight: '800', color: color.texto }} accessibilityRole="header">¿Qué ave viste?</Text>
+              <TextInput value={qAve} onChangeText={setQAve} placeholder="Busca por nombre" placeholderTextColor={color.textoSuave}
+                accessibilityLabel="Buscar ave por nombre" style={entrada} autoFocus={!lugarId} />
+              {!qAve && lugarId && HAY_PRESENCIA && (
+                <Text style={{ fontSize: 14, color: color.textoSuave }}>Aves de {nombreSinTipo(lugar(lugarId)?.properties.nombre ?? '')} en {MESES[mes - 1].toLowerCase()}</Text>
+              )}
+              {aves.map((e) => (
+                <Pressable key={e.id} onPress={() => setEspecieId(e.id)} accessibilityRole="button" accessibilityLabel={e.nombre_comun}
+                  style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56 }}>
+                  <View style={{ width: 52 }}><FotoAve especie={e} vista={false} alto={52} atenuar={false} /></View>
+                  <Text style={{ flex: 1, fontSize: 17, fontWeight: '600', color: color.texto }}>{e.nombre_comun}</Text>
+                  <Ionicons name="chevron-forward" size={20} color={color.textoSuave} />
+                </Pressable>
+              ))}
+            </>
+          ) : (
+            <>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                <View style={{ width: 64 }}><FotoAve especie={elegida} vista={false} alto={64} atenuar={false} /></View>
+                <View style={{ flex: 1 }}>
+                  <Text style={{ fontSize: 14, fontWeight: '700', color: color.textoSuave }}>¿La viste?</Text>
+                  <Text style={{ fontSize: 24, fontWeight: '800', color: color.texto }} accessibilityRole="header">{elegida.nombre_comun}</Text>
+                  {!params.especie && (
+                    <Pressable onPress={() => setEspecieId('')} accessibilityRole="button" style={{ minHeight: 32, justifyContent: 'center' }}>
+                      <Text style={{ color: color.bosque, fontWeight: '700' }}>Elegir otra ave</Text>
+                    </Pressable>
+                  )}
+                </View>
+              </View>
+
+              <Fila titulo="Cuándo" valor={textoFecha(fecha)} abierto={abierto === 'cuando'} onCambiar={() => setAbierto(abierto === 'cuando' ? null : 'cuando')} />
+              {abierto === 'cuando' && (
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
+                  {dias.map((d, i) => {
+                    const activo = d.toDateString() === fecha.toDateString();
+                    return (
+                      <Pressable key={i} onPress={() => { setFecha(d); setAbierto(null); setConfirmar(false); }} accessibilityRole="button"
+                        accessibilityState={{ selected: activo }} accessibilityLabel={textoFecha(d)}
+                        style={{ minHeight: 44, paddingHorizontal: 14, justifyContent: 'center', borderRadius: 999, borderWidth: 1.5,
+                          borderColor: activo ? color.activo : color.borde, backgroundColor: activo ? color.activo : 'transparent' }}>
+                        <Text style={{ fontWeight: '700', color: activo ? color.activoTexto : color.texto }}>
+                          {i === 0 ? 'Hoy' : i === 1 ? 'Ayer' : `${DIAS[d.getDay()].slice(0, 3)} ${d.getDate()}`}
+                        </Text>
+                      </Pressable>
+                    );
+                  })}
+                </ScrollView>
+              )}
+
+              <Fila titulo="Dónde" valor={nombreLugar} abierto={abierto === 'donde'} onCambiar={() => setAbierto(abierto === 'donde' ? null : 'donde')} />
+              {abierto === 'donde' && (
+                <View style={{ gap: 4 }}>
+                  <TextInput value={qLugar} onChangeText={setQLugar} placeholder="Busca un parque, reserva o humedal" placeholderTextColor={color.textoSuave}
+                    accessibilityLabel="Buscar lugar por nombre" style={entrada} />
+                  {lugares.map((l) => (
+                    <Pressable key={l.properties.id} onPress={() => { setLugarTocado(true); setLugarId(l.properties.id); setOtro(false); setAbierto(null); setConfirmar(false); }}
+                      accessibilityRole="button" accessibilityLabel={l.properties.nombre}
+                      style={{ flexDirection: 'row', alignItems: 'center', minHeight: 48, gap: 8 }}>
+                      <Text style={{ flex: 1, fontSize: 16, color: color.texto }} numberOfLines={1}>{nombreSinTipo(l.properties.nombre)}</Text>
+                      {distancias?.has(l.properties.id) && <Text style={{ fontSize: 13, color: color.textoSuave }}>{textoDistancia(distancias.get(l.properties.id)!)}</Text>}
+                    </Pressable>
+                  ))}
+                  {lugares.length === 0 && <Text style={{ color: color.textoSuave }}>No encontramos ese lugar.</Text>}
+                  <Pressable onPress={() => { setLugarTocado(true); setOtro(true); setLugarId(null); setConfirmar(false); }} accessibilityRole="button"
+                    style={{ minHeight: 48, justifyContent: 'center' }}>
+                    <Text style={{ fontSize: 16, fontWeight: '700', color: color.bosque }}>Otro lugar</Text>
+                  </Pressable>
+                  {otro && (
+                    <TextInput value={lugarTexto} onChangeText={setLugarTexto} placeholder="Ej.: costanera de Puerto Varas" placeholderTextColor={color.textoSuave}
+                      accessibilityLabel="Nombre del lugar" style={entrada} autoFocus onSubmitEditing={() => setAbierto(null)} />
+                  )}
+                </View>
+              )}
+
+              {confirmar && (
+                <View style={{ backgroundColor: color.aviso, borderRadius: 12, padding: 12 }} accessibilityLiveRegion="assertive">
+                  <Text style={{ fontSize: 16, color: color.texto }}>¿Seguro? Es muy poco común aquí en {MESES[fecha.getMonth()].toLowerCase()}. Si estás seguro, vuelve a apretar.</Text>
+                </View>
+              )}
+              <Pressable onPress={guardar} accessibilityRole="button"
+                style={{ minHeight: 56, borderRadius: 999, backgroundColor: color.acento, alignItems: 'center', justifyContent: 'center', marginTop: 6 }}>
+                <Text style={{ fontSize: 18, fontWeight: '800', color: color.acentoTexto }}>{confirmar ? 'Sí, la vi' : 'La vi'}</Text>
+              </Pressable>
+              <Text style={{ fontSize: 13, color: color.textoSuave, textAlign: 'center' }}>Queda solo en tu teléfono. Avista a distancia: si se va, se fue.</Text>
+            </>
           )}
-        </Seccion>
-
-        <Seccion titulo="¿Qué ave?">
-          <TextInput
-            value={busqueda}
-            onChangeText={setBusqueda}
-            placeholder="Busca por nombre"
-            placeholderTextColor={color.textoSuave}
-            accessibilityLabel="Buscar ave por nombre"
-            style={{ fontSize: letra.normal, borderWidth: 1, borderColor: color.borde, borderRadius: 10, padding: 12, backgroundColor: color.fondo, color: color.texto }}
-          />
-          {!busqueda && lugarId && HAY_PRESENCIA && <Text style={s.textoSuave}>Mostrando las aves de {lugar(lugarId)?.properties.nombre} en {MESES[mes - 1]}.</Text>}
-          {elegida && !opciones.some((e) => e.id === elegida.id) && (
-            <View style={[s.fila, { backgroundColor: color.bosqueClaro }]}>
-              <Text style={[s.texto, { flex: 1, paddingHorizontal: 6 }]}>{elegida.nombre_comun}</Text>
-              <Text style={{ color: color.bosque, fontWeight: '700' }}>Elegida</Text>
-            </View>
-          )}
-          {opciones.map((e) => (
-            <Pressable key={e.id} onPress={() => { setEspecieId(e.id); setPedirConfirmar(false); }} style={[s.fila, especieId === e.id && { backgroundColor: color.bosqueClaro }]}
-              accessibilityRole="radio" accessibilityState={{ checked: especieId === e.id }} accessibilityLabel={e.nombre_comun}>
-              <Text style={[s.texto, { flex: 1, paddingHorizontal: 6 }]}>{e.nombre_comun}</Text>
-              {especieId === e.id && <Text style={{ color: color.bosque, fontWeight: '700' }}>Elegida</Text>}
-            </Pressable>
-          ))}
-          <Pressable onPress={() => Linking.openURL('https://merlin.allaboutbirds.org/')} accessibilityRole="link">
-            <Text style={[s.texto, { color: color.bosque, textDecorationLine: 'underline' }]}>¿No sabes cuál es? Pregúntale a Merlin (app gratis) y vuelve a anotarla.</Text>
-          </Pressable>
-        </Seccion>
-
-        <Seccion titulo="Foto (opcional)">
-          <Text style={s.textoSuave}>Pronto podrás sumar una foto tuya. Se guardará solo en tu teléfono.</Text>
-        </Seccion>
-
-        {pedirConfirmar && elegida && (
-          <View style={[s.seccion, { backgroundColor: color.aviso }]} accessibilityLiveRegion="assertive">
-            <Text style={s.texto}>¿Seguro? {elegida.nombre_comun} es muy poco común aquí en {MESES[mes - 1]}.</Text>
-          </View>
-        )}
-        <Boton texto={pedirConfirmar ? 'Sí, la vi' : 'Anotar'} desactivado={!elegida} onPress={guardar} />
+        </ScrollView>
       </View>
-    </ScrollView>
+    </KeyboardAvoidingView>
   );
 }

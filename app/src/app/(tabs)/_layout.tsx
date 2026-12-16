@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router/js-tabs';
 import { View } from 'react-native';
+import { MenuFlotante } from '../../componentes/MenuFlotante';
 import { color, fuente } from '../../tema';
 
 // Pestaña activa: pastilla con fondo de marca e ícono claro (docs/IDENTIDAD.md).
@@ -14,6 +15,7 @@ const icono = (nombre: keyof typeof Ionicons.glyphMap) =>
 export default function Pestanas() {
   return (
     <Tabs
+      tabBar={(p) => <MenuFlotante {...p} />}
       screenOptions={{
         tabBarActiveTintColor: color.bosque,
         tabBarInactiveTintColor: color.textoSuave,

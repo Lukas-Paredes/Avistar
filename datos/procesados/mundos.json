@@ -1,0 +1,1294 @@
+{
+ "metodo": "Calculado con herramientas/armar_mundos.py desde presencia.json (GBIF) y los nombres de los lugares; correcciones por familia y a mano. Primera versión: revisar.",
+ "mundos": [
+  {
+   "id": "bosque",
+   "titulo": "Bosque del sur",
+   "frase": "Entre coigües, alerces y quilas: aves que se oyen antes de verse."
+  },
+  {
+   "id": "humedales",
+   "titulo": "Lagos y humedales",
+   "frase": "Orillas, totorales y lagunas: patos, garzas, taguas y huairavos."
+  },
+  {
+   "id": "costa",
+   "titulo": "Costa y mar",
+   "frase": "Playas, rocas y mar abierto: gaviotas, pingüinos, cormoranes y albatros."
+  },
+  {
+   "id": "cordillera",
+   "titulo": "Cordillera",
+   "frase": "Volcanes, araucarias y altura: cóndores, loros y aves de las cumbres."
+  },
+  {
+   "id": "ciudad",
+   "titulo": "Campo y ciudad",
+   "frase": "Plazas, potreros y humedales urbanos: las vecinas de todos los días."
+  }
+ ],
+ "especies": {
+  "aeronautes-andecolus": [
+   "cordillera"
+  ],
+  "agelasticus-thilius": [
+   "humedales",
+   "ciudad"
+  ],
+  "agriornis-andicola": [
+   "cordillera"
+  ],
+  "agriornis-lividus": [
+   "cordillera"
+  ],
+  "agriornis-micropterus": [
+   "cordillera"
+  ],
+  "agriornis-montanus": [
+   "cordillera"
+  ],
+  "anairetes-flavirostris": [
+   "cordillera"
+  ],
+  "anairetes-parulus": [
+   "humedales",
+   "cordillera",
+   "ciudad"
+  ],
+  "anas-bahamensis": [
+   "humedales"
+  ],
+  "anas-flavirostris": [
+   "humedales",
+   "cordillera"
+  ],
+  "anas-georgica": [
+   "humedales"
+  ],
+  "anous-albivitta": [
+   "costa"
+  ],
+  "anous-stolidus": [
+   "costa"
+  ],
+  "anthus-correndera": [
+   "humedales"
+  ],
+  "anthus-hellmayri": [
+   "ciudad"
+  ],
+  "aphrastura-spinicauda": [
+   "bosque",
+   "cordillera"
+  ],
+  "aptenodytes-forsteri": [
+   "costa"
+  ],
+  "aptenodytes-patagonicus": [
+   "costa"
+  ],
+  "ardea-alba": [
+   "humedales"
+  ],
+  "ardea-cocoi": [
+   "humedales"
+  ],
+  "arenaria-interpres": [
+   "costa"
+  ],
+  "asio-flammeus": [
+   "humedales",
+   "ciudad"
+  ],
+  "asthenes-anthoides": [
+   "bosque",
+   "cordillera"
+  ],
+  "asthenes-dorbignyi": [
+   "cordillera"
+  ],
+  "asthenes-humicola": [
+   "cordillera"
+  ],
+  "asthenes-modesta": [
+   "cordillera"
+  ],
+  "asthenes-pudibunda": [
+   "cordillera"
+  ],
+  "asthenes-pyrrholeuca": [
+   "cordillera"
+  ],
+  "athene-cunicularia": [
+   "costa",
+   "cordillera"
+  ],
+  "attagis-gayi": [
+   "cordillera"
+  ],
+  "attagis-malouinus": [
+   "bosque"
+  ],
+  "bartramia-longicauda": [
+   "cordillera"
+  ],
+  "bubo-magellanicus": [
+   "bosque"
+  ],
+  "bubulcus-ibis": [
+   "humedales",
+   "ciudad"
+  ],
+  "buteo-albigula": [
+   "cordillera"
+  ],
+  "buteo-polyosoma": [
+   "cordillera"
+  ],
+  "buteo-ventralis": [
+   "cordillera"
+  ],
+  "butorides-striata": [
+   "humedales"
+  ],
+  "calidris-alba": [
+   "costa"
+  ],
+  "calidris-bairdii": [
+   "cordillera"
+  ],
+  "calidris-canutus": [
+   "humedales"
+  ],
+  "calidris-fuscicollis": [
+   "bosque"
+  ],
+  "calidris-himantopus": [
+   "cordillera"
+  ],
+  "calidris-melanotos": [
+   "cordillera"
+  ],
+  "calidris-pusilla": [
+   "humedales"
+  ],
+  "calidris-virgata": [
+   "costa"
+  ],
+  "callipepla-californica": [
+   "cordillera"
+  ],
+  "campephilus-magellanicus": [
+   "bosque",
+   "cordillera"
+  ],
+  "caracara-plancus": [
+   "bosque",
+   "cordillera"
+  ],
+  "catamenia-analis": [
+   "cordillera"
+  ],
+  "cathartes-aura": [
+   "costa"
+  ],
+  "charadrius-alticola": [
+   "cordillera"
+  ],
+  "charadrius-modestus": [
+   "costa"
+  ],
+  "charadrius-semipalmatus": [
+   "humedales"
+  ],
+  "chilia-melanura": [
+   "cordillera"
+  ],
+  "chionis-albus": [
+   "costa"
+  ],
+  "chlidonias-niger": [
+   "costa"
+  ],
+  "chloephaga-hybrida": [
+   "bosque",
+   "humedales"
+  ],
+  "chloephaga-melanoptera": [
+   "humedales",
+   "cordillera"
+  ],
+  "chloephaga-picta": [
+   "bosque",
+   "humedales"
+  ],
+  "chloephaga-poliocephala": [
+   "bosque",
+   "humedales",
+   "cordillera"
+  ],
+  "chloephaga-rubidiceps": [
+   "bosque",
+   "humedales"
+  ],
+  "chroicocephalus-cirrocephalus": [
+   "costa"
+  ],
+  "chroicocephalus-maculipennis": [
+   "costa"
+  ],
+  "chroicocephalus-serranus": [
+   "costa"
+  ],
+  "cinclodes-antarcticus": [
+   "bosque"
+  ],
+  "cinclodes-atacamensis": [
+   "cordillera"
+  ],
+  "cinclodes-fuscus": [
+   "cordillera"
+  ],
+  "cinclodes-nigrofumosus": [
+   "costa"
+  ],
+  "cinclodes-oustaleti": [
+   "cordillera"
+  ],
+  "cinclodes-patagonicus": [
+   "humedales",
+   "cordillera",
+   "ciudad"
+  ],
+  "circus-cinereus": [
+   "humedales",
+   "ciudad"
+  ],
+  "cistothorus-platensis": [
+   "humedales"
+  ],
+  "colaptes-pitius": [
+   "bosque",
+   "cordillera"
+  ],
+  "colaptes-rupicola": [
+   "bosque",
+   "cordillera"
+  ],
+  "colibri-coruscans": [
+   "cordillera"
+  ],
+  "colorhamphus-parvirostris": [
+   "bosque",
+   "cordillera"
+  ],
+  "columba-livia": [
+   "ciudad"
+  ],
+  "columbina-picui": [
+   "humedales",
+   "cordillera"
+  ],
+  "conirostrum-binghami": [
+   "cordillera"
+  ],
+  "conirostrum-cinereum": [
+   "cordillera"
+  ],
+  "conirostrum-tamarugense": [
+   "cordillera"
+  ],
+  "coragyps-atratus": [
+   "humedales",
+   "costa"
+  ],
+  "coscoroba-coscoroba": [
+   "humedales"
+  ],
+  "creagrus-furcatus": [
+   "costa"
+  ],
+  "curaeus-curaeus": [
+   "cordillera"
+  ],
+  "cyanoliseus-patagonus": [
+   "humedales"
+  ],
+  "cygnus-melancoryphus": [
+   "humedales"
+  ],
+  "daption-capense": [
+   "costa"
+  ],
+  "dendrocygna-autumnalis": [
+   "humedales"
+  ],
+  "dendrocygna-bicolor": [
+   "humedales"
+  ],
+  "dendrocygna-viduata": [
+   "humedales"
+  ],
+  "diglossa-brunneiventris": [
+   "cordillera"
+  ],
+  "diomedea-antipodensis": [
+   "costa"
+  ],
+  "diomedea-epomophora": [
+   "costa"
+  ],
+  "diomedea-exulans": [
+   "costa"
+  ],
+  "diomedea-sanfordi": [
+   "costa"
+  ],
+  "diuca-diuca": [
+   "humedales",
+   "cordillera"
+  ],
+  "egretta-caerulea": [
+   "humedales"
+  ],
+  "egretta-thula": [
+   "humedales"
+  ],
+  "egretta-tricolor": [
+   "humedales"
+  ],
+  "elaenia-albiceps": [
+   "bosque",
+   "cordillera"
+  ],
+  "elanus-leucurus": [
+   "ciudad"
+  ],
+  "enicognathus-ferrugineus": [
+   "cordillera"
+  ],
+  "enicognathus-leptorhynchus": [
+   "bosque",
+   "ciudad"
+  ],
+  "eremobius-phoenicurus": [
+   "bosque"
+  ],
+  "eudyptes-chrysocome": [
+   "costa"
+  ],
+  "eudyptes-chrysolophus": [
+   "costa"
+  ],
+  "eudyptula-minor": [
+   "costa"
+  ],
+  "eugralla-paradoxa": [
+   "bosque",
+   "humedales",
+   "cordillera",
+   "ciudad"
+  ],
+  "falco-femoralis": [
+   "cordillera"
+  ],
+  "falco-peregrinus": [
+   "bosque",
+   "cordillera"
+  ],
+  "falco-sparverius": [
+   "cordillera"
+  ],
+  "fregata-magnificens": [
+   "costa"
+  ],
+  "fregata-minor": [
+   "costa"
+  ],
+  "fregetta-grallaria": [
+   "costa"
+  ],
+  "fregetta-tropica": [
+   "costa"
+  ],
+  "fulica-ardesiaca": [
+   "humedales",
+   "cordillera"
+  ],
+  "fulica-armillata": [
+   "humedales",
+   "cordillera",
+   "ciudad"
+  ],
+  "fulica-cornuta": [
+   "humedales",
+   "cordillera"
+  ],
+  "fulica-gigantea": [
+   "humedales",
+   "cordillera"
+  ],
+  "fulica-leucoptera": [
+   "humedales",
+   "ciudad"
+  ],
+  "fulica-rufifrons": [
+   "humedales"
+  ],
+  "fulmarus-glacialoides": [
+   "costa"
+  ],
+  "gallinago-andina": [
+   "cordillera"
+  ],
+  "gallinago-magellanica": [
+   "humedales",
+   "ciudad"
+  ],
+  "gallinago-stricklandii": [
+   "bosque"
+  ],
+  "gallinula-chloropus": [
+   "humedales"
+  ],
+  "gallinula-melanops": [
+   "humedales",
+   "ciudad"
+  ],
+  "gelochelidon-nilotica": [
+   "costa"
+  ],
+  "geositta-antarctica": [
+   "bosque",
+   "costa"
+  ],
+  "geositta-cunicularia": [
+   "bosque",
+   "humedales",
+   "costa"
+  ],
+  "geositta-isabellina": [
+   "cordillera"
+  ],
+  "geositta-maritima": [
+   "cordillera"
+  ],
+  "geositta-punensis": [
+   "cordillera"
+  ],
+  "geositta-rufipennis": [
+   "cordillera"
+  ],
+  "geospizopsis-plebejus": [
+   "cordillera"
+  ],
+  "geospizopsis-unicolor": [
+   "cordillera"
+  ],
+  "geranoaetus-melanoleucus": [
+   "bosque",
+   "cordillera"
+  ],
+  "glaucidium-nana": [
+   "cordillera"
+  ],
+  "haematopus-ater": [
+   "costa"
+  ],
+  "haematopus-leucopodus": [
+   "costa"
+  ],
+  "haematopus-palliatus": [
+   "costa"
+  ],
+  "halobaena-caerulea": [
+   "costa"
+  ],
+  "haplochelidon-andecola": [
+   "cordillera"
+  ],
+  "heteronetta-atricapilla": [
+   "humedales"
+  ],
+  "himantopus-melanurus": [
+   "humedales"
+  ],
+  "hirundo-rustica": [
+   "humedales"
+  ],
+  "hymenops-perspicillatus": [
+   "humedales",
+   "ciudad"
+  ],
+  "idiopsar-dorsalis": [
+   "cordillera"
+  ],
+  "idiopsar-erythronotus": [
+   "cordillera"
+  ],
+  "idiopsar-speculifer": [
+   "cordillera"
+  ],
+  "ixobrychus-involucris": [
+   "humedales"
+  ],
+  "larosterna-inca": [
+   "costa"
+  ],
+  "larus-belcheri": [
+   "costa"
+  ],
+  "larus-dominicanus": [
+   "costa"
+  ],
+  "laterallus-jamaicensis": [
+   "humedales"
+  ],
+  "leptasthenura-aegithaloides": [
+   "humedales",
+   "cordillera"
+  ],
+  "leptasthenura-striata": [
+   "cordillera"
+  ],
+  "lessonia-oreas": [
+   "cordillera"
+  ],
+  "lessonia-rufa": [
+   "humedales",
+   "costa"
+  ],
+  "leucocarbo-atriceps": [
+   "costa"
+  ],
+  "leucocarbo-bougainvilliorum": [
+   "costa"
+  ],
+  "leucophaeus-atricilla": [
+   "costa"
+  ],
+  "leucophaeus-modestus": [
+   "costa"
+  ],
+  "leucophaeus-pipixcan": [
+   "costa"
+  ],
+  "leucophaeus-scoresbii": [
+   "costa"
+  ],
+  "limosa-haemastica": [
+   "humedales",
+   "costa"
+  ],
+  "lophonetta-specularioides": [
+   "humedales",
+   "cordillera"
+  ],
+  "macronectes-giganteus": [
+   "costa"
+  ],
+  "macronectes-halli": [
+   "costa"
+  ],
+  "mareca-sibilatrix": [
+   "humedales"
+  ],
+  "megaceryle-torquata": [
+   "humedales"
+  ],
+  "melanodera-melanodera": [
+   "bosque"
+  ],
+  "melanodera-xanthogramma": [
+   "bosque",
+   "cordillera"
+  ],
+  "merganetta-armata": [
+   "humedales",
+   "cordillera"
+  ],
+  "metriopelia-aymara": [
+   "cordillera"
+  ],
+  "metriopelia-ceciliae": [
+   "cordillera"
+  ],
+  "metriopelia-melanoptera": [
+   "cordillera"
+  ],
+  "mimus-patagonicus": [
+   "bosque",
+   "cordillera"
+  ],
+  "mimus-thenca": [
+   "ciudad"
+  ],
+  "molothrus-bonariensis": [
+   "humedales",
+   "ciudad"
+  ],
+  "muscisaxicola-albifrons": [
+   "cordillera"
+  ],
+  "muscisaxicola-albilora": [
+   "cordillera"
+  ],
+  "muscisaxicola-capistratus": [
+   "bosque"
+  ],
+  "muscisaxicola-cinereus": [
+   "cordillera"
+  ],
+  "muscisaxicola-flavinucha": [
+   "cordillera"
+  ],
+  "muscisaxicola-frontalis": [
+   "cordillera"
+  ],
+  "muscisaxicola-juninensis": [
+   "cordillera"
+  ],
+  "muscisaxicola-maclovianus": [
+   "bosque",
+   "cordillera"
+  ],
+  "muscisaxicola-maculirostris": [
+   "cordillera"
+  ],
+  "muscisaxicola-rufivertex": [
+   "cordillera"
+  ],
+  "neoxolmis-rufiventris": [
+   "bosque"
+  ],
+  "nesofregetta-fuliginosa": [
+   "costa"
+  ],
+  "netta-peposaca": [
+   "humedales"
+  ],
+  "nothoprocta-ornata": [
+   "cordillera"
+  ],
+  "nothoprocta-perdicaria": [
+   "ciudad"
+  ],
+  "notiochelidon-cyanoleuca": [
+   "cordillera"
+  ],
+  "numenius-phaeopus": [
+   "costa"
+  ],
+  "nyctanassa-violacea": [
+   "humedales"
+  ],
+  "nycticorax-nycticorax": [
+   "humedales",
+   "costa"
+  ],
+  "nycticryphes-semicollaris": [
+   "humedales"
+  ],
+  "oceanites-gracilis": [
+   "costa"
+  ],
+  "oceanites-oceanicus": [
+   "costa"
+  ],
+  "oceanites-pincoyae": [
+   "costa"
+  ],
+  "oceanodroma-hornbyi": [
+   "costa"
+  ],
+  "oceanodroma-markhami": [
+   "costa"
+  ],
+  "oceanodroma-tethys": [
+   "costa"
+  ],
+  "ochthoeca-leucophrys": [
+   "cordillera"
+  ],
+  "ochthoeca-oenanthoides": [
+   "cordillera"
+  ],
+  "onychoprion-fuscatus": [
+   "costa"
+  ],
+  "oreopholus-ruficollis": [
+   "bosque"
+  ],
+  "oreotrochilus-estella": [
+   "cordillera"
+  ],
+  "oreotrochilus-leucopleurus": [
+   "cordillera"
+  ],
+  "oxyura-ferruginea": [
+   "humedales",
+   "cordillera"
+  ],
+  "oxyura-vittata": [
+   "humedales"
+  ],
+  "pachyptila-belcheri": [
+   "costa"
+  ],
+  "pachyptila-desolata": [
+   "costa"
+  ],
+  "pandion-haliaetus": [
+   "humedales"
+  ],
+  "parabuteo-unicinctus": [
+   "humedales",
+   "cordillera",
+   "ciudad"
+  ],
+  "pardirallus-sanguinolentus": [
+   "humedales",
+   "ciudad"
+  ],
+  "passer-domesticus": [
+   "ciudad"
+  ],
+  "patagioenas-araucana": [
+   "cordillera",
+   "ciudad"
+  ],
+  "patagioenas-maculosa": [
+   "cordillera"
+  ],
+  "patagona-gigas": [
+   "cordillera"
+  ],
+  "pelagodroma-marina": [
+   "costa"
+  ],
+  "pelecanoides-garnotii": [
+   "costa"
+  ],
+  "pelecanoides-magellani": [
+   "costa"
+  ],
+  "pelecanoides-urinatrix": [
+   "costa"
+  ],
+  "pelecanus-occidentalis": [
+   "costa"
+  ],
+  "pelecanus-thagus": [
+   "costa"
+  ],
+  "phaethon-aethereus": [
+   "costa"
+  ],
+  "phaethon-lepturus": [
+   "costa"
+  ],
+  "phaethon-rubricauda": [
+   "costa"
+  ],
+  "phalacrocorax-brasilianus": [
+   "costa"
+  ],
+  "phalacrocorax-gaimardi": [
+   "costa"
+  ],
+  "phalacrocorax-magellanicus": [
+   "costa"
+  ],
+  "phalaropus-fulicarius": [
+   "costa"
+  ],
+  "phalaropus-tricolor": [
+   "cordillera"
+  ],
+  "phasianus-colchicus": [
+   "bosque"
+  ],
+  "phegornis-mitchellii": [
+   "cordillera"
+  ],
+  "phleocryptes-melanops": [
+   "humedales"
+  ],
+  "phoebastria-irrorata": [
+   "costa"
+  ],
+  "phoebetria-fusca": [
+   "costa"
+  ],
+  "phoebetria-palpebrata": [
+   "costa"
+  ],
+  "phoenicoparrus-andinus": [
+   "humedales",
+   "cordillera"
+  ],
+  "phoenicoparrus-jamesi": [
+   "humedales",
+   "cordillera"
+  ],
+  "phoenicopterus-chilensis": [
+   "humedales",
+   "cordillera"
+  ],
+  "phrygilus-atriceps": [
+   "cordillera"
+  ],
+  "phrygilus-gayi": [
+   "cordillera"
+  ],
+  "phrygilus-patagonicus": [
+   "bosque",
+   "cordillera"
+  ],
+  "phytotoma-rara": [
+   "humedales",
+   "ciudad"
+  ],
+  "platalea-ajaja": [
+   "humedales"
+  ],
+  "plegadis-chihi": [
+   "humedales"
+  ],
+  "plegadis-ridgwayi": [
+   "humedales",
+   "cordillera"
+  ],
+  "pluvialis-squatarola": [
+   "humedales"
+  ],
+  "pluvianellus-socialis": [
+   "bosque"
+  ],
+  "podiceps-gallardoi": [
+   "humedales"
+  ],
+  "podiceps-major": [
+   "humedales",
+   "ciudad"
+  ],
+  "podiceps-occipitalis": [
+   "humedales",
+   "cordillera"
+  ],
+  "podilymbus-podiceps": [
+   "humedales",
+   "ciudad"
+  ],
+  "polioxolmis-rufipennis": [
+   "cordillera"
+  ],
+  "porphyrio-martinica": [
+   "humedales"
+  ],
+  "porphyrospiza-alaudina": [
+   "cordillera"
+  ],
+  "porzana-spiloptera": [
+   "humedales",
+   "costa"
+  ],
+  "procellaria-aequinoctialis": [
+   "costa"
+  ],
+  "procellaria-cinerea": [
+   "costa"
+  ],
+  "procellaria-westlandica": [
+   "costa"
+  ],
+  "psilopsiagon-aurifrons": [
+   "cordillera"
+  ],
+  "pterodroma-alba": [
+   "costa"
+  ],
+  "pterodroma-atrata": [
+   "costa"
+  ],
+  "pterodroma-cookii": [
+   "costa"
+  ],
+  "pterodroma-defilippiana": [
+   "costa"
+  ],
+  "pterodroma-externa": [
+   "costa"
+  ],
+  "pterodroma-heraldica": [
+   "costa"
+  ],
+  "pterodroma-lessonii": [
+   "costa"
+  ],
+  "pterodroma-leucoptera": [
+   "costa"
+  ],
+  "pterodroma-longirostris": [
+   "costa"
+  ],
+  "pterodroma-mollis": [
+   "costa"
+  ],
+  "pterodroma-neglecta": [
+   "costa"
+  ],
+  "pterodroma-nigripennis": [
+   "costa"
+  ],
+  "pterodroma-ultima": [
+   "costa"
+  ],
+  "pteroptochos-castaneus": [
+   "bosque",
+   "cordillera"
+  ],
+  "pteroptochos-megapodius": [
+   "bosque",
+   "cordillera"
+  ],
+  "pteroptochos-tarnii": [
+   "bosque",
+   "cordillera"
+  ],
+  "puffinus-assimilis": [
+   "costa"
+  ],
+  "puffinus-bulleri": [
+   "costa"
+  ],
+  "puffinus-creatopus": [
+   "costa"
+  ],
+  "puffinus-gravis": [
+   "costa"
+  ],
+  "puffinus-griseus": [
+   "costa"
+  ],
+  "puffinus-nativitatis": [
+   "costa"
+  ],
+  "puffinus-puffinus": [
+   "costa"
+  ],
+  "pygarrhichas-albogularis": [
+   "bosque",
+   "cordillera"
+  ],
+  "pygoscelis-adeliae": [
+   "costa"
+  ],
+  "pygoscelis-antarcticus": [
+   "costa"
+  ],
+  "pygoscelis-papua": [
+   "costa"
+  ],
+  "rallus-antarcticus": [
+   "humedales"
+  ],
+  "rauenia-bonariensis": [
+   "cordillera"
+  ],
+  "recurvirostra-andina": [
+   "humedales",
+   "cordillera"
+  ],
+  "rhea-pennata": [
+   "cordillera"
+  ],
+  "rhodopis-vesper": [
+   "cordillera"
+  ],
+  "rhopospina-fruticeti": [
+   "cordillera"
+  ],
+  "riparia-riparia": [
+   "cordillera"
+  ],
+  "rollandia-rolland": [
+   "humedales"
+  ],
+  "rynchops-niger": [
+   "costa"
+  ],
+  "scelorchilus-albicollis": [
+   "bosque",
+   "cordillera"
+  ],
+  "scelorchilus-rubecula": [
+   "bosque",
+   "cordillera"
+  ],
+  "scytalopus-fuscus": [
+   "bosque",
+   "cordillera"
+  ],
+  "scytalopus-magellanicus": [
+   "bosque",
+   "cordillera"
+  ],
+  "sephanoides-sephaniodes": [
+   "bosque",
+   "ciudad"
+  ],
+  "sicalis-auriventris": [
+   "cordillera"
+  ],
+  "sicalis-flaveola": [
+   "ciudad"
+  ],
+  "sicalis-lebruni": [
+   "bosque"
+  ],
+  "sicalis-lutea": [
+   "cordillera"
+  ],
+  "sicalis-luteola": [
+   "humedales",
+   "ciudad"
+  ],
+  "sicalis-olivascens": [
+   "cordillera"
+  ],
+  "sicalis-uropigyalis": [
+   "cordillera"
+  ],
+  "spatula-cyanoptera": [
+   "humedales"
+  ],
+  "spatula-discors": [
+   "humedales"
+  ],
+  "spatula-platalea": [
+   "humedales"
+  ],
+  "spatula-puna": [
+   "humedales",
+   "cordillera"
+  ],
+  "spatula-versicolor": [
+   "humedales"
+  ],
+  "speculanas-specularis": [
+   "bosque",
+   "humedales",
+   "cordillera"
+  ],
+  "spheniscus-humboldti": [
+   "costa"
+  ],
+  "spheniscus-magellanicus": [
+   "costa"
+  ],
+  "spinus-atratus": [
+   "cordillera"
+  ],
+  "spinus-barbatus": [
+   "cordillera"
+  ],
+  "spinus-crassirostris": [
+   "cordillera"
+  ],
+  "spinus-magellanicus": [
+   "cordillera"
+  ],
+  "spinus-uropygialis": [
+   "cordillera"
+  ],
+  "stercorarius-antarcticus": [
+   "costa"
+  ],
+  "stercorarius-chilensis": [
+   "costa"
+  ],
+  "stercorarius-longicaudus": [
+   "costa"
+  ],
+  "stercorarius-maccormicki": [
+   "costa"
+  ],
+  "stercorarius-parasiticus": [
+   "costa"
+  ],
+  "stercorarius-pomarinus": [
+   "costa"
+  ],
+  "sterna-hirundinacea": [
+   "costa"
+  ],
+  "sterna-hirundo": [
+   "costa"
+  ],
+  "sterna-paradisaea": [
+   "costa"
+  ],
+  "sterna-trudeaui": [
+   "costa"
+  ],
+  "sternula-antillarum": [
+   "costa"
+  ],
+  "sternula-lorata": [
+   "costa"
+  ],
+  "strix-rufipes": [
+   "cordillera"
+  ],
+  "sturnella-loyca": [
+   "humedales",
+   "ciudad"
+  ],
+  "sula-dactylatra": [
+   "costa"
+  ],
+  "sula-granti": [
+   "costa"
+  ],
+  "sula-nebouxii": [
+   "costa"
+  ],
+  "sula-sula": [
+   "costa"
+  ],
+  "sula-variegata": [
+   "costa"
+  ],
+  "sylviorthorhynchus-desmursii": [
+   "humedales",
+   "cordillera",
+   "ciudad"
+  ],
+  "systellura-longirostris": [
+   "cordillera"
+  ],
+  "tachuris-rubrigastra": [
+   "humedales"
+  ],
+  "tachycineta-leucopyga": [
+   "humedales",
+   "cordillera",
+   "ciudad"
+  ],
+  "tachyeres-patachonicus": [
+   "bosque",
+   "humedales",
+   "cordillera"
+  ],
+  "tachyeres-pteneres": [
+   "humedales",
+   "costa"
+  ],
+  "thalassarche-bulleri": [
+   "costa"
+  ],
+  "thalassarche-cauta": [
+   "costa"
+  ],
+  "thalassarche-chrysostoma": [
+   "costa"
+  ],
+  "thalassarche-eremita": [
+   "costa"
+  ],
+  "thalassarche-melanophris": [
+   "costa"
+  ],
+  "thalassarche-salvini": [
+   "costa"
+  ],
+  "thalasseus-elegans": [
+   "costa"
+  ],
+  "thalasseus-sandvicensis": [
+   "costa"
+  ],
+  "theristicus-melanopis": [
+   "bosque",
+   "humedales",
+   "cordillera"
+  ],
+  "thinocorus-orbignyianus": [
+   "cordillera"
+  ],
+  "thinocorus-rumicivorus": [
+   "bosque"
+  ],
+  "tinamotis-pentlandii": [
+   "cordillera"
+  ],
+  "tringa-flavipes": [
+   "humedales",
+   "costa"
+  ],
+  "tringa-melanoleuca": [
+   "humedales"
+  ],
+  "troglodytes-musculus": [
+   "humedales",
+   "cordillera",
+   "ciudad"
+  ],
+  "turdus-chiguanco": [
+   "cordillera"
+  ],
+  "turdus-falcklandii": [
+   "ciudad",
+   "bosque"
+  ],
+  "tyto-furcata": [
+   "cordillera"
+  ],
+  "upucerthia-dumetaria": [
+   "cordillera"
+  ],
+  "upucerthia-ruficaudus": [
+   "cordillera"
+  ],
+  "upucerthia-saturatior": [
+   "cordillera"
+  ],
+  "upucerthia-validirostris": [
+   "cordillera"
+  ],
+  "vanellus-chilensis": [
+   "ciudad",
+   "humedales"
+  ],
+  "vanellus-resplendens": [
+   "cordillera"
+  ],
+  "veniliornis-lignarius": [
+   "bosque",
+   "cordillera"
+  ],
+  "vultur-gryphus": [
+   "cordillera"
+  ],
+  "xema-sabini": [
+   "costa"
+  ],
+  "xolmis-pyrope": [
+   "cordillera"
+  ],
+  "zenaida-auriculata": [
+   "humedales",
+   "cordillera",
+   "ciudad"
+  ],
+  "zenaida-meloda": [
+   "cordillera"
+  ],
+  "zonotrichia-capensis": [
+   "ciudad",
+   "bosque",
+   "cordillera"
+  ]
+ }
+}
