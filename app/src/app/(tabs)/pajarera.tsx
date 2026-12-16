@@ -24,7 +24,12 @@ const FEED: Post[] = [
   { id: 'p6', ave: 'aphrastura-spinicauda', lugar: 'parque-nacional-alerce-andino', persona: 'Martín (ejemplo)', aleteos: 19, cuando: 'hace 3 días' },
   { id: 'p7', ave: 'megaceryle-torquata', lugar: 'parque-nacional-puyehue', persona: 'Sofía (ejemplo)', aleteos: 63, cuando: 'hace 3 días' },
 ];
-const HISTORIAS = ['tachuris-rubrigastra', 'campephilus-magellanicus', 'megaceryle-torquata', 'sephanoides-sephaniodes', 'enicognathus-ferrugineus'];
+// Historias de amigos (de ejemplo): el ave que cada uno vio hace poco. Al tocar se abre la historia del ave.
+const HISTORIAS = [
+  { persona: 'Camila', ave: 'tachuris-rubrigastra' }, { persona: 'Tomás', ave: 'campephilus-magellanicus' },
+  { persona: 'Sofía', ave: 'megaceryle-torquata' }, { persona: 'Diego', ave: 'sephanoides-sephaniodes' },
+  { persona: 'Antonia', ave: 'enicognathus-ferrugineus' },
+];
 const PARQUES = ['parque-nacional-puyehue', 'parque-nacional-chiloe', 'parque-nacional-conguillio'];
 // "¿Qué ave es?": una foto de ejemplo para que la gente ayude a reconocerla.
 const ADIVINA = { ave: 'pteroptochos-tarnii', lugar: 'parque-nacional-alerce-andino', opciones: ['Hued hued', 'Chucao', 'Churrín del sur'] };
@@ -54,19 +59,26 @@ export default function Pajarera() {
         <Text style={{ flex: 1, fontSize: 14, color: color.texto }}>Muestra: pronto con gente de verdad. Los nombres son de ejemplo.</Text>
       </View>
 
-      {/* Historias chicas: se abren en modo historia */}
+      {/* Historias de amigos (ejemplo): quién vio qué ave hace poco */}
       {(seg === 'vuelo' || seg === 'mas') && (
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16, gap: 12 }}>
-          {HISTORIAS.map((id) => especie(id)).filter((e): e is Especie => !!e && !e.sensible).map((e) => (
-            <Pressable key={e.id} onPress={() => router.push(`/historia/${e.id}`)} accessibilityRole="button" accessibilityLabel={`Historia: ${e.nombre_comun}`}
-              style={{ width: 72, alignItems: 'center', gap: 4 }}>
-              <View style={{ width: 68, height: 68, borderRadius: 34, padding: 3, borderWidth: 2.5, borderColor: color.acento }}>
-                <Image source={fuenteFoto(e)} style={{ width: '100%', height: '100%', borderRadius: 30 }} contentFit="cover" />
-              </View>
-              <Text style={{ fontSize: 12, color: color.texto }} numberOfLines={1}>{e.nombre_comun.split(' ')[0]}</Text>
-            </Pressable>
-          ))}
-        </ScrollView>
+        <View style={{ gap: 8 }}>
+          <View style={{ paddingHorizontal: 16 }}>
+            <Text style={{ fontSize: 17, fontWeight: '800', color: color.texto }} accessibilityRole="header">Lo que vieron tus amigos</Text>
+            <Text style={{ fontSize: 13, color: color.textoSuave }}>Toca un círculo para ver el ave que vio. Son amigos de ejemplo.</Text>
+          </View>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16, gap: 12 }}>
+            {HISTORIAS.map((h) => ({ ...h, e: especie(h.ave) })).filter((h) => h.e && !h.e.sensible).map(({ persona, e }) => (
+              <Pressable key={persona} onPress={() => router.push(`/historia/${e!.id}`)} accessibilityRole="button"
+                accessibilityLabel={`${persona} vio ${e!.nombre_comun}`} style={{ width: 80, alignItems: 'center', gap: 2 }}>
+                <View style={{ width: 70, height: 70, borderRadius: 35, padding: 3, borderWidth: 2.5, borderColor: color.acento }}>
+                  <Image source={fuenteFoto(e!)} style={{ width: '100%', height: '100%', borderRadius: 31 }} contentFit="cover" />
+                </View>
+                <Text style={{ fontSize: 13, fontWeight: '800', color: color.texto }} numberOfLines={1}>{persona}</Text>
+                <Text style={{ fontSize: 11, color: color.textoSuave, textAlign: 'center' }} numberOfLines={2}>vio {e!.nombre_comun}</Text>
+              </Pressable>
+            ))}
+          </ScrollView>
+        </View>
       )}
 
       {/* Pestañas */}
