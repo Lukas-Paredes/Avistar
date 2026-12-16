@@ -242,14 +242,14 @@ def url_miniatura(nombre: str, ancho: int = 960) -> str:
     return f"https://thumb.wikimedia.org/wikipedia/commons/thumb/{h[0]}/{h[:2]}/{q}/{prefijo}{ancho}px-{q}{extra}"
 
 
-def revisar_commons(titulo: str, info: dict, sensible: bool) -> tuple[dict | None, str]:
+def revisar_commons(titulo: str, info: dict, sensible: bool, excluir: re.Pattern = EXCLUIR) -> tuple[dict | None, str]:
     """Devuelve (foto, motivo). foto es None si no pasa las reglas."""
     if info.get("codigo") != "200":
         return None, "página no disponible"
     if not titulo.lower().endswith((".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff")):
         return None, "no es una foto"
     textos = [titulo] + info["categorias"]
-    if any(EXCLUIR.search(t.replace("_", " ")) for t in textos):
+    if any(excluir.search(t.replace("_", " ")) for t in textos):
         return None, "nido, huevo, ejemplar muerto, dibujo, cautiverio u otro"
     if any(CATEGORIAS_DUDOSAS.search(c) for c in info["categorias"]):
         return None, "licencia o identificación en duda en Commons"

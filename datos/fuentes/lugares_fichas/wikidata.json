@@ -1,0 +1,5637 @@
+{
+ "fecha": "2026-12-16",
+ "licencia": "CC0 1.0",
+ "consulta": "\nSELECT ?item ?label ?alt ?imagen ?categoria ?articulo WHERE {\n  { ?item wdt:P17 wd:Q298 ; wdt:P31/wdt:P279* wd:Q473972 . }\n  UNION { VALUES ?item { %s } }\n  ?item rdfs:label ?label FILTER(LANG(?label) = \"es\")\n  OPTIONAL { ?item skos:altLabel ?alt FILTER(LANG(?alt) = \"es\") }\n  OPTIONAL { ?item wdt:P18 ?imagen }\n  OPTIONAL { ?item wdt:P373 ?categoria }\n  OPTIONAL { ?articulo schema:about ?item ; schema:isPartOf <https://es.wikipedia.org/> }\n}\n",
+ "filas": [
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q763180"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Vicente_P%C3%A9rez_Rosales"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Vicente Perez Rosales"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Vicente Pérez Rosales"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Volcano%20Osorno%20and%20Petrohu%C3%A9%20waterfalls.JPG"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Vicente Pérez Rosales National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q901646"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Torres_del_Paine"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Torres del Paine"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Torres del Paine"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Torres%20del%20Paine%2C%20Laguna%20Azul%2009.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Torres del Paine National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q935435"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Lauca"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Lauca"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Lauca"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Guanaco%2C%20Lauca%20National%20Park.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Lauca National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q935435"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Lauca"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Lauca"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Lauca"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Guanaco%2C%20Lauca%20National%20Park.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Lauca National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q958512"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Ping%C3%BCino_de_Humboldt"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva Nacional Pinguino de Humboldt"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Pingüino de Humboldt"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Pinguinos-Humboldt%20Isla%20Choros%20Chile.JPG"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Pingüino de Humboldt Nature Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1124254"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Huerquehue"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Huerquehue"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Huerquehue"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Parque%20Nacional%20Huerquehue.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Huerquehue National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1236744"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Pan_de_Az%C3%BAcar"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Pan de Azucar"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Pan de Azúcar"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Pan%20de%20Azucar%20National%20Park.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Pan de Azúcar National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1306110"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_La_Campana"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional La Campana"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional La Campana"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Jubaea%20chilensis%20%28scott.zona%29%20001.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Parque Nacional La Campana"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1367137"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Pali_Aike"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Pali-Aike"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Pali Aike"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Cueva%20de%20Pali-Aike.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Pali Aike National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1367137"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Pali_Aike"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "El Escorio del Diablo"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Pali Aike"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Cueva%20de%20Pali-Aike.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Pali Aike National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1483271"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Monumento_natural_Cueva_del_Milod%C3%B3n"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Monumento Natural Cueva del Milodon"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Monumento natural Cueva del Milodón"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Milodon%20cave.JPG"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Cueva del Milodón"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1483271"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Monumento_natural_Cueva_del_Milod%C3%B3n"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Cuevas del Milodón"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Monumento natural Cueva del Milodón"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Milodon%20cave.JPG"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Cueva del Milodón"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1483271"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Monumento_natural_Cueva_del_Milod%C3%B3n"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Cuevas del Milodon"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Monumento natural Cueva del Milodón"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Milodon%20cave.JPG"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Cueva del Milodón"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1483271"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Monumento_natural_Cueva_del_Milod%C3%B3n"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Cueva del Milodón"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Monumento natural Cueva del Milodón"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Milodon%20cave.JPG"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Cueva del Milodón"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1483271"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Monumento_natural_Cueva_del_Milod%C3%B3n"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Cueva del Milodon"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Monumento natural Cueva del Milodón"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Milodon%20cave.JPG"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Cueva del Milodón"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1651325"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Isla_Magdalena"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Isla Magdalena"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Isla Magdalena"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Puerto%20Gaviota%20en%20contexto.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Isla Magdalena National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1702747"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Nevado_Tres_Cruces"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Nevados de Tres Cruces"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Nevado Tres Cruces"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Laguna%20Santa%20Rosa.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Nevado Tres Cruces National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1702789"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Las_Palmas_de_Cocal%C3%A1n"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Las Palmas de Cocalan"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Las Palmas de Cocalán"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Palmar2.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Las Palmas de Cocalán National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1702795"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Tolhuaca"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Tolhuaca"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Tolhuaca"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Laguna%20Verde%20Tolhuaca.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Parque Nacional Tolhuaca"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1702858"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Bernardo_O%27Higgins"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Bernardo O'Higgins"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Bernardo O'Higgins"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Southern%20Patagonian%20Ice%20Field.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Bernardo O'Higgins National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1702865"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Archipi%C3%A9lago_de_Juan_Fern%C3%A1ndez"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Archipiélago de Juan Fernandez"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Archipiélago de Juan Fernández"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Archpielago%20Juan%20Fernandez%20%28Vista%20hacia%20Robinson%20Crusoe%29.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Juan Fernández National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1702865"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Archipi%C3%A9lago_de_Juan_Fern%C3%A1ndez"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Archipielago de Juan Fernández"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Archipiélago de Juan Fernández"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Archpielago%20Juan%20Fernandez%20%28Vista%20hacia%20Robinson%20Crusoe%29.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Juan Fernández National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1702865"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Archipi%C3%A9lago_de_Juan_Fern%C3%A1ndez"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Archipielago de Juan Fernandez"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Archipiélago de Juan Fernández"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Archpielago%20Juan%20Fernandez%20%28Vista%20hacia%20Robinson%20Crusoe%29.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Juan Fernández National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q239518"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Pumal%C3%ADn"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Pumalin"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Pumalín"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Lago%20Negro%20a%C3%A9rea%20-%20panoramio%20-%20Sam%20Beebe-Ecotrust.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Pumalín National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q284749"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Kaw%C3%A9sqar"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Kawésqar National Park"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Kawésqar"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Alacalufes%20NR%20Magallanes%20Chile%20Dec%202018%20Ale%20Gallo.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Kawésqar National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q338542"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Cabo_de_Hornos"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Cabo de Hornos"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Cabo de Hornos"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Hermite.Islands.JPG"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Cabo de Hornos National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q576224"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Los_Huemules_del_Niblinto"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva Nacional Los Huemules de Niblinto"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Los Huemules del Niblinto"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Colors%20Of%20The%20Forest%20%28161864177%29.jpeg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Los Huemules del Niblinto National Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q576224"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Los_Huemules_del_Niblinto"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Predio Los Huemules del Niblinto"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Los Huemules del Niblinto"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Colors%20Of%20The%20Forest%20%28161864177%29.jpeg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Los Huemules del Niblinto National Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q576224"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Los_Huemules_del_Niblinto"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Los Huemules Del Niblinto"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Los Huemules del Niblinto"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Colors%20Of%20The%20Forest%20%28161864177%29.jpeg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Los Huemules del Niblinto National Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q579245"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_natural_Karukinka"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque natural Karukinka"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Parque%20Karukinka.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Karukinka Natural Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q579245"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_natural_Karukinka"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque natural Karukinka"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Parque%20Karukinka.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Karukinka Natural Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q606749"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Villarrica"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Villarrica"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Villarrica"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/VOLCAN%20VILLARICA.JPG"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Villarrica National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q634183"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Puyehue"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Puyehue"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Puyehue"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Waterfall%20puyehue.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Puyehue National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q680312"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Conguill%C3%ADo"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Conguillío"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Conguillío"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Araucaria%20araucana%20-%20Parque%20Nacional%20Conguill%C3%ADo%20por%20lautaroj%20-%20001.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Conguillío National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q680312"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Conguill%C3%ADo"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Conguillio"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Conguillío"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Araucaria%20araucana%20-%20Parque%20Nacional%20Conguill%C3%ADo%20por%20lautaroj%20-%20001.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Conguillío National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q7386203"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_R%C3%ADo_Blanco"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva Nacional Rio Blanco"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Río Blanco"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Pradera%20Haplopappus%20multifolius%20al%20fondo%20cerro%20Pelado%20%2830610180395%29.jpg"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q7386244"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_R%C3%ADo_Clarillo"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Río Clarillo"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Río Clarillo"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/R%C3%ADo%20Clarillo.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Río Clarillo National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q7386244"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_R%C3%ADo_Clarillo"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Rio Clarillo"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Río Clarillo"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/R%C3%ADo%20Clarillo.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Río Clarillo National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q7683828"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_Tantauco"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Tantauco"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Pseudalopex%20fulvipes-primer%20plano.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Tantauco Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q7909435"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_costera_Valdiviana"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "reserva costera Valdiviana"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Laguna%20Colun.JPG"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Valdivian Coastal Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q7930943"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Hualalafqu%C3%A9n"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Villarrica-Hualalafquen"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva Nacional Villarrica"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Nevados%20de%20Sollipulli.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Hualalafquén National Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q7930943"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Hualalafqu%C3%A9n"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Villarrica"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva Nacional Villarrica"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Nevados%20de%20Sollipulli.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Hualalafquén National Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q7930943"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Hualalafqu%C3%A9n"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Hualalafquén"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva Nacional Villarrica"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Nevados%20de%20Sollipulli.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Hualalafquén National Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q7930943"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Hualalafqu%C3%A9n"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Hualalafquen"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva Nacional Villarrica"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Nevados%20de%20Sollipulli.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Hualalafquén National Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q7930943"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Hualalafqu%C3%A9n"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva forestal Hualalafquen"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva Nacional Villarrica"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Nevados%20de%20Sollipulli.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Hualalafquén National Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q9035022"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Monumento_natural_Cinco_Hermanas"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Monumento Natural Cinco Hermanas"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Monumento natural Cinco Hermanas"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Natural%20monument%20five%20sisters%20from%20the%20sea.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Cinco Hermanas Natural Monument"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q9035024"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Monumento_natural_Contulmo"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Monumento Natural Contulmo"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Monumento natural Contulmo"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Contulmo Natural Monument"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q9068226"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Malalcahuello"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva Nacional Malalcahuello"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Malalcahuello"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Lonquimay.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Malalcahuello National Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q9068226"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Malalcahuello"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva Forestal Malalcahuello-Nalcas"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Malalcahuello"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Lonquimay.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Malalcahuello National Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q11102863"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_de_la_biosfera_Cabo_de_Hornos"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva de la biosfera Cabo de Hornos"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/RBCH.jpg"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q14540976"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Salar_de_Tara"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Salar de Tara"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Salar%20de%20Tara%20by%20Carlos%20Urzua.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Salar de Tara"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q15867509"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Yendegaia"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Proyecto parque nacional Yendegaia"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Yendegaia"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Darwin%20mountain%20range.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Yendegaia National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q16616256"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_Natural_G%C3%B3mez_Carre%C3%B1o"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Natural Gómez Carreño"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Parque%20Natural%20G%C3%B3mez%20Carre%C3%B1o.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Parque Natural Gómez Carreño"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q16616378"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Morro_Moreno"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Cerro Moreno"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Morro Moreno"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Morro%20moreno.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Morro Moreno National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q16622740"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Patagonia_(Chile)"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Patagonia"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Jeinimeni%20Lago.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Patagonia National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q16911654"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Laguna_del_Laja"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Laguna del Laja"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Laguna del Laja"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Laguna%20Laja.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Laguna del Laja National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q17153288"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Cerro_Ballena"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Cerro Ballena"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Adult%20and%20juvenile%20fossil%20rorqual%20skeletons%20from%20Cerro%20Ballena%20-%20Proc%20R%20Soc%20B%20281%2020133316%204%20c.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Cerro Ballena"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q20022191"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Salar_de_Huasco"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Salar del Huasco"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Salar del Huasco"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Salar%20de%20huasco.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Salar de Huasco"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q20022191"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Salar_de_Huasco"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Salar del Huasco"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Salar del Huasco"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Salar%20de%20huasco.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Salar de Huasco"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q22459419"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Islote_P%C3%A1jaros_Ni%C3%B1os"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Islote Pájaros Niños"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Islote%20P%C3%A1jaros%20Ni%C3%B1os%2C%20Algarrobo%2020230314%2001.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Islote Pájaros Niños"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q22680955"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Corredor_biol%C3%B3gico_Nevados_de_Chill%C3%A1n_-_Laguna_del_Laja"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Corredor biológico Nevados de Chillán - Laguna del Laja"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q23659697"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Anexo:Santuarios_de_la_naturaleza_de_Chile"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Santuario de la Naturaleza"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q30911715"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Laguna_Torca"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Laguna Torca"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Laguna%20Torca%203.JPG"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q4736971"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Altos_de_Lircay"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva Nacional Altos de Lircay"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Altos de Lircay"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Vilchesw.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Altos de Lircay Nature Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q4903487"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Biblioteca_Santiago_Sever%C3%ADn"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Biblioteca Severín y su entorno"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Biblioteca Santiago Severín"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/J28%20186%20Avenida%20Brazil%2C%20Biblioteca%20P%C3%BAblica%20No.%201.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Biblioteca Santiago Severín"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q4903487"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Biblioteca_Santiago_Sever%C3%ADn"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Biblioteca santiago severín"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Biblioteca Santiago Severín"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/J28%20186%20Avenida%20Brazil%2C%20Biblioteca%20P%C3%BAblica%20No.%201.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Biblioteca Santiago Severín"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q4903487"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Biblioteca_Santiago_Sever%C3%ADn"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Biblioteca Santiago Severin"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Biblioteca Santiago Severín"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/J28%20186%20Avenida%20Brazil%2C%20Biblioteca%20P%C3%BAblica%20No.%201.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Biblioteca Santiago Severín"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q4903487"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Biblioteca_Santiago_Sever%C3%ADn"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Biblioteca santiago severin"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Biblioteca Santiago Severín"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/J28%20186%20Avenida%20Brazil%2C%20Biblioteca%20P%C3%BAblica%20No.%201.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Biblioteca Santiago Severín"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q5041779"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Santuario_de_la_naturaleza_Carlos_Anwandter"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Sitio RAMSAR Carlos Anwandter"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Santuario de la Naturaleza Río Cruces Chorocamayo"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Humedales%20de%20los%20rios%20cruces%20y%20chorocomayo%20en%20la%20ciudad%20de%20Valdivia%2C%20Chile%2001.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Santuario de la naturaleza Carlos Anwandter"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q5041779"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Santuario_de_la_naturaleza_Carlos_Anwandter"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Humedales de los ríos Cruces y Chorocomayo, Zona húmeda de los alrededores de la ciudad de Valdivia"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Santuario de la Naturaleza Río Cruces Chorocamayo"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Humedales%20de%20los%20rios%20cruces%20y%20chorocomayo%20en%20la%20ciudad%20de%20Valdivia%2C%20Chile%2001.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Santuario de la naturaleza Carlos Anwandter"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q5041779"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Santuario_de_la_naturaleza_Carlos_Anwandter"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Sitio RAMSAR Carlos Anwandter"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Santuario de la Naturaleza Río Cruces Chorocamayo"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Humedales%20de%20los%20rios%20cruces%20y%20chorocomayo%20en%20la%20ciudad%20de%20Valdivia%2C%20Chile%2001.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Santuario de la naturaleza Carlos Anwandter"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q5041779"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Santuario_de_la_naturaleza_Carlos_Anwandter"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Humedales de los ríos Cruces y Chorocomayo, Zona húmeda de los alrededores de la ciudad de Valdivia"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Santuario de la Naturaleza Río Cruces Chorocamayo"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Humedales%20de%20los%20rios%20cruces%20y%20chorocomayo%20en%20la%20ciudad%20de%20Valdivia%2C%20Chile%2001.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Santuario de la naturaleza Carlos Anwandter"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q5041779"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Santuario_de_la_naturaleza_Carlos_Anwandter"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Sitio RAMSAR Carlos Anwandter"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Santuario de la Naturaleza Río Cruces Chorocamayo"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Humedales%20de%20los%20rios%20cruces%20y%20chorocomayo%20en%20la%20ciudad%20de%20Valdivia%2C%20Chile%2001.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Santuario de la naturaleza Carlos Anwandter"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q5041779"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Santuario_de_la_naturaleza_Carlos_Anwandter"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Humedales de los ríos Cruces y Chorocomayo, Zona húmeda de los alrededores de la ciudad de Valdivia"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Santuario de la Naturaleza Río Cruces Chorocamayo"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Humedales%20de%20los%20rios%20cruces%20y%20chorocomayo%20en%20la%20ciudad%20de%20Valdivia%2C%20Chile%2001.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Santuario de la naturaleza Carlos Anwandter"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q5065022"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Cerro_%C3%91ielol"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Monumento Natural Cerro Ñielol"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Monumento natural Cerro Ñielol"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/%C3%91ielol%20Temuco.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Cerro Ñielol"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q5065022"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Cerro_%C3%91ielol"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Monumento natural Cerro Nielol"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Monumento natural Cerro Ñielol"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/%C3%91ielol%20Temuco.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Cerro Ñielol"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q5099788"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_China_Muerta"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional China Muerta"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Reserva%20Nacional%20China%20Muerta.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "China Muerta National Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q5180013"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Coyhaique"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva Nacional Coihaique"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva Nacional Coyhaique"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Reserva%20Coyhaique%20-%20Flickr%20-%20v.requesens.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Coyhaique National Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q5180013"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Coyhaique"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva Nacional Coihaique"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva Nacional Coyhaique"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/00%201613%20Rio%20Simpsen%20%28Chile%29.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Coyhaique National Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q5351640"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Monumento_natural_El_Morado"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional El Morado"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "El Morado"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Cerro%20El%20Morado%20en%20invierno.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "El Morado"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q5351640"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Monumento_natural_El_Morado"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Glaciar San Francisco"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "El Morado"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Cerro%20El%20Morado%20en%20invierno.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "El Morado"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q5351640"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Monumento_natural_El_Morado"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Glaciar El Morado"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "El Morado"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Cerro%20El%20Morado%20en%20invierno.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "El Morado"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q5351640"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Monumento_natural_El_Morado"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Glaciar de San Francisco"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "El Morado"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Cerro%20El%20Morado%20en%20invierno.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "El Morado"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q5352354"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_El_Yali"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional El Yali"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/CpZ%20Cygnus%20melancoryphus%2000.jpg"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q5440953"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Federico_Albert"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva Federico Albert"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Federico Albert"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Entrada%20parque%20f%20albert.JPG"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Federico Albert National Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q5483269"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_marino_Francisco_Coloane"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque marino Francisco Coloane"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Buckelwal%20Schwanzflosse.jpg"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q5510463"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Futaleuf%C3%BA"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Futaleufú"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Futaleufú National Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q5510463"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Futaleuf%C3%BA"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Futaleufú"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Futaleufú National Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q5510463"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Futaleuf%C3%BA"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Futaleufú"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Futaleufú National Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q5672411"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Isla_Cachagua"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Isla de Cachagua"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Isla Cachagua"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Isla%20de%20Cachagua%202.JPG"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Isla Cachagua"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q5802956"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_R%C3%ADo_de_Los_Cipreses"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Rio Los Cipreses"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Río Los Cipreses"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Reserva%20Rio%20Cipreses%20Hualo.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Río de Los Cipreses Nature Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q5905106"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Humedal_Moncul"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Humedales de Moncul"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Carahue%200.jpg"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q6023314"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Monumento_natural_Dos_Lagunas"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Dos Lagunas"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Monumento natural Dos Lagunas"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Dos Lagunas"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q6023322"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Monumento_natural_Laguna_de_los_Cisnes"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Monumento natural Laguna de los Cisnes"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Estromatolitos%20Monumento%20Natural%20Laguna%20de%20Los%20Cisnes%2004.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Laguna de los Cisnes Natural Monument"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q6023325"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Monumento_natural_Lahuen_%C3%91adi"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Monumento natural Lahuen Nadi"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Monumento natural Lahuen Ñadi"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Fitzroya%20cupressoides%2C%20Lahuen%20%C3%91adi.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Lahuen Ñadi Natural Monument"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q6062934"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_marino_Motu_Motiro_Hiva"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque marino Salas y Gómez"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque marino Motu Motiro Hiva"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Tibur%C3%B3n%20Gal%C3%A1pago%20en%20el%20Parque%20Marino%20Motu%20Motiro%20Hiva.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Motu Motiro Hiva Marine Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q6063084"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_natural_Aguas_de_Ram%C3%B3n"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque natural Aguas de Ramon"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque natural Aguas de Ramón"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Parque%20natural%20aguas%20de%20ramon.JPG"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q6081476"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Isla_Mocha"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Isla Mocha"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Isla%20Mocha%201.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Isla Mocha National Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q6084438"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Monumento_natural_Islotes_de_Pu%C3%B1ihuil"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Monumento Natural Islotes de Puñihuil"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Monumento natural Islotes de Puñihuil"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Islote%20Pu%C3%B1ihuil%20III.png"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Islotes de Puñihuil"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q6084438"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Monumento_natural_Islotes_de_Pu%C3%B1ihuil"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Islotes Pinguineras"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Monumento natural Islotes de Puñihuil"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Islote%20Pu%C3%B1ihuil%20III.png"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Islotes de Puñihuil"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q6084438"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Monumento_natural_Islotes_de_Pu%C3%B1ihuil"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Islotes de Puñihuil"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Monumento natural Islotes de Puñihuil"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Islote%20Pu%C3%B1ihuil%20III.png"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Islotes de Puñihuil"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q6094296"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Quebrada_de_Macul"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Quebrada de Macul"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Quebrada de Macul"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q6106162"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Nongu%C3%A9n"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva Nacional Nonguen"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Nonguén"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Reserva-nacional-nonguen-0.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Nonguén National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q6106265"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Altos_de_Pemehue"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Altos de Pemehue"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Altosdepemehue.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Pemehue National Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q6106272"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Magallanes"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Magallanes"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/%C3%81rboles%20en%20Punta%20Arenas.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Magallanes Nature Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q6106276"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Malleco"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Malleco"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Reserva%20Nacional%20Malleco.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Malleco National Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q6106282"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Robler%C3%ADa_del_Cobre_de_Loncha"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Robleria del Cobre de Loncha"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Roblería del Cobre de Loncha"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Nothofagus%20macrocarpa.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Roblería del Cobre de Loncha National Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q6106281"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Nalcas"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Nalcas"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Rionalcas.JPG"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Nalcas National Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q6106288"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_%C3%91uble"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Nuble"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Ñuble"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Huemul%20verdadero.JPG"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Ñuble National Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q6121607"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Santuario_de_la_naturaleza_Yerba_Loca"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Fundo Yerba Loca"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Santuario de la naturaleza Yerba Loca"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Estero%20Yerba%20loca.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Yerba Loca Nature Sanctuary"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q6171610"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Zona_T%C3%ADpica"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Zona Tipica"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Zona Típica"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q6171610"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Zona_T%C3%ADpica"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Zona Pintoresca"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Zona Típica"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q6461787"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_La_Chimba"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva Nacional La Chimba"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional La Chimba"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Quebrada%20La%20Chimba.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "La Chimba National Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q6472202"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Lago_Carlota"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Lago Carlota"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q6472222"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Lago_Jeinimeni"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva Nacional Lago Jeinimeni"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Lago Jeinimeni"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Jeinimeni%20Lago.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Lago Jeinimeni Nature Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q6472276"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Lago_Rosselot"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Lago Rosselot"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q6472917"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Laguna_Parrillar"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Laguna Parrillar"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Laguna Parrillar national reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q6492225"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Las_Guaitecas"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Las Guaitecas"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Las Guaitecas"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Las Guaitecas National Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q6682508"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Los_Bellotos_del_Melado"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Los Bellotos del Melado"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Los%20Bellotos%2005.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Los Bellotos del Melado National Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q6682508"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Los_Bellotos_del_Melado"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Los Bellotos del Melado"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Los%20Bellotos%2005.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Los Bellotos del Melado National Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q6683083"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Monumento_natural_Los_Ping%C3%BCinos"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Monumento Natural Los Pinguinos"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Monumento Natural Los Pingüinos"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Islamagdalena.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Magdalena Island, Magallanes Region"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q6683083"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Monumento_natural_Los_Ping%C3%BCinos"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Monumento natural Los Pinguinos"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Monumento Natural Los Pingüinos"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Islamagdalena.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Magdalena Island, Magallanes Region"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q6683172"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Los_Queules"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Los Queules"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Lapageria%20rosea%2C%20Gevuina%20avellana.JPG"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Los Queules National Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q7269883"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Monumento_natural_Quebrada_de_Cardones"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Quebrada Cardones"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Quebrada de Cardones"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Browningia%20candelaris.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Quebrada de Cardones"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q7269883"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Monumento_natural_Quebrada_de_Cardones"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Monumento natural Quebrada de Cardones"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Quebrada de Cardones"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Browningia%20candelaris.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Quebrada de Cardones"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q7269883"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Monumento_natural_Quebrada_de_Cardones"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Quebrada Cardones"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Quebrada de Cardones"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Browningia%20candelaris.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Quebrada de Cardones"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q7269883"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Monumento_natural_Quebrada_de_Cardones"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Monumento natural Quebrada de Cardones"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Quebrada de Cardones"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Browningia%20candelaris.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Quebrada de Cardones"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q16712525"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Fray Jorge"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/FrayJorge.JPG"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q22680971"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Torres de Paine"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q35863088"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Santuario de la Naturaleza"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q51836206"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Lago Carlota"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q51836828"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Lago Galletué"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q51837268"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Lago Palena"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q51837723"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Los Bellotos del Melado"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Los Bellotos de El Melado"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q51838004"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Trapananda"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q51838178"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Valdivia"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q57559148"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque natural Contalao"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q110425975"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Bioparque Puquén"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Bioparque%20Puqu%C3%A9n%2C%20Los%20Molles%2C%202019%20%2822%29.jpg"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Puquén"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Bioparque Puquén"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q110425975"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Bioparque Puquén"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Bioparque%20Puqu%C3%A9n%2C%20Los%20Molles%2C%202019%20%2822%29.jpg"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "El Puquén"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Bioparque Puquén"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q125560571"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Cabo Froward"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q141448594"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Bien Nacional Protegido Las Araucarias"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q141849902"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Lauca"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1702870"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Bosque_Fray_Jorge"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Fray Jorge"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Bosque Fray Jorge"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/FrayJorge.JPG"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Bosque Fray Jorge National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1702870"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Bosque_Fray_Jorge"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Bosque de Fray Jorge"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Bosque Fray Jorge"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/FrayJorge.JPG"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Bosque Fray Jorge National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1702870"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Bosque_Fray_Jorge"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Fray Jorge"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Bosque Fray Jorge"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/FrayJorge.JPG"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Bosque Fray Jorge National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1702870"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Bosque_Fray_Jorge"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Fray Jorge"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Bosque Fray Jorge"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/FrayJorge.JPG"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Bosque Fray Jorge National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1702870"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Bosque_Fray_Jorge"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Bosque de Fray Jorge"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Bosque Fray Jorge"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/FrayJorge.JPG"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Bosque Fray Jorge National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1702875"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Volc%C3%A1n_Isluga"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Volcan Isluga"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Volcán Isluga"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Isluga%20National%20Park%20Panorama.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Volcán Isluga National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1702881"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Hornopir%C3%A9n"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Hornopiren"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Hornopirén"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Hornopir%C3%A9n.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Hornopirén National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1702889"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Llullaillaco"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Llullaillaco"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Llullaillaco%201.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Llullaillaco National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1702892"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Chilo%C3%A9"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Chiloe"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Chiloé"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Abtao-Parque%20Nacional%20Chilo%C3%A9.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Chiloé National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1702897"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Isla_Guamblin"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Isla Guamblin"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Isla Guamblin"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/ISS006-E-5658%20-%20View%20of%20Chile.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Isla Guamblin National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1702917"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Nahuelbuta"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Nahuelbuta"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/PNahuelbutacollage.png"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Nahuelbuta National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1702923"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Alerce_Andino"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Alerce Andino"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Alerce Andino"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Alerce%20Andino%20National%20Park.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Alerce Andino National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1703007"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Llanos_de_Challe"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Llanos de Challe"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/LLanosdechalleporfelipecancino.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Llanos de Challe National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1703011"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Queulat"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Queulat"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Queulat"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Parque%20Nacional%20Queulat%2C%20Laguna%20El%20Puma.JPG"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Queulat National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1703011"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Queulat"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Queulat"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Queulat"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Glacier%20in%20Parque%20Nacional%20Queulat%20%283184588913%29.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Queulat National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1703052"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Laguna_San_Rafael"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Laguna San Rafael"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Laguna San Rafael"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Lago%20Gral.%20Carrera%2001.JPG"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Laguna San Rafael National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1759349"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Alberto_de_Agostini"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Alberto de Agostini"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Alberto de Agostini"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/BeagleChannelGlacier.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Alberto de Agostini National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1763364"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Rapa_Nui"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Rapa-Nui"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Rapa Nui"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Osterinsel%20Krater-Rano%20Kao.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Rapa Nui National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1763364"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Rapa_Nui"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional de Rapa Nui"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Rapa Nui"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Osterinsel%20Krater-Rano%20Kao.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Rapa Nui National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q1800387"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Lago_Pe%C3%B1uelas"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Lago Peñuelas"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/National%20Reserve%20Lago%20Pe%C3%B1uelas%2C%20Valparaiso%20Region.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Lago Peñuelas National Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2029360"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Las_Vicu%C3%B1as"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva Natural Las Vicuñas"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Las Vicuñas"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Guallatiri.jpg"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2029360"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Las_Vicu%C3%B1as"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva Natural Las Vicunas"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Las Vicuñas"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Guallatiri.jpg"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2029360"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Las_Vicu%C3%B1as"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Las Vicunas"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Las Vicuñas"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Guallatiri.jpg"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2029373"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Los_Flamencos"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Los Flamencos"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Salar%20de%20Tara.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Los Flamencos Nature Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2478790"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Monumento_natural_La_Portada"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Portada de Antofagasta"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Monumento natural La Portada"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/MonumentoNaturalLaPortada%284%29.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "La Portada"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2478790"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Monumento_natural_La_Portada"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "La Portada de Antofagasta"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Monumento natural La Portada"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/MonumentoNaturalLaPortada%284%29.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "La Portada"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2478790"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Monumento_natural_La_Portada"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "La Portada"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Monumento natural La Portada"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/MonumentoNaturalLaPortada%284%29.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "La Portada"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2900183"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_biol%C3%B3gica_Huilo_Huilo"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva huilo huilo"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva Biológica Huilo Huilo"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Salto%20de%20la%20Leona.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Huilo-Huilo Biological Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2900183"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_biol%C3%B3gica_Huilo_Huilo"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva Biologica Huilo Huilo"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva Biológica Huilo Huilo"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Salto%20de%20la%20Leona.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Huilo-Huilo Biological Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2900183"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_biol%C3%B3gica_Huilo_Huilo"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Huilo Huilo"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva Biológica Huilo Huilo"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Salto%20de%20la%20Leona.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Huilo-Huilo Biological Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2900183"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_biol%C3%B3gica_Huilo_Huilo"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Huilo-Huilo"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva Biológica Huilo Huilo"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Salto%20de%20la%20Leona.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Huilo-Huilo Biological Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2900197"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Ralco"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Ralco"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Laguna%20La%20Mula%2C%20Reserva%20Nacional%20Ralco.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Ralco Nature Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2900248"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Los_Ruiles"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Los Ruiles"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Los Ruiles"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Entrada%20Reserva%20Los%20Ruiles.JPG"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Los Ruiles National Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2900289"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Radal_Siete_Tazas"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Radal Siete Tazas"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Radal Siete Tazas"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/SieteTazas.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Radal Siete Tazas National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2900289"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Radal_Siete_Tazas"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Radal 7 Tazas"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Radal Siete Tazas"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/SieteTazas.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Radal Siete Tazas National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2900289"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Radal_Siete_Tazas"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Radal Siete Tazas"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Radal Siete Tazas"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/SieteTazas.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Radal Siete Tazas National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2900289"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Radal_Siete_Tazas"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Área de protección Radal 7 Tazas"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Radal Siete Tazas"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/SieteTazas.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Radal Siete Tazas National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2900289"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Radal_Siete_Tazas"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Área de proteccion Radal 7 Tazas"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Radal Siete Tazas"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/SieteTazas.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Radal Siete Tazas National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2900289"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Radal_Siete_Tazas"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Area de protección Radal 7 Tazas"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Radal Siete Tazas"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/SieteTazas.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Radal Siete Tazas National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2900289"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Radal_Siete_Tazas"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Area de proteccion Radal 7 Tazas"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Radal Siete Tazas"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/SieteTazas.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Radal Siete Tazas National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2900289"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Radal_Siete_Tazas"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva Nacional Radal Siete Tazas"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Radal Siete Tazas"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/SieteTazas.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Radal Siete Tazas National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2900349"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Pampa_del_Tamarugal"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Pampa del Tamarugal"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Pintados2.jpg"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2900491"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_R%C3%ADo_Simpson"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Rio Simpson"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Río Simpson"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Simpson River National Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2900511"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Katalalixar"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Katalalixar"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2900871"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Corcovado_(Chile)"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Corcovado"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Corcovado%20volcano%20aerial.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Corcovado National Park (Chile)"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2900904"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Alto_Biob%C3%ADo"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Alto Biobio"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Alto Biobío"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Lonquimay-85-k.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Alto Biobío National Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2900938"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Las_Chinchillas"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Las Chinchillas"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Habitat%20du%20Chinchilla%20lanigera%20-%20Auco.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Las Chinchillas National Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2901370"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Llanquihue"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Llanquihue"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Reserva%20Nacional%20Llanquihue%20-%20Chile%20-%20Alerce%20Gigante.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Llanquihue Nature Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q2944468"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Monumento_natural_Salar_de_Surire"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Monumento natural Salar de Surire"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Salar%20de%20Surire%20banner.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Salar de Surire Natural Monument"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q3031554"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_etnobot%C3%A1nico_Omora"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Etnobotanico Omora"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque etnobotánico Omora"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Navarino%20Omora.JPG"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Omora Ethnobotanical Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q3084020"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/%C3%81rea_costera_protegida_Punta_Curi%C3%B1anco"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Punta Curiñanco"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Área costera protegida Punta Curiñanco"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Bosque%20de%20olivillo%20en%20Punta%20Curinanco.jpg"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q3084020"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/%C3%81rea_costera_protegida_Punta_Curi%C3%B1anco"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Area Costera Protegida Punta Curinanco"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Área costera protegida Punta Curiñanco"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Bosque%20de%20olivillo%20en%20Punta%20Curinanco.jpg"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q3304494"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Bah%C3%ADa_Lomas"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Bahia Lomas"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Bahía Lomas"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/ISS064-E-39223%20-%20View%20of%20Chile.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Bahía Lomas"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q3647893"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_Oncol"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Oncol"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Weinmannia%20trichosperma-copa.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Parque Oncol"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q3738207"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Cerro_Castillo"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva Nacional Cerro Castillo, XI Región Chile"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Cerro Castillo"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Cerro%20Castillo.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Cerro Castillo National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q3738207"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Cerro_Castillo"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Cerro Castillo"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Nacional Cerro Castillo"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Cerro%20Castillo.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Cerro Castillo National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q3753060"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Bosques_Templados_Lluviosos_de_los_Andes_Australes"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva de la Biosfera Bosques Templados Lluviosos de los Andes Australes"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Bosques Templados Lluviosos de los Andes Australes"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q3753060"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Bosques_Templados_Lluviosos_de_los_Andes_Australes"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Bosques Templados Lluviosos de los Andes"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Bosques Templados Lluviosos de los Andes Australes"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q4736794"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Alto_Loa"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Alto Loa"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Navegar%20en%20kayak%20el%20rio%20Loa.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Alto Loa National Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q42898285"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Santuario_de_la_naturaleza_Laguna_Torca"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Santuario de la naturaleza de la laguna Torca"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Laguna%20Torca%203.JPG"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Laguna Torca"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q47003097"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Alerce_Costero"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Alerce Costero"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Cordillera%20Pelada.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Alerce Costero National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q51836393"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Lago_Cochrane"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Tamango"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Lago Cochrane"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Tamango%2001.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Lago Cochrane Nature Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q51837073"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Lago_Las_Torres"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Lago Las Torres"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Lago Las Torres National Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q51837895"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Mocho-Choshuenco"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Mocho-Choshuenco"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q51840337"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_Natural_de_Paposo"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Monumento natural Paposo Norte"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q54834350"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Lago_Palena"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Lago Palena"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q56316365"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_nacional_Trapananda"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva nacional Trapananda"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q57581951"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_natural_San_Carlos_de_Apoquindo"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque natural San Carlos de Apoquindo"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/OSM%20Parque%20natural%20San%20Carlos%20de%20Apoquindo.png"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q60633108"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Geoparque_K%C3%BCtralkura"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Geoparque Kütralkura"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Lago%20Conguillio%20y%20Volc%C3%A1n%20Llaima.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Kütralkura UNESCO Global Geopark"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q104904478"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Sistema_hidrol%C3%B3gico_de_Soncor"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Sistema hidrológico de Soncor"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Salar%20de%20Atacama.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Sistema hidrológico de Soncor"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q104904478"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Sistema_hidrol%C3%B3gico_de_Soncor"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Sistema hidrológico de Soncor"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Salar%20de%20Atacama.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Sistema hidrológico de Soncor"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q106530593"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Melimoyu"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Melimoyu"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Volc%C3%A1n%20Melimoyu.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Melimoyu National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q108202200"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_Tricao"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Tricao"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Parque%20Tricao%2001.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Parque Tricao"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q111144501"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Glaciares_de_Santiago"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Glaciares de Santiago"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Glaciares de Santiago National Park"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q115575047"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_Natural_Tricahue"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Natural Tricahue"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Parque Natural Tricahue"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q115575047"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_Natural_Tricahue"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Natural Tricahue"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Parque Natural Tricahue"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q115631351"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Salinas_de_Huentelauqu%C3%A9n"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Salinas de Huentelauquén"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Salinas de Huentelauquen"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q116504819"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Sitio_Natural_Cordillera_del_Chalt%C3%A9n"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Sitio Natural Cordillera del Chaltén"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Monte%20Fitz%20Roy%2019Mar2018%20SkySat.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Chaltén Mountain Range Natural Site"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q125790510"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_andino_Juncal"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque andino Juncal"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Parque andino Juncal"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q125790510"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_andino_Juncal"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque andino Juncal"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Parque andino Juncal"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q126892777"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Monumento_natural_Picaflor_de_Arica"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Monumento natural Picaflor de Arica"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q127379323"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_nacional_Desierto_Florido"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional Desierto Florido"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q131383799"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_La_Giganta"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque La Giganta"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q133499579"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Santuario_de_la_naturaleza_El_Array%C3%A1n"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Santuario de la Naturaleza El Arrayán"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Santuario%20de%20la%20naturaleza%20El%20Array%C3%A1n%20en%202025%2001.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Santuario de la naturaleza El Arrayán"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q134623328"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_marino_Islas_Diego_Ram%C3%ADrez_y_Paso_Drake"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Marino Islas Diego Ramírez-Paso Drake"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque nacional islas Diego Ramírez y Paso Drake"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Diego%20Ramirez%20station.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Diego Ramírez Islands"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q136786720"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Parque_Weber"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Parque Weber"
+   },
+   "imagen": {
+    "type": "uri",
+    "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Con%C3%ADferas%20Parque%20Weber.jpg"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Parque Weber"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q136868955"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Reserva_Natural_Ping%C3%BCino_Rey"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Reserva Natural Pingüino Rey"
+   },
+   "categoria": {
+    "type": "literal",
+    "value": "Pinguino Rey Natural Reserve"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q139897282"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/%C3%81rea_de_Conservaci%C3%B3n_de_M%C3%BAltiples_Usos_Tortel"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Área Marina Costera Protegida de Múltiples Usos Tortel"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Área de Conservación de Múltiples Usos Tortel"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q139897282"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/%C3%81rea_de_Conservaci%C3%B3n_de_M%C3%BAltiples_Usos_Tortel"
+   },
+   "alt": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "AMCP-MU Tortel"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Área de Conservación de Múltiples Usos Tortel"
+   }
+  },
+  {
+   "item": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q140690134"
+   },
+   "articulo": {
+    "type": "uri",
+    "value": "https://es.wikipedia.org/wiki/Estaci%C3%B3n_Biol%C3%B3gica_Senda_Darwin"
+   },
+   "label": {
+    "xml:lang": "es",
+    "type": "literal",
+    "value": "Estación Biológica Senda Darwin"
+   }
+  }
+ ]
+}
