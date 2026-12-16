@@ -13,7 +13,7 @@ function Opciones<T extends string>({ valor, opciones, alElegir }: { valor: T; o
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
       {opciones.map((o) => (
         <Pressable key={o.v} onPress={() => alElegir(o.v)} accessibilityRole="radio" accessibilityState={{ selected: valor === o.v }}
-          style={{ minHeight: 44, justifyContent: 'center', paddingHorizontal: 16, borderRadius: 99,
+          style={{ minHeight: 48, justifyContent: 'center', paddingHorizontal: 16, borderRadius: 99,
             backgroundColor: valor === o.v ? color.activo : color.tarjeta, borderWidth: valor === o.v ? 0 : 1, borderColor: color.riel }}>
           <Text style={{ fontSize: 14, fontWeight: '600', color: valor === o.v ? color.activoTexto : color.texto }}>{o.t}</Text>
         </Pressable>

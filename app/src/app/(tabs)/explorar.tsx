@@ -25,7 +25,7 @@ const fotoDeLugar = (id?: string) => {
 export function Chip({ texto, activo, onPress }: { texto: string; activo?: boolean; onPress: () => void }) {
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: !!activo }}
-      style={{ minHeight: 44, justifyContent: 'center', paddingHorizontal: 16, borderRadius: 99,
+      style={{ minHeight: 48, justifyContent: 'center', paddingHorizontal: 16, borderRadius: 99,
         backgroundColor: activo ? color.activo : color.tarjeta, borderWidth: activo ? 0 : 1, borderColor: color.riel }}>
       <Text style={{ fontSize: 14, fontWeight: '600', color: activo ? color.activoTexto : color.texto }}>{texto}</Text>
     </Pressable>
@@ -122,7 +122,7 @@ export default function Explorar() {
           })}
           <BotonCercania texto="Ordenar por cercanía" />
           <Pressable onPress={() => router.push('/buscar-parque')} accessibilityRole="button"
-            style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44 }}>
+            style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 48 }}>
             <Ionicons name="leaf-outline" size={18} color={color.bosque} />
             <Text style={{ fontSize: 15, fontWeight: '700', color: color.bosque }}>{distancias ? 'Ver los lugares más cercanos' : 'Buscar un parque, reserva o humedal'}</Text>
           </Pressable>

@@ -2,14 +2,14 @@
 // "Este mes en (parque)", más parques y humedales cerca. Pocas cifras, muchas fotos.
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { useMemo } from 'react';
-import { Linking, Pressable, ScrollView, View } from 'react-native';
+import { useMemo, useRef, useState } from 'react';
+import { FlatList, Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useEstado } from '../../almacen/Estado';
 import { marcarHistoria, useHistoriasAbiertas } from '../../almacen/Historias';
 import { useUbicacion } from '../../almacen/Ubicacion';
 import { Anillo } from '../../componentes/Anillo';
-import { BotonCercania, comoLlegar, nombreSinTipo, TIPO_LUGAR } from '../../componentes/Cercania';
+import { BotonCercania, nombreSinTipo, TIPO_LUGAR } from '../../componentes/Cercania';
 import { FotoAve } from '../../componentes/FotoAve';
 import { Logo } from '../../componentes/Marca';
 import { FotoLugar } from '../../componentes/Tarjetas';
@@ -28,7 +28,7 @@ function Seccion({ texto, accion, onPress }: { texto: string; accion?: string; o
     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, marginTop: 24, marginBottom: 10 }}>
       <Text style={{ fontSize: 20, fontWeight: '800', color: color.texto, flex: 1 }} accessibilityRole="header">{texto}</Text>
       {accion && (
-        <Pressable onPress={onPress} accessibilityRole="button" style={{ minHeight: 44, justifyContent: 'center' }}>
+        <Pressable onPress={onPress} accessibilityRole="button" style={{ minHeight: 48, justifyContent: 'center' }}>
           <Text style={{ color: color.bosque, fontWeight: '700', fontSize: 14 }}>{accion}</Text>
         </Pressable>
       )}
@@ -36,7 +36,13 @@ function Seccion({ texto, accion, onPress }: { texto: string; accion?: string; o
   );
 }
 
-const primeraFrase = (t?: string | null) => (t ? (t.split(/(?<=\.)\s+/)[0] ?? '').slice(0, 180) : '');
+/** Frase de la estación (hemisferio sur), según el mes. Diciembre a febrero es verano. */
+const ESTACIONES = [
+  { titulo: 'Verano en el sur', frase: 'Llegaron las aves que pasan el verano aquí' },
+  { titulo: 'Otoño en el sur', frase: 'Las aves de verano se van al norte' },
+  { titulo: 'Invierno en el sur', frase: 'Con menos hojas, el bosque se deja mirar' },
+  { titulo: 'Primavera en el sur', frase: 'Época de cantos: muchas aves buscan pareja' },
+];
 
 type Historia = { clave: string; titulo: string; ave?: Especie; lugar?: Lugar };
 
@@ -48,13 +54,16 @@ export default function Inicio() {
   const mes = mesActual();
   const km = (l: Lugar) => distancias?.get(l.properties.id);
 
-  const { parque, otrosParques, humedales, historias } = useMemo(() => {
+  const { parques, humedales, historias } = useMemo(() => {
     const orden = (ls: Lugar[]) => (distancias ? ls.slice().sort((a, b) => (distancias.get(a.properties.id) ?? 1e9) - (distancias.get(b.properties.id) ?? 1e9)) : ls);
     const base = distancias ? lugaresVisibles : lugaresDelSur();
     const parques = orden(base.filter((l) => l.properties.tipo === 'parque'));
     // Sin ubicación: un parque destacado del sur con foto.
-    const parque = distancias ? parques[0] : parques.find((l) => esDestacado(l) && fichaLugar(l.properties.id)?.foto) ?? parques[0];
-    const otrosParques = parques.filter((l) => l !== parque).slice(0, 8);
+    // Pasan de lado: parques nacionales y lugares destacados. Sin ubicación, primero los que tienen foto.
+    const destacados = orden(base.filter((l) => l.properties.tipo !== 'parque' && esDestacado(l)));
+    const todos = distancias ? orden([...parques, ...destacados]) : [...parques, ...destacados].sort((a, b) => Number(!!fichaLugar(b.properties.id)?.foto) - Number(!!fichaLugar(a.properties.id)?.foto));
+    const lista = todos.slice(0, 12);
+    const parque = lista[0];
     const humedales = orden(base.filter((l) => l.properties.tipo === 'humedal')).slice(0, 3);
 
     // Historias: 3 aves muy probables cerca, 1 parque, 1 humedal y 1 ave que llega este mes. Nunca aves sensibles.
@@ -69,17 +78,24 @@ export default function Inicio() {
       humedales[0] ? { clave: `lugar:${humedales[0].properties.id}`, titulo: nombreSinTipo(humedales[0].properties.nombre), lugar: humedales[0] } : null,
       aves[2] ? { clave: `ave:${aves[2].id}`, titulo: aves[2].nombre_comun, ave: aves[2] } : null,
     ].filter(Boolean) as Historia[];
-    return { parque, otrosParques, humedales, historias };
+    return { parques: lista, humedales, historias };
   }, [distancias, mes]);
 
-  const zona = parque && distancias ? (subzonaDe(parque) ?? nombreCorto(regionDe(parque))) : null;
+  const [pagina, setPagina] = useState(0);
+  const parque = parques[Math.min(pagina, parques.length - 1)];
+  const pager = useRef<FlatList<Lugar>>(null);
+  const ancho = useWindowDimensions().width;
+  const alVer = useRef(({ viewableItems }: { viewableItems: { index?: number | null }[] }) => {
+    if (viewableItems[0]?.index != null) setPagina(viewableItems[0].index);
+  }).current;
+  const estacion = ESTACIONES[Math.floor((mes % 12) / 3)];
+  const zona = parques[0] && distancias ? (subzonaDe(parques[0]) ?? nombreCorto(regionDe(parques[0]))) : null;
   const delParque = parque ? avesDelLugar(parque.properties.id, mes).filter((a) => a.especie.foto && (a.nivelMes === 'muy_probable' || a.nivelMes === 'a_veces')) : [];
   // Primero las muy probables; si son pocas, se suman las que se ven a veces.
   const muyProb = delParque.filter((a) => a.nivelMes === 'muy_probable');
   const avesParque = muyProb.length >= 4 ? muyProb : delParque;
   const logro = proximoLogro(avistamientos);
   const aveLogro = logro ? aveDeLogro(logro, vistas) : undefined;
-  const ficha = parque ? fichaLugar(parque.properties.id) : undefined;
 
   return (
     <ScrollView style={{ flex: 1, backgroundColor: color.fondo }} contentContainerStyle={{ paddingBottom: 16, paddingTop: arriba + 8 }}>
@@ -93,7 +109,7 @@ export default function Inicio() {
           </View>
         </View>
         <Pressable onPress={() => router.push('/configuracion')} accessibilityRole="button" accessibilityLabel="Configuración"
-          style={{ width: 44, height: 44, borderRadius: 99, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde, alignItems: 'center', justifyContent: 'center' }}>
+          style={{ width: 48, height: 48, borderRadius: 99, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde, alignItems: 'center', justifyContent: 'center' }}>
           <Ionicons name="settings-outline" size={22} color={color.texto} />
         </Pressable>
       </View>
@@ -111,40 +127,63 @@ export default function Inicio() {
         ))}
       </ScrollView>
 
-      {/* Parque al frente */}
-      {parque && (
-        <View style={{ marginHorizontal: 16, marginTop: 18, borderRadius: 24, overflow: 'hidden', backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde }}>
-          <Pressable onPress={() => router.push(`/lugar/${parque.properties.id}`)} accessibilityRole="button" accessibilityLabel={parque.properties.nombre}>
-            <FotoLugar lugar={parque} alto={300} sinTexto />
-          </Pressable>
-          <View style={{ padding: 14, gap: 6 }}>
-            <Text style={{ fontSize: 13, fontWeight: '700', color: color.textoSuave }}>
-              {TIPO_LUGAR[parque.properties.tipo] ?? 'Lugar'}{km(parque) != null ? ` · ${textoDistancia(km(parque)!)}` : ` · ${nombreCorto(regionDe(parque))}`}
-            </Text>
-            <Text style={{ fontSize: 26, fontWeight: '800', lineHeight: 29, color: color.texto }}>{nombreSinTipo(parque.properties.nombre)}</Text>
-            {!!ficha?.descripcion?.texto && <Text style={{ fontSize: 15, lineHeight: 21, color: color.textoSuave }} numberOfLines={3}>{primeraFrase(ficha.descripcion.texto)}</Text>}
-            <View style={{ flexDirection: 'row', gap: 10, marginTop: 4 }}>
-              <Pressable onPress={() => router.push(`/lugar/${parque.properties.id}`)} accessibilityRole="button"
-                style={{ flex: 1, minHeight: 48, borderRadius: 999, backgroundColor: color.osc, alignItems: 'center', justifyContent: 'center' }}>
-                <Text style={{ color: '#FFFFFF', fontWeight: '800', fontSize: 15 }}>Ver sus aves</Text>
+      {/* Parques que pasan de lado: frase de la estación, nombre, distancia y tipo */}
+      <FlatList
+        ref={pager}
+        data={parques}
+        horizontal
+        pagingEnabled
+        showsHorizontalScrollIndicator={false}
+        keyExtractor={(l) => l.properties.id}
+        onViewableItemsChanged={alVer}
+        viewabilityConfig={{ itemVisiblePercentThreshold: 60 }}
+        getItemLayout={(_, i) => ({ length: ancho, offset: ancho * i, index: i })}
+        style={{ marginTop: 16 }}
+        renderItem={({ item: l, index }) => (
+          <View style={{ width: ancho, paddingHorizontal: 16 }}>
+            <View style={{ height: 470, borderRadius: 28, overflow: 'hidden', backgroundColor: color.osc }}>
+              <Pressable onPress={() => router.push(`/lugar/${l.properties.id}`)} accessibilityRole="button" accessibilityLabel={`Ficha de ${l.properties.nombre}`}
+                style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}>
+                <FotoLugar lugar={l} alto={470} sinTexto />
               </Pressable>
-              <Pressable onPress={() => Linking.openURL(comoLlegar(parque))} accessibilityRole="link"
-                style={{ flex: 1, minHeight: 48, borderRadius: 999, borderWidth: 1.5, borderColor: color.osc, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 6 }}>
-                <Ionicons name="car-outline" size={18} color={color.texto} />
-                <Text style={{ color: color.texto, fontWeight: '800', fontSize: 15 }}>Cómo llegar</Text>
-              </Pressable>
+              <View pointerEvents="none" style={{ padding: 18, gap: 2, backgroundColor: 'rgba(0,0,0,0.35)' }}>
+                <Text style={{ fontSize: 13, fontWeight: '800', color: color.acentoClaro }}>{estacion.titulo}</Text>
+                <Text style={{ fontSize: 22, fontWeight: '800', lineHeight: 26, color: '#FFFFFF' }}>{estacion.frase}</Text>
+              </View>
+              <View pointerEvents="box-none" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, padding: 18, gap: 6, backgroundColor: 'rgba(0,0,0,0.45)' }}>
+                <Text style={{ fontSize: 26, fontWeight: '800', lineHeight: 30, color: '#FFFFFF' }} numberOfLines={2}>{nombreSinTipo(l.properties.nombre)}</Text>
+                <Text style={{ fontSize: 15, fontWeight: '600', color: '#FFFFFF' }}>
+                  {[km(l) != null ? textoDistancia(km(l)!).replace(/^a /, '') : nombreCorto(regionDe(l)), TIPO_LUGAR[l.properties.tipo] ?? 'Lugar para ver aves'].join(' · ')}
+                </Text>
+                <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 6, paddingVertical: 6 }} accessible accessibilityLabel={`Lugar ${index + 1} de ${parques.length}`}>
+                  {parques.map((_, k) => <View key={k} style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: k === index ? '#FFFFFF' : 'rgba(255,255,255,0.4)' }} />)}
+                </View>
+                <View style={{ flexDirection: 'row', gap: 10 }}>
+                  <Pressable onPress={() => router.push(`/aves/${l.properties.id}`)} accessibilityRole="button" accessibilityLabel={`Ver las aves de ${l.properties.nombre}`}
+                    style={{ flex: 1, minHeight: 52, borderRadius: 999, backgroundColor: color.acento, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 6 }}>
+                    <Text style={{ fontSize: 17, fontWeight: '800', color: color.acentoTexto }}>Ver sus aves</Text>
+                    <Ionicons name="arrow-up" size={18} color={color.acentoTexto} />
+                  </Pressable>
+                  {index < parques.length - 1 && (
+                    <Pressable onPress={() => pager.current?.scrollToIndex({ index: index + 1, animated: true })} accessibilityRole="button" accessibilityLabel="Siguiente lugar"
+                      style={{ width: 52, height: 52, borderRadius: 26, borderWidth: 1.5, borderColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' }}>
+                      <Ionicons name="arrow-forward" size={22} color="#FFFFFF" />
+                    </Pressable>
+                  )}
+                </View>
+              </View>
             </View>
           </View>
-        </View>
-      )}
-      {!distancias && <View style={{ paddingHorizontal: 16, marginTop: 10 }}><BotonCercania /></View>}
+        )}
+      />
+      {!distancias && <View style={{ paddingHorizontal: 16, marginTop: 10 }}><BotonCercania texto="Ordenar por cercanía" /></View>}
 
       {/* Avance al próximo logro */}
       {logro && (
         <Pressable onPress={() => router.push('/logros')} accessibilityRole="button" accessibilityLabel={`Próximo logro: ${logro.titulo}`}
           style={{ marginHorizontal: 16, marginTop: 14, flexDirection: 'row', alignItems: 'center', gap: 12, padding: 10, borderRadius: 18,
-            backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde }}>
-          {aveLogro && <View style={{ width: 52 }}><FotoAve especie={aveLogro} vista={false} alto={52} atenuar={false} /></View>}
+            backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde, minHeight: 56 }}>
+          {aveLogro && <View style={{ width: 48 }}><FotoAve especie={aveLogro} vista={false} alto={48} atenuar={false} /></View>}
           <View style={{ flex: 1, gap: 6 }}>
             <Text style={{ fontSize: 15, fontWeight: '700', color: color.texto }} numberOfLines={1}>{logro.titulo}</Text>
             <View style={{ height: 6, borderRadius: 3, backgroundColor: color.borde, overflow: 'hidden' }}>
@@ -155,10 +194,10 @@ export default function Inicio() {
         </Pressable>
       )}
 
-      {/* Este mes en (parque) */}
+      {/* Este mes en (el lugar que estás mirando) */}
       {parque && avesParque.length > 0 && (
         <>
-          <Seccion texto={`Este mes en ${nombreSinTipo(parque.properties.nombre)}`} accion="Ver todas" onPress={() => router.push(`/lugar/${parque.properties.id}`)} />
+          <Seccion texto={`Este mes en ${nombreSinTipo(parque.properties.nombre)}`} accion="Ver todas" onPress={() => router.push(`/aves/${parque.properties.id}`)} />
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16, gap: 12 }}>
             {avesParque.slice(0, 12).map(({ especie: e }) => (
               <Pressable key={e.id} onPress={() => router.push(`/ave/${e.id}`)} accessibilityRole="button" accessibilityLabel={e.nombre_comun}
@@ -170,55 +209,11 @@ export default function Inicio() {
               </Pressable>
             ))}
           </ScrollView>
-          <Text style={{ fontSize: 13, color: color.textoSuave, paddingHorizontal: 16, marginTop: 6 }}>{avesParque === muyProb ? 'Muy probables' : 'Probables'} en {MESES[mes - 1].toLowerCase()}</Text>
-        </>
-      )}
-
-      {/* Más parques cerca */}
-      {otrosParques.length > 0 && (
-        <>
-          <Seccion texto={distancias ? 'Más parques cerca' : 'Más parques del sur'} accion="Ver todos" onPress={() => router.navigate('/cerca')} />
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16, gap: 12 }}>
-            {otrosParques.map((l) => (
-              <Pressable key={l.properties.id} onPress={() => router.push(`/lugar/${l.properties.id}`)} accessibilityRole="button" accessibilityLabel={l.properties.nombre}
-                style={{ width: 200, borderRadius: 18, overflow: 'hidden', backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde }}>
-                <FotoLugar lugar={l} alto={130} sinTexto />
-                <View style={{ padding: 10 }}>
-                  <Text style={{ fontSize: 16, fontWeight: '700', color: color.texto }} numberOfLines={1}>{nombreSinTipo(l.properties.nombre)}</Text>
-                  <Text style={{ fontSize: 13, color: color.textoSuave }}>{km(l) != null ? textoDistancia(km(l)!) : nombreCorto(regionDe(l))}</Text>
-                </View>
-              </Pressable>
-            ))}
-          </ScrollView>
-        </>
-      )}
-
-      {/* Humedales cerca, al final */}
-      {humedales.length > 0 && (
-        <>
-          <Seccion texto={distancias ? 'Humedales cerca' : 'Humedales del sur'} />
-          <View style={{ marginHorizontal: 16, borderRadius: 18, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde }}>
-            {humedales.map((l, i) => {
-              // Aves típicas: nunca sensibles o amenazadas (muchos humedales son chicos).
-              const tip = avesDelLugar(l.properties.id, mes).filter((a) => a.nivelMes === 'muy_probable' && !a.especie.sensible).slice(0, 3);
-              return (
-                <Pressable key={l.properties.id} onPress={() => router.push(`/lugar/${l.properties.id}`)} accessibilityRole="button" accessibilityLabel={l.properties.nombre}
-                  style={{ flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, borderTopWidth: i ? 1 : 0, borderColor: color.borde }}>
-                  <Ionicons name="water-outline" size={22} color={color.bosque} />
-                  <View style={{ flex: 1 }}>
-                    <Text style={{ fontSize: 16, fontWeight: '700', color: color.texto }} numberOfLines={1}>{nombreSinTipo(l.properties.nombre)}</Text>
-                    {tip.length > 0 && <Text style={{ fontSize: 13, color: color.textoSuave }} numberOfLines={1}>{tip.map((a) => a.especie.nombre_comun).join(', ')}</Text>}
-                  </View>
-                  {km(l) != null && <Text style={{ fontSize: 13, fontWeight: '700', color: color.texto }}>{textoDistancia(km(l)!)}</Text>}
-                </Pressable>
-              );
-            })}
-          </View>
         </>
       )}
 
       <Pressable onPress={() => router.push('/creditos')} accessibilityRole="button"
-        style={{ flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'center', marginTop: 24, minHeight: 44 }}>
+        style={{ flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'center', marginTop: 24, minHeight: 48 }}>
         <Ionicons name="information-circle-outline" size={16} color={color.textoSuave} />
         <Text style={{ color: color.textoSuave, fontSize: 13 }}>Créditos y privacidad</Text>
       </Pressable>

@@ -83,7 +83,7 @@ export default function FichaAve() {
         <View>
           <FotoAve especie={e} vista={vista} alto={280} redondeo={0} atenuar={false} />
           <Pressable onPress={() => router.push(`/historia/${e.id}`)} accessibilityRole="button" accessibilityLabel={`Ver la historia de ${e.nombre_comun}`}
-            style={{ position: 'absolute', left: 12, bottom: 12, minHeight: 40, paddingHorizontal: 14, borderRadius: 999, flexDirection: 'row', gap: 6,
+            style={{ position: 'absolute', left: 12, bottom: 12, minHeight: 48, paddingHorizontal: 14, borderRadius: 999, flexDirection: 'row', gap: 6,
               alignItems: 'center', backgroundColor: 'rgba(0,0,0,0.6)' }}>
             <Ionicons name="play-circle" size={20} color="#FFFFFF" />
             <Text style={{ color: '#FFFFFF', fontWeight: '800' }}>Ver historia</Text>
@@ -116,7 +116,7 @@ export default function FichaAve() {
           <View accessibilityRole="tablist" style={{ flexDirection: 'row', backgroundColor: color.tarjeta, borderRadius: 999, padding: 4, borderWidth: 1, borderColor: color.borde }}>
             {([['conocer', 'Conocer'], ['donde', 'Dónde verla'], ['vive', 'Cómo vive']] as const).map(([k, n]) => (
               <Pressable key={k} onPress={() => setPestana(k)} accessibilityRole="tab" accessibilityState={{ selected: pestana === k }}
-                style={{ flex: 1, minHeight: 44, borderRadius: 999, alignItems: 'center', justifyContent: 'center', backgroundColor: pestana === k ? color.osc : 'transparent' }}>
+                style={{ flex: 1, minHeight: 48, borderRadius: 999, alignItems: 'center', justifyContent: 'center', backgroundColor: pestana === k ? color.osc : 'transparent' }}>
                 <Text style={{ fontSize: 15, fontWeight: '700', color: pestana === k ? '#FFFFFF' : color.texto }}>{n}</Text>
               </Pressable>
             ))}
@@ -124,11 +124,12 @@ export default function FichaAve() {
 
           {pestana === 'conocer' && (
             <View style={{ gap: 14 }}>
+              <TiraMeses donde={dondeBase} />
               <Bloques titulo="Cómo reconocerla" secciones={texto?.bloques?.reconocer} resumen={texto?.resumen} />
               {texto?.bloques?.sabias?.[0] && (
                 <View style={{ backgroundColor: color.acento, borderRadius: 16, padding: 14, gap: 4 }}>
                   <Text style={{ fontSize: 16, fontWeight: '800', color: color.acentoTexto }}>¿Sabías?</Text>
-                  <Text style={{ fontSize: 15, lineHeight: 21, color: color.acentoTexto }} numberOfLines={6}>{texto.bloques.sabias[0].texto}</Text>
+                  <Text style={{ fontSize: 15, lineHeight: 21, color: color.acentoTexto }} numberOfLines={4}>{texto.bloques.sabias[0].texto}</Text>
                 </View>
               )}
               <View style={{ gap: 6 }}>
@@ -206,7 +207,7 @@ export default function FichaAve() {
                     {muyProbable.slice(0, 6).map((d) => (
                       <Pressable key={d.lugar.properties.id} onPress={() => router.push(`/lugar/${d.lugar.properties.id}`)} accessibilityRole="button"
                         accessibilityLabel={d.lugar.properties.nombre}
-                        style={{ minHeight: 44, justifyContent: 'center', paddingHorizontal: 16, borderRadius: 99, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.riel }}>
+                        style={{ minHeight: 48, justifyContent: 'center', paddingHorizontal: 16, borderRadius: 99, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.riel }}>
                         <Text style={{ fontSize: 14, fontWeight: '600', color: color.texto }}>{corto(d.lugar.properties.nombre)}</Text>
                       </Pressable>
                     ))}
@@ -238,14 +239,14 @@ export default function FichaAve() {
             </Pressable>
           ))}
           {donde.length > 3 && (
-            <Pressable onPress={() => setMasLugares(!masLugares)} accessibilityRole="button" style={{ minHeight: 44, justifyContent: 'center' }}>
+            <Pressable onPress={() => setMasLugares(!masLugares)} accessibilityRole="button" style={{ minHeight: 48, justifyContent: 'center' }}>
               <Text style={{ color: color.bosque, fontWeight: '700' }}>{masLugares ? 'Ver menos' : `Ver los ${donde.length} lugares`}</Text>
             </Pressable>
           )}
 
           </>)}
 
-          <Pressable onPress={() => setVerCreditos(!verCreditos)} accessibilityRole="button" style={{ minHeight: 36, justifyContent: 'center' }}>
+          <Pressable onPress={() => setVerCreditos(!verCreditos)} accessibilityRole="button" style={{ minHeight: 48, justifyContent: 'center' }}>
             <Text style={{ fontSize: 12, color: color.textoSuave }}>
               {e.foto ? `Foto: ${e.foto.autor}, ${e.foto.licencia} · ` : ''}<Text style={{ fontSize: 12, color: color.textoSuave, textDecorationLine: 'underline' }}>{verCreditos ? 'Ocultar créditos' : 'Créditos'}</Text>
             </Text>
@@ -292,18 +293,45 @@ function Bloques({ titulo, secciones, resumen }: { titulo: string; secciones?: {
   const [leerMas, setLeerMas] = useState(false);
   const cuerpo = secciones?.length ? secciones.map((s) => s.texto).join('\n\n') : resumen;
   if (!cuerpo) return null;
-  const largo = cuerpo.length > 320;
+  const largo = cuerpo.length > 110;
   return (
     <View style={{ gap: 6 }}>
       <Text style={{ fontSize: 18, fontWeight: '800', color: color.texto }} accessibilityRole="header">{titulo}</Text>
-      <Text style={{ fontSize: 16, lineHeight: 23, color: color.texto }} numberOfLines={leerMas || !largo ? undefined : 5}>{cuerpo}</Text>
+      <Text style={{ fontSize: 16, lineHeight: 23, color: color.texto }} numberOfLines={leerMas || !largo ? undefined : 2}>{cuerpo}</Text>
       {largo && (
         <Pressable onPress={() => setLeerMas(!leerMas)} accessibilityRole="button" accessibilityState={{ expanded: leerMas }}
-          style={{ minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+          style={{ minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
           <Ionicons name={leerMas ? 'chevron-up' : 'chevron-down'} size={18} color={color.bosque} />
           <Text style={{ color: color.bosque, fontWeight: '800', fontSize: 15 }}>{leerMas ? 'Leer menos' : 'Leer más'}</Text>
         </Pressable>
       )}
+    </View>
+  );
+}
+
+/** Tira de 12 meses: qué tan fácil es verla cada mes (lo mejor entre todos sus lugares). */
+function TiraMeses({ donde }: { donde: { porMes: (string | null)[] }[] }) {
+  const mes = mesActual();
+  const RANGO: Record<string, number> = { muy_probable: 3, a_veces: 2, rara: 1 };
+  const nivel = Array.from({ length: 12 }, (_, i) => Math.max(0, ...donde.map((d) => RANGO[d.porMes[i] ?? ''] ?? 0)));
+  if (nivel.every((n) => n === 0)) return null;
+  const ALTO = [0.14, 0.35, 0.6, 1];
+  const COLOR = [color.borde, color.borde, color.bosque, color.osc];
+  const facil = nivel.map((n, i) => (n === 3 ? MESES[i].slice(0, 3).toLowerCase() : null)).filter(Boolean);
+  return (
+    <View style={{ gap: 6 }}>
+      <Text style={{ fontSize: 18, fontWeight: '800', color: color.texto }} accessibilityRole="header">Cuándo verla</Text>
+      <View accessible accessibilityLabel={facil.length ? `Más fácil de ver en: ${facil.join(', ')}` : 'Difícil de ver todo el año'}
+        style={{ flexDirection: 'row', gap: 3, alignItems: 'flex-end', height: 44 }}>
+        {nivel.map((n, i) => (
+          <View key={i} style={{ flex: 1, height: `${ALTO[n] * 100}%`, borderRadius: 3, backgroundColor: COLOR[n],
+            borderWidth: i + 1 === mes ? 2 : 0, borderColor: color.acento }} />
+        ))}
+      </View>
+      <View style={{ flexDirection: 'row', gap: 3 }}>
+        {MESES.map((m, i) => <Text key={i} style={{ flex: 1, textAlign: 'center', fontSize: 11, fontWeight: i + 1 === mes ? '800' : '400', color: color.textoSuave }}>{m[0]}</Text>)}
+      </View>
+      <Text style={{ fontSize: 13, color: color.textoSuave }}>Barra alta: muy probable. Baja: rara. El mes actual va marcado.</Text>
     </View>
   );
 }

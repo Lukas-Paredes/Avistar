@@ -5,6 +5,7 @@ import { useEffect, useRef } from 'react';
 import { Animated, Dimensions, Easing, Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useEstado } from '../../almacen/Estado';
+import { useMenosMovimiento } from '../../almacen/MenosMovimiento';
 import { Anillo } from '../../componentes/Anillo';
 import { FotoAve } from '../../componentes/FotoAve';
 import { Text } from '../../componentes/Texto';
@@ -38,6 +39,7 @@ export default function Celebracion() {
   const { id, av } = useLocalSearchParams<{ id: string; av?: string }>();
   const { avistamientos } = useEstado();
   const insets = useSafeAreaInsets();
+  const menos = useMenosMovimiento();
   const l = LOGROS.find((x) => x.id === id);
   const a = avistamientos.find((x) => x.id === av);
   const e = a ? especie(a.especie) : undefined;
@@ -45,7 +47,7 @@ export default function Celebracion() {
   const talla = TALLAS[(l.id.length + (av?.length ?? 0)) % TALLAS.length];
   return (
     <View style={{ flex: 1, backgroundColor: color.osc, paddingTop: insets.top + 24, paddingBottom: insets.bottom + 20, paddingHorizontal: 24, justifyContent: 'center', gap: 18 }}>
-      <Confeti />
+      {!menos && <Confeti />}
       {e && <View style={{ alignItems: 'center' }}><Anillo tam={180} visto={false}><FotoAve especie={e} vista={false} alto={170} redondeo={0} atenuar={false} /></Anillo></View>}
       <View style={{ gap: 8, alignItems: 'center' }} accessible accessibilityLiveRegion="polite">
         <Text style={{ fontSize: 15, fontWeight: '800', letterSpacing: 1, color: color.acentoClaro }}>LOGRO NUEVO</Text>

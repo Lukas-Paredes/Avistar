@@ -40,6 +40,7 @@ function Navegacion({ clave }: { clave: string }) {
         <Stack.Screen name="mapa" options={{ title: 'Mapa' }} />
         <Stack.Screen name="logros" options={{ title: 'Tu plumaje' }} />
         <Stack.Screen name="logro/[id]" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'fade' }} />
+        <Stack.Screen name="aves/[id]" options={{ headerShown: false, animation: 'slide_from_bottom' }} />
         <Stack.Screen name="historia/[id]" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'fade' }} />
       </Stack>
     </>

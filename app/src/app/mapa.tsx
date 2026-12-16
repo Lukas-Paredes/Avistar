@@ -27,7 +27,7 @@ function caja(ls: Lugar[]): [number, number, number, number] {
 function Chip({ texto, icono, onPress }: { texto: string; icono?: 'navigate'; onPress: () => void }) {
   return (
     <Pressable onPress={onPress} accessibilityRole="button"
-      style={{ flexDirection: 'row', alignItems: 'center', gap: 5, minHeight: 40, paddingHorizontal: 14, borderRadius: 99,
+      style={{ flexDirection: 'row', alignItems: 'center', gap: 5, minHeight: 48, paddingHorizontal: 14, borderRadius: 99,
         backgroundColor: icono ? color.activo : color.tarjeta, borderWidth: icono ? 0 : 1, borderColor: color.riel }}>
       {icono && <Ionicons name={icono} size={14} color={color.activoTexto} />}
       <Text style={{ fontSize: 14, fontWeight: '700', color: icono ? color.activoTexto : color.texto }}>{texto}</Text>
@@ -89,7 +89,7 @@ export default function Mapa() {
             {cercanos.map(({ l, km }) => (
               <Pressable key={l.properties.id} onPress={() => abrirLugar(l.properties.id)} accessibilityRole="button"
                 accessibilityLabel={`${l.properties.nombre}, ${textoDistancia(km)}`}
-                style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44 }}>
+                style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 48 }}>
                 <Ionicons name="leaf" size={16} color={color.bosque} />
                 <Text style={{ flex: 1, fontSize: 15, fontWeight: '600', color: color.texto }} numberOfLines={1}>{nombreSinTipo(l.properties.nombre)}</Text>
                 <Text style={{ fontSize: 15, fontWeight: '800', color: color.bosque }}>{textoDistancia(km)}</Text>
