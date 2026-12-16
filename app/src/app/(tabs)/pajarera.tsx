@@ -1,36 +1,206 @@
-// Pajarera: el lugar para compartir avistamientos con amigos, con calma y solo con "me gusta".
-// Necesita servidor y cuentas, así que por ahora solo cuenta lo que viene. Nada sale del teléfono.
+// La Pajarera DE MUESTRA: así se verá cuando haya gente de verdad (necesita servidor y cuentas).
+// Todo es de ejemplo y local: las fotos son las de la app (con su autor), los nombres son inventados,
+// los aleteos y votos se quedan en esta pantalla. Siempre el parque, nunca el punto exacto; sin aves sensibles.
 import { Ionicons } from '@expo/vector-icons';
-import { ScrollView, View } from 'react-native';
+import { Image } from 'expo-image';
+import { router } from 'expo-router';
+import { useMemo, useState } from 'react';
+import { Pressable, ScrollView, View } from 'react-native';
+import { nombreSinTipo } from '../../componentes/Cercania';
 import { Text } from '../../componentes/Texto';
+import { especie, fuenteFoto, lugar } from '../../datos';
+import type { Especie } from '../../datos/tipos';
 import { color } from '../../tema';
 
-const PUNTOS = [
-  { icono: 'people-outline', texto: 'Sigue a tus amigos y mira qué aves anotan.' },
-  { icono: 'heart-outline', texto: 'Solo "me gusta": sin comentarios ni peleas.' },
-  { icono: 'images-outline', texto: 'Las mejores fotos de la gente pueden llegar a las portadas.' },
-  { icono: 'lock-closed-outline', texto: 'Tú decides qué compartes. Nunca la ubicación exacta de nidos ni de aves amenazadas.' },
-] as const;
+type Post = { id: string; ave: string; lugar: string; persona: string; aleteos: number; cuando: string };
+
+// Personas de ejemplo (nombres inventados) y aves reales de la app.
+const FEED: Post[] = [
+  { id: 'p1', ave: 'scelorchilus-rubecula', lugar: 'parque-nacional-puyehue', persona: 'Camila (ejemplo)', aleteos: 34, cuando: 'ayer' },
+  { id: 'p2', ave: 'campephilus-magellanicus', lugar: 'parque-nacional-conguillio', persona: 'Tomás (ejemplo)', aleteos: 81, cuando: 'ayer' },
+  { id: 'p3', ave: 'tachuris-rubrigastra', lugar: 'parque-nacional-chiloe', persona: 'Javiera (ejemplo)', aleteos: 57, cuando: 'ayer' },
+  { id: 'p4', ave: 'sephanoides-sephaniodes', lugar: 'parque-nacional-vicente-perez-rosales', persona: 'Diego (ejemplo)', aleteos: 22, cuando: 'hace 2 días' },
+  { id: 'p5', ave: 'cygnus-melancoryphus', lugar: 'parque-nacional-chiloe', persona: 'Antonia (ejemplo)', aleteos: 46, cuando: 'hace 2 días' },
+  { id: 'p6', ave: 'aphrastura-spinicauda', lugar: 'parque-nacional-alerce-andino', persona: 'Martín (ejemplo)', aleteos: 19, cuando: 'hace 3 días' },
+  { id: 'p7', ave: 'megaceryle-torquata', lugar: 'parque-nacional-puyehue', persona: 'Sofía (ejemplo)', aleteos: 63, cuando: 'hace 3 días' },
+];
+const HISTORIAS = ['tachuris-rubrigastra', 'campephilus-magellanicus', 'megaceryle-torquata', 'sephanoides-sephaniodes', 'enicognathus-ferrugineus'];
+const PARQUES = ['parque-nacional-puyehue', 'parque-nacional-chiloe', 'parque-nacional-conguillio'];
+// "¿Qué ave es?": una foto de ejemplo para que la gente ayude a reconocerla.
+const ADIVINA = { ave: 'pteroptochos-tarnii', lugar: 'parque-nacional-alerce-andino', opciones: ['Hued hued', 'Chucao', 'Churrín del sur'] };
+
+type Seg = 'vuelo' | 'mas' | 'guard' | 'perfil';
+const corto = (id: string) => nombreSinTipo(lugar(id)?.properties.nombre ?? '');
 
 export default function Pajarera() {
+  const [seg, setSeg] = useState<Seg>('vuelo');
+  const [parque, setParque] = useState<string | null>(null);
+  const [aleteados, setAleteados] = useState<Set<string>>(new Set());
+  const [guardados, setGuardados] = useState<Set<string>>(new Set());
+  const [voto, setVoto] = useState<string | null>(null);
+  const alternar = (s: Set<string>, id: string) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; };
+
+  const lista = useMemo(() => {
+    let l = FEED.filter((p) => !especie(p.ave)?.sensible && (!parque || p.lugar === parque));
+    if (seg === 'mas') l = l.slice().sort((a, b) => b.aleteos - a.aleteos);
+    if (seg === 'guard') l = FEED.filter((p) => guardados.has(p.id));
+    return l;
+  }, [seg, parque, guardados]);
+
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: color.fondo }} contentContainerStyle={{ padding: 20, gap: 16 }}>
-      <View style={{ backgroundColor: color.osc, borderRadius: 20, padding: 18, gap: 6 }}>
-        <Text style={{ fontSize: 13, fontWeight: '800', color: color.acentoClaro }}>PRÓXIMAMENTE</Text>
-        <Text style={{ fontSize: 26, fontWeight: '800', color: '#FFFFFF' }} accessibilityRole="header">La Pajarera</Text>
-        <Text style={{ fontSize: 16, lineHeight: 22, color: 'rgba(255,255,255,0.85)' }}>
-          Un rincón tranquilo para compartir tus avistamientos con amigos.
-        </Text>
+    <ScrollView style={{ flex: 1, backgroundColor: color.fondo }} contentContainerStyle={{ paddingVertical: 12, gap: 12, paddingBottom: 32 }}>
+      <View style={{ marginHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 8, padding: 10, borderRadius: 12, backgroundColor: color.aviso }}>
+        <Ionicons name="information-circle-outline" size={18} color={color.texto} />
+        <Text style={{ flex: 1, fontSize: 14, color: color.texto }}>Muestra: pronto con gente de verdad. Los nombres son de ejemplo.</Text>
       </View>
-      {PUNTOS.map((p) => (
-        <View key={p.texto} style={{ flexDirection: 'row', gap: 12, alignItems: 'center' }}>
-          <View style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde, alignItems: 'center', justifyContent: 'center' }}>
-            <Ionicons name={p.icono} size={22} color={color.texto} />
-          </View>
-          <Text style={{ flex: 1, fontSize: 16, lineHeight: 22, color: color.texto }}>{p.texto}</Text>
+
+      {/* Historias chicas: se abren en modo historia */}
+      {(seg === 'vuelo' || seg === 'mas') && (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16, gap: 12 }}>
+          {HISTORIAS.map((id) => especie(id)).filter((e): e is Especie => !!e && !e.sensible).map((e) => (
+            <Pressable key={e.id} onPress={() => router.push(`/historia/${e.id}`)} accessibilityRole="button" accessibilityLabel={`Historia: ${e.nombre_comun}`}
+              style={{ width: 72, alignItems: 'center', gap: 4 }}>
+              <View style={{ width: 68, height: 68, borderRadius: 34, padding: 3, borderWidth: 2.5, borderColor: color.acento }}>
+                <Image source={fuenteFoto(e)} style={{ width: '100%', height: '100%', borderRadius: 30 }} contentFit="cover" />
+              </View>
+              <Text style={{ fontSize: 12, color: color.texto }} numberOfLines={1}>{e.nombre_comun.split(' ')[0]}</Text>
+            </Pressable>
+          ))}
+        </ScrollView>
+      )}
+
+      {/* Pestañas */}
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16, gap: 8 }} accessibilityRole="tablist">
+        {([['vuelo', 'En vuelo'], ['mas', 'Más aleteos'], ['guard', 'Guardadas'], ['perfil', 'Mi perfil']] as const).map(([k, n]) => (
+          <Pressable key={k} onPress={() => setSeg(k)} accessibilityRole="tab" accessibilityState={{ selected: seg === k }}
+            style={{ minHeight: 48, paddingHorizontal: 16, borderRadius: 999, justifyContent: 'center', backgroundColor: seg === k ? color.osc : color.tarjeta,
+              borderWidth: 1, borderColor: seg === k ? color.osc : color.borde }}>
+            <Text style={{ fontSize: 14, fontWeight: '700', color: seg === k ? '#FFFFFF' : color.texto }}>{n}</Text>
+          </Pressable>
+        ))}
+      </ScrollView>
+
+      {seg === 'perfil' ? <Perfil /> : (
+        <View style={{ gap: 12 }}>
+          <Text style={{ marginHorizontal: 16, fontSize: 14, color: color.textoSuave }}>
+            {seg === 'vuelo' ? 'Lo último, con un día de atraso. Así nadie sabe dónde andas hoy.'
+              : seg === 'mas' ? 'Las fotos con más aleteos de siempre.' : 'Fotos de otros que te gustaron. Solo tú las ves.'}
+          </Text>
+          {seg !== 'guard' && (
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16, gap: 8 }}>
+              {[null, ...PARQUES].map((p) => (
+                <Pressable key={p ?? 'todos'} onPress={() => setParque(p)} accessibilityRole="button" accessibilityState={{ selected: parque === p }}
+                  style={{ minHeight: 44, paddingHorizontal: 14, borderRadius: 999, justifyContent: 'center', borderWidth: 1.5,
+                    borderColor: parque === p ? color.activo : color.borde, backgroundColor: parque === p ? color.activo : 'transparent' }}>
+                  <Text style={{ fontSize: 13, fontWeight: '700', color: parque === p ? color.activoTexto : color.texto }}>{p ? corto(p) : 'Todos los parques'}</Text>
+                </Pressable>
+              ))}
+            </ScrollView>
+          )}
+          {seg === 'vuelo' && (!parque || parque === ADIVINA.lugar) && <QueAve voto={voto} setVoto={setVoto} />}
+          {lista.length === 0 && seg === 'guard' && (
+            <Text style={{ marginHorizontal: 16, fontSize: 16, color: color.textoSuave }}>Aún no guardas ninguna. Toca ☆ en una foto.</Text>
+          )}
+          {lista.map((p) => (
+            <Tarjeta key={p.id} p={p} aleteado={aleteados.has(p.id)} guardado={guardados.has(p.id)}
+              onAletear={() => setAleteados((s) => alternar(s, p.id))} onGuardar={() => setGuardados((s) => alternar(s, p.id))} />
+          ))}
+          <Text style={{ marginHorizontal: 16, fontSize: 12, lineHeight: 17, color: color.textoSuave }}>
+            Fotos de ejemplo de Wikimedia Commons e iNaturalist, con su autor. En la app de verdad serán las de la gente.
+            Siempre el parque, nunca el punto exacto. Las aves amenazadas no aparecen.
+          </Text>
         </View>
-      ))}
-      <Text style={{ fontSize: 14, color: color.textoSuave }}>Mientras tanto, todo lo que marcas queda solo en tu teléfono.</Text>
+      )}
     </ScrollView>
+  );
+}
+
+function Tarjeta({ p, aleteado, guardado, onAletear, onGuardar }: { p: Post; aleteado: boolean; guardado: boolean; onAletear: () => void; onGuardar: () => void }) {
+  const e = especie(p.ave);
+  if (!e) return null;
+  return (
+    <View style={{ marginHorizontal: 16, borderRadius: 20, overflow: 'hidden', backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12 }}>
+        <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: color.borde, alignItems: 'center', justifyContent: 'center' }}>
+          <Ionicons name="person" size={18} color={color.textoSuave} />
+        </View>
+        <View style={{ flex: 1 }}>
+          <Text style={{ fontSize: 15, fontWeight: '800', color: color.texto }}>{p.persona}</Text>
+          <Text style={{ fontSize: 13, color: color.textoSuave }}>{corto(p.lugar)} · {p.cuando}</Text>
+        </View>
+      </View>
+      <Pressable onPress={() => router.push(`/ave/${e.id}`)} accessibilityRole="button" accessibilityLabel={`Ver ficha de ${e.nombre_comun}`}>
+        <Image source={fuenteFoto(e)} style={{ width: '100%', height: 260 }} contentFit="cover" accessibilityLabel={e.nombre_comun} />
+      </Pressable>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, padding: 12 }}>
+        <View style={{ flex: 1 }}>
+          <Text style={{ fontSize: 17, fontWeight: '800', color: color.texto }}>{e.nombre_comun}</Text>
+          {e.foto && <Text style={{ fontSize: 11, color: color.textoSuave }} numberOfLines={1}>Foto: {e.foto.autor}, {e.foto.licencia}</Text>}
+        </View>
+        <Pressable onPress={onAletear} accessibilityRole="button" accessibilityState={{ selected: aleteado }}
+          accessibilityLabel={`Aletear, ${p.aleteos + (aleteado ? 1 : 0)} aleteos`}
+          style={{ minHeight: 48, paddingHorizontal: 14, borderRadius: 999, flexDirection: 'row', alignItems: 'center', gap: 6,
+            backgroundColor: aleteado ? color.acento : 'transparent', borderWidth: 1.5, borderColor: aleteado ? color.acento : color.borde }}>
+          <Ionicons name="leaf" size={18} color={aleteado ? color.acentoTexto : color.texto} style={{ transform: [{ rotate: '-30deg' }] }} />
+          <Text style={{ fontWeight: '800', color: aleteado ? color.acentoTexto : color.texto }}>{p.aleteos + (aleteado ? 1 : 0)}</Text>
+        </Pressable>
+        <Pressable onPress={onGuardar} accessibilityRole="button" accessibilityState={{ selected: guardado }} accessibilityLabel={guardado ? 'Quitar de guardadas' : 'Guardar foto'}
+          style={{ width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, borderColor: color.borde }}>
+          <Ionicons name={guardado ? 'star' : 'star-outline'} size={20} color={color.texto} />
+        </Pressable>
+      </View>
+    </View>
+  );
+}
+
+function QueAve({ voto, setVoto }: { voto: string | null; setVoto: (v: string) => void }) {
+  const e = especie(ADIVINA.ave);
+  if (!e) return null;
+  const votos = voto ? 3 : 2; // muestra: con tu voto se confirma
+  return (
+    <View style={{ marginHorizontal: 16, borderRadius: 20, overflow: 'hidden', backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde }}>
+      <Image source={fuenteFoto(e)} style={{ width: '100%', height: 220 }} contentFit="cover" accessibilityLabel="Foto de un ave por reconocer" />
+      <View style={{ padding: 12, gap: 8 }}>
+        <Text style={{ fontSize: 17, fontWeight: '800', color: color.texto }}>¿Qué ave es?</Text>
+        <Text style={{ fontSize: 13, color: color.textoSuave }}>
+          {corto(ADIVINA.lugar)} · ayer · {voto ? (voto === e.nombre_comun ? `Confirmada: ${e.nombre_comun}` : `Por confirmar. La mayoría dice ${e.nombre_comun}`) : `Por confirmar · ${votos} de 3`}
+        </Text>
+        {!voto && (
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+            {ADIVINA.opciones.map((o) => (
+              <Pressable key={o} onPress={() => setVoto(o)} accessibilityRole="button"
+                style={{ minHeight: 48, paddingHorizontal: 14, borderRadius: 999, justifyContent: 'center', borderWidth: 1.5, borderColor: color.borde }}>
+                <Text style={{ fontWeight: '700', color: color.texto }}>{o}</Text>
+              </Pressable>
+            ))}
+          </View>
+        )}
+        {e.foto && <Text style={{ fontSize: 11, color: color.textoSuave }}>Foto: {e.foto.autor}, {e.foto.licencia}</Text>}
+      </View>
+    </View>
+  );
+}
+
+function Perfil() {
+  return (
+    <View style={{ marginHorizontal: 16, gap: 14 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+        <View style={{ width: 64, height: 64, borderRadius: 32, backgroundColor: color.borde, alignItems: 'center', justifyContent: 'center' }}>
+          <Ionicons name="person" size={30} color={color.textoSuave} />
+        </View>
+        <View>
+          <Text style={{ fontSize: 18, fontWeight: '800', color: color.texto }}>Tu perfil</Text>
+          <Text style={{ fontSize: 14, color: color.textoSuave }}>0 fotos subidas · 0 aleteos recibidos</Text>
+        </View>
+      </View>
+      <Pressable onPress={() => router.push('/anotar')} accessibilityRole="button"
+        style={{ minHeight: 56, borderRadius: 999, backgroundColor: color.acento, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8 }}>
+        <Ionicons name="add" size={22} color={color.acentoTexto} />
+        <Text style={{ fontSize: 17, fontWeight: '800', color: color.acentoTexto }}>Subir foto</Text>
+      </Pressable>
+      <Text style={{ fontSize: 14, lineHeight: 20, color: color.textoSuave }}>
+        En la muestra, "Subir foto" te lleva a marcar un avistamiento. Tu foto queda solo en tu teléfono hasta que exista la Pajarera de verdad, y siempre decides tú qué compartes.
+      </Text>
+    </View>
   );
 }
