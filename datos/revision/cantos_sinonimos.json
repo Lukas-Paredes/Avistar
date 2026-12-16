@@ -1,0 +1,11 @@
+{
+ "_nota": "Nombre en especies.json -> como lo escribe BirdNET V2.4 (taxonomía Clements 2021). Troglodytes musculus y Tyto furcata: BirdNET los junta con Troglodytes aedon y Tyto alba (antes eran una sola especie).",
+ "Notiochelidon cyanoleuca": ["Pygochelidon cyanoleuca"],
+ "Sturnella bellicosa": ["Leistes bellicosus"],
+ "Sturnella loyca": ["Leistes loyca"],
+ "Phalacrocorax brasilianus": ["Nannopterum brasilianum"],
+ "Veniliornis lignarius": ["Dryobates lignarius"],
+ "Porphyrospiza alaudina": ["Rhopospina alaudina"],
+ "Troglodytes musculus": ["Troglodytes aedon"],
+ "Tyto furcata": ["Tyto alba"]
+}

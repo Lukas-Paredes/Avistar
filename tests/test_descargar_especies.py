@@ -106,3 +106,24 @@ def test_sonido_inaturalist_descarta_los_que_no_se_pueden_asegurar():
     sin_revision = {k: v for k, v in base.items() if k not in ("fotos", "sonidos", "comentario")}
     assert d.sonido_inaturalist("Bubo magellanicus", [sin_revision], "2026-12-16") is None
     assert d.sonido_inaturalist("Bubo magellanicus", [base], "2026-12-16") is not None
+
+
+def test_con_verificacion_solo_entra_lo_que_se_escucho():
+    """docs/VERIFICACION_CANTOS.md: con veredictos, solo vale "coincide"."""
+    base = {"gen": "Turdus", "sp": "falcklandii", "rec": "R", "file": "f", "type": "song",
+            "playback-used": "no", "lic": "//creativecommons.org/licenses/by/4.0/", "cnt": "Chile",
+            "q": "A"}
+    grab = [{**base, "id": "2", "url": "u2", "file": "malo"},
+            {**base, "id": "1", "url": "u1", "file": "bueno", "q": "C"}]
+    ver = {"u2": "no_coincide", "u1": "coincide"}
+    assert d.sonido_xenocanto("Turdus falcklandii", grab, "f", ver)["archivo"] == "bueno"
+    assert d.sonido_xenocanto("Turdus falcklandii", grab, "f", {}) is None
+
+    inat = {"archivo": "a", "pagina": "p", "autor": "X", "especie": "Bubo magellanicus",
+            "pais": "CL", "licencia": "CC BY 4.0", "fotos": 0, "sonidos": 1, "comentario": False}
+    # Cumple la regla de metadatos pero al escucharlo no es el ave: fuera.
+    assert d.sonido_inaturalist("Bubo magellanicus", [inat], "f", verificados={"p": "dudoso"}) is None
+    # Tiene fotos, pero se escuchó y sí es el ave: entra.
+    con_fotos = {**inat, "pagina": "q", "fotos": 3}
+    assert d.sonido_inaturalist("Bubo magellanicus", [con_fotos], "f",
+                                verificados={"q": "coincide"})["pagina"] == "q"

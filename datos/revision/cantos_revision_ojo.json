@@ -1,0 +1,31 @@
+{
+ "_nota": "Revisión a ojo del espectrograma (frente a referencias xeno-canto de otros grabadores) para aves que BirdNET no conoce o no reconoce. Pisa el veredicto de BirdNET.",
+ "https://www.inaturalist.org/sounds/862980": {
+  "veredicto": "coincide",
+  "nota": "BirdNET no conoce el vari ceniciento. Espectrograma: mismas notas cortas descendentes, a la misma altura, que la referencia XC de Carlos Ferrari."
+ },
+ "https://xeno-canto.org/1197087": {
+  "veredicto": "coincide",
+  "nota": "BirdNET no conoce el pingüino emperador. Espectrograma: llamadas largas con muchas armónicas, igual que las referencias."
+ },
+ "https://www.inaturalist.org/sounds/738755": {
+  "veredicto": "coincide",
+  "nota": "BirdNET no reconoce al run-run ni en las referencias. Espectrograma: chasquido seguido de nota corta, igual que las referencias de Álvaro Jaramillo y Daniel González."
+ },
+ "https://xeno-canto.org/840932": {
+  "veredicto": "dudoso",
+  "nota": "BirdNET apenas lo da (0,36). Espectrograma: solo unos chips débiles entre ruido; no se reconoce el canto de las referencias."
+ },
+ "https://www.inaturalist.org/sounds/1610912": {
+  "veredicto": "dudoso",
+  "nota": "BirdNET 0,42 y cuervo 0,30. Espectrograma: ruido de colonia sin llamada clara."
+ },
+ "https://xeno-canto.org/242428": {
+  "veredicto": "coincide",
+  "nota": "BirdNET empatado (0,38). Espectrograma: zumbidos y notas repetidas iguales a la referencia de Robson Silva e Silva."
+ },
+ "https://www.inaturalist.org/sounds/443327": {
+  "veredicto": "dudoso",
+  "nota": "BirdNET no tiene al tucúquere; lo oye como búho cornudo americano (Bubo virginianus, 0,80), su pariente más cercano, igual que las referencias. Aun así queda fuera: Lucas lo escuchó y no le sonó a tucúquere, y el autor dejó comentario. Decide Lucas."
+ }
+}

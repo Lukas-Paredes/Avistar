@@ -462,10 +462,14 @@ def descargar_sonidos() -> None:
     print(f"Commons: {con}/{len(resultado)} especies con algún audio")
 
 
-def sonido_elegido(nombre: str, candidatos: list[dict], fecha: str) -> dict | None:
-    """Primer audio cuyo título o descripción nombra la especie y cuya licencia sirve."""
+def sonido_elegido(nombre: str, candidatos: list[dict], fecha: str,
+                   verificados: dict[str, str] | None = None) -> dict | None:
+    """Primer audio cuyo título o descripción nombra la especie y cuya licencia
+    sirve (y, con `verificados`, que se comprobó escuchándolo)."""
     nombre_l = nombre.lower()
     for c in candidatos:
+        if verificados is not None and verificados.get(c.get("pagina")) != "coincide":
+            continue
         texto = f"{c.get('titulo', '')} {c.get('descripcion', '')} {c.get('categorias', '')}"
         texto = texto.replace("_", " ").lower()
         if nombre_l not in texto:
@@ -552,14 +556,18 @@ def resumen_xc(grabaciones: list[dict]) -> dict:
 ORDEN_CALIDAD = {"A": 0, "B": 1, "C": 2, "D": 3, "E": 4}
 
 
-def sonido_xenocanto(nombre: str, grabaciones: list[dict], fecha: str) -> dict | None:
+def sonido_xenocanto(nombre: str, grabaciones: list[dict], fecha: str,
+                     verificados: dict[str, str] | None = None) -> dict | None:
     """La mejor grabación con licencia válida: sin uso de playback, de Chile
-    primero, de mejor calidad, canto antes que llamado."""
+    primero, de mejor calidad, canto antes que llamado. Con `verificados`
+    (página -> veredicto de herramientas/verificar_cantos.py) solo vale una
+    grabación que se comprobó escuchándola ("coincide")."""
     validas = [g for g in grabaciones
                if esp.licencia_sonido_valida(licencia_xc(g.get("lic")))
                and g.get("rec") and g.get("file")
                and f"{g.get('gen', '')} {g.get('sp', '')}".lower() == nombre.lower()
-               and (g.get("playback-used") or "").lower() != "yes"]
+               and (g.get("playback-used") or "").lower() != "yes"
+               and (verificados is None or verificados.get(g.get("url")) == "coincide")]
     if not validas:
         return None
     validas.sort(key=lambda g: (
@@ -652,28 +660,49 @@ def descargar_inaturalist(rehacer: bool = False) -> None:
 
 
 def sonido_inaturalist(nombre: str, sonidos: list[dict], fecha: str,
-                       compartidos: set[str] | frozenset = frozenset()) -> dict | None:
+                       compartidos: set[str] | frozenset = frozenset(),
+                       verificados: dict[str, str] | None = None) -> dict | None:
     """El primero con licencia válida, autor y especie correcta; de Chile primero.
     Se descartan los sonidos que iNaturalist asocia a observaciones de más de una
     especie (no se sabe cuál ave suena) y los que no se puede asegurar que sean
     del ave: observación con fotos (la especie se decidió por la foto y el sonido
     puede ser de otra cosa), con más de un sonido o con comentario del autor
-    (dudas, otra ave de fondo). Sin esos datos de revisión, tampoco."""
+    (dudas, otra ave de fondo). Sin esos datos de revisión, tampoco.
+
+    Con `verificados` (docs/VERIFICACION_CANTOS.md) manda el oído: vale solo
+    un sonido que se comprobó escuchándolo ("coincide"), aunque la
+    observación tenga fotos; se prefieren los que además cumplen la regla
+    anterior."""
+    def estricta(s: dict) -> bool:
+        return s.get("fotos") == 0 and s.get("sonidos") == 1 and s.get("comentario") is False
+
     validos = [s for s in sonidos
                if s.get("pagina") not in compartidos
                and esp.licencia_sonido_valida(s.get("licencia")) and s.get("autor")
                and s.get("archivo") and s.get("pagina")
-               and s.get("fotos") == 0 and s.get("sonidos") == 1 and s.get("comentario") is False
+               and (estricta(s) if verificados is None
+                    else verificados.get(s.get("pagina")) == "coincide")
                and (s.get("especie") or "").lower() == nombre.lower()]
     if not validos:
         return None
-    validos.sort(key=lambda s: s.get("pais") != "CL")
+    validos.sort(key=lambda s: (not estricta(s), s.get("pais") != "CL"))
     s = validos[0]
     return {"nombre_cientifico": nombre, "archivo": s["archivo"], "pagina": s["pagina"],
             "autor": s["autor"], "licencia": s["licencia"], "fecha": fecha}
 
 
 # ---------------------------------------------------------------- Armar
+
+VERIFICACION_CANTOS = RAIZ / "datos" / "revision" / "cantos_verificacion.json"
+
+
+def leer_verificacion_cantos() -> dict[str, str] | None:
+    """Página de cada grabación -> veredicto de herramientas/verificar_cantos.py.
+    Si el archivo existe, solo entran a la app los cantos "coincide"."""
+    if not VERIFICACION_CANTOS.exists():
+        return None
+    doc = leer_json(VERIFICACION_CANTOS)
+    return {a["pagina"]: a["veredicto"] for ave in doc["aves"].values() for a in ave["audios"]}
 
 def armar() -> None:
     gbif_doc = leer_json(FUENTES / "gbif" / "especies.json")
@@ -695,6 +724,7 @@ def armar() -> None:
         for s_in in (v_in or {}).get("validas", []):
             paginas_in.setdefault(s_in.get("pagina"), set()).add(n_in)
     compartidos = {p for p, ns in paginas_in.items() if len(ns) > 1}
+    verificados = leer_verificacion_cantos()
 
     # Clave GBIF de cada fila del MMA (para cruzar aunque cambie el nombre).
     # Las filas de subespecies (tres palabras, p. ej. el aguilucho de Más Afuera)
@@ -825,10 +855,11 @@ def armar() -> None:
             uicn.append({"nombre_cientifico": nombre, "categoria": next(iter(w["uicn"]))})
         # xeno-canto primero; después iNaturalist; Commons de respaldo.
         s = (sonido_xenocanto(nombre, (xc_doc["especies"].get(nombre) or {}).get("validas", []),
-                              xc_doc["fecha"])
+                              xc_doc["fecha"], verificados)
              or sonido_inaturalist(nombre, (in_doc["especies"].get(nombre) or {}).get("validas", []),
-                                   in_doc["fecha"], compartidos)
-             or sonido_elegido(nombre, son_doc["especies"].get(nombre) or [], son_doc["fecha"]))
+                                   in_doc["fecha"], compartidos, verificados)
+             or sonido_elegido(nombre, son_doc["especies"].get(nombre) or [], son_doc["fecha"],
+                               verificados))
         if s:
             sonidos.append(s)
 

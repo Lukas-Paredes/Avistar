@@ -1,5 +1,7 @@
 # Revisión de cantos (16 dic 2026)
 
+> **Actualizado:** después se comprobaron escuchándolos. Ver `VERIFICACION_CANTOS.md`; manda ese.
+
 Lucas probó la app y el canto del tucúquere (*Bubo magellanicus*) no sonaba a búho. Se revisaron los **238** cantos que había.
 
 ## Qué se comprobó

@@ -30,6 +30,7 @@ python3 herramientas/procesar_zonas_aves.py   # humedales y zonas OSM (zona pilo
 python3 herramientas/aves_zona_piloto.py armar     # qué aves se ven en La Araucanía, Los Ríos y Los Lagos → zona_piloto.json
 python3 herramientas/seleccionar_lugares.py   # qué lugares se muestran, destacados y subzonas → lugares_seleccion.json
 python3 herramientas/armar_mundos.py          # mundos del álbum por ave → mundos.json
+python3 herramientas/verificar_cantos.py veredicto  # cantos comprobados escuchándolos (BirdNET) → docs/VERIFICACION_CANTOS.md
 ```
 
 ## Reglas duras (no se negocian)
