@@ -89,7 +89,7 @@ export default function Parque() {
             <Text style={{ color: color.acentoTexto, fontWeight: '800', fontSize: 16 }}>Entradas y horarios</Text>
           </Pressable>
         )}
-        <Pressable onPress={() => { elegirLugar(p.id); router.navigate('/mapa'); }} accessibilityRole="button" accessibilityLabel="Ver en el mapa"
+        <Pressable onPress={() => { elegirLugar(p.id); router.push(`/mapa?lugar=${p.id}`); }} accessibilityRole="button" accessibilityLabel="Ver en el mapa"
           style={{ width: 52, minHeight: 48, alignItems: 'center', justifyContent: 'center', borderRadius: 16, borderWidth: 1, borderColor: color.riel, backgroundColor: color.tarjeta }}>
           <Ionicons name="map" size={22} color={color.bosque} />
         </Pressable>

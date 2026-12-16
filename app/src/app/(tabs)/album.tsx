@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { FlatList, Pressable, TextInput, View } from 'react-native';
 import { useEstado } from '../../almacen/Estado';
+import { useUbicacion } from '../../almacen/Ubicacion';
 import { Pluma } from '../../componentes/Marca';
 import { Progreso, TarjetaAve } from '../../componentes/Tarjetas';
 import { Text } from '../../componentes/Texto';
@@ -45,6 +46,7 @@ function Grupo({ titulo, detalle, vistas, total, onPress }: { titulo: string; de
 
 export default function Album() {
   const { vistas } = useEstado();
+  const { distancias } = useUbicacion();
   const [q, setQ] = useState('');
   const [modo, setModo] = useState<Modo>('colecciones');
   const [verVistas, setVerVistas] = useState(true);
@@ -78,7 +80,8 @@ export default function Album() {
       });
     }
     if (modo === 'region') {
-      return (soloSur ? PILOTO : REGIONES).filter((r) => lugaresDeRegion(r).length > 0).map((r) => {
+      const kmR = (r: string) => (distancias ? Math.min(...lugaresDeRegion(r).map((l) => distancias.get(l.properties.id) ?? Infinity)) : 0);
+      return (soloSur ? PILOTO : REGIONES).filter((r) => lugaresDeRegion(r).length > 0).sort((a, b) => kmR(a) - kmR(b)).map((r) => {
         const { n, v } = contar(especiesDeRegion(r));
         const l = lugaresDeRegion(r).length;
         return <Grupo key={r} titulo={nombreCorto(r)} detalle={`${l} ${l === 1 ? 'lugar' : 'lugares'}`} vistas={v} total={n} onPress={() => router.push(`/region/${slug(r)}`)} />;

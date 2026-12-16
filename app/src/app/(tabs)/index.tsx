@@ -157,7 +157,7 @@ export default function Inicio() {
       </View>
 
       {/* Lugares en cuadrícula: los más cercanos si das tu ubicación; si no, los del sur */}
-      <Seccion texto={distancias ? 'Lugares cerca de ti' : 'Lugares del sur'} accion="Ver todos" onPress={() => router.push('/buscar-parque')} />
+      <Seccion texto={distancias ? 'Lugares cerca de ti' : 'Lugares del sur'} accion="Ver todos" onPress={() => router.navigate('/cerca')} />
       <View style={{ paddingHorizontal: 16, gap: 10 }}>
         <GrillaLugares lista={ordenCercania(distancias ? lugaresVisibles : lugaresDelSur()).slice(0, 6)} />
         <BotonCercania />

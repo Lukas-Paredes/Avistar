@@ -37,6 +37,7 @@ function Navegacion({ clave }: { clave: string }) {
         <Stack.Screen name="creditos" options={{ title: 'Créditos y privacidad' }} />
         <Stack.Screen name="configuracion" options={{ title: 'Configuración' }} />
         <Stack.Screen name="colores" options={{ title: '' }} />
+        <Stack.Screen name="mapa" options={{ title: 'Mapa' }} />
       </Stack>
     </>
   );

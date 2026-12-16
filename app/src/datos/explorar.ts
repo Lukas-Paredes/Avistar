@@ -210,3 +210,22 @@ export function lugaresDelSur() {
 
 /** Subzona dentro de Los Lagos (Chiloé, Llanquihue y Osorno, Patagonia Verde), según la selección de lugares. */
 export const subzonaDe = (l: Lugar) => seleccionDe(l.properties.id)?.subzona ?? null;
+
+/** Para cada ave probable este mes (muy probable o a veces): el lugar visible más cercano donde verla y a cuántos km.
+ *  Ordenadas de la más cercana a la más lejana. Solo a nivel de lugar, nunca un punto exacto. */
+export function avesMasCercanas(distancias: Map<string, number>, mes: number) {
+  const mejor = new Map<string, { km: number; lugar: Lugar; nivel: Nivel }>();
+  for (const l of lugaresVisibles) {
+    const km = distancias.get(l.properties.id);
+    if (km == null) continue;
+    for (const p of presenciaDe({ lugar: l.properties.id })) {
+      const nivel = p.porMes[mes - 1];
+      if (nivel !== 'muy_probable' && nivel !== 'a_veces') continue;
+      const ya = mejor.get(p.especie);
+      if (!ya || km < ya.km - 0.01 || (Math.abs(km - ya.km) <= 0.01 && nivel === 'muy_probable')) mejor.set(p.especie, { km, lugar: l, nivel });
+    }
+  }
+  return [...mejor].map(([id, x]) => ({ e: especie(id), ...x }))
+    .filter((x): x is typeof x & { e: Especie } => !!x.e)
+    .sort((a, b) => a.km - b.km || Number(b.nivel === 'muy_probable') - Number(a.nivel === 'muy_probable'));
+}
