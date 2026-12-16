@@ -96,6 +96,9 @@ export default function Inicio() {
   const muyProb = delParque.filter((a) => a.nivelMes === 'muy_probable');
   const avesParque = muyProb.length >= 4 ? muyProb : delParque;
   const logro = proximoLogro(avistamientos);
+  // Aves de temporada: solo las que van y vienen (visitantes de verano o de invierno) y que están aquí este mes.
+  const temporada = useMemo(() => especies.filter((e) => (e.estatus === 'visitante_estival' || e.estatus === 'visitante_invernal')
+    && e.meses_presente?.includes(mes) && (e.zona_piloto === 'habitual' || e.zona_piloto === 'ocasional') && e.foto && !e.sensible), [mes]);
   // Ave incógnita del día: cambia cada día; con foto y canto, nunca aves sensibles.
   const incognita = useMemo(() => {
     const op = avesParaVerAhora(mes).filter((e) => e.foto && e.sonido && !e.sensible);
@@ -225,6 +228,26 @@ export default function Inicio() {
           <Seccion texto={`Aves de ${MESES[mes - 1].toLowerCase()} en ${nombreSinTipo(parque.properties.nombre)}`} accion="Ver todas" onPress={() => router.push(`/aves/${parque.properties.id}`)} />
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16, gap: 12 }}>
             {avesParque.slice(0, 12).map(({ especie: e }) => (
+              <Pressable key={e.id} onPress={() => router.push(`/ave/${e.id}`)} accessibilityRole="button" accessibilityLabel={e.nombre_comun}
+                style={{ width: 80, alignItems: 'center', gap: 4 }}>
+                <View style={{ width: 76, height: 76, borderRadius: 38, overflow: 'hidden' }}>
+                  <FotoAve especie={e} vista={vistas.has(e.id)} alto={76} redondeo={38} atenuar={false} />
+                </View>
+                <Text style={{ fontSize: 12, color: color.texto, textAlign: 'center' }} numberOfLines={2}>{e.nombre_comun}</Text>
+              </Pressable>
+            ))}
+          </ScrollView>
+        </>
+      )}
+
+      {temporada.length > 0 && (
+        <>
+          <Seccion texto="Aves de temporada" />
+          <Text style={{ fontSize: 14, color: color.textoSuave, paddingHorizontal: 16, marginTop: -6, marginBottom: 10 }}>
+            {estacion.titulo.startsWith('Verano') || estacion.titulo.startsWith('Primavera') ? 'Llegaron a pasar el verano en el sur. Después se van.' : 'Llegaron a pasar el invierno en el sur. Después se van.'}
+          </Text>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16, gap: 12 }}>
+            {temporada.slice(0, 12).map((e) => (
               <Pressable key={e.id} onPress={() => router.push(`/ave/${e.id}`)} accessibilityRole="button" accessibilityLabel={e.nombre_comun}
                 style={{ width: 80, alignItems: 'center', gap: 4 }}>
                 <View style={{ width: 76, height: 76, borderRadius: 38, overflow: 'hidden' }}>
