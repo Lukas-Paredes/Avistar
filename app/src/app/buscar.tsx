@@ -12,6 +12,7 @@ import { TarjetaAve } from '../componentes/Tarjetas';
 import { Text } from '../componentes/Texto';
 import { buscarEspecies, buscarLugares, especie, especies, fuenteFoto } from '../datos';
 import type { Especie } from '../datos/tipos';
+import { gruposDeBusqueda } from '../datos/busqueda';
 import {
   COLECCIONES, especiesDeRegion, fichaLugar, lugarDePortada, lugaresDeRegion, nombreCorto, PILOTO, REGIONES, slug,
 } from '../datos/explorar';
@@ -115,6 +116,11 @@ export default function Explorar() {
             </Pressable>
           ))}
           {aves.length > 0 && <Titulo texto="Aves" />}
+          {gruposDeBusqueda(q).length > 0 && (
+            <Text style={{ fontSize: 14, color: color.textoSuave, marginTop: -4 }}>
+              Incluye {gruposDeBusqueda(q).map((g) => g.nombre.toLowerCase()).join(' y ')}.
+            </Text>
+          )}
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
             {aves.map((e) => <View key={e.id} style={{ width: '47%', flexGrow: 1 }}><TarjetaAve especie={e} vista={vistas.has(e.id)} /></View>)}
           </View>
