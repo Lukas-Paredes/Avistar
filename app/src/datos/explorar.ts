@@ -2,7 +2,7 @@
 // Todo sale de datos con fuente (lugares de la BCN, presencia de GBIF, lista de especies).
 // No hay colecciones inventadas: por ejemplo "aves urbanas" no está porque no hay un dato confiable.
 import fichasJson from './reales/lugares_fichas.json';
-import { especie, especies, lugar, lugares, presenciaDe } from './index';
+import { esVisible, especie, especies, lugar, lugares, lugaresVisibles, presenciaDe, seleccionDe } from './index';
 import type { Especie, FichaLugar, Lugar, Nivel } from './tipos';
 
 const fichas = new Map((fichasJson as FichaLugar[]).map((f) => [f.lugar, f]));
@@ -28,7 +28,15 @@ export const regionDe = (l: Lugar) => l.properties.region.split(',')[0].trim();
 export const regionPorSlug = (s: string) => REGIONES.find((r) => slug(r) === s);
 export const regionesDe = (l: Lugar) => l.properties.region.split(',').map((r) => r.trim());
 /** Lugares de una región. Un parque que cruza dos regiones aparece en las dos. */
-export const lugaresDeRegion = (region: string) => lugares.filter((l) => regionesDe(l).includes(region));
+export const lugaresDeRegion = (region: string) => lugaresVisibles.filter((l) => regionesDe(l).includes(region));
+/** Para ordenar: destacados primero, después el puntaje de la selección (o cuántas aves tiene). */
+export const puntaje = (l: Lugar) => {
+  const s = seleccionDe(l.properties.id);
+  return s ? (s.destacado ? 1e6 : 0) + s.puntaje : presenciaDe({ lugar: l.properties.id }).length;
+};
+export const esDestacado = (l: Lugar) => !!seleccionDe(l.properties.id)?.destacado;
+/** Aves frecuentes (algún mes muy probables o a veces); si no hay selección, todas las registradas. */
+export const avesFrecuentes = (l: Lugar) => seleccionDe(l.properties.id)?.especies_frecuentes ?? presenciaDe({ lugar: l.properties.id }).length;
 
 // ---------- Aves de cada lugar ----------
 const ORDEN: Record<Nivel, number> = { muy_probable: 0, a_veces: 1, rara: 2 };
@@ -62,7 +70,7 @@ export function dondeVerAve(especieId: string) {
     .map((p) => {
       const l = lugar(p.lugar);
       const m = mejor(p.porMes);
-      if (!l || !m) return null;
+      if (!l || !m || !esVisible(l)) return null;
       const meses = p.porMes.map((n, i) => (n ? i + 1 : 0)).filter(Boolean);
       const buenos = p.porMes.filter((n) => n === 'muy_probable').length;
       return { lugar: l, mejorNivel: m, meses, porMes: p.porMes, buenos };
@@ -89,12 +97,14 @@ const MARINAS = new Set([
   'Spheniscidae', 'Diomedeidae', 'Procellariidae', 'Hydrobatidae', 'Oceanitidae', 'Pelecanoididae', 'Sulidae',
   'Phalacrocoracidae', 'Pelecanidae', 'Laridae', 'Stercorariidae', 'Fregatidae', 'Phaethontidae', 'Haematopodidae', 'Chionidae',
 ]);
-const porFiltro = (f: (e: Especie) => boolean) => () => new Set(especies.filter(f).map((e) => e.id));
-const union = (regiones: string[]) => () => {
+/** Calcula una sola vez y guarda (las listas no cambian mientras la app está abierta). */
+const unaVez = <T,>(f: () => T) => { let v: T | undefined; return () => (v ??= f()); };
+const porFiltro = (f: (e: Especie) => boolean) => unaVez(() => new Set(especies.filter(f).map((e) => e.id)));
+const union = (regiones: string[]) => unaVez(() => {
   const s = new Set<string>();
   regiones.forEach((r) => especiesDeRegion(r).forEach((id) => s.add(id)));
   return s;
-};
+});
 
 export const COLECCIONES: Coleccion[] = [
   { id: 'sur', titulo: 'Aves del sur', detalle: 'Las que se ven en La Araucanía, Los Ríos y Los Lagos', fuente: 'Registros en esas tres regiones desde el año 2000 (GBIF, docs/ZONA_PILOTO.md)', ids: porFiltro((e) => !!e.zona_piloto) },
@@ -159,7 +169,8 @@ export function avesParaVerAhora(mes: number, cuantas = 10) {
 export function avesCercaEsteMes(distancias: Map<string, number>, mes: number, km = 50, cuantas = 10) {
   const cuenta = new Map<string, number>();
   distancias.forEach((d, lugarId) => {
-    if (d > km) return;
+    const l = lugar(lugarId);
+    if (d > km || !l || !esVisible(l)) return;
     for (const p of presenciaDe({ lugar: lugarId })) if (p.porMes[mes - 1] === 'muy_probable') cuenta.set(p.especie, (cuenta.get(p.especie) ?? 0) + 1);
   });
   return [...cuenta].map(([id, n]) => ({ e: especie(id), n })).filter((x): x is { e: Especie; n: number } => !!x.e?.foto)
@@ -175,7 +186,12 @@ export function aveDePortada(ids: Set<string>, usadas?: Set<string>) {
 }
 
 /** Lugar con foto que representa una región (parques primero, luego los con más aves). */
+const cachePortada = new Map<string, Lugar | undefined>();
 export function lugarDePortada(region: string) {
+  if (!cachePortada.has(region)) cachePortada.set(region, lugarDePortadaSinCache(region));
+  return cachePortada.get(region);
+}
+function lugarDePortadaSinCache(region: string) {
   return lugaresDeRegion(region).filter((l) => fichaLugar(l.properties.id)?.foto)
     .sort((a, b) => Number(b.properties.tipo === 'parque') - Number(a.properties.tipo === 'parque') ||
       presenciaDe({ lugar: b.properties.id }).length - presenciaDe({ lugar: a.properties.id }).length)[0];
@@ -185,15 +201,12 @@ export function lugarDePortada(region: string) {
 let cacheSur: Lugar[] | null = null;
 export function lugaresDelSur() {
   if (!cacheSur) {
-    cacheSur = lugares.filter((l) => regionesDe(l).some((r) => PILOTO.includes(r)))
-      .sort((a, b) => Number(!!fichaLugar(b.properties.id)?.foto) - Number(!!fichaLugar(a.properties.id)?.foto) ||
-        presenciaDe({ lugar: b.properties.id }).length - presenciaDe({ lugar: a.properties.id }).length);
+    cacheSur = lugaresVisibles.filter((l) => regionesDe(l).some((r) => PILOTO.includes(r)))
+      .sort((a, b) => Number(!!fichaLugar(b.properties.id)?.foto) - Number(!!fichaLugar(a.properties.id)?.foto) || puntaje(b) - puntaje(a));
   }
   return cacheSur;
 }
 
-/** Chiloé (Isla Grande y sus islas): al oeste de -73,3° y al sur de -41,81°. Calbuco y la costa continental quedan fuera. */
-export const enChiloe = (l: Lugar) => {
-  const [lon, lat] = l.properties.centro;
-  return regionDe(l) === 'Región de Los Lagos' && lon < -73.3 && lat < -41.81 && lat > -43.6;
-};
+
+/** Subzona dentro de Los Lagos (Chiloé, Llanquihue y Osorno, Patagonia Verde), según la selección de lugares. */
+export const subzonaDe = (l: Lugar) => seleccionDe(l.properties.id)?.subzona ?? null;

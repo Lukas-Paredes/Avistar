@@ -1,12 +1,13 @@
 // Punto único de acceso a los datos. Son los datos reales de datos/procesados/,
 // copiados a src/datos/reales/ por scripts/preparar-datos.js (npm install o npm run datos).
+import seleccionJson from './reales/lugares_seleccion.json';
 import especiesJson from './reales/especies.json';
 import lugaresJson from './reales/lugares.json';
 import zonasJson from './reales/zonas.json';
 import presenciaJson from './reales/presencia.json';
 import textosJson from './reales/textos.json';
 import { FOTOS } from './reales/fotos.generado';
-import type { ArchivoEspecies, ColeccionLugares, Nivel, Presencia, TextoAve } from './tipos';
+import type { ArchivoEspecies, ColeccionLugares, Lugar, Nivel, Presencia, SeleccionLugar, TextoAve } from './tipos';
 
 export const DATOS_DE_EJEMPLO = false;
 /** En lugares más chicos que esto no se muestran especies amenazadas (igual que
@@ -30,7 +31,12 @@ const todos = [
 export const lugares = [...todos].sort((a, b) =>
   a.properties.nombre.localeCompare(b.properties.nombre, 'es'),
 );
-export const coleccionLugares: ColeccionLugares = { type: 'FeatureCollection', features: todos };
+// Lugares que se muestran en listas y mapa: los chicos o con pocos datos quedan fuera (docs/LUGARES_SELECCION.md).
+const seleccion = new Map((seleccionJson as { lugares: SeleccionLugar[] }).lugares.map((s) => [s.lugar, s]));
+export const seleccionDe = (id: string) => seleccion.get(id);
+export const esVisible = (l: Lugar) => seleccion.size === 0 || seleccion.get(l.properties.id)?.mostrar !== false;
+export const lugaresVisibles = lugares.filter(esVisible);
+export const coleccionLugares: ColeccionLugares = { type: 'FeatureCollection', features: todos.filter(esVisible) };
 const presencia = presenciaJson as Presencia[];
 /** false mientras no llegue la Tarea 4 (qué aves hay en cada lugar y mes). */
 export const HAY_PRESENCIA = presencia.length > 0;
@@ -58,7 +64,7 @@ export function buscarEspecies(q: string) {
 }
 export function buscarLugares(q: string) {
   const n = normalizar(q.trim());
-  return n ? lugares.filter((l) => normalizar(l.properties.nombre).includes(n)) : lugares;
+  return n ? lugaresVisibles.filter((l) => normalizar(l.properties.nombre).includes(n)) : lugaresVisibles;
 }
 
 const especiesPorId = new Map(especies.map((e) => [e.id, e]));

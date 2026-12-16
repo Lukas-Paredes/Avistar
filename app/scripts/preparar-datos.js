@@ -63,6 +63,9 @@ escribir('lugares_fichas.json', fichas);
 
 escribir('lugares.json', leer('lugares.geojson'));
 
+// Qué lugares se muestran (hilo "Depurar los lugares"): docs/LUGARES_SELECCION.md. Sin archivo, se muestran todos.
+escribir('lugares_seleccion.json', existe('lugares_seleccion.json') ? leer('lugares_seleccion.json') : { lugares: [] });
+
 // Humedales y otras zonas de la zona piloto (OpenStreetMap, ODbL; herramientas/procesar_zonas_aves.py).
 // Van en un archivo aparte (base de datos ODbL separada de la capa SNASPE de la BCN); la app las junta al mostrar.
 const zonasArchivo = path.join(origen, 'zonas_aves.geojson');

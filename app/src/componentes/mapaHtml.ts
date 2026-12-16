@@ -92,7 +92,7 @@ mapa.on('style.load', function(){
 var yo=null;
 window.encuadrar=function(o,s,e,n){ mapa.fitBounds([[o,s],[e,n]],{padding:30,duration:800}); };
 window.centrar=function(lon,lat,marcar){
-  mapa.flyTo({center:[lon,lat],zoom:8.5});
+  mapa.flyTo({center:[lon,lat],zoom:7.6});
   if(marcar){ if(yo) yo.remove(); yo=new maplibregl.Marker({color:'#8A4B12'}).setLngLat([lon,lat]).addTo(mapa); }
 };
 </script></body></html>`;

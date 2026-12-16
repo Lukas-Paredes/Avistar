@@ -9,7 +9,7 @@ import { useUbicacion } from '../../almacen/Ubicacion';
 import { BotonCercania, nombreSinTipo } from '../../componentes/Cercania';
 import { MapaLugares, type MapaRef } from '../../componentes/MapaLugares';
 import { Text } from '../../componentes/Texto';
-import { lugares } from '../../datos';
+import { lugaresVisibles } from '../../datos';
 import { lugaresDeRegion, nombreCorto, PILOTO } from '../../datos/explorar';
 import { textoDistancia } from '../../datos/geo';
 import type { Lugar } from '../../datos/tipos';
@@ -58,7 +58,7 @@ export default function Mapa() {
   const cercaDeTi = () => (punto ? mapa.current?.centrar(punto[0], punto[1], true) : pedir());
 
   const cercanos = distancias
-    ? lugares.filter((l) => GRANDES.has(l.properties.tipo)).map((l) => ({ l, km: distancias.get(l.properties.id) ?? Infinity }))
+    ? lugaresVisibles.filter((l) => GRANDES.has(l.properties.tipo)).map((l) => ({ l, km: distancias.get(l.properties.id) ?? Infinity }))
       .sort((a, b) => a.km - b.km).slice(0, 3)
     : [];
 

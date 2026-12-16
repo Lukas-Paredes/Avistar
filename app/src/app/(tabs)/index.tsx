@@ -11,7 +11,7 @@ import { BotonCercania, GrillaLugares, useOrdenCercania } from '../../componente
 import { FotoAve } from '../../componentes/FotoAve';
 import { Plumaje } from '../../componentes/Marca';
 import { Text } from '../../componentes/Texto';
-import { especie, especies, fuenteFoto, lugar, lugares, MESES, mesActual, textoDe } from '../../datos';
+import { especie, especies, fuenteFoto, lugar, lugaresVisibles, MESES, mesActual, textoDe } from '../../datos';
 import {
   aveDePortada, avesCercaEsteMes, avesParaVerAhora, COLECCIONES, fichaLugar, lugarDePortada, lugaresDelSur, lugaresDeRegion, nombreCorto, PILOTO, slug,
 } from '../../datos/explorar';
@@ -40,7 +40,8 @@ function Seccion({ texto, accion, onPress }: { texto: string; accion?: string; o
 function AveDelDia() {
   const { vistas } = useEstado();
   const delSur = COLECCIONES[0].ids();
-  const lista = especies.filter((e) => e.foto && textoDe(e.id) && delSur.has(e.id));
+  // Solo aves cuyo texto usa su mismo nombre chileno (si Wikipedia la llama distinto, confunde).
+  const lista = especies.filter((e) => e.foto && delSur.has(e.id) && textoDe(e.id)?.resumen.toLowerCase().includes(e.nombre_comun.toLowerCase()));
   const e = lista[Math.floor(Date.now() / 86400000) % Math.max(lista.length, 1)];
   if (!e) return null;
   // Mejor un dato curioso que la definición ("es una especie de ave…"), que además a veces usa otro nombre común.
@@ -158,7 +159,7 @@ export default function Inicio() {
       {/* Lugares en cuadrícula: los más cercanos si das tu ubicación; si no, los del sur */}
       <Seccion texto={distancias ? 'Lugares cerca de ti' : 'Lugares del sur'} accion="Ver todos" onPress={() => router.push('/buscar-parque')} />
       <View style={{ paddingHorizontal: 16, gap: 10 }}>
-        <GrillaLugares lista={ordenCercania(distancias ? lugares : lugaresDelSur()).slice(0, 6)} />
+        <GrillaLugares lista={ordenCercania(distancias ? lugaresVisibles : lugaresDelSur()).slice(0, 6)} />
         <BotonCercania />
       </View>
 
