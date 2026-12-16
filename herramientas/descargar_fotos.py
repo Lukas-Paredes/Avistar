@@ -51,8 +51,8 @@ CACHE = RAIZ / ".cache" / "fotos"  # originales bajados; no van al repositorio
 AGENTE = "avistar-datos/0.1 (app educativa de aves de Chile; github.com/lukas-paredes/avistar)"
 COMMONS = "https://commons.wikimedia.org"
 INAT_GBIF = "50c9509d-22c7-4a22-a47d-8c48425ef4a7"  # iNaturalist Research-grade Observations
-LADO_MAXIMO = 640  # píxeles del lado más largo
-CALIDAD = 72
+LADO_MAXIMO = 1080  # píxeles del lado más largo (nítida en pantallas 3x)
+CALIDAD = 80
 
 # Palabras que sacan una foto (en nombre de archivo o categorías de Commons).
 EXCLUIR = re.compile(
