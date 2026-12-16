@@ -1,0 +1,40 @@
+// Créditos, licencias y privacidad (lo que antes estaba en Perfil).
+import { useState } from 'react';
+import { ScrollView, Text, View } from 'react-native';
+import { useEstado } from '../almacen/Estado';
+import { Boton, s, Seccion } from '../componentes/ui';
+import { color } from '../tema';
+
+export default function Creditos() {
+  const { avistamientos, borrarTodo } = useEstado();
+  const [confirmar, setConfirmar] = useState(false);
+  return (
+    <ScrollView style={s.pantalla}>
+      <View style={s.contenido}>
+        <Seccion titulo="Tu privacidad">
+          <Text style={s.texto}>Tus aves y tu ubicación quedan solo en este teléfono. No hay cuentas ni servidor. Llevas {avistamientos.length} anotaciones.</Text>
+          {!confirmar ? (
+            <Boton texto="Borrar mis anotaciones" secundario onPress={() => setConfirmar(true)} />
+          ) : (
+            <View style={{ gap: 8 }}>
+              <Text style={s.texto}>¿Seguro? Esto no se puede deshacer.</Text>
+              <Boton texto="Sí, borrar todo" onPress={() => { borrarTodo(); setConfirmar(false); }} />
+              <Boton texto="Cancelar" secundario onPress={() => setConfirmar(false)} />
+            </View>
+          )}
+        </Seccion>
+        <Seccion titulo="De dónde sale todo">
+          <Text style={s.textoSuave}>Cada foto, canto y texto tiene su autor y licencia en el botón "Créditos" de su ficha. Todas las licencias permiten usarlos en esta app nombrando al autor (CC0, CC BY, CC BY-SA o datos oficiales de uso libre).</Text>
+          <Text style={s.textoSuave}>Parques y reservas: Biblioteca del Congreso Nacional de Chile (Mapoteca SIIT), uso libre citando la fuente.</Text>
+          <Text style={s.textoSuave}>Qué aves hay en cada lugar y mes: GBIF.org, registros CC0 y CC BY 4.0 (incluye eBird Observation Dataset).</Text>
+          <Text style={s.textoSuave}>Lista de aves: GBIF, Ministerio del Medio Ambiente, Wikidata, Catalogue of Life e ITIS.</Text>
+          <Text style={s.textoSuave}>Textos: Wikipedia en español, CC BY-SA 4.0.</Text>
+          <Text style={s.textoSuave}>Fotos: Wikimedia Commons e iNaturalist (solo CC0, CC BY y CC BY-SA).</Text>
+          <Text style={s.textoSuave}>Cantos: Wikimedia Commons, xeno-canto e iNaturalist (solo licencias sin NC).</Text>
+          <Text style={s.textoSuave}>Mapa: © OpenStreetMap (ODbL) vía OpenFreeMap; Natural Earth (dominio público); relieve Copernicus DEM. Motor: MapLibre GL (BSD-3).</Text>
+          <Text style={[s.textoSuave, { color: color.textoSuave }]}>Lista completa: docs/LICENCIAS.md del proyecto.</Text>
+        </Seccion>
+      </View>
+    </ScrollView>
+  );
+}

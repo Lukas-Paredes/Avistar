@@ -10,8 +10,34 @@ fs.mkdirSync(destino, { recursive: true });
 const leer = (n) => JSON.parse(fs.readFileSync(path.join(origen, n), 'utf8'));
 const escribir = (n, d) => fs.writeFileSync(path.join(destino, n), JSON.stringify(d));
 
+const existe = (n) => fs.existsSync(path.join(origen, n));
 const especies = leer('especies.json');
+// Fotos de cada ave (datos/procesados/fotos.json + fotos/<id>.webp). Se copian a la app y se
+// genera fotos.generado.ts con un require fijo por foto (React Native lo necesita así).
+const fotosDir = path.join(destino, 'fotos');
+fs.rmSync(fotosDir, { recursive: true, force: true });
+const requires = [];
+if (existe('fotos.json')) {
+  const fotos = leer('fotos.json').fotos || {};
+  fs.mkdirSync(fotosDir, { recursive: true });
+  for (const e of especies.especies) {
+    const f = fotos[e.id];
+    if (!f) continue;
+    const origenFoto = path.join(origen, f.archivo);
+    if (!fs.existsSync(origenFoto)) continue;
+    fs.copyFileSync(origenFoto, path.join(fotosDir, `${e.id}.webp`));
+    e.foto = { archivo: `local:${e.id}`, pagina: f.pagina, autor: f.autor, licencia: f.licencia,
+      licencia_url: f.licencia_url, fuente: f.fuente, fecha: f.fecha, cambios: f.cambios };
+    requires.push(`  ${JSON.stringify(e.id)}: require('./fotos/${e.id}.webp'),`);
+  }
+}
+fs.writeFileSync(path.join(destino, 'fotos.generado.ts'),
+  `// ARCHIVO GENERADO por scripts/preparar-datos.js. No editar.\n` +
+  `export const FOTOS: Record<string, number> = {\n${requires.join('\n')}\n};\n`);
 escribir('especies.json', { version_formato: especies.version_formato, especies: especies.especies });
+
+// Foto y descripción de cada lugar (si ya existe el archivo).
+escribir('lugares_fichas.json', existe('lugares_fichas.json') ? leer('lugares_fichas.json') : []);
 
 escribir('lugares.json', leer('lugares.geojson'));
 

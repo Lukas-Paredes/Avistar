@@ -1,0 +1,106 @@
+// Formas de explorar: por región, por parque y por colecciones de aves.
+// Todo sale de datos con fuente (lugares de la BCN, presencia de GBIF, lista de especies).
+// No hay colecciones inventadas: por ejemplo "aves urbanas" no está porque no hay un dato confiable.
+import fichasJson from './reales/lugares_fichas.json';
+import { especie, especies, lugar, lugares, presenciaDe } from './index';
+import type { Especie, FichaLugar, Lugar, Nivel } from './tipos';
+
+const fichas = new Map((fichasJson as FichaLugar[]).map((f) => [f.lugar, f]));
+export const fichaLugar = (id: string) => fichas.get(id);
+
+// ---------- Regiones (de norte a sur) ----------
+export const REGIONES = [
+  'Región de Arica y Parinacota', 'Región de Tarapacá', 'Región de Antofagasta', 'Región de Atacama',
+  'Región de Coquimbo', 'Región de Valparaíso', 'Región Metropolitana', "Región del Libertador Bernardo O'Higgins",
+  'Región del Maule', 'Región de Ñuble', 'Región del Biobío', 'Región de La Araucanía', 'Región de Los Ríos',
+  'Región de Los Lagos', 'Región de Aysén del General Carlos Ibáñez del Campo', 'Región de Magallanes y Antártica Chilena',
+];
+/** Zona piloto (La Araucanía, Los Ríos y Los Lagos): va primero. */
+export const PILOTO = ['Región de La Araucanía', 'Región de Los Ríos', 'Región de Los Lagos'];
+
+export const nombreCorto = (region: string) =>
+  region.replace(/^Región (de |del )?/, '').replace(' del General Carlos Ibáñez del Campo', '').replace(' y Antártica Chilena', '')
+    .replace('Libertador Bernardo ', '');
+export const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+/** Región principal de un lugar (si la fuente da dos, la primera). */
+export const regionDe = (l: Lugar) => l.properties.region.split(',')[0].trim();
+export const regionPorSlug = (s: string) => REGIONES.find((r) => slug(r) === s);
+export const lugaresDeRegion = (region: string) => lugares.filter((l) => regionDe(l) === region);
+
+// ---------- Aves de cada lugar ----------
+const ORDEN: Record<Nivel, number> = { muy_probable: 0, a_veces: 1, rara: 2 };
+const mejor = (niveles: (Nivel | null)[]) =>
+  niveles.filter(Boolean).sort((a, b) => ORDEN[a as Nivel] - ORDEN[b as Nivel])[0] as Nivel | undefined;
+
+export interface AveEnLugar { especie: Especie; nivelMes: Nivel | null; mejorNivel: Nivel; meses: number[] }
+
+/** Todas las aves registradas en un lugar (cualquier mes), las más fáciles de ver primero. */
+export function avesDelLugar(lugarId: string, mes: number): AveEnLugar[] {
+  return presenciaDe({ lugar: lugarId })
+    .map((p) => {
+      const e = especie(p.especie);
+      const m = mejor(p.porMes);
+      if (!e || !m) return null;
+      return {
+        especie: e, nivelMes: p.porMes[mes - 1], mejorNivel: m,
+        meses: p.porMes.map((n, i) => (n ? i + 1 : 0)).filter(Boolean),
+      };
+    })
+    .filter((x): x is AveEnLugar => !!x)
+    .sort((a, b) =>
+      (a.nivelMes ? ORDEN[a.nivelMes] : 3) - (b.nivelMes ? ORDEN[b.nivelMes] : 3) ||
+      ORDEN[a.mejorNivel] - ORDEN[b.mejorNivel] ||
+      a.especie.nombre_comun.localeCompare(b.especie.nombre_comun, 'es'));
+}
+
+/** Dónde encontrar un ave: lugares donde se ha registrado, con sus meses. Solo a nivel de lugar. */
+export function dondeVerAve(especieId: string) {
+  return presenciaDe({ especie: especieId })
+    .map((p) => {
+      const l = lugar(p.lugar);
+      const m = mejor(p.porMes);
+      if (!l || !m) return null;
+      const meses = p.porMes.map((n, i) => (n ? i + 1 : 0)).filter(Boolean);
+      const buenos = p.porMes.filter((n) => n === 'muy_probable').length;
+      return { lugar: l, mejorNivel: m, meses, porMes: p.porMes, buenos };
+    })
+    .filter((x): x is NonNullable<typeof x> => !!x)
+    .sort((a, b) => ORDEN[a.mejorNivel] - ORDEN[b.mejorNivel] || b.buenos - a.buenos || b.meses.length - a.meses.length);
+}
+
+const idsDeLugares = (ls: Lugar[]) => {
+  const set = new Set<string>();
+  for (const l of ls) for (const p of presenciaDe({ lugar: l.properties.id })) if (p.porMes.some(Boolean)) set.add(p.especie);
+  return set;
+};
+const cacheRegion = new Map<string, Set<string>>();
+export function especiesDeRegion(region: string) {
+  if (!cacheRegion.has(region)) cacheRegion.set(region, idsDeLugares(lugaresDeRegion(region)));
+  return cacheRegion.get(region)!;
+}
+
+// ---------- Colecciones de aves ----------
+export interface Coleccion { id: string; titulo: string; detalle: string; fuente: string; ids: () => Set<string> }
+
+const MARINAS = new Set([
+  'Spheniscidae', 'Diomedeidae', 'Procellariidae', 'Hydrobatidae', 'Oceanitidae', 'Pelecanoididae', 'Sulidae',
+  'Phalacrocoracidae', 'Pelecanidae', 'Laridae', 'Stercorariidae', 'Fregatidae', 'Phaethontidae', 'Haematopodidae', 'Chionidae',
+]);
+const porFiltro = (f: (e: Especie) => boolean) => () => new Set(especies.filter(f).map((e) => e.id));
+const union = (regiones: string[]) => () => {
+  const s = new Set<string>();
+  regiones.forEach((r) => especiesDeRegion(r).forEach((id) => s.add(id)));
+  return s;
+};
+
+export const COLECCIONES: Coleccion[] = [
+  { id: 'sur', titulo: 'Aves del sur', detalle: 'La Araucanía, Los Ríos y Los Lagos', fuente: 'Registros en los parques de esas regiones (GBIF)', ids: union(PILOTO) },
+  { id: 'endemicas', titulo: 'Solo en Chile', detalle: 'Aves endémicas: no viven en ningún otro país', fuente: 'Lista de especies (MMA y Wikidata)', ids: porFiltro((e) => e.endemica === true) },
+  { id: 'patagonia', titulo: 'Aves de la Patagonia', detalle: 'Aysén y Magallanes', fuente: 'Registros en los parques de esas regiones (GBIF)', ids: union(['Región de Aysén del General Carlos Ibáñez del Campo', 'Región de Magallanes y Antártica Chilena']) },
+  { id: 'altiplano', titulo: 'Aves del norte grande', detalle: 'Arica y Parinacota, Tarapacá y Antofagasta', fuente: 'Registros en los parques de esas regiones (GBIF)', ids: union(['Región de Arica y Parinacota', 'Región de Tarapacá', 'Región de Antofagasta']) },
+  { id: 'marinas', titulo: 'Aves de mar y costa', detalle: 'Pingüinos, albatros, gaviotas, piqueros, cormoranes y más', fuente: 'Según la familia de cada ave', ids: porFiltro((e) => MARINAS.has(e.familia ?? '')) },
+  { id: 'verano', titulo: 'Llegan en verano', detalle: 'Migratorias que pasan el verano en Chile', fuente: 'Meses con registros en Chile (GBIF)', ids: porFiltro((e) => e.estatus === 'visitante_estival') },
+  { id: 'amenazadas', titulo: 'Amenazadas', detalle: 'En peligro crítico, en peligro o vulnerables en Chile. Míralas siempre de lejos', fuente: 'Clasificación de especies (MMA)', ids: porFiltro((e) => ['CR', 'EN', 'VU'].includes(e.conservacion.chile?.categoria ?? '')) },
+];
+export const coleccion = (id: string) => COLECCIONES.find((c) => c.id === id);

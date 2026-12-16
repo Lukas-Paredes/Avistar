@@ -19,10 +19,10 @@ export default function Pestanas() {
         headerTitleStyle: { fontWeight: '700', fontSize: 22 },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: 'Mapa', tabBarIcon: icono('map') }} />
-      <Tabs.Screen name="lugar" options={{ title: 'Lugar', tabBarIcon: icono('location') }} />
+      <Tabs.Screen name="index" options={{ title: 'Inicio', headerShown: false, tabBarIcon: icono('home') }} />
+      <Tabs.Screen name="parques" options={{ title: 'Parques', tabBarIcon: icono('leaf') }} />
       <Tabs.Screen name="album" options={{ title: 'Álbum', tabBarIcon: icono('book') }} />
-      <Tabs.Screen name="perfil" options={{ title: 'Perfil', tabBarIcon: icono('person') }} />
+      <Tabs.Screen name="mapa" options={{ title: 'Mapa', tabBarIcon: icono('map') }} />
     </Tabs>
   );
 }

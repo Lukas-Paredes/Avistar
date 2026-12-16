@@ -1,0 +1,40 @@
+// Una colección de aves (por ejemplo "Solo en Chile"): álbum con foto y nombre de cada ave.
+import { Stack, useLocalSearchParams } from 'expo-router';
+import { FlatList, Text, View } from 'react-native';
+import { useEstado } from '../../almacen/Estado';
+import { Creditos, LineaCredito } from '../../componentes/Creditos';
+import { Progreso, TarjetaAve } from '../../componentes/Tarjetas';
+import { especie, especies } from '../../datos';
+import { coleccion } from '../../datos/explorar';
+import { color } from '../../tema';
+
+export default function Coleccion() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const { vistas } = useEstado();
+  const c = id === 'todas'
+    ? { titulo: 'Todas las aves de Chile', detalle: `Las ${especies.length} aves de la lista, de la A a la Z.`, fuente: 'Lista de especies del proyecto', ids: () => new Set(especies.map((e) => e.id)) }
+    : coleccion(id);
+  if (!c) return <Text>No encontramos esta colección.</Text>;
+  const aves = [...c.ids()].map((x) => especie(x)!).filter(Boolean)
+    .sort((a, b) => Number(vistas.has(b.id)) - Number(vistas.has(a.id)) || a.nombre_comun.localeCompare(b.nombre_comun, 'es'));
+  return (
+    <View style={{ flex: 1, backgroundColor: color.fondo }}>
+      <Stack.Screen options={{ title: c.titulo }} />
+      <FlatList
+        data={aves}
+        keyExtractor={(e) => e.id}
+        numColumns={2}
+        columnWrapperStyle={{ gap: 12 }}
+        contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 32 }}
+        ListHeaderComponent={
+          <View style={{ gap: 8, marginBottom: 4 }}>
+            <Text style={{ fontSize: 17, color: color.texto }}>{c.detalle}</Text>
+            <Progreso vistas={aves.filter((e) => vistas.has(e.id)).length} total={aves.length} />
+          </View>
+        }
+        ListFooterComponent={<View style={{ marginTop: 12 }}><Creditos><LineaCredito texto={`Cómo se arma esta colección: ${c.fuente}.`} /></Creditos></View>}
+        renderItem={({ item }) => <TarjetaAve especie={item} vista={vistas.has(item.id)} />}
+      />
+    </View>
+  );
+}

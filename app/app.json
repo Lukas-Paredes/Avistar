@@ -32,7 +32,8 @@
         }
       ],
       "expo-audio",
-      "expo-sharing"
+      "expo-sharing",
+      "expo-image"
     ],
     "scheme": "avistar",
     "experiments": {

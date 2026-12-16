@@ -11,6 +11,9 @@ export interface Credito {
   autor: string;
   licencia: string; // solo licencias con uso comercial (sin NC ni ND)
   fecha?: string;
+  licencia_url?: string | null;
+  fuente?: string;
+  cambios?: string;
 }
 
 /** Especie, igual que datos/procesados/especies.json (ver docs/ESPECIES.md). */
@@ -97,4 +100,11 @@ export interface TextoAve {
   licencia_url: string;
   modificado: boolean;
   resumen: string;
+}
+
+/** Foto y descripción de cada lugar (datos/procesados/lugares_fichas.json). */
+export interface FichaLugar {
+  lugar: string;
+  foto: Credito | null;
+  descripcion: { texto: string; titulo?: string; url?: string; historial?: string; licencia: string } | null;
 }
