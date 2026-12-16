@@ -145,16 +145,11 @@
     "uicn": null
    },
    "sensible": true,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1825690.wav?1774623471",
-    "pagina": "https://www.inaturalist.org/sounds/1825690",
-    "autor": "Charlie O'Brien",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
     "conservacion.uicn: sin dato en la fuente",
+    "sonido: no hay grabación con licencia que permita uso comercial",
     "conservacion: la nómina del MMA clasifica aparte Geranoaetus polyosoma exsul (aguilucho de Más Afuera, aguilucho de Juan Fernández, blindado) como CR; no se aplica a toda la especie"
    ],
    "registro_en_chile": null
@@ -273,7 +268,7 @@
     "pagina": "https://www.inaturalist.org/sounds/862980",
     "autor": "Nicolas Olejnik",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
@@ -321,15 +316,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1694940.m4a?1763239589",
-    "pagina": "https://www.inaturalist.org/sounds/1694940",
-    "autor": "August T",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA"
+    "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial"
    ],
    "registro_en_chile": null
   },
@@ -557,11 +547,11 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1106665.m4a?1719180253",
-    "pagina": "https://www.inaturalist.org/sounds/1106665",
+    "archivo": "https://static.inaturalist.org/sounds/763125.m4a?1688822886",
+    "pagina": "https://www.inaturalist.org/sounds/763125",
     "autor": "Eduardo Luis Beltrocco",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -734,14 +724,10 @@
     }
    },
    "sensible": true,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1239947.m4a?1730125276",
-    "pagina": "https://www.inaturalist.org/sounds/1239947",
-    "autor": "gsexauer",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
-   },
-   "faltantes": [],
+   "sonido": null,
+   "faltantes": [
+    "sonido: no hay grabación con licencia que permita uso comercial"
+   ],
    "registro_en_chile": null
   },
   {
@@ -788,7 +774,7 @@
     "pagina": "https://www.inaturalist.org/sounds/1952353",
     "autor": "Valentin Moser",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "estatus y migratoria: está todo el año, pero mucho más en algunos meses (2, 3, 8, 9, 10, 11, 12); puede ser migratoria en parte"
@@ -878,7 +864,7 @@
     "pagina": "https://www.inaturalist.org/sounds/807308",
     "autor": "Jose Luis Navarro",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [],
    "registro_en_chile": null
@@ -1005,11 +991,11 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1870437.wav?1776640104",
-    "pagina": "https://www.inaturalist.org/sounds/1870437",
-    "autor": "Pablo H Capovilla",
+    "archivo": "https://static.inaturalist.org/sounds/1651630.m4a?1759070886",
+    "pagina": "https://www.inaturalist.org/sounds/1651630",
+    "autor": "Joaquín Krasuk",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
@@ -1055,7 +1041,7 @@
     "pagina": "https://www.inaturalist.org/sounds/1750073",
     "autor": "Jeremy Barker",
     "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
@@ -1180,15 +1166,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/316230.mp3?1634189498",
-    "pagina": "https://www.inaturalist.org/sounds/316230",
-    "autor": "Leonardo Mondaca Lara",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA"
+    "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial"
    ],
    "registro_en_chile": null
   },
@@ -1566,15 +1547,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/592775.m4a?1675540555",
-    "pagina": "https://www.inaturalist.org/sounds/592775",
-    "autor": "Eduardo Luis Beltrocco",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA"
+    "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial"
    ],
    "registro_en_chile": null
   },
@@ -1917,11 +1893,11 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1828943.wav?1774804403",
-    "pagina": "https://www.inaturalist.org/sounds/1828943",
-    "autor": "Naelin",
+    "archivo": "https://static.inaturalist.org/sounds/472608.m4a?1655313452",
+    "pagina": "https://www.inaturalist.org/sounds/472608",
+    "autor": "Eduardo Luis Beltrocco",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [],
    "registro_en_chile": null
@@ -1992,7 +1968,7 @@
     "pagina": "https://www.inaturalist.org/sounds/892172",
     "autor": "Pablo H Capovilla",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
@@ -2034,15 +2010,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1743715.mp3?1768685796",
-    "pagina": "https://www.inaturalist.org/sounds/1743715",
-    "autor": "Guy Babineau",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA"
+    "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial"
    ],
    "registro_en_chile": null
   },
@@ -2089,15 +2060,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1772027.m4a?1771512933",
-    "pagina": "https://www.inaturalist.org/sounds/1772027",
-    "autor": "murl10",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA"
+    "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial"
    ],
    "registro_en_chile": null
   },
@@ -2134,15 +2100,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1743718.mp3?1768685928",
-    "pagina": "https://www.inaturalist.org/sounds/1743718",
-    "autor": "Guy Babineau",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial",
     "estatus y migratoria: los meses con registros no muestran un patrón claro (ni todo el año, ni solo verano, ni solo invierno)"
    ],
    "registro_en_chile": "accidental"
@@ -2222,7 +2183,7 @@
     "pagina": "https://www.inaturalist.org/sounds/1734758",
     "autor": "Grete Pasch",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
@@ -2411,15 +2372,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1107301.wav?1719232844",
-    "pagina": "https://www.inaturalist.org/sounds/1107301",
-    "autor": "Cas Colangelo",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA"
+    "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial"
    ],
    "registro_en_chile": null
   },
@@ -2466,11 +2422,11 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/2164868.m4a?1789852007",
-    "pagina": "https://www.inaturalist.org/sounds/2164868",
-    "autor": "Marcello Mastroianni Albuquerque Araújo",
+    "archivo": "https://static.inaturalist.org/sounds/138409.wav?1601059893",
+    "pagina": "https://www.inaturalist.org/sounds/138409",
+    "autor": "Richard Littauer",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -3022,7 +2978,7 @@
     "pagina": "https://www.inaturalist.org/sounds/1491277",
     "autor": "Eric Schmidt",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -3193,7 +3149,7 @@
     "pagina": "https://www.inaturalist.org/sounds/1721467",
     "autor": "Ellky Arteta Paredes",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -3237,11 +3193,11 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1721874.mp3?1766389021",
-    "pagina": "https://www.inaturalist.org/sounds/1721874",
-    "autor": "Richard Littauer",
+    "archivo": "https://static.inaturalist.org/sounds/1952956.wav?1778883820",
+    "pagina": "https://www.inaturalist.org/sounds/1952956",
+    "autor": "Joaquín Krasuk",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -3364,15 +3320,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/153047.m4a?1607520488",
-    "pagina": "https://www.inaturalist.org/sounds/153047",
-    "autor": "Darío De la Fuente",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial",
     "estatus y migratoria: está todo el año, pero mucho más en algunos meses (1, 2, 3, 10, 11, 12); puede ser migratoria en parte"
    ],
    "registro_en_chile": null
@@ -3459,7 +3410,7 @@
     "pagina": "https://www.inaturalist.org/sounds/1868426",
     "autor": "Naelin",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -3594,7 +3545,7 @@
     "pagina": "https://www.inaturalist.org/sounds/684897",
     "autor": "Franco Arenas",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -3633,15 +3584,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/330678.mp3?1637330485",
-    "pagina": "https://www.inaturalist.org/sounds/330678",
-    "autor": "Alfonso Benítez-Mora",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA"
+    "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial"
    ],
    "registro_en_chile": null
   },
@@ -3665,11 +3611,11 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/510362.m4a?1659190876",
-    "pagina": "https://www.inaturalist.org/sounds/510362",
-    "autor": "Eduardo Luis Beltrocco",
+    "archivo": "https://static.inaturalist.org/sounds/330151.wav?1637113778",
+    "pagina": "https://www.inaturalist.org/sounds/330151",
+    "autor": "Pablo H Capovilla",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
@@ -3750,11 +3696,11 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1856016.wav?1776043156",
-    "pagina": "https://www.inaturalist.org/sounds/1856016",
-    "autor": "Paulo C. O. Cunha",
+    "archivo": "https://static.inaturalist.org/sounds/1987506.mp3?1780065012",
+    "pagina": "https://www.inaturalist.org/sounds/1987506",
+    "autor": "Joaquín Krasuk",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
@@ -4096,14 +4042,9 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1352334.m4a?1743196699",
-    "pagina": "https://www.inaturalist.org/sounds/1352334",
-    "autor": "Richard Littauer",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
+    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
     "estatus y migratoria: sin meses no se pueden deducir"
    ],
@@ -4366,7 +4307,7 @@
     "pagina": "https://www.inaturalist.org/sounds/1921124",
     "autor": "Miguel A. Paixão",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -4567,15 +4508,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1285858.mp3?1736890887",
-    "pagina": "https://www.inaturalist.org/sounds/1285858",
-    "autor": "steve b",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
     "estatus y migratoria: sin meses no se pueden deducir"
    ],
@@ -4703,7 +4639,7 @@
     "pagina": "https://www.inaturalist.org/sounds/2023633",
     "autor": "Camila",
     "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -4900,7 +4836,7 @@
     "pagina": "https://www.inaturalist.org/sounds/1869226",
     "autor": "Valentin Moser",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -5055,15 +4991,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1607479.m4a?1755436757",
-    "pagina": "https://www.inaturalist.org/sounds/1607479",
-    "autor": "Valentín Alfano",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA"
+    "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial"
    ],
    "registro_en_chile": null
   },
@@ -5138,7 +5069,7 @@
     "pagina": "https://www.inaturalist.org/sounds/155623",
     "autor": "Darío De la Fuente",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -5416,7 +5347,7 @@
     "pagina": "https://www.inaturalist.org/sounds/499245",
     "autor": "Nicolas Olejnik",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -5451,16 +5382,11 @@
     "uicn": null
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/542748.mp3?1664470365",
-    "pagina": "https://www.inaturalist.org/sounds/542748",
-    "autor": "Nicolas Olejnik",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
     "conservacion.uicn: sin dato en la fuente",
+    "sonido: no hay grabación con licencia que permita uso comercial",
     "estatus y migratoria: está todo el año, pero mucho más en algunos meses (1, 2, 3, 11, 12); puede ser migratoria en parte"
    ],
    "registro_en_chile": null
@@ -5700,7 +5626,7 @@
     "pagina": "https://www.inaturalist.org/sounds/500770",
     "autor": "Nicolas Olejnik",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
@@ -5749,7 +5675,7 @@
     "pagina": "https://www.inaturalist.org/sounds/1363043",
     "autor": "Eric Schmidt",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -5830,7 +5756,7 @@
     "pagina": "https://www.inaturalist.org/sounds/788797",
     "autor": "Franco Arenas",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -5875,7 +5801,7 @@
     "pagina": "https://www.inaturalist.org/sounds/583679",
     "autor": "Nicolas Olejnik",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -5919,7 +5845,7 @@
     "pagina": "https://www.inaturalist.org/sounds/1707824",
     "autor": "Jan Ebr & Ivana Ebrová",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -6003,7 +5929,7 @@
     "pagina": "https://www.inaturalist.org/sounds/1701650",
     "autor": "Valentín Alfano",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
@@ -6082,15 +6008,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/864286.m4a?1703434211",
-    "pagina": "https://www.inaturalist.org/sounds/864286",
-    "autor": "Nicolas Olejnik",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial",
     "estatus y migratoria: está todo el año, pero mucho más en algunos meses (4, 5, 6, 7, 8); puede ser migratoria en parte"
    ],
    "registro_en_chile": null
@@ -6179,14 +6100,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/364424.wav?1646254212",
-    "pagina": "https://www.inaturalist.org/sounds/364424",
-    "autor": "steve b",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
-   },
-   "faltantes": [],
+   "sonido": null,
+   "faltantes": [
+    "sonido: no hay grabación con licencia que permita uso comercial"
+   ],
    "registro_en_chile": null
   },
   {
@@ -6278,7 +6195,7 @@
     "pagina": "https://www.inaturalist.org/sounds/1942291",
     "autor": "Robert Brewer",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [],
    "registro_en_chile": null
@@ -6398,11 +6315,11 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1868284.wav?1776555280",
-    "pagina": "https://www.inaturalist.org/sounds/1868284",
+    "archivo": "https://static.inaturalist.org/sounds/1903353.wav?1777304521",
+    "pagina": "https://www.inaturalist.org/sounds/1903353",
     "autor": "Gabriel Cardoso Fialho",
     "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
@@ -6513,11 +6430,11 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1748621.wav?1769180802",
-    "pagina": "https://www.inaturalist.org/sounds/1748621",
-    "autor": "Fabrício Mil Homens Riella",
+    "archivo": "https://static.inaturalist.org/sounds/1730577.wav?1767361711",
+    "pagina": "https://www.inaturalist.org/sounds/1730577",
+    "autor": "Nicolas Olejnik",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
@@ -6601,16 +6518,11 @@
     "uicn": null
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1721130.mp3?1766300317",
-    "pagina": "https://www.inaturalist.org/sounds/1721130",
-    "autor": "Richard Littauer",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
-    "conservacion.uicn: sin dato en la fuente"
+    "conservacion.uicn: sin dato en la fuente",
+    "sonido: no hay grabación con licencia que permita uso comercial"
    ],
    "registro_en_chile": null
   },
@@ -7042,7 +6954,7 @@
     "pagina": "https://www.inaturalist.org/sounds/1734713",
     "autor": "Max Alejandro",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -7087,7 +6999,7 @@
     "pagina": "https://www.inaturalist.org/sounds/1824176",
     "autor": "Leonardo Mondaca Lara",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -7320,11 +7232,11 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1689365.mp3?1762625037",
-    "pagina": "https://www.inaturalist.org/sounds/1689365",
-    "autor": "NatureVort",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
+    "archivo": "https://static.inaturalist.org/sounds/827777.m4a?1696856978",
+    "pagina": "https://www.inaturalist.org/sounds/827777",
+    "autor": "Duban Espinoza",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
@@ -7415,11 +7327,11 @@
    },
    "sensible": true,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/2055006.wav?1783098550",
-    "pagina": "https://www.inaturalist.org/sounds/2055006",
-    "autor": "Matteo Bellucci",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "archivo": "https://static.inaturalist.org/sounds/816467.m4a?1695288829",
+    "pagina": "https://www.inaturalist.org/sounds/816467",
+    "autor": "Samuel Brown",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "estatus y migratoria: los meses con registros no muestran un patrón claro (ni todo el año, ni solo verano, ni solo invierno)"
@@ -7497,11 +7409,11 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/2025859.mp3?1781641320",
-    "pagina": "https://www.inaturalist.org/sounds/2025859",
+    "archivo": "https://static.inaturalist.org/sounds/2063080.mp3?1783547008",
+    "pagina": "https://www.inaturalist.org/sounds/2063080",
     "autor": "Joaquín Krasuk",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
@@ -7547,7 +7459,7 @@
     "pagina": "https://www.inaturalist.org/sounds/1584976",
     "autor": "Eric Schmidt",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
@@ -7763,15 +7675,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1596791.wav?1754600956",
-    "pagina": "https://www.inaturalist.org/sounds/1596791",
-    "autor": "Eric Schmidt",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA"
+    "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial"
    ],
    "registro_en_chile": null
   },
@@ -7842,11 +7749,11 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1917827.m4a?1777653530",
-    "pagina": "https://www.inaturalist.org/sounds/1917827",
-    "autor": "Drew Baxter",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
+    "archivo": "https://static.inaturalist.org/sounds/1996226.wav?1780361766",
+    "pagina": "https://www.inaturalist.org/sounds/1996226",
+    "autor": "Ali Powell",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
@@ -8014,11 +7921,11 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1669999.mp3?1760690144",
-    "pagina": "https://www.inaturalist.org/sounds/1669999",
-    "autor": "Damien Wallace",
+    "archivo": "https://static.inaturalist.org/sounds/437044.wav?1652480581",
+    "pagina": "https://www.inaturalist.org/sounds/437044",
+    "autor": "Mary G",
     "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -8057,15 +7964,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1730702.m4a?1767370814",
-    "pagina": "https://www.inaturalist.org/sounds/1730702",
-    "autor": "Ben Gruhot",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial",
     "estatus y migratoria: está todo el año, pero mucho más en algunos meses (1, 2, 3, 4, 5, 11, 12); puede ser migratoria en parte"
    ],
    "registro_en_chile": null
@@ -8263,11 +8165,11 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/2020741.mp3?1781409339",
-    "pagina": "https://www.inaturalist.org/sounds/2020741",
-    "autor": "Damien Wallace",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
+    "archivo": "https://static.inaturalist.org/sounds/1996130.wav?1780358344",
+    "pagina": "https://www.inaturalist.org/sounds/1996130",
+    "autor": "Ali Powell",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
@@ -8348,14 +8250,9 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1057922.m4a?1716644283",
-    "pagina": "https://www.inaturalist.org/sounds/1057922",
-    "autor": "TEAMVALOR786 Succulents and cacti, The future of nature is in your hands",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
+    "sonido: no hay grabación con licencia que permita uso comercial",
     "estatus y migratoria: los meses con registros no muestran un patrón claro (ni todo el año, ni solo verano, ni solo invierno)"
    ],
    "registro_en_chile": null
@@ -8480,7 +8377,7 @@
     "pagina": "https://www.inaturalist.org/sounds/120789",
     "autor": "RAP",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
@@ -8526,7 +8423,7 @@
     "pagina": "https://www.inaturalist.org/sounds/777257",
     "autor": "carotuga",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -8567,11 +8464,11 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/2040509.wav?1782301433",
-    "pagina": "https://www.inaturalist.org/sounds/2040509",
-    "autor": "Pablo H Capovilla",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "archivo": "https://static.inaturalist.org/sounds/2178328.m4a?1790699658",
+    "pagina": "https://www.inaturalist.org/sounds/2178328",
+    "autor": "ferferrari",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
@@ -8617,7 +8514,7 @@
     "pagina": "https://www.inaturalist.org/sounds/1609757",
     "autor": "Pablo H Capovilla",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -8655,15 +8552,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/66955.mp3?1586114551",
-    "pagina": "https://www.inaturalist.org/sounds/66955",
-    "autor": "Fernando Sessegolo",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA"
+    "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial"
    ],
    "registro_en_chile": null
   },
@@ -9098,15 +8990,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/549762.mp3?1665826787",
-    "pagina": "https://www.inaturalist.org/sounds/549762",
-    "autor": "Svend Hansen",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial",
     "estatus y migratoria: los meses con registros no muestran un patrón claro (ni todo el año, ni solo verano, ni solo invierno)"
    ],
    "registro_en_chile": null
@@ -9229,14 +9116,9 @@
     }
    },
    "sensible": true,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/2004585.mp3?1780726544",
-    "pagina": "https://www.inaturalist.org/sounds/2004585",
-    "autor": "Damien Wallace",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
+    "sonido: no hay grabación con licencia que permita uso comercial",
     "estatus y migratoria: está todo el año, pero mucho más en algunos meses (3, 6, 9, 10, 11); puede ser migratoria en parte"
    ],
    "registro_en_chile": null
@@ -9352,11 +9234,11 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1560365.wav?1751989286",
-    "pagina": "https://www.inaturalist.org/sounds/1560365",
-    "autor": "Kalvin Chan",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
+    "archivo": "https://static.inaturalist.org/sounds/326645.wav?1636289811",
+    "pagina": "https://www.inaturalist.org/sounds/326645",
+    "autor": "GERMAN LEONEL SARMIENTO CRUZ",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
@@ -9663,7 +9545,7 @@
     "pagina": "https://www.inaturalist.org/sounds/927124",
     "autor": "Christoph Moning",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "estatus y migratoria: está todo el año, pero mucho más en algunos meses (1, 2, 3, 4, 11, 12); puede ser migratoria en parte"
@@ -9704,11 +9586,11 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/832396.m4a?1697565845",
-    "pagina": "https://www.inaturalist.org/sounds/832396",
-    "autor": "Nicolas Olejnik",
+    "archivo": "https://static.inaturalist.org/sounds/569803.m4a?1670153696",
+    "pagina": "https://www.inaturalist.org/sounds/569803",
+    "autor": "leolahera",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -9800,7 +9682,7 @@
     "pagina": "https://www.inaturalist.org/sounds/1721733",
     "autor": "Richard Littauer",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -10459,14 +10341,9 @@
     }
    },
    "sensible": true,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/127675.mp3?1596608068",
-    "pagina": "https://www.inaturalist.org/sounds/127675",
-    "autor": "John Barkla",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
+    "sonido: no hay grabación con licencia que permita uso comercial",
     "estatus y migratoria: está todo el año, pero mucho más en algunos meses (1, 2, 3, 11, 12); puede ser migratoria en parte"
    ],
    "registro_en_chile": null
@@ -10576,11 +10453,11 @@
    },
    "sensible": true,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/582476.m4a?1673172005",
-    "pagina": "https://www.inaturalist.org/sounds/582476",
-    "autor": "Awhesian",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
+    "archivo": "https://static.inaturalist.org/sounds/865071.mp3?1703581870",
+    "pagina": "https://www.inaturalist.org/sounds/865071",
+    "autor": "Oscar Dove",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
@@ -10977,15 +10854,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/309061.mp3?1632516862",
-    "pagina": "https://www.inaturalist.org/sounds/309061",
-    "autor": "Oscar Dove",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial",
     "estatus y migratoria: los meses con registros no muestran un patrón claro (ni todo el año, ni solo verano, ni solo invierno)"
    ],
    "registro_en_chile": null
@@ -11014,16 +10886,11 @@
     "uicn": null
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/130301.mp3?1597526114",
-    "pagina": "https://www.inaturalist.org/sounds/130301",
-    "autor": "Spencer McIntyre",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
     "conservacion.uicn: sin dato en la fuente",
+    "sonido: no hay grabación con licencia que permita uso comercial",
     "estatus y migratoria: los meses con registros no muestran un patrón claro (ni todo el año, ni solo verano, ni solo invierno)"
    ],
    "registro_en_chile": null
@@ -11131,15 +10998,10 @@
     "uicn": null
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1743066.m4a?1768645338",
-    "pagina": "https://www.inaturalist.org/sounds/1743066",
-    "autor": "Benni",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
     "conservacion.uicn: sin dato en la fuente",
+    "sonido: no hay grabación con licencia que permita uso comercial",
     "estatus y migratoria: está todo el año, pero mucho más en algunos meses (1, 2, 3, 11, 12); puede ser migratoria en parte"
    ],
    "registro_en_chile": null
@@ -11271,7 +11133,7 @@
     "pagina": "https://www.inaturalist.org/sounds/927090",
     "autor": "Christoph Moning",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [],
    "registro_en_chile": null
@@ -11314,7 +11176,7 @@
     "pagina": "https://www.inaturalist.org/sounds/1334712",
     "autor": "Luke Padon",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -11356,14 +11218,9 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/642006.mp3?1681406674",
-    "pagina": "https://www.inaturalist.org/sounds/642006",
-    "autor": "Leonardo Mondaca Lara",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
+    "sonido: no hay grabación con licencia que permita uso comercial",
     "estatus y migratoria: está todo el año, pero mucho más en algunos meses (1, 2, 3, 4, 10); puede ser migratoria en parte"
    ],
    "registro_en_chile": null
@@ -11538,7 +11395,7 @@
     "pagina": "https://www.inaturalist.org/sounds/788799",
     "autor": "Franco Arenas",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -11670,15 +11527,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1198031.wav?1725982487",
-    "pagina": "https://www.inaturalist.org/sounds/1198031",
-    "autor": "Naelin",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA"
+    "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial"
    ],
    "registro_en_chile": null
   },
@@ -11798,16 +11650,11 @@
     "uicn": null
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/578391.m4a?1672370249",
-    "pagina": "https://www.inaturalist.org/sounds/578391",
-    "autor": "Valentín Alfano",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
-    "conservacion.uicn: sin dato en la fuente"
+    "conservacion.uicn: sin dato en la fuente",
+    "sonido: no hay grabación con licencia que permita uso comercial"
    ],
    "registro_en_chile": null
   },
@@ -11853,11 +11700,11 @@
    },
    "sensible": true,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1239035.m4a?1730031692",
-    "pagina": "https://www.inaturalist.org/sounds/1239035",
-    "autor": "Álvaro Parra Valdivia",
+    "archivo": "https://static.inaturalist.org/sounds/1456367.m4a?1747007175",
+    "pagina": "https://www.inaturalist.org/sounds/1456367",
+    "autor": "Scott Buckel",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [],
    "registro_en_chile": null
@@ -11903,7 +11750,7 @@
     "pagina": "https://www.inaturalist.org/sounds/1744888",
     "autor": "Valentín Alfano",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -11978,11 +11825,11 @@
    },
    "sensible": true,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1752053.m4a?1769556207",
-    "pagina": "https://www.inaturalist.org/sounds/1752053",
-    "autor": "Valentín Alfano",
+    "archivo": "https://static.inaturalist.org/sounds/360279.mp3?1645486063",
+    "pagina": "https://www.inaturalist.org/sounds/360279",
+    "autor": "Nicolas Olejnik",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.uicn: sin dato en la fuente",
@@ -12188,11 +12035,11 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1685404.m4a?1762189528",
-    "pagina": "https://www.inaturalist.org/sounds/1685404",
-    "autor": "Ricardo Barrientos",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
+    "archivo": "https://static.inaturalist.org/sounds/1707827.wav?1764707300",
+    "pagina": "https://www.inaturalist.org/sounds/1707827",
+    "autor": "Jan Ebr & Ivana Ebrová",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -12238,7 +12085,7 @@
     "pagina": "https://www.inaturalist.org/sounds/927088",
     "autor": "Christoph Moning",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -12282,7 +12129,7 @@
     "pagina": "https://www.inaturalist.org/sounds/788794",
     "autor": "Franco Arenas",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -12334,7 +12181,7 @@
     "pagina": "https://www.inaturalist.org/sounds/1382174",
     "autor": "Eric Schmidt",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [],
    "registro_en_chile": null
@@ -12378,7 +12225,7 @@
     "pagina": "https://www.inaturalist.org/sounds/927134",
     "autor": "Christoph Moning",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -12467,7 +12314,7 @@
     "pagina": "https://www.inaturalist.org/sounds/2024345",
     "autor": "Leonardo Mondaca Lara",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -12880,7 +12727,7 @@
     "pagina": "https://www.inaturalist.org/sounds/464264",
     "autor": "Dan MacNeal",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [],
    "registro_en_chile": null
@@ -12920,15 +12767,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1706524.wav?1764554760",
-    "pagina": "https://www.inaturalist.org/sounds/1706524",
-    "autor": "Dan MacNeal",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial",
     "estatus y migratoria: los meses con registros no muestran un patrón claro (ni todo el año, ni solo verano, ni solo invierno)"
    ],
    "registro_en_chile": null
@@ -12968,11 +12810,11 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/2200617.mp3?1792305716",
-    "pagina": "https://www.inaturalist.org/sounds/2200617",
-    "autor": "Damien Wallace",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
+    "archivo": "https://static.inaturalist.org/sounds/313509.m4a?1633537011",
+    "pagina": "https://www.inaturalist.org/sounds/313509",
+    "autor": "Bill Levine",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
@@ -13065,7 +12907,7 @@
     "pagina": "https://www.inaturalist.org/sounds/1476156",
     "autor": "Liren Varghese",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
@@ -13114,11 +12956,11 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1501971.wav?1748904504",
-    "pagina": "https://www.inaturalist.org/sounds/1501971",
-    "autor": "Kalvin Chan",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
+    "archivo": "https://static.inaturalist.org/sounds/464267.wav?1654599168",
+    "pagina": "https://www.inaturalist.org/sounds/464267",
+    "autor": "Dan MacNeal",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "estatus y migratoria: los meses con registros no muestran un patrón claro (ni todo el año, ni solo verano, ni solo invierno)"
@@ -13289,7 +13131,7 @@
     "pagina": "https://www.inaturalist.org/sounds/2127658",
     "autor": "Fabrício Mil Homens Riella",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [],
    "registro_en_chile": null
@@ -13376,7 +13218,7 @@
     "pagina": "https://www.inaturalist.org/sounds/89370",
     "autor": "Jeff Ward",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
@@ -13420,7 +13262,7 @@
     "pagina": "https://www.inaturalist.org/sounds/1919339",
     "autor": "Trinity Berry",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -13471,14 +13313,9 @@
     }
    },
    "sensible": true,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1706502.wav?1764553641",
-    "pagina": "https://www.inaturalist.org/sounds/1706502",
-    "autor": "Dan MacNeal",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
+    "sonido: no hay grabación con licencia que permita uso comercial",
     "estatus y migratoria: está todo el año, pero mucho más en algunos meses (1, 2, 3, 4); puede ser migratoria en parte"
    ],
    "registro_en_chile": null
@@ -13594,11 +13431,11 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/2118156.mp3?1786690986",
-    "pagina": "https://www.inaturalist.org/sounds/2118156",
-    "autor": "Damien Wallace",
+    "archivo": "https://static.inaturalist.org/sounds/1248819.wav?1731299861",
+    "pagina": "https://www.inaturalist.org/sounds/1248819",
+    "autor": "Samuel Brown",
     "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
@@ -13805,11 +13642,11 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/2157893.mp3?1789331709",
-    "pagina": "https://www.inaturalist.org/sounds/2157893",
-    "autor": "Damien Wallace",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
+    "archivo": "https://static.inaturalist.org/sounds/733701.wav?1686461642",
+    "pagina": "https://www.inaturalist.org/sounds/733701",
+    "autor": "Rajan Rao",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -14135,7 +13972,7 @@
     "pagina": "https://www.inaturalist.org/sounds/1835870",
     "autor": "Heidi Meudt",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
@@ -14721,15 +14558,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/443327.mp3?1652919836",
-    "pagina": "https://www.inaturalist.org/sounds/443327",
-    "autor": "Leonardo Mondaca Lara",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA"
+    "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial"
    ],
    "registro_en_chile": null
   },
@@ -14866,7 +14698,7 @@
     "pagina": "https://www.inaturalist.org/sounds/1707830",
     "autor": "Jan Ebr & Ivana Ebrová",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [],
    "registro_en_chile": null
@@ -15011,15 +14843,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1610912.mp3?1755757285",
-    "pagina": "https://www.inaturalist.org/sounds/1610912",
-    "autor": "Damien Wallace",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
     "estatus y migratoria: sin meses no se pueden deducir"
    ],
@@ -15481,11 +15308,11 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/534429.mp3?1662951566",
-    "pagina": "https://www.inaturalist.org/sounds/534429",
-    "autor": "Franco Arenas",
+    "archivo": "https://static.inaturalist.org/sounds/146895.m4a?1604507727",
+    "pagina": "https://www.inaturalist.org/sounds/146895",
+    "autor": "Darío De la Fuente",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -15900,11 +15727,11 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/59360.mp3?1582998401",
-    "pagina": "https://www.inaturalist.org/sounds/59360",
-    "autor": "Leonardo Mondaca Lara",
+    "archivo": "https://static.inaturalist.org/sounds/618836.m4a?1679273061",
+    "pagina": "https://www.inaturalist.org/sounds/618836",
+    "autor": "Lauu",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -16039,7 +15866,7 @@
     "pagina": "https://www.inaturalist.org/sounds/788793",
     "autor": "Franco Arenas",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
@@ -16086,7 +15913,7 @@
     "pagina": "https://www.inaturalist.org/sounds/1744152",
     "autor": "Gabriela Bergesio",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
@@ -16346,15 +16173,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/558980.m4a?1667563786",
-    "pagina": "https://www.inaturalist.org/sounds/558980",
-    "autor": "Sean Vanderluit",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA"
+    "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial"
    ],
    "registro_en_chile": null
   },
@@ -16609,15 +16431,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/307857.mp3?1632189451",
-    "pagina": "https://www.inaturalist.org/sounds/307857",
-    "autor": "Abraham CA",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial",
     "estatus y migratoria: está todo el año, pero mucho más en algunos meses (3, 4, 6, 7, 8, 10, 11); puede ser migratoria en parte"
    ],
    "registro_en_chile": "accidental"
@@ -16662,14 +16479,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1537800.wav?1750650002",
-    "pagina": "https://www.inaturalist.org/sounds/1537800",
-    "autor": "Kathlin Simpkins",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
-   },
-   "faltantes": [],
+   "sonido": null,
+   "faltantes": [
+    "sonido: no hay grabación con licencia que permita uso comercial"
+   ],
    "registro_en_chile": null
   },
   {
@@ -16758,7 +16571,7 @@
     "pagina": "https://www.inaturalist.org/sounds/1575495",
     "autor": "Eric Schmidt",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion: la nómina del MMA clasifica aparte Theristicus branickii (bandurria de la puna) como EN; no se aplica a toda la especie"
@@ -16803,11 +16616,11 @@
    },
    "sensible": true,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/293593.mp3?1629336982",
-    "pagina": "https://www.inaturalist.org/sounds/293593",
+    "archivo": "https://static.inaturalist.org/sounds/327562.wav?1636498021",
+    "pagina": "https://www.inaturalist.org/sounds/327562",
     "autor": "Jose Luis Navarro",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "estatus y migratoria: está todo el año, pero mucho más en algunos meses (1, 2, 3, 10, 11, 12); puede ser migratoria en parte"
@@ -17271,15 +17084,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/817570.wav?1695434331",
-    "pagina": "https://www.inaturalist.org/sounds/817570",
-    "autor": "Gabriel I. Matabenítez Morales",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA"
+    "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial"
    ],
    "registro_en_chile": null
   },
@@ -17362,7 +17170,7 @@
     "pagina": "https://www.inaturalist.org/sounds/1887889",
     "autor": "Valentin Moser",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
@@ -17412,7 +17220,7 @@
     "pagina": "https://www.inaturalist.org/sounds/1942030",
     "autor": "Felix Seebauer",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [],
    "registro_en_chile": null
@@ -17508,11 +17316,11 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/2243382.m4a?1795836063",
-    "pagina": "https://www.inaturalist.org/sounds/2243382",
-    "autor": "Ignacio Vargas",
+    "archivo": "https://static.inaturalist.org/sounds/1614639.m4a?1756059245",
+    "pagina": "https://www.inaturalist.org/sounds/1614639",
+    "autor": "ignacio_diaz05",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
@@ -18119,11 +17927,11 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/738751.wav?1686795043",
-    "pagina": "https://www.inaturalist.org/sounds/738751",
+    "archivo": "https://static.inaturalist.org/sounds/738755.wav?1686795299",
+    "pagina": "https://www.inaturalist.org/sounds/738755",
     "autor": "Pablo H Capovilla",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -18587,7 +18395,7 @@
     "pagina": "https://www.inaturalist.org/sounds/1669729",
     "autor": "Nicolas Olejnik",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -18980,11 +18788,11 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/2188786.wav?1791414164",
-    "pagina": "https://www.inaturalist.org/sounds/2188786",
-    "autor": "Tomás Carranza Perales",
+    "archivo": "https://static.inaturalist.org/sounds/1316969.mp3?1740526957",
+    "pagina": "https://www.inaturalist.org/sounds/1316969",
+    "autor": "Ellky Arteta Paredes",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -19030,7 +18838,7 @@
     "pagina": "https://www.inaturalist.org/sounds/788798",
     "autor": "Franco Arenas",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
+    "fecha": "2026-12-16"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
