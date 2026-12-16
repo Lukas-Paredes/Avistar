@@ -1,6 +1,7 @@
 // Configuración como el menú de opciones de un juego: todo en una pantalla, sin listas largas.
 // Arriba los plumajes en cuadrados; abajo una cuadrícula de baldosas que se prenden y apagan al tocarlas.
 // Todo se guarda solo en el teléfono.
+import { reiniciarPistas } from '../almacen/Pistas';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { Image } from 'expo-image';
@@ -102,8 +103,8 @@ export default function Configuracion() {
           <Baldosa lado={lado} icono="calendar" titulo="Plan de fin de semana" estado={prefs.avisos && prefs.planFinde ? 'Sí' : 'No'} encendida={!!(prefs.avisos && prefs.planFinde)}
             etiqueta="Aviso del jueves con un lugar cercano y cuántas aves te faltan ahí; necesita avisos encendidos"
             onPress={() => { if (!prefs.avisos) { activarAvisos(vistas).then(() => { cambiarPrefs({ planFinde: true }); programarAvisos(vistas); }); } else { cambiarPrefs({ planFinde: !prefs.planFinde }); programarAvisos(vistas); } }} />
-          <Baldosa lado={lado} icono="play-circle" titulo="Ver la bienvenida" etiqueta="Ver la bienvenida otra vez"
-            onPress={() => { cambiarPrefs({ bienvenida: false }); router.replace('/'); }} />
+          <Baldosa lado={lado} icono="play-circle" titulo="Ver la bienvenida" etiqueta="Ver la bienvenida y las pistas del chucao otra vez"
+            onPress={() => { reiniciarPistas(); cambiarPrefs({ bienvenida: false }); router.replace('/'); }} />
           <Baldosa lado={lado} icono="ribbon" titulo="Créditos y licencias" etiqueta="Créditos y licencias" onPress={() => router.push('/creditos')} />
         </View>
 

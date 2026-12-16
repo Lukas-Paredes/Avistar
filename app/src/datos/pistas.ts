@@ -140,3 +140,29 @@ export function ejemploDeSonido(s: Sonido, lugarId: string | null, mes: number):
   }
   return fijo?.sonido ? fijo : undefined;
 }
+
+/** Una o dos frases nuestras sobre cómo es el ave (tamaño, colores, dónde anda, cómo suena), solo si sus pistas se revisaron a mano. */
+export function descripcionCorta(id: string): string | null {
+  const p = PISTAS[id];
+  if (!p?.revisada) return null;
+  const y = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} y ${xs[xs.length - 1]}`);
+  const PORTE: Record<Tamano, string> = {
+    chincol: 'Chica, como un chincol', zorzal: 'Del porte de un zorzal', paloma: 'Del porte de una paloma',
+    gallina: 'Grande, como una gallina', grande: 'Muy grande',
+  };
+  const DONDE: Record<Donde, string> = {
+    suelo: 'en el suelo', arbusto: 'en arbustos', tronco: 'pegada a los troncos', arbol: 'arriba en los árboles',
+    cielo: 'volando', agua: 'en el agua o la orilla',
+  };
+  const SUENA: Record<Sonido, string> = {
+    silbido: 'silba', trino: 'trina', grito: 'grita fuerte', golpes: 'golpea la madera', bubu: 'hace un "bu-bu" grave',
+  };
+  const t = tamanoDe(id);
+  const colores = y(p.colores.map((c) => COLORES.find((x) => x.id === c)?.titulo.toLowerCase() ?? c));
+  const primera = [t ? PORTE[t] : '', colores].filter(Boolean).join(', ');
+  const anda = p.donde.length ? `Anda ${y(p.donde.slice(0, 2).map((d) => DONDE[d]))}` : '';
+  const suena = p.sonido.length ? y(p.sonido.slice(0, 2).map((s) => SUENA[s])) : '';
+  const segunda = anda && suena ? `${anda} y ${suena}` : anda || (suena ? suena[0].toUpperCase() + suena.slice(1) : '');
+  const frases = [primera, segunda].filter(Boolean).map((f) => f[0].toUpperCase() + f.slice(1) + '.');
+  return frases.length ? frases.join(' ') : null;
+}
