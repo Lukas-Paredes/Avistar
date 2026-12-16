@@ -6,6 +6,8 @@ import { Linking, Pressable, ScrollView, View } from 'react-native';
 import { Text } from '../../componentes/Texto';
 import { useEstado } from '../../almacen/Estado';
 import { useUbicacion } from '../../almacen/Ubicacion';
+import { ponerMiFoto, quitarMiFoto, useMisFotos } from '../../almacen/MisFotos';
+import { Image } from 'expo-image';
 import { BotonCercania, nombreSinTipo } from '../../componentes/Cercania';
 import { textoDistancia } from '../../datos/geo';
 import { Canto } from '../../componentes/Canto';
@@ -52,6 +54,8 @@ export default function FichaAve() {
   const [pestana, setPestana] = useState<'conocer' | 'donde' | 'vive'>('conocer');
   const [masLugares, setMasLugares] = useState(false);
   const [verCreditos, setVerCreditos] = useState(false);
+  const [elegirFoto, setElegirFoto] = useState(false);
+  const misFotos = useMisFotos();
   const e = especie(id);
   if (!e) return <Text>No encontramos esta ave.</Text>;
   const vista = vistas.has(e.id);
@@ -81,7 +85,16 @@ export default function FichaAve() {
       <Stack.Screen options={{ title: '' }} />
       <ScrollView contentContainerStyle={{ paddingBottom: 24 }}>
         <View>
-          <FotoAve especie={e} vista={vista} alto={280} redondeo={0} atenuar={false} />
+          {misFotos[e.id] ? <Image source={{ uri: misFotos[e.id] }} style={{ height: 280, width: '100%' }} contentFit="cover" accessibilityLabel={`Tu foto de ${e.nombre_comun}`} />
+            : <FotoAve especie={e} vista={vista} alto={280} redondeo={0} atenuar={false} />}
+          {/* Tu propia foto para la lámina del álbum: queda solo en tu teléfono. */}
+          <Pressable onPress={() => setElegirFoto(!elegirFoto)} accessibilityRole="button"
+            accessibilityLabel={misFotos[e.id] ? 'Cambiar tu foto de esta ave' : 'Poner tu foto en la lámina'}
+            style={{ position: 'absolute', right: 12, bottom: 12, minHeight: 48, paddingHorizontal: 14, borderRadius: 999, flexDirection: 'row', gap: 6,
+              alignItems: 'center', backgroundColor: 'rgba(0,0,0,0.6)' }}>
+            <Ionicons name="camera-outline" size={20} color="#FFFFFF" />
+            <Text style={{ color: '#FFFFFF', fontWeight: '800' }}>Tu foto</Text>
+          </Pressable>
           <Pressable onPress={() => router.push(`/historia/${e.id}`)} accessibilityRole="button" accessibilityLabel={`Ver la historia de ${e.nombre_comun}`}
             style={{ position: 'absolute', left: 12, bottom: 12, minHeight: 48, paddingHorizontal: 14, borderRadius: 999, flexDirection: 'row', gap: 6,
               alignItems: 'center', backgroundColor: 'rgba(0,0,0,0.6)' }}>
@@ -89,6 +102,13 @@ export default function FichaAve() {
             <Text style={{ color: '#FFFFFF', fontWeight: '800' }}>Ver historia</Text>
           </Pressable>
         </View>
+        {elegirFoto && (
+          <View style={{ flexDirection: 'row', gap: 8, padding: 12, backgroundColor: color.tarjeta, borderBottomWidth: 1, borderColor: color.borde }}>
+            <BotonFoto icono="camera" texto="Sacar foto" onPress={() => ponerMiFoto(e.id, 'camara').then(() => setElegirFoto(false))} />
+            <BotonFoto icono="images" texto="De la galería" onPress={() => ponerMiFoto(e.id, 'galeria').then(() => setElegirFoto(false))} />
+            {misFotos[e.id] && <BotonFoto icono="trash" texto="Quitar" onPress={() => { quitarMiFoto(e.id); setElegirFoto(false); }} />}
+          </View>
+        )}
         <FranjaPlumaje />
         <View style={{ padding: 16, gap: 14 }}>
           <View>
@@ -272,7 +292,7 @@ export default function FichaAve() {
           style={({ pressed }) => ({ minHeight: 54, borderRadius: 18, backgroundColor: color.acento, borderWidth: 1.5, borderColor: color.osc,
             alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8, opacity: pressed ? 0.85 : 1 })}>
           {vista && <Ionicons name="checkmark-circle" size={22} color={color.acentoTexto} />}
-          <Text style={{ fontSize: 18, fontWeight: '800', color: color.acentoTexto }}>{vista ? 'Ya la viste · Anotar otra vez' : 'La vi: anotar'}</Text>
+          <Text style={{ fontSize: 18, fontWeight: '800', color: color.acentoTexto }}>{vista ? 'Ya la viste · Marcar otra vez' : 'Marcar avistamiento'}</Text>
         </Pressable>
         <Text style={{ fontSize: 12, color: color.textoSuave, textAlign: 'center' }}>Avista a distancia. Si se va, se fue.</Text>
       </View>
@@ -315,8 +335,22 @@ function TiraMeses({ donde }: { donde: { porMes: (string | null)[] }[] }) {
   const RANGO: Record<string, number> = { muy_probable: 3, a_veces: 2, rara: 1 };
   const nivel = Array.from({ length: 12 }, (_, i) => Math.max(0, ...donde.map((d) => RANGO[d.porMes[i] ?? ''] ?? 0)));
   if (nivel.every((n) => n === 0)) return null;
+  // Si es igual los 12 meses, un resumen en vez de 12 barras iguales.
+  if (nivel.every((n) => n === nivel[0])) {
+    const txt = nivel[0] === 3 ? 'Se ve todo el año' : nivel[0] === 2 ? 'Se ve a veces, todo el año' : 'Es rara todo el año';
+    const c = nivel[0] === 3 ? nivelColor.muy_probable : nivel[0] === 2 ? nivelColor.a_veces : nivelColor.rara;
+    return (
+      <View style={{ gap: 6 }}>
+        <Text style={{ fontSize: 18, fontWeight: '800', color: color.texto }} accessibilityRole="header">Cuándo verla</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+          <View style={{ flex: 1, height: 10, borderRadius: 5, backgroundColor: c }} />
+          <Text style={{ fontSize: 16, fontWeight: '700', color: c }}>{txt}</Text>
+        </View>
+      </View>
+    );
+  }
   const ALTO = [0.14, 0.35, 0.6, 1];
-  const COLOR = [color.borde, color.borde, color.bosque, color.osc];
+  const COLOR = [color.borde, nivelColor.rara, nivelColor.a_veces, nivelColor.muy_probable];
   const facil = nivel.map((n, i) => (n === 3 ? MESES[i].slice(0, 3).toLowerCase() : null)).filter(Boolean);
   return (
     <View style={{ gap: 6 }}>
@@ -331,7 +365,17 @@ function TiraMeses({ donde }: { donde: { porMes: (string | null)[] }[] }) {
       <View style={{ flexDirection: 'row', gap: 3 }}>
         {MESES.map((m, i) => <Text key={i} style={{ flex: 1, textAlign: 'center', fontSize: 11, fontWeight: i + 1 === mes ? '800' : '400', color: color.textoSuave }}>{m[0]}</Text>)}
       </View>
-      <Text style={{ fontSize: 13, color: color.textoSuave }}>Barra alta: muy probable. Baja: rara. El mes actual va marcado.</Text>
+      <Text style={{ fontSize: 13, color: color.textoSuave }}>Barra alta y verde: muy probable. Baja: rara. El mes actual va marcado.</Text>
     </View>
+  );
+}
+
+function BotonFoto({ icono, texto, onPress }: { icono: 'camera' | 'images' | 'trash'; texto: string; onPress: () => void }) {
+  return (
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={texto}
+      style={{ flex: 1, minHeight: 56, borderRadius: 12, borderWidth: 1.5, borderColor: color.borde, alignItems: 'center', justifyContent: 'center', gap: 2 }}>
+      <Ionicons name={icono} size={20} color={color.texto} />
+      <Text style={{ fontSize: 13, fontWeight: '700', color: color.texto }}>{texto}</Text>
+    </Pressable>
   );
 }

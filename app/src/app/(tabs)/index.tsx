@@ -98,7 +98,10 @@ export default function Inicio() {
   const aveLogro = logro ? aveDeLogro(logro, vistas) : undefined;
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: color.fondo }} contentContainerStyle={{ paddingBottom: 16, paddingTop: arriba + 8 }}>
+    <View style={{ flex: 1, backgroundColor: color.fondo }}>
+    {/* Franja fija bajo la hora del teléfono: lo que sube al deslizar no queda detrás de la hora (como Instagram). */}
+    <View style={{ position: 'absolute', top: 0, left: 0, right: 0, height: arriba, backgroundColor: color.fondo, zIndex: 10 }} />
+    <ScrollView style={{ flex: 1, marginTop: arriba }} contentContainerStyle={{ paddingBottom: 16, paddingTop: 8 }}>
       {/* Marca y zona */}
       <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, gap: 10 }}>
         <View style={{ flex: 1, gap: 2 }}>
@@ -218,5 +221,6 @@ export default function Inicio() {
         <Text style={{ color: color.textoSuave, fontSize: 13 }}>Créditos y privacidad</Text>
       </Pressable>
     </ScrollView>
+    </View>
   );
 }

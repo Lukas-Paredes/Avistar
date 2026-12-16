@@ -7,7 +7,7 @@ import { Pressable, ScrollView, View } from 'react-native';
 import { useUbicacion } from '../../almacen/Ubicacion';
 import { textoDistancia } from '../../datos/geo';
 import { useEstado } from '../../almacen/Estado';
-import { BotonCercania, GrillaLugares, nombreSinTipo, useOrdenCercania } from '../../componentes/Cercania';
+import { BotonCercania, GrillaLugares, nombreSinTipo, TIPO_LUGAR, useOrdenCercania } from '../../componentes/Cercania';
 import { FotoLugar, Progreso } from '../../componentes/Tarjetas';
 import { Text } from '../../componentes/Texto';
 import { avesFrecuentes, esDestacado, especiesDeRegion, lugaresDeRegion, nombreCorto, puntaje, regionPorSlug, subzonaDe } from '../../datos/explorar';
@@ -50,22 +50,25 @@ function Carrusel({ titulo, lista, det }: { titulo?: string; lista: Lugar[]; det
   );
 }
 
-/** Parques nacionales y populares en carrusel; los demás lugares, en un desplegable cerrado. */
+/** Lugares destacados (parques nacionales y los más populares) en un solo carrusel, después los humedales,
+ *  y el resto en un desplegable cerrado. */
 function Bloque({ lista }: { lista: Lugar[] }) {
   const { distancias } = useUbicacion();
   const [abierto, setAbierto] = useState(false);
-  const parques = lista.filter((l) => l.properties.tipo === 'parque');
-  const populares = lista.filter((l) => l.properties.tipo !== 'parque' && esDestacado(l));
-  const resto = lista.filter((l) => l.properties.tipo !== 'parque' && !esDestacado(l));
+  const esHumedal = (l: Lugar) => l.properties.tipo === 'humedal';
+  let destacados = lista.filter((l) => !esHumedal(l) && (l.properties.tipo === 'parque' || esDestacado(l)));
+  const humedalesTodos = lista.filter((l) => esHumedal(l));
+  let resto = lista.filter((l) => !esHumedal(l) && !destacados.includes(l));
   // Si un grupo no tiene ni parques ni destacados, los 3 primeros van con foto igual, para que no quede solo una lista.
-  const sinGrandes = !parques.length && !populares.length;
-  const cuadros = sinGrandes ? resto.slice(0, 3) : populares;
-  const filas = sinGrandes ? resto.slice(3) : resto;
+  if (!destacados.length) { destacados = resto.slice(0, 3); resto = resto.slice(3); }
+  const humedales = humedalesTodos.slice(0, 8);
+  const filas = [...resto, ...humedalesTodos.slice(8)];
   const det = (l: Lugar) => `${avesFrecuentes(l)} aves`;
+  const detTipo = (l: Lugar) => `${TIPO_LUGAR[l.properties.tipo] ?? 'Lugar para ver aves'} · ${avesFrecuentes(l)} aves`;
   return (
     <View style={{ gap: 14 }}>
-      {parques.length > 0 && <Carrusel titulo="Parques nacionales" lista={parques} det={det} />}
-      {cuadros.length > 0 && <Carrusel titulo={sinGrandes ? undefined : 'Lugares populares'} lista={cuadros} det={det} />}
+      {destacados.length > 0 && <Carrusel titulo="Lugares destacados" lista={destacados} det={detTipo} />}
+      {humedales.length > 0 && <Carrusel titulo="Humedales" lista={humedales} det={det} />}
       {filas.length > 0 && (
         <View style={{ borderRadius: 16, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde, overflow: 'hidden' }}>
           <Pressable onPress={() => setAbierto(!abierto)} accessibilityRole="button" accessibilityState={{ expanded: abierto }}

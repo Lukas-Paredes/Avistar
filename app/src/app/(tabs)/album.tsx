@@ -7,7 +7,7 @@ import { FlatList, Pressable, ScrollView, TextInput, useWindowDimensions, View }
 import { useEstado } from '../../almacen/Estado';
 import { GrillaLugares, useOrdenCercania } from '../../componentes/Cercania';
 import { Pluma } from '../../componentes/Marca';
-import { TarjetaGiratoria } from '../../componentes/TarjetaGiratoria';
+import { Lamina } from '../../componentes/Lamina';
 import { Text } from '../../componentes/Texto';
 import { buscarEspecies, especies, especiesDelSur, fuenteFoto, lugaresVisibles } from '../../datos';
 import { aveDePortada } from '../../datos/explorar';
@@ -182,7 +182,7 @@ function Hojas({ aves }: { aves: Especie[] }) {
         windowSize={3}
         renderItem={({ item }) => (
           <View style={{ width, paddingHorizontal: 16, flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
-            {item.map((e) => <View key={e.id} style={{ width: (width - 32 - 12) / 2 }}><TarjetaGiratoria especie={e} alto={alto} /></View>)}
+            {item.map((e) => <View key={e.id} style={{ width: (width - 32 - 12) / 2 }}><Lamina especie={e} alto={alto} /></View>)}
           </View>
         )}
       />
