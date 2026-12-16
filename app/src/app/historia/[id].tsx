@@ -36,7 +36,7 @@ export default function Historia() {
     b.sabias?.[0] ? { titulo: '¿Sabías?', texto: corto(b.sabias[0].texto) } : null,
     e.sonido ? { titulo: 'Cómo suena', texto: 'Escúchala para reconocerla. En terreno, no le pongas el canto: avista a distancia.', canto: true } : null,
     { titulo: 'Cuándo verla', texto: meses },
-    { titulo: 'Cómo está', texto: cat ? `${CATEGORIA[cat] ?? cat}${e.conservacion.chile?.categoria ? ' en Chile' : ' en el mundo'}.${e.endemica ? ' Solo existe en Chile.' : ''}` : 'Sin clasificar.' },
+    { titulo: 'Cómo está', texto: cat ? `${CATEGORIA[cat] ?? cat}${e.conservacion.chile?.categoria ? ' en Chile' : ' en el mundo'}.${e.endemica ? ' Solo existe en Chile.' : ''}` : undefined },
   ].filter((x) => x && x.texto) as { titulo: string; texto?: string; canto?: boolean }[];
   const l = laminas[Math.min(i, laminas.length - 1)];
   const avanzar = () => (i < laminas.length - 1 ? setI(i + 1) : router.back());

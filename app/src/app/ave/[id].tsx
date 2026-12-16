@@ -152,14 +152,19 @@ export default function FichaAve() {
                   <Text style={{ fontSize: 15, lineHeight: 21, color: color.acentoTexto }} numberOfLines={4}>{texto.bloques.sabias[0].texto}</Text>
                 </View>
               )}
+              {/* Solo se muestra el estado que tiene dato real (MMA en Chile, UICN en el mundo); sin dato, no se dice nada. */}
+              {(chile || e.conservacion.uicn?.categoria || texto?.bloques?.estado?.[0]) && (
               <View style={{ gap: 6 }}>
                 <Text style={{ fontSize: 18, fontWeight: '800', color: color.texto }} accessibilityRole="header">Cómo está</Text>
+                {(chile || e.conservacion.uicn?.categoria) && (
                 <Text style={{ fontSize: 16, fontWeight: '700', color: amenazada ? color.tierra : color.texto }}>
-                  {chile ? `En Chile: ${CATEGORIA[chile] ?? chile}` : 'En Chile: sin clasificar'}
-                  {e.conservacion.uicn?.categoria ? ` · En el mundo: ${CATEGORIA[e.conservacion.uicn.categoria] ?? e.conservacion.uicn.categoria}` : ''}
+                  {[chile ? `En Chile: ${CATEGORIA[chile] ?? chile}` : null,
+                    e.conservacion.uicn?.categoria ? `En el mundo: ${CATEGORIA[e.conservacion.uicn.categoria] ?? e.conservacion.uicn.categoria}` : null].filter(Boolean).join(' · ')}
                 </Text>
+                )}
                 {texto?.bloques?.estado?.[0] && <Text style={{ fontSize: 15, lineHeight: 21, color: color.texto }} numberOfLines={5}>{texto.bloques.estado[0].texto}</Text>}
               </View>
+              )}
             </View>
           )}
 
@@ -352,9 +357,14 @@ function TiraMeses({ donde }: { donde: { porMes: (string | null)[] }[] }) {
   const ALTO = [0.14, 0.35, 0.6, 1];
   const COLOR = [color.borde, nivelColor.rara, nivelColor.a_veces, nivelColor.muy_probable];
   const facil = nivel.map((n, i) => (n === 3 ? MESES[i].slice(0, 3).toLowerCase() : null)).filter(Boolean);
+  // Resumen en palabras arriba de las barras.
+  const menos = nivel.map((n, i) => (n < 3 ? MESES[i].toLowerCase() : null)).filter(Boolean) as string[];
+  const resumen = facil.length >= 9 ? `Se ve casi todo el año (menos en ${menos.join(' y ')})`
+    : facil.length ? `Más fácil de ver en: ${facil.join(', ')}` : 'Difícil de ver en todo el año';
   return (
     <View style={{ gap: 6 }}>
       <Text style={{ fontSize: 18, fontWeight: '800', color: color.texto }} accessibilityRole="header">Cuándo verla</Text>
+      <Text style={{ fontSize: 15, fontWeight: '700', color: facil.length ? nivelColor.muy_probable : color.textoSuave }}>{resumen}</Text>
       <View accessible accessibilityLabel={facil.length ? `Más fácil de ver en: ${facil.join(', ')}` : 'Difícil de ver todo el año'}
         style={{ flexDirection: 'row', gap: 3, alignItems: 'flex-end', height: 44 }}>
         {nivel.map((n, i) => (
