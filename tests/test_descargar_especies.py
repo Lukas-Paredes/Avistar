@@ -85,7 +85,8 @@ def test_sonido_xenocanto_elige_bien():
 
 
 def test_sonido_inaturalist_filtra_licencia_y_especie():
-    base = {"archivo": "a", "pagina": "p", "autor": "X", "especie": "Mimus thenca", "pais": "CL"}
+    base = {"archivo": "a", "pagina": "p", "autor": "X", "especie": "Mimus thenca", "pais": "CL",
+            "fotos": 0, "sonidos": 1, "comentario": False}
     sonidos = [
         {**base, "licencia": "CC BY-NC 4.0"},
         {**base, "licencia": "CC BY 4.0", "especie": "Mimus saturninus"},
@@ -95,3 +96,13 @@ def test_sonido_inaturalist_filtra_licencia_y_especie():
     s = d.sonido_inaturalist("Mimus thenca", sonidos, "2026-12-15")
     assert s["archivo"] == "chile" and s["licencia"] == "CC0 1.0"
     assert d.sonido_inaturalist("Mimus thenca", sonidos[:2], "2026-12-15") is None
+
+
+def test_sonido_inaturalist_descarta_los_que_no_se_pueden_asegurar():
+    base = {"archivo": "a", "pagina": "p", "autor": "X", "especie": "Bubo magellanicus", "pais": "CL",
+            "licencia": "CC BY 4.0", "fotos": 0, "sonidos": 1, "comentario": False}
+    for malo in ({"fotos": 2}, {"sonidos": 2}, {"comentario": True}):
+        assert d.sonido_inaturalist("Bubo magellanicus", [{**base, **malo}], "2026-12-16") is None
+    sin_revision = {k: v for k, v in base.items() if k not in ("fotos", "sonidos", "comentario")}
+    assert d.sonido_inaturalist("Bubo magellanicus", [sin_revision], "2026-12-16") is None
+    assert d.sonido_inaturalist("Bubo magellanicus", [base], "2026-12-16") is not None

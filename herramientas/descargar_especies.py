@@ -13,6 +13,7 @@ Uso:
     python3 herramientas/descargar_especies.py sonidos     # Wikimedia Commons (lento)
     XENO_CANTO_KEY=... python3 herramientas/descargar_especies.py xenocanto
     python3 herramientas/descargar_especies.py inaturalist # para las que siguen sin canto
+    python3 herramientas/descargar_especies.py inaturalist-revisar # agrega la revisión de cada observación
     python3 herramientas/descargar_especies.py armar       # sin descargar
 
 Fuentes (todas permiten uso comercial):
@@ -584,8 +585,20 @@ def licencia_url(url: str | None) -> str | None:
     return licencia_xc(url)
 
 
-def descargar_inaturalist() -> None:
-    """Sonidos de iNaturalist para las especies que todavía no tienen canto."""
+def observacion_confiable(o: dict) -> dict:
+    """Datos de la observación para revisar que el sonido sea del ave anotada
+    (docs/REVISION_CANTOS.md): cuántas fotos y sonidos trae y si el autor dejó
+    un comentario (dudas, 'quizás', otra ave de fondo...)."""
+    media = o.get("media", [])
+    return {"fotos": sum(1 for m in media if m.get("type") == "StillImage"),
+            "sonidos": sum(1 for m in media if m.get("type") == "Sound"),
+            "comentario": bool((o.get("occurrenceRemarks") or "").strip())}
+
+
+def descargar_inaturalist(rehacer: bool = False) -> None:
+    """Sonidos de iNaturalist para las especies que todavía no tienen canto.
+    Con `rehacer`, vuelve a pedir los de todas las ya bajadas (para agregar la
+    revisión de cada observación)."""
     especies = leer_json(esp.ESPECIES)["especies"]
     gbif = leer_json(FUENTES / "gbif" / "especies.json")["especies"]
     clave_de = {e["canonicalName"]: k for k, e in gbif.items() if e.get("canonicalName")}
@@ -593,6 +606,9 @@ def descargar_inaturalist() -> None:
     resultado = leer_json(ruta)["especies"] if ruta.exists() else {}
     pendientes = [e["nombre_cientifico"] for e in especies
                   if not e["sonido"] and e["nombre_cientifico"] not in resultado]
+    if rehacer:
+        pendientes = [n for n, v in resultado.items()
+                      if any("fotos" not in x for x in (v or {}).get("validas", []))]
     for n, nombre in enumerate(pendientes):
         k = clave_de.get(nombre)
         if not k:
@@ -618,6 +634,7 @@ def descargar_inaturalist() -> None:
                                 "licencia": lic, "formato": m.get("format"),
                                 "pais": o.get("countryCode"), "especie": o.get("species"),
                                 "observacion": o.get("references"),
+                                **observacion_confiable(o),
                             })
                 offset += 300
                 if r.get("endOfRecords") or offset >= 1500:
@@ -638,11 +655,15 @@ def sonido_inaturalist(nombre: str, sonidos: list[dict], fecha: str,
                        compartidos: set[str] | frozenset = frozenset()) -> dict | None:
     """El primero con licencia válida, autor y especie correcta; de Chile primero.
     Se descartan los sonidos que iNaturalist asocia a observaciones de más de una
-    especie (no se sabe cuál ave suena)."""
+    especie (no se sabe cuál ave suena) y los que no se puede asegurar que sean
+    del ave: observación con fotos (la especie se decidió por la foto y el sonido
+    puede ser de otra cosa), con más de un sonido o con comentario del autor
+    (dudas, otra ave de fondo). Sin esos datos de revisión, tampoco."""
     validos = [s for s in sonidos
                if s.get("pagina") not in compartidos
                and esp.licencia_sonido_valida(s.get("licencia")) and s.get("autor")
                and s.get("archivo") and s.get("pagina")
+               and s.get("fotos") == 0 and s.get("sonidos") == 1 and s.get("comentario") is False
                and (s.get("especie") or "").lower() == nombre.lower()]
     if not validos:
         return None
@@ -877,7 +898,8 @@ def armar() -> None:
 
 PASOS = {"mma": descargar_mma, "gbif": descargar_gbif, "nombres": descargar_nombres_gbif, "wikidata": descargar_wikidata,
          "sonidos": descargar_sonidos, "xenocanto": descargar_xenocanto,
-         "inaturalist": descargar_inaturalist, "armar": armar}
+         "inaturalist": descargar_inaturalist,
+         "inaturalist-revisar": lambda: descargar_inaturalist(rehacer=True), "armar": armar}
 
 
 def main(argv: list[str]) -> int:
