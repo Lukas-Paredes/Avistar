@@ -301,7 +301,7 @@ function AveIncognita({ e }: { e: Especie }) {
   const acerto = elegida === e.id;
   return (
     <>
-      <Seccion texto="Ave incógnita del día" />
+      <Seccion texto="Minijuego del día" />
       <View style={{ marginHorizontal: 16, borderRadius: 20, overflow: 'hidden', backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde }}>
         <View style={{ height: 200, overflow: 'hidden' }}>
           <View style={{ transform: [{ scale: listo ? 1 : 2.6 }] }}>

@@ -144,6 +144,20 @@ export default function FichaAve() {
           )}
           {!e.sonido && <Text style={{ fontSize: 14, color: color.textoSuave }}>Aún sin canto: todavía no encontramos una grabación con licencia libre.</Text>}
 
+          {/* ¿Dónde la encuentro? El lugar más cercano para verla, a la vista sin buscar */}
+          <Pressable onPress={() => setPestana('donde')} accessibilityRole="button"
+            accessibilityLabel={masCerca ? `Dónde la encuentro: ${masCerca.lugar.properties.nombre}, ${textoDistancia(masCerca.km)}` : 'Dónde la encuentro'}
+            style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 56, paddingHorizontal: 14, borderRadius: 16, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde }}>
+            <Ionicons name="navigate-outline" size={20} color={color.bosque} />
+            <View style={{ flex: 1 }}>
+              <Text style={{ fontSize: 16, fontWeight: '800', color: color.texto }}>¿Dónde la encuentro?</Text>
+              <Text style={{ fontSize: 13, color: color.textoSuave }} numberOfLines={1}>
+                {masCerca ? `Más cerca: ${corto(masCerca.lugar.properties.nombre)}, ${textoDistancia(masCerca.km)}` : `${esteMes.length} ${esteMes.length === 1 ? 'lugar' : 'lugares'} para verla este mes`}
+              </Text>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color={color.textoSuave} />
+          </Pressable>
+
           {/* Pestañas de la ficha */}
           <View accessibilityRole="tablist" style={{ flexDirection: 'row', backgroundColor: color.tarjeta, borderRadius: 999, padding: 4, borderWidth: 1, borderColor: color.borde }}>
             {([['conocer', 'Conocer'], ['donde', 'Dónde verla'], ['vive', 'Cómo vive']] as const).map(([k, n]) => (
