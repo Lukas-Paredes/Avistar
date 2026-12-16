@@ -134,7 +134,7 @@ export default function Inicio() {
         </Pressable>
         <Pressable onPress={() => router.push('/mapa')} accessibilityRole="button" accessibilityLabel="Ver el mapa"
           style={{ minHeight: 52, paddingHorizontal: 18, borderRadius: 999, backgroundColor: color.osc, alignItems: 'center', justifyContent: 'center' }}>
-          <Text style={{ fontSize: 16, fontWeight: '800', color: '#FFFFFF' }}>Mapa</Text>
+          <Text style={{ fontSize: 16, fontWeight: '800', color: '#FFFFFF' }}>Mapa <Text style={{ fontSize: 11, fontWeight: '800', color: color.acentoClaro }}>BETA</Text></Text>
         </Pressable>
       </View>
 
@@ -183,10 +183,10 @@ export default function Inicio() {
                   {parques.map((_, k) => <View key={k} style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: k === index ? '#FFFFFF' : 'rgba(255,255,255,0.4)' }} />)}
                 </View>
                 <View style={{ flexDirection: 'row', gap: 10 }}>
-                  <Pressable onPress={() => router.push(`/aves/${l.properties.id}`)} accessibilityRole="button" accessibilityLabel={`Ver las aves de ${l.properties.nombre}`}
+                  <Pressable onPress={() => router.push(`/lugar/${l.properties.id}`)} accessibilityRole="button" accessibilityLabel={`Ver ${l.properties.nombre}: sus aves y cómo llegar`}
                     style={{ flex: 1, minHeight: 52, borderRadius: 999, backgroundColor: color.acento, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 6 }}>
-                    <Text style={{ fontSize: 17, fontWeight: '800', color: color.acentoTexto }}>Ver sus aves</Text>
-                    <Ionicons name="arrow-up" size={18} color={color.acentoTexto} />
+                    <Text style={{ fontSize: 17, fontWeight: '800', color: color.acentoTexto }}>Ver el parque</Text>
+                    <Ionicons name="arrow-forward" size={18} color={color.acentoTexto} />
                   </Pressable>
                   {index < parques.length - 1 && (
                     <Pressable onPress={() => pager.current?.scrollToIndex({ index: index + 1, animated: true })} accessibilityRole="button" accessibilityLabel="Siguiente lugar"
