@@ -1,67 +1,46 @@
-// Configuración: una lista compacta, como la de ajustes del teléfono.
-// Cada ajuste en una fila: título a la izquierda (con una línea gris chica si hace falta) e interruptor a la derecha.
+// Configuración como el menú de opciones de un juego: todo en una pantalla, sin listas largas.
+// Arriba los plumajes en cuadrados; abajo una cuadrícula de baldosas que se prenden y apagan al tocarlas.
 // Todo se guarda solo en el teléfono.
 import { Ionicons } from '@expo/vector-icons';
+import * as Haptics from 'expo-haptics';
+import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import type { ReactNode } from 'react';
-import { Pressable, ScrollView, Switch, View } from 'react-native';
+import { Platform, Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
 import { useAjustes, type TamanoLetra } from '../almacen/Ajustes';
 import { activarAvisos, desactivarAvisos, programarAvisos } from '../almacen/Avisos';
 import { useEstado } from '../almacen/Estado';
 import { cambiarPrefs, usePrefs } from '../almacen/Preferencias';
-import { Pluma } from '../componentes/Marca';
 import { Text } from '../componentes/Texto';
-import { color, TEMAS } from '../tema';
+import { especie, fuenteFoto } from '../datos';
+import { color, ORDEN_TEMAS, TEMAS } from '../tema';
 
-/** Grupo de filas en una sola tarjeta, con líneas finas entre filas. */
-function Grupo({ titulo, children }: { titulo?: string; children: ReactNode }) {
-  const filas = (Array.isArray(children) ? children : [children]).filter(Boolean);
+type Icono = React.ComponentProps<typeof Ionicons>['name'];
+const toque = () => { if (Platform.OS !== 'web') Haptics.selectionAsync().catch(() => {}); };
+
+const LETRAS: { v: TamanoLetra; t: string; tam: number }[] = [
+  { v: 'normal', t: 'Normal', tam: 26 }, { v: 'grande', t: 'Grande', tam: 34 }, { v: 'muy_grande', t: 'Muy grande', tam: 42 },
+];
+
+/** Baldosa cuadrada. `encendida` = interruptor prendido (fondo oscuro); sin valor = botón que abre algo. */
+function Baldosa({ lado, icono, titulo, estado, encendida, centro, onPress, etiqueta }: {
+  lado: number; icono?: Icono; titulo: string; estado?: string; encendida?: boolean; centro?: React.ReactNode; onPress: () => void; etiqueta: string;
+}) {
+  const on = encendida === true;
   return (
-    <View style={{ gap: 6 }}>
-      {titulo && <Text style={{ fontSize: 13, fontWeight: '700', color: color.textoSuave, marginLeft: 6 }}>{titulo.toUpperCase()}</Text>}
-      <View style={{ backgroundColor: color.tarjeta, borderRadius: 16, borderWidth: 1, borderColor: color.borde, overflow: 'hidden' }}>
-        {filas.map((f, i) => (
-          <View key={i} style={{ borderTopWidth: i ? 1 : 0, borderColor: color.borde }}>{f}</View>
-        ))}
+    <Pressable onPress={() => { toque(); onPress(); }} accessibilityLabel={etiqueta}
+      accessibilityRole={encendida === undefined ? 'button' : 'switch'} accessibilityState={encendida === undefined ? undefined : { checked: on }}
+      style={({ pressed }) => ({ width: lado, height: lado, borderRadius: 18, padding: 10, justifyContent: 'space-between',
+        backgroundColor: on ? color.osc : color.tarjeta, borderWidth: on ? 0 : 1, borderColor: color.borde, transform: [{ scale: pressed ? 0.96 : 1 }] })}>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+        {centro ?? <Ionicons name={icono ?? 'ellipse'} size={26} color={on ? color.acento : color.bosque} />}
+        {estado && (
+          <View style={{ borderRadius: 8, paddingHorizontal: 6, paddingVertical: 2, backgroundColor: on ? color.acento : color.borde }}>
+            <Text style={{ fontSize: 11, fontWeight: '800', color: on ? color.acentoTexto : color.textoSuave }}>{estado}</Text>
+          </View>
+        )}
       </View>
-    </View>
-  );
-}
-
-function Fila({ titulo, detalle, derecha, onPress, etiqueta }: { titulo: string; detalle?: string; derecha?: ReactNode; onPress?: () => void; etiqueta?: string }) {
-  const cuerpo = (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56, paddingHorizontal: 14, paddingVertical: 8 }}>
-      <View style={{ flex: 1 }}>
-        <Text style={{ fontSize: 16, fontWeight: '600', color: color.texto }}>{titulo}</Text>
-        {detalle && <Text style={{ fontSize: 13, color: color.textoSuave }} numberOfLines={1}>{detalle}</Text>}
-      </View>
-      {derecha}
-    </View>
-  );
-  return onPress ? <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={etiqueta ?? titulo}>{cuerpo}</Pressable> : cuerpo;
-}
-
-function Interruptor({ valor, alCambiar, etiqueta }: { valor: boolean; alCambiar: (v: boolean) => void; etiqueta: string }) {
-  return (
-    <Switch value={valor} onValueChange={alCambiar} accessibilityLabel={etiqueta}
-      trackColor={{ false: color.borde, true: color.bosque }} thumbColor="#FFFFFF" ios_backgroundColor={color.borde} />
-  );
-}
-
-/** Tamaño de letra: tres "A" de distinto tamaño, en un selector chico. */
-function SelectorLetra({ valor, alElegir }: { valor: TamanoLetra; alElegir: (v: TamanoLetra) => void }) {
-  const op: { v: TamanoLetra; t: string; tam: number }[] = [
-    { v: 'normal', t: 'Normal', tam: 14 }, { v: 'grande', t: 'Grande', tam: 18 }, { v: 'muy_grande', t: 'Muy grande', tam: 22 },
-  ];
-  return (
-    <View style={{ flexDirection: 'row', borderRadius: 12, borderWidth: 1, borderColor: color.borde, overflow: 'hidden' }} accessibilityRole="radiogroup">
-      {op.map((o) => (
-        <Pressable key={o.v} onPress={() => alElegir(o.v)} accessibilityRole="radio" accessibilityState={{ selected: valor === o.v }} accessibilityLabel={o.t}
-          style={{ width: 48, height: 48, alignItems: 'center', justifyContent: 'center', backgroundColor: valor === o.v ? color.activo : 'transparent' }}>
-          <Text style={{ fontSize: o.tam, fontWeight: '800', color: valor === o.v ? color.activoTexto : color.texto }}>A</Text>
-        </Pressable>
-      ))}
-    </View>
+      <Text style={{ fontSize: 14, lineHeight: 17, fontWeight: '800', color: on ? '#FFFFFF' : color.texto }} numberOfLines={2}>{titulo}</Text>
+    </Pressable>
   );
 }
 
@@ -69,46 +48,69 @@ export default function Configuracion() {
   const { ajustes, cambiar } = useAjustes();
   const prefs = usePrefs();
   const { vistas } = useEstado();
-  const paleta = TEMAS[ajustes.paleta];
-  const flecha = <Ionicons name="chevron-forward" size={20} color={color.textoSuave} />;
+  const { width } = useWindowDimensions();
+  const ancho = Math.min(width, 480) - 32;
+  const ladoPlumaje = (ancho - 3 * 10) / 4;
+  const lado = (ancho - 2 * 10) / 3;
+  const letra = LETRAS.find((l) => l.v === ajustes.letra) ?? LETRAS[0];
+  const siguienteLetra = LETRAS[(LETRAS.indexOf(letra) + 1) % LETRAS.length];
+
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: color.fondo }} contentContainerStyle={{ padding: 16, gap: 18, paddingBottom: 32 }}>
-      <Grupo titulo="Apariencia">
-        <Pressable onPress={() => router.push('/colores')} accessibilityRole="button" accessibilityLabel={`Tu plumaje: ${paleta.nombre}. Cambiar`}
-          style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 64, paddingHorizontal: 14 }}>
-          <Pluma alto={34} colores={paleta.plumaje} raquis={color.tarjeta} />
-          <View style={{ flex: 1 }}>
-            <Text style={{ fontSize: 16, fontWeight: '600', color: color.texto }}>Tu plumaje</Text>
-            <Text style={{ fontSize: 13, color: color.textoSuave }}>{paleta.nombre}</Text>
-          </View>
-          {flecha}
-        </Pressable>
-        <Fila titulo="Modo oscuro automático" detalle="Noche de cóndor si tu teléfono está oscuro"
-          derecha={<Interruptor valor={ajustes.oscuroAuto} alCambiar={(v) => cambiar({ oscuroAuto: v })} etiqueta="Modo oscuro automático" />} />
-      </Grupo>
+    <ScrollView style={{ flex: 1, backgroundColor: color.fondo }} contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 28, alignItems: 'center' }}>
+      <View style={{ width: ancho, gap: 12 }}>
+        <Text style={{ fontSize: 13, fontWeight: '800', letterSpacing: 1, color: color.textoSuave }}>TU PLUMAJE</Text>
+        <View style={{ flexDirection: 'row', gap: 10 }} accessibilityRole="radiogroup">
+          {ORDEN_TEMAS.map((id) => {
+            const t = TEMAS[id];
+            const e = especie(t.ave);
+            const foto = e ? fuenteFoto(e) : undefined;
+            const bloqueada = !!t.activaCon && !vistas.has(t.activaCon);
+            const enUso = ajustes.paleta === id;
+            return (
+              <Pressable key={id} disabled={bloqueada} onPress={() => { toque(); cambiar({ paleta: id }); }}
+                accessibilityRole="radio" accessibilityState={{ selected: enUso, disabled: bloqueada }} accessibilityLabel={`Plumaje ${t.nombre}`}
+                style={{ width: ladoPlumaje, gap: 5, opacity: bloqueada ? 0.45 : 1 }}>
+                <View style={{ width: ladoPlumaje, height: ladoPlumaje, borderRadius: 18, overflow: 'hidden', backgroundColor: color.borde,
+                  borderWidth: 3, borderColor: enUso ? color.acento : 'transparent' }}>
+                  {foto && <Image source={foto} style={{ flex: 1 }} contentFit="cover" />}
+                  <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 10, flexDirection: 'row' }}>
+                    {t.plumaje.map((c, i) => <View key={i} style={{ flex: 1, backgroundColor: c }} />)}
+                  </View>
+                  {enUso && (
+                    <View style={{ position: 'absolute', top: 5, right: 5, width: 22, height: 22, borderRadius: 11, backgroundColor: color.acento, alignItems: 'center', justifyContent: 'center' }}>
+                      <Ionicons name="checkmark" size={15} color={color.acentoTexto} />
+                    </View>
+                  )}
+                </View>
+                <Text style={{ fontSize: 12, lineHeight: 14, textAlign: 'center', fontWeight: enUso ? '800' : '600', color: enUso ? color.texto : color.textoSuave }} numberOfLines={2}>{t.nombre}</Text>
+              </Pressable>
+            );
+          })}
+        </View>
 
-      <Grupo titulo="Lectura">
-        <Fila titulo="Tamaño de letra" derecha={<SelectorLetra valor={ajustes.letra} alElegir={(v) => cambiar({ letra: v })} />} />
-        <Fila titulo="Letra fácil de leer" detalle="Atkinson Hyperlegible"
-          derecha={<Interruptor valor={ajustes.legible} alCambiar={(v) => cambiar({ legible: v })} etiqueta="Letra fácil de leer" />} />
-      </Grupo>
+        <Text style={{ fontSize: 13, fontWeight: '800', letterSpacing: 1, color: color.textoSuave, marginTop: 6 }}>OPCIONES</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+          <Baldosa lado={lado} icono="moon" titulo="Modo oscuro automático" estado={ajustes.oscuroAuto ? 'Sí' : 'No'} encendida={ajustes.oscuroAuto}
+            etiqueta="Modo oscuro automático: Noche de cóndor si tu teléfono está oscuro" onPress={() => cambiar({ oscuroAuto: !ajustes.oscuroAuto })} />
+          <Baldosa lado={lado} titulo={`Letra ${letra.t.toLowerCase()}`} etiqueta={`Tamaño de letra: ${letra.t}. Tocar para ${siguienteLetra.t}`}
+            centro={<Text style={{ fontSize: letra.tam, lineHeight: letra.tam + 2, fontWeight: '800', color: color.bosque }}>Aa</Text>}
+            estado={`${LETRAS.indexOf(letra) + 1}/3`} onPress={() => cambiar({ letra: siguienteLetra.v })} />
+          <Baldosa lado={lado} icono="glasses" titulo="Letra fácil de leer" estado={ajustes.legible ? 'Sí' : 'No'} encendida={ajustes.legible}
+            etiqueta="Letra fácil de leer (Atkinson Hyperlegible)" onPress={() => cambiar({ legible: !ajustes.legible })} />
+          <Baldosa lado={lado} icono="notifications" titulo="Aves de temporada" estado={prefs.avisos ? 'Sí' : 'No'} encendida={prefs.avisos}
+            etiqueta="Aviso de aves de temporada: solo cuando llega o se va un ave que te falta, unas pocas veces al año" onPress={() => { if (prefs.avisos) desactivarAvisos(); else activarAvisos(vistas); }} />
+          <Baldosa lado={lado} icono="calendar" titulo="Plan de fin de semana" estado={prefs.avisos && prefs.planFinde ? 'Sí' : 'No'} encendida={!!(prefs.avisos && prefs.planFinde)}
+            etiqueta="Aviso del jueves con un lugar cercano y cuántas aves te faltan ahí; necesita avisos encendidos"
+            onPress={() => { if (!prefs.avisos) { activarAvisos(vistas).then(() => { cambiarPrefs({ planFinde: true }); programarAvisos(vistas); }); } else { cambiarPrefs({ planFinde: !prefs.planFinde }); programarAvisos(vistas); } }} />
+          <Baldosa lado={lado} icono="play-circle" titulo="Ver la bienvenida" etiqueta="Ver la bienvenida otra vez"
+            onPress={() => { cambiarPrefs({ bienvenida: false }); router.replace('/'); }} />
+          <Baldosa lado={lado} icono="ribbon" titulo="Créditos y licencias" etiqueta="Créditos y licencias" onPress={() => router.push('/creditos')} />
+        </View>
 
-      <Grupo titulo="Avisos">
-        <Fila titulo="Aves de temporada" detalle="Solo cuando llega o se va un ave que te falta. Unas pocas veces al año."
-          derecha={<Interruptor valor={prefs.avisos} alCambiar={(v) => { if (v) activarAvisos(vistas); else desactivarAvisos(); }} etiqueta="Avisos de aves de temporada" />} />
-        {prefs.avisos && (
-          <Fila titulo="Plan de fin de semana" detalle="Los jueves: un lugar cercano y cuántas aves te faltan ahí"
-            derecha={<Interruptor valor={!!prefs.planFinde} alCambiar={(v) => { cambiarPrefs({ planFinde: v }); programarAvisos(vistas); }} etiqueta="Plan de fin de semana los jueves" />} />
-        )}
-      </Grupo>
-
-      <Grupo>
-        <Fila titulo="Créditos y licencias" onPress={() => router.push('/creditos')} derecha={flecha} />
-      </Grupo>
-
-      <View style={{ flexDirection: 'row', gap: 8, paddingHorizontal: 6 }}>
-        <Ionicons name="lock-closed-outline" size={16} color={color.textoSuave} />
-        <Text style={{ flex: 1, fontSize: 13, color: color.textoSuave }}>Tus avistamientos y tu configuración quedan solo en tu teléfono.</Text>
+        <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center', marginTop: 4 }}>
+          <Ionicons name="lock-closed" size={14} color={color.textoSuave} />
+          <Text style={{ flex: 1, fontSize: 13, color: color.textoSuave }}>Todo queda solo en tu teléfono. Avisos solo por temporada, sin rachas.</Text>
+        </View>
       </View>
     </ScrollView>
   );

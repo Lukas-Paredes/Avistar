@@ -12,6 +12,7 @@ import { SONIDOS, TAMANOS } from '../../datos/pistas';
 import { GrillaLugares, useOrdenCercania } from '../../componentes/Cercania';
 import { Pluma } from '../../componentes/Marca';
 import { Lamina } from '../../componentes/Lamina';
+import { gruposDeBusqueda } from '../../datos/busqueda';
 import { Pestanas, Segmentos } from '../../componentes/Pestanas';
 import { Text } from '../../componentes/Texto';
 import { buscarEspecies, especie, especies, especiesDelSur, fuenteFoto, lugar, lugaresVisibles, MESES } from '../../datos';
@@ -160,6 +161,9 @@ export default function Album() {
         </View>
       )}
 
+      {buscando && gruposDeBusqueda(q).length > 0 && (
+        <Text style={{ fontSize: 14, color: color.textoSuave }}>Incluye {gruposDeBusqueda(q).map((g) => g.nombre.toLowerCase()).join(' y ')}.</Text>
+      )}
       {buscando && datos.length === 0 && <Text style={{ fontSize: 17, color: color.textoSuave }}>No encontramos esa ave. Prueba con otro nombre.</Text>}
     </View>
   );

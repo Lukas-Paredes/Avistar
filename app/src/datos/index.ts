@@ -6,6 +6,7 @@ import lugaresJson from './reales/lugares.json';
 import zonasJson from './reales/zonas.json';
 import presenciaJson from './reales/presencia.json';
 import textosJson from './reales/textos.json';
+import { buscarAves, normalizar } from './busqueda';
 import { FOTOS, PROPORCION } from './reales/fotos.generado';
 import type { ArchivoEspecies, ColeccionLugares, Lugar, Nivel, Presencia, SeleccionLugar, TextoAve } from './tipos';
 
@@ -55,13 +56,9 @@ const textosPorId = new Map((textosJson as { textos: TextoAve[] }).textos.map((t
 export const textoDe = (id: string) => textosPorId.get(id);
 
 /** Quita tildes y mayúsculas para buscar. */
-export const normalizar = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-export function buscarEspecies(q: string) {
-  const n = normalizar(q.trim());
-  if (!n) return especies;
-  return especies.filter((e) =>
-    [e.nombre_comun, e.nombre_cientifico, ...(e.otros_nombres ?? [])].some((x) => normalizar(x).includes(n)));
-}
+export { normalizar } from './busqueda';
+/** Busca con palabras comunes ("búho", "loro"), sin acentos y perdonando faltas. Ver datos/busqueda.ts. */
+export const buscarEspecies = (q: string) => buscarAves(especies, q);
 export function buscarLugares(q: string) {
   const n = normalizar(q.trim());
   return n ? lugaresVisibles.filter((l) => normalizar(l.properties.nombre).includes(n)) : lugaresVisibles;
