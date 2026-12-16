@@ -14,7 +14,9 @@ import { useEstado } from '../../almacen/Estado';
 import { Boton, s } from '../../componentes/ui';
 import { especie, fuenteFoto, lugar } from '../../datos';
 import { Image } from 'expo-image';
-import { FranjaPlumaje, LOGO_BLANCO, Pluma } from '../../componentes/Marca';
+import { FranjaPlumaje } from '../../componentes/Marca';
+import { Bosque, percha } from '../../componentes/chucao/Bosque';
+import { Chucao } from '../../componentes/chucao/Chucao';
 import { color } from '../../tema';
 import { pasito } from '../../almacen/Preferencias';
 
@@ -62,7 +64,10 @@ export default function Compartir() {
       <Stack.Screen options={{ title: nueva ? '¡Pah!' : 'Compartir' }} />
       {nueva && (
         <View accessible accessibilityLiveRegion="polite" style={{ gap: 2 }}>
-          <Text style={{ fontSize: 26, fontWeight: '800', color: color.texto }} accessibilityRole="header">¡Pah! Nueva en tu álbum</Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <Chucao tamano={56} traje="plumaje" pose="celebra" animacion={menos ? null : 'salto'} borde={color.fondo} />
+            <Text style={{ flex: 1, fontSize: 26, fontWeight: '800', color: color.texto }} accessibilityRole="header">¡Pah! Nueva en tu álbum</Text>
+          </View>
           <Text style={{ fontSize: 16, color: color.textoSuave }}>{e.nombre_comun} es tu ave n° {numero}.</Text>
         </View>
       )}
@@ -71,10 +76,10 @@ export default function Compartir() {
       <View ref={marco} collapsable={false} accessible accessibilityLabel={texto}
         style={{ width: '100%', maxWidth: 420, alignSelf: 'center', aspectRatio: 4 / 5, borderRadius: 18, overflow: 'hidden', backgroundColor: color.osc }}>
         {foto ? <Image source={foto} style={{ position: 'absolute', width: '100%', height: '100%' }} contentFit="cover" />
-          : <View style={{ position: 'absolute', top: 0, bottom: 120, left: 0, right: 0, alignItems: 'center', justifyContent: 'center' }}><Pluma alto={120} raquis={color.osc} /></View>}
+          : <SinFoto />}
         <View style={{ position: 'absolute', top: 14, left: 14, flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: color.osc, borderRadius: 99, paddingVertical: 6, paddingLeft: 8, paddingRight: 12 }}>
-          <Image source={LOGO_BLANCO} style={{ width: 22, height: 22 }} contentFit="contain" />
-          <Text style={{ fontSize: 15, fontWeight: '800', color: '#FFFFFF' }}>Avistar</Text>
+          <Chucao tamano={26} tinta="#FFFFFF" borde={color.osc} />
+          <Text style={{ fontSize: 15, fontWeight: '800', color: '#FFFFFF' }}>avistar</Text>
         </View>
         <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: color.osc, paddingHorizontal: 16, paddingTop: 14, paddingBottom: 12, gap: 3 }}>
           <Text style={{ fontSize: 12, fontWeight: '700', letterSpacing: 1, color: color.acentoClaro }}>AVISTÉ UN</Text>
@@ -95,6 +100,19 @@ export default function Compartir() {
       </Pressable>
       {mensaje && <Text style={s.texto}>{mensaje}</Text>}
       <Text style={s.textoSuave}>Se comparte solo esta imagen: el ave, el lugar y la fecha. Nunca tu ubicación exacta. Si la foto no es tuya, lleva el nombre de su autor y su licencia.</Text>
+    </View>
+  );
+}
+
+/** Sin foto del ave: el bosque de papel recortado con el chucao parado en el tronco. */
+function SinFoto() {
+  const [caja, setCaja] = useState({ w: 0, h: 0 });
+  const p = percha(caja.w, caja.h);
+  const t = 110 * p.escala;
+  return (
+    <View style={{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0 }} onLayout={(e) => setCaja({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height - 110 })}>
+      {caja.w > 0 && <Bosque ancho={caja.w} alto={caja.h} />}
+      {caja.w > 0 && <Chucao tamano={t} pose="alerta" borde="#6B4A33" parpadea={false} style={{ position: 'absolute', left: p.x - t * 0.6, top: p.y - t * 0.8 }} />}
     </View>
   );
 }

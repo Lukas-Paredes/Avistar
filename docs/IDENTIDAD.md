@@ -72,6 +72,21 @@ Reglas de contraste (revisadas con WCAG y simulación de daltonismo):
 - **Elige tu plumaje**: una tarjeta por plumaje con foto redonda, nombre, frase, franja de 7 colores y la acción en el mismo lugar ("En uso" o "Usar").
 - Esquinas: tarjetas 18 a 22 px, chips y pestaña activa redondos. Toques de al menos 44 px.
 
+## El chucao (logo y compañero)
+
+Propuesta "Mascota", aprobada por Lucas el 16 dic 2026. Es un **sistema de formas**, no una imagen: `herramientas/formas_chucao.py` es la única fuente y escribe `app/src/componentes/chucao/formas.json` (lo lee la app) y los SVG de `app/assets/fuente-svg/` (`node app/scripts/dibujar-iconos.js` los pasa a PNG).
+
+- **Piezas** (10): pluma de atrás, pluma de adelante, cuerpo, flancos con 2 zigzag blancos, mejilla gris, pecho naranja, ceja, pico y ojo (blanco, pupila, brillo). Las plumas de la cola giran en su base: así cambia la pose.
+- **Trajes**: `natural` (el chucao de verdad: ícono, splash, láminas, marco) y uno por plumaje (`siete`, `carpintero`, `noche`; en Chucao es el natural). Dentro de la app el compañero se viste con el plumaje elegido (`traje="plumaje"`).
+- **Una tinta**: silueta de un color con el ojo calado. Encabezado de Explorar (color `bosque`), sello del marco de compartir (blanco sobre `osc`) e ícono monocromo de Android.
+- **Poses**: parado, alerta (cola más parada), celebra (cola en abanico, para el ¡Pah!) y durmiendo (cola baja, ojo cerrado).
+- **Movimientos**: llegar (cae saltando al tronco), salto, buscar (mira a un lado y al otro), respirar (dormido) y parpadeo. Con "Reducir movimiento" del teléfono no se mueve nada.
+- **Nunca**: ojos enormes, caritas humanas, ropa ni accesorios. Es compañero, no profesor.
+
+**Bosque de papel recortado**: coigües con copa en pisos, nalcas, helechos, un volcán nevado y un tronco caído donde se para el chucao. Capas planas separadas por un borde color cielo (como papel cortado). Dos paletas: día y noche (azul `#1E2B57`, la del splash del sistema).
+
+**Dónde va**: ícono adaptativo (chucao al 62 % sobre azul), splash del sistema (azul con el chucao) y luego la entrada animada (el bosque amanece, el chucao salta al tronco y aparece "avistar"; se salta tocando), bienvenida en 3 láminas (binoculares, lámina que se pega con ¡Pah!, La Pajarera), estados vacíos ("buscando" en álbum, postales y guardadas; "durmiendo" sin señal en La Pajarera), ¡Pah! al marcar y marco de compartir (sello en un color; si no hay foto, el bosque con el chucao). Maqueta tocable: https://claude.ai/artifact/6ucWyC6jjzKjGbeqEHmUik
+
 ## Ojo con licencias
 
 - Las fotos de la maqueta son de Wikimedia Commons (CC BY y CC BY-SA, créditos en la maqueta). Siete colores: Hector Bottai, CC BY-SA 4.0. Carpintero negro: Serge Ouachée, CC BY-SA 3.0. Cisne: Jason Quinn, CC BY-SA 3.0. Cóndor: Martin St-Amant, CC BY-SA 3.0.
