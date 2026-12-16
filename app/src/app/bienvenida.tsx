@@ -113,7 +113,7 @@ export default function Bienvenida() {
           <Pressable onPress={() => setAvisos(!avisos)} accessibilityRole="checkbox" accessibilityState={{ checked: avisos }}
             style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56, paddingVertical: 6 }}>
             <Ionicons name={avisos ? 'checkbox' : 'square-outline'} size={26} color={color.bosque} />
-            <Text style={{ flex: 1, fontSize: 16, lineHeight: 22, color: color.texto }}>Avísame qué aves llegan y un plan para el fin de semana (máximo 2 veces por semana)</Text>
+            <Text style={{ flex: 1, fontSize: 16, lineHeight: 22, color: color.texto }}>Avísame cuando llegue o se vaya un ave de temporada (unas pocas veces al año)</Text>
           </Pressable>
           {puntos}
           <BotonGrande texto="Ninguna todavía" suave onPress={() => terminar()} />

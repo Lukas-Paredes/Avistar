@@ -1,4 +1,5 @@
-// Mi álbum: Láminas (Mundos, Parques o Todas), Logros, Postales (tus avistamientos para compartir) y Por ver.
+// Mi álbum: lo tuyo, en casa. Láminas (Mundos, Parques o Todas), Logros, Salidas (dudas por resolver y postales) y Guardadas.
+// Minijuego del día cuando quieras: sin rachas ni presión.
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
@@ -6,6 +7,8 @@ import { useMemo, useRef, useState } from 'react';
 import { FlatList, Pressable, ScrollView, Switch, TextInput, useWindowDimensions, View } from 'react-native';
 import { useEstado } from '../../almacen/Estado';
 import { useGuardadas } from '../../almacen/Guardadas';
+import { quitarDuda, useDudas } from '../../almacen/Dudas';
+import { SONIDOS, TAMANOS } from '../../datos/pistas';
 import { GrillaLugares, useOrdenCercania } from '../../componentes/Cercania';
 import { Pluma } from '../../componentes/Marca';
 import { Lamina } from '../../componentes/Lamina';
@@ -30,10 +33,11 @@ type Vista = 'mundos' | 'parques' | 'todas';
 export default function Album() {
   const { vistas, avistamientos } = useEstado();
   const guardadas = useGuardadas();
+  const dudas = useDudas();
   const ordenCercania = useOrdenCercania();
   const [q, setQ] = useState('');
   const [vista, setVista] = useState<Vista>('mundos');
-  const [seccion, setSeccion] = useState<'laminas' | 'logros' | 'postales' | 'guardadas'>('laminas');
+  const [seccion, setSeccion] = useState<'laminas' | 'logros' | 'salidas' | 'guardadas'>('laminas');
   const [mundo, setMundo] = useState(MUNDOS[0]?.id ?? '');
   const [soloSur, setSoloSur] = useState(true);
   const delSur = useMemo(() => especiesDelSur(), []);
@@ -60,7 +64,7 @@ export default function Album() {
 
   const selectorSeccion = (
     <Pestanas desplazable valor={seccion} onCambio={setSeccion}
-      opciones={[['laminas', 'Láminas', vistas.size], ['logros', 'Logros', logros], ['postales', 'Postales'], ['guardadas', 'Guardadas', guardadas.size]] as const} />
+      opciones={[['laminas', 'Láminas', vistas.size], ['logros', 'Logros', logros], ['salidas', 'Salidas', dudas.length || undefined], ['guardadas', 'Guardadas', guardadas.size]] as const} />
   );
 
   const cabecera = (
@@ -74,6 +78,19 @@ export default function Album() {
           <Text style={{ fontSize: 16, fontWeight: '800', color: '#FFFFFF' }}>{logros === 0 ? 'Gana logros para pintarlo' : `${logros} de 7 franjas`}</Text>
         </View>
         <Ionicons name="chevron-forward" size={20} color="#FFFFFF" />
+      </Pressable>
+
+      {/* Minijuego del día: cuando quieras, sin rachas. Un solo minijuego (5 cantos del sur). */}
+      <Pressable onPress={() => router.push('/oido')} accessibilityRole="button" accessibilityLabel="Minijuego del día: 5 cantos del sur. Cuando quieras, sin rachas."
+        style={{ flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: color.tarjeta, borderRadius: 20, padding: 12, borderWidth: 1, borderColor: color.borde }}>
+        <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: color.acento, alignItems: 'center', justifyContent: 'center' }}>
+          <Ionicons name="musical-notes" size={22} color={color.acentoTexto} />
+        </View>
+        <View style={{ flex: 1 }}>
+          <Text style={{ fontSize: 16, fontWeight: '800', color: color.texto }}>Minijuego del día</Text>
+          <Text style={{ fontSize: 13, color: color.textoSuave }}>5 cantos del sur · cuando quieras, sin rachas</Text>
+        </View>
+        <Ionicons name="chevron-forward" size={20} color={color.textoSuave} />
       </Pressable>
 
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: color.tarjeta, borderRadius: 16, paddingHorizontal: 14, borderWidth: 1.5, borderColor: color.riel }}>
@@ -147,7 +164,7 @@ export default function Album() {
     </View>
   );
 
-  if (seccion === 'logros' || seccion === 'postales') {
+  if (seccion === 'logros' || seccion === 'salidas') {
     const pestanas = (
       selectorSeccion
     );
@@ -193,10 +210,38 @@ export default function Album() {
             </>
           );
         })()}
-        {seccion === 'postales' && avistamientos.length === 0 && (
-          <EstadoVacio tipo="buscando" titulo="Sin postales todavía" texto="Cuando marques un avistamiento, aquí queda su postal para compartir." />
+        {seccion === 'salidas' && dudas.length > 0 && (
+          <Text style={{ fontSize: 18, fontWeight: '800', color: color.texto }} accessibilityRole="header">Por resolver</Text>
         )}
-        {seccion === 'postales' && avistamientos.map((a) => {
+        {seccion === 'salidas' && dudas.map((d) => {
+          const d2 = new Date(d.fecha);
+          const donde = d.lugar ? lugar(d.lugar)?.properties.nombre : 'sin lugar';
+          const que = d.sonido ? `Oí ${SONIDOS.find((s) => s.id === d.sonido)?.titulo.toLowerCase() ?? 'algo'}` : d.tamano ? `Vi una ${TAMANOS.find((t) => t.id === d.tamano)?.titulo.toLowerCase() ?? 'ave'}` : 'Algo que no pillé';
+          return (
+            <View key={d.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 10, borderRadius: 16, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde }}>
+              <Pressable onPress={() => router.push(`/identificar?duda=${d.id}`)} accessibilityRole="button" accessibilityLabel={`Retomar duda: ${que}, ${donde}`}
+                style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                <View style={{ width: 44, height: 44, borderRadius: 14, backgroundColor: color.acento, alignItems: 'center', justifyContent: 'center' }}>
+                  <Text style={{ fontSize: 24, fontWeight: '800', color: color.acentoTexto }}>?</Text>
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={{ fontSize: 16, fontWeight: '800', color: color.texto }}>{que}</Text>
+                  <Text style={{ fontSize: 14, color: color.textoSuave }} numberOfLines={1}>{d2.getDate()} de {MESES[d2.getMonth()].toLowerCase()} · {donde}{d.candidatas.length ? ` · ${d.candidatas.length} candidatas` : ''}</Text>
+                </View>
+              </Pressable>
+              <Pressable onPress={() => quitarDuda(d.id)} accessibilityRole="button" accessibilityLabel="Olvidar esta duda" style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}>
+                <Ionicons name="close" size={22} color={color.textoSuave} />
+              </Pressable>
+            </View>
+          );
+        })}
+        {seccion === 'salidas' && avistamientos.length > 0 && (
+          <Text style={{ fontSize: 18, fontWeight: '800', color: color.texto, marginTop: dudas.length ? 8 : 0 }} accessibilityRole="header">Postales</Text>
+        )}
+        {seccion === 'salidas' && avistamientos.length === 0 && dudas.length === 0 && (
+          <EstadoVacio tipo="buscando" titulo="Sin salidas todavía" texto="Cuando marques un ave o guardes una duda, queda aquí." />
+        )}
+        {seccion === 'salidas' && avistamientos.map((a) => {
           const e = especie(a.especie);
           if (!e) return null;
           const d = new Date(a.fecha);

@@ -6,9 +6,9 @@ import { router } from 'expo-router';
 import type { ReactNode } from 'react';
 import { Pressable, ScrollView, Switch, View } from 'react-native';
 import { useAjustes, type TamanoLetra } from '../almacen/Ajustes';
-import { activarAvisos, desactivarAvisos } from '../almacen/Avisos';
+import { activarAvisos, desactivarAvisos, programarAvisos } from '../almacen/Avisos';
 import { useEstado } from '../almacen/Estado';
-import { usePrefs } from '../almacen/Preferencias';
+import { cambiarPrefs, usePrefs } from '../almacen/Preferencias';
 import { Pluma } from '../componentes/Marca';
 import { Text } from '../componentes/Texto';
 import { color, TEMAS } from '../tema';
@@ -94,8 +94,12 @@ export default function Configuracion() {
       </Grupo>
 
       <Grupo titulo="Avisos">
-        <Fila titulo="Avisos de aves" detalle="Máximo 2 por semana: lunes y jueves"
-          derecha={<Interruptor valor={prefs.avisos} alCambiar={(v) => { if (v) activarAvisos(vistas); else desactivarAvisos(); }} etiqueta="Avisos de aves, máximo 2 por semana" />} />
+        <Fila titulo="Aves de temporada" detalle="Solo cuando llega o se va un ave que te falta. Unas pocas veces al año."
+          derecha={<Interruptor valor={prefs.avisos} alCambiar={(v) => { if (v) activarAvisos(vistas); else desactivarAvisos(); }} etiqueta="Avisos de aves de temporada" />} />
+        {prefs.avisos && (
+          <Fila titulo="Plan de fin de semana" detalle="Los jueves: un lugar cercano y cuántas aves te faltan ahí"
+            derecha={<Interruptor valor={!!prefs.planFinde} alCambiar={(v) => { cambiarPrefs({ planFinde: v }); programarAvisos(vistas); }} etiqueta="Plan de fin de semana los jueves" />} />
+        )}
       </Grupo>
 
       <Grupo>

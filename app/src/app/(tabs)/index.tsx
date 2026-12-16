@@ -2,7 +2,6 @@
 // aves del mes, desafío del mes, ave incógnita del día y regiones. Pocas cifras, muchas fotos.
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -12,23 +11,19 @@ import { useUbicacion } from '../../almacen/Ubicacion';
 import { Anillo } from '../../componentes/Anillo';
 import { BotonCercania, nombreSinTipo, TIPO_LUGAR } from '../../componentes/Cercania';
 import { FotoAve } from '../../componentes/FotoAve';
-import { Image } from 'expo-image';
-import { BarraQueCrece } from '../../componentes/Marca';
 import { FotoLugar } from '../../componentes/Tarjetas';
 import { Text } from '../../componentes/Texto';
 import { especies, lugaresVisibles, MESES, mesActual } from '../../datos';
 import { textoDistancia } from '../../datos/geo';
-import { aveDeLogro, proximoLogro } from '../../datos/logros';
 import {
   avesCercaEsteMes, avesDelLugar, avesParaVerAhora, esDestacado, fichaLugar, lugaresDelSur, nombreCorto, PILOTO, regionDe, slug, subzonaDe,
 } from '../../datos/explorar';
-import { Canto } from '../../componentes/Canto';
 import type { Especie, Lugar } from '../../datos/tipos';
-import { pasito, prefsListas, leerPrefs, cambiarPrefs, usePrefs, type Paso } from '../../almacen/Preferencias';
+import { prefsListas, leerPrefs, cambiarPrefs, usePrefs } from '../../almacen/Preferencias';
 import { programarAvisos } from '../../almacen/Avisos';
 import { despedidas, llegadas, semana } from '../../datos/temporada';
 import { Chucao } from '../../componentes/chucao/Chucao';
-import { color, temaActual } from '../../tema';
+import { color } from '../../tema';
 
 function Seccion({ texto, accion, onPress }: { texto: string; accion?: string; onPress?: () => void }) {
   return (
@@ -52,48 +47,6 @@ const ESTACIONES = [
 ];
 
 const esDestacadoOParque = (l: Lugar) => l.properties.tipo === 'parque' || esDestacado(l);
-
-const PASOS: { id: Paso; texto: string; ir?: string }[] = [
-  { id: 'canto', texto: 'Escucha el canto de un ave' },
-  { id: 'guardar', texto: 'Guarda un ave con ☆' },
-  { id: 'parque', texto: 'Abre la ficha de un parque' },
-  { id: 'minijuego', texto: 'Juega el minijuego del día' },
-  { id: 'oido', texto: 'Entrena el oído', ir: '/oido' },
-  { id: 'marcar', texto: 'Marca un avistamiento', ir: '/anotar' },
-  { id: 'postal', texto: 'Comparte una postal' },
-];
-
-/** "Tu primera semana": 7 pasitos para conocer la app. Se muestra 14 días desde la bienvenida o hasta completarlos. */
-function PrimeraSemana() {
-  const prefs = usePrefs();
-  if (!prefs.bienvenida || !prefs.inicio) return null;
-  const dias = (Date.now() - new Date(prefs.inicio).getTime()) / 864e5;
-  const hechos = PASOS.filter((p) => prefs.pasos.includes(p.id)).length;
-  if (dias > 14 || (hechos === PASOS.length && dias > 1)) return null;
-  return (
-    <>
-      <Seccion texto="Tu primera semana" />
-      <View style={{ marginHorizontal: 16, padding: 14, borderRadius: 20, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde, gap: 6 }}>
-        <Text style={{ fontSize: 15, color: color.textoSuave }}>{hechos === PASOS.length ? '¡Pah! Completaste tu primera semana.' : `${hechos} de ${PASOS.length} pasitos. Uno por día está bien.`}</Text>
-        <View style={{ flexDirection: 'row', gap: 4, marginBottom: 4 }}>
-          {PASOS.map((p, i) => <View key={p.id} style={{ flex: 1, height: 6, borderRadius: 3, backgroundColor: prefs.pasos.includes(p.id) ? temaActual.plumaje[i % 7] : color.borde }} />)}
-        </View>
-        {/* Solo los 2 siguientes pasitos, para que no ocupe media pantalla. */}
-        {PASOS.filter((p) => !prefs.pasos.includes(p.id)).slice(0, 2).map((p) => {
-          const hecho = false;
-          return (
-            <Pressable key={p.id} disabled={hecho || !p.ir} onPress={() => p.ir && router.push(p.ir as never)} accessibilityRole={p.ir && !hecho ? 'button' : 'text'}
-              accessibilityState={{ checked: hecho }} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 40 }}>
-              <Ionicons name={hecho ? 'checkmark-circle' : 'ellipse-outline'} size={22} color={hecho ? color.bosque : color.textoSuave} />
-              <Text style={{ flex: 1, fontSize: 16, color: hecho ? color.textoSuave : color.texto, textDecorationLine: hecho ? 'line-through' : 'none' }}>{p.texto}</Text>
-              {p.ir && !hecho && <Ionicons name="chevron-forward" size={18} color={color.textoSuave} />}
-            </Pressable>
-          );
-        })}
-      </View>
-    </>
-  );
-}
 
 /** "Tu salida de hoy": solo si marcaste algo hoy. */
 function SalidaDeHoy() {
@@ -192,20 +145,12 @@ export default function Inicio() {
   // Primero las muy probables; si son pocas, se suman las que se ven a veces.
   const muyProb = delParque.filter((a) => a.nivelMes === 'muy_probable');
   const avesParque = muyProb.length >= 4 ? muyProb : delParque;
-  const logro = proximoLogro(avistamientos);
   // Aves de temporada: solo las que van y vienen (visitantes de verano o de invierno) y que están aquí este mes.
   const nuevas = useMemo(() => new Set(llegadas(mes).map((e) => e.id)), [mes]);
   const seVan = useMemo(() => new Set(despedidas(mes).map((e) => e.id)), [mes]);
   const temporada = useMemo(() => especies.filter((e) => (e.estatus === 'visitante_estival' || e.estatus === 'visitante_invernal')
     && e.meses_presente?.includes(mes) && (e.zona_piloto === 'habitual' || e.zona_piloto === 'ocasional') && e.foto && !e.sensible)
     .sort((a, b) => Number(nuevas.has(b.id) || seVan.has(b.id)) - Number(nuevas.has(a.id) || seVan.has(a.id))), [mes, nuevas, seVan]);
-  // Ave incógnita del día: cambia cada día; con foto y canto, nunca aves sensibles.
-  const incognita = useMemo(() => {
-    const op = avesParaVerAhora(mes).filter((e) => e.foto && e.sonido && !e.sensible);
-    const dia = Math.floor(Date.now() / 864e5);
-    return op.length ? op[dia % op.length] : undefined;
-  }, [mes]);
-  const aveLogro = logro ? aveDeLogro(logro, vistas) : undefined;
 
   return (
     <View style={{ flex: 1, backgroundColor: color.fondo }}>
@@ -243,6 +188,19 @@ export default function Inicio() {
           <Text style={{ fontSize: 16, fontWeight: '800', color: '#FFFFFF' }}>Mapa <Text style={{ fontSize: 11, fontWeight: '800', color: color.acentoClaro }}>BETA</Text></Text>
         </Pressable>
       </View>
+
+      {/* ¿Qué ave es?: la pregunta de terreno. Sin IA: parque + mes + lo que oíste o viste. */}
+      <Pressable onPress={() => router.push('/identificar')} accessibilityRole="button" accessibilityLabel="¿Qué ave es? La escuché, la vi o sé su nombre"
+        style={{ marginHorizontal: 16, marginTop: 14, flexDirection: 'row', gap: 12, alignItems: 'center', minHeight: 72, borderRadius: 20, backgroundColor: color.osc, paddingHorizontal: 14 }}>
+        <View style={{ width: 44, height: 44, borderRadius: 14, backgroundColor: color.acento, alignItems: 'center', justifyContent: 'center' }}>
+          <Text style={{ fontSize: 26, fontWeight: '800', color: color.acentoTexto }}>?</Text>
+        </View>
+        <View style={{ flex: 1 }}>
+          <Text style={{ color: '#FFFFFF', fontWeight: '800', fontSize: 18 }}>¿Qué ave es?</Text>
+          <Text style={{ color: 'rgba(255,255,255,0.85)', fontSize: 14 }}>La escuché · La vi · Sé su nombre</Text>
+        </View>
+        <Ionicons name="chevron-forward" size={22} color="#FFFFFF" />
+      </Pressable>
 
       <SalidaDeHoy />
 
@@ -316,25 +274,6 @@ export default function Inicio() {
       />
       {!distancias && <View style={{ paddingHorizontal: 16, marginTop: 10 }}><BotonCercania texto="Ordenar por cercanía" /></View>}
 
-      <PrimeraSemana />
-
-      {/* Tu próximo logro */}
-      {logro && <Seccion texto="Tu próximo logro" accion="Ver todos" onPress={() => router.push('/logros')} />}
-      {logro && (
-        <Pressable onPress={() => router.push('/logros')} accessibilityRole="button" accessibilityLabel={`Próximo logro: ${logro.titulo}`}
-          style={{ marginHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 12, padding: 10, borderRadius: 18,
-            backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde, minHeight: 56 }}>
-          {aveLogro && <View style={{ width: 48 }}><FotoAve especie={aveLogro} vista={false} alto={48} atenuar={false} /></View>}
-          <View style={{ flex: 1, gap: 6 }}>
-            <Text style={{ fontSize: 15, fontWeight: '700', color: color.texto }} numberOfLines={1}>{logro.titulo}</Text>
-            <View style={{ height: 6, borderRadius: 3, backgroundColor: color.borde, overflow: 'hidden' }}>
-              <BarraQueCrece pct={Math.max(4, (logro.progreso(avistamientos) / logro.meta) * 100)} color={color.bosque} alto={6} />
-            </View>
-          </View>
-          <Ionicons name="chevron-forward" size={20} color={color.textoSuave} />
-        </Pressable>
-      )}
-
       {/* Este mes en (el lugar que estás mirando) */}
       {parque && avesParque.length > 0 && (
         <>
@@ -379,21 +318,6 @@ export default function Inicio() {
         </>
       )}
 
-      {incognita && <AveIncognita e={incognita} />}
-
-      <Seccion texto="Entrena el oído" />
-      <Pressable onPress={() => router.push('/oido')} accessibilityRole="button" accessibilityLabel="Entrena el oído: 5 cantos de tu zona"
-        style={{ marginHorizontal: 16, padding: 16, borderRadius: 20, backgroundColor: color.osc, flexDirection: 'row', alignItems: 'center', gap: 14 }}>
-        <View style={{ width: 52, height: 52, borderRadius: 26, backgroundColor: color.acento, alignItems: 'center', justifyContent: 'center' }}>
-          <Ionicons name="musical-notes" size={26} color={color.acentoTexto} />
-        </View>
-        <View style={{ flex: 1 }}>
-          <Text style={{ fontSize: 18, fontWeight: '800', color: '#FFFFFF' }}>5 cantos del sur</Text>
-          <Text style={{ fontSize: 15, color: 'rgba(255,255,255,0.85)' }}>En el bosque, las aves se oyen antes de verse. Escucha y elige la foto.</Text>
-        </View>
-        <Ionicons name="chevron-forward" size={22} color="#FFFFFF" />
-      </Pressable>
-
       {/* Regiones del sur y el resto de Chile */}
       <Seccion texto="Por región" />
       <View style={{ paddingHorizontal: 16, gap: 8 }}>
@@ -420,65 +344,3 @@ export default function Inicio() {
   );
 }
 
-/** Ave incógnita del día (minijuego): una foto muy de cerca y su canto, 4 opciones. Al elegir: ¡Pah! y su nombre. Nunca silueta. */
-function AveIncognita({ e }: { e: Especie }) {
-  // Recuerda la respuesta del día (solo en el teléfono): al volver, no se puede jugar de nuevo hasta mañana.
-  const dia = Math.floor(Date.now() / 864e5);
-  const [elegida, setElegidaEstado] = useState<string | null>(null);
-  useEffect(() => {
-    AsyncStorage.getItem(CLAVE_MINIJUEGO).then((v) => { const x = v ? JSON.parse(v) : null; if (x?.dia === dia) setElegidaEstado(x.elegida); }).catch(() => {});
-  }, [dia]);
-  const setElegida = (id: string) => { setElegidaEstado(id); pasito('minijuego'); AsyncStorage.setItem(CLAVE_MINIJUEGO, JSON.stringify({ dia, elegida: id })).catch(() => {}); };
-  const opciones = useMemo(() => {
-    // 3 aves más del sur, con foto, elegidas según el día; en orden fijo para el día.
-    const otras = especies.filter((x) => x.id !== e.id && x.foto && !x.sensible && x.zona_piloto === 'habitual');
-    const tres = [...new Set([0, 1, 2, 3].map((k) => otras[(dia * 7 + k * 53) % otras.length]).filter(Boolean))].slice(0, 3);
-    const todas = [e, ...tres];
-    return todas.sort((a, b) => ((a.id.length * 31 + dia) % 7) - ((b.id.length * 31 + dia) % 7));
-  }, [e, dia]);
-  const listo = elegida != null;
-  const acerto = elegida === e.id;
-  return (
-    <>
-      <Seccion texto="Minijuego del día" />
-      <View style={{ marginHorizontal: 16, borderRadius: 20, overflow: 'hidden', backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde }}>
-        <View style={{ height: 200, overflow: 'hidden' }}>
-          {/* De cerca, pero sin cortar tanto que el ave quede fuera (antes 2.6). */}
-          <View style={{ transform: [{ scale: listo ? 1 : 1.7 }] }}>
-            <FotoAve especie={e} vista={false} alto={200} redondeo={0} atenuar={false} />
-          </View>
-        </View>
-        {e.foto && <Text style={{ fontSize: 12, color: color.textoSuave, paddingHorizontal: 14, paddingTop: 6 }} numberOfLines={1}>Foto: {e.foto.autor} · {e.foto.licencia}</Text>}
-        <View style={{ padding: 14, gap: 10 }}>
-          {listo ? (
-            <View accessibilityLiveRegion="polite">
-              <Text style={{ fontSize: 22, fontWeight: '800', color: acerto ? nivelColorOk : color.texto }}>{acerto ? '¡Pah! Le achuntaste.' : 'Casi.'}</Text>
-              <Text style={{ fontSize: 17, fontWeight: '700', color: color.texto }}>Era {e.nombre_comun}.</Text>
-            </View>
-          ) : (
-            <Text style={{ fontSize: 16, fontWeight: '700', color: color.texto }}>Mira de cerca y escucha su canto. ¿Cuál es?</Text>
-          )}
-          {e.sonido && <View style={{ flexDirection: 'row' }}><Canto sonido={e.sonido} nombre={listo ? e.nombre_comun : 'el ave incógnita'} /></View>}
-          {!listo && (
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-              {opciones.map((o) => (
-                <Pressable key={o.id} onPress={() => setElegida(o.id)} accessibilityRole="button"
-                  style={{ minHeight: 48, flexGrow: 1, flexBasis: '45%', paddingHorizontal: 12, borderRadius: 14, justifyContent: 'center', borderWidth: 1.5, borderColor: color.borde }}>
-                  <Text style={{ fontSize: 15, fontWeight: '700', color: color.texto }}>{o.nombre_comun}</Text>
-                </Pressable>
-              ))}
-            </View>
-          )}
-          {listo && (
-            <Pressable onPress={() => router.push(`/ave/${e.id}`)} accessibilityRole="button"
-              style={{ minHeight: 52, borderRadius: 999, backgroundColor: color.acento, alignItems: 'center', justifyContent: 'center' }}>
-              <Text style={{ fontSize: 16, fontWeight: '800', color: color.acentoTexto }}>Ver su ficha</Text>
-            </Pressable>
-          )}
-        </View>
-      </View>
-    </>
-  );
-}
-const nivelColorOk = '#1B6B4F';
-const CLAVE_MINIJUEGO = 'avistar.minijuego.v1';

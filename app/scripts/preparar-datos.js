@@ -162,6 +162,9 @@ escribir('textos.json', {
 const mundos = path.join(origen, 'mundos.json');
 escribir('mundos.json', fs.existsSync(mundos) ? JSON.parse(fs.readFileSync(mundos, 'utf8')) : { mundos: [], especies: {} });
 
+// Pistas para identificar sin IA (herramientas/armar_pistas.py, docs/PISTAS.md). Sin archivo, vacío.
+escribir('pistas.json', existe('pistas.json') ? leer('pistas.json') : { pistas: {} });
+
 // Qué aves hay en cada lugar y mes: llega con la Tarea 4. Mientras, vacío.
 const presencia = path.join(origen, 'presencia.json');
 escribir('presencia.json', fs.existsSync(presencia) ? JSON.parse(fs.readFileSync(presencia, 'utf8')) : []);

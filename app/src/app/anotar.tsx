@@ -83,6 +83,7 @@ export default function Anotar() {
   const [qLugar, setQLugar] = useState('');
   const [otro, setOtro] = useState(false);
   const [confirmar, setConfirmar] = useState(false);
+  const [como, setComo] = useState<'vi' | 'oi'>('vi');
 
   const elegida = especie(especieId);
   const nivel = elegida && lugarId ? nivelEn(lugarId, elegida.id, fecha.getMonth() + 1) : null;
@@ -109,7 +110,7 @@ export default function Anotar() {
     if (!lugarId && !lugarTexto.trim()) { setOtro(false); return setAbierto('donde'); }
     if (esRara && !confirmar) return setConfirmar(true);
     const f = new Date(fecha); const ahora = new Date(); f.setHours(ahora.getHours(), ahora.getMinutes());
-    const nuevo = { especie: elegida.id, lugar: lugarId, lugarTexto: lugarId ? undefined : lugarTexto.trim() || undefined, fecha: f.toISOString() };
+    const nuevo = { especie: elegida.id, lugar: lugarId, lugarTexto: lugarId ? undefined : lugarTexto.trim() || undefined, fecha: f.toISOString(), como };
     // Si venía con una foto elegida en "Subir foto", queda como tu foto de esta ave.
     if (params.foto && !misFotos[elegida.id]) ponerMiFotoDesdeUri(elegida.id, params.foto);
     const id = await anotar(nuevo);
@@ -223,6 +224,21 @@ export default function Anotar() {
               )}
               {abierto === 'donde' && selectorLugar}
 
+              {/* ¿Cómo fue? Escucharla cuenta igual que verla (la lámina lleva una oreja). */}
+              <View style={{ paddingVertical: 10, borderTopWidth: 1, borderColor: color.borde, gap: 8 }}>
+                <Text style={{ fontSize: 13, fontWeight: '700', color: color.textoSuave }}>¿Cómo fue?</Text>
+                <View style={{ flexDirection: 'row', gap: 8 }}>
+                  {([['vi', 'eye-outline', 'La vi'], ['oi', 'ear-outline', 'La escuché']] as const).map(([v, ic, t]) => (
+                    <Pressable key={v} onPress={() => setComo(v)} accessibilityRole="radio" accessibilityState={{ selected: como === v }} accessibilityLabel={t}
+                      style={{ flex: 1, minHeight: 52, borderRadius: 14, borderWidth: 1.5, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8,
+                        borderColor: como === v ? color.activo : color.borde, backgroundColor: como === v ? color.activo : 'transparent' }}>
+                      <Ionicons name={ic} size={20} color={como === v ? color.activoTexto : color.texto} />
+                      <Text style={{ fontWeight: '800', color: como === v ? color.activoTexto : color.texto }}>{t}</Text>
+                    </Pressable>
+                  ))}
+                </View>
+                {como === 'oi' && <Text style={{ fontSize: 13, color: color.textoSuave }}>Cuenta igual en tu álbum; la lámina lleva una oreja.</Text>}
+              </View>
               {elegida.sonido && <View style={{ flexDirection: 'row' }}><Canto sonido={elegida.sonido} nombre={elegida.nombre_comun} /></View>}
 
               <View style={{ paddingVertical: 10, borderTopWidth: 1, borderColor: color.borde, gap: 8 }}>

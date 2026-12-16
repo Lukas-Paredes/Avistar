@@ -1,13 +1,13 @@
-// Avisos desde el mismo teléfono (sin servidor), MÁXIMO 2 POR SEMANA (decisión de Lucas, 16 dic 2026):
-//  - lunes 19:00: aves de temporada (las que llegan, las que se van o las que están y te faltan);
-//  - jueves 19:00: plan de fin de semana (un lugar cercano, cuántas aves muy probables y cuántas te faltan).
-// Cada vez que se abre la app se borran los avisos pendientes y se programan los 2 de la semana con datos frescos.
+// Avisos desde el mismo teléfono (sin servidor). Experiencia sana: nada diario, sin rachas (Lucas, 16 dic 2026).
+//  - lunes 19:00: SOLO cuando llega o se va un ave de temporada que te falta (unas pocas veces al año, no todas las semanas);
+//  - jueves 19:00: plan de fin de semana, SOLO si la persona lo pidió en Configuración (apagado por defecto).
+// Cada vez que se abre la app se borran los avisos pendientes y se programan con datos frescos.
 // Nada sale del teléfono. Solo si la persona dijo que sí.
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 import { lugar, lugaresVisibles, MESES } from '../datos';
 import { avesDelLugar, esDestacado, regionDe } from '../datos/explorar';
-import { deTemporadaEn, despedidas, llegadas } from '../datos/temporada';
+import { despedidas, llegadas } from '../datos/temporada';
 import { nombreSinTipo } from '../componentes/Cercania';
 import { cambiarPrefs, leerPrefs } from './Preferencias';
 
@@ -53,11 +53,7 @@ function textoTemporada(mes: number, vistas: Set<string>) {
   if (llega) return { title: `Llegó ${llega.nombre_comun.toLowerCase()} al sur`, body: 'Viene a pasar la temporada. Mira dónde es más fácil verla.', url: `/ave/${llega.id}` };
   const seVa = despedidas(mes).find((e) => !vistas.has(e.id));
   if (seVa) return { title: `${seVa.nombre_comun} se va pronto`, body: `Después de ${MESES[mes - 1].toLowerCase()} es difícil verla. Mira dónde está ahora.`, url: `/ave/${seVa.id}` };
-  const falta = deTemporadaEn(mes).filter((e) => !vistas.has(e.id));
-  if (falta.length) {
-    const e = falta[new Date().getDate() % falta.length];
-    return { title: `${e.nombre_comun} está en el sur`, body: `Es de temporada: no está todo el año. Mira dónde verla en ${MESES[mes - 1].toLowerCase()}.`, url: `/ave/${e.id}` };
-  }
+  // Si no llega ni se va nadie, no hay aviso: mejor silencio que ruido.
   return null;
 }
 
@@ -78,7 +74,7 @@ function textoPlan(mes: number, vistas: Set<string>) {
   };
 }
 
-/** Borra lo pendiente y deja los 2 avisos de la semana (si la persona los quiere). */
+/** Borra lo pendiente y deja los avisos que correspondan (si la persona los quiere). */
 export async function programarAvisos(vistas: Set<string>) {
   if (WEB || !leerPrefs().avisos) return;
   try {
@@ -87,7 +83,7 @@ export async function programarAvisos(vistas: Set<string>) {
     await Notifications.cancelAllScheduledNotificationsAsync();
     const lunes = proximo(1); const jueves = proximo(4);
     const a = textoTemporada(lunes.getMonth() + 1, vistas);
-    const b = textoPlan(jueves.getMonth() + 1, vistas);
+    const b = leerPrefs().planFinde ? textoPlan(jueves.getMonth() + 1, vistas) : null;
     for (const [cuando, c] of [[lunes, a], [jueves, b]] as const) {
       if (!c) continue;
       await Notifications.scheduleNotificationAsync({

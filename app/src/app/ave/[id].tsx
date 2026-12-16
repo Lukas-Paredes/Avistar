@@ -50,7 +50,7 @@ const ESTATUS: Record<string, string> = {
 };
 
 export default function FichaAve() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, lugar: lugarDesde } = useLocalSearchParams<{ id: string; lugar?: string }>();
   const { vistas } = useEstado();
   const { distancias } = useUbicacion();
   const [pestana, setPestana] = useState<'conocer' | 'donde' | 'vive'>('conocer');
@@ -313,7 +313,7 @@ export default function FichaAve() {
 
       {/* Anotar avistamiento, fijo abajo */}
       <View style={{ paddingHorizontal: 16, paddingTop: 10, paddingBottom: 12, gap: 6, backgroundColor: color.fondo, borderTopWidth: 1, borderColor: color.borde }}>
-        <Pressable onPress={() => router.push(`/anotar?especie=${e.id}`)} accessibilityRole="button" accessibilityLabel={`Anotar avistamiento de ${e.nombre_comun}`}
+        <Pressable onPress={() => router.push(`/anotar?especie=${e.id}${lugarDesde ? `&lugar=${lugarDesde}` : ''}`)} accessibilityRole="button" accessibilityLabel={`Anotar avistamiento de ${e.nombre_comun}`}
           style={({ pressed }) => ({ minHeight: 54, borderRadius: 18, backgroundColor: color.acento, borderWidth: 1.5, borderColor: color.osc,
             alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8, opacity: pressed ? 0.85 : 1 })}>
           {vista && <Ionicons name="checkmark-circle" size={22} color={color.acentoTexto} />}

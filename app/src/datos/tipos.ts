@@ -96,6 +96,8 @@ export interface Avistamiento {
   lugarTexto?: string;
   fecha: string; // ISO
   nota?: string;
+  /** 'oi' si solo la escuchó (cuenta igual en el álbum); sin dato = la vio. */
+  como?: 'vi' | 'oi';
 }
 
 /** Resumen de Wikipedia en español de cada ave (CC BY-SA 4.0). Ver docs/TEXTOS.md. */

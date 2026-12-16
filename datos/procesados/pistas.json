@@ -1,0 +1,5803 @@
+{
+"version_formato": 1,
+"metodo": "sonido y donde: por familia (criterio editorial) y, en las aves marcadas revisada, una por una. colores: solo en las revisadas. tamano_cm: texto de Wikipedia en español (CC BY-SA 4.0). Es una guía gruesa para ordenar candidatas; no es un dato científico. Vacío = sin pista, no se inventa.",
+"sonidos": [
+"silbido",
+"trino",
+"grito",
+"golpes",
+"bubu"
+],
+"donde": [
+"suelo",
+"arbusto",
+"tronco",
+"arbol",
+"cielo",
+"agua"
+],
+"colores": [
+"negro",
+"cafe",
+"gris",
+"blanco",
+"naranjo",
+"rojo",
+"amarillo",
+"verde",
+"azul",
+"rosado"
+],
+"revisar": true,
+"pistas": {
+"accipiter-chilensis": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"arbol"
+],
+"colores": [],
+"tamano_cm": 37.5,
+"revisada": false
+},
+"buteo-albigula": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"arbol"
+],
+"colores": [
+"cafe",
+"blanco"
+],
+"tamano_cm": 43.0,
+"revisada": true
+},
+"buteo-polyosoma": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo"
+],
+"colores": [
+"gris",
+"blanco",
+"naranjo"
+],
+"tamano_cm": 53.5,
+"revisada": true
+},
+"buteo-ventralis": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"arbol"
+],
+"colores": [
+"cafe",
+"naranjo"
+],
+"tamano_cm": 55.0,
+"revisada": true
+},
+"circus-buffoni": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"arbol"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"circus-cinereus": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo"
+],
+"colores": [
+"gris",
+"blanco"
+],
+"tamano_cm": null,
+"revisada": true
+},
+"elanus-leucurus": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"cielo"
+],
+"colores": [
+"blanco",
+"gris",
+"negro"
+],
+"tamano_cm": 37.5,
+"revisada": true
+},
+"geranoaetus-melanoleucus": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo"
+],
+"colores": [
+"gris",
+"blanco",
+"negro"
+],
+"tamano_cm": 68.0,
+"revisada": true
+},
+"parabuteo-unicinctus": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"arbol"
+],
+"colores": [
+"cafe",
+"naranjo"
+],
+"tamano_cm": 60.0,
+"revisada": true
+},
+"megaceryle-torquata": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua",
+"arbol"
+],
+"colores": [
+"azul",
+"naranjo",
+"blanco"
+],
+"tamano_cm": null,
+"revisada": true
+},
+"anas-bahamensis": {
+"sonido": [
+"grito",
+"silbido"
+],
+"donde": [
+"agua"
+],
+"colores": [],
+"tamano_cm": 48.5,
+"revisada": false
+},
+"anas-flavirostris": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"agua"
+],
+"colores": [
+"cafe",
+"amarillo"
+],
+"tamano_cm": 40.5,
+"revisada": true
+},
+"anas-georgica": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"agua"
+],
+"colores": [
+"cafe",
+"amarillo"
+],
+"tamano_cm": 51.0,
+"revisada": true
+},
+"chloephaga-hybrida": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"agua",
+"suelo"
+],
+"colores": [
+"blanco",
+"negro"
+],
+"tamano_cm": 60.0,
+"revisada": true
+},
+"chloephaga-melanoptera": {
+"sonido": [
+"grito",
+"silbido"
+],
+"donde": [
+"agua"
+],
+"colores": [],
+"tamano_cm": 72.5,
+"revisada": false
+},
+"chloephaga-picta": {
+"sonido": [
+"silbido",
+"grito"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [
+"blanco",
+"cafe",
+"negro"
+],
+"tamano_cm": 62.5,
+"revisada": true
+},
+"chloephaga-poliocephala": {
+"sonido": [
+"silbido",
+"grito"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [
+"gris",
+"cafe",
+"blanco"
+],
+"tamano_cm": null,
+"revisada": true
+},
+"chloephaga-rubidiceps": {
+"sonido": [
+"grito",
+"silbido"
+],
+"donde": [
+"agua"
+],
+"colores": [],
+"tamano_cm": 52.5,
+"revisada": false
+},
+"coscoroba-coscoroba": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua"
+],
+"colores": [
+"blanco",
+"rosado"
+],
+"tamano_cm": 102.5,
+"revisada": true
+},
+"cygnus-melancoryphus": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"agua"
+],
+"colores": [
+"blanco",
+"negro",
+"rojo"
+],
+"tamano_cm": 113.0,
+"revisada": true
+},
+"dendrocygna-autumnalis": {
+"sonido": [
+"grito",
+"silbido"
+],
+"donde": [
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"dendrocygna-bicolor": {
+"sonido": [
+"grito",
+"silbido"
+],
+"donde": [
+"agua"
+],
+"colores": [],
+"tamano_cm": 49.0,
+"revisada": false
+},
+"dendrocygna-viduata": {
+"sonido": [
+"grito",
+"silbido"
+],
+"donde": [
+"agua"
+],
+"colores": [],
+"tamano_cm": 50.0,
+"revisada": false
+},
+"heteronetta-atricapilla": {
+"sonido": [
+"grito",
+"silbido"
+],
+"donde": [
+"agua"
+],
+"colores": [],
+"tamano_cm": 37.0,
+"revisada": false
+},
+"lophonetta-specularioides": {
+"sonido": [
+"grito",
+"silbido"
+],
+"donde": [
+"agua"
+],
+"colores": [],
+"tamano_cm": 56.0,
+"revisada": false
+},
+"mareca-sibilatrix": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"agua"
+],
+"colores": [
+"blanco",
+"negro",
+"verde"
+],
+"tamano_cm": 48.5,
+"revisada": true
+},
+"merganetta-armata": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"agua"
+],
+"colores": [
+"blanco",
+"negro",
+"rojo"
+],
+"tamano_cm": 42.0,
+"revisada": true
+},
+"netta-peposaca": {
+"sonido": [
+"grito",
+"silbido"
+],
+"donde": [
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"oxyura-ferruginea": {
+"sonido": [
+"grito",
+"silbido"
+],
+"donde": [
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"oxyura-vittata": {
+"sonido": [
+"grito",
+"silbido"
+],
+"donde": [
+"agua"
+],
+"colores": [],
+"tamano_cm": 46.0,
+"revisada": false
+},
+"spatula-cyanoptera": {
+"sonido": [
+"grito",
+"silbido"
+],
+"donde": [
+"agua"
+],
+"colores": [
+"naranjo",
+"azul"
+],
+"tamano_cm": 40.5,
+"revisada": true
+},
+"spatula-discors": {
+"sonido": [
+"grito",
+"silbido"
+],
+"donde": [
+"agua"
+],
+"colores": [],
+"tamano_cm": 38.0,
+"revisada": false
+},
+"spatula-platalea": {
+"sonido": [
+"grito",
+"silbido"
+],
+"donde": [
+"agua"
+],
+"colores": [
+"cafe",
+"azul"
+],
+"tamano_cm": 53.0,
+"revisada": true
+},
+"spatula-puna": {
+"sonido": [
+"grito",
+"silbido"
+],
+"donde": [
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"spatula-versicolor": {
+"sonido": [
+"grito",
+"silbido"
+],
+"donde": [
+"agua"
+],
+"colores": [
+"cafe",
+"azul",
+"negro"
+],
+"tamano_cm": 39.5,
+"revisada": true
+},
+"speculanas-specularis": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua"
+],
+"colores": [
+"cafe",
+"blanco"
+],
+"tamano_cm": 54.0,
+"revisada": true
+},
+"tachyeres-patachonicus": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua"
+],
+"colores": [
+"gris",
+"naranjo"
+],
+"tamano_cm": 68.5,
+"revisada": true
+},
+"tachyeres-pteneres": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua"
+],
+"colores": [
+"gris",
+"naranjo"
+],
+"tamano_cm": 79.0,
+"revisada": true
+},
+"aeronautes-andecolus": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"chaetura-pelagica": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"streptoprocne-zonaris": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo"
+],
+"colores": [],
+"tamano_cm": 21.0,
+"revisada": false
+},
+"ardea-alba": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua",
+"suelo"
+],
+"colores": [
+"blanco"
+],
+"tamano_cm": 92.5,
+"revisada": true
+},
+"ardea-cocoi": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua"
+],
+"colores": [
+"gris",
+"blanco",
+"negro"
+],
+"tamano_cm": null,
+"revisada": true
+},
+"bubulcus-ibis": {
+"sonido": [
+"grito"
+],
+"donde": [
+"suelo"
+],
+"colores": [
+"blanco"
+],
+"tamano_cm": 51.0,
+"revisada": true
+},
+"butorides-striata": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 42.0,
+"revisada": false
+},
+"egretta-caerulea": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"egretta-thula": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua"
+],
+"colores": [
+"blanco",
+"amarillo"
+],
+"tamano_cm": null,
+"revisada": true
+},
+"egretta-tricolor": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"ixobrychus-involucris": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"nyctanassa-violacea": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"nycticorax-nycticorax": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua",
+"arbol"
+],
+"colores": [
+"gris",
+"negro",
+"blanco"
+],
+"tamano_cm": 62.5,
+"revisada": true
+},
+"burhinus-superciliaris": {
+"sonido": [
+"grito"
+],
+"donde": [
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"systellura-longirostris": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"suelo",
+"cielo"
+],
+"colores": [
+"cafe",
+"gris"
+],
+"tamano_cm": 24.0,
+"revisada": true
+},
+"cathartes-aura": {
+"sonido": [],
+"donde": [
+"cielo"
+],
+"colores": [
+"negro",
+"rojo"
+],
+"tamano_cm": 73.5,
+"revisada": true
+},
+"coragyps-atratus": {
+"sonido": [],
+"donde": [
+"cielo"
+],
+"colores": [
+"negro"
+],
+"tamano_cm": 74.0,
+"revisada": true
+},
+"vultur-gryphus": {
+"sonido": [],
+"donde": [
+"cielo"
+],
+"colores": [
+"negro",
+"blanco"
+],
+"tamano_cm": 115.0,
+"revisada": true
+},
+"charadrius-alticola": {
+"sonido": [
+"grito",
+"silbido"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"charadrius-collaris": {
+"sonido": [
+"grito",
+"silbido"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"charadrius-falklandicus": {
+"sonido": [
+"grito",
+"silbido"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 16.0,
+"revisada": false
+},
+"charadrius-modestus": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"suelo"
+],
+"colores": [
+"cafe",
+"naranjo",
+"gris"
+],
+"tamano_cm": null,
+"revisada": true
+},
+"charadrius-nivosus": {
+"sonido": [
+"grito",
+"silbido"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"charadrius-semipalmatus": {
+"sonido": [
+"grito",
+"silbido"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"charadrius-vociferus": {
+"sonido": [
+"grito",
+"silbido"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 24.0,
+"revisada": false
+},
+"oreopholus-ruficollis": {
+"sonido": [
+"grito",
+"silbido"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 28.0,
+"revisada": false
+},
+"phegornis-mitchellii": {
+"sonido": [
+"grito",
+"silbido"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"pluvialis-dominica": {
+"sonido": [
+"grito",
+"silbido"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 26.5,
+"revisada": false
+},
+"pluvialis-squatarola": {
+"sonido": [
+"grito",
+"silbido"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"vanellus-chilensis": {
+"sonido": [
+"grito"
+],
+"donde": [
+"suelo",
+"cielo"
+],
+"colores": [
+"gris",
+"blanco",
+"negro"
+],
+"tamano_cm": 33.0,
+"revisada": true
+},
+"vanellus-resplendens": {
+"sonido": [
+"grito",
+"silbido"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"chionis-albus": {
+"sonido": [],
+"donde": [
+"suelo"
+],
+"colores": [],
+"tamano_cm": 40.0,
+"revisada": false
+},
+"columba-livia": {
+"sonido": [
+"bubu"
+],
+"donde": [
+"suelo",
+"cielo"
+],
+"colores": [
+"gris"
+],
+"tamano_cm": 33.0,
+"revisada": true
+},
+"columbina-cruziana": {
+"sonido": [
+"bubu"
+],
+"donde": [
+"arbol",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 17.0,
+"revisada": false
+},
+"columbina-picui": {
+"sonido": [
+"bubu"
+],
+"donde": [
+"suelo"
+],
+"colores": [
+"gris",
+"blanco"
+],
+"tamano_cm": 18.0,
+"revisada": true
+},
+"metriopelia-aymara": {
+"sonido": [
+"bubu"
+],
+"donde": [
+"arbol",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 17.5,
+"revisada": false
+},
+"metriopelia-ceciliae": {
+"sonido": [
+"bubu"
+],
+"donde": [
+"arbol",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"metriopelia-melanoptera": {
+"sonido": [
+"bubu"
+],
+"donde": [
+"arbol",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"patagioenas-araucana": {
+"sonido": [
+"bubu"
+],
+"donde": [
+"arbol"
+],
+"colores": [
+"gris",
+"rosado"
+],
+"tamano_cm": 35.0,
+"revisada": true
+},
+"patagioenas-maculosa": {
+"sonido": [
+"bubu"
+],
+"donde": [
+"arbol",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 32.5,
+"revisada": false
+},
+"patagioenas-picazuro": {
+"sonido": [
+"bubu"
+],
+"donde": [
+"arbol",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"zenaida-auriculata": {
+"sonido": [
+"bubu"
+],
+"donde": [
+"suelo",
+"arbol"
+],
+"colores": [
+"cafe",
+"gris"
+],
+"tamano_cm": 25.0,
+"revisada": true
+},
+"zenaida-meloda": {
+"sonido": [
+"bubu"
+],
+"donde": [
+"arbol",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"phytotoma-rara": {
+"sonido": [
+"grito"
+],
+"donde": [
+"arbusto",
+"arbol"
+],
+"colores": [
+"gris",
+"naranjo"
+],
+"tamano_cm": 19.0,
+"revisada": true
+},
+"phytotoma-rutila": {
+"sonido": [
+"grito"
+],
+"donde": [
+"arbusto",
+"arbol"
+],
+"colores": [],
+"tamano_cm": 18.8,
+"revisada": false
+},
+"crotophaga-sulcirostris": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"arbusto"
+],
+"colores": [],
+"tamano_cm": 32.5,
+"revisada": false
+},
+"guira-guira": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"arbusto"
+],
+"colores": [],
+"tamano_cm": 34.0,
+"revisada": false
+},
+"diomedea-antipodensis": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"diomedea-epomophora": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"diomedea-exulans": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 140.0,
+"revisada": false
+},
+"diomedea-sanfordi": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 115.0,
+"revisada": false
+},
+"phoebastria-irrorata": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 89.0,
+"revisada": false
+},
+"phoebetria-fusca": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 85.0,
+"revisada": false
+},
+"phoebetria-palpebrata": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 80.0,
+"revisada": false
+},
+"thalassarche-bulleri": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"thalassarche-cauta": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"thalassarche-chrysostoma": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"thalassarche-eremita": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"thalassarche-melanophris": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"thalassarche-salvini": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"caracara-plancus": {
+"sonido": [
+"grito"
+],
+"donde": [
+"suelo",
+"cielo"
+],
+"colores": [
+"negro",
+"blanco",
+"naranjo"
+],
+"tamano_cm": 57.5,
+"revisada": true
+},
+"falco-femoralis": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo"
+],
+"colores": [
+"gris",
+"naranjo"
+],
+"tamano_cm": 35.0,
+"revisada": true
+},
+"falco-peregrinus": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo"
+],
+"colores": [
+"gris",
+"blanco"
+],
+"tamano_cm": 46.0,
+"revisada": true
+},
+"falco-sparverius": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"arbol"
+],
+"colores": [
+"naranjo",
+"gris",
+"negro"
+],
+"tamano_cm": 25.0,
+"revisada": true
+},
+"milvago-chimango": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"suelo"
+],
+"colores": [
+"cafe"
+],
+"tamano_cm": 40.0,
+"revisada": true
+},
+"phalcoboenus-megalopterus": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"arbol",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 51.0,
+"revisada": false
+},
+"fregata-magnificens": {
+"sonido": [],
+"donde": [
+"cielo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"fregata-minor": {
+"sonido": [],
+"donde": [
+"cielo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"spinus-atratus": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto"
+],
+"colores": [],
+"tamano_cm": 15.0,
+"revisada": false
+},
+"spinus-barbatus": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto"
+],
+"colores": [
+"amarillo",
+"verde",
+"negro"
+],
+"tamano_cm": 13.5,
+"revisada": true
+},
+"spinus-crassirostris": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"spinus-magellanicus": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto"
+],
+"colores": [],
+"tamano_cm": 12.0,
+"revisada": false
+},
+"spinus-uropygialis": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"aphrastura-masafuerae": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbol",
+"tronco",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"aphrastura-spinicauda": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbol",
+"tronco"
+],
+"colores": [
+"cafe",
+"amarillo",
+"negro"
+],
+"tamano_cm": null,
+"revisada": true
+},
+"asthenes-anthoides": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbusto",
+"suelo"
+],
+"colores": [
+"cafe",
+"naranjo"
+],
+"tamano_cm": 16.5,
+"revisada": true
+},
+"asthenes-dorbignyi": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbol",
+"tronco",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 16.5,
+"revisada": false
+},
+"asthenes-humicola": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbol",
+"tronco",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 14.5,
+"revisada": false
+},
+"asthenes-modesta": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbol",
+"tronco",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 15.5,
+"revisada": false
+},
+"asthenes-pudibunda": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbol",
+"tronco",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"asthenes-pyrrholeuca": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbusto"
+],
+"colores": [
+"cafe",
+"gris"
+],
+"tamano_cm": null,
+"revisada": true
+},
+"chilia-melanura": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbol",
+"tronco",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"cinclodes-antarcticus": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbol",
+"tronco",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 20.5,
+"revisada": false
+},
+"cinclodes-atacamensis": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbol",
+"tronco",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 19.5,
+"revisada": false
+},
+"cinclodes-fuscus": {
+"sonido": [
+"trino"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [
+"cafe",
+"blanco"
+],
+"tamano_cm": null,
+"revisada": true
+},
+"cinclodes-nigrofumosus": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbol",
+"tronco",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 27.0,
+"revisada": false
+},
+"cinclodes-oustaleti": {
+"sonido": [
+"trino"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [
+"cafe",
+"blanco"
+],
+"tamano_cm": null,
+"revisada": true
+},
+"cinclodes-patagonicus": {
+"sonido": [
+"trino",
+"grito"
+],
+"donde": [
+"agua",
+"suelo"
+],
+"colores": [
+"cafe",
+"blanco"
+],
+"tamano_cm": 19.0,
+"revisada": true
+},
+"eremobius-phoenicurus": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbol",
+"tronco",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 19.0,
+"revisada": false
+},
+"geositta-antarctica": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbol",
+"tronco",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 15.5,
+"revisada": false
+},
+"geositta-cunicularia": {
+"sonido": [
+"trino"
+],
+"donde": [
+"suelo",
+"cielo"
+],
+"colores": [
+"cafe",
+"blanco"
+],
+"tamano_cm": 15.0,
+"revisada": true
+},
+"geositta-isabellina": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbol",
+"tronco",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"geositta-maritima": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbol",
+"tronco",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"geositta-punensis": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbol",
+"tronco",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"geositta-rufipennis": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbol",
+"tronco",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"leptasthenura-aegithaloides": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbusto",
+"arbol"
+],
+"colores": [
+"cafe",
+"gris"
+],
+"tamano_cm": 16.0,
+"revisada": true
+},
+"leptasthenura-striata": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbol",
+"tronco",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"phleocryptes-melanops": {
+"sonido": [
+"golpes",
+"trino"
+],
+"donde": [
+"agua",
+"arbusto"
+],
+"colores": [
+"cafe",
+"negro"
+],
+"tamano_cm": 13.5,
+"revisada": true
+},
+"pygarrhichas-albogularis": {
+"sonido": [
+"trino"
+],
+"donde": [
+"tronco"
+],
+"colores": [
+"cafe",
+"blanco"
+],
+"tamano_cm": 15.5,
+"revisada": true
+},
+"sylviorthorhynchus-desmursii": {
+"sonido": [
+"trino",
+"silbido"
+],
+"donde": [
+"arbusto"
+],
+"colores": [
+"cafe",
+"naranjo"
+],
+"tamano_cm": 22.5,
+"revisada": true
+},
+"upucerthia-albigula": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbol",
+"tronco",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"upucerthia-dumetaria": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbol",
+"tronco",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"upucerthia-ruficaudus": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbol",
+"tronco",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"upucerthia-saturatior": {
+"sonido": [
+"trino"
+],
+"donde": [
+"suelo"
+],
+"colores": [
+"cafe"
+],
+"tamano_cm": null,
+"revisada": true
+},
+"upucerthia-validirostris": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbol",
+"tronco",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"haematopus-ater": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [
+"negro",
+"naranjo"
+],
+"tamano_cm": null,
+"revisada": true
+},
+"haematopus-leucopodus": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"suelo"
+],
+"colores": [
+"negro",
+"blanco",
+"naranjo"
+],
+"tamano_cm": 44.0,
+"revisada": true
+},
+"haematopus-palliatus": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [
+"negro",
+"blanco",
+"naranjo"
+],
+"tamano_cm": null,
+"revisada": true
+},
+"haplochelidon-andecola": {
+"sonido": [
+"trino"
+],
+"donde": [
+"cielo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"hirundo-rustica": {
+"sonido": [
+"trino"
+],
+"donde": [
+"cielo"
+],
+"colores": [
+"azul",
+"naranjo"
+],
+"tamano_cm": 17.2,
+"revisada": true
+},
+"notiochelidon-cyanoleuca": {
+"sonido": [
+"trino"
+],
+"donde": [
+"cielo"
+],
+"colores": [
+"azul",
+"blanco"
+],
+"tamano_cm": 11.5,
+"revisada": true
+},
+"petrochelidon-pyrrhonota": {
+"sonido": [
+"trino"
+],
+"donde": [
+"cielo"
+],
+"colores": [],
+"tamano_cm": 13.0,
+"revisada": false
+},
+"progne-murphyi": {
+"sonido": [
+"trino"
+],
+"donde": [
+"cielo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"progne-tapera": {
+"sonido": [
+"trino"
+],
+"donde": [
+"cielo"
+],
+"colores": [],
+"tamano_cm": 17.8,
+"revisada": false
+},
+"riparia-riparia": {
+"sonido": [
+"trino"
+],
+"donde": [
+"cielo"
+],
+"colores": [],
+"tamano_cm": 12.0,
+"revisada": false
+},
+"tachycineta-leucopyga": {
+"sonido": [
+"trino"
+],
+"donde": [
+"cielo"
+],
+"colores": [
+"azul",
+"blanco"
+],
+"tamano_cm": 13.0,
+"revisada": true
+},
+"fregetta-grallaria": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 19.5,
+"revisada": false
+},
+"fregetta-tropica": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"nesofregetta-fuliginosa": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"oceanites-gracilis": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"oceanites-oceanicus": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 17.2,
+"revisada": false
+},
+"oceanites-pincoyae": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"oceanodroma-hornbyi": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 21.0,
+"revisada": false
+},
+"oceanodroma-markhami": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"oceanodroma-tethys": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"pelagodroma-marina": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"agelasticus-thilius": {
+"sonido": [
+"trino"
+],
+"donde": [
+"agua",
+"arbusto"
+],
+"colores": [
+"negro",
+"amarillo"
+],
+"tamano_cm": null,
+"revisada": true
+},
+"curaeus-curaeus": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"arbol",
+"suelo"
+],
+"colores": [
+"negro"
+],
+"tamano_cm": 29.5,
+"revisada": true
+},
+"molothrus-bonariensis": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbol",
+"suelo"
+],
+"colores": [
+"negro",
+"cafe"
+],
+"tamano_cm": 20.0,
+"revisada": true
+},
+"molothrus-rufoaxillaris": {
+"sonido": [
+"silbido",
+"grito"
+],
+"donde": [
+"arbol",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"quiscalus-mexicanus": {
+"sonido": [
+"silbido",
+"grito"
+],
+"donde": [
+"arbol",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 43.0,
+"revisada": false
+},
+"sturnella-bellicosa": {
+"sonido": [
+"silbido",
+"grito"
+],
+"donde": [
+"arbol",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 20.5,
+"revisada": false
+},
+"sturnella-loyca": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"suelo",
+"arbusto"
+],
+"colores": [
+"cafe",
+"rojo"
+],
+"tamano_cm": 24.8,
+"revisada": true
+},
+"anous-albivitta": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"anous-stolidus": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"chlidonias-niger": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"chroicocephalus-cirrocephalus": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 41.0,
+"revisada": false
+},
+"chroicocephalus-maculipennis": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"agua",
+"suelo"
+],
+"colores": [
+"blanco",
+"gris",
+"cafe"
+],
+"tamano_cm": null,
+"revisada": true
+},
+"chroicocephalus-serranus": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"creagrus-furcatus": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"gelochelidon-nilotica": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 36.5,
+"revisada": false
+},
+"larosterna-inca": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 40.0,
+"revisada": false
+},
+"larus-belcheri": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"larus-dominicanus": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"suelo",
+"agua"
+],
+"colores": [
+"blanco",
+"negro",
+"amarillo"
+],
+"tamano_cm": 57.5,
+"revisada": true
+},
+"leucophaeus-atricilla": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"leucophaeus-modestus": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"leucophaeus-pipixcan": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"leucophaeus-scoresbii": {
+"sonido": [
+"grito"
+],
+"donde": [
+"suelo",
+"cielo"
+],
+"colores": [
+"gris",
+"blanco",
+"rojo"
+],
+"tamano_cm": 38.0,
+"revisada": true
+},
+"onychoprion-fuscatus": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 41.5,
+"revisada": false
+},
+"rynchops-niger": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 45.0,
+"revisada": false
+},
+"sterna-hirundinacea": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"sterna-hirundo": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 33.0,
+"revisada": false
+},
+"sterna-paradisaea": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"sterna-trudeaui": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"sternula-antillarum": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 23.0,
+"revisada": false
+},
+"sternula-lorata": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"thalasseus-elegans": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 41.0,
+"revisada": false
+},
+"thalasseus-sandvicensis": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 40.0,
+"revisada": false
+},
+"xema-sabini": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"mimus-patagonicus": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbusto",
+"arbol"
+],
+"colores": [],
+"tamano_cm": 23.0,
+"revisada": false
+},
+"mimus-thenca": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbusto",
+"arbol"
+],
+"colores": [
+"cafe",
+"gris",
+"blanco"
+],
+"tamano_cm": 26.0,
+"revisada": true
+},
+"mimus-triurus": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbusto"
+],
+"colores": [
+"gris",
+"blanco"
+],
+"tamano_cm": 20.0,
+"revisada": true
+},
+"anthus-correndera": {
+"sonido": [
+"trino"
+],
+"donde": [
+"suelo",
+"cielo"
+],
+"colores": [
+"cafe"
+],
+"tamano_cm": null,
+"revisada": true
+},
+"anthus-hellmayri": {
+"sonido": [
+"trino"
+],
+"donde": [
+"suelo",
+"cielo"
+],
+"colores": [
+"cafe"
+],
+"tamano_cm": null,
+"revisada": true
+},
+"anthus-peruvianus": {
+"sonido": [
+"trino"
+],
+"donde": [
+"suelo",
+"cielo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"callipepla-californica": {
+"sonido": [
+"grito"
+],
+"donde": [
+"suelo",
+"arbusto"
+],
+"colores": [
+"gris",
+"cafe",
+"negro"
+],
+"tamano_cm": null,
+"revisada": true
+},
+"pandion-haliaetus": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 56.0,
+"revisada": false
+},
+"zonotrichia-capensis": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"suelo",
+"arbusto"
+],
+"colores": [
+"cafe",
+"gris",
+"naranjo"
+],
+"tamano_cm": 14.0,
+"revisada": true
+},
+"passer-domesticus": {
+"sonido": [
+"trino"
+],
+"donde": [
+"suelo",
+"arbusto"
+],
+"colores": [
+"cafe",
+"gris"
+],
+"tamano_cm": 15.0,
+"revisada": true
+},
+"pelecanus-occidentalis": {
+"sonido": [],
+"donde": [
+"agua",
+"cielo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"pelecanus-thagus": {
+"sonido": [],
+"donde": [
+"agua",
+"cielo"
+],
+"colores": [
+"cafe",
+"blanco"
+],
+"tamano_cm": null,
+"revisada": true
+},
+"pelecanoides-garnotii": {
+"sonido": [],
+"donde": [
+"agua"
+],
+"colores": [],
+"tamano_cm": 15.0,
+"revisada": false
+},
+"pelecanoides-magellani": {
+"sonido": [],
+"donde": [
+"agua"
+],
+"colores": [],
+"tamano_cm": 20.0,
+"revisada": false
+},
+"pelecanoides-urinatrix": {
+"sonido": [],
+"donde": [
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"phaethon-aethereus": {
+"sonido": [],
+"donde": [
+"cielo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"phaethon-lepturus": {
+"sonido": [],
+"donde": [
+"cielo"
+],
+"colores": [],
+"tamano_cm": 41.0,
+"revisada": false
+},
+"phaethon-rubricauda": {
+"sonido": [],
+"donde": [
+"cielo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"leucocarbo-atriceps": {
+"sonido": [],
+"donde": [
+"agua"
+],
+"colores": [
+"negro",
+"blanco",
+"azul"
+],
+"tamano_cm": 74.0,
+"revisada": true
+},
+"leucocarbo-bougainvilliorum": {
+"sonido": [],
+"donde": [
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"phalacrocorax-brasilianus": {
+"sonido": [],
+"donde": [
+"agua",
+"arbol"
+],
+"colores": [
+"negro"
+],
+"tamano_cm": 72.5,
+"revisada": true
+},
+"phalacrocorax-gaimardi": {
+"sonido": [],
+"donde": [
+"agua"
+],
+"colores": [],
+"tamano_cm": 50.0,
+"revisada": false
+},
+"phalacrocorax-magellanicus": {
+"sonido": [],
+"donde": [
+"agua"
+],
+"colores": [
+"negro",
+"blanco",
+"rojo"
+],
+"tamano_cm": 67.5,
+"revisada": true
+},
+"phasianus-colchicus": {
+"sonido": [
+"grito"
+],
+"donde": [
+"suelo"
+],
+"colores": [],
+"tamano_cm": 74.5,
+"revisada": false
+},
+"phoenicoparrus-andinus": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua"
+],
+"colores": [],
+"tamano_cm": 136.0,
+"revisada": false
+},
+"phoenicoparrus-jamesi": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"phoenicopterus-chilensis": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua"
+],
+"colores": [
+"rosado"
+],
+"tamano_cm": null,
+"revisada": true
+},
+"campephilus-magellanicus": {
+"sonido": [
+"golpes",
+"grito"
+],
+"donde": [
+"tronco"
+],
+"colores": [
+"negro",
+"rojo"
+],
+"tamano_cm": 40.0,
+"revisada": true
+},
+"colaptes-pitius": {
+"sonido": [
+"grito"
+],
+"donde": [
+"tronco",
+"suelo"
+],
+"colores": [
+"cafe",
+"amarillo",
+"gris"
+],
+"tamano_cm": 33.0,
+"revisada": true
+},
+"colaptes-rupicola": {
+"sonido": [
+"golpes",
+"grito"
+],
+"donde": [
+"tronco"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"veniliornis-lignarius": {
+"sonido": [
+"golpes",
+"trino"
+],
+"donde": [
+"tronco"
+],
+"colores": [
+"negro",
+"blanco",
+"rojo"
+],
+"tamano_cm": 18.5,
+"revisada": true
+},
+"pluvianellus-socialis": {
+"sonido": [],
+"donde": [],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"podiceps-gallardoi": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua"
+],
+"colores": [],
+"tamano_cm": 28.0,
+"revisada": false
+},
+"podiceps-major": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua"
+],
+"colores": [
+"gris",
+"naranjo"
+],
+"tamano_cm": null,
+"revisada": true
+},
+"podiceps-occipitalis": {
+"sonido": [
+"trino"
+],
+"donde": [
+"agua"
+],
+"colores": [
+"gris",
+"blanco",
+"amarillo"
+],
+"tamano_cm": 28.0,
+"revisada": true
+},
+"podilymbus-podiceps": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua"
+],
+"colores": [
+"cafe"
+],
+"tamano_cm": 34.5,
+"revisada": true
+},
+"rollandia-rolland": {
+"sonido": [
+"trino"
+],
+"donde": [
+"agua"
+],
+"colores": [
+"negro",
+"cafe",
+"blanco"
+],
+"tamano_cm": 27.5,
+"revisada": true
+},
+"daption-capense": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"fulmarus-glacialoides": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 45.0,
+"revisada": false
+},
+"halobaena-caerulea": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"macronectes-giganteus": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"macronectes-halli": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 91.0,
+"revisada": false
+},
+"pachyptila-belcheri": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"pachyptila-desolata": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"procellaria-aequinoctialis": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"procellaria-cinerea": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 48.0,
+"revisada": false
+},
+"procellaria-westlandica": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 52.5,
+"revisada": false
+},
+"pterodroma-alba": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"pterodroma-atrata": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"pterodroma-cookii": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"pterodroma-defilippiana": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"pterodroma-externa": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"pterodroma-heraldica": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"pterodroma-lessonii": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"pterodroma-leucoptera": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"pterodroma-longirostris": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"pterodroma-mollis": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 37.0,
+"revisada": false
+},
+"pterodroma-neglecta": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"pterodroma-nigripennis": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"pterodroma-ultima": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"puffinus-assimilis": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 27.5,
+"revisada": false
+},
+"puffinus-bulleri": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"puffinus-creatopus": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"puffinus-gravis": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 47.0,
+"revisada": false
+},
+"puffinus-griseus": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 45.5,
+"revisada": false
+},
+"puffinus-nativitatis": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"puffinus-puffinus": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 34.0,
+"revisada": false
+},
+"cyanoliseus-patagonus": {
+"sonido": [
+"grito"
+],
+"donde": [
+"arbol",
+"cielo"
+],
+"colores": [],
+"tamano_cm": 42.0,
+"revisada": false
+},
+"enicognathus-ferrugineus": {
+"sonido": [
+"grito"
+],
+"donde": [
+"arbol",
+"cielo"
+],
+"colores": [
+"verde",
+"rojo"
+],
+"tamano_cm": 35.0,
+"revisada": true
+},
+"enicognathus-leptorhynchus": {
+"sonido": [
+"grito"
+],
+"donde": [
+"arbol",
+"cielo"
+],
+"colores": [
+"verde",
+"rojo"
+],
+"tamano_cm": 41.0,
+"revisada": true
+},
+"myiopsitta-monachus": {
+"sonido": [
+"grito"
+],
+"donde": [
+"arbol",
+"cielo"
+],
+"colores": [
+"verde",
+"gris"
+],
+"tamano_cm": 29.5,
+"revisada": true
+},
+"psilopsiagon-aurifrons": {
+"sonido": [
+"grito"
+],
+"donde": [
+"arbol",
+"cielo"
+],
+"colores": [],
+"tamano_cm": 18.0,
+"revisada": false
+},
+"fulica-ardesiaca": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"fulica-armillata": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua"
+],
+"colores": [
+"negro",
+"amarillo"
+],
+"tamano_cm": null,
+"revisada": true
+},
+"fulica-cornuta": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 54.0,
+"revisada": false
+},
+"fulica-gigantea": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 56.0,
+"revisada": false
+},
+"fulica-leucoptera": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua"
+],
+"colores": [
+"negro",
+"amarillo"
+],
+"tamano_cm": 43.0,
+"revisada": true
+},
+"fulica-rufifrons": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua"
+],
+"colores": [
+"negro",
+"rojo"
+],
+"tamano_cm": 47.0,
+"revisada": true
+},
+"gallinula-chloropus": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 34.0,
+"revisada": false
+},
+"gallinula-melanops": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua"
+],
+"colores": [
+"gris",
+"verde"
+],
+"tamano_cm": null,
+"revisada": true
+},
+"laterallus-jamaicensis": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"pardirallus-sanguinolentus": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua",
+"arbusto"
+],
+"colores": [
+"gris",
+"cafe",
+"verde"
+],
+"tamano_cm": 36.5,
+"revisada": true
+},
+"porphyrio-martinica": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 31.5,
+"revisada": false
+},
+"porzana-spiloptera": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 14.5,
+"revisada": false
+},
+"rallus-antarcticus": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"himantopus-melanurus": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua"
+],
+"colores": [
+"negro",
+"blanco",
+"rosado"
+],
+"tamano_cm": 42.0,
+"revisada": true
+},
+"recurvirostra-andina": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"rhea-pennata": {
+"sonido": [],
+"donde": [
+"suelo"
+],
+"colores": [],
+"tamano_cm": 7.7,
+"revisada": false
+},
+"eugralla-paradoxa": {
+"sonido": [
+"trino",
+"grito"
+],
+"donde": [
+"suelo",
+"arbusto"
+],
+"colores": [
+"gris",
+"negro"
+],
+"tamano_cm": 14.5,
+"revisada": true
+},
+"pteroptochos-castaneus": {
+"sonido": [
+"grito"
+],
+"donde": [
+"suelo",
+"arbusto"
+],
+"colores": [],
+"tamano_cm": 25.0,
+"revisada": false
+},
+"pteroptochos-megapodius": {
+"sonido": [
+"grito"
+],
+"donde": [
+"suelo",
+"arbusto"
+],
+"colores": [],
+"tamano_cm": 23.5,
+"revisada": false
+},
+"pteroptochos-tarnii": {
+"sonido": [
+"grito"
+],
+"donde": [
+"suelo"
+],
+"colores": [
+"negro",
+"cafe",
+"naranjo"
+],
+"tamano_cm": 25.0,
+"revisada": true
+},
+"scelorchilus-albicollis": {
+"sonido": [
+"grito"
+],
+"donde": [
+"suelo",
+"arbusto"
+],
+"colores": [],
+"tamano_cm": 18.5,
+"revisada": false
+},
+"scelorchilus-rubecula": {
+"sonido": [
+"grito"
+],
+"donde": [
+"suelo",
+"arbusto"
+],
+"colores": [
+"cafe",
+"naranjo",
+"gris"
+],
+"tamano_cm": 18.5,
+"revisada": true
+},
+"scytalopus-fuscus": {
+"sonido": [
+"grito"
+],
+"donde": [
+"suelo",
+"arbusto"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"scytalopus-magellanicus": {
+"sonido": [
+"trino",
+"grito"
+],
+"donde": [
+"suelo",
+"arbusto"
+],
+"colores": [
+"gris",
+"negro"
+],
+"tamano_cm": 11.0,
+"revisada": true
+},
+"nycticryphes-semicollaris": {
+"sonido": [],
+"donde": [],
+"colores": [],
+"tamano_cm": 21.0,
+"revisada": false
+},
+"actitis-macularius": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 19.0,
+"revisada": false
+},
+"arenaria-interpres": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"bartramia-longicauda": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 30.0,
+"revisada": false
+},
+"calidris-alba": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"calidris-bairdii": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"calidris-canutus": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"calidris-fuscicollis": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 15.0,
+"revisada": false
+},
+"calidris-himantopus": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"calidris-mauri": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"calidris-melanotos": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"calidris-minutilla": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 14.0,
+"revisada": false
+},
+"calidris-pusilla": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 12.0,
+"revisada": false
+},
+"calidris-subruficollis": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"calidris-virgata": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"gallinago-andina": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 31.0,
+"revisada": false
+},
+"gallinago-magellanica": {
+"sonido": [
+"trino",
+"grito"
+],
+"donde": [
+"suelo",
+"cielo"
+],
+"colores": [
+"cafe"
+],
+"tamano_cm": 31.0,
+"revisada": true
+},
+"gallinago-stricklandii": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 35.5,
+"revisada": false
+},
+"limnodromus-griseus": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 28.0,
+"revisada": false
+},
+"limosa-fedoa": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"limosa-haemastica": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"numenius-borealis": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 31.5,
+"revisada": false
+},
+"numenius-phaeopus": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [
+"cafe"
+],
+"tamano_cm": 41.0,
+"revisada": true
+},
+"numenius-tahitiensis": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"phalaropus-fulicarius": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 21.0,
+"revisada": false
+},
+"phalaropus-lobatus": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 18.0,
+"revisada": false
+},
+"phalaropus-tricolor": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 23.0,
+"revisada": false
+},
+"tringa-flavipes": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"tringa-incana": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"tringa-melanoleuca": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"tringa-semipalmata": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"tringa-solitaria": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"aptenodytes-forsteri": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 120.0,
+"revisada": false
+},
+"aptenodytes-patagonicus": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"eudyptes-chrysocome": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 55.0,
+"revisada": false
+},
+"eudyptes-chrysolophus": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"eudyptula-minor": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"pygoscelis-adeliae": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 65.0,
+"revisada": false
+},
+"pygoscelis-antarcticus": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"pygoscelis-papua": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"spheniscus-humboldti": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua",
+"suelo"
+],
+"colores": [
+"negro",
+"blanco"
+],
+"tamano_cm": 64.0,
+"revisada": true
+},
+"spheniscus-magellanicus": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua",
+"suelo"
+],
+"colores": [
+"negro",
+"blanco"
+],
+"tamano_cm": 67.5,
+"revisada": true
+},
+"stercorarius-antarcticus": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"stercorarius-chilensis": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"stercorarius-longicaudus": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"stercorarius-maccormicki": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"stercorarius-parasiticus": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"stercorarius-pomarinus": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"asio-flammeus": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"suelo"
+],
+"colores": [
+"cafe",
+"amarillo"
+],
+"tamano_cm": 38.0,
+"revisada": true
+},
+"athene-cunicularia": {
+"sonido": [
+"bubu",
+"grito"
+],
+"donde": [
+"suelo"
+],
+"colores": [
+"cafe",
+"blanco"
+],
+"tamano_cm": 23.0,
+"revisada": true
+},
+"bubo-magellanicus": {
+"sonido": [
+"bubu"
+],
+"donde": [
+"arbol",
+"tronco",
+"cielo"
+],
+"colores": [
+"cafe",
+"gris"
+],
+"tamano_cm": 45.0,
+"revisada": true
+},
+"glaucidium-nana": {
+"sonido": [
+"silbido",
+"bubu"
+],
+"donde": [
+"arbol"
+],
+"colores": [
+"cafe",
+"blanco"
+],
+"tamano_cm": 20.0,
+"revisada": true
+},
+"glaucidium-peruanum": {
+"sonido": [
+"bubu"
+],
+"donde": [
+"arbol",
+"tronco"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"strix-rufipes": {
+"sonido": [
+"bubu",
+"grito"
+],
+"donde": [
+"arbol",
+"tronco"
+],
+"colores": [
+"cafe",
+"naranjo"
+],
+"tamano_cm": 38.0,
+"revisada": true
+},
+"sula-dactylatra": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"sula-granti": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"sula-nebouxii": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 80.0,
+"revisada": false
+},
+"sula-sula": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 70.0,
+"revisada": false
+},
+"sula-variegata": {
+"sonido": [],
+"donde": [
+"cielo",
+"agua"
+],
+"colores": [],
+"tamano_cm": 75.0,
+"revisada": false
+},
+"attagis-gayi": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"suelo"
+],
+"colores": [],
+"tamano_cm": 29.5,
+"revisada": false
+},
+"attagis-malouinus": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"thinocorus-orbignyianus": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"thinocorus-rumicivorus": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"suelo"
+],
+"colores": [
+"cafe",
+"gris"
+],
+"tamano_cm": null,
+"revisada": true
+},
+"catamenia-analis": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbusto",
+"arbol",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"conirostrum-binghami": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbusto",
+"arbol",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 15.5,
+"revisada": false
+},
+"conirostrum-cinereum": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbusto",
+"arbol",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"conirostrum-tamarugense": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbusto",
+"arbol",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 12.5,
+"revisada": false
+},
+"diglossa-brunneiventris": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbusto",
+"arbol",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"diuca-diuca": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"arbusto",
+"suelo"
+],
+"colores": [
+"gris",
+"blanco"
+],
+"tamano_cm": 16.5,
+"revisada": true
+},
+"geospizopsis-plebejus": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbusto",
+"arbol",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"geospizopsis-unicolor": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"suelo"
+],
+"colores": [
+"gris"
+],
+"tamano_cm": 15.0,
+"revisada": true
+},
+"idiopsar-dorsalis": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbusto",
+"arbol",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 15.0,
+"revisada": false
+},
+"idiopsar-erythronotus": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbusto",
+"arbol",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"idiopsar-speculifer": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbusto",
+"arbol",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"melanodera-melanodera": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbusto",
+"arbol",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 14.5,
+"revisada": false
+},
+"melanodera-xanthogramma": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"suelo"
+],
+"colores": [
+"amarillo",
+"verde",
+"gris"
+],
+"tamano_cm": 16.0,
+"revisada": true
+},
+"phrygilus-atriceps": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbusto",
+"arbol",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 16.5,
+"revisada": false
+},
+"phrygilus-gayi": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbusto",
+"arbol",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 16.0,
+"revisada": false
+},
+"phrygilus-patagonicus": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"arbusto",
+"arbol"
+],
+"colores": [
+"amarillo",
+"gris",
+"verde"
+],
+"tamano_cm": 15.5,
+"revisada": true
+},
+"porphyrospiza-alaudina": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbusto",
+"arbol",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"rauenia-bonariensis": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbusto",
+"arbol",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 17.2,
+"revisada": false
+},
+"rhopospina-fruticeti": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbusto"
+],
+"colores": [
+"gris",
+"negro"
+],
+"tamano_cm": 18.2,
+"revisada": true
+},
+"saltator-aurantiirostris": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbusto",
+"arbol",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"sicalis-auriventris": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbusto",
+"arbol",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 14.8,
+"revisada": false
+},
+"sicalis-flaveola": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbusto",
+"arbol"
+],
+"colores": [
+"amarillo"
+],
+"tamano_cm": 13.8,
+"revisada": true
+},
+"sicalis-lebruni": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbusto",
+"arbol",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 14.0,
+"revisada": false
+},
+"sicalis-lutea": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbusto",
+"arbol",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 13.0,
+"revisada": false
+},
+"sicalis-luteola": {
+"sonido": [
+"trino"
+],
+"donde": [
+"suelo",
+"arbusto",
+"cielo"
+],
+"colores": [
+"amarillo",
+"verde"
+],
+"tamano_cm": 12.0,
+"revisada": true
+},
+"sicalis-olivascens": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbusto",
+"arbol",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 14.0,
+"revisada": false
+},
+"sicalis-raimondii": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbusto",
+"arbol",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"sicalis-uropigyalis": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbusto",
+"arbol",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 14.0,
+"revisada": false
+},
+"sporophila-telasco": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbusto",
+"arbol",
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"volatinia-jacarina": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbusto",
+"arbol",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 10.0,
+"revisada": false
+},
+"xenospingus-concolor": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbusto",
+"arbol",
+"suelo"
+],
+"colores": [],
+"tamano_cm": 15.0,
+"revisada": false
+},
+"platalea-ajaja": {
+"sonido": [
+"grito"
+],
+"donde": [
+"suelo",
+"agua",
+"cielo"
+],
+"colores": [],
+"tamano_cm": 71.0,
+"revisada": false
+},
+"plegadis-chihi": {
+"sonido": [
+"grito"
+],
+"donde": [
+"agua",
+"cielo"
+],
+"colores": [
+"cafe",
+"negro"
+],
+"tamano_cm": 51.0,
+"revisada": true
+},
+"plegadis-ridgwayi": {
+"sonido": [
+"grito"
+],
+"donde": [
+"suelo",
+"agua",
+"cielo"
+],
+"colores": [],
+"tamano_cm": 52.5,
+"revisada": false
+},
+"theristicus-melanopis": {
+"sonido": [
+"grito"
+],
+"donde": [
+"suelo",
+"cielo"
+],
+"colores": [
+"gris",
+"naranjo",
+"negro"
+],
+"tamano_cm": 75.0,
+"revisada": true
+},
+"eudromia-elegans": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"nothoprocta-ornata": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"nothoprocta-pentlandii": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"suelo"
+],
+"colores": [],
+"tamano_cm": 27.8,
+"revisada": false
+},
+"nothoprocta-perdicaria": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"suelo"
+],
+"colores": [
+"cafe"
+],
+"tamano_cm": 29.0,
+"revisada": true
+},
+"tinamotis-ingoufi": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"tinamotis-pentlandii": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"suelo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"colibri-coruscans": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto",
+"cielo"
+],
+"colores": [],
+"tamano_cm": 13.5,
+"revisada": false
+},
+"eulidia-yarrellii": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto",
+"cielo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"oreotrochilus-estella": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto",
+"cielo"
+],
+"colores": [],
+"tamano_cm": 13.0,
+"revisada": false
+},
+"oreotrochilus-leucopleurus": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto",
+"cielo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"patagona-gigas": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto",
+"cielo"
+],
+"colores": [],
+"tamano_cm": 22.5,
+"revisada": false
+},
+"rhodopis-vesper": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto",
+"cielo"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"sephanoides-fernandensis": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto",
+"cielo"
+],
+"colores": [],
+"tamano_cm": 11.8,
+"revisada": false
+},
+"sephanoides-sephaniodes": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto",
+"cielo"
+],
+"colores": [
+"verde",
+"rojo"
+],
+"tamano_cm": 11.0,
+"revisada": true
+},
+"thaumastura-cora": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto",
+"cielo"
+],
+"colores": [],
+"tamano_cm": 13.0,
+"revisada": false
+},
+"cistothorus-platensis": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbusto",
+"agua"
+],
+"colores": [
+"cafe"
+],
+"tamano_cm": 10.2,
+"revisada": true
+},
+"troglodytes-musculus": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbusto"
+],
+"colores": [
+"cafe"
+],
+"tamano_cm": null,
+"revisada": true
+},
+"turdus-amaurochalinus": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"suelo",
+"arbol"
+],
+"colores": [],
+"tamano_cm": 24.5,
+"revisada": false
+},
+"turdus-chiguanco": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"suelo",
+"arbol"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"turdus-falcklandii": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"suelo",
+"arbol"
+],
+"colores": [
+"cafe",
+"naranjo",
+"negro"
+],
+"tamano_cm": 29.0,
+"revisada": true
+},
+"agriornis-andicola": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto"
+],
+"colores": [],
+"tamano_cm": 26.5,
+"revisada": false
+},
+"agriornis-lividus": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"arbusto",
+"suelo"
+],
+"colores": [
+"gris",
+"cafe"
+],
+"tamano_cm": 28.2,
+"revisada": true
+},
+"agriornis-micropterus": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto"
+],
+"colores": [],
+"tamano_cm": 25.2,
+"revisada": false
+},
+"agriornis-montanus": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"suelo",
+"arbusto"
+],
+"colores": [
+"gris",
+"cafe"
+],
+"tamano_cm": 24.0,
+"revisada": true
+},
+"anairetes-fernandezianus": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"anairetes-flavirostris": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"anairetes-parulus": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbusto"
+],
+"colores": [
+"gris",
+"amarillo",
+"negro"
+],
+"tamano_cm": 11.0,
+"revisada": true
+},
+"anairetes-reguloides": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"colorhamphus-parvirostris": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"arbol"
+],
+"colores": [
+"gris",
+"cafe"
+],
+"tamano_cm": 12.8,
+"revisada": true
+},
+"elaenia-albiceps": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"arbol"
+],
+"colores": [
+"gris",
+"blanco"
+],
+"tamano_cm": null,
+"revisada": true
+},
+"hirundinea-ferruginea": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto"
+],
+"colores": [],
+"tamano_cm": 17.0,
+"revisada": false
+},
+"hymenops-perspicillatus": {
+"sonido": [
+"trino"
+],
+"donde": [
+"arbusto",
+"agua"
+],
+"colores": [
+"negro",
+"amarillo"
+],
+"tamano_cm": 14.5,
+"revisada": true
+},
+"lessonia-oreas": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"lessonia-rufa": {
+"sonido": [
+"trino"
+],
+"donde": [
+"suelo",
+"agua"
+],
+"colores": [
+"negro",
+"naranjo"
+],
+"tamano_cm": null,
+"revisada": true
+},
+"megarynchus-pitangua": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto"
+],
+"colores": [],
+"tamano_cm": 22.5,
+"revisada": false
+},
+"muscisaxicola-albifrons": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"muscisaxicola-albilora": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"suelo"
+],
+"colores": [
+"gris",
+"cafe"
+],
+"tamano_cm": null,
+"revisada": true
+},
+"muscisaxicola-capistratus": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"muscisaxicola-cinereus": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto"
+],
+"colores": [],
+"tamano_cm": 17.0,
+"revisada": false
+},
+"muscisaxicola-flavinucha": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"suelo"
+],
+"colores": [
+"gris",
+"amarillo"
+],
+"tamano_cm": 20.0,
+"revisada": true
+},
+"muscisaxicola-frontalis": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto"
+],
+"colores": [],
+"tamano_cm": 18.0,
+"revisada": false
+},
+"muscisaxicola-juninensis": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"muscisaxicola-maclovianus": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"suelo"
+],
+"colores": [
+"gris",
+"cafe"
+],
+"tamano_cm": null,
+"revisada": true
+},
+"muscisaxicola-maculirostris": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto"
+],
+"colores": [],
+"tamano_cm": 14.5,
+"revisada": false
+},
+"muscisaxicola-rufivertex": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto"
+],
+"colores": [],
+"tamano_cm": 16.8,
+"revisada": false
+},
+"myiophobus-fasciatus": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto"
+],
+"colores": [],
+"tamano_cm": 12.7,
+"revisada": false
+},
+"neoxolmis-rufiventris": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto"
+],
+"colores": [],
+"tamano_cm": 23.0,
+"revisada": false
+},
+"ochthoeca-leucophrys": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"ochthoeca-oenanthoides": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"pitangus-sulphuratus": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto"
+],
+"colores": [],
+"tamano_cm": 23.5,
+"revisada": false
+},
+"polioxolmis-rufipennis": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto"
+],
+"colores": [],
+"tamano_cm": 21.0,
+"revisada": false
+},
+"pseudocolopteryx-citreola": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"pyrocephalus-rubinus": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto"
+],
+"colores": [],
+"tamano_cm": null,
+"revisada": false
+},
+"tachuris-rubrigastra": {
+"sonido": [
+"trino"
+],
+"donde": [
+"agua"
+],
+"colores": [
+"amarillo",
+"verde",
+"negro"
+],
+"tamano_cm": 10.8,
+"revisada": true
+},
+"tyrannus-melancholicus": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto"
+],
+"colores": [],
+"tamano_cm": 20.0,
+"revisada": false
+},
+"tyrannus-savana": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto"
+],
+"colores": [],
+"tamano_cm": 39.0,
+"revisada": false
+},
+"tyrannus-tyrannus": {
+"sonido": [
+"silbido",
+"trino"
+],
+"donde": [
+"arbol",
+"arbusto"
+],
+"colores": [],
+"tamano_cm": 21.0,
+"revisada": false
+},
+"xolmis-pyrope": {
+"sonido": [
+"silbido"
+],
+"donde": [
+"arbol",
+"arbusto"
+],
+"colores": [
+"gris",
+"blanco"
+],
+"tamano_cm": 21.0,
+"revisada": true
+},
+"tyto-furcata": {
+"sonido": [
+"grito"
+],
+"donde": [
+"cielo",
+"arbol"
+],
+"colores": [
+"blanco",
+"cafe"
+],
+"tamano_cm": null,
+"revisada": true
+}
+}
+}
