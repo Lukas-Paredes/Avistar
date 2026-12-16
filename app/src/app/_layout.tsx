@@ -7,12 +7,13 @@ import { useFonts } from 'expo-font';
 import { router } from 'expo-router';
 import { Stack } from 'expo-router/stack';
 import * as Notifications from 'expo-notifications';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { ProveedorAjustes, useAjustes } from '../almacen/Ajustes';
 import { ProveedorEstado } from '../almacen/Estado';
 import { ProveedorUbicacion } from '../almacen/Ubicacion';
+import { Intro } from '../componentes/chucao/Intro';
 import { color, fuente } from '../tema';
 
 /** Al tocar un aviso, abre la pantalla que nombra (un ave o un lugar). */
@@ -73,12 +74,17 @@ export default function Raiz() {
     Figtree_400Regular, Figtree_400Regular_Italic, Figtree_500Medium, Figtree_600SemiBold, Figtree_700Bold,
     AtkinsonHyperlegible_400Regular, AtkinsonHyperlegible_400Regular_Italic, AtkinsonHyperlegible_700Bold,
   });
+  // Entrada animada (bosque que amanece y el chucao) cada vez que se abre la app.
+  const [intro, setIntro] = useState(Platform.OS !== 'web');
   if (!cargadas) return null;
   return (
+    <>
     <ProveedorEstado>
       <ProveedorUbicacion>
         <ProveedorAjustes>{(clave) => <Navegacion clave={clave} />}</ProveedorAjustes>
       </ProveedorUbicacion>
     </ProveedorEstado>
+    {intro && <Intro alTerminar={() => setIntro(false)} />}
+    </>
   );
 }

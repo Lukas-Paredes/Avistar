@@ -1,0 +1,133 @@
+// El chucao de Avistar, armado por piezas (formas.json sale de herramientas/formas_chucao.py).
+// - traje "natural": el chucao de verdad (ícono, splash, láminas).
+// - traje "plumaje": se viste con el plumaje elegido en Ajustes (compañero dentro de la app).
+// - tinta: un solo color (encabezado, sello de compartir).
+// Poses: parado, alerta, celebra, durmiendo. Animaciones suaves y opcionales; nada se mueve con "Reducir movimiento".
+import { useEffect, useId, useRef, useState } from 'react';
+import { Animated, Easing, View, type ViewStyle } from 'react-native';
+import Svg, { Circle, ClipPath, Defs, Ellipse, G, Path } from 'react-native-svg';
+import { useMenosMovimiento } from '../../almacen/MenosMovimiento';
+import { temaActual } from '../../tema';
+import { Text } from '../Texto';
+import formas from './formas.json';
+
+const C = formas.chucao;
+export type Pose = keyof typeof C.poses;
+export type Traje = keyof typeof C.trajes;
+export type Animacion = 'salto' | 'buscar' | 'respirar' | 'llegar' | null;
+
+/** Colores del traje según el plumaje en uso (el chucao de verdad si el plumaje es Chucao). */
+export function trajeDelPlumaje(): Traje {
+  const id = temaActual.id;
+  return (id in C.trajes ? id : 'natural') as Traje;
+}
+
+export function Chucao({
+  tamano = 120, traje = 'natural', tinta, pose = 'parado', borde, animacion = null, mirar = 'derecha', parpadea = true, style, etiqueta,
+}: {
+  tamano?: number;
+  /** natural, plumaje (el elegido en Ajustes) o un traje fijo. */
+  traje?: 'plumaje' | Traje;
+  /** Un solo color: silueta. */
+  tinta?: string;
+  pose?: Pose;
+  /** Color de lo que hay detrás (separa las plumas de la cola). */
+  borde?: string;
+  animacion?: Animacion;
+  mirar?: 'derecha' | 'izquierda';
+  parpadea?: boolean;
+  style?: ViewStyle;
+  /** Texto para lector de pantalla; sin etiqueta el dibujo es decorativo. */
+  etiqueta?: string;
+}) {
+  const id = `ch${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
+  const menos = useMenosMovimiento();
+  const [ojoCerrado, setOjoCerrado] = useState(false);
+  const v = useRef(new Animated.Value(0)).current;
+  const p = C.poses[pose];
+  const col = tinta ? null : C.trajes[traje === 'plumaje' ? trajeDelPlumaje() : traje];
+  const fondo = borde ?? temaActual.fondo;
+
+  // Parpadeo cada tanto (no al dormir ni con menos movimiento).
+  useEffect(() => {
+    if (!parpadea || menos || p.ojo === 'cerrado' || tinta) return;
+    let t2: ReturnType<typeof setTimeout>;
+    const t = setInterval(() => { setOjoCerrado(true); t2 = setTimeout(() => setOjoCerrado(false), 140); }, 3600);
+    return () => { clearInterval(t); clearTimeout(t2); };
+  }, [parpadea, menos, p.ojo, tinta]);
+
+  useEffect(() => {
+    v.setValue(0);
+    if (menos || !animacion) return;
+    const bucle = (a: Animated.CompositeAnimation) => Animated.loop(a);
+    const anim = animacion === 'llegar'
+      ? Animated.timing(v, { toValue: 1, duration: 1100, easing: Easing.bounce, useNativeDriver: true })
+      : animacion === 'salto'
+        ? bucle(Animated.sequence([Animated.delay(1600), Animated.timing(v, { toValue: 1, duration: 180, easing: Easing.out(Easing.quad), useNativeDriver: true }),
+          Animated.timing(v, { toValue: 0, duration: 240, easing: Easing.bounce, useNativeDriver: true })]))
+        : animacion === 'buscar'
+          ? bucle(Animated.sequence([Animated.delay(1400), Animated.timing(v, { toValue: 1, duration: 160, useNativeDriver: true }),
+            Animated.delay(1400), Animated.timing(v, { toValue: 0, duration: 160, useNativeDriver: true })]))
+          : bucle(Animated.sequence([Animated.timing(v, { toValue: 1, duration: 1500, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
+            Animated.timing(v, { toValue: 0, duration: 1500, easing: Easing.inOut(Easing.sin), useNativeDriver: true })]));
+    anim.start();
+    return () => anim.stop();
+  }, [animacion, menos, v]);
+
+  const giro = mirar === 'izquierda' ? -1 : 1;
+  const transform = animacion === 'llegar'
+    ? [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [-tamano * 1.4, 0] }) }]
+    : animacion === 'salto'
+      ? [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [0, -tamano * 0.12] }) }]
+      : animacion === 'buscar'
+        ? [{ scaleX: v.interpolate({ inputRange: [0, 1], outputRange: [giro, -giro] }) }]
+        : animacion === 'respirar'
+          ? [{ scaleY: v.interpolate({ inputRange: [0, 1], outputRange: [1, 0.96] }) }, { translateY: v.interpolate({ inputRange: [0, 1], outputRange: [0, tamano * 0.02] }) }]
+          : [{ scaleX: giro }];
+  const cerrado = p.ojo === 'cerrado' || ojoCerrado;
+  const t = (k: keyof typeof C.trajes.natural) => tinta ?? col![k];
+  const e = C.ojo;
+
+  return (
+    <Animated.View style={[{ width: tamano, height: tamano, transform: animacion === 'buscar' || !animacion ? transform : [...transform, { scaleX: giro }] }, style]}
+      accessible={!!etiqueta} accessibilityLabel={etiqueta} importantForAccessibility={etiqueta ? 'yes' : 'no-hide-descendants'}>
+      <Svg width={tamano} height={tamano} viewBox="0 0 100 100">
+        <Defs><ClipPath id={id}><Path d={C.cuerpo} /></ClipPath></Defs>
+        <G transform="translate(5 5) scale(0.9)">
+          <Path d={C.colaAtras.d} transform={`translate(${C.colaAtras.x} ${C.colaAtras.y}) rotate(${p.colaAtras})`} fill={t('colaAtras')} stroke={fondo} strokeWidth={1.6} />
+          <Path d={C.colaFrente.d} transform={`translate(${C.colaFrente.x} ${C.colaFrente.y}) rotate(${p.colaFrente})`} fill={t('cuerpo')} stroke={fondo} strokeWidth={1.6} />
+          <Path d={C.cuerpo} fill={t('cuerpo')} />
+          {!tinta && (
+            <G clipPath={`url(#${id})`}>
+              <Path d={C.flancos} fill={t('flancos')} />
+              <Ellipse cx={C.mejilla.cx} cy={C.mejilla.cy} rx={C.mejilla.rx} ry={C.mejilla.ry} fill={t('mejilla')} />
+              <Path d={C.pecho} fill={t('pecho')} />
+              {C.zigzag.map((d) => <Path key={d} d={d} stroke={t('zigzag')} strokeWidth={1.7} fill="none" strokeLinejoin="round" strokeLinecap="round" />)}
+            </G>
+          )}
+          {!tinta && <Path d={C.ceja} stroke={t('ceja')} strokeWidth={3.2} fill="none" strokeLinecap="round" />}
+          <Path d={C.pico} fill={t('pico')} />
+          {cerrado
+            ? <Path d={C.ojoCerrado} stroke={tinta ? fondo : t('pupila')} strokeWidth={2.2} fill="none" strokeLinecap="round" />
+            : tinta
+              ? <Circle cx={70.5} cy={38} r={4} fill={fondo} />
+              : <>
+                <Circle cx={e.cx} cy={e.cy} r={e.r} fill={t('ojo')} />
+                <Circle cx={e.pupila.cx} cy={e.pupila.cy} r={e.pupila.r} fill={t('pupila')} />
+                <Circle cx={e.brillo.cx} cy={e.brillo.cy} r={e.brillo.r} fill={t('ojo')} />
+              </>}
+        </G>
+      </Svg>
+    </Animated.View>
+  );
+}
+
+/** Marca escrita en un color: chucao silueta + "avistar". Para encabezados y el sello de compartir. */
+export function MarcaTinta({ alto = 28, tinta = '#FFFFFF', fondo }: { alto?: number; tinta?: string; fondo: string }) {
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }} accessible accessibilityLabel="Avistar">
+      <Chucao tamano={alto * 1.35} tinta={tinta} borde={fondo} />
+      <Text style={{ fontWeight: '800', fontSize: alto * 0.8, color: tinta, letterSpacing: -0.3 }}>avistar</Text>
+    </View>
+  );
+}
