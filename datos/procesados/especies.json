@@ -316,10 +316,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/483074.m4a?1656270256",
+    "pagina": "https://www.inaturalist.org/sounds/483074",
+    "autor": "stubbie7",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-16"
+   },
    "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial"
+    "conservacion.chile: no está clasificada por el MMA"
    ],
    "registro_en_chile": null
   },
@@ -769,14 +774,9 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1952353.m4a?1778862629",
-    "pagina": "https://www.inaturalist.org/sounds/1952353",
-    "autor": "Valentin Moser",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-16"
-   },
+   "sonido": null,
    "faltantes": [
+    "sonido: no hay grabación con licencia que permita uso comercial",
     "estatus y migratoria: está todo el año, pero mucho más en algunos meses (2, 3, 8, 9, 10, 11, 12); puede ser migratoria en parte"
    ],
    "registro_en_chile": null
@@ -1166,10 +1166,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/316230.mp3?1634189498",
+    "pagina": "https://www.inaturalist.org/sounds/316230",
+    "autor": "Leonardo Mondaca Lara",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-16"
+   },
    "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial"
+    "conservacion.chile: no está clasificada por el MMA"
    ],
    "registro_en_chile": null
   },
@@ -1845,9 +1850,9 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://xeno-canto.org/1180934/download",
-    "pagina": "https://xeno-canto.org/1180934",
-    "autor": "Lionel Triboulin",
+    "archivo": "https://xeno-canto.org/797492/download",
+    "pagina": "https://xeno-canto.org/797492",
+    "autor": "Grégoire Chauvot",
     "licencia": "CC0 1.0",
     "fecha": "2026-12-15"
    },
@@ -1892,14 +1897,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/472608.m4a?1655313452",
-    "pagina": "https://www.inaturalist.org/sounds/472608",
-    "autor": "Eduardo Luis Beltrocco",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-16"
-   },
-   "faltantes": [],
+   "sonido": null,
+   "faltantes": [
+    "sonido: no hay grabación con licencia que permita uso comercial"
+   ],
    "registro_en_chile": null
   },
   {
@@ -1933,8 +1934,8 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://xeno-canto.org/1088515/download",
-    "pagina": "https://xeno-canto.org/1088515",
+    "archivo": "https://xeno-canto.org/1088511/download",
+    "pagina": "https://xeno-canto.org/1088511",
     "autor": "Sonothèque ADVL",
     "licencia": "CC0 1.0",
     "fecha": "2026-12-15"
@@ -2060,10 +2061,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1772027.m4a?1771512933",
+    "pagina": "https://www.inaturalist.org/sounds/1772027",
+    "autor": "murl10",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-16"
+   },
    "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial"
+    "conservacion.chile: no está clasificada por el MMA"
    ],
    "registro_en_chile": null
   },
@@ -2179,9 +2185,9 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1734758.wav?1767749087",
-    "pagina": "https://www.inaturalist.org/sounds/1734758",
-    "autor": "Grete Pasch",
+    "archivo": "https://static.inaturalist.org/sounds/2099681.m4a?1785635553",
+    "pagina": "https://www.inaturalist.org/sounds/2099681",
+    "autor": "ashleyrsteel",
     "licencia": "CC BY 4.0",
     "fecha": "2026-12-16"
    },
@@ -2316,9 +2322,9 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://xeno-canto.org/1107402/download",
-    "pagina": "https://xeno-canto.org/1107402",
-    "autor": "Rosa Elena Albornoz @rosaelena_naturaleza",
+    "archivo": "https://xeno-canto.org/1072689/download",
+    "pagina": "https://xeno-canto.org/1072689",
+    "autor": "Ibon Tobes",
     "licencia": "CC0 1.0",
     "fecha": "2026-12-15"
    },
@@ -2733,10 +2739,10 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://xeno-canto.org/1032639/download",
-    "pagina": "https://xeno-canto.org/1032639",
-    "autor": "Doug Hynes",
-    "licencia": "CC BY-SA 4.0",
+    "archivo": "https://xeno-canto.org/62728/download",
+    "pagina": "https://xeno-canto.org/62728",
+    "autor": "Jonathon Jongsma",
+    "licencia": "CC BY-SA 3.0",
     "fecha": "2026-12-15"
    },
    "faltantes": [
@@ -2918,8 +2924,8 @@
    },
    "sensible": true,
    "sonido": {
-    "archivo": "https://xeno-canto.org/1182690/download",
-    "pagina": "https://xeno-canto.org/1182690",
+    "archivo": "https://xeno-canto.org/818497/download",
+    "pagina": "https://xeno-canto.org/818497",
     "autor": "Sonothèque ADVL",
     "licencia": "CC0 1.0",
     "fecha": "2026-12-15"
@@ -2974,9 +2980,9 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1491277.wav?1748498362",
-    "pagina": "https://www.inaturalist.org/sounds/1491277",
-    "autor": "Eric Schmidt",
+    "archivo": "https://static.inaturalist.org/sounds/895040.m4a?1707697390",
+    "pagina": "https://www.inaturalist.org/sounds/895040",
+    "autor": "Max Alejandro",
     "licencia": "CC BY 4.0",
     "fecha": "2026-12-16"
    },
@@ -3193,8 +3199,8 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1952956.wav?1778883820",
-    "pagina": "https://www.inaturalist.org/sounds/1952956",
+    "archivo": "https://static.inaturalist.org/sounds/2007669.mp3?1780833628",
+    "pagina": "https://www.inaturalist.org/sounds/2007669",
     "autor": "Joaquín Krasuk",
     "licencia": "CC BY 4.0",
     "fecha": "2026-12-16"
@@ -3406,9 +3412,9 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1868426.wav?1776559693",
-    "pagina": "https://www.inaturalist.org/sounds/1868426",
-    "autor": "Naelin",
+    "archivo": "https://static.inaturalist.org/sounds/2194875.wav?1791851323",
+    "pagina": "https://www.inaturalist.org/sounds/2194875",
+    "autor": "Tomás Carranza Perales",
     "licencia": "CC BY 4.0",
     "fecha": "2026-12-16"
    },
@@ -3540,15 +3546,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/684897.wav?1683423011",
-    "pagina": "https://www.inaturalist.org/sounds/684897",
-    "autor": "Franco Arenas",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-16"
-   },
+   "sonido": null,
    "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA"
+    "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial"
    ],
    "registro_en_chile": null
   },
@@ -3584,10 +3585,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/330678.mp3?1637330485",
+    "pagina": "https://www.inaturalist.org/sounds/330678",
+    "autor": "Alfonso Benítez-Mora",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-16"
+   },
    "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial"
+    "conservacion.chile: no está clasificada por el MMA"
    ],
    "registro_en_chile": null
   },
@@ -3696,9 +3702,9 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1987506.mp3?1780065012",
-    "pagina": "https://www.inaturalist.org/sounds/1987506",
-    "autor": "Joaquín Krasuk",
+    "archivo": "https://static.inaturalist.org/sounds/1650327.m4a?1758989018",
+    "pagina": "https://www.inaturalist.org/sounds/1650327",
+    "autor": "Joaquín",
     "licencia": "CC BY 4.0",
     "fecha": "2026-12-16"
    },
@@ -3862,14 +3868,9 @@
     }
    },
    "sensible": true,
-   "sonido": {
-    "archivo": "https://xeno-canto.org/1078628/download",
-    "pagina": "https://xeno-canto.org/1078628",
-    "autor": "Oscar Thomas",
-    "licencia": "CC BY-SA 4.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
+    "sonido: no hay grabación con licencia que permita uso comercial",
     "revisar: no aparece en el anexo «Aves de Chile» de Wikipedia; puede ser un registro dudoso o un nombre científico distinto",
     "estatus y migratoria: está todo el año, pero mucho más en algunos meses (1, 2, 3, 10, 11, 12); puede ser migratoria en parte"
    ],
@@ -3966,14 +3967,10 @@
     }
    },
    "sensible": true,
-   "sonido": {
-    "archivo": "https://xeno-canto.org/864007/download",
-    "pagina": "https://xeno-canto.org/864007",
-    "autor": "Kevin Guille",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
-   },
-   "faltantes": [],
+   "sonido": null,
+   "faltantes": [
+    "sonido: no hay grabación con licencia que permita uso comercial"
+   ],
    "registro_en_chile": null
   },
   {
@@ -4255,15 +4252,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://xeno-canto.org/497349/download",
-    "pagina": "https://xeno-canto.org/497349",
-    "autor": "Oliver Komar",
-    "licencia": "CC BY-SA 4.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA"
+    "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial"
    ],
    "registro_en_chile": null
   },
@@ -4303,9 +4295,9 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1921124.m4a?1777746578",
-    "pagina": "https://www.inaturalist.org/sounds/1921124",
-    "autor": "Miguel A. Paixão",
+    "archivo": "https://static.inaturalist.org/sounds/2229376.m4a?1794690979",
+    "pagina": "https://www.inaturalist.org/sounds/2229376",
+    "autor": "Marcello Mastroianni Albuquerque Araújo",
     "licencia": "CC BY 4.0",
     "fecha": "2026-12-16"
    },
@@ -4832,9 +4824,9 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1869226.m4a?1776603043",
-    "pagina": "https://www.inaturalist.org/sounds/1869226",
-    "autor": "Valentin Moser",
+    "archivo": "https://static.inaturalist.org/sounds/1363055.wav?1743885928",
+    "pagina": "https://www.inaturalist.org/sounds/1363055",
+    "autor": "Eric Schmidt",
     "licencia": "CC BY 4.0",
     "fecha": "2026-12-16"
    },
@@ -4991,10 +4983,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1607479.m4a?1755436757",
+    "pagina": "https://www.inaturalist.org/sounds/1607479",
+    "autor": "Valentín Alfano",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-16"
+   },
    "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial"
+    "conservacion.chile: no está clasificada por el MMA"
    ],
    "registro_en_chile": null
   },
@@ -5671,9 +5668,9 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1363043.wav?1743885449",
-    "pagina": "https://www.inaturalist.org/sounds/1363043",
-    "autor": "Eric Schmidt",
+    "archivo": "https://static.inaturalist.org/sounds/835852.m4a?1698083605",
+    "pagina": "https://www.inaturalist.org/sounds/835852",
+    "autor": "Nicolas Olejnik",
     "licencia": "CC BY 4.0",
     "fecha": "2026-12-16"
    },
@@ -5841,9 +5838,9 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1707824.wav?1764707297",
-    "pagina": "https://www.inaturalist.org/sounds/1707824",
-    "autor": "Jan Ebr & Ivana Ebrová",
+    "archivo": "https://static.inaturalist.org/sounds/1672401.wav?1760909869",
+    "pagina": "https://www.inaturalist.org/sounds/1672401",
+    "autor": "Nicolas Olejnik",
     "licencia": "CC BY 4.0",
     "fecha": "2026-12-16"
    },
@@ -6008,10 +6005,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/864286.m4a?1703434211",
+    "pagina": "https://www.inaturalist.org/sounds/864286",
+    "autor": "Nicolas Olejnik",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-16"
+   },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "estatus y migratoria: está todo el año, pero mucho más en algunos meses (4, 5, 6, 7, 8); puede ser migratoria en parte"
    ],
    "registro_en_chile": null
@@ -6315,10 +6317,10 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1903353.wav?1777304521",
-    "pagina": "https://www.inaturalist.org/sounds/1903353",
-    "autor": "Gabriel Cardoso Fialho",
-    "licencia": "CC0 1.0",
+    "archivo": "https://static.inaturalist.org/sounds/1593009.m4a?1754310710",
+    "pagina": "https://www.inaturalist.org/sounds/1593009",
+    "autor": "Miguel A. Paixão",
+    "licencia": "CC BY 4.0",
     "fecha": "2026-12-16"
    },
    "faltantes": [
@@ -6703,15 +6705,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://xeno-canto.org/863017/download",
-    "pagina": "https://xeno-canto.org/863017",
-    "autor": "Kevin Guille",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial",
     "estatus y migratoria: está todo el año, pero mucho más en algunos meses (1, 2, 3, 11, 12); puede ser migratoria en parte"
    ],
    "registro_en_chile": null
@@ -6950,9 +6947,9 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1734713.m4a?1767743464",
-    "pagina": "https://www.inaturalist.org/sounds/1734713",
-    "autor": "Max Alejandro",
+    "archivo": "https://static.inaturalist.org/sounds/345830.wav?1642031173",
+    "pagina": "https://www.inaturalist.org/sounds/345830",
+    "autor": "Jose Luis Navarro",
     "licencia": "CC BY 4.0",
     "fecha": "2026-12-16"
    },
@@ -7190,16 +7187,11 @@
     "uicn": null
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://commons.wikimedia.org/wiki/Special:FilePath/Sturnella_bellicosa_-_Peruvian_Meadowlark_XC243130.mp3",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Sturnella_bellicosa_-_Peruvian_Meadowlark_XC243130.mp3",
-    "autor": "Niels Krabbe",
-    "licencia": "CC BY-SA 4.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
-    "conservacion.uicn: sin dato en la fuente"
+    "conservacion.uicn: sin dato en la fuente",
+    "sonido: no hay grabación con licencia que permita uso comercial"
    ],
    "registro_en_chile": null
   },
@@ -7232,9 +7224,9 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/827777.m4a?1696856978",
-    "pagina": "https://www.inaturalist.org/sounds/827777",
-    "autor": "Duban Espinoza",
+    "archivo": "https://static.inaturalist.org/sounds/483822.mp3?1656343124",
+    "pagina": "https://www.inaturalist.org/sounds/483822",
+    "autor": "Nicolas Olejnik",
     "licencia": "CC BY 4.0",
     "fecha": "2026-12-16"
    },
@@ -7409,9 +7401,9 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/2063080.mp3?1783547008",
-    "pagina": "https://www.inaturalist.org/sounds/2063080",
-    "autor": "Joaquín Krasuk",
+    "archivo": "https://static.inaturalist.org/sounds/777372.m4a?1690228541",
+    "pagina": "https://www.inaturalist.org/sounds/777372",
+    "autor": "Eduardo Luis Beltrocco",
     "licencia": "CC BY 4.0",
     "fecha": "2026-12-16"
    },
@@ -7454,16 +7446,11 @@
     "uicn": null
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1584976.wav?1753708636",
-    "pagina": "https://www.inaturalist.org/sounds/1584976",
-    "autor": "Eric Schmidt",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-16"
-   },
+   "sonido": null,
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
-    "conservacion.uicn: sin dato en la fuente"
+    "conservacion.uicn: sin dato en la fuente",
+    "sonido: no hay grabación con licencia que permita uso comercial"
    ],
    "registro_en_chile": null
   },
@@ -7675,10 +7662,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1596791.wav?1754600956",
+    "pagina": "https://www.inaturalist.org/sounds/1596791",
+    "autor": "Eric Schmidt",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-16"
+   },
    "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial"
+    "conservacion.chile: no está clasificada por el MMA"
    ],
    "registro_en_chile": null
   },
@@ -7837,8 +7829,8 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://xeno-canto.org/1199751/download",
-    "pagina": "https://xeno-canto.org/1199751",
+    "archivo": "https://xeno-canto.org/1199749/download",
+    "pagina": "https://xeno-canto.org/1199749",
     "autor": "drytortuga",
     "licencia": "CC BY-SA 4.0",
     "fecha": "2026-12-15"
@@ -7964,10 +7956,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1730702.m4a?1767370814",
+    "pagina": "https://www.inaturalist.org/sounds/1730702",
+    "autor": "Ben Gruhot",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-16"
+   },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "estatus y migratoria: está todo el año, pero mucho más en algunos meses (1, 2, 3, 4, 5, 11, 12); puede ser migratoria en parte"
    ],
    "registro_en_chile": null
@@ -8250,9 +8247,14 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1057922.m4a?1716644283",
+    "pagina": "https://www.inaturalist.org/sounds/1057922",
+    "autor": "TEAMVALOR786 Succulents and cacti, The future of nature is in your hands",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-16"
+   },
    "faltantes": [
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "estatus y migratoria: los meses con registros no muestran un patrón claro (ni todo el año, ni solo verano, ni solo invierno)"
    ],
    "registro_en_chile": null
@@ -8326,15 +8328,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://xeno-canto.org/919304/download",
-    "pagina": "https://xeno-canto.org/919304",
-    "autor": "Sonothèque ADVL",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial",
     "estatus y migratoria: los meses con registros no muestran un patrón claro (ni todo el año, ni solo verano, ni solo invierno)"
    ],
    "registro_en_chile": null
@@ -8372,15 +8369,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/120789.mp3?1594750924",
-    "pagina": "https://www.inaturalist.org/sounds/120789",
-    "autor": "RAP",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-16"
-   },
+   "sonido": null,
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial",
     "estatus y migratoria: está todo el año, pero mucho más en algunos meses (1, 3, 10, 11, 12); puede ser migratoria en parte"
    ],
    "registro_en_chile": null
@@ -8464,10 +8456,10 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/2178328.m4a?1790699658",
-    "pagina": "https://www.inaturalist.org/sounds/2178328",
-    "autor": "ferferrari",
-    "licencia": "CC0 1.0",
+    "archivo": "https://static.inaturalist.org/sounds/2040509.wav?1782301433",
+    "pagina": "https://www.inaturalist.org/sounds/2040509",
+    "autor": "Pablo H Capovilla",
+    "licencia": "CC BY 4.0",
     "fecha": "2026-12-16"
    },
    "faltantes": [
@@ -9116,9 +9108,14 @@
     }
    },
    "sensible": true,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/2004585.mp3?1780726544",
+    "pagina": "https://www.inaturalist.org/sounds/2004585",
+    "autor": "Damien Wallace",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-16"
+   },
    "faltantes": [
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "estatus y migratoria: está todo el año, pero mucho más en algunos meses (3, 6, 9, 10, 11); puede ser migratoria en parte"
    ],
    "registro_en_chile": null
@@ -9234,9 +9231,9 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/326645.wav?1636289811",
-    "pagina": "https://www.inaturalist.org/sounds/326645",
-    "autor": "GERMAN LEONEL SARMIENTO CRUZ",
+    "archivo": "https://static.inaturalist.org/sounds/864132.wav?1703394917",
+    "pagina": "https://www.inaturalist.org/sounds/864132",
+    "autor": "Bob Nieman",
     "licencia": "CC BY 4.0",
     "fecha": "2026-12-16"
    },
@@ -9984,15 +9981,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://xeno-canto.org/1200769/download",
-    "pagina": "https://xeno-canto.org/1200769",
-    "autor": "steve",
-    "licencia": "CC BY-SA 4.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial",
     "estatus y migratoria: está todo el año, pero mucho más en algunos meses (6, 7, 8, 10, 11, 12); puede ser migratoria en parte"
    ],
    "registro_en_chile": null
@@ -11172,9 +11164,9 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1334712.m4a?1741970711",
-    "pagina": "https://www.inaturalist.org/sounds/1334712",
-    "autor": "Luke Padon",
+    "archivo": "https://static.inaturalist.org/sounds/1306261.wav?1739474683",
+    "pagina": "https://www.inaturalist.org/sounds/1306261",
+    "autor": "Ezequiel Vera",
     "licencia": "CC BY 4.0",
     "fecha": "2026-12-16"
    },
@@ -11218,9 +11210,14 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/642006.mp3?1681406674",
+    "pagina": "https://www.inaturalist.org/sounds/642006",
+    "autor": "Leonardo Mondaca Lara",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-16"
+   },
    "faltantes": [
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "estatus y migratoria: está todo el año, pero mucho más en algunos meses (1, 2, 3, 4, 10); puede ser migratoria en parte"
    ],
    "registro_en_chile": null
@@ -11390,15 +11387,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/788799.wav?1691558241",
-    "pagina": "https://www.inaturalist.org/sounds/788799",
-    "autor": "Franco Arenas",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-16"
-   },
+   "sonido": null,
    "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA"
+    "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial"
    ],
    "registro_en_chile": null
   },
@@ -11775,16 +11767,11 @@
     "uicn": null
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://xeno-canto.org/457186/download",
-    "pagina": "https://xeno-canto.org/457186",
-    "autor": "Hugo Rodriguez-Garcia",
-    "licencia": "CC BY-SA 4.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
     "conservacion.uicn: sin dato en la fuente",
+    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
     "estatus y migratoria: sin meses no se pueden deducir"
    ],
@@ -11825,9 +11812,9 @@
    },
    "sensible": true,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/360279.mp3?1645486063",
-    "pagina": "https://www.inaturalist.org/sounds/360279",
-    "autor": "Nicolas Olejnik",
+    "archivo": "https://static.inaturalist.org/sounds/1752053.m4a?1769556207",
+    "pagina": "https://www.inaturalist.org/sounds/1752053",
+    "autor": "Valentín Alfano",
     "licencia": "CC BY 4.0",
     "fecha": "2026-12-16"
    },
@@ -12124,15 +12111,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/788794.wav?1691557868",
-    "pagina": "https://www.inaturalist.org/sounds/788794",
-    "autor": "Franco Arenas",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-16"
-   },
+   "sonido": null,
    "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA"
+    "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial"
    ],
    "registro_en_chile": null
   },
@@ -12489,10 +12471,10 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://xeno-canto.org/1176062/download",
-    "pagina": "https://xeno-canto.org/1176062",
-    "autor": "Noé Ferrari",
-    "licencia": "CC BY 4.0",
+    "archivo": "https://xeno-canto.org/943483/download",
+    "pagina": "https://xeno-canto.org/943483",
+    "autor": "Tanguy Loïs",
+    "licencia": "CC BY-SA 4.0",
     "fecha": "2026-12-15"
    },
    "faltantes": [
@@ -12674,14 +12656,9 @@
     }
    },
    "sensible": true,
-   "sonido": {
-    "archivo": "https://xeno-canto.org/1177334/download",
-    "pagina": "https://xeno-canto.org/1177334",
-    "autor": "Noé Ferrari",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
+    "sonido: no hay grabación con licencia que permita uso comercial",
     "estatus y migratoria: los meses con registros no muestran un patrón claro (ni todo el año, ni solo verano, ni solo invierno)"
    ],
    "registro_en_chile": null
@@ -12903,9 +12880,9 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1476156.wav?1747846262",
-    "pagina": "https://www.inaturalist.org/sounds/1476156",
-    "autor": "Liren Varghese",
+    "archivo": "https://static.inaturalist.org/sounds/450509.wav?1653478182",
+    "pagina": "https://www.inaturalist.org/sounds/450509",
+    "autor": "Dan MacNeal",
     "licencia": "CC BY 4.0",
     "fecha": "2026-12-16"
    },
@@ -13430,15 +13407,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1248819.wav?1731299861",
-    "pagina": "https://www.inaturalist.org/sounds/1248819",
-    "autor": "Samuel Brown",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-16"
-   },
+   "sonido": null,
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
     "estatus y migratoria: sin meses no se pueden deducir"
    ],
@@ -13501,8 +13473,8 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://xeno-canto.org/1157234/download",
-    "pagina": "https://xeno-canto.org/1157234",
+    "archivo": "https://xeno-canto.org/1157165/download",
+    "pagina": "https://xeno-canto.org/1157165",
     "autor": "Teet Sirotkin",
     "licencia": "CC BY-SA 4.0",
     "fecha": "2026-12-15"
@@ -13932,14 +13904,9 @@
     }
    },
    "sensible": true,
-   "sonido": {
-    "archivo": "https://xeno-canto.org/864004/download",
-    "pagina": "https://xeno-canto.org/864004",
-    "autor": "Kevin Guille",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
+    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
     "estatus y migratoria: sin meses no se pueden deducir"
    ],
@@ -14328,15 +14295,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://xeno-canto.org/953125/download",
-    "pagina": "https://xeno-canto.org/953125",
-    "autor": "steve",
-    "licencia": "CC BY-SA 4.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
     "estatus y migratoria: sin meses no se pueden deducir"
    ],
@@ -14464,10 +14426,10 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://xeno-canto.org/1105612/download",
-    "pagina": "https://xeno-canto.org/1105612",
-    "autor": "Kevin Guille",
-    "licencia": "CC0 1.0",
+    "archivo": "https://xeno-canto.org/1157238/download",
+    "pagina": "https://xeno-canto.org/1157238",
+    "autor": "Teet Sirotkin",
+    "licencia": "CC BY-SA 4.0",
     "fecha": "2026-12-15"
    },
    "faltantes": [],
@@ -14694,9 +14656,9 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1707830.wav?1764707302",
-    "pagina": "https://www.inaturalist.org/sounds/1707830",
-    "autor": "Jan Ebr & Ivana Ebrová",
+    "archivo": "https://static.inaturalist.org/sounds/774775.mp3?1689958638",
+    "pagina": "https://www.inaturalist.org/sounds/774775",
+    "autor": "Leonardo Mondaca Lara",
     "licencia": "CC BY 4.0",
     "fecha": "2026-12-16"
    },
@@ -14843,10 +14805,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1610911.mp3?1755757210",
+    "pagina": "https://www.inaturalist.org/sounds/1610911",
+    "autor": "Damien Wallace",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-16"
+   },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
     "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
     "estatus y migratoria: sin meses no se pueden deducir"
    ],
@@ -15397,15 +15364,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://xeno-canto.org/242968/download",
-    "pagina": "https://xeno-canto.org/242968",
-    "autor": "Niels Krabbe",
-    "licencia": "CC BY-SA 4.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA"
+    "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial"
    ],
    "registro_en_chile": null
   },
@@ -15681,15 +15643,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://xeno-canto.org/953379/download",
-    "pagina": "https://xeno-canto.org/953379",
-    "autor": "steve",
-    "licencia": "CC BY-SA 4.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA"
+    "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial"
    ],
    "registro_en_chile": null
   },
@@ -15727,9 +15684,9 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/618836.m4a?1679273061",
-    "pagina": "https://www.inaturalist.org/sounds/618836",
-    "autor": "Lauu",
+    "archivo": "https://static.inaturalist.org/sounds/59360.mp3?1582998401",
+    "pagina": "https://www.inaturalist.org/sounds/59360",
+    "autor": "Leonardo Mondaca Lara",
     "licencia": "CC BY 4.0",
     "fecha": "2026-12-16"
    },
@@ -15815,10 +15772,10 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://xeno-canto.org/243180/download",
-    "pagina": "https://xeno-canto.org/243180",
+    "archivo": "https://xeno-canto.org/112743/download",
+    "pagina": "https://xeno-canto.org/112743",
     "autor": "Niels Krabbe",
-    "licencia": "CC BY-SA 4.0",
+    "licencia": "CC BY-SA 3.0",
     "fecha": "2026-12-15"
    },
    "faltantes": [
@@ -15862,9 +15819,9 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/788793.wav?1691557784",
-    "pagina": "https://www.inaturalist.org/sounds/788793",
-    "autor": "Franco Arenas",
+    "archivo": "https://static.inaturalist.org/sounds/144670.m4a?1603463295",
+    "pagina": "https://www.inaturalist.org/sounds/144670",
+    "autor": "Darío De la Fuente",
     "licencia": "CC BY 4.0",
     "fecha": "2026-12-16"
    },
@@ -15997,15 +15954,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://xeno-canto.org/840932/download",
-    "pagina": "https://xeno-canto.org/840932",
-    "autor": "Juan Pablo Arias Ocampo",
-    "licencia": "CC0 1.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA"
+    "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial"
    ],
    "registro_en_chile": null
   },
@@ -16129,10 +16081,10 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://xeno-canto.org/679110/download",
-    "pagina": "https://xeno-canto.org/679110",
-    "autor": "aves_SDA_Bogota",
-    "licencia": "CC BY 4.0",
+    "archivo": "https://xeno-canto.org/243097/download",
+    "pagina": "https://xeno-canto.org/243097",
+    "autor": "Niels Krabbe",
+    "licencia": "CC BY-SA 4.0",
     "fecha": "2026-12-15"
    },
    "faltantes": [
@@ -16173,10 +16125,15 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/558980.m4a?1667563786",
+    "pagina": "https://www.inaturalist.org/sounds/558980",
+    "autor": "Sean Vanderluit",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-16"
+   },
    "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial"
+    "conservacion.chile: no está clasificada por el MMA"
    ],
    "registro_en_chile": null
   },
@@ -16479,10 +16436,14 @@
     }
    },
    "sensible": false,
-   "sonido": null,
-   "faltantes": [
-    "sonido: no hay grabación con licencia que permita uso comercial"
-   ],
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1139706.wav?1721598173",
+    "pagina": "https://www.inaturalist.org/sounds/1139706",
+    "autor": "Tser",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-16"
+   },
+   "faltantes": [],
    "registro_en_chile": null
   },
   {
@@ -16615,14 +16576,9 @@
     }
    },
    "sensible": true,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/327562.wav?1636498021",
-    "pagina": "https://www.inaturalist.org/sounds/327562",
-    "autor": "Jose Luis Navarro",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-16"
-   },
+   "sonido": null,
    "faltantes": [
+    "sonido: no hay grabación con licencia que permita uso comercial",
     "estatus y migratoria: está todo el año, pero mucho más en algunos meses (1, 2, 3, 10, 11, 12); puede ser migratoria en parte"
    ],
    "registro_en_chile": null
@@ -16885,9 +16841,9 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://xeno-canto.org/935029/download",
-    "pagina": "https://xeno-canto.org/935029",
-    "autor": "Rosa Elena Albornoz",
+    "archivo": "https://xeno-canto.org/840943/download",
+    "pagina": "https://xeno-canto.org/840943",
+    "autor": "Juan Pablo Arias Ocampo",
     "licencia": "CC0 1.0",
     "fecha": "2026-12-15"
    },
@@ -17166,9 +17122,9 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1887889.m4a?1777124514",
-    "pagina": "https://www.inaturalist.org/sounds/1887889",
-    "autor": "Valentin Moser",
+    "archivo": "https://static.inaturalist.org/sounds/707877.m4a?1684748522",
+    "pagina": "https://www.inaturalist.org/sounds/707877",
+    "autor": "leolahera",
     "licencia": "CC BY 4.0",
     "fecha": "2026-12-16"
    },
@@ -17215,14 +17171,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1942030.m4a?1778446178",
-    "pagina": "https://www.inaturalist.org/sounds/1942030",
-    "autor": "Felix Seebauer",
-    "licencia": "CC BY 4.0",
-    "fecha": "2026-12-16"
-   },
-   "faltantes": [],
+   "sonido": null,
+   "faltantes": [
+    "sonido: no hay grabación con licencia que permita uso comercial"
+   ],
    "registro_en_chile": null
   },
   {
@@ -17268,8 +17220,8 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://xeno-canto.org/242432/download",
-    "pagina": "https://xeno-canto.org/242432",
+    "archivo": "https://xeno-canto.org/242428/download",
+    "pagina": "https://xeno-canto.org/242428",
     "autor": "Niels Krabbe",
     "licencia": "CC BY-SA 4.0",
     "fecha": "2026-12-15"
@@ -17606,15 +17558,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://xeno-canto.org/249492/download",
-    "pagina": "https://xeno-canto.org/249492",
-    "autor": "Niels Krabbe",
-    "licencia": "CC BY-SA 4.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA"
+    "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial"
    ],
    "registro_en_chile": null
   },
@@ -18125,15 +18072,10 @@
     }
    },
    "sensible": false,
-   "sonido": {
-    "archivo": "https://xeno-canto.org/953381/download",
-    "pagina": "https://xeno-canto.org/953381",
-    "autor": "steve",
-    "licencia": "CC BY-SA 4.0",
-    "fecha": "2026-12-15"
-   },
+   "sonido": null,
    "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA"
+    "conservacion.chile: no está clasificada por el MMA",
+    "sonido: no hay grabación con licencia que permita uso comercial"
    ],
    "registro_en_chile": null
   },
@@ -18788,8 +18730,8 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/1316969.mp3?1740526957",
-    "pagina": "https://www.inaturalist.org/sounds/1316969",
+    "archivo": "https://static.inaturalist.org/sounds/1316960.mp3?1740526084",
+    "pagina": "https://www.inaturalist.org/sounds/1316960",
     "autor": "Ellky Arteta Paredes",
     "licencia": "CC BY 4.0",
     "fecha": "2026-12-16"
@@ -18834,9 +18776,9 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/788798.wav?1691558203",
-    "pagina": "https://www.inaturalist.org/sounds/788798",
-    "autor": "Franco Arenas",
+    "archivo": "https://static.inaturalist.org/sounds/1052124.wav?1716338597",
+    "pagina": "https://www.inaturalist.org/sounds/1052124",
+    "autor": "Pablo H Capovilla",
     "licencia": "CC BY 4.0",
     "fecha": "2026-12-16"
    },
@@ -18883,8 +18825,8 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://xeno-canto.org/251728/download",
-    "pagina": "https://xeno-canto.org/251728",
+    "archivo": "https://xeno-canto.org/250399/download",
+    "pagina": "https://xeno-canto.org/250399",
     "autor": "Niels Krabbe",
     "licencia": "CC BY-SA 4.0",
     "fecha": "2026-12-15"
