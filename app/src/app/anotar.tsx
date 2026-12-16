@@ -100,6 +100,30 @@ export default function Anotar() {
     router.replace(ganados.length ? `/logro/${ganados[0].id}?av=${id}` : `/compartir/${id}`);
   }
 
+  const selectorLugar = (
+    <View style={{ gap: 4 }}>
+              <TextInput value={qLugar} onChangeText={setQLugar} placeholder="Busca un parque, reserva o humedal" placeholderTextColor={color.textoSuave}
+                accessibilityLabel="Buscar lugar por nombre" style={entrada} />
+              {lugares.map((l) => (
+                <Pressable key={l.properties.id} onPress={() => { setLugarTocado(true); setLugarId(l.properties.id); setOtro(false); setAbierto(null); setConfirmar(false); }}
+                  accessibilityRole="button" accessibilityLabel={l.properties.nombre}
+                  style={{ flexDirection: 'row', alignItems: 'center', minHeight: 48, gap: 8 }}>
+                  <Text style={{ flex: 1, fontSize: 16, color: color.texto }} numberOfLines={1}>{nombreSinTipo(l.properties.nombre)}</Text>
+                  {distancias?.has(l.properties.id) && <Text style={{ fontSize: 13, color: color.textoSuave }}>{textoDistancia(distancias.get(l.properties.id)!)}</Text>}
+                </Pressable>
+              ))}
+              {lugares.length === 0 && <Text style={{ color: color.textoSuave }}>No encontramos ese lugar.</Text>}
+              <Pressable onPress={() => { setLugarTocado(true); setOtro(true); setLugarId(null); setConfirmar(false); }} accessibilityRole="button"
+                style={{ minHeight: 48, justifyContent: 'center' }}>
+                <Text style={{ fontSize: 16, fontWeight: '700', color: color.bosque }}>Otro lugar</Text>
+              </Pressable>
+              {otro && (
+                <TextInput value={lugarTexto} onChangeText={setLugarTexto} placeholder="Ej.: costanera de Puerto Varas" placeholderTextColor={color.textoSuave}
+                  accessibilityLabel="Nombre del lugar" style={entrada} autoFocus onSubmitEditing={() => setAbierto(null)} />
+              )}
+            </View>
+  );
+
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.45)' }}>
       <Pressable style={{ flex: 1 }} onPress={() => router.back()} accessibilityLabel="Cerrar" />
@@ -109,9 +133,11 @@ export default function Anotar() {
           {!elegida ? (
             <>
               <Text style={{ fontSize: 24, fontWeight: '800', color: color.texto }} accessibilityRole="header">¿Qué ave viste?</Text>
+              <Fila titulo="Dónde" valor={nombreLugar} abierto={abierto === 'donde'} onCambiar={() => setAbierto(abierto === 'donde' ? null : 'donde')} />
+              {abierto === 'donde' && selectorLugar}
               <TextInput value={qAve} onChangeText={setQAve} placeholder="Busca por nombre" placeholderTextColor={color.textoSuave}
                 accessibilityLabel="Buscar ave por nombre" style={entrada} autoFocus={!lugarId} />
-              {!qAve && lugarId && HAY_PRESENCIA && (
+              {!qAve && lugarId && HAY_PRESENCIA && abierto !== 'donde' && (
                 <Text style={{ fontSize: 14, color: color.textoSuave }}>Aves de {nombreSinTipo(lugar(lugarId)?.properties.nombre ?? '')} en {MESES[mes - 1].toLowerCase()}</Text>
               )}
               {aves.map((e) => (
@@ -128,7 +154,7 @@ export default function Anotar() {
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
                 <View style={{ width: 64 }}><FotoAve especie={elegida} vista={false} alto={64} atenuar={false} /></View>
                 <View style={{ flex: 1 }}>
-                  <Text style={{ fontSize: 14, fontWeight: '700', color: color.textoSuave }}>¿La viste?</Text>
+                  <Text style={{ fontSize: 14, fontWeight: '700', color: color.textoSuave }}>Marcar avistamiento</Text>
                   <Text style={{ fontSize: 24, fontWeight: '800', color: color.texto }} accessibilityRole="header">{elegida.nombre_comun}</Text>
                   {!params.especie && (
                     <Pressable onPress={() => setEspecieId('')} accessibilityRole="button" style={{ minHeight: 48, justifyContent: 'center' }}>
@@ -158,29 +184,7 @@ export default function Anotar() {
               )}
 
               <Fila titulo="Dónde" valor={nombreLugar} abierto={abierto === 'donde'} onCambiar={() => setAbierto(abierto === 'donde' ? null : 'donde')} />
-              {abierto === 'donde' && (
-                <View style={{ gap: 4 }}>
-                  <TextInput value={qLugar} onChangeText={setQLugar} placeholder="Busca un parque, reserva o humedal" placeholderTextColor={color.textoSuave}
-                    accessibilityLabel="Buscar lugar por nombre" style={entrada} />
-                  {lugares.map((l) => (
-                    <Pressable key={l.properties.id} onPress={() => { setLugarTocado(true); setLugarId(l.properties.id); setOtro(false); setAbierto(null); setConfirmar(false); }}
-                      accessibilityRole="button" accessibilityLabel={l.properties.nombre}
-                      style={{ flexDirection: 'row', alignItems: 'center', minHeight: 48, gap: 8 }}>
-                      <Text style={{ flex: 1, fontSize: 16, color: color.texto }} numberOfLines={1}>{nombreSinTipo(l.properties.nombre)}</Text>
-                      {distancias?.has(l.properties.id) && <Text style={{ fontSize: 13, color: color.textoSuave }}>{textoDistancia(distancias.get(l.properties.id)!)}</Text>}
-                    </Pressable>
-                  ))}
-                  {lugares.length === 0 && <Text style={{ color: color.textoSuave }}>No encontramos ese lugar.</Text>}
-                  <Pressable onPress={() => { setLugarTocado(true); setOtro(true); setLugarId(null); setConfirmar(false); }} accessibilityRole="button"
-                    style={{ minHeight: 48, justifyContent: 'center' }}>
-                    <Text style={{ fontSize: 16, fontWeight: '700', color: color.bosque }}>Otro lugar</Text>
-                  </Pressable>
-                  {otro && (
-                    <TextInput value={lugarTexto} onChangeText={setLugarTexto} placeholder="Ej.: costanera de Puerto Varas" placeholderTextColor={color.textoSuave}
-                      accessibilityLabel="Nombre del lugar" style={entrada} autoFocus onSubmitEditing={() => setAbierto(null)} />
-                  )}
-                </View>
-              )}
+              {abierto === 'donde' && selectorLugar}
 
               {confirmar && (
                 <View style={{ backgroundColor: color.aviso, borderRadius: 12, padding: 12 }} accessibilityLiveRegion="assertive">
@@ -189,7 +193,7 @@ export default function Anotar() {
               )}
               <Pressable onPress={guardar} accessibilityRole="button"
                 style={{ minHeight: 56, borderRadius: 999, backgroundColor: color.acento, alignItems: 'center', justifyContent: 'center', marginTop: 6 }}>
-                <Text style={{ fontSize: 18, fontWeight: '800', color: color.acentoTexto }}>{confirmar ? 'Sí, la vi' : 'La vi'}</Text>
+                <Text style={{ fontSize: 18, fontWeight: '800', color: color.acentoTexto }}>{confirmar ? 'Sí, marcar avistamiento' : 'Marcar avistamiento'}</Text>
               </Pressable>
               <Text style={{ fontSize: 13, color: color.textoSuave, textAlign: 'center' }}>Queda solo en tu teléfono. Avista a distancia: si se va, se fue.</Text>
             </>

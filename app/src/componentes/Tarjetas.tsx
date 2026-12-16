@@ -43,10 +43,10 @@ export function TarjetaAve({ especie, vista, nivel, lugarId }: { especie: Especi
       </Pressable>
       {!vista && (
         <Pressable onPress={() => router.push(`/anotar?especie=${especie.id}${lugarId ? `&lugar=${lugarId}` : ''}`)}
-          accessibilityRole="button" accessibilityLabel={`La vi: anotar ${especie.nombre_comun}`}
+          accessibilityRole="button" accessibilityLabel={`Marcar avistamiento de ${especie.nombre_comun}`}
           style={{ flexDirection: 'row', gap: 6, alignItems: 'center', justifyContent: 'center', borderTopWidth: 1, borderColor: color.borde, minHeight: 48 }}>
           <Ionicons name="checkmark-circle-outline" size={20} color={color.bosque} />
-          <Text style={{ color: color.bosque, fontWeight: '700', fontSize: 15 }}>La vi</Text>
+          <Text style={{ color: color.bosque, fontWeight: '700', fontSize: 15 }}>Marcar</Text>
         </Pressable>
       )}
     </View>

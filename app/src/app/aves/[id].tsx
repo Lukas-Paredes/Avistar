@@ -70,9 +70,9 @@ export default function AvesDelLugar() {
                 </Text>
                 <View style={{ flexDirection: 'row', gap: 10, marginTop: 6 }}>
                   {e.sonido ? <Canto sonido={e.sonido} nombre={e.nombre_comun} sobreFoto /> : null}
-                  <Pressable onPress={() => router.push(`/anotar?especie=${e.id}&lugar=${l.properties.id}`)} accessibilityRole="button" accessibilityLabel={`La vi: anotar ${e.nombre_comun}`}
+                  <Pressable onPress={() => router.push(`/anotar?especie=${e.id}&lugar=${l.properties.id}`)} accessibilityRole="button" accessibilityLabel={`Marcar avistamiento de ${e.nombre_comun}`}
                     style={{ flex: 1, minHeight: 52, borderRadius: 999, backgroundColor: color.acento, alignItems: 'center', justifyContent: 'center' }}>
-                    <Text style={{ fontSize: 17, fontWeight: '800', color: color.acentoTexto }}>La vi</Text>
+                    <Text style={{ fontSize: 17, fontWeight: '800', color: color.acentoTexto }}>Marcar avistamiento</Text>
                   </Pressable>
                 </View>
                 {index < aves.length - 1 && (
