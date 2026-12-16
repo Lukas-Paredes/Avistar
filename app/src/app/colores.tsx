@@ -39,7 +39,7 @@ export default function Colores() {
             <View style={{ flexDirection: 'row', borderRadius: 8, overflow: 'hidden', backgroundColor: id === 'noche' ? '#111214' : undefined, padding: id === 'noche' ? 4 : 0, gap: id === 'noche' ? 2 : 0 }}>
               {t.plumaje.map((c, i) => <View key={i} style={{ flex: 1, height: 22, backgroundColor: c, borderRadius: id === 'noche' ? 3 : 0 }} />)}
             </View>
-            <View style={{ flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'center', minHeight: 44 }}>
+            <View style={{ flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'center', minHeight: 48 }}>
               {enUso ? (
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                   <Ionicons name="checkmark-circle" size={18} color={color.ok} />
@@ -52,7 +52,7 @@ export default function Colores() {
                 </View>
               ) : (
                 <Pressable onPress={() => cambiar({ paleta: id as IdTema })} accessibilityRole="button" accessibilityLabel={`Usar los colores ${t.nombre}`}
-                  style={{ backgroundColor: color.activo, minHeight: 44, justifyContent: 'center', paddingHorizontal: 20, borderRadius: 99 }}>
+                  style={{ backgroundColor: color.activo, minHeight: 48, justifyContent: 'center', paddingHorizontal: 20, borderRadius: 99 }}>
                   <Text style={{ fontSize: 14, fontWeight: '700', color: color.activoTexto }}>Usar</Text>
                 </Pressable>
               )}

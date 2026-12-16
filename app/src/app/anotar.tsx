@@ -34,7 +34,7 @@ function Fila({ titulo, valor, onCambiar, abierto }: { titulo: string; valor: st
         <Text style={{ fontSize: 17, fontWeight: '700', color: color.texto }} numberOfLines={2}>{valor}</Text>
       </View>
       <Pressable onPress={onCambiar} accessibilityRole="button" accessibilityLabel={`${abierto ? 'Cerrar' : 'Cambiar'} ${titulo.toLowerCase()}`}
-        style={{ minHeight: 44, paddingHorizontal: 14, justifyContent: 'center', borderRadius: 999, borderWidth: 1.5, borderColor: color.borde }}>
+        style={{ minHeight: 48, paddingHorizontal: 14, justifyContent: 'center', borderRadius: 999, borderWidth: 1.5, borderColor: color.borde }}>
         <Text style={{ fontWeight: '700', color: color.texto }}>{abierto ? 'Listo' : 'Cambiar'}</Text>
       </Pressable>
     </View>
@@ -131,7 +131,7 @@ export default function Anotar() {
                   <Text style={{ fontSize: 14, fontWeight: '700', color: color.textoSuave }}>¿La viste?</Text>
                   <Text style={{ fontSize: 24, fontWeight: '800', color: color.texto }} accessibilityRole="header">{elegida.nombre_comun}</Text>
                   {!params.especie && (
-                    <Pressable onPress={() => setEspecieId('')} accessibilityRole="button" style={{ minHeight: 32, justifyContent: 'center' }}>
+                    <Pressable onPress={() => setEspecieId('')} accessibilityRole="button" style={{ minHeight: 48, justifyContent: 'center' }}>
                       <Text style={{ color: color.bosque, fontWeight: '700' }}>Elegir otra ave</Text>
                     </Pressable>
                   )}
@@ -146,7 +146,7 @@ export default function Anotar() {
                     return (
                       <Pressable key={i} onPress={() => { setFecha(d); setAbierto(null); setConfirmar(false); }} accessibilityRole="button"
                         accessibilityState={{ selected: activo }} accessibilityLabel={textoFecha(d)}
-                        style={{ minHeight: 44, paddingHorizontal: 14, justifyContent: 'center', borderRadius: 999, borderWidth: 1.5,
+                        style={{ minHeight: 48, paddingHorizontal: 14, justifyContent: 'center', borderRadius: 999, borderWidth: 1.5,
                           borderColor: activo ? color.activo : color.borde, backgroundColor: activo ? color.activo : 'transparent' }}>
                         <Text style={{ fontWeight: '700', color: activo ? color.activoTexto : color.texto }}>
                           {i === 0 ? 'Hoy' : i === 1 ? 'Ayer' : `${DIAS[d.getDay()].slice(0, 3)} ${d.getDate()}`}

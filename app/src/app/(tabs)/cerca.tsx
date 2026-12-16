@@ -118,7 +118,7 @@ export default function Cerca() {
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
               {FILTROS.map((f) => (
                 <Pressable key={f.id} onPress={() => setFiltro(f.id)} accessibilityRole="button" accessibilityState={{ selected: filtro === f.id }}
-                  style={{ minHeight: 40, justifyContent: 'center', paddingHorizontal: 14, borderRadius: 99,
+                  style={{ minHeight: 48, justifyContent: 'center', paddingHorizontal: 14, borderRadius: 99,
                     backgroundColor: filtro === f.id ? color.activo : color.tarjeta, borderWidth: filtro === f.id ? 0 : 1, borderColor: color.riel }}>
                   <Text style={{ fontSize: 14, fontWeight: '700', color: filtro === f.id ? color.activoTexto : color.texto }}>{f.texto}</Text>
                 </Pressable>

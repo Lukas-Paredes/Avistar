@@ -21,7 +21,7 @@ import { color } from '../../tema';
 function Chip({ texto, activo, onPress }: { texto: string; activo: boolean; onPress: () => void }) {
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: activo }}
-      style={{ paddingHorizontal: 16, minHeight: 40, justifyContent: 'center', borderRadius: 999,
+      style={{ paddingHorizontal: 16, minHeight: 48, justifyContent: 'center', borderRadius: 999,
         backgroundColor: activo ? color.activo : color.tarjeta, borderWidth: activo ? 0 : 1, borderColor: color.riel }}>
       <Text style={{ color: activo ? color.activoTexto : color.texto, fontWeight: '700', fontSize: 15 }}>{texto}</Text>
     </Pressable>
@@ -92,7 +92,7 @@ export default function Parque() {
       {ficha?.descripcion && (
         <View style={{ gap: 4 }}>
           <Text style={{ fontSize: 16, lineHeight: 23, color: color.texto }} numberOfLines={leerMas ? undefined : 3}>{ficha.descripcion.texto}</Text>
-          <Pressable onPress={() => setLeerMas(!leerMas)} accessibilityRole="button" style={{ minHeight: 36, justifyContent: 'center', alignSelf: 'flex-start' }}>
+          <Pressable onPress={() => setLeerMas(!leerMas)} accessibilityRole="button" style={{ minHeight: 48, justifyContent: 'center', alignSelf: 'flex-start' }}>
             <Text style={{ color: color.bosque, fontWeight: '700' }}>{leerMas ? 'Leer menos' : 'Leer más'}</Text>
           </Pressable>
         </View>
@@ -109,6 +109,11 @@ export default function Parque() {
           </Pressable>
         )}
       </View>
+      <Pressable onPress={() => router.push(`/aves/${p.id}`)} accessibilityRole="button" accessibilityLabel={`Ver las aves de ${p.nombre}, una por pantalla`}
+        style={{ flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center', minHeight: 52, borderRadius: 999, backgroundColor: color.osc }}>
+        <Ionicons name="albums-outline" size={20} color="#FFFFFF" />
+        <Text style={{ color: '#FFFFFF', fontWeight: '800', fontSize: 16 }}>Ver sus aves una por una</Text>
+      </Pressable>
       <View style={{ flexDirection: 'row', gap: 10 }}>
         <Pressable onPress={() => Linking.openURL(comoLlegar(l))} accessibilityRole="link" accessibilityLabel="Cómo llegar. Se abre Google Maps"
           style={{ flex: 1, flexDirection: 'row', gap: 6, alignItems: 'center', justifyContent: 'center', minHeight: 48,

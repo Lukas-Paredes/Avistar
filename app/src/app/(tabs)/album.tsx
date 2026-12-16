@@ -2,8 +2,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { useMemo, useState } from 'react';
-import { FlatList, Pressable, ScrollView, TextInput, View } from 'react-native';
+import { useMemo, useRef, useState } from 'react';
+import { FlatList, Pressable, ScrollView, TextInput, useWindowDimensions, View } from 'react-native';
 import { useEstado } from '../../almacen/Estado';
 import { GrillaLugares, useOrdenCercania } from '../../componentes/Cercania';
 import { Pluma } from '../../componentes/Marca';
@@ -24,7 +24,7 @@ type Vista = 'mundos' | 'parques' | 'todas';
 function Chip({ texto, activo, onPress }: { texto: string; activo: boolean; onPress: () => void }) {
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: activo }}
-      style={{ paddingHorizontal: 14, minHeight: 40, justifyContent: 'center', borderRadius: 22, borderWidth: 1, borderColor: activo ? color.activo : color.borde,
+      style={{ paddingHorizontal: 14, minHeight: 48, justifyContent: 'center', borderRadius: 22, borderWidth: 1, borderColor: activo ? color.activo : color.borde,
         backgroundColor: activo ? color.activo : color.tarjeta }}>
       <Text style={{ fontSize: 14, fontWeight: '700', color: activo ? color.activoTexto : color.texto }}>{texto}</Text>
     </Pressable>
@@ -43,7 +43,10 @@ export default function Album() {
   const logros = LOGROS.filter((l) => logrado(l, avistamientos)).length;
 
   // Mundos con las aves del sur (la zona piloto); portada = un ave del mundo con foto.
-  const porMundo = useMemo(() => Object.fromEntries(MUNDOS.map((m) => [m.id, delSur.filter((e) => MUNDO_DE[e.id]?.includes(m.id))])), [delSur]);
+  // Primero las habituales del sur (las más fáciles de ver), después las ocasionales y las rarezas.
+  const ORDEN_SUR: Record<string, number> = { habitual: 0, ocasional: 1, rareza: 2 };
+  const porMundo = useMemo(() => Object.fromEntries(MUNDOS.map((m) => [m.id, delSur.filter((e) => MUNDO_DE[e.id]?.includes(m.id))
+    .sort((a, b) => (ORDEN_SUR[a.zona_piloto ?? ''] ?? 3) - (ORDEN_SUR[b.zona_piloto ?? ''] ?? 3))])), [delSur]);
   const usadas = useMemo(() => new Set<string>(), []);
   const portadas = useMemo(() => Object.fromEntries(MUNDOS.map((m) => [m.id, aveDePortada(new Set(porMundo[m.id].map((e) => e.id)), usadas)])), [porMundo, usadas]);
 
@@ -57,7 +60,7 @@ export default function Album() {
   const m = MUNDOS.find((x) => x.id === mundo);
 
   const cabecera = (
-    <View style={{ gap: 12, marginBottom: 4 }}>
+    <View style={{ gap: 12 }}>
       <Pressable onPress={() => router.push('/logros')} accessibilityRole="button" accessibilityLabel={`Tu plumaje: ${logros} de 7 logros`}
         style={{ flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: color.osc, borderRadius: 20, padding: 12 }}>
         <Pluma alto={36} colores={LOGROS.map((l, i) => (logrado(l, avistamientos) ? temaActual.plumaje[i] : 'rgba(255,255,255,0.25)'))} raquis={color.osc} />
@@ -84,7 +87,7 @@ export default function Album() {
         <View accessibilityRole="tablist" style={{ flexDirection: 'row', alignSelf: 'flex-start', backgroundColor: color.tarjeta, borderRadius: 999, padding: 3, borderWidth: 1, borderColor: color.borde }}>
           {([['mundos', 'Mundos'], ['parques', 'Parques'], ['todas', 'Todas']] as const).map(([k, n]) => (
             <Pressable key={k} onPress={() => setVista(k)} accessibilityRole="tab" accessibilityState={{ selected: vista === k }}
-              style={{ minHeight: 40, paddingHorizontal: 16, borderRadius: 999, justifyContent: 'center', backgroundColor: vista === k ? color.osc : 'transparent' }}>
+              style={{ minHeight: 48, paddingHorizontal: 16, borderRadius: 999, justifyContent: 'center', backgroundColor: vista === k ? color.osc : 'transparent' }}>
               <Text style={{ fontSize: 14, fontWeight: '700', color: vista === k ? '#FFFFFF' : color.texto }}>{n}</Text>
             </Pressable>
           ))}
@@ -139,19 +142,63 @@ export default function Album() {
   );
 
   return (
-    <View style={{ flex: 1, backgroundColor: color.fondo }}>
+    <ScrollView style={{ flex: 1, backgroundColor: color.fondo }} contentContainerStyle={{ paddingVertical: 16, paddingBottom: 24 }} keyboardShouldPersistTaps="handled">
+      <View style={{ paddingHorizontal: 16 }}>{cabecera}</View>
+      {!(vista === 'parques' && !buscando) && datos.length > 0 && (
+        <>
+          {!buscando && vista === 'mundos' && (
+            <View style={{ marginHorizontal: 16, marginTop: 8, height: 6, borderRadius: 3, backgroundColor: color.borde, overflow: 'hidden' }}
+              accessible accessibilityLabel={`${datos.filter((e) => vistas.has(e.id)).length} de ${datos.length} vistas`}>
+              <View style={{ width: `${(datos.filter((e) => vistas.has(e.id)).length / datos.length) * 100}%`, height: '100%', backgroundColor: color.bosque }} />
+            </View>
+          )}
+          <Hojas key={`${vista}-${mundo}-${soloSur}-${q}`} aves={datos} />
+        </>
+      )}
+    </ScrollView>
+  );
+}
+
+/** Páginas de 6 láminas que pasan de lado, como hojas de un álbum. Con botones para quien no desliza. */
+function Hojas({ aves }: { aves: Especie[] }) {
+  const { width, height } = useWindowDimensions();
+  const ref = useRef<FlatList<Especie[]>>(null);
+  const [hoja, setHoja] = useState(0);
+  const hojas = useMemo(() => Array.from({ length: Math.ceil(aves.length / 6) }, (_, i) => aves.slice(i * 6, i * 6 + 6)), [aves]);
+  const alto = Math.max(170, Math.min(230, Math.floor((height - 360) / 3)));
+  const ir = (i: number) => { ref.current?.scrollToIndex({ index: i, animated: true }); setHoja(i); };
+  return (
+    <View style={{ gap: 8, marginTop: 12 }}>
       <FlatList
-        data={vista === 'parques' && !buscando ? [] : datos}
-        keyExtractor={(e) => e.id}
-        numColumns={2}
-        columnWrapperStyle={{ gap: 12 }}
-        keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 24 }}
-        ListHeaderComponent={cabecera}
-        initialNumToRender={8}
-        windowSize={7}
-        renderItem={({ item }) => <View style={{ flex: 1, maxWidth: '50%' }}><TarjetaGiratoria especie={item} /></View>}
+        ref={ref}
+        data={hojas}
+        horizontal
+        pagingEnabled
+        showsHorizontalScrollIndicator={false}
+        keyExtractor={(_, i) => String(i)}
+        getItemLayout={(_, i) => ({ length: width, offset: width * i, index: i })}
+        onMomentumScrollEnd={(ev) => setHoja(Math.round(ev.nativeEvent.contentOffset.x / width))}
+        initialNumToRender={2}
+        windowSize={3}
+        renderItem={({ item }) => (
+          <View style={{ width, paddingHorizontal: 16, flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
+            {item.map((e) => <View key={e.id} style={{ width: (width - 32 - 12) / 2 }}><TarjetaGiratoria especie={e} alto={alto} /></View>)}
+          </View>
+        )}
       />
+      {hojas.length > 1 && (
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 12 }}>
+          <Pressable onPress={() => ir(Math.max(0, hoja - 1))} disabled={hoja === 0} accessibilityRole="button" accessibilityLabel="Hoja anterior"
+            style={{ width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center', opacity: hoja === 0 ? 0.3 : 1 }}>
+            <Ionicons name="chevron-back" size={24} color={color.texto} />
+          </Pressable>
+          <Text style={{ fontSize: 14, fontWeight: '700', color: color.textoSuave }}>Hoja {hoja + 1} de {hojas.length}</Text>
+          <Pressable onPress={() => ir(Math.min(hojas.length - 1, hoja + 1))} disabled={hoja === hojas.length - 1} accessibilityRole="button" accessibilityLabel="Hoja siguiente"
+            style={{ width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center', opacity: hoja === hojas.length - 1 ? 0.3 : 1 }}>
+            <Ionicons name="chevron-forward" size={24} color={color.texto} />
+          </Pressable>
+        </View>
+      )}
     </View>
   );
 }

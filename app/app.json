@@ -33,7 +33,15 @@
       ],
       "expo-audio",
       "expo-sharing",
-      "expo-image"
+      "expo-image",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Avistar usa tus fotos solo si eliges una para tu lámina. Queda en tu teléfono.",
+          "cameraPermission": "Avistar usa la cámara solo si sacas una foto para tu lámina. Queda en tu teléfono.",
+          "microphonePermission": false
+        }
+      ]
     ],
     "scheme": "avistar",
     "experiments": {

@@ -8,7 +8,8 @@ import { Text } from './Texto';
 import type { Credito } from '../datos/tipos';
 import { color } from '../tema';
 
-export function Canto({ sonido, nombre }: { sonido: Credito; nombre: string }) {
+/** `sobreFoto`: versión clara para ir encima de una foto (aves del parque, historias). */
+export function Canto({ sonido, nombre, sobreFoto }: { sonido: Credito; nombre: string; sobreFoto?: boolean }) {
   // El audio se baja solo cuando la persona aprieta el botón (cuida sus datos móviles).
   const player = useAudioPlayer(null);
   const cargado = useRef(false);
@@ -25,12 +26,18 @@ export function Canto({ sonido, nombre }: { sonido: Credito; nombre: string }) {
       }}
       accessibilityRole="button"
       accessibilityLabel={sonando ? `Detener el canto de ${nombre}` : `Escuchar el canto de ${nombre}`}
-      style={{ flex: 1, minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.riel, borderRadius: 16, paddingHorizontal: 12, paddingVertical: 10 }}
+      style={sobreFoto
+        ? { flex: 1, minHeight: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: 'rgba(0,0,0,0.35)', borderWidth: 1.5, borderColor: '#FFFFFF', borderRadius: 999, paddingHorizontal: 12 }
+        : { flex: 1, minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.riel, borderRadius: 16, paddingHorizontal: 12, paddingVertical: 10 }}
     >
-      <View style={{ backgroundColor: color.activo, borderRadius: 999, width: 40, height: 40, alignItems: 'center', justifyContent: 'center' }}>
-        <Ionicons name={sonando ? 'pause' : 'play'} size={20} color={color.activoTexto} />
-      </View>
-      <Text style={{ color: color.texto, fontSize: 16, fontWeight: '700', flexShrink: 1 }}>{sonando ? 'Escuchando…' : cargando ? 'Cargando…' : 'Cómo suena'}</Text>
+      {sobreFoto ? (
+        <Ionicons name={sonando ? 'pause' : 'musical-notes'} size={20} color="#FFFFFF" />
+      ) : (
+        <View style={{ backgroundColor: color.activo, borderRadius: 999, width: 40, height: 40, alignItems: 'center', justifyContent: 'center' }}>
+          <Ionicons name={sonando ? 'pause' : 'play'} size={20} color={color.activoTexto} />
+        </View>
+      )}
+      <Text style={{ color: sobreFoto ? '#FFFFFF' : color.texto, fontSize: 16, fontWeight: '700', flexShrink: 1 }}>{sonando ? 'Escuchando…' : cargando ? 'Cargando…' : sobreFoto ? 'Canto' : 'Cómo suena'}</Text>
     </Pressable>
   );
 }

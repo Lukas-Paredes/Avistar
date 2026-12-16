@@ -56,7 +56,7 @@ export default function Historia() {
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           <Text style={{ flex: 1, color: '#FFFFFF', fontWeight: '800', fontSize: 17 }}>{e.nombre_comun}</Text>
           <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Cerrar historia" hitSlop={10}
-            style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}>
+            style={{ width: 48, height: 48, alignItems: 'center', justifyContent: 'center' }}>
             <Ionicons name="close" size={28} color="#FFFFFF" />
           </Pressable>
         </View>
@@ -68,7 +68,7 @@ export default function Historia() {
         {l.canto && e.sonido && <View style={{ flexDirection: 'row' }}><Canto sonido={e.sonido} nombre={e.nombre_comun} /></View>}
         <View style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
           <Pressable onPress={() => router.replace(`/ave/${e.id}`)} accessibilityRole="button"
-            style={{ minHeight: 44, paddingHorizontal: 16, borderRadius: 999, backgroundColor: '#FFFFFF', justifyContent: 'center' }}>
+            style={{ minHeight: 48, paddingHorizontal: 16, borderRadius: 999, backgroundColor: '#FFFFFF', justifyContent: 'center' }}>
             <Text style={{ color: '#111', fontWeight: '800' }}>Ver ficha</Text>
           </Pressable>
           <Text style={{ flex: 1, color: 'rgba(255,255,255,0.75)', fontSize: 11 }} numberOfLines={2}>
