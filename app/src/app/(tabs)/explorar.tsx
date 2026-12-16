@@ -85,13 +85,13 @@ export default function Explorar() {
           </ScrollView>
 
           <Titulo texto="El sur" />
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10 }}>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
             {PILOTO.map((r) => {
               const f = fotoDeLugar(lugarDePortada(r)?.properties.id);
               const n = lugaresDeRegion(r).length;
               return (
                 <Pressable key={r} onPress={() => router.push(`/region/${slug(r)}`)} accessibilityRole="button" accessibilityLabel={`${nombreCorto(r)}, ${n} lugares`}
-                  style={{ width: 200, height: 120, borderRadius: 18, overflow: 'hidden', backgroundColor: color.osc }}>
+                  style={{ width: '47%', flexGrow: 1, height: 120, borderRadius: 18, overflow: 'hidden', backgroundColor: color.osc }}>
                   {f && <Image source={f} style={{ position: 'absolute', width: '100%', height: '100%' }} contentFit="cover" />}
                   <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingVertical: 8, paddingHorizontal: 12, backgroundColor: `${color.osc}D9` }}>
                     <Text style={{ fontSize: 17, fontWeight: '800', color: '#FFFFFF' }}>{nombreCorto(r)}</Text>
@@ -100,7 +100,7 @@ export default function Explorar() {
                 </Pressable>
               );
             })}
-          </ScrollView>
+          </View>
           <Pressable onPress={() => router.push('/buscar-parque')} accessibilityRole="button"
             style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44 }}>
             <Ionicons name="leaf-outline" size={18} color={color.bosque} />

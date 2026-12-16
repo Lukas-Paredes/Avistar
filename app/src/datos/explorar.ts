@@ -105,7 +105,30 @@ export const COLECCIONES: Coleccion[] = [
   { id: 'verano', titulo: 'Llegan en verano', detalle: 'Migratorias que pasan el verano en Chile', fuente: 'Meses con registros en Chile (GBIF)', ids: porFiltro((e) => e.estatus === 'visitante_estival') },
   { id: 'amenazadas', titulo: 'Amenazadas', detalle: 'En peligro crítico, en peligro o vulnerables en Chile. Míralas siempre de lejos', fuente: 'Clasificación de especies (MMA)', ids: porFiltro((e) => ['CR', 'EN', 'VU'].includes(e.conservacion.chile?.categoria ?? '')) },
 ];
-export const coleccion = (id: string) => COLECCIONES.find((c) => c.id === id);
+// ---------- Tipos de ave (según su familia, dato de GBIF) ----------
+const familias = (...f: string[]) => { const s = new Set(f); return porFiltro((e) => s.has(e.familia ?? '')); };
+const T = (id: string, titulo: string, detalle: string, ...f: string[]): Coleccion =>
+  ({ id: `tipo-${id}`, titulo, detalle, fuente: `Según la familia de cada ave (GBIF): ${f.join(', ')}`, ids: familias(...f) });
+export const TIPOS: Coleccion[] = [
+  T('pajaros', 'Pájaros', 'Chucao, rayadito, zorzal, chincol, golondrinas y más',
+    'Tyrannidae', 'Furnariidae', 'Thraupidae', 'Hirundinidae', 'Rhinocryptidae', 'Icteridae', 'Fringillidae', 'Mimidae', 'Motacillidae',
+    'Turdidae', 'Cotingidae', 'Troglodytidae', 'Passerellidae', 'Passeridae'),
+  T('rapaces', 'Rapaces y búhos', 'Águilas, halcones, cóndor, jotes, búhos y lechuzas',
+    'Accipitridae', 'Falconidae', 'Cathartidae', 'Pandionidae', 'Strigidae', 'Tytonidae'),
+  T('patos', 'Patos, cisnes y taguas', 'Patos, cisnes, caiquenes, taguas y blanquillos', 'Anatidae', 'Podicipedidae', 'Rallidae'),
+  T('garzas', 'Garzas, bandurrias y flamencos', 'Aves de patas largas de humedales y lagunas', 'Ardeidae', 'Threskiornithidae', 'Phoenicopteridae'),
+  T('playeras', 'Aves playeras', 'Chorlos, playeros, pilpilenes y perdicitas',
+    'Scolopacidae', 'Charadriidae', 'Recurvirostridae', 'Thinocoridae', 'Burhinidae', 'Pluvianellidae', 'Rostratulidae', 'Haematopodidae', 'Chionidae'),
+  T('marinas', 'Aves marinas', 'Pingüinos, albatros, petreles, gaviotas, piqueros y cormoranes',
+    'Spheniscidae', 'Diomedeidae', 'Procellariidae', 'Hydrobatidae', 'Oceanitidae', 'Pelecanoididae', 'Sulidae', 'Phalacrocoracidae',
+    'Pelecanidae', 'Laridae', 'Stercorariidae', 'Fregatidae', 'Phaethontidae'),
+  T('picaflores', 'Picaflores y vencejos', 'Las más chicas y rápidas', 'Trochilidae', 'Apodidae'),
+  T('loros', 'Loros y palomas', 'Cachañas, choroyes, tórtolas y torcazas', 'Psittacidae', 'Columbidae'),
+  T('carpinteros', 'Carpinteros y martín pescador', 'Carpintero negro, pitío, carpinterito y martín pescador', 'Picidae', 'Alcedinidae'),
+  T('perdices', 'Perdices, codornices y ñandú', 'Aves que caminan más de lo que vuelan', 'Tinamidae', 'Odontophoridae', 'Phasianidae', 'Rheidae'),
+  T('otras', 'Otras aves', 'Cuclillos, gallinas ciegas y más', 'Cuculidae', 'Caprimulgidae'),
+];
+export const coleccion = (id: string) => COLECCIONES.find((c) => c.id === id) ?? TIPOS.find((c) => c.id === id);
 
 // ---------- Para la portada ----------
 const cacheLugaresMes = new Map<string, number>();
@@ -143,4 +166,15 @@ export function lugarDePortada(region: string) {
   return lugaresDeRegion(region).filter((l) => fichaLugar(l.properties.id)?.foto)
     .sort((a, b) => Number(b.properties.tipo === 'parque') - Number(a.properties.tipo === 'parque') ||
       presenciaDe({ lugar: b.properties.id }).length - presenciaDe({ lugar: a.properties.id }).length)[0];
+}
+
+/** Lugares de la zona piloto: primero los con foto, después los con más aves registradas. */
+let cacheSur: Lugar[] | null = null;
+export function lugaresDelSur() {
+  if (!cacheSur) {
+    cacheSur = lugares.filter((l) => regionesDe(l).some((r) => PILOTO.includes(r)))
+      .sort((a, b) => Number(!!fichaLugar(b.properties.id)?.foto) - Number(!!fichaLugar(a.properties.id)?.foto) ||
+        presenciaDe({ lugar: b.properties.id }).length - presenciaDe({ lugar: a.properties.id }).length);
+  }
+  return cacheSur;
 }

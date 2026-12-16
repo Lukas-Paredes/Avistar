@@ -5,6 +5,9 @@ import { useState } from 'react';
 import { Linking, Pressable, ScrollView, View } from 'react-native';
 import { Text } from '../../componentes/Texto';
 import { useEstado } from '../../almacen/Estado';
+import { useUbicacion } from '../../almacen/Ubicacion';
+import { BotonCercania } from '../../componentes/Cercania';
+import { textoDistancia } from '../../datos/geo';
 import { Canto } from '../../componentes/Canto';
 import { LineaCredito } from '../../componentes/Creditos';
 import { FranjaPlumaje } from '../../componentes/Marca';
@@ -42,6 +45,7 @@ const ESTATUS: Record<string, string> = {
 export default function FichaAve() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { vistas } = useEstado();
+  const { distancias } = useUbicacion();
   const [leerMas, setLeerMas] = useState(false);
   const [masLugares, setMasLugares] = useState(false);
   const [verCreditos, setVerCreditos] = useState(false);
@@ -53,6 +57,12 @@ export default function FichaAve() {
   const mes = mesActual();
   const esteMes = donde.filter((d) => d.porMes[mes - 1]);
   const muyProbable = esteMes.filter((d) => d.porMes[mes - 1] === 'muy_probable');
+  // Con tu ubicación: los lugares donde es probable verla este mes (si no hay, cualquier mes), del más cercano al más lejano.
+  const conKm = (lista: typeof donde) => (distancias ? lista.map((d) => ({ ...d, km: distancias.get(d.lugar.properties.id) ?? Infinity }))
+    .filter((d) => d.km < Infinity).sort((a, b) => a.km - b.km) : []);
+  const probablesMes = esteMes.filter((d) => d.porMes[mes - 1] !== 'rara');
+  const cercanos = conKm(probablesMes.length ? probablesMes : esteMes.length ? esteMes : donde);
+  const masCerca = cercanos[0];
   const chile = e.conservacion.chile?.categoria;
   const cat = chile ?? e.conservacion.uicn?.categoria;
   const linea = [e.estatus ? ESTATUS[e.estatus] : null, e.endemica ? 'Solo en Chile' : null, cat ? CATEGORIA[cat] ?? cat : null].filter(Boolean).join(' · ');
@@ -75,24 +85,64 @@ export default function FichaAve() {
 
           <View style={{ flexDirection: 'row', gap: 10 }}>
             {e.sonido && <Canto sonido={e.sonido} nombre={e.nombre_comun} />}
-            <View style={{ flex: 1, minHeight: 64, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.riel, borderRadius: 16, paddingHorizontal: 12, paddingVertical: 8, justifyContent: 'center' }}>
-              <Text style={{ fontSize: 20, fontWeight: '800', color: color.texto }}>{esteMes.length} {esteMes.length === 1 ? 'lugar' : 'lugares'}</Text>
-              <Text style={{ fontSize: 12, color: color.textoSuave }}>para verla este mes</Text>
-            </View>
+            {masCerca ? (
+              <Pressable onPress={() => router.push(`/lugar/${masCerca.lugar.properties.id}`)} accessibilityRole="button"
+                accessibilityLabel={`Lugar más cercano para verla: ${masCerca.lugar.properties.nombre}, ${textoDistancia(masCerca.km)}`}
+                style={{ flex: 1, minHeight: 64, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.riel, borderRadius: 16, paddingHorizontal: 12, paddingVertical: 8, justifyContent: 'center' }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+                  <Ionicons name="navigate" size={16} color={color.bosque} />
+                  <Text style={{ fontSize: 20, fontWeight: '800', color: color.texto }}>{textoDistancia(masCerca.km).replace(/^a /, '')}</Text>
+                </View>
+                <Text style={{ fontSize: 12, color: color.textoSuave }} numberOfLines={2}>
+                  {esteMes.length ? 'el lugar más cercano para verla este mes' : 'el lugar más cercano (en otros meses)'}
+                </Text>
+              </Pressable>
+            ) : (
+              <View style={{ flex: 1, minHeight: 64, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.riel, borderRadius: 16, paddingHorizontal: 12, paddingVertical: 8, justifyContent: 'center' }}>
+                <Text style={{ fontSize: 20, fontWeight: '800', color: color.texto }}>{esteMes.length} {esteMes.length === 1 ? 'lugar' : 'lugares'}</Text>
+                <Text style={{ fontSize: 12, color: color.textoSuave }}>para verla este mes</Text>
+              </View>
+            )}
           </View>
 
-          {muyProbable.length > 0 && (
-            <>
-              <Text style={{ fontSize: 14, fontWeight: '700', color: color.texto }}>Muy probable en {MESES[mes - 1].toLowerCase()} en</Text>
-              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6 }}>
-                {muyProbable.slice(0, 8).map((d) => (
+          {cercanos.length > 0 ? (
+            <View style={{ gap: 8 }}>
+              <Text style={{ fontSize: 14, fontWeight: '700', color: color.texto }}>
+                {esteMes.length ? `Más cerca de ti en ${MESES[mes - 1].toLowerCase()}` : 'Más cerca de ti (en otros meses)'}
+              </Text>
+              {cercanos.slice(0, 3).map((d) => {
+                const n = d.porMes[mes - 1];
+                return (
                   <Pressable key={d.lugar.properties.id} onPress={() => router.push(`/lugar/${d.lugar.properties.id}`)} accessibilityRole="button"
-                    accessibilityLabel={d.lugar.properties.nombre}
-                    style={{ minHeight: 44, justifyContent: 'center', paddingHorizontal: 16, borderRadius: 99, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.riel }}>
-                    <Text style={{ fontSize: 14, fontWeight: '600', color: color.texto }}>{corto(d.lugar.properties.nombre)}</Text>
+                    accessibilityLabel={`${d.lugar.properties.nombre}, ${textoDistancia(d.km)}${n ? `, ${TEXTO_NIVEL[n]}` : ''}`}
+                    style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 52, paddingHorizontal: 12, borderRadius: 14,
+                      backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde }}>
+                    <View style={{ flex: 1 }}>
+                      <Text style={{ fontSize: 15, fontWeight: '700', color: color.texto }} numberOfLines={1}>{corto(d.lugar.properties.nombre)}</Text>
+                      {n && <Text style={{ fontSize: 12, fontWeight: '600', color: nivelColor[n] }}>● {TEXTO_NIVEL[n]}</Text>}
+                    </View>
+                    <Text style={{ fontSize: 15, fontWeight: '800', color: color.bosque }}>{textoDistancia(d.km)}</Text>
                   </Pressable>
-                ))}
-              </ScrollView>
+                );
+              })}
+            </View>
+          ) : (
+            <>
+              {muyProbable.length > 0 && (
+                <>
+                  <Text style={{ fontSize: 14, fontWeight: '700', color: color.texto }}>Muy probable en {MESES[mes - 1].toLowerCase()} en</Text>
+                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+                    {muyProbable.slice(0, 6).map((d) => (
+                      <Pressable key={d.lugar.properties.id} onPress={() => router.push(`/lugar/${d.lugar.properties.id}`)} accessibilityRole="button"
+                        accessibilityLabel={d.lugar.properties.nombre}
+                        style={{ minHeight: 44, justifyContent: 'center', paddingHorizontal: 16, borderRadius: 99, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.riel }}>
+                        <Text style={{ fontSize: 14, fontWeight: '600', color: color.texto }}>{corto(d.lugar.properties.nombre)}</Text>
+                      </Pressable>
+                    ))}
+                  </View>
+                </>
+              )}
+              {donde.length > 0 && <BotonCercania texto="¿Dónde la veo más cerca de ti?" />}
             </>
           )}
 

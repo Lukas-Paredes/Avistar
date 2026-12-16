@@ -8,6 +8,7 @@ import { Stack } from 'expo-router/stack';
 import { StatusBar } from 'expo-status-bar';
 import { ProveedorAjustes, useAjustes } from '../almacen/Ajustes';
 import { ProveedorEstado } from '../almacen/Estado';
+import { ProveedorUbicacion } from '../almacen/Ubicacion';
 import { color, fuente } from '../tema';
 
 function Navegacion({ clave }: { clave: string }) {
@@ -50,7 +51,9 @@ export default function Raiz() {
   if (!cargadas) return null;
   return (
     <ProveedorEstado>
-      <ProveedorAjustes>{(clave) => <Navegacion clave={clave} />}</ProveedorAjustes>
+      <ProveedorUbicacion>
+        <ProveedorAjustes>{(clave) => <Navegacion clave={clave} />}</ProveedorAjustes>
+      </ProveedorUbicacion>
     </ProveedorEstado>
   );
 }

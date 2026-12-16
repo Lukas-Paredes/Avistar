@@ -10,17 +10,18 @@ import { coleccion } from '../../datos/explorar';
 import { color } from '../../tema';
 
 export default function Coleccion() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, sur } = useLocalSearchParams<{ id: string; sur?: string }>();
+  const soloSur = sur === '1';
   const { vistas } = useEstado();
   const c = id === 'todas'
     ? { titulo: 'Todas las aves de Chile', detalle: `Las ${especies.length} aves de la lista, de la A a la Z.`, fuente: 'Lista de especies del proyecto', ids: () => new Set(especies.map((e) => e.id)) }
     : coleccion(id);
   if (!c) return <Text>No encontramos esta colección.</Text>;
-  const aves = [...c.ids()].map((x) => especie(x)!).filter(Boolean)
+  const aves = [...c.ids()].map((x) => especie(x)!).filter((e) => e && (!soloSur || e.zona_piloto))
     .sort((a, b) => Number(vistas.has(b.id)) - Number(vistas.has(a.id)) || a.nombre_comun.localeCompare(b.nombre_comun, 'es'));
   return (
     <View style={{ flex: 1, backgroundColor: color.fondo }}>
-      <Stack.Screen options={{ title: c.titulo }} />
+      <Stack.Screen options={{ title: soloSur ? `${c.titulo} del sur` : c.titulo }} />
       <FlatList
         data={aves}
         keyExtractor={(e) => e.id}

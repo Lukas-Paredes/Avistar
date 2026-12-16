@@ -59,8 +59,9 @@ export default function Anotar() {
             value={busqueda}
             onChangeText={setBusqueda}
             placeholder="Busca por nombre"
+            placeholderTextColor={color.textoSuave}
             accessibilityLabel="Buscar ave por nombre"
-            style={{ fontSize: letra.normal, borderWidth: 1, borderColor: color.borde, borderRadius: 10, padding: 12, backgroundColor: color.fondo }}
+            style={{ fontSize: letra.normal, borderWidth: 1, borderColor: color.borde, borderRadius: 10, padding: 12, backgroundColor: color.fondo, color: color.texto }}
           />
           {!busqueda && lugarId && HAY_PRESENCIA && <Text style={s.textoSuave}>Mostrando las aves de {lugar(lugarId)?.properties.nombre} en {MESES[mes - 1]}.</Text>}
           {elegida && !opciones.some((e) => e.id === elegida.id) && (

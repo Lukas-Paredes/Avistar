@@ -57,6 +57,10 @@ export function FotoLugar({ lugar, alto, sinTexto }: { lugar: Lugar; alto: numbe
   return foto ? (
     <Image source={foto} style={{ height: alto, width: '100%' }} contentFit="cover" cachePolicy="disk"
       accessibilityLabel={`Foto de ${lugar.properties.nombre}`} />
+  ) : sinTexto ? (
+    <View style={{ height: alto, backgroundColor: `${color.textoSuave}1F`, alignItems: 'center', justifyContent: 'center' }}>
+      <Ionicons name={lugar.properties.tipo === 'humedal' ? 'water-outline' : 'leaf-outline'} size={30} color={color.textoSuave} />
+    </View>
   ) : (
     <View style={{ height: alto, backgroundColor: color.osc, justifyContent: 'flex-end', padding: 12 }}>
       <Ionicons name="image-outline" size={28} color="rgba(255,255,255,0.5)" style={{ position: 'absolute', top: 12, right: 12 }} />

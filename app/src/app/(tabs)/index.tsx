@@ -6,12 +6,14 @@ import { router } from 'expo-router';
 import { Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useEstado } from '../../almacen/Estado';
+import { useUbicacion } from '../../almacen/Ubicacion';
+import { BotonCercania, GrillaLugares, useOrdenCercania } from '../../componentes/Cercania';
 import { FotoAve } from '../../componentes/FotoAve';
 import { Plumaje } from '../../componentes/Marca';
 import { Text } from '../../componentes/Texto';
-import { especie, especies, fuenteFoto, lugar, mesActual, textoDe } from '../../datos';
+import { especie, especies, fuenteFoto, lugar, lugares, mesActual, textoDe } from '../../datos';
 import {
-  aveDePortada, avesParaVerAhora, COLECCIONES, fichaLugar, lugarDePortada, lugaresDeRegion, nombreCorto, PILOTO, slug,
+  aveDePortada, avesParaVerAhora, COLECCIONES, fichaLugar, lugarDePortada, lugaresDelSur, lugaresDeRegion, nombreCorto, PILOTO, slug,
 } from '../../datos/explorar';
 import { FOTOS_LUGARES } from '../../datos/reales/lugares_fotos.generado';
 import { color, plumajeSobreOsc } from '../../tema';
@@ -58,6 +60,8 @@ function AveDelDia() {
 export default function Inicio() {
   const arriba = useSafeAreaInsets().top;
   const { vistas, avistamientos } = useEstado();
+  const { distancias } = useUbicacion();
+  const ordenCercania = useOrdenCercania();
   const mes = mesActual();
   const ahora = avesParaVerAhora(mes);
   const colores = plumajeSobreOsc();
@@ -142,25 +146,12 @@ export default function Inicio() {
         })}
       </View>
 
-      {/* Regiones del sur con foto */}
-      <Seccion texto="Parques del sur" accion="Todas las regiones" onPress={() => router.navigate('/explorar')} />
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16, gap: 10 }}>
-        {PILOTO.map((r) => {
-          const f = fotoDeLugar(lugarDePortada(r)?.properties.id);
-          const n = lugaresDeRegion(r).length;
-          return (
-            <Pressable key={r} onPress={() => router.push(`/region/${slug(r)}`)} accessibilityRole="button"
-              accessibilityLabel={`${nombreCorto(r)}: ${n} parques, reservas y humedales`}
-              style={{ width: 220, height: 130, borderRadius: 18, overflow: 'hidden', backgroundColor: color.osc }}>
-              {f && <Image source={f} style={{ position: 'absolute', width: '100%', height: '100%' }} contentFit="cover" />}
-              <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingVertical: 10, paddingHorizontal: 12, backgroundColor: `${color.osc}D9` }}>
-                <Text style={{ fontSize: 17, fontWeight: '800', color: '#FFFFFF' }}>{nombreCorto(r)}</Text>
-                <Text style={{ fontSize: 12, color: '#FFFFFF' }}>{n} parques, reservas y humedales</Text>
-              </View>
-            </Pressable>
-          );
-        })}
-      </ScrollView>
+      {/* Lugares en cuadrícula: los más cercanos si das tu ubicación; si no, los del sur */}
+      <Seccion texto={distancias ? 'Lugares cerca de ti' : 'Lugares del sur'} accion="Ver todos" onPress={() => router.push('/buscar-parque')} />
+      <View style={{ paddingHorizontal: 16, gap: 10 }}>
+        <GrillaLugares lista={ordenCercania(distancias ? lugares : lugaresDelSur()).slice(0, 6)} />
+        <BotonCercania />
+      </View>
 
       {/* Tus últimas aves */}
       {avistamientos.length > 0 && (

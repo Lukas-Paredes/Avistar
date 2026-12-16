@@ -11,8 +11,8 @@ export function SelectorLugar({ alElegir, conOtroSector }: { alElegir: (id: stri
   const lista = buscarLugares(q).slice(0, 8);
   return (
     <View style={{ gap: 4 }}>
-      <TextInput value={q} onChangeText={setQ} placeholder="Busca un parque o reserva" accessibilityLabel="Buscar lugar por nombre"
-        style={{ fontSize: letra.normal, borderWidth: 1, borderColor: color.borde, borderRadius: 10, padding: 12, backgroundColor: color.fondo }} />
+      <TextInput value={q} onChangeText={setQ} placeholder="Busca un parque o reserva" placeholderTextColor={color.textoSuave} accessibilityLabel="Buscar lugar por nombre"
+        style={{ fontSize: letra.normal, borderWidth: 1, borderColor: color.borde, borderRadius: 10, padding: 12, backgroundColor: color.fondo, color: color.texto }} />
       {lista.map((l) => (
         <Pressable key={l.properties.id} style={s.fila} onPress={() => alElegir(l.properties.id)} accessibilityRole="button"
           accessibilityLabel={`${l.properties.nombre}, ${l.properties.region}`}>
