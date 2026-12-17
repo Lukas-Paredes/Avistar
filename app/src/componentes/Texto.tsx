@@ -1,4 +1,4 @@
-// Texto de la app: pone la letra de la identidad (Figtree / Bricolage Grotesque) según el grosor
+// Texto de la app: pone la letra de la identidad (Dosis de cartel para títulos y negritas, Figtree para el texto) según el grosor
 // y aplica el tamaño de letra elegido en Configuración. Se usa en vez de Text de react-native.
 import { Text as RNText, StyleSheet, type TextProps, type TextStyle } from 'react-native';
 import { fuente } from '../tema';

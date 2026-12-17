@@ -1,8 +1,8 @@
 import { AtkinsonHyperlegible_400Regular, AtkinsonHyperlegible_400Regular_Italic, AtkinsonHyperlegible_700Bold } from '@expo-google-fonts/atkinson-hyperlegible';
 import { BotonCerrar, BotonVolver } from '../componentes/BarraAbajo';
-import { BricolageGrotesque_600SemiBold, BricolageGrotesque_800ExtraBold } from '@expo-google-fonts/bricolage-grotesque';
+import { Dosis_700Bold, Dosis_800ExtraBold } from '@expo-google-fonts/dosis';
 import {
-  Figtree_400Regular, Figtree_400Regular_Italic, Figtree_500Medium, Figtree_600SemiBold, Figtree_700Bold,
+  Figtree_400Regular, Figtree_400Regular_Italic, Figtree_500Medium,
 } from '@expo-google-fonts/figtree';
 import { useFonts } from 'expo-font';
 import { router } from 'expo-router';
@@ -76,8 +76,8 @@ function Navegacion({ clave }: { clave: string }) {
 
 export default function Raiz() {
   const [cargadas] = useFonts({
-    BricolageGrotesque_600SemiBold, BricolageGrotesque_800ExtraBold,
-    Figtree_400Regular, Figtree_400Regular_Italic, Figtree_500Medium, Figtree_600SemiBold, Figtree_700Bold,
+    Dosis_700Bold, Dosis_800ExtraBold,
+    Figtree_400Regular, Figtree_400Regular_Italic, Figtree_500Medium,
     AtkinsonHyperlegible_400Regular, AtkinsonHyperlegible_400Regular_Italic, AtkinsonHyperlegible_700Bold,
   });
   // Entrada animada (teatro de títeres con el chucao) al abrir la app. En web no va, salvo para revisarla
