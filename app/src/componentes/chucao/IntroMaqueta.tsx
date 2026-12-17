@@ -49,6 +49,7 @@ export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
   const estrellas = useRef(new Animated.Value(menos ? 0 : 1)).current;
   const sol = useRef(new Animated.Value(menos ? 0 : 230)).current;
   const mece = useRef(new Animated.Value(0)).current;
+  const mece2 = useRef(new Animated.Value(0)).current; // otro ritmo: sol y chucao se balancean desfasados de las nubes
   const entra = useRef(new Animated.Value(menos ? 0 : -700)).current;
   const salto = useRef(new Animated.Value(0)).current;
   const marca = useRef(new Animated.Value(menos ? 1 : 0)).current;
@@ -90,10 +91,15 @@ export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
       Animated.timing(salto, { toValue: -8, duration: 120, easing: cuadros(120), ...nativo }),
       Animated.timing(salto, { toValue: 0, duration: 300, easing: cuadros(300), ...nativo }),
     ]));
+    const mece2Loop = Animated.loop(Animated.sequence([
+      Animated.timing(mece2, { toValue: 1, duration: 3300, easing: cuadros(3300, Easing.inOut(Easing.sin)), ...nativo }),
+      Animated.timing(mece2, { toValue: -1, duration: 3300, easing: cuadros(3300, Easing.inOut(Easing.sin)), ...nativo }),
+    ]));
     principal.start(() => setListo(true));
     meceLoop.start();
+    mece2Loop.start();
     const t = setTimeout(() => saltoLoop.start(), 4400);
-    return () => { principal.stop(); meceLoop.stop(); saltoLoop.stop(); clearTimeout(t); };
+    return () => { principal.stop(); meceLoop.stop(); mece2Loop.stop(); saltoLoop.stop(); clearTimeout(t); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dibujado, menos]);
 
@@ -115,10 +121,25 @@ export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
   };
 
   const capa = { position: 'absolute' as const, left: 0, top: 0, width: ancho, height: alto };
-  const nube = (fuente: number, x: number, fase: 1 | -1, amp = 3) => (
-    <Animated.Image source={fuente} style={[capa, { transformOrigin: `${x * s}px 0px`,
-      transform: [{ rotate: mece.interpolate({ inputRange: [0, 1], outputRange: [`${-amp * fase}deg`, `${amp * fase}deg`] }) }] }]} />
-  );
+  // Cada pieza colgada proyecta su sombra sobre el telón del fondo (copia oscura, corrida hacia abajo a la derecha).
+  const SOMBRA = { tintColor: '#1E140C', opacity: 0.22 };
+  const nube = (fuente: number, x: number, fase: 1 | -1, amp = 3) => {
+    const giro = { rotate: mece.interpolate({ inputRange: [0, 1], outputRange: [`${-amp * fase}deg`, `${amp * fase}deg`] }) };
+    return (
+      <>
+        <Animated.Image source={fuente} style={[capa, SOMBRA, { transformOrigin: `${x * s}px 0px`, transform: [{ translateX: 5 * s }, { translateY: 7 * s }, giro] }]} />
+        <Animated.Image source={fuente} style={[capa, { transformOrigin: `${x * s}px 0px`, transform: [giro] }]} />
+      </>
+    );
+  };
+  const giroSol = mece2.interpolate({ inputRange: [-1, 1], outputRange: ['-1.6deg', '1.6deg'] });
+  const giroChu = mece2.interpolate({ inputRange: [-1, 1], outputRange: ['2.2deg', '-2.2deg'] });
+  // Trama de tela sobre los cerros: hilos cruzados muy suaves, quietos (no cuestan nada al animar).
+  const TRAMA_DESDE = 420; // en unidades del lienzo, desde donde empiezan los cerros
+  const trama = [];
+  for (let y = TRAMA_DESDE; y < LH; y += 3.2) trama.push(<View key={`h${y}`} style={{ position: 'absolute', left: 0, width: ancho, top: y * s, height: Math.max(0.6, 0.5 * s), backgroundColor: '#FFF6E0', opacity: 0.07 }} />);
+  for (let x = 0; x < LW; x += 3.2) trama.push(<View key={`v${x}`} style={{ position: 'absolute', top: TRAMA_DESDE * s, bottom: 0, left: x * s, width: Math.max(0.6, 0.5 * s), backgroundColor: '#2A1C14', opacity: 0.06 }} />);
+  const R = 260 * s; // radio de la luz de foco
 
   return (
     <Animated.View style={[StyleSheet.absoluteFill, { opacity: todo, backgroundColor: '#2A2440', zIndex: 100, elevation: 100 }]}>
@@ -127,25 +148,47 @@ export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
         <View style={{ position: 'absolute', left: (W - ancho) / 2, top: (H - alto) / 2, width: ancho, height: alto }}
           onLayout={() => requestAnimationFrame(() => requestAnimationFrame(() => setDibujado(true)))}>
           <Image source={CAPAS.fondo} style={capa} />
-          {/* El sol cuelga de su hilo: el hilo se enrolla hacia arriba mientras el sol sube. */}
-          <Animated.View style={{ position: 'absolute', left: SOL.hiloX * s, top: 0, width: Math.max(1, 1.2 * s), height: (SOL.arriba + 230) * s, backgroundColor: HILO,
-            transformOrigin: 'top', transform: [{ scaleY: sol.interpolate({ inputRange: [0, 230], outputRange: [SOL.arriba / (SOL.arriba + 230), 1] }) }] }} />
-          <Animated.Image source={CAPAS.sol} style={{ position: 'absolute', left: SOL.x * s, top: SOL.y * s, width: SOL.w * s, height: SOL.h * s,
-            transform: [{ translateY: Animated.multiply(sol, s) }] }} />
+          {/* El sol cuelga de su hilo y se mece un poco; el hilo se enrolla en un carrete arriba mientras el sol sube. */}
+          <Animated.View style={{ position: 'absolute', left: 0, top: 0, width: ancho, height: alto, transformOrigin: `${SOL.hiloX * s}px 0px`, transform: [{ rotate: giroSol }] }}>
+            <Animated.Image source={CAPAS.sol} style={{ position: 'absolute', left: (SOL.x + 5) * s, top: (SOL.y + 8) * s, width: SOL.w * s, height: SOL.h * s, ...SOMBRA,
+              transform: [{ translateY: Animated.multiply(sol, s) }] }} />
+            <Animated.View style={{ position: 'absolute', left: SOL.hiloX * s, top: 0, width: Math.max(1, 1.2 * s), height: (SOL.arriba + 230) * s, backgroundColor: HILO,
+              transformOrigin: 'top', transform: [{ scaleY: sol.interpolate({ inputRange: [0, 230], outputRange: [SOL.arriba / (SOL.arriba + 230), 1] }) }] }} />
+            <Animated.Image source={CAPAS.sol} style={{ position: 'absolute', left: SOL.x * s, top: SOL.y * s, width: SOL.w * s, height: SOL.h * s,
+              transform: [{ translateY: Animated.multiply(sol, s) }] }} />
+          </Animated.View>
+          <Animated.View style={{ position: 'absolute', left: (SOL.hiloX - 7) * s, top: 2 * s, width: 15 * s, height: 15 * s, borderRadius: 8 * s,
+            backgroundColor: '#8A6A4C', borderWidth: Math.max(1, 1.4 * s), borderColor: HILO,
+            transform: [{ rotate: sol.interpolate({ inputRange: [0, 230], outputRange: ['1440deg', '0deg'] }) }] }}>
+            <View style={{ position: 'absolute', left: '45%', top: 0, bottom: 0, width: Math.max(1, 1.4 * s), backgroundColor: HILO }} />
+          </Animated.View>
           {nube(CAPAS.nube0, 70, 1, 2.5)}
           {nube(CAPAS.nube1, 100, -1)}
           {nube(CAPAS.nube2, 300, 1)}
           <Image source={CAPAS.medio} style={capa} />
           <Image source={CAPAS.frente} style={capa} />
+          <View pointerEvents="none" style={capa}>{trama}</View>
+          {/* Sombra del chucao sobre el cerro: lo sigue al bajar y se achica cuando salta. */}
+          <Animated.View pointerEvents="none" style={{ position: 'absolute', left: (CHU.x + 8) * s, top: (CHU.y + CHU.h - 6) * s, width: CHU.w * s, height: 12 * s,
+            borderRadius: 60 * s, backgroundColor: '#1E140C',
+            opacity: Animated.multiply(entra.interpolate({ inputRange: [-700, -60, 0], outputRange: [0, 0, 0.28], extrapolate: 'clamp' }),
+              salto.interpolate({ inputRange: [-26, 0], outputRange: [0.45, 1] })),
+            transform: [{ scaleX: salto.interpolate({ inputRange: [-26, 0], outputRange: [0.7, 1] }) }] }} />
           {/* El chucao: títere grande adelante, baja colgado de dos hilos y después salta. */}
           <Animated.View style={{ position: 'absolute', left: CHU.x * s, top: CHU.y * s, width: CHU.w * s, height: CHU.h * s,
+            transformOrigin: `${CHU.w * s / 2}px ${-300 * s}px`,
             transform: [{ translateY: Animated.multiply(Animated.add(entra, salto), s) },
-              { rotate: entra.interpolate({ inputRange: [-700, 0], outputRange: ['8deg', '0deg'] }) }] }}>
+              { rotate: entra.interpolate({ inputRange: [-700, 0], outputRange: ['8deg', '0deg'] }) }, { rotate: giroChu }] }}>
             {[0.36, 0.72].map((fx) => (
               <View key={fx} style={{ position: 'absolute', left: fx * CHU.w * s, bottom: (1 - 0.3) * CHU.h * s, width: Math.max(1, 1.2 * s), height: 1600 * s, backgroundColor: HILO }} />
             ))}
             <Image source={CAPAS.chucao} style={{ width: '100%', height: '100%' }} />
           </Animated.View>
+          {/* Luz de foco cálida sobre el escenario y bordes en penumbra, como un teatro de títeres. */}
+          <View pointerEvents="none" style={{ position: 'absolute', left: ancho / 2 - R, top: (CHU.y + CHU.h / 2) * s - R, width: 2 * R, height: 2 * R, borderRadius: R,
+            backgroundColor: '#FFC977', opacity: 0.1 }} />
+          <View pointerEvents="none" style={{ position: 'absolute', left: -60 * s, top: -60 * s, width: ancho + 120 * s, height: alto + 120 * s,
+            borderRadius: 140 * s, borderWidth: 90 * s, borderColor: '#1E140C', opacity: 0.16 }} />
           <Animated.View pointerEvents="none" style={[capa, { backgroundColor: '#1B2240', opacity: noche }]} />
           <Animated.Image source={CAPAS.estrellas} style={[capa, { opacity: estrellas }]} />
         </View>
