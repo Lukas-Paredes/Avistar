@@ -13,6 +13,7 @@ import { muroDeMuestra } from '../../datos/pajarera';
 import { hojaDelMes } from '../../datos/temporada';
 import { Text } from '../Texto';
 import { CartelMadera } from './CartelMadera';
+import { Telon } from './Telon';
 
 const CAPAS = {
   fondo: require('../../../assets/maqueta/fondo.webp'),
@@ -227,6 +228,7 @@ export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
           <Animated.View pointerEvents="none" style={[capa, { backgroundColor: '#1B2240', opacity: noche }]} />
           <Animated.Image source={CAPAS.estrellas} style={[capa, { opacity: estrellas }]} />
         </View>
+        <Telon ancho={W} alto={H} quieto={menos} />
         {/* El cartel de madera baja colgado de sus hilos y se mece un poquito, como el chucao. */}
         <Animated.View pointerEvents="none" style={{ position: 'absolute', top: H * 0.08, left: 0, right: 0, alignItems: 'center', opacity: marca,
           transform: [{ translateY: marca.interpolate({ inputRange: [0, 1], outputRange: [-H * 0.3, 0] }) }, { rotate: giroSol }] }}>
