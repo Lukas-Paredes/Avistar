@@ -3,7 +3,7 @@ import { quitarSinNombre, useSinNombre } from '../../almacen/SinNombre';
 import { nombreCortoLugar } from '../../componentes/Papel';
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, Pressable, ScrollView, Switch, TextInput, useWindowDimensions, View } from 'react-native';
 import { useEstado } from '../../almacen/Estado';
@@ -40,7 +40,10 @@ export default function Album() {
   const [q, setQ] = useState('');
   const [vista, setVista] = useState<Vista>('mundos');
   const [medallaAbierta, setMedallaAbierta] = useState<string | null>(null);
-  const [seccion, setSeccion] = useState<'laminas' | 'logros' | 'salidas' | 'guardadas' | 'sinnombre'>('laminas');
+  // Se puede abrir directo en una pestaña (/album?seccion=salidas desde 'Tu salida de hoy').
+  const params = useLocalSearchParams<{ seccion?: string }>();
+  const [seccion, setSeccion] = useState<'laminas' | 'logros' | 'salidas' | 'guardadas' | 'sinnombre'>((params.seccion as 'salidas' | undefined) ?? 'laminas');
+  useEffect(() => { if (params.seccion === 'salidas' || params.seccion === 'logros') setSeccion(params.seccion); }, [params.seccion]);
   const [salidaAbierta, setSalidaAbierta] = useState<string | null>(null);
   // Una salida = un día en un lugar (crítica de Rodrigo: "Puyehue, 14 dic, 6 aves", no postales sueltas).
   const salidas = useMemo(() => {
@@ -83,7 +86,7 @@ export default function Album() {
 
   const selectorSeccion = (
     <Pestanas desplazable valor={seccion} onCambio={setSeccion}
-      opciones={[['laminas', 'Láminas', vistas.size], ['logros', 'Logros', logros], ['salidas', 'Salidas', dudas.length || undefined], ['guardadas', 'Guardadas', guardadas.size],
+      opciones={[['laminas', 'Láminas', vistas.size], ['logros', 'Logros', logros], ['salidas', 'Salidas', (salidas.length + dudas.length) || undefined], ['guardadas', 'Guardadas', guardadas.size],
         ...(sinNombre.length ? [['sinnombre', 'Sin nombre', sinNombre.length] as const] : [])]} />
   );
 

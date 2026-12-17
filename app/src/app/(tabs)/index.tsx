@@ -43,7 +43,7 @@ function SalidaDeHoy() {
     .map((id) => especies.find((e) => e.id === id)).filter(Boolean) as Especie[];
   if (!aves.length) return null;
   return (
-    <Pressable onPress={() => router.navigate('/album')} accessibilityRole="button" accessibilityLabel={`Tu salida de hoy: ${aves.length} aves`}
+    <Pressable onPress={() => router.navigate('/album?seccion=salidas')} accessibilityRole="button" accessibilityLabel={`Tu salida de hoy: ${aves.length} aves`}
       style={{ marginHorizontal: 16, marginTop: 14 }}>
       <Papel style={{ borderRadius: 6 }}>
         <View style={{ backgroundColor: color.osc, padding: 12, gap: 8 }}>

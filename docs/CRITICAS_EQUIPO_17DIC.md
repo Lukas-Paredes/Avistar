@@ -91,3 +91,27 @@ Con la ronda 1 ya aplicada, el equipo volvió a recorrer la app como alguien que
 - **Paula:** "Mis hijos quieren una misión para ellos en el parque." → "Salida en familia / modo niños": decisión de producto para Lucas, no se construyó.
 - **Fernanda:** "'Mirón de plaza' y la sopa de aves son lo único que abriría desde el sillón. Está bien que no me persigan."
 - **Inés:** "Exportar en texto no lleva coordenadas: bien. El borrado de una anotación cierra el ciclo de la Ley 21.719."
+
+---
+
+## Ronda 3 · pulido de los expertos
+
+- "Tu salida de hoy" abre Mi álbum directo en **Salidas** (antes caía en Láminas). La pestaña Salidas muestra cuántas llevas.
+- La postal: el crédito de la foto va en su propia línea (no se cortaba el nombre del autor).
+- Pruebas: `tsc` sin errores, 167 pruebas de datos en verde, capturas de las 20 pantallas en la versión web.
+
+## Qué queda para que decida Lucas (no se construyó)
+
+1. **Intro solo la primera vez.** Ya está hecho así; si prefieres verla siempre, se vuelve atrás con una línea.
+2. **Salida en familia / modo niños** (Paula): una misión o pantalla simple para que los niños busquen 3 aves fáciles. ¿Vale la pena?
+3. **Nota corta al marcar** (Rodrigo): "había 4", "con pichones". Pedido de pajarero; va contra lo simple.
+4. **Guardar un parque para el viaje** (Camila): hoy solo se guardan aves. Los cantos del parque ya se pueden guardar.
+5. **La Pajarera real** (todos preguntan quién es "Camila (ejemplo)"): sigue esperando tu decisión (prueba cerrada con amigos o después).
+6. **Mapas sin internet gratis o Premium**: pendiente de antes.
+
+## Supuestos técnicos (anotados en el PR)
+
+- "Sin parque" en ¿Qué ave es? busca entre las aves registradas este mes en toda la zona piloto (La Araucanía, Los Ríos, Los Lagos).
+- Los cantos guardados viven en la carpeta `cantos` del teléfono (la misma que usa el botón "Cómo suena"); se bajan de a uno y si falla uno se sigue con el siguiente.
+- "Mis avistamientos en texto" comparte un texto con tabulaciones (fecha, ave, nombre científico, lugar, vista/escuchada); sin coordenadas.
+- La postal se captura como imagen de la lámina completa (N°, marco, sello, crédito).
