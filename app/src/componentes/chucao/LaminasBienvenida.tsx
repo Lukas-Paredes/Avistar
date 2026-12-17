@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useMenosMovimiento } from '../../almacen/MenosMovimiento';
 import { color } from '../../tema';
 import { Text } from '../Texto';
-import { Bosque, percha } from './Bosque';
+import { FondoMaqueta, perchaMaqueta } from './FondoMaqueta';
 import { Chucao } from './Chucao';
 
 function useEntrada(activo: boolean, ms = 900, retraso = 0) {
@@ -26,13 +26,13 @@ function Binoculares({ activo, ancho }: { activo: boolean; ancho: number }) {
   const r = Math.min(ancho * 0.3, 120);
   const vista = r * 2.9; // ancho del bosque que se ve
   const alto = r * 2;
-  const bosqueAlto = vista * (844 / 390);
-  const p = percha(vista, bosqueAlto);
+  const bosqueAlto = vista * (690 / 360);
+  const p = perchaMaqueta(vista, bosqueAlto);
   const desplazar = v.interpolate({ inputRange: [0, 1], outputRange: [-r * 0.8, 0] });
   const ojo = (izq: number) => (
     <View style={{ position: 'absolute', left: izq, top: 0, width: r * 2, height: r * 2, borderRadius: r, overflow: 'hidden', borderWidth: 5, borderColor: '#0F1736' }}>
       <Animated.View style={{ position: 'absolute', left: -izq, top: -(p.y - alto * 0.78), width: vista, height: bosqueAlto, transform: [{ translateX: desplazar }] }}>
-        <Bosque ancho={vista} alto={bosqueAlto} />
+        <FondoMaqueta ancho={vista} alto={bosqueAlto} />
         <Chucao tamano={r * 0.95} traje="plumaje" borde="#6B4A33" style={{ position: 'absolute', left: p.x - r * 0.57, top: p.y - r * 1.35 }} parpadea={false} />
       </Animated.View>
     </View>
