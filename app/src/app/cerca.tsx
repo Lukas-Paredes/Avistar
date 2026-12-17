@@ -1,4 +1,4 @@
-// Pestaña "Cerca de ti": lugares o aves, del más cercano al más lejano (sin límite de km).
+// Pestaña "Cerca de ti": lugares o aves, del más cercano al más lejano (hasta 300 km, sin islas lejanas).
 // Lugares: foto, km y aves frecuentes. Aves: las probables este mes, con el lugar más cercano donde verlas.
 // Sin ubicación: primero los del sur. El mapa queda dentro de cada lugar ("Ver en el mapa"): los lugares están lejos
 // unos de otros, así que una lista con km sirve más que un mapa lleno de puntos.
@@ -14,7 +14,7 @@ import { Segmentos } from '../componentes/Pestanas';
 import { lugaresVisibles, MESES, mesActual, TEXTO_NIVEL } from '../datos';
 import { FotoAve } from '../componentes/FotoAve';
 import { useEstado } from '../almacen/Estado';
-import { avesDelLugar, avesFrecuentes, avesMasCercanas, avesParaVerAhora, fichaLugar, lugaresDelSur, nombreCorto, regionDe } from '../datos/explorar';
+import { PILOTO, soloCerca, avesDelLugar, avesFrecuentes, avesMasCercanas, avesParaVerAhora, fichaLugar, lugaresDelSur, nombreCorto, regionDe } from '../datos/explorar';
 import { Baldosa, nombreCortoLugar } from '../componentes/Papel';
 import { textoDistancia } from '../datos/geo';
 import { FOTOS_LUGARES } from '../datos/reales/lugares_fotos.generado';
@@ -47,7 +47,8 @@ export default function Cerca() {
   const [filtro, setFiltro] = useState<Filtro>('todos');
   const [verAves, setVerAves] = useState(false);
   const mes = mesActual();
-  const base = distancias ? lugaresVisibles : lugaresDelSur();
+  // Con ubicación: solo lo que está a menos de 300 km (nunca islas lejanas); sin ella, el sur.
+  const base = distancias ? soloCerca(lugaresVisibles, (l) => l, distancias, PILOTO) : lugaresDelSur();
   const lista = ordenCercania(base).filter((l) => pasa(filtro, l));
   type FilaAve = { e: Especie; km: number | null; lugar: Lugar | null; nivel: Nivel };
   const aves: FilaAve[] = verAves ? (distancias ? avesMasCercanas(distancias, mes) : avesParaVerAhora(mes, 60).map((e) => ({ e, km: null, lugar: null, nivel: 'muy_probable' as const }))) : [];
@@ -114,7 +115,7 @@ export default function Cerca() {
           <View style={{ gap: 10, marginBottom: 4 }}>
             {Selector}
             <Text style={{ fontSize: 15, color: color.textoSuave }}>
-              {distancias ? 'Lugares buenos para ver aves, del más cercano al más lejano.' : 'Lugares buenos para ver aves en el sur. Da tu ubicación para verlos por cercanía.'}
+              {distancias ? 'Lugares buenos para ver aves a menos de 300 km, del más cercano al más lejano.' : 'Lugares buenos para ver aves en el sur. Da tu ubicación para verlos por cercanía.'}
             </Text>
             <BotonCercania texto="Ordenar por cercanía" />
             <Segmentos valor={filtro} onCambio={setFiltro} opciones={FILTROS.map((f) => [f.id, f.texto, f.icono] as const)} />

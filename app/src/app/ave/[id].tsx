@@ -20,7 +20,8 @@ import { FranjaPlumaje } from '../../componentes/Marca';
 import { FotoAve } from '../../componentes/FotoAve';
 import { especie, lugar as lugarPorId, MESES, mesActual, TEXTO_NIVEL, textoDe } from '../../datos';
 import { nombreCortoLugar } from '../../componentes/Papel';
-import { dondeVerAve, nombreCorto, PILOTO, regionDe, regionesDe } from '../../datos/explorar';
+import { dondeVerAve, esIsla, nombreCorto, PILOTO, regionDe, regionesDe, soloCerca } from '../../datos/explorar';
+import { usePrefs } from '../../almacen/Preferencias';
 import { descripcionCorta } from '../../datos/pistas';
 import { BarraAbajo } from '../../componentes/BarraAbajo';
 import { color, nivelColor } from '../../tema';
@@ -58,6 +59,7 @@ export default function FichaAve() {
   const { id, lugar: lugarDesde } = useLocalSearchParams<{ id: string; lugar?: string }>();
   const { vistas } = useEstado();
   const { distancias } = useUbicacion();
+  const prefs = usePrefs();
   const [masLugares, setMasLugares] = useState(false);
   const [verCreditos, setVerCreditos] = useState(false);
   const [elegirFoto, setElegirFoto] = useState(false);
@@ -67,19 +69,26 @@ export default function FichaAve() {
   if (!e) return <Text>No encontramos esta ave.</Text>;
   const vista = vistas.has(e.id);
   const texto = textoDe(e.id);
-  // Con tu ubicación: del más cercano al más lejano. Sin ella: primero el sur (La Araucanía, Los Ríos, Los Lagos).
+  // Solo lo que de verdad está cerca (Lucas: "tienes cerca el siete colores acá y en Juan Fernández, ridículo"):
+  // con ubicación, a menos de 300 km y por distancia; sin ella, tu región o el sur. Las islas lejanas van al final de "Ver todos".
+  const regiones = prefs.region && PILOTO.includes(prefs.region) ? [prefs.region] : PILOTO;
+  const zona = regiones.length === 1 ? nombreCorto(regiones[0]) : 'el sur';
   const dondeBase = dondeVerAve(e.id);
-  const donde = distancias
-    ? dondeBase.slice().sort((a, b) => (distancias.get(a.lugar.properties.id) ?? 1e9) - (distancias.get(b.lugar.properties.id) ?? 1e9))
-    : dondeBase.slice().sort((a, b) => Number(regionesDe(b.lugar).some((r) => PILOTO.includes(r))) - Number(regionesDe(a.lugar).some((r) => PILOTO.includes(r))));
+  const cercaYa = soloCerca(dondeBase, (d) => d.lugar, distancias, regiones);
+  const idsCerca = new Set(cercaYa.map((d) => d.lugar.properties.id));
+  const km = (d: (typeof dondeBase)[number]) => distancias?.get(d.lugar.properties.id) ?? 1e9;
+  const resto = dondeBase.filter((d) => !idsCerca.has(d.lugar.properties.id))
+    .sort((a, b) => Number(esIsla(a.lugar)) - Number(esIsla(b.lugar))
+      || (distancias ? km(a) - km(b) : Number(regionesDe(b.lugar).some((r) => PILOTO.includes(r))) - Number(regionesDe(a.lugar).some((r) => PILOTO.includes(r)))));
+  const donde = [...cercaYa, ...resto];
   const mes = mesActual();
-  const esteMes = donde.filter((d) => d.porMes[mes - 1]);
+  const esteMes = cercaYa.filter((d) => d.porMes[mes - 1]);
   const muyProbable = esteMes.filter((d) => d.porMes[mes - 1] === 'muy_probable');
-  // Con tu ubicación: los lugares donde es probable verla este mes (si no hay, cualquier mes), del más cercano al más lejano.
+  // Con tu ubicación: los lugares cercanos donde es probable verla este mes (si no hay, cualquier mes), del más cercano al más lejano.
   const conKm = (lista: typeof donde) => (distancias ? lista.map((d) => ({ ...d, km: distancias.get(d.lugar.properties.id) ?? Infinity }))
     .filter((d) => d.km < Infinity).sort((a, b) => a.km - b.km) : []);
   const probablesMes = esteMes.filter((d) => d.porMes[mes - 1] !== 'rara');
-  const cercanos = conKm(probablesMes.length ? probablesMes : esteMes.length ? esteMes : donde);
+  const cercanos = conKm(probablesMes.length ? probablesMes : esteMes.length ? esteMes : cercaYa);
   const masCerca = cercanos[0];
   const chile = e.conservacion.chile?.categoria;
   const fichaCampo = [texto?.tamano ? { t: 'TAMAÑO', v: texto.tamano } : null, e.estatus ? { t: 'CUÁNDO', v: ESTATUS[e.estatus] } : null,
@@ -197,7 +206,7 @@ export default function FichaAve() {
               <View style={{ flex: 1, minHeight: 64, backgroundColor: color.tarjeta, borderWidth: 1.5, borderColor: color.osc, borderRadius: 4, paddingHorizontal: 12, paddingVertical: 8, justifyContent: 'center',
                 shadowColor: color.osc, shadowOffset: { width: 3, height: 3 }, shadowOpacity: 1, shadowRadius: 0, elevation: 3 }}>
                 <Text style={{ fontSize: 20, fontWeight: '800', color: color.texto }}>{esteMes.length} {esteMes.length === 1 ? 'lugar' : 'lugares'}</Text>
-                <Text style={{ fontSize: 12, color: color.textoSuave }}>para verla este mes</Text>
+                <Text style={{ fontSize: 12, color: color.textoSuave }}>{distancias ? 'cerca de ti este mes' : `en ${zona} este mes`}</Text>
               </View>
             )}
           </View>
@@ -227,7 +236,7 @@ export default function FichaAve() {
             <>
               {muyProbable.length > 0 && (
                 <>
-                  <Text style={{ fontSize: 14, fontWeight: '700', color: color.texto }}>Muy probable en {MESES[mes - 1].toLowerCase()} en</Text>
+                  <Text style={{ fontSize: 14, fontWeight: '700', color: color.texto }}>Muy probable en {MESES[mes - 1].toLowerCase()} en {zona}</Text>
                   {/* Antes eran cápsulas con nombres; ahora baldosas de papel con la foto del parque. */}
                   <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
                     {muyProbable.slice(0, 6).map((d) => (
@@ -237,6 +246,9 @@ export default function FichaAve() {
                     {muyProbable.slice(0, 6).length % 3 !== 0 && Array.from({ length: 3 - (muyProbable.slice(0, 6).length % 3) }, (_, k) => <View key={k} style={{ width: '30%', flexGrow: 1, maxWidth: '33%' }} />)}
                   </View>
                 </>
+              )}
+              {donde.length > 0 && cercaYa.length === 0 && (
+                <Text style={{ fontSize: 14, color: color.textoSuave }}>No hay registros de esta ave en {zona}. Mira abajo dónde se ha visto.</Text>
               )}
               {donde.length > 0 && <BotonCercania texto="¿Dónde la veo más cerca de ti?" />}
             </>
@@ -265,7 +277,7 @@ export default function FichaAve() {
           ))}
           {donde.length > 3 && (
             <Pressable onPress={() => setMasLugares(!masLugares)} accessibilityRole="button" style={{ minHeight: 48, justifyContent: 'center' }}>
-              <Text style={{ color: color.bosque, fontWeight: '700' }}>{masLugares ? 'Ver menos' : `Ver los ${donde.length} lugares`}</Text>
+              <Text style={{ color: color.bosque, fontWeight: '700' }}>{masLugares ? 'Ver menos' : `Ver los ${donde.length} lugares de Chile`}</Text>
             </Pressable>
           )}
 

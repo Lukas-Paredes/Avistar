@@ -19,7 +19,7 @@ import { Platform } from 'react-native';
 import { FotoLugar, TarjetaAve } from '../../componentes/Tarjetas';
 import { lugar, MESES, mesActual, SENSIBLE_MIN_HA } from '../../datos';
 import { enlaceEntradas } from '../../datos/entradas';
-import { avesDelLugar, fichaLugar } from '../../datos/explorar';
+import { avesDelLugar, fichaLugar, mejoresMeses, turismoDe } from '../../datos/explorar';
 import { comoLlegar } from '../../componentes/Cercania';
 import { color } from '../../tema';
 import { pasito } from '../../almacen/Preferencias';
@@ -44,6 +44,9 @@ export default function Parque() {
   const ficha = fichaLugar(p.id);
   const entradas = enlaceEntradas(l);
   const km = distancias?.get(p.id);
+  const tur = turismoDe(p.id);
+  const mejores = mejoresMeses(p.id);
+  const faltanAqui = todas.filter((a) => a.nivelMes === 'muy_probable' && !vistas.has(a.especie.id)).length;
 
   const casi = casiSeguras(l, mes).filter((e) => !(chico && e.sensible)).slice(0, 9);
   const suerte = conSuerte(l, mes).filter((e) => !casi.includes(e)).slice(0, 6);
@@ -145,6 +148,36 @@ export default function Parque() {
         </Boleto>
       </View>
 
+      {/* Tu visita (grupo de críticas 17 dic: Paula "¿cuándo conviene ir?", Fernanda "¿dónde duermo?", Rodrigo "¿cuántas me faltan?").
+          Solo hechos con fuente: mejores meses (presencia.json), zona, año y web (Wikidata CC0). Sin patrocinios. */}
+      <View style={{ marginTop: 20, gap: 6 }}>
+        <Text style={{ fontSize: 20, fontWeight: '800', color: color.texto }} accessibilityRole="header">Tu visita</Text>
+        <Papel>
+          <View style={{ padding: 12, gap: 8 }}>
+            {mejores.length > 0 && (
+              <Text style={{ fontSize: 15, color: color.texto }}>
+                <Text style={{ fontWeight: '800' }}>Mejor época: </Text>{mejores.map((m) => MESES[m].toLowerCase()).join(', ')}
+                {mejores.includes(mes - 1) ? ' (¡es ahora!)' : ''}
+              </Text>
+            )}
+            {faltanAqui > 0 && (
+              <Text style={{ fontSize: 15, color: color.texto }}>
+                <Text style={{ fontWeight: '800' }}>Este mes: </Text>{faltanAqui} {faltanAqui === 1 ? 'ave muy probable que te falta' : 'aves muy probables que te faltan'}
+              </Text>
+            )}
+            {tur && tur.comunas.length > 0 && (
+              <Text style={{ fontSize: 15, color: color.texto }}><Text style={{ fontWeight: '800' }}>Queda en: </Text>{tur.comunas.join(' y ')}</Text>
+            )}
+            {tur && (tur.creado || tur.altura_m != null) && (
+              <Text style={{ fontSize: 14, color: color.textoSuave }}>
+                {[tur.creado ? `Protegido desde ${tur.creado}` : null, tur.altura_m != null ? `${tur.altura_m.toLocaleString('es-CL')} m de altura` : null].filter(Boolean).join(' · ')}
+              </Text>
+            )}
+            <Text style={{ fontSize: 14, color: color.textoSuave }}>Ve temprano: en las primeras horas de la mañana las aves cantan y se mueven más.</Text>
+          </View>
+        </Papel>
+      </View>
+
       <Linea icono="car-outline" texto="Cómo llegar" detalle={km != null ? textoDistancia(km) : undefined} etiqueta="Cómo llegar. Se abre Google Maps" onPress={() => Linking.openURL(comoLlegar(l))} />
       <Linea icono="map-outline" texto="Ver en el mapa" detalle="beta" onPress={() => { elegirLugar(p.id); router.push(`/mapa?lugar=${p.id}`); }} />
       {/* Grupo focal (Tomás, guía en Puerto Varas): "antes de la salida le mando al grupo qué aves buscar". Texto simple, solo nombres y el parque. */}
@@ -154,6 +187,9 @@ export default function Parque() {
           onPress={() => Share.share({ message: [`Aves para buscar en ${p.nombre} este mes:`, `Casi seguro: ${casi.map((e) => e.nombre_comun).join(', ')}.`,
             ...(suerte.length ? [`Con suerte: ${suerte.map((e) => e.nombre_comun).join(', ')}.`] : []), '(Avistar)'].join('\n') }).catch(() => {})} />
       )}
+      <Linea icono="bed-outline" texto="Dónde quedarse" detalle="alojamiento cerca" etiqueta="Dónde quedarse: buscar alojamiento cerca. Se abre Google Maps"
+        onPress={() => Linking.openURL(`https://www.google.com/maps/search/alojamiento/@${p.centro[1]},${p.centro[0]},11z`)} />
+      {tur?.web_oficial && <Linea icono="globe-outline" texto="Página del lugar" detalle="sitio oficial" etiqueta="Página oficial del lugar. Se abre el navegador" onPress={() => Linking.openURL(tur.web_oficial!)} />}
       {entradas && <Linea icono="ticket-outline" texto="Entradas y horarios" detalle={entradas.quien} etiqueta={`Entradas y horarios en ${entradas.quien}. Se abre el navegador`} onPress={() => Linking.openURL(entradas.url)} />}
       {Platform.OS !== 'web' && urlsCantos.length > 0 && (
         <Linea icono={todosLosCantos ? 'cloud-done-outline' : 'cloud-download-outline'} texto={todosLosCantos ? 'Cantos guardados: suenan sin señal' : 'Guardar los cantos para el bosque'}
@@ -174,6 +210,7 @@ export default function Parque() {
           : 'Límites del lugar: Biblioteca del Congreso Nacional (uso libre citando la fuente).'} />
         <LineaCredito texto="Qué aves hay y cuándo: registros de GBIF con licencia CC0 o CC BY 4.0." />
         {ficha?.foto && <LineaCredito texto={`Foto: ${ficha.foto.autor} · ${ficha.foto.licencia} · ${ficha.foto.fuente ?? ""}${ficha.foto.cambios ? ` (${ficha.foto.cambios})` : ""}`} />}
+        {tur && <LineaCredito texto="Zona, año y página del lugar: Wikidata (CC0)." />}
         {ficha?.descripcion && <LineaCredito texto={`Texto: Wikipedia${ficha.descripcion.titulo ? ` («${ficha.descripcion.titulo}»)` : ''} · ${ficha.descripcion.licencia}`} />}
       </Creditos>
     </View>

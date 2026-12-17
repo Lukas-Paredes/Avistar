@@ -6,6 +6,7 @@ import { Pressable, View, type ViewStyle } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { avesDelLugar, subzonaDe, nombreCorto, regionDe } from '../datos/explorar';
 import type { Especie, Lugar } from '../datos/tipos';
+import { seleccionDe } from '../datos';
 import { color } from '../tema';
 import { nombreSinTipo, tipoLugar } from './Cercania';
 import { FotoAve } from './FotoAve';
@@ -45,11 +46,27 @@ export function DibujoTipo({ lugar, tam = 22, trazo }: { lugar: Lugar; tam?: num
   );
 }
 
-/** Aves que casi seguro se ven este mes (muy probables), sin las sensibles. */
-export const casiSeguras = (l: Lugar, mes: number) =>
-  avesDelLugar(l.properties.id, mes).filter((a) => a.nivelMes === 'muy_probable' && !a.especie.sensible && a.especie.foto).map((a) => a.especie);
-export const conSuerte = (l: Lugar, mes: number) =>
-  avesDelLugar(l.properties.id, mes).filter((a) => a.nivelMes === 'a_veces' && !a.especie.sensible && a.especie.foto).map((a) => a.especie);
+/** "Casi seguro las ves": muy probables este mes y, si el lugar tiene suficientes listas, además "aves seguras"
+ *  (salen en 25 % o más de las listas completas de ese lugar). Ordenadas de la más segura a la menos. Sin sensibles. */
+function segurasDe(l: Lugar) {
+  const ids = seleccionDe(l.properties.id)?.aves_seguras_ids;
+  return ids?.length ? new Map(ids.map((id, i) => [id, i])) : null;
+}
+export const casiSeguras = (l: Lugar, mes: number) => {
+  const seg = segurasDe(l);
+  return avesDelLugar(l.properties.id, mes)
+    .filter((a) => a.nivelMes === 'muy_probable' && !a.especie.sensible && a.especie.foto && (!seg || seg.has(a.especie.id)))
+    .sort((a, b) => (seg ? (seg.get(a.especie.id)! - seg.get(b.especie.id)!) : 0))
+    .map((a) => a.especie);
+};
+/** "Con suerte": las que salen a veces este mes, y las muy probables que no alcanzan a ser seguras en este lugar. */
+export const conSuerte = (l: Lugar, mes: number) => {
+  const seg = segurasDe(l);
+  return avesDelLugar(l.properties.id, mes)
+    .filter((a) => !a.especie.sensible && a.especie.foto
+      && (a.nivelMes === 'a_veces' || (a.nivelMes === 'muy_probable' && !!seg && !seg.has(a.especie.id))))
+    .map((a) => a.especie);
+};
 
 /** Papel recortado: sombra dura de 3 px, sin difuminar. */
 export function Papel({ children, style, sombra = 3 }: { children: ReactNode; style?: ViewStyle; sombra?: number }) {

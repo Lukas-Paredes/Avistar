@@ -1,0 +1,2307 @@
+{
+  "head" : {
+    "vars" : [ "item", "comunaLabel", "web", "altura", "creado" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6472222"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "General Carrera"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1967-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6472276"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Aysén"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1983-10-13T00:00:00Z"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/parques/reserva-nacional-lago-rosselot/"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6472917"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Magallanes"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1977-04-22T00:00:00Z"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/parques/reserva-nacional-laguna-parrillar/"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6492225"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Aysén"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/parques/reserva-nacional-las-guaitecas/"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1938-10-28T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6683083"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Magallanes"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/parques/monumento-natural-los-pinguinos/"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1966-08-22T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6683083"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Punta Arenas"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/parques/monumento-natural-los-pinguinos/"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1966-08-22T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6683172"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Cauquenes"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/parques/reserva-nacional-los-queules/"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1995-03-14T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7269883"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Región de Arica y Parinacota"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2010-02-13T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7269883"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Arica"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2010-02-13T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7386203"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Los Andes"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1932-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7930943"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Cautín"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/parques/reserva-nacional-villarrica-o-hualalafquen/"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1912-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9035024"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Malleco"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1992-10-13T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9068226"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Malleco"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1931-03-31T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15867509"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Región de Magallanes y de la Antártica Chilena"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2013-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15867509"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Cabo de Hornos"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2013-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15867509"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Timaukel"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2013-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15867509"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Antártica Chilena"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2013-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15867509"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Tierra del Fuego"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2013-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16616378"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Región de Antofagasta"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/parques/parque-nacional-morro-moreno/"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2010-04-15T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16616378"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Provincia de Antofagasta"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/parques/parque-nacional-morro-moreno/"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2010-04-15T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16911654"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Región del Biobío"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1958-06-25T00:00:00Z"
+      },
+      "altura" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2612"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q47003097"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Región de Los Ríos"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2010-11-06T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q47003097"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Ranco"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2010-11-06T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q47003097"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Valdivia"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2010-11-06T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q51836393"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Capitán Prat"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1967-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q51837073"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Coihaique"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/parques/reserva-nacional-lago-las-torres/"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1982-09-29T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q51837895"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Valdivia"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/parques/reserva-nacional-mocho-choshuenco/"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1994-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q51840337"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Provincia de Antofagasta"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/parques/monumento-natural-paposo-norte/"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2013-12-26T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q54834350"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56316365"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Coihaique"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "https://www.conaf.cl/parque_nacionales/reserva-nacional-trapananda"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1992-08-27T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q239518"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Chaitén"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.parquepumalin.cl/"
+      },
+      "altura" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "7"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q338542"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Antártica Chilena"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/parques/parque-nacional-cabo-de-hornos/"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1945-04-26T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q606749"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Región de La Araucanía"
+      },
+      "altura" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1125"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1940-11-28T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q606749"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Región de Los Ríos"
+      },
+      "altura" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1125"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1940-11-28T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q606749"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Panguipulli"
+      },
+      "altura" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1125"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1940-11-28T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q606749"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Pucón"
+      },
+      "altura" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1125"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1940-11-28T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q606749"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Cautín"
+      },
+      "altura" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1125"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1940-11-28T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q606749"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Valdivia"
+      },
+      "altura" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1125"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1940-11-28T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q634183"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Osorno"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.parquepuyehue.cl/"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1941-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q634183"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Ranco"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.parquepuyehue.cl/"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1941-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q680312"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Región de La Araucanía"
+      },
+      "altura" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1941"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1950-05-26T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q680312"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Cautín"
+      },
+      "altura" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1941"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1950-05-26T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q680312"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Malleco"
+      },
+      "altura" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1941"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1950-05-26T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q763180"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Región de Los Lagos"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/?page=home/contents&seccion_id=efcfc19afcf75c3623932991f2000d1d&unidad=2&"
+      },
+      "altura" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1005"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1926-08-17T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q763180"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Llanquihue"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/?page=home/contents&seccion_id=efcfc19afcf75c3623932991f2000d1d&unidad=2&"
+      },
+      "altura" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1005"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1926-08-17T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q901646"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Torres del Paine"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.parquetorresdelpaine.cl/en"
+      },
+      "altura" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2500.5"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1959-05-13T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q901646"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Última Esperanza"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.parquetorresdelpaine.cl/en"
+      },
+      "altura" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "2500.5"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1959-05-13T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q935435"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Parinacota"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1970-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q958512"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Huasco"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/parques/ficha-reserva_nacional_pinguino_de_humboldt-21.html"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1990-01-03T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q958512"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Elqui"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/parques/ficha-reserva_nacional_pinguino_de_humboldt-21.html"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1990-01-03T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1124254"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Región de La Araucanía"
+      },
+      "altura" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1739"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1967-06-09T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1124254"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Cautín"
+      },
+      "altura" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1739"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1967-06-09T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1236744"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Provincia de Antofagasta"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1985-10-07T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1236744"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Chañaral"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1985-10-07T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1306110"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Marga Marga"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1967-10-17T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1306110"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Quillota"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1967-10-17T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1367137"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Región de Magallanes y de la Antártica Chilena"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1970-10-23T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1367137"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Magallanes"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1970-10-23T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1483271"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Torres del Paine"
+      },
+      "altura" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "144"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1994-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1483271"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Última Esperanza"
+      },
+      "altura" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "144"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1994-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1651325"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Aysén"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1983-05-25T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1702747"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Provincia de Copiapó"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1994-07-29T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1702795"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Región de La Araucanía"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/parques/ficha-parque_nacional_tolhuaca-54.html"
+      },
+      "altura" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1380"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1935-10-16T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1702795"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Malleco"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/parques/ficha-parque_nacional_tolhuaca-54.html"
+      },
+      "altura" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1380"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1935-10-16T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1702870"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Limarí"
+      },
+      "altura" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "355"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1941-04-14T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1702875"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Región de Tarapacá"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1967-01-03T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1702875"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Tamarugal"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1967-01-03T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1702881"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Llanquihue"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1988-10-19T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1702881"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Provincia de Palena"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1988-10-19T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1702889"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Provincia de Antofagasta"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1995-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1702892"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Dalcahue"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "https://www.conaf.cl/parque_nacionales/parque-nacional-chiloe/"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1982-11-17T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1702892"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Chiloé"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "https://www.conaf.cl/parque_nacionales/parque-nacional-chiloe/"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1982-11-17T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1702897"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Región de Aysén del General Carlos Ibáñez del Campo"
+      },
+      "altura" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "131"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1967-06-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1702897"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Aysén"
+      },
+      "altura" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "131"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1967-06-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1702917"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Arauco"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1939-01-04T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1702917"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Malleco"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1939-01-04T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1702923"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Región de Los Lagos"
+      },
+      "altura" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "519"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1982-11-17T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1702923"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Llanquihue"
+      },
+      "altura" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "519"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1982-11-17T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1703007"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Huasco"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1994-07-29T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1703011"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Aysén"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/?s=a&region=aysen&parques=parque-nacional-queulat"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1983-10-13T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1703011"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Coihaique"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/?s=a&region=aysen&parques=parque-nacional-queulat"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1983-10-13T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1703052"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Región de Aysén del General Carlos Ibáñez del Campo"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/parques/parque-nacional-laguna-san-rafael/"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1959-06-17T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1703052"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Aysén"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/parques/parque-nacional-laguna-san-rafael/"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1959-06-17T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1763364"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Isla de Pascua"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1935-01-16T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1800387"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Valparaíso"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1952-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2029360"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Parinacota"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1983-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2029373"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "El Loa"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1990-10-17T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2478790"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Provincia de Antofagasta"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "https://www.conaf.cl/parques/monumento-natural-la-portada/"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2023-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2900197"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Biobío"
+      },
+      "altura" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1200"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1987-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2900248"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Cauquenes"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/parques/reserva-nacional-los-ruiles/"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1982-01-15T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2900491"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Aysén"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1967-06-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2900491"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Coihaique"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1967-06-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2900511"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Capitán Prat"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1983-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2900871"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Provincia de Palena"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/parques/parque-nacional-corcovado/"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2005-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2900904"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Malleco"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1912-11-06T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2900938"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Choapa"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1983-11-30T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2901370"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Llanquihue"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1912-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2944468"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Parinacota"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/parques/monumento-natural-salar-de-surire/"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1983-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2944468"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Parinacota"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/parques/monumento-natural-salar-de-surire/"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1996-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3738207"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Coihaique"
+      },
+      "altura" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1678"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1970-06-19T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3738207"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "General Carrera"
+      },
+      "altura" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1678"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1970-06-19T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3738207"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Coihaique"
+      },
+      "altura" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1678"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-07-07T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3738207"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "General Carrera"
+      },
+      "altura" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "1678"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2018-07-07T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4736971"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Talca"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/parques/reserva-nacional-altos-de-lircay/"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1996-06-11T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5065022"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Cautín"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/parques/monumento-natural-cerro-nielol/"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1987-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5099788"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Malleco"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1968-06-28T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5180013"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Coihaique"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/parques/reserva-nacional-coyhaique/"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1948-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5352354"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "San Antonio"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1996-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5440953"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Chanco"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1981-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5510463"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Provincia de Palena"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/parques/reserva-nacional-futaleufu/"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1998-02-08T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5802956"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Región de O'Higgins"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1985-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5802956"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Cachapoal"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1985-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6023314"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Coihaique"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/parques/monumento-natural-dos-lagunas/"
+      },
+      "altura" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#decimal",
+        "type" : "literal",
+        "value" : "722"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1982-10-13T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6023322"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Tierra del Fuego"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/parques/monumento-natural-laguna-de-los-cisnes/"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1982-10-13T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6023325"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Llanquihue"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "https://www.conaf.cl/parque_nacionales/monumento-natural-lahuen-nadi/"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2000-01-10T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6081476"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Región del Biobío"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/parques/reserva-nacional-isla-mocha/"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1988-05-12T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6081476"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Arauco"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/parques/reserva-nacional-isla-mocha/"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1988-05-12T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6084438"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Región de Los Lagos"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "https://www.conaf.cl/parque_nacionales/monumento-natural-islotes-de-punihuil/"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1999-09-28T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6106162"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Provincia de Concepción"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2009-12-30T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6106265"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Quilaco"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "2009-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6106272"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Región de Magallanes y de la Antártica Chilena"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/parques/reserva-nacional-magallanes/"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1932-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6106272"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Punta Arenas"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/parques/reserva-nacional-magallanes/"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1932-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6106272"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Magallanes"
+      },
+      "web" : {
+        "type" : "uri",
+        "value" : "http://www.conaf.cl/parques/reserva-nacional-magallanes/"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1932-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6106276"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Malleco"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1907-09-30T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6106281"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Malleco"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1967-10-06T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6106288"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Región del Biobío"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1978-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6106288"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Biobío"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1978-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6106288"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Región de Ñuble"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1978-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6106288"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Provincia de Diguillín"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1978-01-01T00:00:00Z"
+      }
+    }, {
+      "item" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6461787"
+      },
+      "comunaLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Provincia de Antofagasta"
+      },
+      "creado" : {
+        "datatype" : "http://www.w3.org/2001/XMLSchema#dateTime",
+        "type" : "literal",
+        "value" : "1988-05-12T00:00:00Z"
+      }
+    } ]
+  }
+}

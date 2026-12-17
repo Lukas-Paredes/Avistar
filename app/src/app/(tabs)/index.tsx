@@ -19,7 +19,7 @@ import { FotoAve } from '../../componentes/FotoAve';
 import { Baldosa, Boleto, Cinta, esHumedal, nombreCortoLugar, Papel, Postal } from '../../componentes/Papel';
 import { Text } from '../../componentes/Texto';
 import { especie, especies, fuenteFoto, lugar as lugarPorId, lugaresVisibles, MESES, mesActual } from '../../datos';
-import { avesParaVerAhora, esDestacado, fichaLugar, lugarDePortada, lugaresDeRegion, lugaresDelSur, nombreCorto, PILOTO, regionDe, slug, subzonaDe } from '../../datos/explorar';
+import { puntajeSalida, soloCerca, avesParaVerAhora, esDestacado, fichaLugar, lugarDePortada, lugaresDeRegion, lugaresDelSur, nombreCorto, PILOTO, regionDe, slug, subzonaDe } from '../../datos/explorar';
 import { hojaDelMes } from '../../datos/temporada';
 import { muroDeMuestra } from '../../datos/pajarera';
 import { Image } from 'expo-image';
@@ -98,16 +98,21 @@ export default function Salir() {
   // Cerca de ti: hasta 4 parques y reservas, después hasta 3 humedales. Sin ubicación: los destacados de tu región.
   const cerca = useMemo(() => {
     const km = (l: Lugar) => distancias?.get(l.properties.id) ?? 1e9;
+    // Con ubicación: lo que está a menos de 300 km, ordenado por puntaje de salida (cercanía, aves que te faltan este mes,
+    // qué tan visitado es y si tiene foto), no solo por km: el humedal de la esquina no le gana a un parque a 20 km.
     if (distancias && !porRegion) {
-      const porKm = lugaresVisibles.slice().sort((a, b) => km(a) - km(b));
-      return [...porKm.filter(esParque).slice(0, 4), ...porKm.filter(esHumedal).slice(0, 3)];
+      const mes = mesActual();
+      const cand = soloCerca(lugaresVisibles, (l) => l, distancias, PILOTO);
+      const pts = new Map(cand.map((l) => [l.properties.id, puntajeSalida(l, km(l), mes, vistas)]));
+      const orden = cand.filter((l) => pts.get(l.properties.id)! >= 0).sort((a, b) => pts.get(b.properties.id)! - pts.get(a.properties.id)!);
+      return [...orden.filter(esParque).slice(0, 4), ...orden.filter(esHumedal).slice(0, 3)];
     }
     const delSur = lugaresDelSur();
     const miRegion = prefs.region && PILOTO.includes(prefs.region) ? delSur.filter((l) => regionDe(l) === prefs.region) : delSur;
     const conFoto = (l: Lugar) => Number(!!fichaLugar(l.properties.id)?.foto);
     const parques = miRegion.filter((l) => esParque(l) && (l.properties.tipo === 'parque' || esDestacado(l))).sort((a, b) => conFoto(b) - conFoto(a));
     return [...parques.slice(0, 4), ...miRegion.filter(esHumedal).slice(0, 3)];
-  }, [distancias, prefs.region, porRegion]);
+  }, [distancias, prefs.region, porRegion, vistas]);
 
   const conKm = !!distancias && !porRegion;
   const cercano = conKm ? cerca[0] : null;
