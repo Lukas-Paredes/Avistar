@@ -2,7 +2,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { Pressable, ScrollView, View } from 'react-native';
-import { useAjustes } from '../almacen/Ajustes';
+import { useSinRearmar, useAjustes } from '../almacen/Ajustes';
 import { useEstado } from '../almacen/Estado';
 import { Text } from '../componentes/Texto';
 import { especie, fuenteFoto } from '../datos';
@@ -11,6 +11,7 @@ import { t as tr } from '../i18n';
 import { claveFoto } from '../componentes/claveFoto';
 
 export default function Colores() {
+  useSinRearmar();
   const { ajustes, cambiar, noche } = useAjustes();
   const { vistas } = useEstado();
   return (

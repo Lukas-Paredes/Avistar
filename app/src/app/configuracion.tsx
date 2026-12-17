@@ -7,7 +7,7 @@ import * as Haptics from 'expo-haptics';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { Platform, Pressable, ScrollView, Share, useWindowDimensions, View } from 'react-native';
-import { useAjustes, type TamanoLetra } from '../almacen/Ajustes';
+import { useSinRearmar, useAjustes, type TamanoLetra } from '../almacen/Ajustes';
 import { activarAvisos, desactivarAvisos, programarAvisos } from '../almacen/Avisos';
 import { useEstado } from '../almacen/Estado';
 import { cambiarPrefs, usePrefs } from '../almacen/Preferencias';
@@ -52,6 +52,7 @@ function Baldosa({ lado, icono, titulo, estado, encendida, centro, onPress, etiq
 const IDIOMAS = { auto: 'Auto', es: 'Español', en: 'English' } as const;
 
 export default function Configuracion() {
+  useSinRearmar();
   const { ajustes, cambiar } = useAjustes();
   const prefs = usePrefs();
   const { vistas, avistamientos } = useEstado();
