@@ -129,12 +129,15 @@ export default function Identificar() {
   const [i, setI] = useState(0);
   const [qLugar, setQLugar] = useState('');
   const [eligiendoLugar, setEligiendoLugar] = useState(false);
-  useEffect(() => { if (!lugarId && sugerido) setLugarId(sugerido); }, [sugerido, lugarId]);
+  // "Estoy en la ciudad o el campo" (crítica de Paula y Fernanda): sin parque, se busca entre todas las aves del sur este mes.
+  const [enCiudad, setEnCiudad] = useState(false);
+  useEffect(() => { if (!lugarId && sugerido && !enCiudad) setLugarId(sugerido); }, [sugerido, lugarId, enCiudad]);
+  const lugarEf = enCiudad ? null : lugarId;
 
-  const l = lugarId ? lugar(lugarId) : undefined;
-  const nombreLugar = l ? nombreSinTipo(l.properties.nombre) : 'Elige un lugar';
+  const l = lugarEf ? lugar(lugarEf) : undefined;
+  const nombreLugar = l ? nombreSinTipo(l.properties.nombre) : enCiudad ? 'Ciudad o campo' : 'Elige un lugar';
   const respuestas: Respuestas = { modo, sonido, donde, tamano, colores };
-  const res = useMemo(() => candidatas(lugarId, mes, respuestas, ampliar), [lugarId, mes, modo, sonido, donde, tamano, colores, ampliar]);
+  const res = useMemo(() => candidatas(lugarEf, mes, respuestas, ampliar), [lugarEf, mes, modo, sonido, donde, tamano, colores, ampliar]);
   const lista = res.lista;
   const km = (id: string) => distancias?.get(id);
 
@@ -150,12 +153,12 @@ export default function Identificar() {
   };
   const empezar = (m: 'oi' | 'vi') => { setModo(m); setSonido(null); setDonde(null); setTamano(null); setColores([]); setAmpliar(false); setPaso('lugar'); };
   const guardarLaDuda = () => {
-    guardarDuda({ modo, sonido, donde, tamano, colores, lugar: lugarId, ampliar, candidatas: lista.slice(0, 6).map((c) => c.especie.id) });
+    guardarDuda({ modo, sonido, donde, tamano, colores, lugar: lugarEf, ampliar, candidatas: lista.slice(0, 6).map((c) => c.especie.id) });
     router.replace('/duda-guardada');
   };
   const esEsta = (e: Especie) => {
     if (duda) quitarDuda(duda.id);
-    router.push(`/ave/${e.id}${lugarId ? `?lugar=${lugarId}` : ''}`);
+    router.push(`/ave/${e.id}${lugarEf ? `?lugar=${lugarEf}` : ''}`);
   };
 
   const cabecera = (
@@ -235,7 +238,7 @@ export default function Identificar() {
               <TextInput value={qLugar} onChangeText={setQLugar} placeholder="Busca un parque, reserva o humedal" placeholderTextColor={color.textoSuave} accessibilityLabel="Buscar lugar"
                 style={{ fontSize: 16, borderWidth: 1.5, borderColor: color.riel, borderRadius: 14, padding: 12, backgroundColor: color.tarjeta, color: color.texto }} />
               {ordenados.map((x) => (
-                <Pressable key={x.properties.id} onPress={() => { setLugarId(x.properties.id); setEligiendoLugar(false); setQLugar(''); }} accessibilityRole="button" accessibilityLabel={x.properties.nombre}
+                <Pressable key={x.properties.id} onPress={() => { setLugarId(x.properties.id); setEnCiudad(false); setEligiendoLugar(false); setQLugar(''); }} accessibilityRole="button" accessibilityLabel={x.properties.nombre}
                   style={{ minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 4 }}>
                   <Ionicons name={esDestacado(x) ? 'star' : 'leaf-outline'} size={18} color={color.bosque} />
                   <Text style={{ flex: 1, fontSize: 16, color: color.texto }} numberOfLines={1}>{nombreSinTipo(x.properties.nombre)}</Text>
@@ -246,7 +249,10 @@ export default function Identificar() {
             </View>
           )}
         </ScrollView>
-        {pie(<BotonGrande texto={l ? `Sí, estoy en ${nombreLugar}` : 'Elige un lugar'} desactivado={!l} onPress={() => setPaso(modo === 'oi' ? 'sonido' : 'tamano')} />)}
+        {pie(<View style={{ gap: 8 }}>
+          <BotonGrande texto={l ? `Sí, estoy en ${nombreLugar}` : 'Elige un lugar'} desactivado={!l} onPress={() => setPaso(modo === 'oi' ? 'sonido' : 'tamano')} />
+          <BotonGrande texto="No estoy en un parque (ciudad o campo)" secundario onPress={() => { setEnCiudad(true); setEligiendoLugar(false); setPaso(modo === 'oi' ? 'sonido' : 'tamano'); }} />
+        </View>)}
       </View>
     );
   }
@@ -261,7 +267,7 @@ export default function Identificar() {
           <Titulo texto="¿Cómo sonaba?" sub="Toca ▶ y compara." />
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
             {SONIDOS.map((s) => {
-              const ej = ejemploDeSonido(s.id, lugarId, mes);
+              const ej = ejemploDeSonido(s.id, lugarEf, mes);
               return (
                 <Baldosa key={s.id} titulo={s.titulo} pie={s.detalle} especieId={ej?.id ?? s.ejemplo} activo={sonido === s.id} onPress={() => setSonido(s.id)}
                   extra={ej?.sonido ? <Canto sonido={ej.sonido} nombre={`ejemplo: ${ej.nombre_comun}`} /> : undefined} />

@@ -15,7 +15,8 @@ import { Canto } from '../../componentes/Canto';
 import { LineaCredito } from '../../componentes/Creditos';
 import { FranjaPlumaje } from '../../componentes/Marca';
 import { FotoAve } from '../../componentes/FotoAve';
-import { especie, MESES, mesActual, TEXTO_NIVEL, textoDe } from '../../datos';
+import { especie, lugar as lugarPorId, MESES, mesActual, TEXTO_NIVEL, textoDe } from '../../datos';
+import { nombreCortoLugar } from '../../componentes/Papel';
 import { dondeVerAve, nombreCorto, PILOTO, regionDe, regionesDe } from '../../datos/explorar';
 import { descripcionCorta } from '../../datos/pistas';
 import { BarraAbajo } from '../../componentes/BarraAbajo';
@@ -81,6 +82,12 @@ export default function FichaAve() {
   const chips = [e.endemica ? 'Solo existen en Chile' : null, texto?.tamano ?? null, e.estatus ? ESTATUS[e.estatus] : null].filter(Boolean) as string[];
   const amenazada = !!chile && ['CR', 'EN', 'VU'].includes(chile);
   const corto = nombreSinTipo;
+  // Lo tuyo con esta ave (crítica de Matías: el ✓ no decía cuándo ni dónde).
+  const { avistamientos } = useEstado();
+  const mias = avistamientos.filter((a) => a.especie === e.id).sort((a, b) => a.fecha.localeCompare(b.fecha));
+  const primeraMia = mias[0];
+  const lugarMio = primeraMia?.lugar ? lugarPorId(primeraMia.lugar) : undefined;
+  const fechaMia = primeraMia ? new Date(primeraMia.fecha) : null;
 
   return (
     <View style={{ flex: 1, backgroundColor: color.fondo }}>
@@ -117,6 +124,11 @@ export default function FichaAve() {
             <View style={{ flex: 1 }}>
               <Text style={{ fontSize: 34, fontWeight: '800', lineHeight: 36, color: color.texto }} accessibilityRole="header">{e.nombre_comun}</Text>
               <Text style={{ fontSize: 15, fontStyle: 'italic', color: color.textoSuave, marginTop: 2 }}>{e.nombre_cientifico}</Text>
+              {fechaMia && (
+                <Text style={{ fontSize: 13, fontWeight: '700', color: color.bosque, marginTop: 4 }}>
+                  En tu álbum desde el {fechaMia.getDate()} {MESES[fechaMia.getMonth()].slice(0, 3).toLowerCase()}{lugarMio ? ` · ${nombreCortoLugar(lugarMio)}` : primeraMia?.lugarTexto ? ` · ${primeraMia.lugarTexto}` : ''}{mias.length > 1 ? ` · ${mias.length} veces` : ''}
+                </Text>
+              )}
             </View>
             <Pressable onPress={() => alternarGuardada(e.id)} accessibilityRole="button" accessibilityState={{ selected: guardadas.has(e.id) }}
               accessibilityLabel={guardadas.has(e.id) ? 'Quitar de guardadas' : 'Guardar esta ave'}

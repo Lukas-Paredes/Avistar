@@ -83,8 +83,8 @@ export default function Pajarera() {
       {(seg === 'vuelo' || seg === 'mas') && (
         <View style={{ gap: 8 }}>
           <View style={{ paddingHorizontal: 16 }}>
-            <Text style={{ fontSize: 17, fontWeight: '800', color: color.texto }} accessibilityRole="header">Lo que vieron tus amigos</Text>
-            <Text style={{ fontSize: 14, color: color.textoSuave }}>Toca un círculo para ver el ave que vio. Son amigos de ejemplo.</Text>
+            <Text style={{ fontSize: 17, fontWeight: '800', color: color.texto }} accessibilityRole="header">Así se verá: lo que vio la gente</Text>
+            <Text style={{ fontSize: 14, color: color.textoSuave }}>Toca un círculo para ver el ave. Personas y nombres de ejemplo, hasta que haya gente de verdad.</Text>
           </View>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16, gap: 12 }}>
             {HISTORIAS.map((h) => ({ ...h, e: especie(h.ave) })).filter((h) => h.e && !h.e.sensible).map(({ persona, e }) => (

@@ -12,6 +12,8 @@ interface Estado {
   vistas: Set<string>;
   anotar: (a: Omit<Avistamiento, 'id' | 'fecha'> & { fecha?: string }) => Promise<string>;
   borrarTodo: () => Promise<void>;
+  /** Borra una sola anotación (la marcaste por error). */
+  borrar: (id: string) => Promise<void>;
   lugarElegido: string;
   elegirLugar: (id: string) => void;
 }
@@ -41,6 +43,7 @@ export function ProveedorEstado({ children }: { children: ReactNode }) {
   );
 
   const borrarTodo = useCallback(() => guardar([]), [guardar]);
+  const borrar = useCallback((id: string) => guardar(avistamientos.filter((a) => a.id !== id)), [avistamientos, guardar]);
 
   const valor = useMemo(
     () => ({
@@ -48,10 +51,11 @@ export function ProveedorEstado({ children }: { children: ReactNode }) {
       vistas: new Set(avistamientos.map((a) => a.especie)),
       anotar,
       borrarTodo,
+      borrar,
       lugarElegido,
       elegirLugar,
     }),
-    [avistamientos, anotar, borrarTodo, lugarElegido],
+    [avistamientos, anotar, borrarTodo, borrar, lugarElegido],
   );
 
   return <Contexto.Provider value={valor}>{children}</Contexto.Provider>;

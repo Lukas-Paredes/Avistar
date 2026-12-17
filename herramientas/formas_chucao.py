@@ -242,7 +242,10 @@ def escribir():
     (SALIDA_SVG / "android-icon-foreground.svg").write_text(_svg(100, f'<g transform="translate(19 19) scale(0.62)">{svg_chucao(uid="f")}</g>'))
     (SALIDA_SVG / "android-icon-background.svg").write_text(_svg(100, f'<rect width="100" height="100" fill="{navy}"/>'))
     (SALIDA_SVG / "android-icon-monochrome.svg").write_text(_svg(100, f'<g transform="translate(19 19) scale(0.62)">{svg_chucao(uid="m", tinta="#FFFFFF", borde="none")}</g>'))
-    (SALIDA_SVG / "splash-icon.svg").write_text(_svg(100, f'<g transform="translate(5 5) scale(0.9)">{svg_chucao(uid="s")}</g>'))
+    # Pantalla de carga: el chucao con patitas, igual que en la app (Lucas, 17 dic: "al principio sale sin patitas").
+    patas = ('<g stroke="#3B3631" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">'
+             '<path d="M55 79 L53 93 M53 93 L47 94 M53 93 L59 94"/><path d="M65 79 L66 93 M66 93 L60 94 M66 93 L72 94"/></g>')
+    (SALIDA_SVG / "splash-icon.svg").write_text(_svg(100, f'<g transform="translate(5 5) scale(0.9)">{patas}{svg_chucao(uid="s")}</g>'))
     (SALIDA_SVG / "logo.svg").write_text(_svg(100, f'<g transform="translate(5 5) scale(0.9)">{svg_chucao(uid="l", borde="#FFFFFF")}</g>'))
     (SALIDA_SVG / "logo_blanco.svg").write_text(_svg(100, f'<g transform="translate(5 5) scale(0.9)">{svg_chucao(uid="b", tinta="#FFFFFF", borde="#1E2B57")}</g>'))
     (SALIDA_SVG / "favicon.svg").write_text(_svg(100, f'<rect width="100" height="100" rx="23" fill="{navy}"/><g transform="translate(6 6) scale(0.88)">{svg_chucao(uid="v")}</g>'))

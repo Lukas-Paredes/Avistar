@@ -20,6 +20,7 @@ import { Text } from '../componentes/Texto';
 import { avesDelMes, buscarEspecies, buscarLugares, especie, HAY_PRESENCIA, lugar, lugaresVisibles, MESES, mesActual, nivelEn } from '../datos';
 import { textoDistancia } from '../datos/geo';
 import { logrosNuevos } from '../datos/logros';
+import { avesCercaEsteMes, avesParaVerAhora } from '../datos/explorar';
 import { color, letra } from '../tema';
 import { pasito } from '../almacen/Preferencias';
 
@@ -114,12 +115,18 @@ export default function Anotar() {
     return buscarEspecies(qAve).slice(0, 30);
   }, [qAve, lugarId, mes]);
 
+  // Sin lugar elegido: las 9 aves más fáciles de ver este mes cerca de ti (o en el sur), en vez de la lista alfabética (crítica de Paula).
+  const sugeridas = useMemo(() => (distancias ? avesCercaEsteMes(distancias, mes, 50, 9) : []).concat(avesParaVerAhora(mes, 12))
+    .filter((e, i, arr) => arr.findIndex((x) => x.id === e.id) === i).slice(0, 9), [distancias, mes]);
+  const cuadricula = !qAve.trim() && abierto !== 'donde' ? (lugarId && HAY_PRESENCIA && aves.length > 0 ? aves.slice(0, 9) : !lugarId ? sugeridas : []) : [];
+
   const lugares = useMemo(() => {
     const l = buscarLugares(qLugar);
     return (distancias ? l.slice().sort((a, b) => (distancias.get(a.properties.id) ?? 1e9) - (distancias.get(b.properties.id) ?? 1e9)) : l).slice(0, 8);
   }, [qLugar, distancias]);
 
-  const dias = useMemo(() => Array.from({ length: 14 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - i); return d; }), []);
+  // Hasta un mes atrás (crítica de Rodrigo: 'fui hace tres semanas').
+  const dias = useMemo(() => Array.from({ length: 31 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - i); return d; }), []);
   const nombreLugar = lugarId ? nombreCortoDe(lugarId) : lugarTexto.trim() || 'Elige dónde';
 
   async function guardar() {
@@ -238,12 +245,14 @@ export default function Anotar() {
               {abierto === 'donde' && selectorLugar}
               <TextInput value={qAve} onChangeText={setQAve} placeholder="Busca por nombre" placeholderTextColor={color.textoSuave}
                 accessibilityLabel="Buscar ave por nombre" style={entrada} autoFocus={!lugarId} />
-              {!qAve && lugarId && HAY_PRESENCIA && abierto !== 'donde' && (
-                <Text style={{ fontSize: 14, color: color.textoSuave }}>Aves de {nombreCortoDe(lugarId)} en {MESES[mes - 1].toLowerCase()}</Text>
+              {cuadricula.length > 0 && (
+                <Text style={{ fontSize: 14, color: color.textoSuave }}>
+                  {lugarId ? `Aves de ${nombreCortoDe(lugarId)} en ${MESES[mes - 1].toLowerCase()}` : `Las más fáciles de ver ${distancias ? 'cerca de ti' : 'en el sur'} en ${MESES[mes - 1].toLowerCase()}. ¿Otra? Escribe su nombre.`}
+                </Text>
               )}
-              {!qAve.trim() && lugarId && HAY_PRESENCIA && abierto !== 'donde' && aves.length > 0 && (
+              {cuadricula.length > 0 && (
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
-                  {aves.slice(0, 9).map((e) => (
+                  {cuadricula.map((e) => (
                     <Pressable key={e.id} onPress={() => setEspecieId(e.id)} accessibilityRole="button" accessibilityLabel={e.nombre_comun}
                       style={{ width: '31%', flexGrow: 1, maxWidth: '33%' }}>
                       <View style={{ borderWidth: 1.5, borderColor: color.osc, borderRadius: 6, backgroundColor: color.tarjeta, padding: 4 }}>
@@ -254,7 +263,7 @@ export default function Anotar() {
                   ))}
                 </View>
               )}
-              {(qAve.trim() || !lugarId || !HAY_PRESENCIA) && aves.map((e) => (
+              {(qAve.trim() || cuadricula.length === 0) && aves.map((e) => (
                 <Pressable key={e.id} onPress={() => setEspecieId(e.id)} accessibilityRole="button" accessibilityLabel={e.nombre_comun}
                   style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56 }}>
                   <View style={{ width: 52 }}><FotoAve especie={e} vista={false} alto={52} atenuar={false} /></View>

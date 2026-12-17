@@ -14,6 +14,8 @@ import { Boleto, casiSeguras, conSuerte, EstampillaAve, esHumedal, Matasellos, O
 import { Pista } from '../../componentes/Pista';
 import { textoDistancia } from '../../datos/geo';
 import { Creditos, LineaCredito } from '../../componentes/Creditos';
+import { cantosGuardados, guardarCantos } from '../../componentes/Canto';
+import { Platform } from 'react-native';
 import { FotoLugar, TarjetaAve } from '../../componentes/Tarjetas';
 import { lugar, MESES, mesActual, SENSIBLE_MIN_HA } from '../../datos';
 import { enlaceEntradas } from '../../datos/entradas';
@@ -28,6 +30,8 @@ export default function Parque() {
   const { distancias } = useUbicacion();
   const [verTodas, setVerTodas] = useState(false);
   const [leerMas, setLeerMas] = useState(false);
+  // Cantos del parque guardados en el teléfono (crítica de Camila: sin señal en el bosque, el canto no suena).
+  const [cantos, setCantos] = useState<{ listos: number; bajando: boolean }>({ listos: 0, bajando: false });
   const ancho = useWindowDimensions().width;
   const l = lugar(id);
   useEffect(() => { pasito('parque'); }, []);
@@ -47,6 +51,18 @@ export default function Parque() {
   // Tu sello de este parque: la primera vez que marcaste un ave aquí.
   const aqui = avistamientos.filter((a) => a.lugar === p.id).map((a) => a.fecha).sort();
   const sello = aqui[0] ? new Date(aqui[0]) : null;
+  const urlsCantos = [...casi, ...suerte].map((e) => e.sonido?.archivo).filter((u): u is string => !!u);
+  useEffect(() => { if (Platform.OS !== 'web') setCantos({ listos: cantosGuardados(urlsCantos), bajando: false }); }, [p.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  const todosLosCantos = urlsCantos.length > 0 && cantos.listos >= urlsCantos.length;
+  async function bajarCantos() {
+    if (cantos.bajando || todosLosCantos) return;
+    setCantos({ listos: cantos.listos, bajando: true });
+    const n = await guardarCantos(urlsCantos, (listos) => setCantos({ listos, bajando: true }));
+    setCantos({ listos: n, bajando: false });
+  }
+  // Todas las aves: primero las que te faltan aquí (crítica de Rodrigo), con el número.
+  const faltan = todas.filter((a) => !vistas.has(a.especie.id));
+  const todasOrdenadas = [...faltan, ...todas.filter((a) => vistas.has(a.especie.id))];
   const filas: (typeof casi)[] = [];
   for (let i = 0; i < casi.length; i += 3) filas.push(casi.slice(i, i + 3));
 
@@ -132,7 +148,12 @@ export default function Parque() {
       <Linea icono="car-outline" texto="Cómo llegar" detalle={km != null ? textoDistancia(km) : undefined} etiqueta="Cómo llegar. Se abre Google Maps" onPress={() => Linking.openURL(comoLlegar(l))} />
       <Linea icono="map-outline" texto="Ver en el mapa" detalle="beta" onPress={() => { elegirLugar(p.id); router.push(`/mapa?lugar=${p.id}`); }} />
       {entradas && <Linea icono="ticket-outline" texto="Entradas y horarios" detalle={entradas.quien} etiqueta={`Entradas y horarios en ${entradas.quien}. Se abre el navegador`} onPress={() => Linking.openURL(entradas.url)} />}
-      <Linea icono="binoculars-outline" texto="Estoy aquí: modo terreno" onPress={() => router.push(`/terreno/${p.id}`)} />
+      {Platform.OS !== 'web' && urlsCantos.length > 0 && (
+        <Linea icono={todosLosCantos ? 'cloud-done-outline' : 'cloud-download-outline'} texto={todosLosCantos ? 'Cantos guardados: suenan sin señal' : 'Guardar los cantos para el bosque'}
+          detalle={cantos.bajando ? `${cantos.listos} de ${urlsCantos.length}` : todosLosCantos ? undefined : `${urlsCantos.length} cantos`}
+          etiqueta={todosLosCantos ? 'Los cantos de este parque ya están guardados en tu teléfono' : `Guardar ${urlsCantos.length} cantos en el teléfono para escucharlos sin señal`}
+          onPress={bajarCantos} />
+      )}
       <Linea icono={sello ? 'ribbon' : 'ribbon-outline'} texto="Tu sello de este parque"
         detalle={sello ? `conseguido el ${sello.getDate()} ${MESES[sello.getMonth()].slice(0, 3)}` : 'aún no'} onPress={() => router.navigate('/album')} />
     </View>
@@ -160,19 +181,27 @@ export default function Parque() {
           <Pressable onPress={() => setVerTodas(!verTodas)} accessibilityRole="button" accessibilityState={{ expanded: verTodas }}
             style={{ marginTop: 16, minHeight: 52, borderRadius: 16, borderWidth: 1, borderColor: color.riel, backgroundColor: color.tarjeta,
               flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, gap: 8 }}>
-            <Text style={{ flex: 1, fontSize: 16, fontWeight: '700', color: color.texto }}>Todas las aves de este lugar ({todas.length})</Text>
+            <View style={{ flex: 1 }}>
+              <Text style={{ fontSize: 16, fontWeight: '700', color: color.texto }}>Todas las aves de este lugar ({todas.length})</Text>
+              {faltan.length > 0 && faltan.length < todas.length && <Text style={{ fontSize: 13, color: color.textoSuave }}>Te faltan {faltan.length}: van primero</Text>}
+            </View>
             <Ionicons name={verTodas ? 'chevron-up' : 'chevron-down'} size={20} color={color.textoSuave} />
           </Pressable>
         )}
         {verTodas && (
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginTop: 12 }}>
-            {todas.map((a) => (
+            {todasOrdenadas.map((a) => (
               <View key={a.especie.id} style={{ width: (ancho - 32 - 12) / 2 }}>
                 <TarjetaAve especie={a.especie} vista={vistas.has(a.especie.id)} nivel={a.nivelMes} lugarId={p.id} />
               </View>
             ))}
           </View>
         )}
+        <Pressable onPress={() => router.push(`/terreno/${p.id}`)} accessibilityRole="button" accessibilityLabel="Modo terreno: pantalla simple para ir mirando en el parque"
+          style={{ flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', minHeight: 44, marginTop: 8 }}>
+          <Ionicons name="binoculars-outline" size={16} color={color.bosque} />
+          <Text style={{ fontSize: 14, fontWeight: '700', color: color.bosque }}>Modo terreno (pantalla simple)</Text>
+        </Pressable>
         {pie}
       </ScrollView>
       <BarraAbajo marcar={() => router.push(`/anotar?lugar=${p.id}`)} etiquetaMarcar="Marcar aquí" />
