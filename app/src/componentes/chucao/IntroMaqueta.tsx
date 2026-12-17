@@ -13,6 +13,7 @@ import { muroDeMuestra } from '../../datos/pajarera';
 import { hojaDelMes } from '../../datos/temporada';
 import { Text } from '../Texto';
 import { CartelMadera } from './CartelMadera';
+import { sonar } from '../../almacen/Sonidos';
 import { Telon } from './Telon';
 import { t as tr } from '../../i18n';
 
@@ -64,6 +65,8 @@ export function IntroMaqueta({ alAbrir, alTerminar }: { alAbrir?: () => void; al
   const entra = useRef(new Animated.Value(menos ? 0 : -700)).current;
   const salto = useRef(new Animated.Value(0)).current;
   const marca = useRef(new Animated.Value(menos ? 1 : 0)).current;
+  // Balanceo del cartel justo después de caer (grados): se mece y se calma.
+  const cartelGiro = useRef(new Animated.Value(0)).current;
   const tap = useRef(new Animated.Value(menos ? 1 : 0)).current;
   const latido = useRef(new Animated.Value(0)).current;
   const todo = useRef(new Animated.Value(1)).current;
@@ -97,11 +100,12 @@ export function IntroMaqueta({ alAbrir, alTerminar }: { alAbrir?: () => void; al
     return () => clearTimeout(tarea);
   }, []);
 
-  // Avisa cuando el telón ya se abrió (1,2 s después del primer cuadro): recién ahí la app arma sus pantallas por detrás.
+  // Avisa cuando el cartel ya cayó (4,3 s después del primer cuadro): recién ahí la app arma sus pantallas por detrás.
+  // Antes era a 1,2 s y en el teléfono de Lucas armar Explorar trababa la entrada justo antes del cartel (17 dic).
   const avisado = useRef(false);
   useEffect(() => {
     if (!dibujado && !menos) return;
-    const t = setTimeout(() => { if (!avisado.current) { avisado.current = true; alAbrir?.(); } }, menos ? 0 : 1200);
+    const t = setTimeout(() => { if (!avisado.current) { avisado.current = true; alAbrir?.(); } }, menos ? 0 : 4300);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dibujado, menos]);
@@ -118,7 +122,14 @@ export function IntroMaqueta({ alAbrir, alTerminar }: { alAbrir?: () => void; al
       Animated.timing(estrellas, { toValue: 0, duration: 2600, delay: 200, easing: Easing.inOut(Easing.quad), ...nativo }),
       Animated.timing(sol, { toValue: 0, duration: 3200, delay: 0, easing: cuadros(3200, Easing.bezier(0.3, 0.7, 0.3, 1)), ...nativo }),
       Animated.timing(entra, { toValue: 0, duration: 1600, delay: 1900, easing: cuadros(1600, Easing.bezier(0.25, 1.25, 0.5, 1)), ...nativo }),
-      Animated.timing(marca, { toValue: 1, duration: 800, delay: 3300, ...nativo }),
+      // El cartel cae colgado de sus hilos desde arriba de la pantalla y rebota al llegar (sin fundido: ya está montado).
+      Animated.sequence([
+        Animated.timing(marca, { toValue: 1, duration: 1100, delay: 2800, easing: Easing.bounce, ...nativo }),
+        Animated.timing(cartelGiro, { toValue: 2.5, duration: 260, easing: Easing.out(Easing.quad), ...nativo }),
+        Animated.timing(cartelGiro, { toValue: -1.8, duration: 420, easing: Easing.inOut(Easing.sin), ...nativo }),
+        Animated.timing(cartelGiro, { toValue: 1, duration: 420, easing: Easing.inOut(Easing.sin), ...nativo }),
+        Animated.timing(cartelGiro, { toValue: 0, duration: 400, easing: Easing.inOut(Easing.sin), ...nativo }),
+      ]),
       Animated.timing(tap, { toValue: 1, duration: 600, delay: 3900, ...nativo }),
     ]);
     const meceLoop = Animated.loop(Animated.sequence([
@@ -140,7 +151,10 @@ export function IntroMaqueta({ alAbrir, alTerminar }: { alAbrir?: () => void; al
     meceLoop.start();
     mece2Loop.start();
     const t = setTimeout(() => saltoLoop.start(), 3500);
-    return () => { principal.stop(); meceLoop.stop(); mece2Loop.stop(); saltoLoop.stop(); clearTimeout(t); };
+    // Un silbido suave cuando el chucao títere llega (Lucas, 17 dic: "ponle sonido de pajarito, pero si lo arruina no").
+    // Respeta "Sonidos de pajarito" de Configuración; sintetizado por nosotros (CC0).
+    const t2 = setTimeout(() => sonar('saludo'), 3450);
+    return () => { principal.stop(); meceLoop.stop(); mece2Loop.stop(); saltoLoop.stop(); clearTimeout(t); clearTimeout(t2); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dibujado, menos]);
 
@@ -242,8 +256,9 @@ export function IntroMaqueta({ alAbrir, alTerminar }: { alAbrir?: () => void; al
         </View>
         <Telon ancho={W} alto={H} quieto={menos} />
         {/* El cartel de madera baja colgado de sus hilos y se mece un poquito, como el chucao. */}
-        <Animated.View pointerEvents="none" style={{ position: 'absolute', top: H * 0.08, left: 0, right: 0, alignItems: 'center', opacity: marca,
-          transform: [{ translateY: marca.interpolate({ inputRange: [0, 1], outputRange: [-H * 0.3, 0] }) }, { rotate: giroSol }] }}>
+        <Animated.View pointerEvents="none" style={{ position: 'absolute', top: H * 0.08, left: 0, right: 0, alignItems: 'center',
+          transform: [{ translateY: marca.interpolate({ inputRange: [0, 1], outputRange: [-H * 0.4, 0] }) },
+            { rotate: cartelGiro.interpolate({ inputRange: [-3, 3], outputRange: ['-3deg', '3deg'] }) }, { rotate: giroSol }] }}>
           <CartelMadera hilo={HILO} alturaHilo={H} />
         </Animated.View>
         <Animated.View pointerEvents="none" style={{ position: 'absolute', bottom: Math.max(28, H * 0.04), left: 0, right: 0, alignItems: 'center',
