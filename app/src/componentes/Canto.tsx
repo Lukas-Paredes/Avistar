@@ -31,6 +31,26 @@ async function fuenteCanto(url: string): Promise<string> {
   return bajado.uri;
 }
 
+/** Cuántos de estos cantos ya están guardados en el teléfono. */
+export function cantosGuardados(urls: string[]): number {
+  if (Platform.OS === 'web') return 0;
+  try {
+    const dir = new Directory(Paths.document, 'cantos');
+    if (!dir.exists) return 0;
+    return urls.filter((u) => { const f = new File(dir, nombreArchivo(u)); return f.exists && (f.size ?? 0) > 1000; }).length;
+  } catch { return 0; }
+}
+
+/** Baja de a uno los cantos que faltan (para el parque, con wifi en casa); después suenan sin señal en el bosque. */
+export async function guardarCantos(urls: string[], alAvanzar?: (listos: number) => void): Promise<number> {
+  let listos = 0;
+  for (const u of urls) {
+    try { await fuenteCanto(u); listos += 1; } catch { /* sin señal: se intenta la próxima vez */ }
+    alAvanzar?.(listos);
+  }
+  return listos;
+}
+
 /** `sobreFoto`: versión clara para ir encima de una foto (aves del parque, historias). */
 export function Canto({ sonido, nombre, sobreFoto }: { sonido: Credito; nombre: string; sobreFoto?: boolean }) {
   // El audio se baja solo cuando la persona aprieta el botón (cuida sus datos móviles).

@@ -41,6 +41,20 @@ export default function Album() {
   const [vista, setVista] = useState<Vista>('mundos');
   const [medallaAbierta, setMedallaAbierta] = useState<string | null>(null);
   const [seccion, setSeccion] = useState<'laminas' | 'logros' | 'salidas' | 'guardadas' | 'sinnombre'>('laminas');
+  const [salidaAbierta, setSalidaAbierta] = useState<string | null>(null);
+  // Una salida = un día en un lugar (crítica de Rodrigo: "Puyehue, 14 dic, 6 aves", no postales sueltas).
+  const salidas = useMemo(() => {
+    const por = new Map<string, { clave: string; fecha: Date; lugarId: string | null; donde: string; aves: typeof avistamientos }>();
+    for (const a of avistamientos) {
+      const d = new Date(a.fecha);
+      const donde = a.lugar ? (lugar(a.lugar) ? nombreCortoLugar(lugar(a.lugar)!) : 'Un lugar') : a.lugarTexto || 'Sin lugar';
+      const clave = `${d.toDateString()}|${a.lugar ?? a.lugarTexto ?? ''}`;
+      const s = por.get(clave) ?? { clave, fecha: d, lugarId: a.lugar ?? null, donde, aves: [] };
+      s.aves.push(a);
+      por.set(clave, s);
+    }
+    return [...por.values()].sort((x, y) => y.fecha.getTime() - x.fecha.getTime());
+  }, [avistamientos]);
   const sinNombre = useSinNombre();
   useEffect(() => { if (seccion === 'sinnombre' && sinNombre.length === 0) setSeccion('laminas'); }, [seccion, sinNombre.length]);
   const [mundo, setMundo] = useState(MUNDOS[0]?.id ?? '');
@@ -251,26 +265,52 @@ export default function Album() {
           );
         })}
         {seccion === 'salidas' && avistamientos.length > 0 && (
-          <Text style={{ fontSize: 18, fontWeight: '800', color: color.texto, marginTop: dudas.length ? 8 : 0 }} accessibilityRole="header">Postales</Text>
+          <Text style={{ fontSize: 18, fontWeight: '800', color: color.texto, marginTop: dudas.length ? 8 : 0 }} accessibilityRole="header">Tus salidas</Text>
         )}
         {seccion === 'salidas' && avistamientos.length === 0 && dudas.length === 0 && (
           <EstadoVacio tipo="buscando" titulo="Sin salidas todavía" texto="Cuando marques un ave o guardes una duda, queda aquí." />
         )}
-        {seccion === 'salidas' && avistamientos.map((a) => {
-          const e = especie(a.especie);
-          if (!e) return null;
-          const d = new Date(a.fecha);
-          const donde = a.lugar ? lugar(a.lugar)?.properties.nombre : a.lugarTexto;
+        {seccion === 'salidas' && salidas.map((sal) => {
+          const abierta = salidaAbierta === sal.clave;
+          const hoyEs = sal.fecha.toDateString() === new Date().toDateString();
+          const cuando = hoyEs ? 'Hoy' : `${sal.fecha.getDate()} de ${MESES[sal.fecha.getMonth()].toLowerCase()}`;
+          const especiesDeSalida = [...new Set(sal.aves.map((a) => a.especie))];
           return (
-            <Pressable key={a.id} onPress={() => router.push(`/compartir/${a.id}`)} accessibilityRole="button" accessibilityLabel={`Postal de ${e.nombre_comun}`}
-              style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 10, borderRadius: 16, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde }}>
-              <View style={{ width: 64 }}><FotoAve especie={e} vista alto={64} atenuar={false} /></View>
-              <View style={{ flex: 1 }}>
-                <Text style={{ fontSize: 16, fontWeight: '800', color: color.texto }}>{e.nombre_comun}</Text>
-                <Text style={{ fontSize: 14, color: color.textoSuave }} numberOfLines={1}>{d.getDate()} de {MESES[d.getMonth()].toLowerCase()}{donde ? ` · ${donde}` : ''}</Text>
-              </View>
-              <Ionicons name="share-outline" size={22} color={color.texto} />
-            </Pressable>
+            <View key={sal.clave} style={{ borderRadius: 6, borderWidth: 1.5, borderColor: color.osc, backgroundColor: color.tarjeta, overflow: 'hidden' }}>
+              <Pressable onPress={() => setSalidaAbierta(abierta ? null : sal.clave)} accessibilityRole="button" accessibilityState={{ expanded: abierta }}
+                accessibilityLabel={`Salida a ${sal.donde}, ${cuando}, ${especiesDeSalida.length} aves`}
+                style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 10 }}>
+                <View style={{ flex: 1, gap: 6 }}>
+                  <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8 }}>
+                    <Text style={{ fontSize: 17, fontWeight: '800', color: color.texto }} numberOfLines={1}>{sal.donde}</Text>
+                    <Text style={{ fontSize: 13, color: color.textoSuave }}>{cuando}</Text>
+                  </View>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                    {especiesDeSalida.slice(0, 5).map((id) => { const e = especie(id); return e ? (
+                      <View key={id} style={{ width: 34, height: 34, borderRadius: 3, overflow: 'hidden', borderWidth: 1, borderColor: color.osc }}>
+                        <FotoAve especie={e} vista={false} alto={34} redondeo={0} atenuar={false} />
+                      </View>) : null; })}
+                    <Text style={{ fontSize: 14, fontWeight: '800', color: color.texto }}>{especiesDeSalida.length === 1 ? '1 ave' : `${especiesDeSalida.length} aves`}</Text>
+                  </View>
+                </View>
+                <Ionicons name={abierta ? 'chevron-up' : 'chevron-down'} size={20} color={color.textoSuave} />
+              </Pressable>
+              {abierta && sal.aves.map((a) => {
+                const e = especie(a.especie);
+                if (!e) return null;
+                return (
+                  <Pressable key={a.id} onPress={() => router.push(`/compartir/${a.id}`)} accessibilityRole="button" accessibilityLabel={`Postal de ${e.nombre_comun}`}
+                    style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 10, paddingVertical: 8, borderTopWidth: 1, borderColor: color.borde }}>
+                    <View style={{ width: 48 }}><FotoAve especie={e} vista alto={48} atenuar={false} /></View>
+                    <View style={{ flex: 1 }}>
+                      <Text style={{ fontSize: 15, fontWeight: '800', color: color.texto }}>{e.nombre_comun}</Text>
+                      <Text style={{ fontSize: 13, color: color.textoSuave }}>{a.como === 'oi' ? 'La escuché' : 'La vi'}</Text>
+                    </View>
+                    <Ionicons name="share-outline" size={20} color={color.texto} />
+                  </Pressable>
+                );
+              })}
+            </View>
           );
         })}
       </ScrollView>

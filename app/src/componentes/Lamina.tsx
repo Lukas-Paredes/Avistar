@@ -8,10 +8,11 @@ import { router } from 'expo-router';
 import { Pressable, View } from 'react-native';
 import { useEstado } from '../almacen/Estado';
 import { useMisFotos } from '../almacen/MisFotos';
-import { especies, lugar } from '../datos';
+import { especies, fuenteFoto, lugar, proporcionFoto } from '../datos';
 import type { Especie } from '../datos/tipos';
 import { color } from '../tema';
 import { FotoAve } from './FotoAve';
+import { FotoSinCorte } from './FotoSinCorte';
 import { nombreCortoLugar } from './Papel';
 import { Text } from './Texto';
 
@@ -20,7 +21,7 @@ const AZUL = '#2F4C8A';
 const MESES_CORTOS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 
 /** Esquina de álbum de fotos (triángulo) en una de las 4 puntas. */
-function Esquina({ pos, tam, c }: { pos: 'a' | 'b' | 'c' | 'd'; tam: number; c: string }) {
+export function Esquina({ pos, tam, c }: { pos: 'a' | 'b' | 'c' | 'd'; tam: number; c: string }) {
   const arriba = pos === 'a' || pos === 'b';
   const izq = pos === 'a' || pos === 'c';
   return (
@@ -33,7 +34,7 @@ function Esquina({ pos, tam, c }: { pos: 'a' | 'b' | 'c' | 'd'; tam: number; c: 
 }
 
 /** Sello redondo girado: parque y fecha (vista) u oreja y "De oído". */
-function Sello({ oido, linea1, fecha, tam }: { oido: boolean; linea1: string; fecha: string; tam: number }) {
+export function Sello({ oido, linea1, fecha, tam }: { oido: boolean; linea1: string; fecha: string; tam: number }) {
   const c = oido ? AZUL : color.bosque;
   const chico = tam < 60;
   return (
@@ -43,6 +44,48 @@ function Sello({ oido, linea1, fecha, tam }: { oido: boolean; linea1: string; fe
       <Ionicons name={oido ? 'ear-outline' : 'eye-outline'} size={14} color={c} />
       <Text style={{ fontSize: chico ? 7.5 : 8.5, fontWeight: '800', color: c, textAlign: 'center', lineHeight: chico ? 9 : 10 }} numberOfLines={chico ? 1 : 2}>{linea1}</Text>
       <Text style={{ fontSize: chico ? 7.5 : 8.5, fontWeight: '800', color: c, textAlign: 'center', lineHeight: chico ? 9 : 10 }}>{fecha}</Text>
+    </View>
+  );
+}
+
+/** Número de la lámina en el álbum ("094"). */
+export const numeroLamina = (id: string) => String(numero.get(id) ?? 0).padStart(3, '0');
+
+/** La misma lámina, grande, para compartir como postal: N° y nombre arriba, foto con esquinas y sello del parque,
+ *  y abajo la marca y el crédito de la foto. Se lee como estampilla de colección, no como foto propia (crítica de Camila). */
+export function LaminaPostal({ especie: e, lugarTexto, fecha, oido, miFoto, numeroAlbum }: {
+  especie: Especie; lugarTexto: string; fecha: Date; oido: boolean; miFoto?: string; numeroAlbum: number;
+}) {
+  const n = numeroLamina(e.id);
+  const esq = miFoto ? color.acento : color.osc;
+  const f = `${fecha.getDate()} ${MESES_CORTOS[fecha.getMonth()]} ${fecha.getFullYear()}`;
+  return (
+    <View style={{ width: '100%', aspectRatio: 4 / 5, borderRadius: 10, borderWidth: 2, borderColor: color.osc, backgroundColor: '#FFFDF6', padding: 12, gap: 8 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8 }}>
+        <Text style={{ fontSize: 15, fontWeight: '800', color: color.tierra, fontVariant: ['tabular-nums'] }}>N° {n}</Text>
+        <Text style={{ flex: 1, fontSize: 24, fontWeight: '800', lineHeight: 27, color: '#1E2B57' }} numberOfLines={2}>{e.nombre_comun}</Text>
+      </View>
+      <View style={{ flex: 1, padding: 6, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: color.borde }}>
+        {miFoto ? <Image source={{ uri: miFoto }} style={{ flex: 1 }} contentFit="cover" accessibilityLabel={`Tu foto de ${e.nombre_comun}`} />
+          : fuenteFoto(e) ? <FotoSinCorte source={fuenteFoto(e)!} proporcion={proporcionFoto(e.id)} style={{ flex: 1 }} />
+          : <View style={{ flex: 1 }}><FotoAve especie={e} vista={false} atenuar={false} alto={260} redondeo={0} /></View>}
+        {(['a', 'b', 'c', 'd'] as const).map((p) => <Esquina key={p} pos={p} tam={18} c={esq} />)}
+        <Sello oido={oido} linea1={oido ? 'De oído' : lugarTexto} fecha={`${fecha.getDate()} ${MESES_CORTOS[fecha.getMonth()]}`} tam={84} />
+        {miFoto && (
+          <View style={{ position: 'absolute', left: 10, top: 10, backgroundColor: color.acento, paddingHorizontal: 8, paddingVertical: 3, transform: [{ rotate: '-4deg' }] }}>
+            <Text style={{ fontSize: 12, fontWeight: '800', color: color.acentoTexto }}>Mi foto</Text>
+          </View>
+        )}
+      </View>
+      <View style={{ gap: 2 }}>
+        <Text style={{ fontSize: 13, color: '#1E2B57' }} numberOfLines={1}>{oido ? 'La escuché' : 'La vi'} en {lugarTexto} · {f}</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+          <Text style={{ fontSize: 11, color: color.textoSuave }}>Ave n° {numeroAlbum} de mi álbum · avistar</Text>
+          <Text style={{ fontSize: 10, color: color.textoSuave, flexShrink: 1, textAlign: 'right' }} numberOfLines={1}>
+            {miFoto ? 'Foto: mía' : e.foto ? `Foto: ${e.foto.autor}, ${e.foto.licencia}` : ''}
+          </Text>
+        </View>
+      </View>
     </View>
   );
 }

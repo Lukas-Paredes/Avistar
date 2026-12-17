@@ -6,7 +6,9 @@ import { useSyncExternalStore } from 'react';
 export type Paso = 'canto' | 'guardar' | 'parque' | 'marcar' | 'postal' | 'minijuego' | 'oido';
 export type Prefs = { region: string | null; avisos: boolean; planFinde?: boolean; inicio: string | null; pasos: Paso[]; bienvenida: boolean; cercano?: { id: string; km: number } | null;
   /** Avisos de la campanita que ya viste (el puntito rojo sale solo con algo nuevo). */
-  avisosVistos?: string[] };
+  avisosVistos?: string[];
+  /** La entrada animada completa (con 'Toca para comenzar') ya se vio: las siguientes veces la app entra sola. */
+  introVista?: boolean };
 
 const CLAVE = 'avistar.prefs.v1';
 let prefs: Prefs = { region: null, avisos: false, inicio: null, pasos: [], bienvenida: false };

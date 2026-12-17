@@ -6,13 +6,13 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { Platform, Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
+import { Platform, Pressable, ScrollView, Share, useWindowDimensions, View } from 'react-native';
 import { useAjustes, type TamanoLetra } from '../almacen/Ajustes';
 import { activarAvisos, desactivarAvisos, programarAvisos } from '../almacen/Avisos';
 import { useEstado } from '../almacen/Estado';
 import { cambiarPrefs, usePrefs } from '../almacen/Preferencias';
 import { Text } from '../componentes/Texto';
-import { especie, fuenteFoto } from '../datos';
+import { especie, fuenteFoto, lugar } from '../datos';
 import { color, ORDEN_TEMAS, TEMAS } from '../tema';
 
 type Icono = React.ComponentProps<typeof Ionicons>['name'];
@@ -48,7 +48,7 @@ function Baldosa({ lado, icono, titulo, estado, encendida, centro, onPress, etiq
 export default function Configuracion() {
   const { ajustes, cambiar } = useAjustes();
   const prefs = usePrefs();
-  const { vistas } = useEstado();
+  const { vistas, avistamientos } = useEstado();
   const { width } = useWindowDimensions();
   const ancho = Math.min(width, 480) - 32;
   const ladoPlumaje = (ancho - 3 * 10) / 4;
@@ -105,6 +105,16 @@ export default function Configuracion() {
             onPress={() => { if (!prefs.avisos) { activarAvisos(vistas).then(() => { cambiarPrefs({ planFinde: true }); programarAvisos(vistas); }); } else { cambiarPrefs({ planFinde: !prefs.planFinde }); programarAvisos(vistas); } }} />
           <Baldosa lado={lado} icono="play-circle" titulo="Ver la bienvenida" etiqueta="Ver la bienvenida y las pistas del chucao otra vez"
             onPress={() => { reiniciarPistas(); cambiarPrefs({ bienvenida: false }); router.replace('/'); }} />
+          <Baldosa lado={lado} icono="download" titulo="Mis avistamientos en texto" estado={avistamientos.length ? String(avistamientos.length) : undefined}
+            etiqueta="Llevarme mis avistamientos: una lista de texto para guardar o compartir. Son tuyos (Ley 21.719)"
+            onPress={() => {
+              const lineas = [...avistamientos].sort((a, b) => a.fecha.localeCompare(b.fecha)).map((a) => {
+                const e = especie(a.especie);
+                const l = a.lugar ? lugar(a.lugar)?.properties.nombre : a.lugarTexto;
+                return `${a.fecha.slice(0, 10)}\t${e?.nombre_comun ?? a.especie}\t${e?.nombre_cientifico ?? ''}\t${l ?? ''}\t${a.como === 'oi' ? 'escuchada' : 'vista'}`;
+              });
+              Share.share({ title: 'Mis avistamientos (Avistar)', message: ['Fecha\tAve\tNombre científico\tLugar\tCómo', ...lineas].join('\n') }).catch(() => {});
+            }} />
           <Baldosa lado={lado} icono="ribbon" titulo="Créditos y licencias" etiqueta="Créditos y licencias" onPress={() => router.push('/creditos')} />
         </View>
 

@@ -1,0 +1,76 @@
+# Críticas ácidas al recorrido completo (noche del 17 dic 2026)
+
+Lucas pidió un equipo de usuarios simulados que critique **todo el recorrido** (abrir la app, cada botón, cada toque) sin piedad, y mejorar en ciclos: criticar → arreglar → volver a criticar. Esta es la bitácora. La primera ronda (16 dic) ya había revisado Explorar con 5 personas; aquí se profundiza en el recorrido entero.
+
+## El equipo
+
+Usuarios (recorren la app de verdad, en la versión web de la APK de main, con dos aves ya marcadas):
+
+- **Paula**, 38, Puerto Montt, dos hijos (6 y 9). Va a un parque una o dos veces al año. Quiere que los niños "encuentren algo" rápido.
+- **Matías**, 27, soltero, Temuco. Usa muchas apps, poca paciencia, le gusta coleccionar.
+- **Camila y Andrés**, 32, pareja de Santiago, una semana de vacaciones en Pucón. Sin señal en el parque.
+- **Rodrigo**, 45, Valdivia. Pajarero de verdad, usa eBird y guías. Quiere datos y su lista.
+- **Fernanda**, 24, Osorno. No le interesan mucho las aves; le instalaron la app. La mira desde el sillón.
+
+Expertos que auditan y deciden: Ana (producto), Diego (celular y accesibilidad), Felipe (ornitólogo y ética), Sofía (juegos de colección), Inés (reglas y licencias).
+
+---
+
+## Ronda 1 · recorrido completo
+
+### Entrada y bienvenida
+
+- **Matías:** "Una intro de 6 segundos con 'Toca para comenzar' CADA vez que abro la app. La tercera vez ya la odio. Si solo quiero ver si el chucao se oye así, son 4 pantallas antes de llegar."
+- **Fernanda:** "Intro, tres láminas, '¿dónde vives?', '¿cuál viste esta semana?'. Me aburrí antes de ver un pájaro."
+- **Paula:** "'¿Cuál viste esta semana?' con fotos está bien: mi hija apuntó al zorzal."
+- **Decisión (Ana, Diego):** la intro completa con toque se ve **solo la primera vez**; después la app entra sola cuando terminó de cargar (un toque la salta). La bienvenida se queda (Saltar ya existe).
+
+### Explorar ("Salir")
+
+- **Paula:** "¿'Salir'? Pensé que era para cerrar la app. En todos lados 'Salir' es irse."
+- **Camila:** "Estamos en Pucón y me muestra Los Lagos porque lo elegí al instalar. No encuentro dónde cambiarlo sin ir a configuración."
+- **Matías:** "La campanita con puntito rojo todos los días por el 'juego de hoy'. Eso es presión diaria disfrazada."
+- **Rodrigo:** "El muro 'En la Pajarera' con gente inventada en mi pantalla de inicio. Camila (ejemplo) vio un chucao. ¿Quién es Camila?"
+- **Decisión:** título **"Tu salida"** (es el nombre que eligió Lucas). Tocar "Los Lagos · diciembre" abre un papelito para cambiar de zona o usar la ubicación. El juego del día no enciende el puntito rojo (sigue en la campanita, sin puntito). El muro queda (lo pidió Lucas) pero deja claro que es de ejemplo.
+
+### Parque
+
+- **Camila:** "Aprieto 'Cómo suena' en medio del bosque, sin señal, y no pasa nada. Justo cuando lo necesito."
+- **Rodrigo:** "'Casi seguro las ves' está bien para turistas. Yo quiero saber cuáles me FALTAN aquí. 'Todas las aves (58)' es una lista plana."
+- **Paula:** "'Estoy aquí: modo terreno' ¿qué es eso? ¿Otra cosa más?"
+- **Decisión:** botón **"Guardar los cantos de este parque"** (baja los cantos de las casi seguras con wifi y después suenan sin señal). En "Todas las aves" primero las que te faltan, con el número. "Modo terreno" sale de la lista de líneas (queda accesible pero no compite).
+
+### Ficha del ave
+
+- **Matías:** "Tengo un ✓ amarillo arriba y nada me dice cuándo ni dónde la vi."
+- **Rodrigo:** "Bien la frase corta y el canto arriba. Falta cuántas veces la he visto."
+- **Decisión:** debajo del nombre, una línea: "En tu álbum desde el 14 dic · Puyehue · 2 veces".
+
+### + Marcar
+
+- **Paula:** "Aprieto '+ Marcar' desde el inicio y me sale una lista alfabética: Águila, Aguila pescadora, Aguilucho chico… Yo vi un pajarito café. Chao."
+- **Rodrigo:** "No puedo anotar cuántas eran ni una nota. Y después de marcar una, para marcar la siguiente tengo que volver a elegir el lugar."
+- **Decisión:** sin lugar, Marcar muestra primero **las 9 aves más fáciles de ver en tu zona este mes** (con tu ubicación: las de los parques a menos de 50 km); la lista alfabética solo al escribir. Después del ¡Pah!, botón **"Marcar otra aquí"** con el mismo lugar. Nota corta opcional: se descarta por ahora (Lucas quiere simple); queda como idea.
+
+### ¡Pah! y compartir
+
+- **Camila:** "La postal que comparto lleva la foto de un señor de Wikimedia. Parece que estoy diciendo que la saqué yo. Vergüenza."
+- **Fernanda:** "Si una amiga me manda esto, ¿lo abro? Solo si se ve lindo y se entiende que es un álbum."
+- **Decisión (Sofía, Inés):** la postal pasa a ser **la lámina del álbum** (N°, nombre, marco de álbum, sello del parque y fecha, "De oído" si corresponde), con el crédito de la foto abajo. Así se lee como estampilla de colección, no como foto propia. Es lo que Lucas pidió como "postales".
+
+### Mi álbum
+
+- **Rodrigo:** "'Salidas' es una lista de postales sueltas. Una salida es un día en un lugar: 'Puyehue, 14 dic, 6 aves'. Eso quiero ver y eso quiero poder exportar."
+- **Inés:** "Ley 21.719: la persona tiene que poder llevarse sus datos y borrarlos. Borrar existe (créditos). Llevárselos, no."
+- **Decisión:** Salidas agrupadas por día y lugar, con las aves adentro. Baldosa **"Llevarme mis avistamientos"** en Configuración (texto simple para compartir o guardar).
+
+### Pajarera
+
+- **Matías:** "'Lo que vieron tus amigos' con amigos que no tengo. Es raro."
+- **Decisión:** "Así se verá con gente de verdad" y nombres marcados como ejemplo. Nada más hasta que Lucas decida la Pajarera real.
+
+### Perfil y juegos
+
+- **Fernanda:** "'Mirón de plaza' me hizo reír. Eso sí lo abriría."
+- **Sofía:** "Bien que el juego no se acumule ni castigue. Pero no debe avisar con puntito rojo cada día."
+

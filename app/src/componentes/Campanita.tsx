@@ -17,7 +17,7 @@ import { llegadas } from '../datos/temporada';
 import { color } from '../tema';
 import { Text } from './Texto';
 
-export type Aviso = { icono: keyof typeof Ionicons.glyphMap; texto: string; ir: string };
+export type Aviso = { icono: keyof typeof Ionicons.glyphMap; texto: string; ir: string; /** Se repite todos los días: no enciende el puntito rojo (sin presión diaria). */ diario?: boolean };
 
 export function useAvisos(): Aviso[] {
   const { vistas } = useEstado();
@@ -32,7 +32,7 @@ export function useAvisos(): Aviso[] {
   const porCobrar = misionesActivas(juegos.misiones).filter((m) => m.hecha(ctx) && !juegos.misiones.includes(m.id)).length;
 
   const avisos: Aviso[] = [];
-  if (!jugoHoy) avisos.push({ icono: 'game-controller', texto: `Tu juego de hoy te espera: ${juegoDelDia().nombre}`, ir: '/juegos' });
+  if (!jugoHoy) avisos.push({ icono: 'game-controller', texto: `Tu juego de hoy te espera: ${juegoDelDia().nombre}`, ir: '/juegos', diario: true });
   if (porCobrar > 0) avisos.push({ icono: 'gift', texto: porCobrar === 1 ? 'Tienes una misión lista para cobrar' : `Tienes ${porCobrar} misiones listas para cobrar`, ir: '/perfil' });
   if (llego) avisos.push({ icono: 'airplane', texto: `Llegó ${llego.nombre_comun}: ya se puede ver en el sur`, ir: `/ave/${llego.id}` });
   return avisos;
@@ -41,7 +41,7 @@ export function useAvisos(): Aviso[] {
 /** Cuántos avisos no has visto todavía (para el puntito rojo). */
 export function useAvisosNuevos(avisos: Aviso[]) {
   const vistos = usePrefs().avisosVistos ?? [];
-  return avisos.filter((a) => !vistos.includes(a.texto)).length;
+  return avisos.filter((a) => !a.diario && !vistos.includes(a.texto)).length;
 }
 
 /** Al abrir el papelito, lo que hay queda como visto. */
