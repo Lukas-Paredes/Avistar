@@ -237,7 +237,7 @@ function MuroMezclado() {
   posts.forEach((p, i) => {
     piezas.push({ tipo: 'foto', i });
     // Después de la 1.ª, 3.ª y 5.ª foto va su parque (si no salió ya), para que quede como tablero.
-    if (i % 2 === 0 && !parquesPuestos.has(p.lugar) && lugarPorId(p.lugar)) { parquesPuestos.add(p.lugar); piezas.push({ tipo: 'parque', id: p.lugar }); }
+    if (i % 2 === 0 && !parquesPuestos.has(p.lugar) && lugarPorId(p.lugar) && fichaLugar(p.lugar)?.foto) { parquesPuestos.add(p.lugar); piezas.push({ tipo: 'parque', id: p.lugar }); }
   });
   if (piezas.length % 2) piezas.pop();
   return (
@@ -257,16 +257,15 @@ function MuroMezclado() {
             accessibilityLabel={`${persona} vio ${e.nombre_comun}${l ? ` en ${nombreCortoLugar(l)}` : ''}, ${p.cuando}. Foto de ejemplo`}
             style={{ width: '47%', flexGrow: 1, maxWidth: '49%' }}>
             <Papel>
-              <View style={{ backgroundColor: color.tarjeta, paddingHorizontal: 9, paddingVertical: 6 }}>
-                <Text style={{ fontSize: 13, fontWeight: '800', color: color.texto }} numberOfLines={1}>{persona} · {p.cuando}</Text>
-              </View>
               <View style={{ aspectRatio: 1, backgroundColor: color.riel }}>
                 <Image source={fuenteFoto(e)} style={{ width: '100%', height: '100%' }} contentFit="cover" accessibilityLabel={e.nombre_comun} />
-                <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: color.osc, paddingHorizontal: 9, paddingVertical: 6,
-                  flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                  <Text style={{ flex: 1, fontSize: 15, fontWeight: '800', color: '#FFFFFF' }} numberOfLines={1}>{e.nombre_comun}</Text>
-                  <Ionicons name="leaf" size={13} color="#FFFFFF" style={{ transform: [{ rotate: '-30deg' }] }} />
-                  <Text style={{ fontSize: 12, fontWeight: '800', color: '#FFFFFF' }}>{p.aleteos}</Text>
+                <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: color.osc, paddingHorizontal: 9, paddingVertical: 7 }}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                    <Text style={{ flex: 1, fontSize: 17, fontWeight: '800', color: '#FFFFFF', lineHeight: 20 }} numberOfLines={1}>{e.nombre_comun}</Text>
+                    <Ionicons name="leaf" size={13} color="#FFFFFF" style={{ transform: [{ rotate: '-30deg' }] }} />
+                    <Text style={{ fontSize: 12, fontWeight: '800', color: '#FFFFFF' }}>{p.aleteos}</Text>
+                  </View>
+                  <Text style={{ fontSize: 11, color: 'rgba(255,255,255,0.85)', marginTop: 2 }} numberOfLines={1}>{persona} · {p.cuando}</Text>
                 </View>
               </View>
             </Papel>
