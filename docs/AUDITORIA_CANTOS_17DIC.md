@@ -2,6 +2,8 @@
 
 Lucas encontró que el canto del ñuco en la app era otra cosa (una alarma grabada en Noruega) y perdió la confianza en los cantos. Se auditaron los 187 cantos uno por uno con una regla estricta. Resultado: **120 se quedan, 24 se cambian por una grabación mejor, 43 salen** (esas aves quedan sin canto). 29 aves ya estaban sin canto y siguen así. Total con canto: 144 de 450.
 
+**Actualización, misma tarde:** tras la segunda pasada (comparar con grabaciones chilenas, abajo) salen 23 más: quedan **121 aves con canto**.
+
 ## La regla (un canto se queda solo si cumple todo)
 
 1. Grabación con identificación confiable: xeno-canto calidad A o B, o iNaturalist grado de investigación (solo si no hay nada en xeno-canto). Licencia CC0, CC BY o CC BY-SA.
@@ -215,3 +217,39 @@ No se encontró ningún id cambiado entre especies: cada archivo apunta a la gra
 
 - Lucas escucha los 144 que quedaron en la página [Revisar cantos de Avistar](https://claude.ai/artifact/EddmRw5MHwk3aQJEapeGE7) (✓ suena bien / ✗ no es). Los ✗ se sacan de la app.
 - Para las 43 + 29 aves sin canto: pedir permiso a grabadores chilenos (docs/GRABADORES.md) o grabar en terreno.
+
+## Segunda pasada (misma tarde): ¿se parece al canto chileno?
+
+Lucas escuchó la página y dijo que varios seguían sin pasar. Para cada uno de los 144 se bajaron hasta 8 grabaciones de la misma ave hechas en Chile (y Argentina si faltaban), de xeno-canto e iNaturalist vía GBIF, de cualquier licencia porque SOLO sirven para comparar y no se publican (722 grabaciones). Con BirdNET se sacó la "huella" (los 1024 números de la capa anterior a la clasificación) de cada tramo de 3 s donde se oye a la especie, y se comparó el canto de la app con las chilenas por similitud coseno. La vara es cuánto se parecen las chilenas entre sí. YouTube y Macaulay no se usaron (bloqueados en la red y prohibidos como fuente).
+
+Resultado: **23 más salen** (5 no se parecen, 18 dudosos: con duda, sin canto). Quedan **121 aves con canto**. 44 no tienen grabación chilena con qué comparar (migratorias del norte, aves de mar, exóticas): se quedan porque pasaron la primera pasada y su canto no cambia con el país, pero quedan marcadas en la página. Lo hace `herramientas/comparar_cantos_chile.py` (referencias → comparar → aplicar); detalle en `datos/revision/cantos_comparacion_chile.json`.
+
+### Salen en la segunda pasada (23)
+
+- **Martín pescador** (Megaceryle torquata): un poco menos parecido que las chilenas entre sí (0.66 vs 0.67).
+- **Pato silbón pampa** (Dendrocygna viduata): un poco menos parecido que las chilenas entre sí (0.59 vs 0.64).
+- **Garcita azulada** (Butorides striata): un poco menos parecido que las chilenas entre sí (0.62 vs 0.65).
+- **Tortolita quiguagua** (Columbina cruziana): un poco menos parecido que las chilenas entre sí (0.68 vs 0.71).
+- **Jilguero austral** (Spinus barbatus): BirdNET no oye a la especie en ninguna de las 8 grabaciones chilenas: no sirve para comprobarla.
+- **Rayadito** (Aphrastura spinicauda): no se parece al canto chileno (0.47 vs 0.67).
+- **Bandurrilla común** (Upucerthia dumetaria): un poco menos parecido que las chilenas entre sí (0.75 vs 0.78).
+- **Golondrina de dorso negro** (Notiochelidon cyanoleuca): un poco menos parecido que las chilenas entre sí (0.53 vs 0.55).
+- **Gaviota andina** (Chroicocephalus serranus): un poco menos parecido que las chilenas entre sí (0.67 vs 0.68).
+- **Rayador** (Rynchops niger): un poco menos parecido que las chilenas entre sí (0.72 vs 0.74).
+- **Yeco** (Phalacrocorax brasilianus): no se parece al canto chileno (0.66 vs 0.72).
+- **Choroy** (Enicognathus leptorhynchus): no se parece al canto chileno (0.65 vs 0.72).
+- **Tagüita del norte** (Gallinula chloropus): un poco menos parecido que las chilenas entre sí (0.55 vs 0.58).
+- **Batitú** (Bartramia longicauda): un poco menos parecido que las chilenas entre sí (0.62 vs 0.64).
+- **Playero de Baird** (Calidris bairdii): un poco menos parecido que las chilenas entre sí (0.67 vs 0.67).
+- **Platero** (Porphyrospiza alaudina): un poco menos parecido que las chilenas entre sí (0.74 vs 0.76).
+- **Chirihue verdoso** (Sicalis olivascens): no se parece al canto chileno (0.64 vs 0.74).
+- **Cachudito común** (Anairetes parulus): un poco menos parecido que las chilenas entre sí (0.64 vs 0.65).
+- **Birro** (Hirundinea ferruginea): un poco menos parecido que las chilenas entre sí (0.59 vs 0.64).
+- **Pintaguá** (Megarynchus pitangua): un poco menos parecido que las chilenas entre sí (0.63 vs 0.63).
+- **Benteveo** (Pitangus sulphuratus): no se parece al canto chileno (0.69 vs 0.75).
+- **Saca-tu-real** (Pyrocephalus rubinus): un poco menos parecido que las chilenas entre sí (0.59 vs 0.60).
+- **Siete colores** (Tachuris rubrigastra): un poco menos parecido que las chilenas entre sí (0.72 vs 0.75).
+
+### Sin grabación chilena para comparar (44, se quedan con aviso)
+
+Bailarín, Pato de alas azules, Vencejo de chimenea, Chorlo semipalmado, Chorlo gritón, Chorlo dorado, Matacaballos, Albatros de ceja negra, Jilguero peruano, Colilarga, Golondrina barranquera, Zanate mexicano, Gaviotín de San Félix, Gaviotín negro, Gaviota peruana, Gaviota reidora, Gaviotín apizarrado, Gaviotín boreal, Gaviotín chico boreal, Gaviotín de Sandwich, Aguila pescadora, Ave del trópico de cola roja, Faisán de collar, Playero manchado, Playero vuelvepiedras, Playero blanco, Playero occidental, Playero enano, Playero semipalmado, Becacina chica, Zarapito común, Pollito de mar boreal, Playero gris, Playero grande, Pingüino azul, Pingüino de barbijo, Salteador de cola larga, Piquero de patas rojas, Comesebo chico, Plebeyo, Naranjero, Corbatita del norte, Cazamoscas pico chato, Suirirí boreal.
