@@ -11,47 +11,14 @@ import { nombreSinTipo } from '../../componentes/Cercania';
 import { Pestanas } from '../../componentes/Pestanas';
 import { FotoLugar } from '../../componentes/Tarjetas';
 import { Text } from '../../componentes/Texto';
-import { especie, fuenteFoto, lugar, mesActual } from '../../datos';
-import { avesDelLugar, esDestacado, lugaresDelSur } from '../../datos/explorar';
-import { semana } from '../../datos/temporada';
+import { especie, fuenteFoto, lugar } from '../../datos';
 import { elegirFotoSuelta } from '../../almacen/MisFotos';
 import type { Especie } from '../../datos/tipos';
 import { color } from '../../tema';
 import { useNetworkState } from 'expo-network';
 import { EstadoVacio } from '../../componentes/chucao/EstadoVacio';
 
-type Post = { id: string; ave: string; lugar: string; persona: string; aleteos: number; cuando: string };
-
-// Personas de ejemplo (nombres inventados) y aves reales de la app. El muro se arma con aves que de verdad
-// son muy probables este mes en parques destacados del sur, y cambia cada semana (8 de un pozo grande).
-const PERSONAS = ['Camila', 'Tomás', 'Javiera', 'Diego', 'Antonia', 'Martín', 'Sofía', 'Benjamín', 'Isidora', 'Vicente', 'Florencia', 'Matías'];
-const CUANDO = ['ayer', 'ayer', 'hace 2 días', 'hace 2 días', 'hace 3 días', 'hace 4 días', 'hace 5 días', 'hace 6 días'];
-function armarMuro(): Post[] {
-  const mes = mesActual();
-  const sem = semana();
-  const pozo: { ave: string; lugar: string }[] = [];
-  for (const l of lugaresDelSur().filter((x) => x.properties.tipo === 'parque' || esDestacado(x))) {
-    for (const a of avesDelLugar(l.properties.id, mes)) {
-      if (a.nivelMes === 'muy_probable' && a.especie.foto && !a.especie.sensible) pozo.push({ ave: a.especie.id, lugar: l.properties.id });
-    }
-  }
-  const usadas = new Set<string>();
-  const muro: Post[] = [];
-  for (let k = 0; muro.length < 8 && k < pozo.length; k++) {
-    const x = pozo[(sem * 37 + k * 101) % pozo.length];
-    if (usadas.has(x.ave)) continue;
-    usadas.add(x.ave);
-    const n = muro.length;
-    muro.push({ id: `s${sem}-${x.ave}`, ave: x.ave, lugar: x.lugar, persona: `${PERSONAS[(sem + n * 5) % PERSONAS.length]} (ejemplo)`,
-      aleteos: 12 + ((sem * 13 + n * 29) % 80), cuando: CUANDO[n] });
-  }
-  return muro.length ? muro : FEED_FIJO;
-}
-const FEED_FIJO: Post[] = [
-  { id: 'p1', ave: 'scelorchilus-rubecula', lugar: 'parque-nacional-puyehue', persona: 'Camila (ejemplo)', aleteos: 34, cuando: 'ayer' },
-  { id: 'p2', ave: 'campephilus-magellanicus', lugar: 'parque-nacional-conguillio', persona: 'Tomás (ejemplo)', aleteos: 81, cuando: 'ayer' },
-];
-const FEED = armarMuro();
+import { muroDeMuestra, type Post } from '../../datos/pajarera';
 // Historias de amigos (de ejemplo): el ave que cada uno vio hace poco. Al tocar se abre la historia del ave.
 const HISTORIAS = [
   { persona: 'Camila', ave: 'tachuris-rubrigastra' }, { persona: 'Tomás', ave: 'campephilus-magellanicus' },
@@ -89,11 +56,11 @@ export default function Pajarera() {
 
   const lista = useMemo(() => {
     // El orden de "En vuelo" cambia cada día, para que no se vea siempre lo mismo.
-    const dia = Math.floor(Date.now() / 864e5) % FEED.length;
-    const rotado = [...FEED.slice(dia), ...FEED.slice(0, dia)];
+    const dia = Math.floor(Date.now() / 864e5) % muroDeMuestra().length;
+    const rotado = [...muroDeMuestra().slice(dia), ...muroDeMuestra().slice(0, dia)];
     let l = rotado.filter((p) => !especie(p.ave)?.sensible && (!parque || p.lugar === parque));
     if (seg === 'mas') l = l.slice().sort((a, b) => b.aleteos - a.aleteos);
-    if (seg === 'guard') l = FEED.filter((p) => guardados.has(p.id));
+    if (seg === 'guard') l = muroDeMuestra().filter((p) => guardados.has(p.id));
     return l;
   }, [seg, parque, guardados]);
 

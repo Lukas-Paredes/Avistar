@@ -16,11 +16,13 @@ import { Chucao } from '../../componentes/chucao/Chucao';
 import { BotonCampanita, marcarAvisosVistos, PanelAvisos, useAvisos, useAvisosNuevos } from '../../componentes/Campanita';
 import { Pista } from '../../componentes/Pista';
 import { FotoAve } from '../../componentes/FotoAve';
-import { Baldosa, Boleto, Cinta, esHumedal, Papel, Postal } from '../../componentes/Papel';
+import { Baldosa, Boleto, Cinta, esHumedal, nombreCortoLugar, Papel, Postal } from '../../componentes/Papel';
 import { Text } from '../../componentes/Texto';
-import { especies, lugaresVisibles, MESES, mesActual } from '../../datos';
+import { especie, especies, fuenteFoto, lugar as lugarPorId, lugaresVisibles, MESES, mesActual } from '../../datos';
 import { avesParaVerAhora, esDestacado, fichaLugar, lugarDePortada, lugaresDeRegion, lugaresDelSur, nombreCorto, PILOTO, regionDe, slug, subzonaDe } from '../../datos/explorar';
 import { hojaDelMes } from '../../datos/temporada';
+import { muroDeMuestra } from '../../datos/pajarera';
+import { Image } from 'expo-image';
 import type { Especie, Lugar } from '../../datos/tipos';
 import { color } from '../../tema';
 
@@ -208,12 +210,69 @@ export default function Salir() {
           })}
         </View>
 
+        {/* 5 · La Pajarera aquí mismo: fotos de la gente y, entre medio, el parque donde las vieron (cuadrados). */}
+        <Titulo texto="En la Pajarera" detalle="de muestra" />
+        <MuroMezclado />
+        <Pressable onPress={() => router.navigate('/pajarera')} accessibilityRole="button" accessibilityLabel="Ver toda la Pajarera"
+          style={{ flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-end', paddingHorizontal: 16, minHeight: 44, marginTop: 4 }}>
+          <Text style={{ fontSize: 15, fontWeight: '800', color: color.bosque }}>Ver toda la Pajarera</Text>
+          <Ionicons name="arrow-forward" size={16} color={color.bosque} />
+        </Pressable>
+
         <Pressable onPress={() => router.push('/creditos')} accessibilityRole="button"
           style={{ flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'center', marginTop: 22, minHeight: 44 }}>
           <Ionicons name="information-circle-outline" size={16} color={color.textoSuave} />
           <Text style={{ color: color.textoSuave, fontSize: 12 }}>Fotos con licencia libre: créditos en ⓘ{distancias ? ' · km en línea recta' : ''}</Text>
         </Pressable>
       </ScrollView>
+    </View>
+  );
+}
+
+/** Cuadrados de dos en dos: foto de alguien, y cada tanto el parque donde la vio. Siempre el parque, nunca el punto. */
+function MuroMezclado() {
+  const posts = useMemo(() => muroDeMuestra().slice(0, 5), []);
+  const piezas: ({ tipo: 'foto'; i: number } | { tipo: 'parque'; id: string })[] = [];
+  const parquesPuestos = new Set<string>();
+  posts.forEach((p, i) => {
+    piezas.push({ tipo: 'foto', i });
+    // Después de la 1.ª, 3.ª y 5.ª foto va su parque (si no salió ya), para que quede como tablero.
+    if (i % 2 === 0 && !parquesPuestos.has(p.lugar) && lugarPorId(p.lugar)) { parquesPuestos.add(p.lugar); piezas.push({ tipo: 'parque', id: p.lugar }); }
+  });
+  if (piezas.length % 2) piezas.pop();
+  return (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, paddingHorizontal: 16 }}>
+      {piezas.map((x) => {
+        if (x.tipo === 'parque') {
+          const l = lugarPorId(x.id)!;
+          return <Baldosa key={`l-${x.id}`} dos tipo lugar={l} titulo={nombreCortoLugar(l)} detalle="aquí la vieron" onPress={() => router.push(`/lugar/${x.id}`)} />;
+        }
+        const p = posts[x.i];
+        const e = especie(p.ave);
+        const l = lugarPorId(p.lugar);
+        if (!e) return null;
+        const persona = p.persona.replace(' (ejemplo)', '');
+        return (
+          <Pressable key={p.id} onPress={() => router.navigate('/pajarera')} accessibilityRole="button"
+            accessibilityLabel={`${persona} vio ${e.nombre_comun}${l ? ` en ${nombreCortoLugar(l)}` : ''}, ${p.cuando}. Foto de ejemplo`}
+            style={{ width: '47%', flexGrow: 1, maxWidth: '49%' }}>
+            <Papel>
+              <View style={{ backgroundColor: color.tarjeta, paddingHorizontal: 9, paddingVertical: 6 }}>
+                <Text style={{ fontSize: 13, fontWeight: '800', color: color.texto }} numberOfLines={1}>{persona} · {p.cuando}</Text>
+              </View>
+              <View style={{ aspectRatio: 1, backgroundColor: color.riel }}>
+                <Image source={fuenteFoto(e)} style={{ width: '100%', height: '100%' }} contentFit="cover" accessibilityLabel={e.nombre_comun} />
+                <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: color.osc, paddingHorizontal: 9, paddingVertical: 6,
+                  flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                  <Text style={{ flex: 1, fontSize: 15, fontWeight: '800', color: '#FFFFFF' }} numberOfLines={1}>{e.nombre_comun}</Text>
+                  <Ionicons name="leaf" size={13} color="#FFFFFF" style={{ transform: [{ rotate: '-30deg' }] }} />
+                  <Text style={{ fontSize: 12, fontWeight: '800', color: '#FFFFFF' }}>{p.aleteos}</Text>
+                </View>
+              </View>
+            </Papel>
+          </Pressable>
+        );
+      })}
     </View>
   );
 }
