@@ -6,6 +6,7 @@ import { Image } from 'expo-image';
 import { useState } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { t as tr } from '../i18n';
+import { claveFoto } from './claveFoto';
 
 const MINIMO_VISIBLE = 0.6;
 
@@ -37,11 +38,11 @@ export function FotoSinCorte({ source, proporcion, style, opacidad = 1, etiqueta
       onLayout={(e) => { const { width, height } = e.nativeEvent.layout; setCaja({ w: width, h: height }); }}>
       {deja && (
         <>
-          <Image source={source} style={[StyleSheet.absoluteFill, { opacity: opacidad }]} contentFit="cover" blurRadius={24} cachePolicy="disk" />
+          <Image source={source} recyclingKey={claveFoto(source)} style={[StyleSheet.absoluteFill, { opacity: opacidad }]} contentFit="cover" blurRadius={24} cachePolicy="disk" />
           <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(0,0,0,0.15)' }]} />
         </>
       )}
-      <Image source={source} contentFit="cover" cachePolicy="disk" transition={150}
+      <Image source={source} recyclingKey={claveFoto(source)} contentFit="cover" cachePolicy="disk" transition={150}
         style={medida ? { position: 'absolute', left: medida.x, top: medida.y, width: medida.w, height: medida.h, opacity: opacidad }
           : { flex: 1, opacity: opacidad }} />
     </View>

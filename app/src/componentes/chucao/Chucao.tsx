@@ -17,10 +17,10 @@ export type Pose = keyof typeof C.poses;
 export type Traje = keyof typeof C.trajes;
 export type Animacion = 'salto' | 'buscar' | 'respirar' | 'llegar' | null;
 
-/** Colores del traje según el plumaje en uso (el chucao de verdad si el plumaje es Chucao). */
+/** Lucas, 17 dic: la mascota es UNA sola, el chucao del ícono y de la entrada, en todas partes.
+ *  Antes se vestía con los colores del plumaje elegido y parecía otro pájaro: ya no. Solo de noche usa su traje oscuro. */
 export function trajeDelPlumaje(): Traje {
-  const id = temaActual.id;
-  return (id in C.trajes ? id : 'natural') as Traje;
+  return (temaActual.id === 'noche' && 'noche' in C.trajes ? 'noche' : 'natural') as Traje;
 }
 
 /** true si el color (#RRGGBB) es oscuro: luminancia relativa baja. */
@@ -108,36 +108,36 @@ export function Chucao({
       <Svg width={tamano} height={tamano} viewBox="0 0 100 100">
         <Defs><ClipPath id={id}><Path d={C.cuerpo} /></ClipPath></Defs>
         <G transform="translate(5 5) scale(0.9)">
-          <Path d={C.colaAtras.d} transform={`translate(${C.colaAtras.x} ${C.colaAtras.y}) rotate(${p.colaAtras})`} fill={tr('colaAtras')} stroke={fondo} strokeWidth={1.6} />
-          <Path d={C.colaFrente.d} transform={`translate(${C.colaFrente.x} ${C.colaFrente.y}) rotate(${p.colaFrente})`} fill={tr('cuerpo')} stroke={fondo} strokeWidth={1.6} />
+          <Path d={C.colaAtras.d} transform={`translate(${C.colaAtras.x} ${C.colaAtras.y}) rotate(${p.colaAtras})`} fill={t('colaAtras')} stroke={fondo} strokeWidth={1.6} />
+          <Path d={C.colaFrente.d} transform={`translate(${C.colaFrente.x} ${C.colaFrente.y}) rotate(${p.colaFrente})`} fill={t('cuerpo')} stroke={fondo} strokeWidth={1.6} />
           {patas && (
             <G stroke={pata} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" fill="none">
               <Path d="M55 79 L53 93 M53 93 L47 94 M53 93 L59 94" />
               <Path d="M65 79 L66 93 M66 93 L60 94 M66 93 L72 94" />
             </G>
           )}
-          <Path d={C.cuerpo} fill={tr('cuerpo')} />
+          <Path d={C.cuerpo} fill={t('cuerpo')} />
           {!tinta && (
             <G clipPath={`url(#${id})`}>
-              <Path d={C.flancos} fill={tr('flancos')} />
-              <Ellipse cx={C.mejilla.cx} cy={C.mejilla.cy} rx={C.mejilla.rx} ry={C.mejilla.ry} fill={tr('mejilla')} />
-              <Path d={C.pecho} fill={tr('pecho')} />
-              {C.zigzag.map((d) => <Path key={d} d={d} stroke={tr('zigzag')} strokeWidth={1.7} fill="none" strokeLinejoin="round" strokeLinecap="round" />)}
+              <Path d={C.flancos} fill={t('flancos')} />
+              <Ellipse cx={C.mejilla.cx} cy={C.mejilla.cy} rx={C.mejilla.rx} ry={C.mejilla.ry} fill={t('mejilla')} />
+              <Path d={C.pecho} fill={t('pecho')} />
+              {C.zigzag.map((d) => <Path key={d} d={d} stroke={t('zigzag')} strokeWidth={1.7} fill="none" strokeLinejoin="round" strokeLinecap="round" />)}
               {/* Ala plegada: un tono más oscuro que el cuerpo, con dos plumas marcadas */}
               <Path d="M51 44 C61 43 67 53 65 63 C63 72 53 75 44 71 C39 67 41 52 51 44 Z" fill="rgba(35,22,12,0.30)" />
               <Path d="M45 63 C51 66 57 66 62 62 M44 56 C50 59 56 59 62 55" stroke="rgba(255,255,255,0.22)" strokeWidth={1.4} fill="none" strokeLinecap="round" />
             </G>
           )}
-          {!tinta && <Path d={C.ceja} stroke={tr('ceja')} strokeWidth={3.2} fill="none" strokeLinecap="round" />}
-          <Path d={C.pico} fill={tr('pico')} />
+          {!tinta && <Path d={C.ceja} stroke={t('ceja')} strokeWidth={3.2} fill="none" strokeLinecap="round" />}
+          <Path d={C.pico} fill={t('pico')} />
           {cerrado
             ? <Path d={C.ojoCerrado} stroke={tinta ? fondo : t('pupila')} strokeWidth={2.2} fill="none" strokeLinecap="round" />
             : tinta
               ? <Circle cx={70.5} cy={38} r={4} fill={fondo} />
               : <>
-                <Circle cx={e.cx} cy={e.cy} r={e.r} fill={tr('ojo')} />
-                <Circle cx={e.pupila.cx} cy={e.pupila.cy} r={e.pupila.r} fill={tr('pupila')} />
-                <Circle cx={e.brillo.cx} cy={e.brillo.cy} r={e.brillo.r} fill={tr('ojo')} />
+                <Circle cx={e.cx} cy={e.cy} r={e.r} fill={t('ojo')} />
+                <Circle cx={e.pupila.cx} cy={e.pupila.cy} r={e.pupila.r} fill={t('pupila')} />
+                <Circle cx={e.brillo.cx} cy={e.brillo.cy} r={e.brillo.r} fill={t('ojo')} />
               </>}
         </G>
       </Svg>

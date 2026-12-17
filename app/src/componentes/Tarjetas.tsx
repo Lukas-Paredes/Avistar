@@ -10,6 +10,7 @@ import type { Especie, Lugar, Nivel } from '../datos/tipos';
 import { color, letra, nivelColor } from '../tema';
 import { FotoAve } from './FotoAve';
 import { t as tr } from '../i18n';
+import { claveFoto } from './claveFoto';
 
 export function Progreso({ vistas, total, claro, sinTexto, deQue = 'aves' }: { vistas: number; total: number; claro?: boolean; sinTexto?: boolean; deQue?: string }) {
   const pct = total ? Math.round((vistas / total) * 100) : 0;
@@ -59,7 +60,7 @@ export function FotoLugar({ lugar, alto, sinTexto }: { lugar: Lugar; alto: numbe
   const archivo = fichaLugar(lugar.properties.id)?.foto?.archivo;
   const foto = archivo?.startsWith('local:') ? FOTOS_LUGARES[archivo.slice(6)] : archivo ? { uri: archivo } : undefined;
   return foto ? (
-    <Image source={foto} style={{ height: alto, width: '100%' }} contentFit="cover" cachePolicy="disk"
+    <Image source={foto} recyclingKey={claveFoto(foto)} style={{ height: alto, width: '100%' }} contentFit="cover" cachePolicy="disk"
       accessibilityLabel={tr(`Foto de ${lugar.properties.nombre}`)} />
   ) : sinTexto && aveDePortadaDeLugar(lugar.properties.id) ? (
     <FotoAve especie={aveDePortadaDeLugar(lugar.properties.id)!} vista={false} alto={alto} redondeo={0} atenuar={false} />

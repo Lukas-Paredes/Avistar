@@ -26,6 +26,7 @@ import type { Especie } from '../../datos/tipos';
 import { color, letra, temaActual } from '../../tema';
 import { EstadoVacio } from '../../componentes/chucao/EstadoVacio';
 import { t as tr } from '../../i18n';
+import { claveFoto } from '../../componentes/claveFoto';
 
 type Mundo = { id: string; titulo: string; frase: string };
 const MUNDOS = (mundosJson as { mundos: Mundo[] }).mundos;
@@ -125,7 +126,7 @@ export default function Album() {
               return (
                 <Pressable key={x.id} onPress={() => setMundo(x.id)} accessibilityRole="button" accessibilityState={{ selected: activo }} accessibilityLabel={tr(x.titulo)}
                   style={{ width: 150, height: 110, borderRadius: 18, overflow: 'hidden', backgroundColor: color.osc, borderWidth: 3, borderColor: activo ? color.acento : 'transparent' }}>
-                  {e && <Image source={fuenteFoto(e)} style={{ position: 'absolute', width: '100%', height: '100%' }} contentFit="cover" />}
+                  {e && <Image source={fuenteFoto(e)} recyclingKey={claveFoto(fuenteFoto(e))} style={{ position: 'absolute', width: '100%', height: '100%' }} contentFit="cover" />}
                   <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, padding: 8, backgroundColor: 'rgba(0,0,0,0.5)' }}>
                     <Text style={{ fontSize: 14, fontWeight: '800', color: '#FFFFFF' }} numberOfLines={1}>{x.titulo}</Text>
                   </View>
@@ -230,7 +231,7 @@ export default function Album() {
                   <View key={f.id} style={{ width: '31%', flexGrow: 1, maxWidth: '33%' }}>
                     <Pressable onPress={() => router.push(`/anotar?foto=${encodeURIComponent(f.uri)}&sinNombre=${f.id}${f.lugar ? `&lugar=${f.lugar}` : ''}`)}
                       accessibilityRole="button" accessibilityLabel={tr(`Foto sin nombre, ${pie}. Elegir qué ave es`)}>
-                      <Image source={{ uri: f.uri }} style={{ width: '100%', aspectRatio: 1, borderWidth: 1.5, borderColor: color.osc }} contentFit="cover" />
+                      <Image source={{ uri: f.uri }} recyclingKey={claveFoto({ uri: f.uri })} style={{ width: '100%', aspectRatio: 1, borderWidth: 1.5, borderColor: color.osc }} contentFit="cover" />
                       <Text style={{ fontSize: 12, color: color.textoSuave, marginTop: 3 }} numberOfLines={1}>{pie}</Text>
                     </Pressable>
                     <Pressable onPress={() => quitarSinNombre(f.id, true)} accessibilityRole="button" accessibilityLabel={tr('Borrar esta foto')}

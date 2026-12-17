@@ -1,7 +1,8 @@
 // Minijuegos. Uno por día (vence a medianoche, no se acumula) y los demás se pueden repetir cuando quieras.
 // El del día da puntos y una estampilla de regalo para el álbum (no cuenta como avistada).
-// Juegos: ¿Qué ave es? (foto → nombre), ¿Quién canta? (canto → foto) y Sopa de aves (2 nombres escondidos).
-import { descripcionCorta } from '../datos/pistas';
+// Juegos: ¿Qué ave es? (foto → nombre), ¿Quién canta? (canto → foto), Sopa de aves (2 nombres escondidos),
+// Memorice de láminas (foto con su nombre) y ¿Cuál es más grande? (aprender tamaños). Sin reloj ni rachas.
+import { cmDe, descripcionCorta } from '../datos/pistas';
 import { sonar } from '../almacen/Sonidos';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
@@ -20,7 +21,7 @@ import type { Especie } from '../datos/tipos';
 import { color } from '../tema';
 import { Estampilla } from '../componentes/Estampilla';
 import { JUEGOS, juegoDelDia, numeroDia, type IdJuego } from '../datos/juegos';
-import { t as tr } from '../i18n';
+import { enIngles, t as tr } from '../i18n';
 
 /** Números al azar pero iguales todo el día (mismo juego para todos ese día). */
 function azar(semilla: number) {
@@ -74,6 +75,10 @@ export default function Juegos() {
         <Final fin={fin} juego={juego.id} otraVez={() => { setFin(null); setVuelta((v) => v + 1); }} />
       ) : juego.id === 'sopa' ? (
         <Sopa key={semilla} semilla={semilla} alTerminar={terminar} />
+      ) : juego.id === 'memorice' ? (
+        <Memorice key={semilla} semilla={semilla} alTerminar={terminar} />
+      ) : juego.id === 'mas-grande' ? (
+        <MasGrande key={semilla} semilla={semilla} alTerminar={terminar} />
       ) : (
         <Preguntas key={semilla} semilla={semilla} conCanto={juego.id === 'quien-canta'} alTerminar={terminar} />
       )}
@@ -171,19 +176,22 @@ function Preguntas({ semilla, conCanto, alTerminar }: { semilla: number; conCant
 
 /** Quita tildes (menos la ñ) y deja mayúsculas: "Tiuque" → "TIUQUE". */
 const limpiar = (s: string) => s.toUpperCase().replace(/Ñ/g, '\u0001').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\u0001/g, 'Ñ');
-const LADO = 7;
+const LADO = 6;
 type Puesta = { e: Especie; palabra: string; celdas: number[] };
 
-/** Sopa de letras de 7×7 con 2 nombres cortos de aves del sur (uno acostado, otro de pie). Pista: su foto. */
+/** Sopa de letras de 6×6 con 2 nombres cortos de aves del sur (uno acostado, otro de pie). Pista: su foto y la primera letra.
+ *  Más fácil desde el 17 dic (Lucas: "está difícil"): tablero más chico, solo de izquierda a derecha y de arriba abajo. */
 function Sopa({ semilla, alTerminar }: { semilla: number; alTerminar: (b: number, t: number, regalo?: string) => void }) {
   const { letras, puestas } = useMemo(() => {
     const r = azar(semilla);
-    const candidatas = mezclar(especiesDelSur().filter((e) => e.foto && !e.sensible && /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]{4,7}$/.test(e.nombre_comun)), r);
+    // En inglés casi no hay nombres de una palabra: se esconde la última ("Thrush", "Condor") y al hallarla se ve el nombre entero.
+    const palabraDe = (e: Especie) => (enIngles() ? e.nombre_comun.split(/[\s-]+/).pop() ?? '' : e.nombre_comun);
+    const candidatas = mezclar(especiesDelSur().filter((e) => e.foto && !e.sensible && /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]{4,6}$/.test(palabraDe(e))), r);
     const grilla: (string | null)[] = Array(LADO * LADO).fill(null);
     const puestas: Puesta[] = [];
     for (const e of candidatas) {
       if (puestas.length === 2) break;
-      const palabra = limpiar(e.nombre_comun);
+      const palabra = limpiar(palabraDe(e));
       if (puestas.some((p) => p.palabra === palabra)) continue;
       const dePie = puestas.length === 1;
       for (let intento = 0; intento < 30; intento++) {
@@ -269,7 +277,7 @@ function Sopa({ semilla, alTerminar }: { semilla: number; alTerminar: (b: number
             <View key={p.palabra} style={{ flex: 1, borderRadius: 16, overflow: 'hidden', backgroundColor: color.tarjeta, borderWidth: 2, borderColor: ok ? '#2E8B57' : color.borde }}>
               <FotoAve especie={p.e} vista={false} alto={110} redondeo={0} atenuar={false} />
               <Text style={{ fontSize: 16, fontWeight: '800', letterSpacing: ok ? 0 : 3, color: color.texto, textAlign: 'center', paddingVertical: 6 }}>
-                {ok ? p.e.nombre_comun : p.palabra.replace(/./g, '_ ').trim()}
+                {ok ? p.e.nombre_comun : `${p.palabra[0]} ${p.palabra.slice(1).replace(/./g, '_ ').trim()}`}
               </Text>
             </View>
           );
@@ -293,21 +301,171 @@ function Sopa({ semilla, alTerminar }: { semilla: number; alTerminar: (b: number
         onResponderRelease={() => { if (arrastre) soltar(arrastre.desde, arrastre.hasta); setArrastre(null); }}
         onResponderTerminate={() => setArrastre(null)}
         accessibilityLabel={tr('Sopa de letras: pasa el dedo sobre un nombre')}
-        style={{ flexDirection: 'row', flexWrap: 'wrap', borderRadius: 4, overflow: 'hidden', borderWidth: 2, borderColor: color.osc, backgroundColor: color.tarjeta,
+        style={{ alignSelf: 'stretch', borderRadius: 4, overflow: 'hidden', borderWidth: 2, borderColor: color.osc, backgroundColor: color.tarjeta,
           // Equipo visual (Elena, juegos): hoja cuadriculada de libreta con sombra de papel, no una planilla.
           shadowColor: color.osc, shadowOffset: { width: 4, height: 4 }, shadowOpacity: 1, shadowRadius: 0, elevation: 4 }}>
-        {letras.map((l, c) => {
-          const marcando = trazo.includes(c);
-          const fondo = enHallada.has(c) ? color.acento : marcando ? '#9CC7A4' : c === inicio ? color.bosque : c === error ? '#E8A39B' : 'transparent';
+        {Array.from({ length: LADO }, (_, fila) => (
+          <View key={fila} pointerEvents="none" style={{ flexDirection: 'row' }}>
+            {letras.slice(fila * LADO, fila * LADO + LADO).map((l, k) => {
+              const c = fila * LADO + k;
+              const marcando = trazo.includes(c);
+              const fondo = enHallada.has(c) ? color.acento : marcando ? '#9CC7A4' : c === inicio ? color.bosque : c === error ? '#E8A39B' : 'transparent';
+              return (
+                <View key={c} accessibilityLabel={tr(`Letra ${l}`)}
+                  style={{ flex: 1, aspectRatio: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: fondo,
+                    borderRightWidth: k === LADO - 1 ? 0 : 1, borderBottomWidth: fila === LADO - 1 ? 0 : 1, borderColor: `${color.bosque}22` }}>
+                  <Text style={{ fontSize: 24, fontWeight: '800', color: c === inicio ? '#FFFFFF' : enHallada.has(c) ? color.acentoTexto : color.texto }}>{l}</Text>
+                </View>
+              );
+            })}
+          </View>
+        ))}
+      </View>
+    </View>
+  );
+}
+
+/** Memorice de láminas: 4 aves de este mes, 8 cartas (4 fotos y 4 nombres). Se dan vuelta de a dos; sin reloj. */
+function Memorice({ semilla, alTerminar }: { semilla: number; alTerminar: (b: number, t: number, regalo?: string) => void }) {
+  const { aves, cartas } = useMemo(() => {
+    const r = azar(semilla);
+    const pozo = avesParaVerAhora(mesActual(), 40).filter((e) => e.foto && !e.sensible);
+    const aves = mezclar(pozo, r).slice(0, 4);
+    const cartas = mezclar(aves.flatMap((e) => [{ k: `f-${e.id}`, e, foto: true }, { k: `n-${e.id}`, e, foto: false }]), r);
+    return { aves, cartas };
+  }, [semilla]);
+  const [abiertas, setAbiertas] = useState<string[]>([]);
+  const [pares, setPares] = useState<string[]>([]);
+  const [vueltas, setVueltas] = useState(0);
+  const [ultimo, setUltimo] = useState<Especie | null>(null);
+
+  useEffect(() => {
+    if (aves.length && pares.length === aves.length) {
+      // Puntaje amable: 4 de 4 si te tomó pocas vueltas; nunca menos de 2.
+      const buenas = Math.max(2, Math.min(4, 4 - Math.floor(Math.max(0, vueltas - 6) / 2)));
+      const t = setTimeout(() => alTerminar(buenas, 4, aves[0].id), 1400);
+      return () => clearTimeout(t);
+    }
+  }, [pares, aves, vueltas, alTerminar]);
+  if (aves.length < 4) return <Text style={{ fontSize: 17, color: color.textoSuave }}>Este mes no hay suficientes aves para este juego. Prueba otro.</Text>;
+
+  const tocar = (k: string) => {
+    if (abiertas.length === 2 || abiertas.includes(k) || pares.includes(k.slice(2))) return;
+    const n = [...abiertas, k];
+    setAbiertas(n);
+    if (n.length < 2) return;
+    setVueltas((v) => v + 1);
+    const [a, b] = n;
+    if (a.slice(2) === b.slice(2)) {
+      setPares((p) => [...p, a.slice(2)]);
+      setUltimo(buscarEspecie(a.slice(2)) ?? null);
+      setAbiertas([]);
+      sonar('acierto');
+      if (Platform.OS !== 'web') Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+    } else {
+      setTimeout(() => setAbiertas([]), 900);
+    }
+  };
+
+  return (
+    <View style={{ gap: 14 }}>
+      <Text style={{ fontSize: 14, color: color.textoSuave, textAlign: 'center' }}>Da vuelta dos cartas: una foto y su nombre.</Text>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10, justifyContent: 'center' }}>
+        {cartas.map((c) => {
+          const lista = pares.includes(c.e.id);
+          const vista = lista || abiertas.includes(c.k);
           return (
-            <View key={c} pointerEvents="none" accessibilityLabel={tr(`Letra ${l}`)}
-              style={{ width: `${100 / LADO}%`, aspectRatio: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: fondo,
-                borderRightWidth: c % LADO === LADO - 1 ? 0 : 1, borderBottomWidth: c >= LADO * (LADO - 1) ? 0 : 1, borderColor: `${color.bosque}22` }}>
-              <Text style={{ fontSize: 20, fontWeight: '800', color: c === inicio ? '#FFFFFF' : enHallada.has(c) ? color.acentoTexto : color.texto }}>{l}</Text>
-            </View>
+            <Pressable key={c.k} onPress={() => tocar(c.k)} accessibilityRole="button"
+              accessibilityLabel={vista ? (c.foto ? tr(`Foto de ${c.e.nombre_comun}`) : c.e.nombre_comun) : tr('Carta tapada')}
+              style={{ width: '47%', aspectRatio: 1.25, borderRadius: 14, borderWidth: 3, overflow: 'hidden',
+                borderColor: lista ? '#2E8B57' : color.osc, backgroundColor: vista ? color.tarjeta : color.osc, alignItems: 'center', justifyContent: 'center' }}>
+              {!vista ? (
+                <Chucao tamano={54} tinta="#FFFFFF" borde={color.osc} parpadea={false} />
+              ) : c.foto ? (
+                <FotoAve especie={c.e} vista={false} alto={140} redondeo={0} atenuar={false} />
+              ) : (
+                <Text style={{ fontSize: 18, fontWeight: '800', color: color.texto, textAlign: 'center', padding: 8 }}>{c.e.nombre_comun}</Text>
+              )}
+            </Pressable>
           );
         })}
       </View>
+      {ultimo && descripcionCorta(ultimo.id) && (
+        <View style={{ backgroundColor: color.tarjeta, borderLeftWidth: 4, borderLeftColor: color.acento, borderRadius: 6, paddingHorizontal: 12, paddingVertical: 10 }}>
+          <Text style={{ fontSize: 15, lineHeight: 21, color: color.texto }}>
+            <Text style={{ fontWeight: '800' }}>{ultimo.nombre_comun}: </Text>{descripcionCorta(ultimo.id)}
+          </Text>
+        </View>
+      )}
+    </View>
+  );
+}
+
+/** ¿Cuál es más grande? 4 rondas con dos aves de este mes; al tocar se ven los cm de cada una (largo, de pico a cola). */
+function MasGrande({ semilla, alTerminar }: { semilla: number; alTerminar: (b: number, t: number, regalo?: string) => void }) {
+  const rondas = useMemo(() => {
+    const r = azar(semilla);
+    const pozo = mezclar(avesParaVerAhora(mesActual(), 80).filter((e) => e.foto && !e.sensible && cmDe(e.id) != null), r);
+    const out: [Especie, Especie][] = [];
+    const usadas = new Set<string>();
+    for (const a of pozo) {
+      if (out.length === 4) break;
+      if (usadas.has(a.id)) continue;
+      // Que se note la diferencia (al menos 15 %), si no es injusto.
+      const b = pozo.find((x) => !usadas.has(x.id) && x.id !== a.id && Math.abs(cmDe(x.id)! - cmDe(a.id)!) / Math.max(cmDe(x.id)!, cmDe(a.id)!) >= 0.15);
+      if (!b) continue;
+      usadas.add(a.id); usadas.add(b.id);
+      out.push([a, b]);
+    }
+    return out;
+  }, [semilla]);
+  const [i, setI] = useState(0);
+  const [elegida, setElegida] = useState<string | null>(null);
+  const [buenas, setBuenas] = useState(0);
+  if (rondas.length < 3) return <Text style={{ fontSize: 17, color: color.textoSuave }}>Este mes no hay suficientes aves para este juego. Prueba otro.</Text>;
+  const [a, b] = rondas[i];
+  const grande = cmDe(a.id)! > cmDe(b.id)! ? a : b;
+  const elegir = (id: string) => {
+    if (elegida) return;
+    setElegida(id);
+    const ok = id === grande.id;
+    if (ok) setBuenas((n) => n + 1);
+    sonar(ok ? 'acierto' : 'fallo');
+    if (Platform.OS !== 'web') Haptics.notificationAsync(ok ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Warning).catch(() => {});
+  };
+  const siguiente = () => {
+    if (i + 1 >= rondas.length) return alTerminar(buenas, rondas.length, rondas[0][0].id);
+    setElegida(null);
+    setI(i + 1);
+  };
+  return (
+    <View style={{ gap: 14 }}>
+      <View style={{ flexDirection: 'row', gap: 6, justifyContent: 'center' }} accessibilityLabel={tr(`Pregunta ${i + 1} de ${rondas.length}`)}>
+        {rondas.map((_, k) => <View key={k} style={{ width: k === i ? 22 : 8, height: 8, borderRadius: 4, backgroundColor: k <= i ? color.bosque : color.riel }} />)}
+      </View>
+      <Text style={{ fontSize: 16, color: color.texto, textAlign: 'center', fontWeight: '700' }}>¿Cuál es más grande, de pico a cola?</Text>
+      <View style={{ flexDirection: 'row', gap: 10 }}>
+        {[a, b].map((e) => {
+          const ok = e.id === grande.id;
+          const marcar = elegida && (ok || e.id === elegida);
+          return (
+            <Pressable key={e.id} onPress={() => elegir(e.id)} accessibilityRole="button" accessibilityLabel={e.nombre_comun}
+              style={{ flex: 1, borderRadius: 16, borderWidth: 3, overflow: 'hidden', backgroundColor: color.tarjeta, borderColor: marcar ? (ok ? '#2E8B57' : '#C0392B') : color.borde }}>
+              <FotoAve especie={e} vista={false} alto={150} redondeo={0} atenuar={false} />
+              <Text style={{ fontSize: 15, fontWeight: '800', color: color.texto, textAlign: 'center', paddingTop: 8, paddingHorizontal: 6 }} numberOfLines={2}>{e.nombre_comun}</Text>
+              <Text style={{ fontSize: 15, color: elegida ? color.bosque : 'transparent', textAlign: 'center', paddingBottom: 8, fontWeight: '700' }}>{`${cmDe(e.id)} cm`}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
+      {elegida && (
+        <Text style={{ fontSize: 14, color: color.textoSuave, textAlign: 'center' }}>Las fotos engañan: el tamaño de verdad se ve en terreno.</Text>
+      )}
+      {elegida && (
+        <Pressable onPress={siguiente} accessibilityRole="button" style={{ minHeight: 56, borderRadius: 16, backgroundColor: color.osc, alignItems: 'center', justifyContent: 'center' }}>
+          <Text style={{ color: '#FFFFFF', fontSize: 18, fontWeight: '800' }}>{elegida === grande.id ? '¡Bien! ' : `Era ${grande.nombre_comun}. `}{i + 1 >= rondas.length ? 'Ver resultado' : 'Siguiente'}</Text>
+        </Pressable>
+      )}
     </View>
   );
 }
