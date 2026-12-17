@@ -125,7 +125,8 @@ export default function Anotar() {
     return (distancias ? l.slice().sort((a, b) => (distancias.get(a.properties.id) ?? 1e9) - (distancias.get(b.properties.id) ?? 1e9)) : l).slice(0, 8);
   }, [qLugar, distancias]);
 
-  const dias = useMemo(() => Array.from({ length: 14 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - i); return d; }), []);
+  // Hasta un mes atrás (crítica de Rodrigo: 'fui hace tres semanas').
+  const dias = useMemo(() => Array.from({ length: 31 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - i); return d; }), []);
   const nombreLugar = lugarId ? nombreCortoDe(lugarId) : lugarTexto.trim() || 'Elige dónde';
 
   async function guardar() {

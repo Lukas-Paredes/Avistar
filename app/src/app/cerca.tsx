@@ -10,6 +10,7 @@ import { FlatList, Pressable, View } from 'react-native';
 import { useUbicacion } from '../almacen/Ubicacion';
 import { BotonCercania, nombreSinTipo, useOrdenCercania } from '../componentes/Cercania';
 import { Text } from '../componentes/Texto';
+import { Segmentos } from '../componentes/Pestanas';
 import { lugaresVisibles, MESES, mesActual, TEXTO_NIVEL } from '../datos';
 import { FotoAve } from '../componentes/FotoAve';
 import { useEstado } from '../almacen/Estado';
@@ -20,8 +21,8 @@ import type { Especie, Lugar, Nivel } from '../datos/tipos';
 import { color, nivelColor } from '../tema';
 
 type Filtro = 'todos' | 'parques' | 'humedales';
-const FILTROS: { id: Filtro; texto: string }[] = [
-  { id: 'todos', texto: 'Todos' }, { id: 'parques', texto: 'Parques nacionales' }, { id: 'humedales', texto: 'Humedales' },
+const FILTROS: { id: Filtro; texto: string; icono: 'grid-outline' | 'leaf-outline' | 'water-outline' }[] = [
+  { id: 'todos', texto: 'Todos', icono: 'grid-outline' }, { id: 'parques', texto: 'Parques', icono: 'leaf-outline' }, { id: 'humedales', texto: 'Humedales', icono: 'water-outline' },
 ];
 const pasa = (f: Filtro, l: Lugar) =>
   f === 'todos' || (f === 'humedales' ? l.properties.tipo === 'humedal' : l.properties.tipo === 'parque');
@@ -115,15 +116,7 @@ export default function Cerca() {
               {distancias ? 'Lugares buenos para ver aves, del más cercano al más lejano.' : 'Lugares buenos para ver aves en el sur. Da tu ubicación para verlos por cercanía.'}
             </Text>
             <BotonCercania texto="Ordenar por cercanía" />
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-              {FILTROS.map((f) => (
-                <Pressable key={f.id} onPress={() => setFiltro(f.id)} accessibilityRole="button" accessibilityState={{ selected: filtro === f.id }}
-                  style={{ minHeight: 48, justifyContent: 'center', paddingHorizontal: 14, borderRadius: 99,
-                    backgroundColor: filtro === f.id ? color.activo : color.tarjeta, borderWidth: filtro === f.id ? 0 : 1, borderColor: color.riel }}>
-                  <Text style={{ fontSize: 14, fontWeight: '700', color: filtro === f.id ? color.activoTexto : color.texto }}>{f.texto}</Text>
-                </Pressable>
-              ))}
-            </View>
+            <Segmentos valor={filtro} onCambio={setFiltro} opciones={FILTROS.map((f) => [f.id, f.texto, f.icono] as const)} />
           </View>
         }
         renderItem={({ item: l }) => {

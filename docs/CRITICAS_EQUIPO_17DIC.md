@@ -74,3 +74,20 @@ Expertos que auditan y deciden: Ana (producto), Diego (celular y accesibilidad),
 - **Fernanda:** "'Mirón de plaza' me hizo reír. Eso sí lo abriría."
 - **Sofía:** "Bien que el juego no se acumule ni castigue. Pero no debe avisar con puntito rojo cada día."
 
+
+---
+
+## Ronda 2 · usuario nuevo, modo oscuro, identificar y "lo que te podría pasar"
+
+Con la ronda 1 ya aplicada, el equipo volvió a recorrer la app como alguien que la instala recién (0 aves), con "Noche de cóndor", con letra grande y sin señal.
+
+- **Paula (en su patio):** "'¿Qué ave es?' → 'La escuché' → '¿Dónde estás?' con una lista de parques y el botón apagado. Estoy en mi patio. No puedo seguir." → **Botón "No estoy en un parque (ciudad o campo)"**: sigue buscando entre todas las aves del sur este mes.
+- **Felipe:** "'Ver historia' del chucao empieza con el párrafo de Wikipedia: 'En el lomo tiene un color pardo rojizo con los loros…'. ¿Loros? Eso es justo lo que Lucas dijo que no." → La historia parte con **nuestra frase corta** (porte, colores, dónde anda); Wikipedia solo si no hay frase.
+- **Diego (Noche de cóndor):** "En el álbum oscuro, el sello 'Puyehue 14 dic' del zorzal se ve como un círculo blanco vacío. Y el 'VISTA' de las estampillas del parque, un botón gris sin letra." → Sellos y estampillas con **colores fijos** (van sobre papel claro fijo), se leen en los 4 plumajes.
+- **Ana:** "'Cerca de ti' todavía filtra con cápsulas 'Todos / Parques nacionales / Humedales'. Lucas dijo nada de cápsulas." → Segmentos con ícono, como en el resto.
+- **Matías:** "Marqué un chucao por error. La única forma de borrarlo es 'Borrar todo' en Créditos. No." → En la postal, **"La marqué por error: borrar"** con confirmación, borra solo esa.
+- **Rodrigo:** "Fui a Villarrica hace tres semanas y la fecha solo retrocede 14 días." → Hasta **31 días** atrás.
+- **Camila:** "Para preparar el viaje quiero guardar un parque, no solo aves." → Idea anotada, no hecha (decisión de Lucas).
+- **Paula:** "Mis hijos quieren una misión para ellos en el parque." → "Salida en familia / modo niños": decisión de producto para Lucas, no se construyó.
+- **Fernanda:** "'Mirón de plaza' y la sopa de aves son lo único que abriría desde el sillón. Está bien que no me persigan."
+- **Inés:** "Exportar en texto no lleva coordenadas: bien. El borrado de una anotación cierra el ciclo de la Ley 21.719."

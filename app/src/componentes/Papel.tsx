@@ -148,9 +148,9 @@ export function EstampillaAve({ especie, i = 0, ancho, conNombre = true, vista, 
         shadowColor: '#000', shadowOpacity: 0.18, shadowOffset: { width: 2, height: 2 }, shadowRadius: 0, elevation: 2 }}>
         <FotoAve especie={especie} vista={false} alto={ancho ? ancho - 11 : 92} redondeo={1} atenuar={false} />
         {vista && (
-          <View style={{ position: 'absolute', right: -6, bottom: -6, width: 30, height: 30, borderRadius: 15, borderWidth: 2, borderColor: color.osc, backgroundColor: `${color.tarjeta}D0`,
+          <View style={{ position: 'absolute', right: -6, bottom: -6, width: 30, height: 30, borderRadius: 15, borderWidth: 2, borderColor: '#2E6B3F', backgroundColor: '#FFFDF6E0',
             alignItems: 'center', justifyContent: 'center', transform: [{ rotate: '-12deg' }] }}>
-            <Text style={{ fontSize: 8, fontWeight: '800', color: color.osc }}>VISTA</Text>
+            <Text style={{ fontSize: 8, fontWeight: '800', color: '#2E6B3F' }}>VISTA</Text>
           </View>
         )}
       </View>

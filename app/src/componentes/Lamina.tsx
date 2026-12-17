@@ -18,6 +18,7 @@ import { Text } from './Texto';
 
 const numero = new Map(especies.map((e, i) => [e.id, i + 1]));
 const AZUL = '#2F4C8A';
+const VERDE = '#2E6B3F';
 const MESES_CORTOS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 
 /** Esquina de álbum de fotos (triángulo) en una de las 4 puntas. */
@@ -35,7 +36,8 @@ export function Esquina({ pos, tam, c }: { pos: 'a' | 'b' | 'c' | 'd'; tam: numb
 
 /** Sello redondo girado: parque y fecha (vista) u oreja y "De oído". */
 export function Sello({ oido, linea1, fecha, tam }: { oido: boolean; linea1: string; fecha: string; tam: number }) {
-  const c = oido ? AZUL : color.bosque;
+  // Colores fijos: el sello va sobre papel claro fijo, así que no sigue al plumaje (en Noche de cóndor se perdía).
+  const c = oido ? AZUL : VERDE;
   const chico = tam < 60;
   return (
     <View pointerEvents="none" style={{ position: 'absolute', right: 5, bottom: 5, width: tam, height: tam, borderRadius: tam / 2,
@@ -79,12 +81,10 @@ export function LaminaPostal({ especie: e, lugarTexto, fecha, oido, miFoto, nume
       </View>
       <View style={{ gap: 2 }}>
         <Text style={{ fontSize: 13, color: '#1E2B57' }} numberOfLines={1}>{oido ? 'La escuché' : 'La vi'} en {lugarTexto} · {f}</Text>
-        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-          <Text style={{ fontSize: 11, color: color.textoSuave }}>Ave n° {numeroAlbum} de mi álbum · avistar</Text>
-          <Text style={{ fontSize: 10, color: color.textoSuave, flexShrink: 1, textAlign: 'right' }} numberOfLines={1}>
-            {miFoto ? 'Foto: mía' : e.foto ? `Foto: ${e.foto.autor}, ${e.foto.licencia}` : ''}
-          </Text>
-        </View>
+        <Text style={{ fontSize: 11, color: color.textoSuave }} numberOfLines={1}>Ave n° {numeroAlbum} de mi álbum · avistar</Text>
+        <Text style={{ fontSize: 10, color: color.textoSuave }} numberOfLines={1}>
+          {miFoto ? 'Foto: mía' : e.foto ? `Foto: ${e.foto.autor}, ${e.foto.licencia}` : ''}
+        </Text>
       </View>
     </View>
   );

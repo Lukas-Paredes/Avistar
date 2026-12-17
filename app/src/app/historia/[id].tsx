@@ -11,6 +11,7 @@ import { color } from '../../tema';
 import { FotoSinCorte } from '../../componentes/FotoSinCorte';
 import { Text } from '../../componentes/Texto';
 import { especie, fuenteFoto, MESES, proporcionFoto, textoDe } from '../../datos';
+import { descripcionCorta } from '../../datos/pistas';
 
 const CATEGORIA: Record<string, string> = {
   CR: 'En peligro crítico', EN: 'En peligro', VU: 'Vulnerable', NT: 'Casi amenazada', LC: 'Preocupación menor', DD: 'Datos insuficientes',
@@ -32,7 +33,8 @@ export default function Historia() {
     : 'Se puede ver todo el año.';
   const cat = e.conservacion.chile?.categoria ?? e.conservacion.uicn?.categoria;
   const laminas: { titulo: string; texto?: string; canto?: boolean }[] = [
-    { titulo: 'Cómo es', texto: corto(b.reconocer?.[0]?.texto ?? t?.resumen ?? '') },
+    // Primero nuestra frase corta (porte, colores, dónde anda); el párrafo de Wikipedia solo si no la hay (regla de Lucas: nada de concepto + párrafo).
+    { titulo: 'Cómo es', texto: descripcionCorta(e.id) ?? corto(b.reconocer?.[0]?.texto ?? t?.resumen ?? '') },
     b.habitat?.[0] ? { titulo: 'Dónde vive', texto: corto(b.habitat[0].texto) } : null,
     b.sabias?.[0] ? { titulo: '¿Sabías?', texto: corto(b.sabias[0].texto) } : null,
     e.sonido ? { titulo: 'Cómo suena', texto: 'Escúchala para reconocerla. En terreno, no le pongas el canto: avista a distancia.', canto: true } : null,

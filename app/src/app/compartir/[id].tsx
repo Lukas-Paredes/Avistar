@@ -26,7 +26,8 @@ import { pasito } from '../../almacen/Preferencias';
 
 export default function Compartir() {
   const { id, nueva } = useLocalSearchParams<{ id: string; nueva?: string }>();
-  const { avistamientos } = useEstado();
+  const { avistamientos, borrar } = useEstado();
+  const [borrando, setBorrando] = useState(false);
   const misFotos = useMisFotos();
   const marco = useRef<any>(null);
   const menos = useMenosMovimiento();
@@ -100,6 +101,26 @@ export default function Compartir() {
         <Text style={{ fontSize: 16, fontWeight: '800', color: color.texto }}>Ver mi álbum</Text>
       </Pressable>
       {mensaje && <Text style={s.texto}>{mensaje}</Text>}
+      {/* Marcada por error: se puede borrar esta sola anotación (crítica de Matías). */}
+      {!nueva && (
+        borrando ? (
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, borderRadius: 12, backgroundColor: color.aviso }} accessibilityLiveRegion="polite">
+            <Text style={{ flex: 1, fontSize: 15, color: color.texto }}>¿Borrar esta anotación de {e.nombre_comun}?</Text>
+            <Pressable onPress={() => setBorrando(false)} accessibilityRole="button" style={{ minHeight: 44, paddingHorizontal: 12, justifyContent: 'center' }}>
+              <Text style={{ fontWeight: '800', color: color.texto }}>No</Text>
+            </Pressable>
+            <Pressable onPress={() => { borrar(a.id); router.back(); }} accessibilityRole="button" accessibilityLabel="Sí, borrar esta anotación"
+              style={{ minHeight: 44, paddingHorizontal: 14, justifyContent: 'center', borderRadius: 999, backgroundColor: color.osc }}>
+              <Text style={{ fontWeight: '800', color: '#FFFFFF' }}>Sí, borrar</Text>
+            </Pressable>
+          </View>
+        ) : (
+          <Pressable onPress={() => setBorrando(true)} accessibilityRole="button" accessibilityLabel="Borrar esta anotación (la marqué por error)"
+            style={{ alignSelf: 'center', minHeight: 44, justifyContent: 'center', paddingHorizontal: 12 }}>
+            <Text style={{ fontSize: 14, color: color.textoSuave, textDecorationLine: 'underline' }}>La marqué por error: borrar</Text>
+          </Pressable>
+        )
+      )}
       <Text style={s.textoSuave}>Se comparte solo esta lámina: el ave, el parque y la fecha. Nunca tu ubicación exacta. Si la foto no es tuya, lleva el nombre de su autor y su licencia.</Text>
     </View>
   );
