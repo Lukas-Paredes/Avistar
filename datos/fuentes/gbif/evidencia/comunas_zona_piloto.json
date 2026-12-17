@@ -1,0 +1,450 @@
+{
+ "fecha": "2026-12-16",
+ "consulta": "https://api.gbif.org/v1/occurrence/search?classKey=212&occurrenceStatus=PRESENT&hasGeospatialIssue=false&year=2000%2C%2A&limit=0&license=CC0_1_0&license=CC_BY_4_0&basisOfRecord=HUMAN_OBSERVATION&basisOfRecord=MACHINE_OBSERVATION&basisOfRecord=OBSERVATION&gadmGid=CHL.9_1&facet=gadmLevel3Gid",
+ "comunas": {
+  "CHL.3.1.17_1": {
+   "comuna": "Temuco",
+   "region": "Región de La Araucanía",
+   "registros": 45352,
+   "sitios_activos": 55
+  },
+  "CHL.3.1.21_1": {
+   "comuna": "Villarrica",
+   "region": "Región de La Araucanía",
+   "registros": 39036,
+   "sitios_activos": 27
+  },
+  "CHL.3.1.15_1": {
+   "comuna": "Pucón",
+   "region": "Región de La Araucanía",
+   "registros": 28874,
+   "sitios_activos": 36
+  },
+  "CHL.3.1.16_1": {
+   "comuna": "Saavedra",
+   "region": "Región de La Araucanía",
+   "registros": 20762,
+   "sitios_activos": 29
+  },
+  "CHL.3.2.5_1": {
+   "comuna": "Lonquimay",
+   "region": "Región de La Araucanía",
+   "registros": 16305,
+   "sitios_activos": 19
+  },
+  "CHL.3.1.1_1": {
+   "comuna": "Carahue",
+   "region": "Región de La Araucanía",
+   "registros": 13710,
+   "sitios_activos": 17
+  },
+  "CHL.3.2.3_1": {
+   "comuna": "Curacautín",
+   "region": "Región de La Araucanía",
+   "registros": 12657,
+   "sitios_activos": 20
+  },
+  "CHL.3.1.10_1": {
+   "comuna": "Melipeuco",
+   "region": "Región de La Araucanía",
+   "registros": 11512,
+   "sitios_activos": 13
+  },
+  "CHL.3.1.19_1": {
+   "comuna": "Toltén",
+   "region": "Región de La Araucanía",
+   "registros": 8096,
+   "sitios_activos": 12
+  },
+  "CHL.3.2.8_1": {
+   "comuna": "Purén",
+   "region": "Región de La Araucanía",
+   "registros": 5118,
+   "sitios_activos": 13
+  },
+  "CHL.3.1.18_1": {
+   "comuna": "Teodoro Schmidt",
+   "region": "Región de La Araucanía",
+   "registros": 4545,
+   "sitios_activos": 8
+  },
+  "CHL.3.1.12_1": {
+   "comuna": "Padre Las Casas",
+   "region": "Región de La Araucanía",
+   "registros": 3979,
+   "sitios_activos": 6
+  },
+  "CHL.3.1.5_1": {
+   "comuna": "Freire",
+   "region": "Región de La Araucanía",
+   "registros": 3962,
+   "sitios_activos": 7
+  },
+  "CHL.3.1.4_1": {
+   "comuna": "Curarrehue",
+   "region": "Región de La Araucanía",
+   "registros": 3840,
+   "sitios_activos": 6
+  },
+  "CHL.3.2.1_1": {
+   "comuna": "Angol",
+   "region": "Región de La Araucanía",
+   "registros": 3637,
+   "sitios_activos": 2
+  },
+  "CHL.3.1.3_1": {
+   "comuna": "Cunco",
+   "region": "Región de La Araucanía",
+   "registros": 3295,
+   "sitios_activos": 3
+  },
+  "CHL.3.1.8_1": {
+   "comuna": "Lautaro",
+   "region": "Región de La Araucanía",
+   "registros": 2976,
+   "sitios_activos": 2
+  },
+  "CHL.3.1.9_1": {
+   "comuna": "Loncoche",
+   "region": "Región de La Araucanía",
+   "registros": 2887,
+   "sitios_activos": 2
+  },
+  "CHL.3.2.11_1": {
+   "comuna": "Victoria",
+   "region": "Región de La Araucanía",
+   "registros": 2191,
+   "sitios_activos": 4
+  },
+  "CHL.3.1.20_1": {
+   "comuna": "Vilcún",
+   "region": "Región de La Araucanía",
+   "registros": 2145,
+   "sitios_activos": 3
+  },
+  "CHL.3.1.11_1": {
+   "comuna": "Nueva Imperial",
+   "region": "Región de La Araucanía",
+   "registros": 2066,
+   "sitios_activos": 4
+  },
+  "CHL.3.1.14_1": {
+   "comuna": "Pitrufquén",
+   "region": "Región de La Araucanía",
+   "registros": 1347,
+   "sitios_activos": 1
+  },
+  "CHL.3.1.6_1": {
+   "comuna": "Galvarino",
+   "region": "Región de La Araucanía",
+   "registros": 1316,
+   "sitios_activos": 2
+  },
+  "CHL.3.2.2_1": {
+   "comuna": "Collipulli",
+   "region": "Región de La Araucanía",
+   "registros": 1194,
+   "sitios_activos": 2
+  },
+  "CHL.3.1.7_1": {
+   "comuna": "Gorbea",
+   "region": "Región de La Araucanía",
+   "registros": 913,
+   "sitios_activos": 3
+  },
+  "CHL.3.2.9_1": {
+   "comuna": "Renaico",
+   "region": "Región de La Araucanía",
+   "registros": 805,
+   "sitios_activos": 2
+  },
+  "CHL.3.2.6_1": {
+   "comuna": "Los Sauces",
+   "region": "Región de La Araucanía",
+   "registros": 759,
+   "sitios_activos": 0
+  },
+  "CHL.3.2.10_1": {
+   "comuna": "Traiguén",
+   "region": "Región de La Araucanía",
+   "registros": 690,
+   "sitios_activos": 1
+  },
+  "CHL.3.1.2_1": {
+   "comuna": "Cholchol",
+   "region": "Región de La Araucanía",
+   "registros": 682,
+   "sitios_activos": 1
+  },
+  "CHL.3.2.7_1": {
+   "comuna": "Lumaco",
+   "region": "Región de La Araucanía",
+   "registros": 553,
+   "sitios_activos": 1
+  },
+  "CHL.3.1.13_1": {
+   "comuna": "Perquenco",
+   "region": "Región de La Araucanía",
+   "registros": 308,
+   "sitios_activos": 0
+  },
+  "CHL.3.2.4_1": {
+   "comuna": "Ercilla",
+   "region": "Región de La Araucanía",
+   "registros": 303,
+   "sitios_activos": 0
+  },
+  "CHL.10.2.8_1": {
+   "comuna": "Valdivia",
+   "region": "Región de Los Ríos",
+   "registros": 174829,
+   "sitios_activos": 120
+  },
+  "CHL.10.2.7_1": {
+   "comuna": "Panguipulli",
+   "region": "Región de Los Ríos",
+   "registros": 26478,
+   "sitios_activos": 32
+  },
+  "CHL.10.1.3_1": {
+   "comuna": "Lago Ranco",
+   "region": "Región de Los Ríos",
+   "registros": 20044,
+   "sitios_activos": 21
+  },
+  "CHL.10.2.5_1": {
+   "comuna": "Mariquina",
+   "region": "Región de Los Ríos",
+   "registros": 11120,
+   "sitios_activos": 19
+  },
+  "CHL.10.2.1_1": {
+   "comuna": "Corral",
+   "region": "Región de Los Ríos",
+   "registros": 10159,
+   "sitios_activos": 16
+  },
+  "CHL.10.1.2_1": {
+   "comuna": "La Unión",
+   "region": "Región de Los Ríos",
+   "registros": 5724,
+   "sitios_activos": 8
+  },
+  "CHL.10.1.4_1": {
+   "comuna": "Río Bueno",
+   "region": "Región de Los Ríos",
+   "registros": 5697,
+   "sitios_activos": 10
+  },
+  "CHL.10.1.1_1": {
+   "comuna": "Futrono",
+   "region": "Región de Los Ríos",
+   "registros": 5424,
+   "sitios_activos": 10
+  },
+  "CHL.10.2.3_1": {
+   "comuna": "Los Lagos",
+   "region": "Región de Los Ríos",
+   "registros": 2871,
+   "sitios_activos": 4
+  },
+  "CHL.10.2.6_1": {
+   "comuna": "Paillaco",
+   "region": "Región de Los Ríos",
+   "registros": 1596,
+   "sitios_activos": 0
+  },
+  "CHL.10.2.4_1": {
+   "comuna": "Máfil",
+   "region": "Región de Los Ríos",
+   "registros": 1387,
+   "sitios_activos": 2
+  },
+  "CHL.10.2.2_1": {
+   "comuna": "Lanco",
+   "region": "Región de Los Ríos",
+   "registros": 1292,
+   "sitios_activos": 1
+  },
+  "CHL.9.3.1_1": {
+   "comuna": "Osorno",
+   "region": "Región de Los Lagos",
+   "registros": 161920,
+   "sitios_activos": 76
+  },
+  "CHL.9.2.8_1": {
+   "comuna": "Puerto Montt",
+   "region": "Región de Los Lagos",
+   "registros": 135707,
+   "sitios_activos": 101
+  },
+  "CHL.9.2.9_1": {
+   "comuna": "Puerto Varas",
+   "region": "Región de Los Lagos",
+   "registros": 97010,
+   "sitios_activos": 95
+  },
+  "CHL.9.1.1_1": {
+   "comuna": "Ancud",
+   "region": "Región de Los Lagos",
+   "registros": 63166,
+   "sitios_activos": 56
+  },
+  "CHL.9.4.1_1": {
+   "comuna": "Chaitén",
+   "region": "Región de Los Lagos",
+   "registros": 38462,
+   "sitios_activos": 34
+  },
+  "CHL.9.2.5_1": {
+   "comuna": "Llanquihue",
+   "region": "Región de Los Lagos",
+   "registros": 37908,
+   "sitios_activos": 29
+  },
+  "CHL.9.2.7_1": {
+   "comuna": "Maullín",
+   "region": "Región de Los Lagos",
+   "registros": 31476,
+   "sitios_activos": 32
+  },
+  "CHL.9.1.2_1": {
+   "comuna": "Castro",
+   "region": "Región de Los Lagos",
+   "registros": 29887,
+   "sitios_activos": 30
+  },
+  "CHL.9.1.3_1": {
+   "comuna": "Chonchi",
+   "region": "Región de Los Lagos",
+   "registros": 25902,
+   "sitios_activos": 32
+  },
+  "CHL.9.3.4_1": {
+   "comuna": "Puyehue",
+   "region": "Región de Los Lagos",
+   "registros": 25016,
+   "sitios_activos": 32
+  },
+  "CHL.9.2.1_1": {
+   "comuna": "Calbuco",
+   "region": "Región de Los Lagos",
+   "registros": 15460,
+   "sitios_activos": 26
+  },
+  "CHL.9.3.2_1": {
+   "comuna": "Puerto Octay",
+   "region": "Región de Los Lagos",
+   "registros": 14669,
+   "sitios_activos": 15
+  },
+  "CHL.9.3.7_1": {
+   "comuna": "San Pablo",
+   "region": "Región de Los Lagos",
+   "registros": 14416,
+   "sitios_activos": 14
+  },
+  "CHL.9.4.3_1": {
+   "comuna": "Hualaihué",
+   "region": "Región de Los Lagos",
+   "registros": 11297,
+   "sitios_activos": 20
+  },
+  "CHL.9.1.8_1": {
+   "comuna": "Quellón",
+   "region": "Región de Los Lagos",
+   "registros": 10242,
+   "sitios_activos": 20
+  },
+  "CHL.9.2.6_1": {
+   "comuna": "Los Muermos",
+   "region": "Región de Los Lagos",
+   "registros": 9911,
+   "sitios_activos": 13
+  },
+  "CHL.9.3.6_1": {
+   "comuna": "San Juan de la Costa",
+   "region": "Región de Los Lagos",
+   "registros": 8855,
+   "sitios_activos": 13
+  },
+  "CHL.9.2.2_1": {
+   "comuna": "Cochamó",
+   "region": "Región de Los Lagos",
+   "registros": 8651,
+   "sitios_activos": 12
+  },
+  "CHL.9.2.4_1": {
+   "comuna": "Frutillar",
+   "region": "Región de Los Lagos",
+   "registros": 8133,
+   "sitios_activos": 9
+  },
+  "CHL.9.3.5_1": {
+   "comuna": "Río Negro",
+   "region": "Región de Los Lagos",
+   "registros": 7351,
+   "sitios_activos": 8
+  },
+  "CHL.9.1.4_1": {
+   "comuna": "Curaco de Vélez",
+   "region": "Región de Los Lagos",
+   "registros": 4630,
+   "sitios_activos": 3
+  },
+  "CHL.9.1.5_1": {
+   "comuna": "Dalcahue",
+   "region": "Región de Los Lagos",
+   "registros": 3843,
+   "sitios_activos": 7
+  },
+  "CHL.9.4.2_1": {
+   "comuna": "Futaleufú",
+   "region": "Región de Los Lagos",
+   "registros": 3762,
+   "sitios_activos": 5
+  },
+  "CHL.9.1.9_1": {
+   "comuna": "Quemchi",
+   "region": "Región de Los Lagos",
+   "registros": 3239,
+   "sitios_activos": 4
+  },
+  "CHL.9.1.7_1": {
+   "comuna": "Queilén",
+   "region": "Región de Los Lagos",
+   "registros": 2981,
+   "sitios_activos": 6
+  },
+  "CHL.9.3.3_1": {
+   "comuna": "Purranque",
+   "region": "Región de Los Lagos",
+   "registros": 2936,
+   "sitios_activos": 5
+  },
+  "CHL.9.1.10_1": {
+   "comuna": "Quinchao",
+   "region": "Región de Los Lagos",
+   "registros": 2656,
+   "sitios_activos": 3
+  },
+  "CHL.9.4.4_1": {
+   "comuna": "Palena",
+   "region": "Región de Los Lagos",
+   "registros": 1855,
+   "sitios_activos": 2
+  },
+  "CHL.9.1.6_1": {
+   "comuna": "Puqueldón",
+   "region": "Región de Los Lagos",
+   "registros": 1491,
+   "sitios_activos": 2
+  },
+  "CHL.9.2.3_1": {
+   "comuna": "Fresia",
+   "region": "Región de Los Lagos",
+   "registros": 1419,
+   "sitios_activos": 0
+  }
+ }
+}

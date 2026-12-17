@@ -13,6 +13,9 @@ Hay que volver a correrlo cada vez que cambie `presencia.json`, `lugares.geojson
 
 ## La regla
 
+> **Desde el 16 dic 2026 manda la evidencia** (`docs/LUGARES_VERIFICADOS.md`): cada lugar se marca comprobado, dudoso o sin evidencia según visitas, personas y años. Sin evidencia nunca se muestra; humedales y zonas de OpenStreetMap necesitan estar comprobados, tener 20 ha o más, 10 o más "aves seguras" y 20 o más especies frecuentes (ya no se piden 500 registros ni 50 especies). Los parques del Estado dudosos se muestran al final, con aviso. Destacados: solo comprobados. Resultado: 106 de 190 se muestran, 17 destacados. La regla de abajo es la anterior y se usa solo si falta `lugares_evidencia.json`. Campos nuevos en el archivo: `evidencia`, `aves_seguras`, `visitas`, `observadores` (y `version_formato: 2`).
+
+
 **Especies frecuentes**: especies que, al menos un mes, salen como `muy_probable` o `a_veces` en `presencia.json`. Deja fuera las aves con una sola observación suelta, que inflan el total (por ejemplo, un pelícano visto una vez desde un humedal urbano).
 
 | | Parques, reservas y monumentos del Estado (SNASPE) | Humedales y zonas de OpenStreetMap |

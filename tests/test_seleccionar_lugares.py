@@ -83,3 +83,29 @@ def test_archivo_generado_es_coherente():
     assert por_id["parque-nacional-conguillio"]["destacado"]
     assert por_id["parque-nacional-chiloe"]["subzona"] == "Chiloé"
     assert not por_id["humedal-boyeco"]["mostrar"]
+
+
+def con_evidencia(l, nivel="comprobado", seguras=15):
+    l.update({"evidencia": nivel, "motivo_evidencia": "Pocos datos: 9 visitas" if nivel != "comprobado" else "ok",
+              "aves_seguras": seguras, "visitas": 50, "observadores": 20})
+    return l
+
+
+def test_con_evidencia_se_pide_lugar_comprobado():
+    # Un humedal comprobado con 30 especies frecuentes ahora se muestra (antes pedía 50).
+    assert sl.pasa_regla(con_evidencia(lugar("a", frecuentes=30, registros=300)))[0]
+    assert not sl.pasa_regla(con_evidencia(lugar("b"), "dudoso"))[0]
+    assert not sl.pasa_regla(con_evidencia(lugar("c"), "sin_evidencia"))[0]
+    assert not sl.pasa_regla(con_evidencia(lugar("d", ha=5)))[0]
+    assert not sl.pasa_regla(con_evidencia(lugar("e"), seguras=3))[0]
+    # Parque del Estado dudoso: se muestra, avisando que la lista es aproximada.
+    ok, motivo = sl.pasa_regla(con_evidencia(lugar("p", origen="snaspe", frecuentes=25, meses=8), "dudoso"))
+    assert ok and "aproximada" in motivo
+    assert not sl.pasa_regla(con_evidencia(lugar("q", origen="snaspe"), "sin_evidencia"))[0]
+
+
+def test_destacado_dudoso_pierde_la_vitrina():
+    p = con_evidencia(lugar("p", origen="snaspe", frecuentes=25, meses=8), "dudoso")
+    out = sl.seleccionar([p], {"destacados": {"Región de Los Ríos": ["p"]}})
+    assert out[0]["mostrar"] and not out[0]["destacado"]
+    assert sl.puntaje(p) == 0

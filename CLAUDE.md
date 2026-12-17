@@ -28,7 +28,9 @@ python3 herramientas/validar_lugares.py       # cada lugar con nombre, región y
 python3 herramientas/calcular_presencia.py armar   # conteos GBIF → datos/procesados/presencia.json (+ meses en especies.json)
 python3 herramientas/procesar_zonas_aves.py   # humedales y zonas OSM (zona piloto) → datos/procesados/zonas_aves.geojson
 python3 herramientas/aves_zona_piloto.py armar     # qué aves se ven en La Araucanía, Los Ríos y Los Lagos → zona_piloto.json
+python3 herramientas/verificar_lugares.py armar     # visitas, personas y años por lugar → lugares_evidencia.json (antes de seleccionar)
 python3 herramientas/seleccionar_lugares.py   # qué lugares se muestran, destacados y subzonas → lugares_seleccion.json
+python3 herramientas/buscar_lugares_nuevos.py armar  # registros por comuna de la zona piloto → docs/LUGARES_CANDIDATOS.md
 python3 herramientas/armar_mundos.py          # mundos del álbum por ave → mundos.json
 python3 herramientas/verificar_cantos.py veredicto  # cantos comprobados escuchándolos (BirdNET) → docs/VERIFICACION_CANTOS.md
 ```
