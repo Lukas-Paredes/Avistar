@@ -1,8 +1,11 @@
 // Ficha de un ave: primero la imagen y el canto; después dónde verla; el texto largo y los créditos plegados.
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
-import { Linking, Pressable, ScrollView, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { Animated, Linking, Pressable, ScrollView, View } from 'react-native';
+import { numeroLamina, Sello } from '../../componentes/Lamina';
+import { Baldosa, Papel } from '../../componentes/Papel';
+import { useMenosMovimiento } from '../../almacen/MenosMovimiento';
 import { Text } from '../../componentes/Texto';
 import { useEstado } from '../../almacen/Estado';
 import { useUbicacion } from '../../almacen/Ubicacion';
@@ -79,7 +82,8 @@ export default function FichaAve() {
   const cercanos = conKm(probablesMes.length ? probablesMes : esteMes.length ? esteMes : donde);
   const masCerca = cercanos[0];
   const chile = e.conservacion.chile?.categoria;
-  const chips = [e.endemica ? 'Solo existen en Chile' : null, texto?.tamano ?? null, e.estatus ? ESTATUS[e.estatus] : null].filter(Boolean) as string[];
+  const fichaCampo = [texto?.tamano ? { t: 'TAMAÑO', v: texto.tamano } : null, e.estatus ? { t: 'CUÁNDO', v: ESTATUS[e.estatus] } : null,
+    e.endemica ? { t: 'ORIGEN', v: 'Solo en Chile' } : null].filter(Boolean) as { t: string; v: string }[];
   const amenazada = !!chile && ['CR', 'EN', 'VU'].includes(chile);
   const corto = nombreSinTipo;
   // Lo tuyo con esta ave (crítica de Matías: el ✓ no decía cuándo ni dónde).
@@ -95,7 +99,10 @@ export default function FichaAve() {
       <ScrollView contentContainerStyle={{ paddingBottom: 24 }}>
         <View>
           {misFotos[e.id] ? <Image source={{ uri: misFotos[e.id] }} style={{ height: 280, width: '100%' }} contentFit="cover" accessibilityLabel={`Tu foto de ${e.nombre_comun}`} />
-            : <FotoAve especie={e} vista={vista} alto={280} redondeo={0} atenuar={false} />}
+            : <FotoAve especie={e} vista={false} alto={280} redondeo={0} atenuar={false} />}
+          {/* Equipo visual (Rocío, dirección de arte): "el check amarillo es de app de tareas". Si la tienes, el sello del parque cae como timbrazo. */}
+          {vista && <SelloTimbrado oido={mias.every((a) => a.como === 'oi')} linea1={mias.every((a) => a.como === 'oi') ? 'De oído' : lugarMio ? nombreCortoLugar(lugarMio) : primeraMia?.lugarTexto ?? 'Vista'}
+            fecha={fechaMia ? `${fechaMia.getDate()} ${MESES[fechaMia.getMonth()].slice(0, 3).toLowerCase()}` : ''} />}
           {/* Tu propia foto para la lámina del álbum: queda solo en tu teléfono. */}
           <Pressable onPress={() => setElegirFoto(!elegirFoto)} accessibilityRole="button"
             accessibilityLabel={misFotos[e.id] ? 'Cambiar tu foto de esta ave' : 'Poner tu foto en la lámina'}
@@ -122,6 +129,7 @@ export default function FichaAve() {
         <View style={{ padding: 16, gap: 14 }}>
           <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 10 }}>
             <View style={{ flex: 1 }}>
+              <Text style={{ fontSize: 13, fontWeight: '800', letterSpacing: 1, color: color.tierra, fontVariant: ['tabular-nums'] }}>LÁMINA N° {numeroLamina(e.id)}</Text>
               <Text style={{ fontSize: 34, fontWeight: '800', lineHeight: 36, color: color.texto }} accessibilityRole="header">{e.nombre_comun}</Text>
               <Text style={{ fontSize: 15, fontStyle: 'italic', color: color.textoSuave, marginTop: 2 }}>{e.nombre_cientifico}</Text>
               {fechaMia && (
@@ -138,14 +146,19 @@ export default function FichaAve() {
               <Text style={{ fontWeight: '800', color: guardadas.has(e.id) ? color.acentoTexto : color.texto }}>{guardadas.has(e.id) ? 'Guardada' : 'Guardar'}</Text>
             </Pressable>
           </View>
-          {chips.length > 0 && (
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
-              {chips.map((c) => (
-                <View key={c} style={{ paddingHorizontal: 12, paddingVertical: 6, borderRadius: 999, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde }}>
-                  <Text style={{ fontSize: 13, fontWeight: '700', color: color.texto }}>{c}</Text>
-                </View>
-              ))}
-            </View>
+          {/* Equipo visual (Bruno, ilustrador): "tres cápsulas sueltas parecen filtros". Ahora es la etiqueta de un ejemplar de museo. */}
+          {fichaCampo.length > 0 && (
+            <Papel sombra={2}>
+              <View style={{ flexDirection: 'row', borderWidth: 1, borderColor: color.osc, borderStyle: 'dashed', margin: 4, borderRadius: 3 }}
+                accessible accessibilityLabel={fichaCampo.map((c) => `${c.t}: ${c.v}`).join('. ')}>
+                {fichaCampo.map((c, i) => (
+                  <View key={c.t} style={{ flex: 1, paddingVertical: 8, paddingHorizontal: 8, gap: 1, borderLeftWidth: i ? 1 : 0, borderColor: color.borde, borderStyle: 'dashed' }}>
+                    <Text style={{ fontSize: 10, fontWeight: '800', letterSpacing: 1, color: color.tierra }}>{c.t}</Text>
+                    <Text style={{ fontSize: 15, fontWeight: '800', lineHeight: 18, color: color.texto }}>{c.v}</Text>
+                  </View>
+                ))}
+              </View>
+            </Papel>
           )}
 
           {e.sonido && (
@@ -181,7 +194,8 @@ export default function FichaAve() {
                 </Text>
               </Pressable>
             ) : (
-              <View style={{ flex: 1, minHeight: 64, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.riel, borderRadius: 16, paddingHorizontal: 12, paddingVertical: 8, justifyContent: 'center' }}>
+              <View style={{ flex: 1, minHeight: 64, backgroundColor: color.tarjeta, borderWidth: 1.5, borderColor: color.osc, borderRadius: 4, paddingHorizontal: 12, paddingVertical: 8, justifyContent: 'center',
+                shadowColor: color.osc, shadowOffset: { width: 3, height: 3 }, shadowOpacity: 1, shadowRadius: 0, elevation: 3 }}>
                 <Text style={{ fontSize: 20, fontWeight: '800', color: color.texto }}>{esteMes.length} {esteMes.length === 1 ? 'lugar' : 'lugares'}</Text>
                 <Text style={{ fontSize: 12, color: color.textoSuave }}>para verla este mes</Text>
               </View>
@@ -214,14 +228,13 @@ export default function FichaAve() {
               {muyProbable.length > 0 && (
                 <>
                   <Text style={{ fontSize: 14, fontWeight: '700', color: color.texto }}>Muy probable en {MESES[mes - 1].toLowerCase()} en</Text>
-                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+                  {/* Antes eran cápsulas con nombres; ahora baldosas de papel con la foto del parque. */}
+                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
                     {muyProbable.slice(0, 6).map((d) => (
-                      <Pressable key={d.lugar.properties.id} onPress={() => router.push(`/lugar/${d.lugar.properties.id}`)} accessibilityRole="button"
-                        accessibilityLabel={d.lugar.properties.nombre}
-                        style={{ minHeight: 48, justifyContent: 'center', paddingHorizontal: 16, borderRadius: 99, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.riel }}>
-                        <Text style={{ fontSize: 14, fontWeight: '600', color: color.texto }}>{corto(d.lugar.properties.nombre)}</Text>
-                      </Pressable>
+                      <Baldosa key={d.lugar.properties.id} lugar={d.lugar} titulo={nombreCortoLugar(d.lugar)} detalle={nombreCorto(regionDe(d.lugar))}
+                        onPress={() => router.push(`/lugar/${d.lugar.properties.id}`)} />
                     ))}
+                    {muyProbable.slice(0, 6).length % 3 !== 0 && Array.from({ length: 3 - (muyProbable.slice(0, 6).length % 3) }, (_, k) => <View key={k} style={{ width: '30%', flexGrow: 1, maxWidth: '33%' }} />)}
                   </View>
                 </>
               )}
@@ -235,7 +248,8 @@ export default function FichaAve() {
           {(masLugares ? donde : donde.slice(0, 3)).map((d) => (
             <Pressable key={d.lugar.properties.id} onPress={() => router.push(`/lugar/${d.lugar.properties.id}`)} accessibilityRole="button"
               accessibilityLabel={`${d.lugar.properties.nombre}, ${TEXTO_NIVEL[d.mejorNivel]}`}
-              style={{ backgroundColor: color.tarjeta, borderRadius: 16, padding: 12, gap: 8, borderWidth: 1, borderColor: color.borde }}>
+              style={{ marginBottom: 2 }}>
+              <Papel sombra={2}><View style={{ padding: 12, gap: 8 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                 <View style={{ flex: 1 }}>
                   <Text style={{ fontSize: 16, fontWeight: '700', color: color.texto }}>{corto(d.lugar.properties.nombre)}</Text>
@@ -244,9 +258,9 @@ export default function FichaAve() {
                   </Text>
                 </View>
                 <Text style={{ fontSize: 13, fontWeight: '700', color: nivelColor[d.mejorNivel] }}>{d.mejorNivel === 'muy_probable' ? '● ' : ''}{TEXTO_NIVEL[d.mejorNivel]}</Text>
-                <Ionicons name="chevron-forward" size={20} color={color.bosque} />
               </View>
               <Meses porMes={d.porMes} />
+              </View></Papel>
             </Pressable>
           ))}
           {donde.length > 3 && (
@@ -379,5 +393,21 @@ function BotonFoto({ icono, texto, onPress }: { icono: 'camera' | 'images' | 'tr
       <Ionicons name={icono} size={20} color={color.texto} />
       <Text style={{ fontSize: 13, fontWeight: '700', color: color.texto }}>{texto}</Text>
     </Pressable>
+  );
+}
+
+/** El sello del parque cae sobre la foto como un timbrazo (escala y giro), una vez al abrir. Con "menos movimiento", aparece quieto. */
+function SelloTimbrado({ oido, linea1, fecha }: { oido: boolean; linea1: string; fecha: string }) {
+  const menos = useMenosMovimiento();
+  const v = useRef(new Animated.Value(menos ? 1 : 0)).current;
+  useEffect(() => {
+    if (menos) return;
+    Animated.sequence([Animated.delay(250), Animated.spring(v, { toValue: 1, friction: 5, tension: 120, useNativeDriver: true })]).start();
+  }, [menos, v]);
+  return (
+    <Animated.View pointerEvents="none" style={{ position: 'absolute', top: 14, right: 14, width: 104, height: 104, opacity: v.interpolate({ inputRange: [0, 0.3, 1], outputRange: [0, 1, 1] }),
+      transform: [{ scale: v.interpolate({ inputRange: [0, 1], outputRange: [2.2, 1] }) }, { rotate: v.interpolate({ inputRange: [0, 1], outputRange: ['-30deg', '0deg'] }) }] }}>
+      <Sello oido={oido} linea1={linea1} fecha={fecha} tam={96} />
+    </Animated.View>
   );
 }

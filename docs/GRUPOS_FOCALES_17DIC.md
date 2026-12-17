@@ -38,6 +38,19 @@ Esta vez se revisó **lo demás**: mapa, Cerca de ti, colecciones, buscador, per
 - En la lámina chica el sello del parque corta palabras largas ("Huerque/hue"): menor, queda anotado.
 - El error en los juegos no depende del color: siempre lleva ✓ o ✕.
 
+## Ronda 3 · equipo visual (pedido de Lucas: "que sea mortal")
+
+Nuevos: **Rocío** (dirección de arte), **Bruno** (ilustrador), **Elena** (diseño de juegos), **Simón** (movimiento). Miraron el look de toda la app, menos la entrada y la letra (van en otros hilos).
+
+| Parte | Crítica | Cambio |
+| --- | --- | --- |
+| Ficha del ave, arriba | **Rocío:** "El check amarillo en la foto es de app de tareas. Es tu ave: tiene que sentirse como un timbre." | El **sello del parque cae sobre la foto como un timbrazo** (gira y se asienta), con fecha y lugar. Arriba del nombre, **"LÁMINA N° 094"**, como en el álbum. |
+| Ficha, datos | **Bruno:** "Tres cápsulas sueltas (18-19 cm, Todo el año) parecen filtros." | **Etiqueta de ejemplar de museo**: casillas con borde punteado, TAMAÑO · CUÁNDO · ORIGEN. |
+| Ficha, dónde verla | **Rocío:** "Seis cápsulas con nombres de parques, sin una foto. Los parques son lo más lindo que tenemos." | **Baldosas de papel con la foto de cada parque**, de a tres. "Dónde encontrarla" en tarjetas de papel, sin flechitas. |
+| Perfil | **Elena:** "Las tres cifras son cajitas genéricas; los boletos de misiones sí tienen onda." | Cifras como fichas de papel con sombra dura, que se hunden al tocarlas. |
+| Sopa de aves | **Elena:** "Parece planilla." | **Hoja cuadriculada de libreta** con sombra de papel. |
+| Movimiento | **Simón:** "El ¡Pah! se oye, pero no se ve en la ficha." | El timbrazo del sello; con "menos movimiento" del teléfono aparece quieto. |
+
 ## Lo que queda para que decida Lucas (no se construyó)
 
 - **Ignacia:** "modo clase" (proyectar un juego para todo el curso, sin puntos personales).

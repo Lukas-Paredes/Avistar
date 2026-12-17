@@ -164,7 +164,9 @@ export default function Perfil() {
 function Cifra({ n, texto, icono, onPress }: { n: number; texto: string; icono: keyof typeof Ionicons.glyphMap; onPress: () => void }) {
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${n} ${texto}`}
-      style={{ flex: 1, minHeight: 76, borderRadius: 16, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde, alignItems: 'center', justifyContent: 'center', gap: 2 }}>
+      // Equipo visual: las tres cifras como fichas de papel con sombra dura, igual que láminas y boletos.
+      style={({ pressed }) => ({ flex: 1, minHeight: 76, borderRadius: 4, backgroundColor: color.tarjeta, borderWidth: 1.5, borderColor: color.osc, alignItems: 'center', justifyContent: 'center', gap: 2,
+        shadowColor: color.osc, shadowOffset: { width: 3, height: 3 }, shadowOpacity: 1, shadowRadius: 0, elevation: 3, transform: [{ translateY: pressed ? 2 : 0 }] })}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
         <Ionicons name={icono} size={16} color={color.bosque} />
         <Text style={{ fontSize: 24, fontWeight: '800', color: color.texto }}>{n}</Text>

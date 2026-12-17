@@ -292,13 +292,16 @@ function Sopa({ semilla, alTerminar }: { semilla: number; alTerminar: (b: number
         onResponderRelease={() => { if (arrastre) soltar(arrastre.desde, arrastre.hasta); setArrastre(null); }}
         onResponderTerminate={() => setArrastre(null)}
         accessibilityLabel="Sopa de letras: pasa el dedo sobre un nombre"
-        style={{ flexDirection: 'row', flexWrap: 'wrap', borderRadius: 16, overflow: 'hidden', borderWidth: 2, borderColor: color.osc, backgroundColor: color.tarjeta }}>
+        style={{ flexDirection: 'row', flexWrap: 'wrap', borderRadius: 4, overflow: 'hidden', borderWidth: 2, borderColor: color.osc, backgroundColor: color.tarjeta,
+          // Equipo visual (Elena, juegos): hoja cuadriculada de libreta con sombra de papel, no una planilla.
+          shadowColor: color.osc, shadowOffset: { width: 4, height: 4 }, shadowOpacity: 1, shadowRadius: 0, elevation: 4 }}>
         {letras.map((l, c) => {
           const marcando = trazo.includes(c);
           const fondo = enHallada.has(c) ? color.acento : marcando ? '#9CC7A4' : c === inicio ? color.bosque : c === error ? '#E8A39B' : 'transparent';
           return (
             <View key={c} pointerEvents="none" accessibilityLabel={`Letra ${l}`}
-              style={{ width: `${100 / LADO}%`, aspectRatio: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: fondo }}>
+              style={{ width: `${100 / LADO}%`, aspectRatio: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: fondo,
+                borderRightWidth: c % LADO === LADO - 1 ? 0 : 1, borderBottomWidth: c >= LADO * (LADO - 1) ? 0 : 1, borderColor: `${color.bosque}22` }}>
               <Text style={{ fontSize: 20, fontWeight: '800', color: c === inicio ? '#FFFFFF' : enHallada.has(c) ? color.acentoTexto : color.texto }}>{l}</Text>
             </View>
           );
