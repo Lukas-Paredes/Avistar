@@ -126,7 +126,7 @@ export default function Salir() {
     <View style={{ flex: 1, backgroundColor: color.fondo }}>
       {/* Franja fija bajo la hora del teléfono (lo que sube no queda detrás de la hora). */}
       <View style={{ position: 'absolute', top: 0, left: 0, right: 0, height: arriba, backgroundColor: color.fondo, zIndex: 10, elevation: 10 }} />
-      <ScrollView style={{ flex: 1, marginTop: arriba }} contentContainerStyle={{ paddingBottom: 110, paddingTop: 8 }}>
+      <ScrollView style={{ flex: 1, marginTop: arriba }} contentContainerStyle={{ paddingBottom: 20, paddingTop: 8 }}>
         {/* Cabecera: "Salir", dónde y cuándo; buscar y tu perfil */}
         <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, gap: 10 }}>
           <View style={{ flex: 1 }}>
@@ -264,7 +264,7 @@ export default function Salir() {
         </Pressable>
 
         <Pressable onPress={() => router.push('/creditos')} accessibilityRole="button"
-          style={{ flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'center', marginTop: 22, minHeight: 44 }}>
+          style={{ flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'center', marginTop: 10, minHeight: 44 }}>
           <Ionicons name="information-circle-outline" size={16} color={color.textoSuave} />
           <Text style={{ color: color.textoSuave, fontSize: 12 }}>Fotos con licencia libre: créditos en ⓘ{distancias ? ' · km en línea recta' : ''}</Text>
         </Pressable>

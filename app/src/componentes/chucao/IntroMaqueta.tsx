@@ -50,7 +50,8 @@ const CHU = { w: 72.75 * 1.7, h: CHU_IMG_H + PATA, img: CHU_IMG_H, x: 180 - (72.
 const TINTA_PATA = '#372920'; // el mismo café del contorno del chucao de fieltro
 const LH = 690;
 
-export function IntroMaqueta({ alAbrir, alTerminar }: { alAbrir?: () => void; alTerminar: () => void }) {
+/** esperar: la app de fondo todavía se está armando; la entrada muestra su primer cuadro quieto y no parte hasta que termine. */
+export function IntroMaqueta({ esperar = false, alTerminar }: { esperar?: boolean; alTerminar: () => void }) {
   const { width: W, height: H } = useWindowDimensions();
   const menos = useMenosMovimiento();
   const s = Math.max(W / LW, H / LH); // como "cover": llena la pantalla y recorta lo que sobra
@@ -73,6 +74,10 @@ export function IntroMaqueta({ alAbrir, alTerminar }: { alAbrir?: () => void; al
   const [listo, setListo] = useState(menos);
   const [cargado, setCargado] = useState(false);
   const [dibujado, setDibujado] = useState(false);
+  // Parte recién cuando el primer cuadro ya está en pantalla Y la app de fondo terminó de armarse: así el trabajo
+  // pesado de armar Explorar pasa escondido detrás del primer cuadro quieto (parece la carga), no en medio de la animación
+  // ni al final, antes de "Toca para comenzar" (Lucas, 17 dic: "uno o dos segundos al final que se pega").
+  const arranca = dibujado && !esperar;
   const saliendo = useRef(false);
   // La entrada se ve entera cada vez (Lucas, 17 dic: el atajo de la segunda vez la cortaba a la mitad).
   // Un toque la salta en cualquier momento una vez que las listas cargaron.
@@ -81,6 +86,7 @@ export function IntroMaqueta({ alAbrir, alTerminar }: { alAbrir?: () => void; al
   // cosas mientras"): listas del sur, hoja del mes, aves de cada región y el muro de muestra. Va en trozos chicos,
   // con pausas, para no trabar la animación; si algo falla, se calcula al llegar.
   useEffect(() => {
+    if (!arranca) return;
     const mes = mesActual();
     const pasos: (() => void)[] = [
       () => { lugaresDelSur(); especiesDelSur(); },
@@ -96,22 +102,13 @@ export function IntroMaqueta({ alAbrir, alTerminar }: { alAbrir?: () => void; al
       if (i < pasos.length) tarea = setTimeout(siguiente, 250);
       else setCargado(true);
     };
-    tarea = setTimeout(siguiente, 1500); // después de que se abrió el telón y se armaron las pantallas
+    tarea = setTimeout(siguiente, 1500); // después de que se abrió el telón
     return () => clearTimeout(tarea);
-  }, []);
+  }, [arranca]);
 
-  // Avisa cuando el cartel ya cayó (4,3 s después del primer cuadro): recién ahí la app arma sus pantallas por detrás.
-  // Antes era a 1,2 s y en el teléfono de Lucas armar Explorar trababa la entrada justo antes del cartel (17 dic).
-  const avisado = useRef(false);
-  useEffect(() => {
-    if (!dibujado && !menos) return;
-    const t = setTimeout(() => { if (!avisado.current) { avisado.current = true; alAbrir?.(); } }, menos ? 0 : 4300);
-    return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dibujado, menos]);
 
   useEffect(() => {
-    if (!dibujado || menos) return;
+    if (!arranca || menos) return;
     const nativo = { useNativeDriver: true };
     const principal = Animated.parallel([
       // Todo parte de inmediato: en la revisión cuadro a cuadro, el primer segundo se veía congelado
@@ -156,7 +153,7 @@ export function IntroMaqueta({ alAbrir, alTerminar }: { alAbrir?: () => void; al
     const t2 = setTimeout(() => sonar('saludo'), 3450);
     return () => { principal.stop(); meceLoop.stop(); mece2Loop.stop(); saltoLoop.stop(); clearTimeout(t); clearTimeout(t2); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dibujado, menos]);
+  }, [arranca, menos]);
 
   const puede = listo && cargado;
   useEffect(() => {

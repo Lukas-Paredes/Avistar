@@ -28,8 +28,11 @@ function AbrirAviso() {
   return null;
 }
 
-function Navegacion({ clave }: { clave: string }) {
+function Navegacion({ clave, alMontar }: { clave: string; alMontar?: () => void }) {
   const { noche } = useAjustes();
+  // Avisa una vez que las pantallas ya están armadas (la entrada espera esto para partir).
+  useEffect(() => { alMontar?.(); // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   return (
     <>
       {Platform.OS !== 'web' && <AbrirAviso />}
@@ -84,21 +87,25 @@ export default function Raiz() {
   // Entrada animada (teatro de títeres con el chucao) al abrir la app. En web no va, salvo para revisarla
   // cuadro por cuadro con ?intro en la dirección (así la probamos sin teléfono).
   const [intro, setIntro] = useState(Platform.OS !== 'web' || (typeof location !== 'undefined' && location.search.includes('intro')));
-  // Las pantallas de verdad (Explorar y el resto) se arman recién cuando el telón ya se abrió: si se arman junto con la
-  // entrada, ese trabajo pesado deja la entrada pegada un segundo al empezar (Lucas lo vio en el teléfono, 17 dic).
-  // Mientras tanto la entrada anima con el driver nativo, así que armar las pantallas por detrás no la traba.
-  const [escena, setEscena] = useState(!intro);
+  // Las pantallas de verdad (Explorar y el resto) se arman desde el principio, junto con la entrada, pero la entrada
+  // no parte hasta que estén armadas: muestra su primer cuadro quieto (la noche) mientras tanto. Armarlas a mitad de la
+  // animación o al final la dejaba pegada uno o dos segundos (Lucas lo vio en el teléfono, 17 dic). Por si el aviso
+  // nunca llega, la entrada parte igual a los 3 s.
+  const [appLista, setAppLista] = useState(!intro);
+  useEffect(() => {
+    if (appLista) return;
+    const t = setTimeout(() => setAppLista(true), 3000);
+    return () => clearTimeout(t);
+  }, [appLista]);
   if (!cargadas) return null;
   return (
     <>
-    {escena && (
-      <ProveedorEstado>
-        <ProveedorUbicacion>
-          <ProveedorAjustes>{(clave) => <Navegacion clave={clave} />}</ProveedorAjustes>
-        </ProveedorUbicacion>
-      </ProveedorEstado>
-    )}
-    {intro && <Intro alAbrir={() => setEscena(true)} alTerminar={() => setIntro(false)} />}
+    <ProveedorEstado>
+      <ProveedorUbicacion>
+        <ProveedorAjustes>{(clave) => <Navegacion clave={clave} alMontar={() => setAppLista(true)} />}</ProveedorAjustes>
+      </ProveedorUbicacion>
+    </ProveedorEstado>
+    {intro && <Intro esperar={!appLista} alTerminar={() => setIntro(false)} />}
     </>
   );
 }
