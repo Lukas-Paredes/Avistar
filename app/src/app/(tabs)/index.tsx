@@ -26,6 +26,7 @@ import { Image } from 'expo-image';
 import type { Especie, Lugar } from '../../datos/tipos';
 import { color } from '../../tema';
 import { t as tr } from '../../i18n';
+import { claveFoto } from '../../componentes/claveFoto';
 
 function Titulo({ texto, detalle }: { texto: string; detalle?: string }) {
   return (
@@ -301,7 +302,7 @@ function MuroMezclado() {
             style={{ width: '47%', flexGrow: 1, maxWidth: '49%' }}>
             <Papel>
               <View style={{ aspectRatio: 1, backgroundColor: color.riel }}>
-                <Image source={fuenteFoto(e)} style={{ width: '100%', height: '100%' }} contentFit="cover" accessibilityLabel={tr(e.nombre_comun)} />
+                <Image source={fuenteFoto(e)} recyclingKey={claveFoto(fuenteFoto(e))} style={{ width: '100%', height: '100%' }} contentFit="cover" accessibilityLabel={tr(e.nombre_comun)} />
                 <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: color.osc, paddingHorizontal: 9, paddingVertical: 7 }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                     <Text style={{ flex: 1, fontSize: 17, fontWeight: '800', color: '#FFFFFF', lineHeight: 20 }} numberOfLines={1}>{e.nombre_comun}</Text>

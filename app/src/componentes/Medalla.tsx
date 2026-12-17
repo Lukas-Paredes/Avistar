@@ -7,6 +7,7 @@ import { fuenteFoto } from '../datos';
 import type { Especie } from '../datos/tipos';
 import { color } from '../tema';
 import { Text } from './Texto';
+import { claveFoto } from './claveFoto';
 
 export function Medalla({ ave, pct, ganada, tinte, tam = 120, numero }: { ave?: Especie; pct: number; ganada: boolean; tinte: string; tam?: number; numero?: number }) {
   const borde = 9;
@@ -31,7 +32,7 @@ export function Medalla({ ave, pct, ganada, tinte, tam = 120, numero }: { ave?: 
           )}
         </Svg>
         <View style={{ width: interior, height: interior, borderRadius: interior / 2, overflow: 'hidden', backgroundColor: color.borde }}>
-          {foto && <Image source={foto} style={{ width: '100%', height: '100%', opacity: ganada ? 1 : 0.35 }} contentFit="cover" />}
+          {foto && <Image source={foto} recyclingKey={claveFoto(foto)} style={{ width: '100%', height: '100%', opacity: ganada ? 1 : 0.35 }} contentFit="cover" />}
         </View>
         {ganada && (
           <View style={{ position: 'absolute', right: 2, bottom: 6, width: 30, height: 30, borderRadius: 15, backgroundColor: tinte, borderWidth: 3, borderColor: color.tarjeta,

@@ -256,7 +256,7 @@ export function IntroMaqueta({ alAbrir, alTerminar }: { alAbrir?: () => void; al
         </View>
         <Telon ancho={W} alto={H} quieto={menos} />
         {/* El cartel de madera baja colgado de sus hilos y se mece un poquito, como el chucao. */}
-        <Animated.View pointerEvents="none" style={{ position: 'absolute', top: H * 0.08, left: 0, right: 0, alignItems: 'center',
+        <Animated.View pointerEvents="none" style={{ position: 'absolute', top: H * 0.135, left: 0, right: 0, alignItems: 'center',
           transform: [{ translateY: marca.interpolate({ inputRange: [0, 1], outputRange: [-H * 0.4, 0] }) },
             { rotate: cartelGiro.interpolate({ inputRange: [-3, 3], outputRange: ['-3deg', '3deg'] }) }, { rotate: giroSol }] }}>
           <CartelMadera hilo={HILO} alturaHilo={H} />
