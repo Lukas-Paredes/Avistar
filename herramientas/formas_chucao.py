@@ -247,7 +247,9 @@ def escribir():
     (SALIDA_SVG / "android-icon-foreground.svg").write_text(_svg(100, f'<g transform="translate(19 16) scale(0.62)">{patas()}{svg_chucao(uid="f")}</g>'))
     (SALIDA_SVG / "android-icon-background.svg").write_text(_svg(100, f'<rect width="100" height="100" fill="{navy}"/>'))
     (SALIDA_SVG / "android-icon-monochrome.svg").write_text(_svg(100, f'<g transform="translate(19 16) scale(0.62)">{patas("#FFFFFF")}{svg_chucao(uid="m", tinta="#FFFFFF", borde="none")}</g>'))
-    (SALIDA_SVG / "splash-icon.svg").write_text(_svg(100, f'<g transform="translate(5 5) scale(0.9)">{patas()}{svg_chucao(uid="s")}</g>'))
+    # Pantalla de carga: Android 12+ recorta el dibujo en un círculo (solo se ve el 2/3 central), así que el chucao
+    # va chico y al centro para que no se le corten la cola ni las patas (Lucas, 17 dic: "la pantalla de carga se corta").
+    (SALIDA_SVG / "splash-icon.svg").write_text(_svg(100, f'<g transform="translate(13.4 15.5) scale(0.6)">{patas()}{svg_chucao(uid="s")}</g>'))
     (SALIDA_SVG / "logo.svg").write_text(_svg(100, f'<g transform="translate(5 5) scale(0.9)">{patas()}{svg_chucao(uid="l", borde="#FFFFFF")}</g>'))
     (SALIDA_SVG / "logo_blanco.svg").write_text(_svg(100, f'<g transform="translate(5 5) scale(0.9)">{patas("#FFFFFF")}{svg_chucao(uid="b", tinta="#FFFFFF", borde="#1E2B57")}</g>'))
     (SALIDA_SVG / "favicon.svg").write_text(_svg(100, f'<rect width="100" height="100" rx="23" fill="{navy}"/><g transform="translate(8 6) scale(0.84)">{patas()}{svg_chucao(uid="v")}</g>'))
