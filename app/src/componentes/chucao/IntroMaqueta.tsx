@@ -86,8 +86,10 @@ export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
     const principal = Animated.parallel([
       // Todo parte de inmediato: en la revisión cuadro a cuadro, el primer segundo se veía congelado
       // (el sol subía escondido detrás del cerro y la noche tardaba en aclarar).
-      Animated.timing(noche, { toValue: 0, duration: 3600, delay: 0, easing: cuadros(3600, Easing.inOut(Easing.quad)), ...nativo }),
-      Animated.timing(estrellas, { toValue: 0, duration: 2600, delay: 200, easing: cuadros(2600), ...nativo }),
+      // La luz (noche que aclara, estrellas que se apagan) cambia continua, sin saltitos: a saltos se veía como lag
+      // (Lucas, 17 dic). El stop motion queda solo para lo que se mueve: sol, nubes y chucao.
+      Animated.timing(noche, { toValue: 0, duration: 3600, delay: 0, easing: Easing.inOut(Easing.quad), ...nativo }),
+      Animated.timing(estrellas, { toValue: 0, duration: 2600, delay: 200, easing: Easing.inOut(Easing.quad), ...nativo }),
       Animated.timing(sol, { toValue: 0, duration: 3200, delay: 0, easing: cuadros(3200, Easing.bezier(0.3, 0.7, 0.3, 1)), ...nativo }),
       Animated.timing(entra, { toValue: 0, duration: 1600, delay: 1900, easing: cuadros(1600, Easing.bezier(0.25, 1.25, 0.5, 1)), ...nativo }),
       Animated.timing(marca, { toValue: 1, duration: 800, delay: 3300, ...nativo }),
