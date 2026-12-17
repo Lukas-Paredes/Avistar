@@ -23,3 +23,12 @@ export function semana(d = new Date()) {
   const inicio = new Date(Date.UTC(x.getUTCFullYear(), 0, 1));
   return Math.ceil(((x.getTime() - inicio.getTime()) / 864e5 + 1) / 7);
 }
+
+/** "Este mes": una sola hoja según la estación. Verano: las que llegaron (estivales, habituales del sur).
+ *  Marzo-abril: las que se van. Resto del año: las de todo el año más fáciles de ver ahora. */
+export function hojaDelMes(mes: number, deTodoElAno: () => Especie[]): { titulo: string; frase: string; aves: Especie[] } {
+  const estivales = especies.filter((e) => e.estatus === 'visitante_estival' && e.zona_piloto === 'habitual' && e.foto && !e.sensible && e.meses_presente?.includes(mes));
+  if (estivales.length >= 4 && [3, 4].includes(mes)) return { titulo: 'Se van en marzo', frase: 'Últimas semanas para verlas antes de que viajen al norte.', aves: estivales };
+  if (estivales.length >= 4) return { titulo: 'Llegaron con el verano', frase: 'Están hasta marzo y después se van.', aves: estivales };
+  return { titulo: 'Las de todo el año', frase: 'Viven aquí siempre: las más fáciles de ver este mes.', aves: deTodoElAno().slice(0, 12) };
+}

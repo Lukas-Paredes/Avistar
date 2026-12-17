@@ -3,7 +3,6 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Linking, Pressable, ScrollView, View } from 'react-native';
-import { Pestanas } from '../../componentes/Pestanas';
 import { Text } from '../../componentes/Texto';
 import { useEstado } from '../../almacen/Estado';
 import { useUbicacion } from '../../almacen/Ubicacion';
@@ -18,6 +17,8 @@ import { FranjaPlumaje } from '../../componentes/Marca';
 import { FotoAve } from '../../componentes/FotoAve';
 import { especie, MESES, mesActual, TEXTO_NIVEL, textoDe } from '../../datos';
 import { dondeVerAve, nombreCorto, PILOTO, regionDe, regionesDe } from '../../datos/explorar';
+import { descripcionCorta } from '../../datos/pistas';
+import { BarraAbajo } from '../../componentes/BarraAbajo';
 import { color, nivelColor } from '../../tema';
 
 const CATEGORIA: Record<string, string> = {
@@ -50,10 +51,9 @@ const ESTATUS: Record<string, string> = {
 };
 
 export default function FichaAve() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, lugar: lugarDesde } = useLocalSearchParams<{ id: string; lugar?: string }>();
   const { vistas } = useEstado();
   const { distancias } = useUbicacion();
-  const [pestana, setPestana] = useState<'conocer' | 'donde' | 'vive'>('conocer');
   const [masLugares, setMasLugares] = useState(false);
   const [verCreditos, setVerCreditos] = useState(false);
   const [elegirFoto, setElegirFoto] = useState(false);
@@ -78,7 +78,6 @@ export default function FichaAve() {
   const cercanos = conKm(probablesMes.length ? probablesMes : esteMes.length ? esteMes : donde);
   const masCerca = cercanos[0];
   const chile = e.conservacion.chile?.categoria;
-  const cat = chile ?? e.conservacion.uicn?.categoria;
   const chips = [e.endemica ? 'Solo existen en Chile' : null, texto?.tamano ?? null, e.estatus ? ESTATUS[e.estatus] : null].filter(Boolean) as string[];
   const amenazada = !!chile && ['CR', 'EN', 'VU'].includes(chile);
   const corto = nombreSinTipo;
@@ -145,62 +144,17 @@ export default function FichaAve() {
           )}
           {!e.sonido && <Text style={{ fontSize: 14, color: color.textoSuave }}>Aún sin canto: todavía no encontramos una grabación con licencia libre.</Text>}
 
-          {/* ¿Dónde la encuentro? El lugar más cercano para verla, a la vista sin buscar */}
-          <Pressable onPress={() => setPestana('donde')} accessibilityRole="button"
-            accessibilityLabel={masCerca ? `Dónde la encuentro: ${masCerca.lugar.properties.nombre}, ${textoDistancia(masCerca.km)}` : 'Dónde la encuentro'}
-            style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 56, paddingHorizontal: 14, borderRadius: 16, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde }}>
-            <Ionicons name="navigate-outline" size={20} color={color.bosque} />
-            <View style={{ flex: 1 }}>
-              <Text style={{ fontSize: 16, fontWeight: '800', color: color.texto }}>¿Dónde la encuentro?</Text>
-              <Text style={{ fontSize: 13, color: color.textoSuave }} numberOfLines={1}>
-                {masCerca ? `Más cerca: ${corto(masCerca.lugar.properties.nombre)}, ${textoDistancia(masCerca.km)}` : `${esteMes.length} ${esteMes.length === 1 ? 'lugar' : 'lugares'} para verla este mes`}
-              </Text>
-            </View>
-            <Ionicons name="chevron-forward" size={20} color={color.textoSuave} />
-          </Pressable>
-
-          {/* Pestañas de la ficha */}
-          <Pestanas opciones={[['conocer', 'Conocer'], ['donde', 'Dónde verla'], ['vive', 'Cómo vive']] as const} valor={pestana} onCambio={setPestana} />
-
-          {pestana === 'conocer' && (
-            <View style={{ gap: 14 }}>
-              <TiraMeses donde={dondeBase} />
-              <Bloques titulo="Cómo reconocerla" secciones={texto?.bloques?.reconocer} resumen={texto?.resumen} />
-              {texto?.bloques?.sabias?.[0] && (
-                <View style={{ backgroundColor: color.acento, borderRadius: 16, padding: 14, gap: 4 }}>
-                  <Text style={{ fontSize: 16, fontWeight: '800', color: color.acentoTexto }}>¿Sabías?</Text>
-                  <Text style={{ fontSize: 15, lineHeight: 21, color: color.acentoTexto }} numberOfLines={4}>{texto.bloques.sabias[0].texto}</Text>
-                </View>
-              )}
-              {/* Solo se muestra el estado que tiene dato real (MMA en Chile, UICN en el mundo); sin dato, no se dice nada. */}
-              {(chile || e.conservacion.uicn?.categoria || texto?.bloques?.estado?.[0]) && (
-              <View style={{ gap: 6 }}>
-                <Text style={{ fontSize: 18, fontWeight: '800', color: color.texto }} accessibilityRole="header">Cómo está</Text>
-                {(chile || e.conservacion.uicn?.categoria) && (
-                <Text style={{ fontSize: 16, fontWeight: '700', color: amenazada ? color.tierra : color.texto }}>
-                  {[chile ? `En Chile: ${CATEGORIA[chile] ?? chile}` : null,
-                    e.conservacion.uicn?.categoria ? `En el mundo: ${CATEGORIA[e.conservacion.uicn.categoria] ?? e.conservacion.uicn.categoria}` : null].filter(Boolean).join(' · ')}
-                </Text>
-                )}
-                {texto?.bloques?.estado?.[0] && <Text style={{ fontSize: 15, lineHeight: 21, color: color.texto }} numberOfLines={5}>{texto.bloques.estado[0].texto}</Text>}
-              </View>
-              )}
-            </View>
+          {/* Cómo es: una descripción corta, se dice y punto. El resto, en "Leer más". */}
+          <Descripcion id={e.id} texto={texto} />
+          {/* Solo el estado que tiene dato real (MMA en Chile, UICN en el mundo); sin dato, no se dice nada. */}
+          {(chile || e.conservacion.uicn?.categoria) && (
+            <Text style={{ fontSize: 15, fontWeight: '700', color: amenazada ? color.tierra : color.textoSuave }}>
+              {[chile ? `En Chile: ${CATEGORIA[chile] ?? chile}` : null,
+                e.conservacion.uicn?.categoria ? `En el mundo: ${CATEGORIA[e.conservacion.uicn.categoria] ?? e.conservacion.uicn.categoria}` : null].filter(Boolean).join(' · ')}
+            </Text>
           )}
+          <TiraMeses donde={dondeBase} />
 
-          {pestana === 'vive' && (
-            <View style={{ gap: 14 }}>
-              {texto?.bloques?.vive?.length ? texto.bloques.vive.map((s, i) => (
-                <Bloques key={i} titulo={s.titulo} secciones={[s]} />
-              )) : <Bloques titulo="Cómo vive" secciones={undefined} resumen={texto?.resumen} />}
-              {e.sensible && <Text style={{ fontSize: 14, color: color.textoSuave }}>Ave sensible: no mostramos dónde anida. Mírala de lejos y sin molestarla.</Text>}
-            </View>
-          )}
-
-          {pestana === 'donde' && (<>
-          {texto?.bloques?.habitat?.[0] && (
-            <Text style={{ fontSize: 15, lineHeight: 21, color: color.texto }} numberOfLines={3}>{texto.bloques.habitat[0].texto}</Text>
-          )}
           <View style={{ flexDirection: 'row', gap: 10 }}>
             {masCerca ? (
               <Pressable onPress={() => router.push(`/lugar/${masCerca.lugar.properties.id}`)} accessibilityRole="button"
@@ -289,8 +243,6 @@ export default function FichaAve() {
             </Pressable>
           )}
 
-          </>)}
-
           <Pressable onPress={() => setVerCreditos(!verCreditos)} accessibilityRole="button" style={{ minHeight: 48, justifyContent: 'center' }}>
             <Text style={{ fontSize: 12, color: color.textoSuave }}>
               {e.foto ? `Foto: ${e.foto.autor}, ${e.foto.licencia} · ` : ''}<Text style={{ fontSize: 12, color: color.textoSuave, textDecorationLine: 'underline' }}>{verCreditos ? 'Ocultar créditos' : 'Créditos'}</Text>
@@ -311,16 +263,9 @@ export default function FichaAve() {
         </View>
       </ScrollView>
 
-      {/* Anotar avistamiento, fijo abajo */}
-      <View style={{ paddingHorizontal: 16, paddingTop: 10, paddingBottom: 12, gap: 6, backgroundColor: color.fondo, borderTopWidth: 1, borderColor: color.borde }}>
-        <Pressable onPress={() => router.push(`/anotar?especie=${e.id}`)} accessibilityRole="button" accessibilityLabel={`Anotar avistamiento de ${e.nombre_comun}`}
-          style={({ pressed }) => ({ minHeight: 54, borderRadius: 18, backgroundColor: color.acento, borderWidth: 1.5, borderColor: color.osc,
-            alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8, opacity: pressed ? 0.85 : 1 })}>
-          {vista && <Ionicons name="checkmark-circle" size={22} color={color.acentoTexto} />}
-          <Text style={{ fontSize: 18, fontWeight: '800', color: color.acentoTexto }}>{vista ? 'Ya la viste · Marcar otra vez' : 'Marcar avistamiento'}</Text>
-        </Pressable>
-        <Text style={{ fontSize: 12, color: color.textoSuave, textAlign: 'center' }}>Avista a distancia. Si se va, se fue.</Text>
-      </View>
+      {/* Barra de abajo con el botón de marcar esta ave */}
+      <BarraAbajo marcar={() => router.push(`/anotar?especie=${e.id}${lugarDesde ? `&lugar=${lugarDesde}` : ''}`)}
+        etiquetaMarcar={vista ? 'Marcar otra vez' : 'Marcar'} nota="Avista a distancia. Si se va, se fue." />
     </View>
   );
 }
@@ -334,18 +279,33 @@ function Enlace({ texto, url }: { texto: string; url: string }) {
 }
 
 /** Texto de Wikipedia en bloques: muestra el primero corto y el resto con "Leer más". */
-function Bloques({ titulo, secciones, resumen }: { titulo: string; secciones?: { titulo: string; texto: string }[]; resumen?: string }) {
+/** Descripción corta con nuestras palabras o el resumen: dos frases. "Leer más" abre el resto del texto, sin títulos raros. */
+function Descripcion({ id, texto }: { id: string; texto?: { resumen?: string; bloques?: Record<string, { titulo: string; texto: string }[] | undefined> } }) {
   const [leerMas, setLeerMas] = useState(false);
-  const cuerpo = secciones?.length ? secciones.map((s) => s.texto).join('\n\n') : resumen;
-  if (!cuerpo) return null;
-  const largo = cuerpo.length > 110;
+  // Primero cómo se ve (reconocer), después lo general; el párrafo taxonómico de Wikipedia queda para "Leer más".
+  const b = texto?.bloques ?? {};
+  const orden = ['reconocer', 'vive', 'habitat', 'sabias', 'estado'];
+  const bloques = [...orden.map((k) => b[k]), ...Object.entries(b).filter(([k]) => !orden.includes(k)).map(([, v]) => v)];
+  const todos = [...(bloques[0] ?? []).map((x) => x.texto), texto?.resumen, ...bloques.slice(1).flatMap((s) => (s ?? []).map((x) => x.texto))]
+    .filter((x): x is string => !!x && x.trim().length > 0);
+  const unicos = todos.filter((x, i) => todos.findIndex((y) => y.slice(0, 60) === x.slice(0, 60)) === i);
+  const propia = descripcionCorta(id);
+  if (!unicos.length && !propia) return null;
+  let corto = propia ?? '';
+  let resto = unicos;
+  if (!propia) {
+    const frases = unicos[0].match(/[^.!?]+[.!?]+(\s|$)/g) ?? [unicos[0]];
+    for (const f of frases) { if ((corto + f).length > 240 && corto) break; corto += f; }
+    corto = corto.trim();
+    resto = [unicos[0].slice(corto.length).trim(), ...unicos.slice(1)].filter(Boolean);
+  }
   return (
-    <View style={{ gap: 6 }}>
-      <Text style={{ fontSize: 18, fontWeight: '800', color: color.texto }} accessibilityRole="header">{titulo}</Text>
-      <Text style={{ fontSize: 16, lineHeight: 23, color: color.texto }} numberOfLines={leerMas || !largo ? undefined : 2}>{cuerpo}</Text>
-      {largo && (
+    <View style={{ gap: 4 }}>
+      <Text style={{ fontSize: 17, lineHeight: 25, color: color.texto }}>{corto}</Text>
+      {leerMas && resto.map((r, i) => <Text key={i} style={{ fontSize: 15, lineHeight: 22, color: color.texto, marginTop: 8 }}>{r}</Text>)}
+      {resto.length > 0 && (
         <Pressable onPress={() => setLeerMas(!leerMas)} accessibilityRole="button" accessibilityState={{ expanded: leerMas }}
-          style={{ minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+          style={{ minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
           <Ionicons name={leerMas ? 'chevron-up' : 'chevron-down'} size={18} color={color.bosque} />
           <Text style={{ color: color.bosque, fontWeight: '800', fontSize: 15 }}>{leerMas ? 'Leer menos' : 'Leer más'}</Text>
         </Pressable>

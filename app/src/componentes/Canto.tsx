@@ -43,6 +43,13 @@ export function Canto({ sonido, nombre, sobreFoto }: { sonido: Credito; nombre: 
   const cargando = bajando || (cargado.current && estado.isBuffering && !sonando);
   const avance = estado.duration ? Math.min(1, estado.currentTime / estado.duration) : 0;
   useEffect(() => () => { if (sonandoAhora === player) sonandoAhora = null; }, [player]);
+  // Si el botón pasa a otra ave (juegos, pager de aves), se olvida el canto anterior y se detiene.
+  useEffect(() => {
+    if (!cargado.current) return;
+    cargado.current = false;
+    try { player.pause(); } catch { /* ya no existe */ }
+    setError(false);
+  }, [sonido.archivo, player]);
 
   const tocar = async () => {
     pasito('canto');

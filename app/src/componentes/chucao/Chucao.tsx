@@ -23,7 +23,7 @@ export function trajeDelPlumaje(): Traje {
 }
 
 export function Chucao({
-  tamano = 120, traje = 'natural', tinta, pose = 'parado', borde, animacion = null, mirar = 'derecha', parpadea = true, style, etiqueta,
+  tamano = 120, traje = 'natural', tinta, pose = 'parado', borde, animacion = null, mirar = 'derecha', parpadea = true, style, etiqueta, patas = true,
 }: {
   tamano?: number;
   /** natural, plumaje (el elegido en Ajustes) o un traje fijo. */
@@ -39,6 +39,8 @@ export function Chucao({
   style?: ViewStyle;
   /** Texto para lector de pantalla; sin etiqueta el dibujo es decorativo. */
   etiqueta?: string;
+  /** Patitas (sí en pantallas; el ícono de la app no las lleva). */
+  patas?: boolean;
 }) {
   const id = `ch${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const menos = useMenosMovimiento();
@@ -96,6 +98,12 @@ export function Chucao({
         <G transform="translate(5 5) scale(0.9)">
           <Path d={C.colaAtras.d} transform={`translate(${C.colaAtras.x} ${C.colaAtras.y}) rotate(${p.colaAtras})`} fill={t('colaAtras')} stroke={fondo} strokeWidth={1.6} />
           <Path d={C.colaFrente.d} transform={`translate(${C.colaFrente.x} ${C.colaFrente.y}) rotate(${p.colaFrente})`} fill={t('cuerpo')} stroke={fondo} strokeWidth={1.6} />
+          {patas && (
+            <G stroke={tinta ?? '#3B3631'} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" fill="none">
+              <Path d="M55 79 L53 93 M53 93 L47 94 M53 93 L59 94" />
+              <Path d="M65 79 L66 93 M66 93 L60 94 M66 93 L72 94" />
+            </G>
+          )}
           <Path d={C.cuerpo} fill={t('cuerpo')} />
           {!tinta && (
             <G clipPath={`url(#${id})`}>
@@ -103,6 +111,9 @@ export function Chucao({
               <Ellipse cx={C.mejilla.cx} cy={C.mejilla.cy} rx={C.mejilla.rx} ry={C.mejilla.ry} fill={t('mejilla')} />
               <Path d={C.pecho} fill={t('pecho')} />
               {C.zigzag.map((d) => <Path key={d} d={d} stroke={t('zigzag')} strokeWidth={1.7} fill="none" strokeLinejoin="round" strokeLinecap="round" />)}
+              {/* Ala plegada: un tono más oscuro que el cuerpo, con dos plumas marcadas */}
+              <Path d="M51 44 C61 43 67 53 65 63 C63 72 53 75 44 71 C39 67 41 52 51 44 Z" fill="rgba(35,22,12,0.30)" />
+              <Path d="M45 63 C51 66 57 66 62 62 M44 56 C50 59 56 59 62 55" stroke="rgba(255,255,255,0.22)" strokeWidth={1.4} fill="none" strokeLinecap="round" />
             </G>
           )}
           {!tinta && <Path d={C.ceja} stroke={t('ceja')} strokeWidth={3.2} fill="none" strokeLinecap="round" />}

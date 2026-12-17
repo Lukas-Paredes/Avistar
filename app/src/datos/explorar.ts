@@ -191,7 +191,11 @@ export function lugarDePortada(region: string) {
   if (!cachePortada.has(region)) cachePortada.set(region, lugarDePortadaSinCache(region));
   return cachePortada.get(region);
 }
+// Portadas elegidas a mano cuando la automática no representa la región (Lucas, 17 dic: La Araucanía salía con un salar).
+const PORTADA_REGION: Record<string, string> = { 'Región de La Araucanía': 'parque-nacional-conguillio' };
 function lugarDePortadaSinCache(region: string) {
+  const elegido = PORTADA_REGION[region];
+  if (elegido) { const l = lugaresDeRegion(region).find((x) => x.properties.id === elegido); if (l) return l; }
   return lugaresDeRegion(region).filter((l) => fichaLugar(l.properties.id)?.foto)
     .sort((a, b) => Number(b.properties.tipo === 'parque') - Number(a.properties.tipo === 'parque') ||
       presenciaDe({ lugar: b.properties.id }).length - presenciaDe({ lugar: a.properties.id }).length)[0];
@@ -244,10 +248,15 @@ export function avesMasCercanas(distancias: Map<string, number>, mes: number) {
 
 /** Foto de reemplazo para un lugar sin foto: un ave muy probable ahí este mes (nunca una sensible o amenazada). */
 const portadas = new Map<string, Especie | null>();
+const portadasUsadas = new Set<string>();
 export function aveDePortadaDeLugar(lugarId: string): Especie | null {
   if (!portadas.has(lugarId)) {
+    // Cada lugar con un ave distinta: así los humedales sin foto no muestran todos el mismo chincol.
     const todas = avesDelLugar(lugarId, mesActual()).filter((a) => a.especie.foto && !a.especie.sensible);
-    portadas.set(lugarId, (todas.find((a) => a.nivelMes === 'muy_probable') ?? todas[0])?.especie ?? null);
+    const libres = todas.filter((a) => !portadasUsadas.has(a.especie.id));
+    const e = (libres.find((a) => a.nivelMes === 'muy_probable') ?? libres[0] ?? todas[0])?.especie ?? null;
+    if (e) portadasUsadas.add(e.id);
+    portadas.set(lugarId, e);
   }
   return portadas.get(lugarId)!;
 }
