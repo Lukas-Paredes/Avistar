@@ -50,10 +50,10 @@ export function BarraAbajo({ marcar, etiquetaMarcar = 'Marcar', nota }: { marcar
   );
 }
 
-/** Flecha ← grande para volver (pantallas para mirar). */
+/** Flecha ← grande para volver (pantallas para mirar). Si no hay a dónde volver, lleva a Explorar: nunca quedas atrapado. */
 export function BotonVolver() {
   return (
-    <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Volver" hitSlop={8}
+    <Pressable onPress={() => (router.canGoBack() ? router.back() : irAPestana('/'))} accessibilityRole="button" accessibilityLabel="Volver" hitSlop={8}
       style={{ minWidth: 48, minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 2, marginLeft: Platform.OS === 'web' ? 8 : -4 }}>
       <Ionicons name="arrow-back" size={30} color={color.texto} />
     </Pressable>

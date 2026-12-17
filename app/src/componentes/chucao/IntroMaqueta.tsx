@@ -1,6 +1,6 @@
 // Entrada al abrir la app como un teatro de títeres hecho en casa (fondo "maqueta", elegido por Lucas el 17 dic):
 // noche con estrellas que aclara, el sol de fieltro sube por su hilo, las nubes de lana se mecen,
-// el chucao aparece en su palito y salta; después "Avistar" y "Toca para comenzar".
+// el chucao baja colgado de dos hilos como títere, grande y adelante, y salta; después "Avistar" y "Toca para comenzar".
 // Las capas son imágenes nuestras (dibujadas en SVG por el equipo, ideas/album_laminas) y se mueven con el driver nativo:
 // nada se redibuja mientras anima, así no se traba en teléfonos lentos. Se mueve a saltitos, como stop motion.
 // Mientras tanto se cargan las listas pesadas. Con "menos movimiento" queda quieta y espera el toque.
@@ -31,6 +31,11 @@ const cuadros = (ms: number, curva: (t: number) => number = (x) => x) => {
   return (t: number) => curva(Math.min(1, Math.floor(t * n) / n));
 };
 const LW = 360;
+const HILO = '#5A4636';
+// Recortes en unidades del lienzo (de las capas a 4x). El sol termina arriba en y = 294,5; el hilo cae en x = 262.
+const SOL = { x: 230.75, y: 294.5, w: 62.5, h: 58.75, hiloX: 261.4, arriba: 296 };
+// El chucao, 1,7 veces más grande que en el dibujo y al centro, delante del cerro.
+const CHU = { w: 72.75 * 1.7, h: 69.5 * 1.7, x: 180 - (72.75 * 1.7) / 2, y: 592 - 69.5 * 1.7 };
 const LH = 690;
 
 export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
@@ -44,7 +49,7 @@ export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
   const estrellas = useRef(new Animated.Value(menos ? 0 : 1)).current;
   const sol = useRef(new Animated.Value(menos ? 0 : 230)).current;
   const mece = useRef(new Animated.Value(0)).current;
-  const entra = useRef(new Animated.Value(menos ? 0 : 160)).current;
+  const entra = useRef(new Animated.Value(menos ? 0 : -700)).current;
   const salto = useRef(new Animated.Value(0)).current;
   const marca = useRef(new Animated.Value(menos ? 1 : 0)).current;
   const tap = useRef(new Animated.Value(menos ? 1 : 0)).current;
@@ -70,7 +75,7 @@ export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
       Animated.timing(noche, { toValue: 0, duration: 4500, delay: 300, easing: cuadros(4500, Easing.inOut(Easing.quad)), ...nativo }),
       Animated.timing(estrellas, { toValue: 0, duration: 3000, delay: 600, easing: cuadros(3000), ...nativo }),
       Animated.timing(sol, { toValue: 0, duration: 4000, delay: 500, easing: cuadros(4000, Easing.bezier(0.3, 0.7, 0.3, 1)), ...nativo }),
-      Animated.timing(entra, { toValue: 0, duration: 1200, delay: 3200, easing: cuadros(1200, Easing.bezier(0.3, 1.5, 0.5, 1)), ...nativo }),
+      Animated.timing(entra, { toValue: 0, duration: 1800, delay: 2600, easing: cuadros(1800, Easing.bezier(0.25, 1.25, 0.5, 1)), ...nativo }),
       Animated.timing(marca, { toValue: 1, duration: 1000, delay: 4200, ...nativo }),
       Animated.timing(tap, { toValue: 1, duration: 800, delay: 5000, ...nativo }),
     ]);
@@ -122,15 +127,25 @@ export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
         <View style={{ position: 'absolute', left: (W - ancho) / 2, top: (H - alto) / 2, width: ancho, height: alto }}
           onLayout={() => requestAnimationFrame(() => requestAnimationFrame(() => setDibujado(true)))}>
           <Image source={CAPAS.fondo} style={capa} />
-          <Animated.Image source={CAPAS.sol} style={[capa, { transform: [{ translateY: Animated.multiply(sol, s) }] }]} />
+          {/* El sol cuelga de su hilo: el hilo se enrolla hacia arriba mientras el sol sube. */}
+          <Animated.View style={{ position: 'absolute', left: SOL.hiloX * s, top: 0, width: Math.max(1, 1.2 * s), height: (SOL.arriba + 230) * s, backgroundColor: HILO,
+            transformOrigin: 'top', transform: [{ scaleY: sol.interpolate({ inputRange: [0, 230], outputRange: [SOL.arriba / (SOL.arriba + 230), 1] }) }] }} />
+          <Animated.Image source={CAPAS.sol} style={{ position: 'absolute', left: SOL.x * s, top: SOL.y * s, width: SOL.w * s, height: SOL.h * s,
+            transform: [{ translateY: Animated.multiply(sol, s) }] }} />
           {nube(CAPAS.nube0, 70, 1, 2.5)}
           {nube(CAPAS.nube1, 100, -1)}
           {nube(CAPAS.nube2, 300, 1)}
           <Image source={CAPAS.medio} style={capa} />
-          <Animated.View style={[capa, { transform: [{ translateY: Animated.multiply(entra, s) }] }]}>
-            <Animated.Image source={CAPAS.chucao} style={[capa, { transform: [{ translateY: Animated.multiply(salto, s) }] }]} />
-          </Animated.View>
           <Image source={CAPAS.frente} style={capa} />
+          {/* El chucao: títere grande adelante, baja colgado de dos hilos y después salta. */}
+          <Animated.View style={{ position: 'absolute', left: CHU.x * s, top: CHU.y * s, width: CHU.w * s, height: CHU.h * s,
+            transform: [{ translateY: Animated.multiply(Animated.add(entra, salto), s) },
+              { rotate: entra.interpolate({ inputRange: [-700, 0], outputRange: ['8deg', '0deg'] }) }] }}>
+            {[0.36, 0.72].map((fx) => (
+              <View key={fx} style={{ position: 'absolute', left: fx * CHU.w * s, bottom: (1 - 0.3) * CHU.h * s, width: Math.max(1, 1.2 * s), height: 1600 * s, backgroundColor: HILO }} />
+            ))}
+            <Image source={CAPAS.chucao} style={{ width: '100%', height: '100%' }} />
+          </Animated.View>
           <Animated.View pointerEvents="none" style={[capa, { backgroundColor: '#1B2240', opacity: noche }]} />
           <Animated.Image source={CAPAS.estrellas} style={[capa, { opacity: estrellas }]} />
         </View>

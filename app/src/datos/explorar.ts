@@ -191,7 +191,11 @@ export function lugarDePortada(region: string) {
   if (!cachePortada.has(region)) cachePortada.set(region, lugarDePortadaSinCache(region));
   return cachePortada.get(region);
 }
+// Portadas elegidas a mano cuando la automática no representa la región (Lucas, 17 dic: La Araucanía salía con un salar).
+const PORTADA_REGION: Record<string, string> = { 'Región de La Araucanía': 'parque-nacional-conguillio' };
 function lugarDePortadaSinCache(region: string) {
+  const elegido = PORTADA_REGION[region];
+  if (elegido) { const l = lugaresDeRegion(region).find((x) => x.properties.id === elegido); if (l) return l; }
   return lugaresDeRegion(region).filter((l) => fichaLugar(l.properties.id)?.foto)
     .sort((a, b) => Number(b.properties.tipo === 'parque') - Number(a.properties.tipo === 'parque') ||
       presenciaDe({ lugar: b.properties.id }).length - presenciaDe({ lugar: a.properties.id }).length)[0];

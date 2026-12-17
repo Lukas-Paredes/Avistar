@@ -187,6 +187,8 @@ function Sopa({ semilla, alTerminar }: { semilla: number; alTerminar: (b: number
   }, [semilla]);
   const [inicio, setInicio] = useState<number | null>(null);
   const [halladas, setHalladas] = useState<string[]>([]);
+  const [arrastre, setArrastre] = useState<{ desde: number; hasta: number } | null>(null);
+  const tablero = useRef({ x: 0, y: 0, lado: 0 });
   const [error, setError] = useState<number | null>(null);
 
   useEffect(() => {
@@ -213,6 +215,33 @@ function Sopa({ semilla, alTerminar }: { semilla: number; alTerminar: (b: number
   };
   const enHallada = new Set(puestas.filter((p) => halladas.includes(p.palabra)).flatMap((p) => p.celdas));
 
+  // Arrastrar el dedo sobre la palabra, como subrayando con lápiz (Lucas, 17 dic). Tocar primera y última sigue sirviendo.
+  const celdaEn = (x: number, y: number) => {
+    const b = tablero.current;
+    if (!b.lado) return null;
+    const col = Math.floor(((x - b.x) / b.lado) * LADO);
+    const fila = Math.floor(((y - b.y) / b.lado) * LADO);
+    if (col < 0 || fila < 0 || col >= LADO || fila >= LADO) return null;
+    return fila * LADO + col;
+  };
+  const linea = (a: number, b: number): number[] => {
+    const [fa, ca, fb, cb] = [Math.floor(a / LADO), a % LADO, Math.floor(b / LADO), b % LADO];
+    if (fa === fb) { const [d, h] = ca < cb ? [ca, cb] : [cb, ca]; return Array.from({ length: h - d + 1 }, (_, k) => fa * LADO + d + k); }
+    if (ca === cb) { const [d, h] = fa < fb ? [fa, fb] : [fb, fa]; return Array.from({ length: h - d + 1 }, (_, k) => (d + k) * LADO + ca); }
+    return [a];
+  };
+  const soltar = (a: number, b: number) => {
+    if (a === b) return tocar(a);
+    const p = puestas.find((x) => !halladas.includes(x.palabra)
+      && ((x.celdas[0] === a && x.celdas[x.celdas.length - 1] === b) || (x.celdas[0] === b && x.celdas[x.celdas.length - 1] === a)));
+    if (p) {
+      setHalladas((h) => [...h, p.palabra]);
+      if (Platform.OS !== 'web') Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+    } else { setError(b); setTimeout(() => setError(null), 400); }
+    setInicio(null);
+  };
+  const trazo = arrastre ? linea(arrastre.desde, arrastre.hasta) : [];
+
   return (
     <View style={{ gap: 14 }}>
       {/* Pistas: la foto y los espacios */}
@@ -230,17 +259,32 @@ function Sopa({ semilla, alTerminar }: { semilla: number; alTerminar: (b: number
         })}
       </View>
       <Text style={{ fontSize: 14, color: color.textoSuave, textAlign: 'center' }}>
-        {inicio === null ? 'Toca la primera letra de un nombre…' : '…y ahora la última.'}
+        {inicio === null ? 'Pasa el dedo sobre un nombre, como subrayando.' : '…ahora toca la última letra.'}
       </Text>
       {/* Tablero */}
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', borderRadius: 16, overflow: 'hidden', borderWidth: 2, borderColor: color.osc, backgroundColor: color.tarjeta }}>
+      <View collapsable={false}
+        onLayout={(ev) => { tablero.current = { x: 0, y: 0, lado: ev.nativeEvent.layout.width }; }}
+        onStartShouldSetResponder={() => true} onMoveShouldSetResponder={() => true}
+        onResponderGrant={(ev) => {
+          const c = celdaEn(ev.nativeEvent.locationX, ev.nativeEvent.locationY);
+          if (c !== null) setArrastre({ desde: c, hasta: c });
+        }}
+        onResponderMove={(ev) => {
+          const c = celdaEn(ev.nativeEvent.locationX, ev.nativeEvent.locationY);
+          if (c !== null) setArrastre((a) => (a && a.hasta !== c ? { ...a, hasta: c } : a));
+        }}
+        onResponderRelease={() => { if (arrastre) soltar(arrastre.desde, arrastre.hasta); setArrastre(null); }}
+        onResponderTerminate={() => setArrastre(null)}
+        accessibilityLabel="Sopa de letras: pasa el dedo sobre un nombre"
+        style={{ flexDirection: 'row', flexWrap: 'wrap', borderRadius: 16, overflow: 'hidden', borderWidth: 2, borderColor: color.osc, backgroundColor: color.tarjeta }}>
         {letras.map((l, c) => {
-          const fondo = enHallada.has(c) ? color.acento : c === inicio ? color.bosque : c === error ? '#E8A39B' : 'transparent';
+          const marcando = trazo.includes(c);
+          const fondo = enHallada.has(c) ? color.acento : marcando ? '#9CC7A4' : c === inicio ? color.bosque : c === error ? '#E8A39B' : 'transparent';
           return (
-            <Pressable key={c} onPress={() => tocar(c)} accessibilityRole="button" accessibilityLabel={`Letra ${l}`}
+            <View key={c} pointerEvents="none" accessibilityLabel={`Letra ${l}`}
               style={{ width: `${100 / LADO}%`, aspectRatio: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: fondo }}>
               <Text style={{ fontSize: 20, fontWeight: '800', color: c === inicio ? '#FFFFFF' : enHallada.has(c) ? color.acentoTexto : color.texto }}>{l}</Text>
-            </Pressable>
+            </View>
           );
         })}
       </View>

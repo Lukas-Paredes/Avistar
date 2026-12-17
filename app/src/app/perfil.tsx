@@ -96,20 +96,6 @@ export default function Perfil() {
         <Ionicons name="play-circle" size={36} color={color.osc} />
       </Pressable>
 
-      {/* Avisos */}
-      {avisos.length > 0 && (
-        <View style={{ gap: 8 }}>
-          <Titulo texto="Avisos" n={avisos.length} />
-          {avisos.map((a) => (
-            <Pressable key={a.texto} onPress={() => (a.ir ? router.push(a.ir as never) : undefined)} accessibilityRole={a.ir ? 'button' : 'text'}
-              style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 48, paddingHorizontal: 12, borderRadius: 14, backgroundColor: color.tarjeta, borderLeftWidth: 5, borderLeftColor: color.acento }}>
-              <Ionicons name={a.icono} size={20} color={color.bosque} />
-              <Text style={{ flex: 1, fontSize: 15, color: color.texto }}>{a.texto}</Text>
-            </Pressable>
-          ))}
-        </View>
-      )}
-
       {/* Misiones: 3 baldosas; cada una te lleva a su parte o se cobra */}
       <Titulo texto="Misiones" />
       <View style={{ flexDirection: 'row', gap: 10 }}>

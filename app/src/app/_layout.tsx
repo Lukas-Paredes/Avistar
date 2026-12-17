@@ -42,7 +42,7 @@ function Navegacion({ clave }: { clave: string }) {
           headerShadowVisible: false,
           contentStyle: { backgroundColor: color.fondo },
           // Flecha ← grande para volver (decisión del equipo: se ve fácil desde cualquier ficha).
-          headerLeft: ({ canGoBack }) => (canGoBack ? <BotonVolver /> : undefined),
+          headerLeft: () => <BotonVolver />,
           headerBackVisible: false,
         }}
       >

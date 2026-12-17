@@ -9,6 +9,7 @@ import * as Haptics from 'expo-haptics';
 import { Image } from 'expo-image';
 import { useEstado } from '../almacen/Estado';
 import { ponerMiFoto, ponerMiFotoDesdeUri, quitarMiFoto, useMisFotos } from '../almacen/MisFotos';
+import { nombreCortoLugar } from '../componentes/Papel';
 import { guardarSinNombre, quitarSinNombre, sacarFotoRapida } from '../almacen/SinNombre';
 import { Canto } from '../componentes/Canto';
 import { useUbicacion } from '../almacen/Ubicacion';
@@ -58,6 +59,8 @@ function BotonChico({ icono, texto, onPress }: { icono: keyof typeof Ionicons.gl
   );
 }
 
+const nombreCortoDe = (id: string) => { const l = lugar(id); return l ? nombreCortoLugar(l) : ''; };
+
 export default function Anotar() {
   const params = useLocalSearchParams<{ especie?: string; lugar?: string; foto?: string; sinNombre?: string }>();
   const { anotar, avistamientos } = useEstado();
@@ -87,6 +90,7 @@ export default function Anotar() {
   const [como, setComo] = useState<'vi' | 'oi'>('vi');
   // Foto rápida ("Saqué una foto"): primero la foto, después qué ave es, o "No sé todavía" → Mi álbum › Sin nombre.
   const [fotoRapida, setFotoRapida] = useState<string | null>(null);
+  const [elegirFoto, setElegirFoto] = useState(false);
   const foto = params.foto ?? fotoRapida ?? undefined;
   async function tomarFoto(desde: 'camara' | 'galeria') {
     const uri = await sacarFotoRapida(desde);
@@ -116,7 +120,7 @@ export default function Anotar() {
   }, [qLugar, distancias]);
 
   const dias = useMemo(() => Array.from({ length: 14 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - i); return d; }), []);
-  const nombreLugar = lugarId ? nombreSinTipo(lugar(lugarId)?.properties.nombre ?? '') : lugarTexto.trim() || 'Elige dónde';
+  const nombreLugar = lugarId ? nombreCortoDe(lugarId) : lugarTexto.trim() || 'Elige dónde';
 
   async function guardar() {
     if (!elegida) return;
@@ -136,18 +140,38 @@ export default function Anotar() {
     router.replace(ganados.length ? `/logro/${ganados[0].id}?av=${id}` : `/compartir/${id}${primera ? '?nueva=1' : ''}`);
   }
 
-  const sugerencia = !lugarId && !lugarTexto.trim() && cercano ? (
-    <Pressable onPress={() => { setLugarTocado(true); setLugarId(cercano.id); setAbierto(null); setConfirmar(false); }} accessibilityRole="button"
-      accessibilityLabel={`Sí, fue en ${lugar(cercano.id)?.properties.nombre}`}
-      style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 56, padding: 12, borderRadius: 14, backgroundColor: color.aviso }}>
+  const elegirLugar = (id: string) => { setLugarTocado(true); setLugarId(id); setAbierto(null); setConfirmar(false); setOtro(false); };
+  // Muy cerca (< 5 km): "¿Fue en Coihuín? Sí, aquí". Si no, los 3 lugares más cercanos en baldosas + "Otro".
+  const tresCercanos = useMemo(() => (distancias ? lugaresVisibles.slice().sort((x, y) => (distancias.get(x.properties.id) ?? 1e9) - (distancias.get(y.properties.id) ?? 1e9)).slice(0, 3) : []), [distancias]);
+  const sugerencia = !lugarId && !lugarTexto.trim() && cercano ? (cercano.km < 5 ? (
+    <Pressable onPress={() => elegirLugar(cercano.id)} accessibilityRole="button"
+      accessibilityLabel={`Sí, fue en ${nombreCortoDe(cercano.id)}`}
+      style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 56, padding: 12, borderRadius: 8, borderWidth: 1.5, borderColor: color.osc, backgroundColor: color.aviso }}>
       <Ionicons name="location-outline" size={20} color={color.texto} />
       <View style={{ flex: 1 }}>
-        <Text style={{ fontSize: 15, color: color.texto }}>¿Fue en {nombreSinTipo(lugar(cercano.id)?.properties.nombre ?? '')}?</Text>
-        <Text style={{ fontSize: 13, color: color.textoSuave }}>Es el más cercano ({textoDistancia(cercano.km)})</Text>
+        <Text style={{ fontSize: 15, color: color.texto }}>¿Fue en {nombreCortoDe(cercano.id)}?</Text>
+        <Text style={{ fontSize: 13, color: color.textoSuave }}>Estás a {textoDistancia(cercano.km)}</Text>
       </View>
       <Text style={{ fontSize: 15, fontWeight: '800', color: color.bosque }}>Sí, aquí</Text>
     </Pressable>
-  ) : null;
+  ) : (
+    <View style={{ gap: 6 }}>
+      <Text style={{ fontSize: 13, fontWeight: '700', color: color.textoSuave }}>¿Dónde fue?</Text>
+      <View style={{ flexDirection: 'row', gap: 8 }}>
+        {tresCercanos.map((l) => (
+          <Pressable key={l.properties.id} onPress={() => elegirLugar(l.properties.id)} accessibilityRole="button" accessibilityLabel={`Fue en ${nombreCortoLugar(l)}`}
+            style={{ flex: 1, minHeight: 64, borderRadius: 6, borderWidth: 1.5, borderColor: color.osc, backgroundColor: color.tarjeta, padding: 8, justifyContent: 'space-between' }}>
+            <Text style={{ fontSize: 14, fontWeight: '800', color: color.texto, lineHeight: 16 }} numberOfLines={2}>{nombreCortoLugar(l)}</Text>
+            <Text style={{ fontSize: 11, color: color.textoSuave }}>{textoDistancia(distancias?.get(l.properties.id) ?? 0)}</Text>
+          </Pressable>
+        ))}
+        <Pressable onPress={() => setAbierto('donde')} accessibilityRole="button" accessibilityLabel="Otro lugar"
+          style={{ width: 64, minHeight: 64, borderRadius: 6, borderWidth: 1.5, borderColor: color.osc, borderStyle: 'dashed', alignItems: 'center', justifyContent: 'center' }}>
+          <Text style={{ fontSize: 14, fontWeight: '800', color: color.texto }}>Otro</Text>
+        </Pressable>
+      </View>
+    </View>
+  )) : null;
 
   const selectorLugar = (
     <View style={{ gap: 4 }}>
@@ -196,10 +220,18 @@ export default function Anotar() {
                   <Text style={{ fontSize: 13, color: color.textoSuave }}>Queda en Mi álbum › Sin nombre para verla en casa. Solo en tu teléfono, con el parque, nunca el punto exacto.</Text>
                 </View>
               ) : (
-                <View style={{ flexDirection: 'row', gap: 8 }}>
-                  {Platform.OS !== 'web' && <BotonChico icono="camera-outline" texto="Saqué una foto" onPress={() => tomarFoto('camara')} />}
-                  <BotonChico icono="images-outline" texto={Platform.OS === 'web' ? 'Saqué una foto' : 'De la galería'} onPress={() => tomarFoto('galeria')} />
-                </View>
+                elegirFoto ? (
+                  <View style={{ flexDirection: 'row', gap: 8 }}>
+                    {Platform.OS !== 'web' && <BotonChico icono="camera-outline" texto="Cámara" onPress={() => tomarFoto('camara')} />}
+                    <BotonChico icono="images-outline" texto="Galería" onPress={() => tomarFoto('galeria')} />
+                  </View>
+                ) : (
+                  <Pressable onPress={() => (Platform.OS === 'web' ? tomarFoto('galeria') : setElegirFoto(true))} accessibilityRole="button" accessibilityLabel="Tengo una foto"
+                    style={{ minHeight: 52, borderRadius: 6, borderWidth: 1.5, borderColor: color.osc, backgroundColor: color.tarjeta, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
+                    <Ionicons name="camera-outline" size={20} color={color.texto} />
+                    <Text style={{ fontSize: 16, fontWeight: '800', color: color.texto }}>Tengo una foto</Text>
+                  </Pressable>
+                )
               )}
               <Fila titulo="Dónde" valor={nombreLugar} abierto={abierto === 'donde'} onCambiar={() => setAbierto(abierto === 'donde' ? null : 'donde')} />
               {sugerencia}
@@ -207,9 +239,22 @@ export default function Anotar() {
               <TextInput value={qAve} onChangeText={setQAve} placeholder="Busca por nombre" placeholderTextColor={color.textoSuave}
                 accessibilityLabel="Buscar ave por nombre" style={entrada} autoFocus={!lugarId} />
               {!qAve && lugarId && HAY_PRESENCIA && abierto !== 'donde' && (
-                <Text style={{ fontSize: 14, color: color.textoSuave }}>Aves de {nombreSinTipo(lugar(lugarId)?.properties.nombre ?? '')} en {MESES[mes - 1].toLowerCase()}</Text>
+                <Text style={{ fontSize: 14, color: color.textoSuave }}>Aves de {nombreCortoDe(lugarId)} en {MESES[mes - 1].toLowerCase()}</Text>
               )}
-              {aves.map((e) => (
+              {!qAve.trim() && lugarId && HAY_PRESENCIA && abierto !== 'donde' && aves.length > 0 && (
+                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+                  {aves.slice(0, 9).map((e) => (
+                    <Pressable key={e.id} onPress={() => setEspecieId(e.id)} accessibilityRole="button" accessibilityLabel={e.nombre_comun}
+                      style={{ width: '31%', flexGrow: 1, maxWidth: '33%' }}>
+                      <View style={{ borderWidth: 1.5, borderColor: color.osc, borderRadius: 6, backgroundColor: color.tarjeta, padding: 4 }}>
+                        <Text style={{ fontSize: 12, fontWeight: '800', color: color.texto, lineHeight: 14, minHeight: 28, paddingHorizontal: 2 }} numberOfLines={2}>{e.nombre_comun}</Text>
+                        <FotoAve especie={e} vista={false} alto={84} redondeo={2} atenuar={false} />
+                      </View>
+                    </Pressable>
+                  ))}
+                </View>
+              )}
+              {(qAve.trim() || !lugarId || !HAY_PRESENCIA) && aves.map((e) => (
                 <Pressable key={e.id} onPress={() => setEspecieId(e.id)} accessibilityRole="button" accessibilityLabel={e.nombre_comun}
                   style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56 }}>
                   <View style={{ width: 52 }}><FotoAve especie={e} vista={false} alto={52} atenuar={false} /></View>
