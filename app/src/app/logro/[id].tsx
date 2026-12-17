@@ -1,5 +1,7 @@
 // Celebración al ganar un logro (docs/REDISENO_2.md §5): fondo oscuro, confeti, el ave en un anillo de colores.
-// Sin sonido por ahora: falta uno con licencia libre (se agrega con su fila en LICENCIAS.md).
+// Suena el silbido de "nivel" (sintetizado por nosotros, CC0) al abrir.
+import { useEffect } from 'react';
+import { sonar } from '../../almacen/Sonidos';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -21,6 +23,7 @@ export default function Celebracion() {
   const insets = useSafeAreaInsets();
   const menos = useMenosMovimiento();
   const l = LOGROS.find((x) => x.id === id);
+  useEffect(() => { const t = setTimeout(() => sonar('nivel'), 250); return () => clearTimeout(t); }, []);
   const a = avistamientos.find((x) => x.id === av);
   const e = a ? especie(a.especie) : undefined;
   if (!l) return null;

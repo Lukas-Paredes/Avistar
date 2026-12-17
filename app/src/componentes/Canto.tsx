@@ -9,6 +9,7 @@ import { Text } from './Texto';
 import type { Credito } from '../datos/tipos';
 import { color } from '../tema';
 import { pasito } from '../almacen/Preferencias';
+import { marcarCantoSonando } from '../almacen/Sonidos';
 
 // Solo suena un canto a la vez: al apretar otro, el anterior se detiene.
 let sonandoAhora: AudioPlayer | null = null;
@@ -62,7 +63,9 @@ export function Canto({ sonido, nombre, sobreFoto }: { sonido: Credito; nombre: 
   const sonando = estado.playing;
   const cargando = bajando || (cargado.current && estado.isBuffering && !sonando);
   const avance = estado.duration ? Math.min(1, estado.currentTime / estado.duration) : 0;
-  useEffect(() => () => { if (sonandoAhora === player) sonandoAhora = null; }, [player]);
+  useEffect(() => () => { if (sonandoAhora === player) { sonandoAhora = null; marcarCantoSonando(false); } }, [player]);
+  // Mientras suena un canto real, los silbidos de la interfaz se callan.
+  useEffect(() => { if (sonando) marcarCantoSonando(true); else if (sonandoAhora === player) marcarCantoSonando(false); }, [sonando, player]);
   // Si el botón pasa a otra ave (juegos, pager de aves), se olvida el canto anterior y se detiene.
   useEffect(() => {
     if (!cargado.current) return;
