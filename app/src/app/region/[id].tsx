@@ -12,6 +12,7 @@ import { Text } from '../../componentes/Texto';
 import { esDestacado, lugaresDeRegion, nombreCorto, puntaje, regionPorSlug, subzonaDe } from '../../datos/explorar';
 import type { Lugar } from '../../datos/tipos';
 import { color } from '../../tema';
+import { t as tr } from '../../i18n';
 
 const SUBZONAS = ['Llanquihue', 'Osorno', 'Chiloé', 'Palena'];
 
@@ -33,7 +34,7 @@ export default function Region() {
 
   return (
     <ScrollView style={{ flex: 1, backgroundColor: color.fondo }} contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
-      <Stack.Screen options={{ title: '' }} />
+      <Stack.Screen options={{ title: tr('') }} />
       <Text style={{ fontSize: 34, fontWeight: '800', color: color.texto, lineHeight: 38 }} accessibilityRole="header">{nombreCorto(region)}</Text>
       {zonas.length > 1 ? (
         <View style={{ marginTop: 4, marginBottom: 8, borderBottomWidth: 1.5, borderColor: color.borde }}>

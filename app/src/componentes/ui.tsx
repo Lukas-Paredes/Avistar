@@ -5,6 +5,7 @@ import { DATOS_DE_EJEMPLO } from '../datos';
 import type { Nivel } from '../datos/tipos';
 import { TEXTO_NIVEL } from '../datos';
 import { color, letra, nivelColor, temaActual } from '../tema';
+import { t as tr } from '../i18n';
 
 export function AvisoEjemplo() {
   if (!DATOS_DE_EJEMPLO) return null;
@@ -23,7 +24,7 @@ export function Boton({ texto, onPress, secundario, desactivado, etiqueta, estil
       onPress={onPress}
       disabled={desactivado}
       accessibilityRole="button"
-      accessibilityLabel={etiqueta ?? texto}
+      accessibilityLabel={tr(etiqueta ?? texto)}
       accessibilityState={{ disabled: !!desactivado }}
       style={({ pressed }) => [
         s.boton,

@@ -19,12 +19,13 @@ import { FotoAve } from '../../componentes/FotoAve';
 import { Baldosa, Boleto, Cinta, esHumedal, nombreCortoLugar, Papel, Postal } from '../../componentes/Papel';
 import { Text } from '../../componentes/Texto';
 import { especie, especies, fuenteFoto, lugar as lugarPorId, lugaresVisibles, MESES, mesActual } from '../../datos';
-import { avesParaVerAhora, esDestacado, fichaLugar, lugarDePortada, lugaresDeRegion, lugaresDelSur, nombreCorto, PILOTO, regionDe, slug, subzonaDe } from '../../datos/explorar';
+import { puntajeSalida, soloCerca, avesParaVerAhora, esDestacado, fichaLugar, lugarDePortada, lugaresDeRegion, lugaresDelSur, nombreCorto, PILOTO, regionDe, slug, subzonaDe } from '../../datos/explorar';
 import { hojaDelMes } from '../../datos/temporada';
 import { muroDeMuestra } from '../../datos/pajarera';
 import { Image } from 'expo-image';
 import type { Especie, Lugar } from '../../datos/tipos';
 import { color } from '../../tema';
+import { t as tr } from '../../i18n';
 
 function Titulo({ texto, detalle }: { texto: string; detalle?: string }) {
   return (
@@ -43,7 +44,7 @@ function SalidaDeHoy() {
     .map((id) => especies.find((e) => e.id === id)).filter(Boolean) as Especie[];
   if (!aves.length) return null;
   return (
-    <Pressable onPress={() => router.navigate('/album?seccion=salidas')} accessibilityRole="button" accessibilityLabel={`Tu salida de hoy: ${aves.length} aves`}
+    <Pressable onPress={() => router.navigate('/album?seccion=salidas')} accessibilityRole="button" accessibilityLabel={tr(`Tu salida de hoy: ${aves.length} aves`)}
       style={{ marginHorizontal: 16, marginTop: 14 }}>
       <Papel style={{ borderRadius: 6 }}>
         <View style={{ backgroundColor: color.osc, padding: 12, gap: 8 }}>
@@ -98,16 +99,21 @@ export default function Salir() {
   // Cerca de ti: hasta 4 parques y reservas, después hasta 3 humedales. Sin ubicación: los destacados de tu región.
   const cerca = useMemo(() => {
     const km = (l: Lugar) => distancias?.get(l.properties.id) ?? 1e9;
+    // Con ubicación: lo que está a menos de 300 km, ordenado por puntaje de salida (cercanía, aves que te faltan este mes,
+    // qué tan visitado es y si tiene foto), no solo por km: el humedal de la esquina no le gana a un parque a 20 km.
     if (distancias && !porRegion) {
-      const porKm = lugaresVisibles.slice().sort((a, b) => km(a) - km(b));
-      return [...porKm.filter(esParque).slice(0, 4), ...porKm.filter(esHumedal).slice(0, 3)];
+      const mes = mesActual();
+      const cand = soloCerca(lugaresVisibles, (l) => l, distancias, PILOTO);
+      const pts = new Map(cand.map((l) => [l.properties.id, puntajeSalida(l, km(l), mes, vistas)]));
+      const orden = cand.filter((l) => pts.get(l.properties.id)! >= 0).sort((a, b) => pts.get(b.properties.id)! - pts.get(a.properties.id)!);
+      return [...orden.filter(esParque).slice(0, 4), ...orden.filter(esHumedal).slice(0, 3)];
     }
     const delSur = lugaresDelSur();
     const miRegion = prefs.region && PILOTO.includes(prefs.region) ? delSur.filter((l) => regionDe(l) === prefs.region) : delSur;
     const conFoto = (l: Lugar) => Number(!!fichaLugar(l.properties.id)?.foto);
     const parques = miRegion.filter((l) => esParque(l) && (l.properties.tipo === 'parque' || esDestacado(l))).sort((a, b) => conFoto(b) - conFoto(a));
     return [...parques.slice(0, 4), ...miRegion.filter(esHumedal).slice(0, 3)];
-  }, [distancias, prefs.region, porRegion]);
+  }, [distancias, prefs.region, porRegion, vistas]);
 
   const conKm = !!distancias && !porRegion;
   const cercano = conKm ? cerca[0] : null;
@@ -125,19 +131,19 @@ export default function Salir() {
           <View style={{ flex: 1 }}>
             <Text style={{ fontSize: 38, fontWeight: '800', color: color.texto, lineHeight: 42 }} accessibilityRole="header">Tu salida</Text>
             <Pressable onPress={() => setElegirZona(!elegirZona)} accessibilityRole="button" accessibilityState={{ expanded: elegirZona }}
-              accessibilityLabel={`Zona: ${zona}. Tocar para cambiar de zona o usar tu ubicación`} hitSlop={6}
+              accessibilityLabel={tr(`Zona: ${zona}. Tocar para cambiar de zona o usar tu ubicación`)} hitSlop={6}
               style={{ flexDirection: 'row', alignItems: 'center', gap: 3, alignSelf: 'flex-start', minHeight: 28 }}>
               <Text style={{ fontSize: 14, color: color.textoSuave }}>{conKm ? 'Cerca de ' : ''}{zona} · {MESES[mes - 1]}</Text>
               <Ionicons name={elegirZona ? 'chevron-up' : 'chevron-down'} size={15} color={color.textoSuave} />
             </Pressable>
           </View>
-          <Pressable onPress={() => router.push('/buscar')} accessibilityRole="search" accessibilityLabel="Buscar un ave o un lugar"
+          <Pressable onPress={() => router.push('/buscar')} accessibilityRole="search" accessibilityLabel={tr('Buscar un ave o un lugar')}
             style={{ width: 48, height: 48, borderRadius: 24, borderWidth: 1.5, borderColor: color.osc, alignItems: 'center', justifyContent: 'center' }}>
             <Ionicons name="search" size={22} color={color.texto} />
           </Pressable>
           {/* Campanita de avisos, aparte del perfil (juego de hoy, misión por cobrar, ave que llegó). */}
           <BotonCampanita abierta={verAvisos} alTocar={() => { if (!verAvisos) marcarAvisosVistos(avisos); setVerAvisos(!verAvisos); }} hay={nuevos} />
-          <Pressable onPress={() => router.push('/perfil')} accessibilityRole="button" accessibilityLabel={`Tu perfil, nivel ${nivel.n}`}
+          <Pressable onPress={() => router.push('/perfil')} accessibilityRole="button" accessibilityLabel={tr(`Tu perfil, nivel ${nivel.n}`)}
             style={{ width: 56, height: 56, borderRadius: 28, backgroundColor: color.osc, alignItems: 'center', justifyContent: 'center' }}>
             <Chucao tamano={46} traje="plumaje" borde={color.osc} parpadea={false} />
             <View style={{ position: 'absolute', bottom: -3, right: -3, minWidth: 22, height: 22, borderRadius: 11, paddingHorizontal: 4, backgroundColor: color.acento, borderWidth: 2, borderColor: color.fondo, alignItems: 'center', justifyContent: 'center' }}>
@@ -153,7 +159,7 @@ export default function Salir() {
                 <Text style={{ fontSize: 13, fontWeight: '800', color: color.textoSuave }}>¿Dónde estás?</Text>
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
                   <Pressable onPress={() => { setPorRegion(false); setElegirZona(false); if (!distancias) pedir(); }} accessibilityRole="button"
-                    accessibilityLabel="Usar mi ubicación. No sale del teléfono"
+                    accessibilityLabel={tr('Usar mi ubicación. No sale del teléfono')}
                     style={{ flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44, paddingHorizontal: 12, borderRadius: 6, backgroundColor: conKm ? color.osc : color.tarjeta, borderWidth: 1.5, borderColor: color.osc }}>
                     <Ionicons name="navigate" size={16} color={conKm ? '#FFFFFF' : color.texto} />
                     <Text style={{ fontSize: 14, fontWeight: '800', color: conKm ? '#FFFFFF' : color.texto }}>{estadoUbic === 'buscando' ? 'Buscando…' : 'Mi ubicación'}</Text>
@@ -162,7 +168,7 @@ export default function Salir() {
                     const activa = !conKm && prefs.region === r;
                     return (
                       <Pressable key={r} onPress={() => { cambiarPrefs({ region: r }); setPorRegion(true); setElegirZona(false); }} accessibilityRole="button"
-                        accessibilityState={{ selected: activa }} accessibilityLabel={`Ver ${nombreCorto(r)}`}
+                        accessibilityState={{ selected: activa }} accessibilityLabel={tr(`Ver ${nombreCorto(r)}`)}
                         style={{ minHeight: 44, paddingHorizontal: 12, justifyContent: 'center', borderRadius: 6, backgroundColor: activa ? color.osc : color.tarjeta, borderWidth: 1.5, borderColor: color.osc }}>
                         <Text style={{ fontSize: 14, fontWeight: '800', color: activa ? '#FFFFFF' : color.texto }}>{nombreCorto(r)}</Text>
                       </Pressable>
@@ -185,7 +191,7 @@ export default function Salir() {
         </ScrollView>
         <Pista clave="salir" texto="Toca un parque: te digo qué aves casi seguro verás." />
         {!distancias && !elegirZona && (
-          <Pressable onPress={pedir} disabled={estadoUbic === 'buscando'} accessibilityRole="button" accessibilityLabel="Ordenar por cercanía. Tu ubicación no sale del teléfono"
+          <Pressable onPress={pedir} disabled={estadoUbic === 'buscando'} accessibilityRole="button" accessibilityLabel={tr('Ordenar por cercanía. Tu ubicación no sale del teléfono')}
             style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 16, minHeight: 44 }}>
             <Ionicons name="navigate-outline" size={16} color={color.bosque} />
             <Text style={{ fontSize: 14, fontWeight: '700', color: color.bosque }}>
@@ -206,7 +212,7 @@ export default function Salir() {
         {/* 3 · Este mes: una sola hoja */}
         <Titulo texto="Este mes" />
         {hoja.aves.length > 0 && (
-          <Pressable onPress={() => router.push('/temporada')} accessibilityRole="button" accessibilityLabel={`${hoja.titulo}: ${hoja.aves.length} aves`}
+          <Pressable onPress={() => router.push('/temporada')} accessibilityRole="button" accessibilityLabel={tr(`${hoja.titulo}: ${hoja.aves.length} aves`)}
             style={{ marginHorizontal: 16 }}>
             <Papel>
               <View style={{ flexDirection: 'row', gap: 12, padding: 12 }}>
@@ -250,7 +256,7 @@ export default function Salir() {
         {/* 5 · La Pajarera aquí mismo: fotos de la gente y, entre medio, el parque donde las vieron (cuadrados). */}
         <Titulo texto="En la Pajarera" detalle="así se verá · gente de ejemplo" />
         <MuroMezclado />
-        <Pressable onPress={() => router.navigate('/pajarera')} accessibilityRole="button" accessibilityLabel="Ver toda la Pajarera"
+        <Pressable onPress={() => router.navigate('/pajarera')} accessibilityRole="button" accessibilityLabel={tr('Ver toda la Pajarera')}
           style={{ flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-end', paddingHorizontal: 16, minHeight: 44, marginTop: 4 }}>
           <Text style={{ fontSize: 15, fontWeight: '800', color: color.bosque }}>Ver toda la Pajarera</Text>
           <Ionicons name="arrow-forward" size={16} color={color.bosque} />
@@ -291,11 +297,11 @@ function MuroMezclado() {
         const persona = p.persona.replace(' (ejemplo)', '');
         return (
           <Pressable key={p.id} onPress={() => router.navigate('/pajarera')} accessibilityRole="button"
-            accessibilityLabel={`${persona} vio ${e.nombre_comun}${l ? ` en ${nombreCortoLugar(l)}` : ''}, ${p.cuando}. Foto de ejemplo`}
+            accessibilityLabel={tr(`${persona} vio ${e.nombre_comun}${l ? ` en ${nombreCortoLugar(l)}` : ''}, ${p.cuando}. Foto de ejemplo`)}
             style={{ width: '47%', flexGrow: 1, maxWidth: '49%' }}>
             <Papel>
               <View style={{ aspectRatio: 1, backgroundColor: color.riel }}>
-                <Image source={fuenteFoto(e)} style={{ width: '100%', height: '100%' }} contentFit="cover" accessibilityLabel={e.nombre_comun} />
+                <Image source={fuenteFoto(e)} style={{ width: '100%', height: '100%' }} contentFit="cover" accessibilityLabel={tr(e.nombre_comun)} />
                 <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: color.osc, paddingHorizontal: 9, paddingVertical: 7 }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                     <Text style={{ flex: 1, fontSize: 17, fontWeight: '800', color: '#FFFFFF', lineHeight: 20 }} numberOfLines={1}>{e.nombre_comun}</Text>

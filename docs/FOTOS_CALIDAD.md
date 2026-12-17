@@ -1,19 +1,17 @@
 # Calidad de las fotos de aves
 
 Generado por `herramientas/fotos_hd.py`. Fotos a 1080 px y WebP calidad 80.
-Mejoradas en esta pasada: 409. No se pudieron bajar: 0.
+Mejoradas en esta pasada: 0. No se pudieron bajar: 0.
 
 Para cambiar una foto: agregar su página a `herramientas/fotos_descartadas_a_mano.json`
 y correr `descargar_fotos.py armar` solo para esa ave; después `fotos_hd.py --solo <id>`.
 
-## Aún chicas (menos de 900 px): 8
+## Aún chicas (menos de 900 px): 6
 
 - recurvirostra-andina (452 px)
 - oceanites-pincoyae (427 px)
-- diomedea-epomophora (658 px)
 - oceanodroma-hornbyi (526 px)
 - nycticryphes-semicollaris (480 px)
-- pachyptila-belcheri (770 px)
 - fregetta-tropica (684 px)
 - spinus-uropygialis (839 px)
 

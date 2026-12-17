@@ -81,7 +81,17 @@ escribir('lugares_fichas.json', fichas);
 escribir('lugares.json', leer('lugares.geojson'));
 
 // Qué lugares se muestran (hilo "Depurar los lugares"): docs/LUGARES_SELECCION.md. Sin archivo, se muestran todos.
-escribir('lugares_seleccion.json', existe('lugares_seleccion.json') ? leer('lugares_seleccion.json') : { lugares: [] });
+// Se le suman las "aves seguras" de cada lugar (lugares_evidencia.json: en 25 % o más de las listas completas),
+// para separar "Casi seguro las ves" de "Con suerte" en la ficha del parque.
+const seleccion = existe('lugares_seleccion.json') ? leer('lugares_seleccion.json') : { lugares: [] };
+if (existe('lugares_evidencia.json')) {
+  const seguras = new Map(leer('lugares_evidencia.json').lugares.map((l) => [l.lugar, l.aves_seguras_ids ?? []]));
+  for (const l of seleccion.lugares) if (seguras.has(l.lugar)) l.aves_seguras_ids = seguras.get(l.lugar);
+}
+escribir('lugares_seleccion.json', seleccion);
+// Datos de turismo de cada lugar (Wikidata, CC0; herramientas/turismo_lugares.py): zona, web oficial, altura, año.
+escribir('lugares_turismo.json', existe('lugares_turismo.json') ? leer('lugares_turismo.json').lugares : []);
+escribir('nombres_ingles.json', existe('nombres_ingles.json') ? leer('nombres_ingles.json') : {});
 
 // Humedales y otras zonas de la zona piloto (OpenStreetMap, ODbL; herramientas/procesar_zonas_aves.py).
 // Van en un archivo aparte (base de datos ODbL separada de la capa SNASPE de la BCN); la app las junta al mostrar.

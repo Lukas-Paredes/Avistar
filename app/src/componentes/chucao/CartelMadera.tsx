@@ -3,6 +3,7 @@
 import { View } from 'react-native';
 import { fuente } from '../../tema';
 import { Text } from '../Texto';
+import { t as tr } from '../../i18n';
 
 const MADERA = '#6E4A2C';
 const MADERA_CLARA = '#7E5735';
@@ -22,7 +23,7 @@ function Clavo({ x, y }: { x: 'izq' | 'der'; y: 'arr' | 'aba' }) {
 
 export function CartelMadera({ texto = 'Avistar', hilo, alturaHilo = 400 }: { texto?: string; hilo: string; alturaHilo?: number }) {
   return (
-    <View accessibilityRole="header" accessibilityLabel={texto} style={{ alignItems: 'center' }}>
+    <View accessibilityRole="header" accessibilityLabel={tr(texto)} style={{ alignItems: 'center' }}>
       {/* Dos hilos que suben fuera de la pantalla, como los del chucao. */}
       {[0.2, 0.8].map((fx) => (
         <View key={fx} style={{ position: 'absolute', left: `${fx * 100}%`, bottom: '60%', width: 1.4, height: alturaHilo, backgroundColor: hilo }} />

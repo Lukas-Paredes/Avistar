@@ -9,6 +9,7 @@ import Svg, { Circle, ClipPath, Defs, Ellipse, G, Path } from 'react-native-svg'
 import { useMenosMovimiento } from '../../almacen/MenosMovimiento';
 import { temaActual } from '../../tema';
 import { Text } from '../Texto';
+import { t as tr } from '../../i18n';
 import formas from './formas.json';
 import { IMAGENES_CHUCAO } from './imagenes';
 
@@ -103,7 +104,7 @@ export function Chucao({
   const e = C.ojo;
 
   const caja = [{ width: tamano, height: tamano, transform: animacion === 'buscar' || !animacion ? transform : [...transform, { scaleX: giro }] }, style];
-  const acc = { accessible: !!etiqueta, accessibilityLabel: etiqueta, importantForAccessibility: (etiqueta ? 'yes' : 'no-hide-descendants') as 'yes' | 'no-hide-descendants' };
+  const acc = { accessible: !!etiqueta, accessibilityLabel: etiqueta ? tr(etiqueta) : undefined, importantForAccessibility: (etiqueta ? 'yes' : 'no-hide-descendants') as 'yes' | 'no-hide-descendants' };
 
   if (!tinta) {
     // Con colores va como imagen (scripts/dibujar-chucao.js): en Android el dibujo vectorial salía como un huevo gris.
@@ -166,7 +167,7 @@ export function Chucao({
 /** Marca escrita en un color: chucao silueta + "avistar". Para encabezados y el sello de compartir. */
 export function MarcaTinta({ alto = 28, tinta = '#FFFFFF', fondo }: { alto?: number; tinta?: string; fondo: string }) {
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }} accessible accessibilityLabel="Avistar">
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }} accessible accessibilityLabel={tr('Avistar')}>
       <Chucao tamano={alto * 1.35} tinta={tinta} borde={fondo} />
       <Text style={{ fontWeight: '800', fontSize: alto * 0.8, color: tinta }}>Avistar</Text>
     </View>

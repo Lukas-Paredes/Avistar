@@ -16,6 +16,7 @@ import { misionesActivas, type Contexto } from '../datos/misiones';
 import { llegadas } from '../datos/temporada';
 import { color } from '../tema';
 import { Text } from './Texto';
+import { t as tr } from '../i18n';
 
 export type Aviso = { icono: keyof typeof Ionicons.glyphMap; texto: string; ir: string; /** Se repite todos los días: no enciende el puntito rojo (sin presión diaria). */ diario?: boolean };
 
@@ -68,7 +69,7 @@ export function PanelAvisos({ avisos, alCerrar }: { avisos: Aviso[]; alCerrar: (
         <Text style={{ fontSize: 15, color: color.textoSuave, padding: 6 }}>Nada nuevo por ahora. Te avisamos cuando llegue un ave o tengas algo por cobrar.</Text>
       )}
       {avisos.map((a) => (
-        <Pressable key={a.texto} onPress={() => { alCerrar(); router.push(a.ir as never); }} accessibilityRole="button" accessibilityLabel={a.texto}
+        <Pressable key={a.texto} onPress={() => { alCerrar(); router.push(a.ir as never); }} accessibilityRole="button" accessibilityLabel={tr(a.texto)}
           style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 48, paddingHorizontal: 10, borderRadius: 12, backgroundColor: color.fondo }}>
           <Ionicons name={a.icono} size={20} color={color.bosque} />
           <Text style={{ flex: 1, fontSize: 15, color: color.texto }}>{a.texto}</Text>

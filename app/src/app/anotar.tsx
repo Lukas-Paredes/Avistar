@@ -18,19 +18,20 @@ import { nombreSinTipo } from '../componentes/Cercania';
 import { FotoAve } from '../componentes/FotoAve';
 import { DiaCalendario } from '../componentes/Pestanas';
 import { Text } from '../componentes/Texto';
-import { avesDelMes, buscarEspecies, buscarLugares, especie, HAY_PRESENCIA, lugar, lugaresVisibles, MESES, mesActual, nivelEn } from '../datos';
+import { avesDelMes, buscarEspecies, buscarLugares, especie, HAY_PRESENCIA, lugar, lugaresVisibles, MESES, mesMin, mesActual, nivelEn } from '../datos';
 import { textoDistancia } from '../datos/geo';
 import { logrosNuevos } from '../datos/logros';
 import { avesCercaEsteMes, avesParaVerAhora } from '../datos/explorar';
 import { color, letra } from '../tema';
 import { pasito } from '../almacen/Preferencias';
+import { t as tr } from '../i18n';
 
 const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 function textoFecha(d: Date) {
   const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
   const x = new Date(d); x.setHours(0, 0, 0, 0);
   const dif = Math.round((hoy.getTime() - x.getTime()) / 864e5);
-  const fecha = `${d.getDate()} de ${MESES[d.getMonth()].toLowerCase()}`;
+  const fecha = `${d.getDate()} de ${mesMin(d.getMonth())}`;
   return dif === 0 ? `Hoy, ${fecha}` : dif === 1 ? `Ayer, ${fecha}` : `${DIAS[d.getDay()][0].toUpperCase()}${DIAS[d.getDay()].slice(1)} ${fecha}`;
 }
 
@@ -43,7 +44,7 @@ function Fila({ titulo, valor, onCambiar, abierto }: { titulo: string; valor: st
         <Text style={{ fontSize: 13, fontWeight: '700', color: color.textoSuave }}>{titulo}</Text>
         <Text style={{ fontSize: 17, fontWeight: '700', color: color.texto }} numberOfLines={2}>{valor}</Text>
       </View>
-      <Pressable onPress={onCambiar} accessibilityRole="button" accessibilityLabel={`${abierto ? 'Cerrar' : 'Cambiar'} ${titulo.toLowerCase()}`}
+      <Pressable onPress={onCambiar} accessibilityRole="button" accessibilityLabel={tr(`${abierto ? 'Cerrar' : 'Cambiar'} ${titulo.toLowerCase()}`)}
         style={{ minHeight: 48, paddingHorizontal: 14, justifyContent: 'center', borderRadius: 999, borderWidth: 1.5, borderColor: color.borde }}>
         <Text style={{ fontWeight: '700', color: color.texto }}>{abierto ? 'Listo' : 'Cambiar'}</Text>
       </Pressable>
@@ -53,7 +54,7 @@ function Fila({ titulo, valor, onCambiar, abierto }: { titulo: string; valor: st
 
 function BotonChico({ icono, texto, onPress }: { icono: keyof typeof Ionicons.glyphMap; texto: string; onPress: () => void }) {
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`Agregar foto desde ${texto.toLowerCase()}`}
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={tr(`Agregar foto desde ${texto.toLowerCase()}`)}
       style={{ flex: 1, minHeight: 48, flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center', borderRadius: 999, borderWidth: 1.5, borderColor: color.borde }}>
       <Ionicons name={icono} size={20} color={color.texto} />
       <Text style={{ fontWeight: '700', color: color.texto }}>{texto}</Text>
@@ -154,7 +155,7 @@ export default function Anotar() {
   const tresCercanos = useMemo(() => (distancias ? lugaresVisibles.slice().sort((x, y) => (distancias.get(x.properties.id) ?? 1e9) - (distancias.get(y.properties.id) ?? 1e9)).slice(0, 3) : []), [distancias]);
   const sugerencia = !lugarId && !lugarTexto.trim() && cercano ? (cercano.km < 5 ? (
     <Pressable onPress={() => elegirLugar(cercano.id)} accessibilityRole="button"
-      accessibilityLabel={`Sí, fue en ${nombreCortoDe(cercano.id)}`}
+      accessibilityLabel={tr(`Sí, fue en ${nombreCortoDe(cercano.id)}`)}
       style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 56, padding: 12, borderRadius: 8, borderWidth: 1.5, borderColor: color.osc, backgroundColor: color.aviso }}>
       <Ionicons name="location-outline" size={20} color={color.texto} />
       <View style={{ flex: 1 }}>
@@ -168,13 +169,13 @@ export default function Anotar() {
       <Text style={{ fontSize: 13, fontWeight: '700', color: color.textoSuave }}>¿Dónde fue?</Text>
       <View style={{ flexDirection: 'row', gap: 8 }}>
         {tresCercanos.map((l) => (
-          <Pressable key={l.properties.id} onPress={() => elegirLugar(l.properties.id)} accessibilityRole="button" accessibilityLabel={`Fue en ${nombreCortoLugar(l)}`}
+          <Pressable key={l.properties.id} onPress={() => elegirLugar(l.properties.id)} accessibilityRole="button" accessibilityLabel={tr(`Fue en ${nombreCortoLugar(l)}`)}
             style={{ flex: 1, minHeight: 64, borderRadius: 6, borderWidth: 1.5, borderColor: color.osc, backgroundColor: color.tarjeta, padding: 8, justifyContent: 'space-between' }}>
             <Text style={{ fontSize: 14, fontWeight: '800', color: color.texto, lineHeight: 16 }} numberOfLines={2}>{nombreCortoLugar(l)}</Text>
             <Text style={{ fontSize: 11, color: color.textoSuave }}>{textoDistancia(distancias?.get(l.properties.id) ?? 0)}</Text>
           </Pressable>
         ))}
-        <Pressable onPress={() => setAbierto('donde')} accessibilityRole="button" accessibilityLabel="Otro lugar"
+        <Pressable onPress={() => setAbierto('donde')} accessibilityRole="button" accessibilityLabel={tr('Otro lugar')}
           style={{ width: 64, minHeight: 64, borderRadius: 6, borderWidth: 1.5, borderColor: color.osc, borderStyle: 'dashed', alignItems: 'center', justifyContent: 'center' }}>
           <Text style={{ fontSize: 14, fontWeight: '800', color: color.texto }}>Otro</Text>
         </Pressable>
@@ -184,11 +185,11 @@ export default function Anotar() {
 
   const selectorLugar = (
     <View style={{ gap: 4 }}>
-              <TextInput value={qLugar} onChangeText={setQLugar} placeholder="Busca un parque, reserva o humedal" placeholderTextColor={color.textoSuave}
-                accessibilityLabel="Buscar lugar por nombre" style={entrada} />
+              <TextInput value={qLugar} onChangeText={setQLugar} placeholder={tr('Busca un parque, reserva o humedal')} placeholderTextColor={color.textoSuave}
+                accessibilityLabel={tr('Buscar lugar por nombre')} style={entrada} />
               {lugares.map((l) => (
                 <Pressable key={l.properties.id} onPress={() => { setLugarTocado(true); setLugarId(l.properties.id); setOtro(false); setAbierto(null); setConfirmar(false); }}
-                  accessibilityRole="button" accessibilityLabel={l.properties.nombre}
+                  accessibilityRole="button" accessibilityLabel={tr(l.properties.nombre)}
                   style={{ flexDirection: 'row', alignItems: 'center', minHeight: 48, gap: 8 }}>
                   <Text style={{ flex: 1, fontSize: 16, color: color.texto }} numberOfLines={1}>{nombreSinTipo(l.properties.nombre)}</Text>
                   {distancias?.has(l.properties.id) && <Text style={{ fontSize: 13, color: color.textoSuave }}>{textoDistancia(distancias.get(l.properties.id)!)}</Text>}
@@ -200,15 +201,15 @@ export default function Anotar() {
                 <Text style={{ fontSize: 16, fontWeight: '700', color: color.bosque }}>Otro lugar</Text>
               </Pressable>
               {otro && (
-                <TextInput value={lugarTexto} onChangeText={setLugarTexto} placeholder="Ej.: costanera de Puerto Varas" placeholderTextColor={color.textoSuave}
-                  accessibilityLabel="Nombre del lugar" style={entrada} autoFocus onSubmitEditing={() => setAbierto(null)} />
+                <TextInput value={lugarTexto} onChangeText={setLugarTexto} placeholder={tr('Ej.: costanera de Puerto Varas')} placeholderTextColor={color.textoSuave}
+                  accessibilityLabel={tr('Nombre del lugar')} style={entrada} autoFocus onSubmitEditing={() => setAbierto(null)} />
               )}
             </View>
   );
 
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.45)' }}>
-      <Pressable style={{ flex: 1 }} onPress={() => router.back()} accessibilityLabel="Cerrar" />
+      <Pressable style={{ flex: 1 }} onPress={() => router.back()} accessibilityLabel={tr('Cerrar')} />
       <View style={{ backgroundColor: color.tarjeta, borderTopLeftRadius: 24, borderTopRightRadius: 24, maxHeight: '88%', paddingBottom: 18 }}>
         <View style={{ alignSelf: 'center', width: 40, height: 5, borderRadius: 3, backgroundColor: color.borde, marginTop: 8 }} />
         <ScrollView contentContainerStyle={{ padding: 18, gap: 10 }} keyboardShouldPersistTaps="handled">
@@ -218,10 +219,10 @@ export default function Anotar() {
               {foto ? (
                 <View style={{ gap: 8 }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-                    <Image source={{ uri: foto }} style={{ width: 84, height: 84, borderRadius: 8, borderWidth: 1.5, borderColor: color.osc }} accessibilityLabel="Tu foto" />
+                    <Image source={{ uri: foto }} style={{ width: 84, height: 84, borderRadius: 8, borderWidth: 1.5, borderColor: color.osc }} accessibilityLabel={tr('Tu foto')} />
                     <Text style={{ flex: 1, fontSize: 15, color: color.texto }}>Compárala con las aves de abajo{lugarId ? ' (las de este lugar primero)' : ''} y toca la que es.</Text>
                   </View>
-                  <Pressable onPress={noSeTodavia} accessibilityRole="button" accessibilityLabel="No sé todavía: guardar la foto en Sin nombre"
+                  <Pressable onPress={noSeTodavia} accessibilityRole="button" accessibilityLabel={tr('No sé todavía: guardar la foto en Sin nombre')}
                     style={{ minHeight: 52, borderRadius: 14, borderWidth: 1.5, borderColor: color.osc, borderStyle: 'dashed', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
                     <Ionicons name="help-circle-outline" size={20} color={color.texto} />
                     <Text style={{ fontSize: 16, fontWeight: '800', color: color.texto }}>No sé todavía</Text>
@@ -235,7 +236,7 @@ export default function Anotar() {
                     <BotonChico icono="images-outline" texto="Galería" onPress={() => tomarFoto('galeria')} />
                   </View>
                 ) : (
-                  <Pressable onPress={() => (Platform.OS === 'web' ? tomarFoto('galeria') : setElegirFoto(true))} accessibilityRole="button" accessibilityLabel="Tengo una foto"
+                  <Pressable onPress={() => (Platform.OS === 'web' ? tomarFoto('galeria') : setElegirFoto(true))} accessibilityRole="button" accessibilityLabel={tr('Tengo una foto')}
                     style={{ minHeight: 52, borderRadius: 6, borderWidth: 1.5, borderColor: color.osc, backgroundColor: color.tarjeta, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
                     <Ionicons name="camera-outline" size={20} color={color.texto} />
                     <Text style={{ fontSize: 16, fontWeight: '800', color: color.texto }}>Tengo una foto</Text>
@@ -245,17 +246,17 @@ export default function Anotar() {
               <Fila titulo="Dónde" valor={nombreLugar} abierto={abierto === 'donde'} onCambiar={() => setAbierto(abierto === 'donde' ? null : 'donde')} />
               {sugerencia}
               {abierto === 'donde' && selectorLugar}
-              <TextInput value={qAve} onChangeText={setQAve} placeholder="Busca por nombre" placeholderTextColor={color.textoSuave}
-                accessibilityLabel="Buscar ave por nombre" style={entrada} autoFocus={!lugarId} />
+              <TextInput value={qAve} onChangeText={setQAve} placeholder={tr('Busca por nombre')} placeholderTextColor={color.textoSuave}
+                accessibilityLabel={tr('Buscar ave por nombre')} style={entrada} autoFocus={!lugarId} />
               {cuadricula.length > 0 && (
                 <Text style={{ fontSize: 14, color: color.textoSuave }}>
-                  {lugarId ? `Aves de ${nombreCortoDe(lugarId)} en ${MESES[mes - 1].toLowerCase()}` : `Las más fáciles de ver ${distancias ? 'cerca de ti' : 'en el sur'} en ${MESES[mes - 1].toLowerCase()}. ¿Otra? Escribe su nombre.`}
+                  {lugarId ? `Aves de ${nombreCortoDe(lugarId)} en ${mesMin(mes - 1)}` : `Las más fáciles de ver ${distancias ? 'cerca de ti' : 'en el sur'} en ${mesMin(mes - 1)}. ¿Otra? Escribe su nombre.`}
                 </Text>
               )}
               {cuadricula.length > 0 && (
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
                   {cuadricula.map((e) => (
-                    <Pressable key={e.id} onPress={() => setEspecieId(e.id)} accessibilityRole="button" accessibilityLabel={e.nombre_comun}
+                    <Pressable key={e.id} onPress={() => setEspecieId(e.id)} accessibilityRole="button" accessibilityLabel={tr(e.nombre_comun)}
                       style={{ width: '31%', flexGrow: 1, maxWidth: '33%' }}>
                       <View style={{ borderWidth: 1.5, borderColor: color.osc, borderRadius: 6, backgroundColor: color.tarjeta, padding: 4 }}>
                         <Text style={{ fontSize: 12, fontWeight: '800', color: color.texto, lineHeight: 14, minHeight: 28, paddingHorizontal: 2 }} numberOfLines={2}>{e.nombre_comun}</Text>
@@ -266,7 +267,7 @@ export default function Anotar() {
                 </View>
               )}
               {(qAve.trim() || cuadricula.length === 0) && aves.map((e) => (
-                <Pressable key={e.id} onPress={() => setEspecieId(e.id)} accessibilityRole="button" accessibilityLabel={e.nombre_comun}
+                <Pressable key={e.id} onPress={() => setEspecieId(e.id)} accessibilityRole="button" accessibilityLabel={tr(e.nombre_comun)}
                   style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56 }}>
                   <View style={{ width: 52 }}><FotoAve especie={e} vista={false} alto={52} atenuar={false} /></View>
                   <Text style={{ flex: 1, fontSize: 17, fontWeight: '600', color: color.texto }}>{e.nombre_comun}</Text>
@@ -312,7 +313,7 @@ export default function Anotar() {
                 <Text style={{ fontSize: 13, fontWeight: '700', color: color.textoSuave }}>¿Cómo fue?</Text>
                 <View style={{ flexDirection: 'row', gap: 8 }}>
                   {([['vi', 'eye-outline', 'La vi'], ['oi', 'ear-outline', 'La escuché']] as const).map(([v, ic, t]) => (
-                    <Pressable key={v} onPress={() => setComo(v)} accessibilityRole="radio" accessibilityState={{ checked: como === v, selected: como === v }} accessibilityLabel={t}
+                    <Pressable key={v} onPress={() => setComo(v)} accessibilityRole="radio" accessibilityState={{ checked: como === v, selected: como === v }} accessibilityLabel={tr(t)}
                       style={{ flex: 1, minHeight: 52, borderRadius: 14, borderWidth: 1.5, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8,
                         borderColor: como === v ? color.activo : color.borde, backgroundColor: como === v ? color.activo : 'transparent' }}>
                       <Ionicons name={ic} size={20} color={como === v ? color.activoTexto : color.texto} />
@@ -335,7 +336,7 @@ export default function Anotar() {
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
                     <Image source={{ uri: misFotos[elegida.id] }} style={{ width: 64, height: 64, borderRadius: 12 }} />
                     <Text style={{ flex: 1, fontSize: 15, color: color.texto }}>Queda en tu lámina y en la postal.</Text>
-                    <Pressable onPress={() => quitarMiFoto(elegida.id)} accessibilityRole="button" accessibilityLabel="Quitar mi foto"
+                    <Pressable onPress={() => quitarMiFoto(elegida.id)} accessibilityRole="button" accessibilityLabel={tr('Quitar mi foto')}
                       style={{ minHeight: 48, paddingHorizontal: 14, justifyContent: 'center' }}>
                       <Text style={{ fontWeight: '700', color: color.bosque }}>Quitar</Text>
                     </Pressable>
@@ -350,7 +351,7 @@ export default function Anotar() {
 
               {confirmar && (
                 <View style={{ backgroundColor: color.aviso, borderRadius: 12, padding: 12 }} accessibilityLiveRegion="assertive">
-                  <Text style={{ fontSize: 16, color: color.texto }}>¿Seguro? Es muy poco común aquí en {MESES[fecha.getMonth()].toLowerCase()}. Si estás seguro, vuelve a apretar.</Text>
+                  <Text style={{ fontSize: 16, color: color.texto }}>¿Seguro? Es muy poco común aquí en {mesMin(fecha.getMonth())}. Si estás seguro, vuelve a apretar.</Text>
                 </View>
               )}
               <Pressable onPress={guardar} accessibilityRole="button"

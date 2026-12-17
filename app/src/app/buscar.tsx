@@ -18,6 +18,7 @@ import {
 } from '../datos/explorar';
 import { FOTOS_LUGARES } from '../datos/reales/lugares_fotos.generado';
 import { color } from '../tema';
+import { t as tr } from '../i18n';
 
 const fotoDeLugar = (id?: string) => {
   const a = id ? fichaLugar(id)?.foto?.archivo : undefined;
@@ -47,7 +48,7 @@ const portadasColecciones = (() => {
 /** Colección como baldosa con foto, en grilla de dos (como las portadas de una guía). */
 function Baldosa({ titulo, cuenta, ave, onPress }: { titulo: string; cuenta: number; ave?: Especie; onPress: () => void }) {
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${titulo}, ${cuenta} aves`}
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={tr(`${titulo}, ${cuenta} aves`)}
       style={{ width: '48.5%', height: 64, flexDirection: 'row', alignItems: 'center', borderRadius: 14, overflow: 'hidden', backgroundColor: color.tarjeta,
         borderWidth: 1, borderColor: color.borde }}>
       <View style={{ width: 64, height: 64, backgroundColor: color.osc, alignItems: 'center', justifyContent: 'center' }}>
@@ -87,10 +88,10 @@ export default function Explorar() {
     <ScrollView style={{ flex: 1, backgroundColor: color.fondo }} keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 32 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.riel, borderRadius: 16, paddingHorizontal: 14 }}>
         <Ionicons name="search" size={20} color={color.textoSuave} />
-        <TextInput value={q} onChangeText={setQ} placeholder="Chucao, Puyehue, humedal…" placeholderTextColor={color.textoSuave}
-          accessibilityLabel="Buscar un ave o un lugar" style={{ flex: 1, fontSize: 16, paddingVertical: 13, color: color.texto }} />
+        <TextInput value={q} onChangeText={setQ} placeholder={tr('Chucao, Puyehue, humedal…')} placeholderTextColor={color.textoSuave}
+          accessibilityLabel={tr('Buscar un ave o un lugar')} style={{ flex: 1, fontSize: 16, paddingVertical: 13, color: color.texto }} />
         {q.length > 0 && (
-          <Pressable onPress={() => setQ('')} accessibilityRole="button" accessibilityLabel="Borrar búsqueda" style={{ width: 48, height: 48, alignItems: "center", justifyContent: "center" }}>
+          <Pressable onPress={() => setQ('')} accessibilityRole="button" accessibilityLabel={tr('Borrar búsqueda')} style={{ width: 48, height: 48, alignItems: "center", justifyContent: "center" }}>
             <Ionicons name="close-circle" size={20} color={color.textoSuave} />
           </Pressable>
         )}
@@ -101,7 +102,7 @@ export default function Explorar() {
           {sitios.length > 0 && <Titulo texto="Lugares" />}
           {sitios.map((l) => (
             <Pressable key={l.properties.id} onPress={() => router.push(`/lugar/${l.properties.id}`)} accessibilityRole="button"
-              accessibilityLabel={l.properties.nombre}
+              accessibilityLabel={tr(l.properties.nombre)}
               style={{ flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: color.tarjeta, borderRadius: 16, padding: 8, borderWidth: 1, borderColor: color.borde }}>
               <View style={{ width: 56, height: 56, borderRadius: 12, overflow: 'hidden', backgroundColor: color.osc }}>
                 {fotoDeLugar(l.properties.id) && <Image source={fotoDeLugar(l.properties.id)} style={{ width: 56, height: 56 }} contentFit="cover" />}
@@ -138,7 +139,7 @@ export default function Explorar() {
             const ids = especiesDeRegion(r);
             return (
               <Pressable key={r} onPress={() => router.push(`/region/${slug(r)}`)} accessibilityRole="button"
-                accessibilityLabel={`${nombreCorto(r)}, ${n} lugares, ${ids.size} aves${km != null ? `, ${textoDistancia(km)}` : ''}`}
+                accessibilityLabel={tr(`${nombreCorto(r)}, ${n} lugares, ${ids.size} aves${km != null ? `, ${textoDistancia(km)}` : ''}`)}
                 style={({ pressed }) => ({ height: 168, borderRadius: 22, overflow: 'hidden', backgroundColor: color.osc, opacity: pressed ? 0.9 : 1 })}>
                 {f && <Image source={f} style={{ position: 'absolute', width: '100%', height: '100%' }} contentFit="cover" />}
                 {km != null && (
@@ -185,7 +186,7 @@ export default function Explorar() {
             const v = [...ids].filter((id) => vistas.has(id)).length;
             return (
               <Pressable key={r} onPress={() => router.push(`/region/${slug(r)}`)} accessibilityRole="button"
-                accessibilityLabel={`${nombreCorto(r)}, ${n} lugares, ${v} de ${ids.size} aves vistas`}
+                accessibilityLabel={tr(`${nombreCorto(r)}, ${n} lugares, ${v} de ${ids.size} aves vistas`)}
                 style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 52, paddingHorizontal: 14, borderBottomWidth: 1, borderColor: color.borde }}>
                 <Text style={{ flex: 1, fontSize: 16, fontWeight: '700', color: color.texto }}>{nombreCorto(r)}</Text>
                 <Text style={{ fontSize: 13, color: color.textoSuave }}>

@@ -41,6 +41,9 @@ El validador (`python3 herramientas/validar_licencias.py`) revisa que cada archi
 | `lugares_fichas.json`, `lugares_fotos/*.webp` | Wikimedia Commons: foto de cada lugar (la de Wikidata o una de su categoría de Commons); licencia, autor y enlace revisados foto por foto y guardados en `lugares_fichas.json` (ver `docs/LUGARES_FICHAS.md`) | Autor indicado en cada foto | CC0, dominio público, CC BY o CC BY-SA (según cada foto; las demás se descartan) | https://commons.wikimedia.org/ | 2026-12-16 |
 | `lugares_fichas.json` | Wikipedia en español: primeras oraciones del artículo de cada lugar (título, enlace, revisión e historial guardados en cada lugar) | Colaboradores de Wikipedia (lista completa en el historial de cada artículo) | CC BY-SA 4.0 | https://es.wikipedia.org/ | 2026-12-16 |
 | `lugares_fichas.json` | Wikidata: qué foto, categoría de Commons y artículo de Wikipedia corresponden a cada lugar | Colaboradores de Wikidata | CC0 1.0 | https://www.wikidata.org/ | 2026-12-16 |
+| `lugares_turismo.json` | Wikidata: zona donde está cada lugar (P131), sitio web oficial (P856), altura (P2044) y año de creación (P571); consulta guardada en `datos/fuentes/wikidata_turismo.json` (`herramientas/turismo_lugares.py`) | Colaboradores de Wikidata | CC0 1.0 | https://www.wikidata.org/ | 2026-12-17 |
+| `nombres_ingles.json` | IOC World Bird List 15.2: nombre en inglés de cada ave, buscado por nombre científico (`herramientas/nombres_ingles.py`; archivo original en `datos/fuentes/ioc/`) | Frank Gill, David Donsker y Pamela Rasmussen (eds.), IOC World Bird List | CC BY 3.0 | https://www.worldbirdnames.org/new/ioc-lists/master-list-2/ | 2026-12-17 |
+| `nombres_ingles.json` | Wikidata: nombre común en inglés (P1843) para las aves que no calzan con IOC; consulta guardada en `datos/fuentes/wikidata_nombres_ingles.json` | Colaboradores de Wikidata | CC0 1.0 | https://www.wikidata.org/ | 2026-12-17 |
 
 ## Recursos de la app (no son datos)
 

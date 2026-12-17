@@ -19,6 +19,7 @@ import { useNetworkState } from 'expo-network';
 import { EstadoVacio } from '../../componentes/chucao/EstadoVacio';
 
 import { muroDeMuestra, type Post } from '../../datos/pajarera';
+import { t as tr } from '../../i18n';
 // Historias de amigos (de ejemplo): el ave que cada uno vio hace poco. Al tocar se abre la historia del ave.
 const HISTORIAS = [
   { persona: 'Camila', ave: 'tachuris-rubrigastra' }, { persona: 'Tomás', ave: 'campephilus-magellanicus' },
@@ -89,7 +90,7 @@ export default function Pajarera() {
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16, gap: 12 }}>
             {HISTORIAS.map((h) => ({ ...h, e: especie(h.ave) })).filter((h) => h.e && !h.e.sensible).map(({ persona, e }) => (
               <Pressable key={persona} onPress={() => router.push(`/historia/${e!.id}`)} accessibilityRole="button"
-                accessibilityLabel={`${persona} vio ${e!.nombre_comun}`} style={{ width: 80, alignItems: 'center', gap: 2 }}>
+                accessibilityLabel={tr(`${persona} vio ${e!.nombre_comun}`)} style={{ width: 80, alignItems: 'center', gap: 2 }}>
                 <View style={{ width: 70, height: 70, borderRadius: 35, padding: 3, borderWidth: 2.5, borderColor: color.acento }}>
                   <Image source={fuenteFoto(e!)} style={{ width: '100%', height: '100%', borderRadius: 31 }} contentFit="cover" />
                 </View>
@@ -120,7 +121,7 @@ export default function Pajarera() {
                 const l = p ? lugar(p) : undefined;
                 return (
                   <Pressable key={p ?? 'todos'} onPress={() => setParque(p)} accessibilityRole="button" accessibilityState={{ selected: activo }}
-                    accessibilityLabel={p ? corto(p) : 'Todos los parques'} style={{ width: 76, alignItems: 'center', gap: 5 }}>
+                    accessibilityLabel={tr(p ? corto(p) : 'Todos los parques')} style={{ width: 76, alignItems: 'center', gap: 5 }}>
                     <View style={{ width: 68, height: 68, borderRadius: 20, overflow: 'hidden', borderWidth: 3, borderColor: activo ? color.acento : 'transparent',
                       backgroundColor: color.osc, alignItems: 'center', justifyContent: 'center' }}>
                       {l ? <FotoLugar lugar={l} alto={62} sinTexto /> : <Ionicons name="earth" size={28} color={color.acentoClaro} />}
@@ -165,8 +166,8 @@ function Tarjeta({ p, aleteado, guardado, onAletear, onGuardar }: { p: Post; ale
           <Text style={{ fontSize: 13, color: color.textoSuave }}>{corto(p.lugar)} · {p.cuando}</Text>
         </View>
       </View>
-      <Pressable onPress={() => router.push(`/ave/${e.id}`)} accessibilityRole="button" accessibilityLabel={`Ver ficha de ${e.nombre_comun}`}>
-        <Image source={fuenteFoto(e)} style={{ width: '100%', height: 260 }} contentFit="cover" accessibilityLabel={e.nombre_comun} />
+      <Pressable onPress={() => router.push(`/ave/${e.id}`)} accessibilityRole="button" accessibilityLabel={tr(`Ver ficha de ${e.nombre_comun}`)}>
+        <Image source={fuenteFoto(e)} style={{ width: '100%', height: 260 }} contentFit="cover" accessibilityLabel={tr(e.nombre_comun)} />
       </Pressable>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, padding: 12 }}>
         <View style={{ flex: 1 }}>
@@ -174,13 +175,13 @@ function Tarjeta({ p, aleteado, guardado, onAletear, onGuardar }: { p: Post; ale
           {e.foto && <Text style={{ fontSize: 13, color: color.textoSuave }} numberOfLines={2}>Foto de ejemplo: {e.foto.autor}, {e.foto.licencia}</Text>}
         </View>
         <Pressable onPress={onAletear} accessibilityRole="button" accessibilityState={{ selected: aleteado }}
-          accessibilityLabel={`Aletear, ${p.aleteos + (aleteado ? 1 : 0)} aleteos`}
+          accessibilityLabel={tr(`Aletear, ${p.aleteos + (aleteado ? 1 : 0)} aleteos`)}
           style={{ minHeight: 48, paddingHorizontal: 14, borderRadius: 999, flexDirection: 'row', alignItems: 'center', gap: 6,
             backgroundColor: aleteado ? color.acento : 'transparent', borderWidth: 1.5, borderColor: aleteado ? color.acento : color.borde }}>
           <Ionicons name="leaf" size={18} color={aleteado ? color.acentoTexto : color.texto} style={{ transform: [{ rotate: '-30deg' }] }} />
           <Text style={{ fontWeight: '800', color: aleteado ? color.acentoTexto : color.texto }}>{p.aleteos + (aleteado ? 1 : 0)}</Text>
         </Pressable>
-        <Pressable onPress={onGuardar} accessibilityRole="button" accessibilityState={{ selected: guardado }} accessibilityLabel={guardado ? 'Quitar de guardadas' : 'Guardar foto'}
+        <Pressable onPress={onGuardar} accessibilityRole="button" accessibilityState={{ selected: guardado }} accessibilityLabel={tr(guardado ? 'Quitar de guardadas' : 'Guardar foto')}
           style={{ width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, borderColor: color.borde }}>
           <Ionicons name={guardado ? 'star' : 'star-outline'} size={20} color={color.texto} />
         </Pressable>
@@ -195,7 +196,7 @@ function QueAve({ voto, setVoto }: { voto: string | null; setVoto: (v: string) =
   const votos = voto ? 3 : 2; // muestra: con tu voto se confirma
   return (
     <View style={{ marginHorizontal: 16, borderRadius: 20, overflow: 'hidden', backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde }}>
-      <Image source={fuenteFoto(e)} style={{ width: '100%', height: 220 }} contentFit="cover" accessibilityLabel="Foto de un ave por reconocer" />
+      <Image source={fuenteFoto(e)} style={{ width: '100%', height: 220 }} contentFit="cover" accessibilityLabel={tr('Foto de un ave por reconocer')} />
       <View style={{ padding: 12, gap: 8 }}>
         <Text style={{ fontSize: 17, fontWeight: '800', color: color.texto }}>¿Qué ave es?</Text>
         <Text style={{ fontSize: 13, color: color.textoSuave }}>
@@ -232,7 +233,7 @@ function Perfil() {
       <Pressable onPress={async () => {
           const uri = await elegirFotoSuelta();
           if (uri) router.push(`/anotar?foto=${encodeURIComponent(uri)}`);
-        }} accessibilityRole="button" accessibilityLabel="Subir foto: elige una foto de tu galería"
+        }} accessibilityRole="button" accessibilityLabel={tr('Subir foto: elige una foto de tu galería')}
         style={{ minHeight: 56, borderRadius: 999, backgroundColor: color.acento, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8 }}>
         <Ionicons name="add" size={22} color={color.acentoTexto} />
         <Text style={{ fontSize: 17, fontWeight: '800', color: color.acentoTexto }}>Subir foto</Text>

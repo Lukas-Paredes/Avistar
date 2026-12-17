@@ -7,6 +7,7 @@ import { useEstado } from '../almacen/Estado';
 import { Text } from '../componentes/Texto';
 import { especie, fuenteFoto } from '../datos';
 import { color, ORDEN_TEMAS, TEMAS, type IdTema } from '../tema';
+import { t as tr } from '../i18n';
 
 export default function Colores() {
   const { ajustes, cambiar, noche } = useAjustes();
@@ -51,7 +52,7 @@ export default function Colores() {
                   <Text style={{ fontSize: 13, color: color.textoSuave }}>Se activa con tu primer {e?.nombre_comun.toLowerCase() ?? 'avistamiento'}</Text>
                 </View>
               ) : (
-                <Pressable onPress={() => cambiar({ paleta: id as IdTema })} accessibilityRole="button" accessibilityLabel={`Usar los colores ${t.nombre}`}
+                <Pressable onPress={() => cambiar({ paleta: id as IdTema })} accessibilityRole="button" accessibilityLabel={tr(`Usar los colores ${t.nombre}`)}
                   style={{ backgroundColor: color.activo, minHeight: 48, justifyContent: 'center', paddingHorizontal: 20, borderRadius: 99 }}>
                   <Text style={{ fontSize: 14, fontWeight: '700', color: color.activoTexto }}>Usar</Text>
                 </Pressable>

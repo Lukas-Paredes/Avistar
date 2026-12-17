@@ -94,7 +94,8 @@
   "https://www.inaturalist.org/photos/609470198"
  ],
  "pachyptila-belcheri": [
-  "https://commons.wikimedia.org/wiki/File:Slender-billed_Prion_Close.jpg"
+  "https://commons.wikimedia.org/wiki/File:Slender-billed_Prion_Close.jpg",
+  "https://www.inaturalist.org/photos/473627568"
  ],
  "pelagodroma-marina": [
   "https://www.inaturalist.org/photos/614961883"
@@ -323,5 +324,11 @@
  ],
  "diomedea-antipodensis": [
   "https://www.inaturalist.org/photos/614963614"
+ ],
+ "diomedea-epomophora": [
+  "https://www.inaturalist.org/photos/613450068",
+  "https://www.inaturalist.org/photos/613450067",
+  "https://www.inaturalist.org/photos/613450075",
+  "https://www.inaturalist.org/photos/613450069"
  ]
 }

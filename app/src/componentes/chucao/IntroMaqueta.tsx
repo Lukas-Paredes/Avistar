@@ -14,6 +14,7 @@ import { hojaDelMes } from '../../datos/temporada';
 import { Text } from '../Texto';
 import { CartelMadera } from './CartelMadera';
 import { Telon } from './Telon';
+import { t as tr } from '../../i18n';
 
 const CAPAS = {
   fondo: require('../../../assets/maqueta/fondo.webp'),
@@ -179,7 +180,7 @@ export function IntroMaqueta({ alAbrir, alTerminar }: { alAbrir?: () => void; al
   return (
     <Animated.View style={[StyleSheet.absoluteFill, { opacity: todo, backgroundColor: '#2A2440', zIndex: 100, elevation: 100 }]}>
       <Pressable style={StyleSheet.absoluteFill} onPress={salir} accessibilityRole="button"
-        accessibilityLabel={puede ? 'Toca para comenzar' : 'Cargando Avistar'} accessibilityState={{ disabled: !puede }}>
+        accessibilityLabel={tr(puede ? 'Toca para comenzar' : 'Cargando Avistar')} accessibilityState={{ disabled: !puede }}>
         <View style={{ position: 'absolute', left: (W - ancho) / 2, top: (H - alto) / 2, width: ancho, height: alto }}
           onLayout={() => requestAnimationFrame(() => requestAnimationFrame(() => setDibujado(true)))}>
           <Image source={CAPAS.fondo} style={capa} />

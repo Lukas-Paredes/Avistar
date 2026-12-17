@@ -1,0 +1,748 @@
+{
+ "fuente": "Wikidata (CC0 1.0)",
+ "fecha_consulta": "2026-12-17",
+ "lugares": [
+  {
+   "lugar": "monumento-natural-cerro-nielol",
+   "comunas": [
+    "Cautín"
+   ],
+   "web_oficial": "http://www.conaf.cl/parques/monumento-natural-cerro-nielol/",
+   "altura_m": null,
+   "creado": 1987
+  },
+  {
+   "lugar": "monumento-natural-contulmo",
+   "comunas": [
+    "Malleco"
+   ],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 1992
+  },
+  {
+   "lugar": "monumento-natural-cueva-del-milodon",
+   "comunas": [
+    "Torres del Paine",
+    "Última Esperanza"
+   ],
+   "web_oficial": null,
+   "altura_m": 144,
+   "creado": 1994
+  },
+  {
+   "lugar": "monumento-natural-dos-lagunas",
+   "comunas": [
+    "Coihaique"
+   ],
+   "web_oficial": "http://www.conaf.cl/parques/monumento-natural-dos-lagunas/",
+   "altura_m": 722,
+   "creado": 1982
+  },
+  {
+   "lugar": "monumento-natural-islotes-de-punihuil",
+   "comunas": [],
+   "web_oficial": "https://www.conaf.cl/parque_nacionales/monumento-natural-islotes-de-punihuil/",
+   "altura_m": null,
+   "creado": 1999
+  },
+  {
+   "lugar": "monumento-natural-la-portada",
+   "comunas": [],
+   "web_oficial": "https://www.conaf.cl/parques/monumento-natural-la-portada/",
+   "altura_m": null,
+   "creado": 2023
+  },
+  {
+   "lugar": "monumento-natural-laguna-de-los-cisnes",
+   "comunas": [
+    "Tierra del Fuego"
+   ],
+   "web_oficial": "http://www.conaf.cl/parques/monumento-natural-laguna-de-los-cisnes/",
+   "altura_m": null,
+   "creado": 1982
+  },
+  {
+   "lugar": "monumento-natural-lahuen-nadi",
+   "comunas": [
+    "Llanquihue"
+   ],
+   "web_oficial": "https://www.conaf.cl/parque_nacionales/monumento-natural-lahuen-nadi/",
+   "altura_m": null,
+   "creado": 2000
+  },
+  {
+   "lugar": "monumento-natural-los-pinguinos",
+   "comunas": [
+    "Magallanes",
+    "Punta Arenas"
+   ],
+   "web_oficial": "http://www.conaf.cl/parques/monumento-natural-los-pinguinos/",
+   "altura_m": null,
+   "creado": 1966
+  },
+  {
+   "lugar": "monumento-natural-paposo-norte",
+   "comunas": [],
+   "web_oficial": "http://www.conaf.cl/parques/monumento-natural-paposo-norte/",
+   "altura_m": null,
+   "creado": 2013
+  },
+  {
+   "lugar": "monumento-natural-quebrada-de-cardones",
+   "comunas": [
+    "Arica"
+   ],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 2010
+  },
+  {
+   "lugar": "monumento-natural-salar-de-surire",
+   "comunas": [
+    "Parinacota"
+   ],
+   "web_oficial": "http://www.conaf.cl/parques/monumento-natural-salar-de-surire/",
+   "altura_m": null,
+   "creado": 1983
+  },
+  {
+   "lugar": "parque-nacional-alerce-andino",
+   "comunas": [
+    "Llanquihue"
+   ],
+   "web_oficial": null,
+   "altura_m": 519,
+   "creado": 1982
+  },
+  {
+   "lugar": "parque-nacional-alerce-costero",
+   "comunas": [
+    "Ranco",
+    "Valdivia"
+   ],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 2010
+  },
+  {
+   "lugar": "parque-nacional-bosque-fray-jorge",
+   "comunas": [
+    "Limarí"
+   ],
+   "web_oficial": null,
+   "altura_m": 355,
+   "creado": 1941
+  },
+  {
+   "lugar": "parque-nacional-cabo-de-hornos",
+   "comunas": [
+    "Antártica Chilena"
+   ],
+   "web_oficial": "http://www.conaf.cl/parques/parque-nacional-cabo-de-hornos/",
+   "altura_m": null,
+   "creado": 1945
+  },
+  {
+   "lugar": "parque-nacional-chiloe",
+   "comunas": [
+    "Chiloé",
+    "Dalcahue"
+   ],
+   "web_oficial": "https://www.conaf.cl/parque_nacionales/parque-nacional-chiloe/",
+   "altura_m": null,
+   "creado": 1982
+  },
+  {
+   "lugar": "parque-nacional-conguillio",
+   "comunas": [
+    "Cautín",
+    "Malleco"
+   ],
+   "web_oficial": null,
+   "altura_m": 1941,
+   "creado": 1950
+  },
+  {
+   "lugar": "parque-nacional-corcovado",
+   "comunas": [],
+   "web_oficial": "http://www.conaf.cl/parques/parque-nacional-corcovado/",
+   "altura_m": null,
+   "creado": 2005
+  },
+  {
+   "lugar": "parque-nacional-hornopiren",
+   "comunas": [
+    "Llanquihue"
+   ],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 1988
+  },
+  {
+   "lugar": "parque-nacional-huerquehue",
+   "comunas": [
+    "Cautín"
+   ],
+   "web_oficial": null,
+   "altura_m": 1739,
+   "creado": 1967
+  },
+  {
+   "lugar": "parque-nacional-isla-guamblin",
+   "comunas": [
+    "Aysén"
+   ],
+   "web_oficial": null,
+   "altura_m": 131,
+   "creado": 1967
+  },
+  {
+   "lugar": "parque-nacional-isla-magdalena",
+   "comunas": [
+    "Aysén"
+   ],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 1983
+  },
+  {
+   "lugar": "parque-nacional-la-campana",
+   "comunas": [
+    "Marga Marga"
+   ],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 1967
+  },
+  {
+   "lugar": "parque-nacional-laguna-del-laja",
+   "comunas": [],
+   "web_oficial": null,
+   "altura_m": 2612,
+   "creado": 1958
+  },
+  {
+   "lugar": "parque-nacional-laguna-san-rafael",
+   "comunas": [
+    "Aysén"
+   ],
+   "web_oficial": "http://www.conaf.cl/parques/parque-nacional-laguna-san-rafael/",
+   "altura_m": null,
+   "creado": 1959
+  },
+  {
+   "lugar": "parque-nacional-lauca",
+   "comunas": [
+    "Parinacota"
+   ],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 1970
+  },
+  {
+   "lugar": "parque-nacional-llanos-de-challe",
+   "comunas": [
+    "Huasco"
+   ],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 1994
+  },
+  {
+   "lugar": "parque-nacional-llullaillaco",
+   "comunas": [],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 1995
+  },
+  {
+   "lugar": "parque-nacional-morro-moreno",
+   "comunas": [],
+   "web_oficial": "http://www.conaf.cl/parques/parque-nacional-morro-moreno/",
+   "altura_m": null,
+   "creado": 2010
+  },
+  {
+   "lugar": "parque-nacional-nahuelbuta",
+   "comunas": [
+    "Arauco",
+    "Malleco"
+   ],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 1939
+  },
+  {
+   "lugar": "parque-nacional-nevado-tres-cruces",
+   "comunas": [],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 1994
+  },
+  {
+   "lugar": "parque-nacional-pali-aike",
+   "comunas": [
+    "Magallanes"
+   ],
+   "web_oficial": "http://www.conaf.cl",
+   "altura_m": null,
+   "creado": 1970
+  },
+  {
+   "lugar": "parque-nacional-pan-de-azucar",
+   "comunas": [
+    "Chañaral"
+   ],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 1985
+  },
+  {
+   "lugar": "parque-nacional-puyehue",
+   "comunas": [
+    "Osorno",
+    "Ranco"
+   ],
+   "web_oficial": "http://www.parquepuyehue.cl/",
+   "altura_m": null,
+   "creado": 1941
+  },
+  {
+   "lugar": "parque-nacional-queulat",
+   "comunas": [
+    "Aysén",
+    "Coihaique"
+   ],
+   "web_oficial": "http://www.conaf.cl/?s=a&region=aysen&parques=parque-nacional-queulat",
+   "altura_m": null,
+   "creado": 1983
+  },
+  {
+   "lugar": "parque-nacional-rapa-nui",
+   "comunas": [
+    "Isla de Pascua"
+   ],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 1935
+  },
+  {
+   "lugar": "parque-nacional-tolhuaca",
+   "comunas": [
+    "Malleco"
+   ],
+   "web_oficial": "http://www.conaf.cl/parques/ficha-parque_nacional_tolhuaca-54.html",
+   "altura_m": 1380,
+   "creado": 1935
+  },
+  {
+   "lugar": "parque-nacional-torres-del-paine",
+   "comunas": [
+    "Torres del Paine",
+    "Última Esperanza"
+   ],
+   "web_oficial": "http://www.parquetorresdelpaine.cl/en",
+   "altura_m": 2500,
+   "creado": 1959
+  },
+  {
+   "lugar": "parque-nacional-vicente-perez-rosales",
+   "comunas": [
+    "Llanquihue"
+   ],
+   "web_oficial": "http://www.conaf.cl/?page=home/contents&seccion_id=efcfc19afcf75c3623932991f2000d1d&unidad=2&",
+   "altura_m": 1005,
+   "creado": 1926
+  },
+  {
+   "lugar": "parque-nacional-villarrica",
+   "comunas": [
+    "Cautín",
+    "Panguipulli",
+    "Pucón",
+    "Valdivia"
+   ],
+   "web_oficial": null,
+   "altura_m": 1125,
+   "creado": 1940
+  },
+  {
+   "lugar": "parque-nacional-volcan-isluga",
+   "comunas": [
+    "Tamarugal"
+   ],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 1967
+  },
+  {
+   "lugar": "parque-nacional-yendegaia",
+   "comunas": [
+    "Antártica Chilena",
+    "Cabo de Hornos",
+    "Tierra del Fuego",
+    "Timaukel"
+   ],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 2013
+  },
+  {
+   "lugar": "parque-pumalin",
+   "comunas": [
+    "Chaitén"
+   ],
+   "web_oficial": "http://www.parquepumalin.cl/",
+   "altura_m": 7,
+   "creado": null
+  },
+  {
+   "lugar": "reserva-nacional-alto-biobio",
+   "comunas": [
+    "Malleco"
+   ],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 1912
+  },
+  {
+   "lugar": "reserva-nacional-altos-de-lircay",
+   "comunas": [
+    "Talca"
+   ],
+   "web_oficial": "http://www.conaf.cl/parques/reserva-nacional-altos-de-lircay/",
+   "altura_m": null,
+   "creado": 1996
+  },
+  {
+   "lugar": "reserva-nacional-altos-de-pemehue",
+   "comunas": [],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 2009
+  },
+  {
+   "lugar": "reserva-nacional-cerro-castillo",
+   "comunas": [
+    "Coihaique",
+    "General Carrera"
+   ],
+   "web_oficial": null,
+   "altura_m": 1678,
+   "creado": 1970
+  },
+  {
+   "lugar": "reserva-nacional-china-muerta",
+   "comunas": [
+    "Malleco"
+   ],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 1968
+  },
+  {
+   "lugar": "reserva-nacional-coihaique",
+   "comunas": [
+    "Coihaique"
+   ],
+   "web_oficial": "http://www.conaf.cl/parques/reserva-nacional-coyhaique/",
+   "altura_m": null,
+   "creado": 1948
+  },
+  {
+   "lugar": "reserva-nacional-el-yali",
+   "comunas": [
+    "San Antonio"
+   ],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 1996
+  },
+  {
+   "lugar": "reserva-nacional-federico-albert",
+   "comunas": [
+    "Chanco"
+   ],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 1981
+  },
+  {
+   "lugar": "reserva-nacional-futaleufu",
+   "comunas": [],
+   "web_oficial": "http://www.conaf.cl/parques/reserva-nacional-futaleufu/",
+   "altura_m": null,
+   "creado": 1998
+  },
+  {
+   "lugar": "reserva-nacional-isla-mocha",
+   "comunas": [
+    "Arauco"
+   ],
+   "web_oficial": "http://www.conaf.cl/parques/reserva-nacional-isla-mocha/",
+   "altura_m": null,
+   "creado": 1988
+  },
+  {
+   "lugar": "reserva-nacional-katalalixar",
+   "comunas": [
+    "Capitán Prat"
+   ],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 1983
+  },
+  {
+   "lugar": "reserva-nacional-la-chimba",
+   "comunas": [],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 1988
+  },
+  {
+   "lugar": "reserva-nacional-lago-cochrane",
+   "comunas": [
+    "Capitán Prat"
+   ],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 1967
+  },
+  {
+   "lugar": "reserva-nacional-lago-jeinimeni",
+   "comunas": [
+    "General Carrera"
+   ],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 1967
+  },
+  {
+   "lugar": "reserva-nacional-lago-las-torres",
+   "comunas": [
+    "Coihaique"
+   ],
+   "web_oficial": "http://www.conaf.cl/parques/reserva-nacional-lago-las-torres/",
+   "altura_m": null,
+   "creado": 1982
+  },
+  {
+   "lugar": "reserva-nacional-lago-penuelas",
+   "comunas": [
+    "Valparaíso"
+   ],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 1952
+  },
+  {
+   "lugar": "reserva-nacional-lago-rosselot",
+   "comunas": [
+    "Aysén"
+   ],
+   "web_oficial": "http://www.conaf.cl/parques/reserva-nacional-lago-rosselot/",
+   "altura_m": null,
+   "creado": 1983
+  },
+  {
+   "lugar": "reserva-nacional-laguna-parrillar",
+   "comunas": [
+    "Magallanes"
+   ],
+   "web_oficial": "http://www.conaf.cl/parques/reserva-nacional-laguna-parrillar/",
+   "altura_m": null,
+   "creado": 1977
+  },
+  {
+   "lugar": "reserva-nacional-las-chinchillas",
+   "comunas": [
+    "Choapa"
+   ],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 1983
+  },
+  {
+   "lugar": "reserva-nacional-las-guaitecas",
+   "comunas": [
+    "Aysén"
+   ],
+   "web_oficial": "http://www.conaf.cl/parques/reserva-nacional-las-guaitecas/",
+   "altura_m": null,
+   "creado": 1938
+  },
+  {
+   "lugar": "reserva-nacional-las-vicunas",
+   "comunas": [
+    "Parinacota"
+   ],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 1983
+  },
+  {
+   "lugar": "reserva-nacional-llanquihue",
+   "comunas": [
+    "Llanquihue"
+   ],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 1912
+  },
+  {
+   "lugar": "reserva-nacional-los-flamencos",
+   "comunas": [
+    "El Loa"
+   ],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 1990
+  },
+  {
+   "lugar": "reserva-nacional-los-queules",
+   "comunas": [
+    "Cauquenes"
+   ],
+   "web_oficial": "http://www.conaf.cl/parques/reserva-nacional-los-queules/",
+   "altura_m": null,
+   "creado": 1995
+  },
+  {
+   "lugar": "reserva-nacional-los-ruiles",
+   "comunas": [
+    "Cauquenes"
+   ],
+   "web_oficial": "http://www.conaf.cl/parques/reserva-nacional-los-ruiles/",
+   "altura_m": null,
+   "creado": 1982
+  },
+  {
+   "lugar": "reserva-nacional-magallanes",
+   "comunas": [
+    "Magallanes",
+    "Punta Arenas"
+   ],
+   "web_oficial": "http://www.conaf.cl/parques/reserva-nacional-magallanes/",
+   "altura_m": null,
+   "creado": 1932
+  },
+  {
+   "lugar": "reserva-nacional-malalcahuello",
+   "comunas": [
+    "Malleco"
+   ],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 1931
+  },
+  {
+   "lugar": "reserva-nacional-malleco",
+   "comunas": [
+    "Malleco"
+   ],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 1907
+  },
+  {
+   "lugar": "reserva-nacional-mocho-choshuenco",
+   "comunas": [
+    "Valdivia"
+   ],
+   "web_oficial": "http://www.conaf.cl/parques/reserva-nacional-mocho-choshuenco/",
+   "altura_m": null,
+   "creado": 1994
+  },
+  {
+   "lugar": "reserva-nacional-nalcas",
+   "comunas": [
+    "Malleco"
+   ],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 1967
+  },
+  {
+   "lugar": "reserva-nacional-nonguen",
+   "comunas": [],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 2009
+  },
+  {
+   "lugar": "reserva-nacional-nuble",
+   "comunas": [
+    "Biobío"
+   ],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 1978
+  },
+  {
+   "lugar": "reserva-nacional-pinguino-de-humboldt",
+   "comunas": [
+    "Elqui",
+    "Huasco"
+   ],
+   "web_oficial": "http://www.conaf.cl/parques/ficha-reserva_nacional_pinguino_de_humboldt-21.html",
+   "altura_m": null,
+   "creado": 1990
+  },
+  {
+   "lugar": "reserva-nacional-ralco",
+   "comunas": [
+    "Biobío"
+   ],
+   "web_oficial": null,
+   "altura_m": 1200,
+   "creado": 1987
+  },
+  {
+   "lugar": "reserva-nacional-rio-blanco",
+   "comunas": [
+    "Los Andes"
+   ],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 1932
+  },
+  {
+   "lugar": "reserva-nacional-rio-los-cipreses",
+   "comunas": [
+    "Cachapoal"
+   ],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 1985
+  },
+  {
+   "lugar": "reserva-nacional-rio-simpson",
+   "comunas": [
+    "Aysén",
+    "Coihaique"
+   ],
+   "web_oficial": null,
+   "altura_m": null,
+   "creado": 1967
+  },
+  {
+   "lugar": "reserva-nacional-trapananda",
+   "comunas": [
+    "Coihaique"
+   ],
+   "web_oficial": "https://www.conaf.cl/parque_nacionales/reserva-nacional-trapananda",
+   "altura_m": null,
+   "creado": 1992
+  },
+  {
+   "lugar": "reserva-nacional-villarrica",
+   "comunas": [
+    "Cautín"
+   ],
+   "web_oficial": "http://www.conaf.cl/parques/reserva-nacional-villarrica-o-hualalafquen/",
+   "altura_m": null,
+   "creado": 1912
+  }
+ ]
+}

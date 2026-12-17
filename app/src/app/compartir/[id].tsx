@@ -23,6 +23,7 @@ import { avesDelLugar } from '../../datos/explorar';
 import { mesActual } from '../../datos';
 import { color, nivelColor } from '../../tema';
 import { pasito } from '../../almacen/Preferencias';
+import { localeFechas, t as tr } from '../../i18n';
 
 export default function Compartir() {
   const { id, nueva } = useLocalSearchParams<{ id: string; nueva?: string }>();
@@ -39,7 +40,7 @@ export default function Compartir() {
   const e = a ? especie(a.especie) : undefined;
   if (!a || !e) return <Text style={s.texto}>No encontramos esta anotación.</Text>;
   const donde = a.lugar ? lugar(a.lugar)?.properties.nombre ?? 'Chile' : a.lugarTexto || 'Chile';
-  const fecha = new Date(a.fecha).toLocaleDateString('es-CL', { day: 'numeric', month: 'short', year: 'numeric' });
+  const fecha = new Date(a.fecha).toLocaleDateString(localeFechas(), { day: 'numeric', month: 'short', year: 'numeric' });
   const miFoto = misFotos[e.id];
   // Número de esta ave en el álbum: orden en que se anotó cada ave por primera vez.
   const orden = [...new Set([...avistamientos].sort((x, y) => x.fecha.localeCompare(y.fecha)).map((x) => x.especie))];
@@ -65,7 +66,7 @@ export default function Compartir() {
   return (
     <View style={[s.pantalla, s.contenido]}>
       {nueva && !menos && <Confeti />}
-      <Stack.Screen options={{ title: nueva ? '¡Pah!' : 'Compartir' }} />
+      <Stack.Screen options={{ title: tr(nueva ? '¡Pah!' : 'Compartir') }} />
       {nueva && (
         <View accessible accessibilityLiveRegion="polite" style={{ gap: 2 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
@@ -77,19 +78,19 @@ export default function Compartir() {
       )}
       <Animated.View style={{ transform: [{ scale: pegar.interpolate({ inputRange: [0, 1], outputRange: [1.12, 1] }) },
         { rotate: pegar.interpolate({ inputRange: [0, 1], outputRange: ['-4deg', '0deg'] }) }], opacity: pegar.interpolate({ inputRange: [0, 0.3, 1], outputRange: [0, 1, 1] }) }}>
-      <View ref={marco} collapsable={false} accessible accessibilityLabel={texto} style={{ width: '100%', maxWidth: 420, alignSelf: 'center', backgroundColor: color.fondo, padding: 6 }}>
+      <View ref={marco} collapsable={false} accessible accessibilityLabel={tr(texto)} style={{ width: '100%', maxWidth: 420, alignSelf: 'center', backgroundColor: color.fondo, padding: 6 }}>
         <LaminaPostal especie={e} lugarTexto={a.lugar ? nombreCortoLugar(lugar(a.lugar)!) : donde} fecha={new Date(a.fecha)} oido={a.como === 'oi'} miFoto={miFoto} numeroAlbum={numero} />
       </View>
       </Animated.View>
       <View style={{ flexDirection: 'row', gap: 10 }}>
         {a.lugar && (
-          <Pressable onPress={() => router.push(`/anotar?lugar=${a.lugar}`)} accessibilityRole="button" accessibilityLabel={`Marcar otra ave en ${nombreCortoLugar(lugar(a.lugar)!)}`}
+          <Pressable onPress={() => router.push(`/anotar?lugar=${a.lugar}`)} accessibilityRole="button" accessibilityLabel={tr(`Marcar otra ave en ${nombreCortoLugar(lugar(a.lugar)!)}`)}
             style={{ flex: 1, minHeight: 56, borderRadius: 999, backgroundColor: color.acento, borderWidth: 1.5, borderColor: color.osc, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
             <Ionicons name="add" size={22} color={color.acentoTexto} />
             <Text style={{ fontSize: 16, fontWeight: '800', color: color.acentoTexto }} numberOfLines={1}>Marcar otra aquí</Text>
           </Pressable>
         )}
-        <Pressable onPress={compartir} accessibilityRole="button" accessibilityLabel="Compartir esta postal"
+        <Pressable onPress={compartir} accessibilityRole="button" accessibilityLabel={tr('Compartir esta postal')}
           style={{ flex: 1, minHeight: 56, borderRadius: 999, backgroundColor: color.osc, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
           <Ionicons name="share-outline" size={20} color="#FFFFFF" />
           <Text style={{ fontSize: 16, fontWeight: '800', color: '#FFFFFF' }}>Compartir</Text>
@@ -109,13 +110,13 @@ export default function Compartir() {
             <Pressable onPress={() => setBorrando(false)} accessibilityRole="button" style={{ minHeight: 44, paddingHorizontal: 12, justifyContent: 'center' }}>
               <Text style={{ fontWeight: '800', color: color.texto }}>No</Text>
             </Pressable>
-            <Pressable onPress={() => { borrar(a.id); router.back(); }} accessibilityRole="button" accessibilityLabel="Sí, borrar esta anotación"
+            <Pressable onPress={() => { borrar(a.id); router.back(); }} accessibilityRole="button" accessibilityLabel={tr('Sí, borrar esta anotación')}
               style={{ minHeight: 44, paddingHorizontal: 14, justifyContent: 'center', borderRadius: 999, backgroundColor: color.osc }}>
               <Text style={{ fontWeight: '800', color: '#FFFFFF' }}>Sí, borrar</Text>
             </Pressable>
           </View>
         ) : (
-          <Pressable onPress={() => setBorrando(true)} accessibilityRole="button" accessibilityLabel="Borrar esta anotación (la marqué por error)"
+          <Pressable onPress={() => setBorrando(true)} accessibilityRole="button" accessibilityLabel={tr('Borrar esta anotación (la marqué por error)')}
             style={{ alignSelf: 'center', minHeight: 44, justifyContent: 'center', paddingHorizontal: 12 }}>
             <Text style={{ fontSize: 14, color: color.textoSuave, textDecorationLine: 'underline' }}>La marqué por error: borrar</Text>
           </Pressable>
@@ -146,7 +147,7 @@ function MientrasEstasAqui({ lugarId, especieId }: { lugarId: string; especieId:
       <Text style={{ fontSize: 14, color: color.textoSuave }}>{faltan.length === 1 ? 'Te falta una parecida' : `Te faltan ${faltan.length} parecidas`} en {nombreLugar}. Quédate quieto unos minutos.</Text>
       {faltan.map((x) => (
         <View key={x.especie.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, padding: 8, borderRadius: 16, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde }}>
-          <Pressable onPress={() => router.push(`/ave/${x.especie.id}?lugar=${lugarId}`)} accessibilityRole="button" accessibilityLabel={`Ficha de ${x.especie.nombre_comun}`} style={{ width: 56 }}>
+          <Pressable onPress={() => router.push(`/ave/${x.especie.id}?lugar=${lugarId}`)} accessibilityRole="button" accessibilityLabel={tr(`Ficha de ${x.especie.nombre_comun}`)} style={{ width: 56 }}>
             <FotoAve especie={x.especie} vista={false} alto={56} atenuar={false} />
           </Pressable>
           <View style={{ flex: 1 }}>

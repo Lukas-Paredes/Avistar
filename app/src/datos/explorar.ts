@@ -5,6 +5,19 @@ import fichasJson from './reales/lugares_fichas.json';
 import { esVisible, especie, especies, lugar, lugares, lugaresVisibles, mesActual, presenciaDe, seleccionDe } from './index';
 import type { Especie, FichaLugar, Lugar, Nivel } from './tipos';
 
+import turismoJson from './reales/lugares_turismo.json';
+export type TurismoLugar = { lugar: string; comunas: string[]; web_oficial: string | null; altura_m: number | null; creado: number | null };
+const turismo = new Map((turismoJson as TurismoLugar[]).map((t) => [t.lugar, t]));
+export const turismoDe = (id: string) => turismo.get(id);
+
+/** Meses en que se ven más aves muy probables en este lugar (los mejores, en orden del año). Sale de presencia.json. */
+export function mejoresMeses(id: string, cuantos = 3) {
+  const n = Array.from({ length: 12 }, (_, i) => presenciaDe({ lugar: id }).filter((p) => p.porMes[i] === 'muy_probable').length);
+  const max = Math.max(...n);
+  if (!max) return [];
+  return n.map((v, i) => ({ v, i })).filter((x) => x.v >= max * 0.85).sort((a, b) => b.v - a.v).slice(0, cuantos).map((x) => x.i).sort((a, b) => a - b);
+}
+
 const fichas = new Map((fichasJson as FichaLugar[]).map((f) => [f.lugar, f]));
 export const fichaLugar = (id: string) => fichas.get(id);
 
@@ -24,6 +37,41 @@ export const nombreCorto = (region: string) =>
 export const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /** Región principal de un lugar (si la fuente da dos, la primera). */
+/** Islas oceánicas (Juan Fernández, Rapa Nui, Desventuradas): a cientos de km del continente. Nunca se ofrecen
+ *  como "cerca" ni en las listas de dónde ver un ave, salvo que estés ahí (Lucas: "acá y en Juan Fernández, ridículo"). */
+export const esIsla = (l: Lugar) => (l.properties.centro?.[0] ?? -70) < -76;
+/** Hasta dónde un lugar cuenta como "cerca de ti" (una salida de un día o un fin de semana). */
+export const RADIO_CERCA_KM = 300;
+/** Deja solo lo que de verdad está cerca: con ubicación, a menos de RADIO_CERCA_KM (si no hay nada, los 5 más cercanos
+ *  del continente); sin ubicación, lo de tu región o, si no la diste, lo del sur. Nunca islas lejanas. Ordenado por cercanía. */
+export function soloCerca<T>(lista: T[], lugarDe: (x: T) => Lugar, distancias: Map<string, number> | null | undefined, regiones: string[]): T[] {
+  if (distancias) {
+    const conKm = lista.map((x) => ({ x, km: distancias.get(lugarDe(x).properties.id) ?? Infinity })).filter((c) => c.km < Infinity).sort((a, b) => a.km - b.km);
+    const cerca = conKm.filter((c) => c.km <= RADIO_CERCA_KM);
+    return (cerca.length ? cerca : conKm.filter((c) => !esIsla(lugarDe(c.x)) || c.km <= RADIO_CERCA_KM).slice(0, 5)).map((c) => c.x);
+  }
+  return lista.filter((x) => !esIsla(lugarDe(x)) && regionesDe(lugarDe(x)).some((r) => regiones.includes(r)));
+}
+
+/**
+ * Puntaje para sugerir dónde salir (docs/ORDEN_SUGERENCIAS.md). Como Merlin, se apoya en listas reales y no en clics:
+ * todo se calcula en el teléfono, sin servidor ni rastreo.
+ *  - 45 % cercanía (0 km = 1, 300 km = 0)
+ *  - 30 % aves muy probables este mes que todavía no tienes (tope 12)
+ *  - 15 % qué tan visitado es por pajareros (visitas con listas, escala log)
+ *  - 10 % tiene foto (se entiende qué es antes de ir)
+ * Islas lejanas fuera; lugares "dudosos" (pocas listas) pierden 0,2.
+ */
+export function puntajeSalida(l: Lugar, km: number | null, mes: number, vistas: Set<string>) {
+  if (esIsla(l) && (km == null || km > RADIO_CERCA_KM)) return -1;
+  const cerca = km == null ? 0.5 : Math.max(0, 1 - km / RADIO_CERCA_KM);
+  const faltan = avesDelLugar(l.properties.id, mes).filter((a) => a.nivelMes === 'muy_probable' && !a.especie.sensible && !vistas.has(a.especie.id)).length;
+  const sel = seleccionDe(l.properties.id);
+  const visitado = Math.min(1, Math.log10(1 + (sel?.visitas ?? 0)) / 3); // 1000 visitas = 1
+  const foto = fichas.get(l.properties.id)?.foto ? 1 : 0;
+  return 0.45 * cerca + 0.3 * Math.min(1, faltan / 12) + 0.15 * visitado + 0.1 * foto - (sel?.evidencia === 'dudoso' ? 0.2 : 0);
+}
+
 export const regionDe = (l: Lugar) => l.properties.region.split(',')[0].trim();
 export const regionPorSlug = (s: string) => REGIONES.find((r) => slug(r) === s);
 export const regionesDe = (l: Lugar) => l.properties.region.split(',').map((r) => r.trim());
@@ -233,7 +281,7 @@ export function avesMasCercanas(distancias: Map<string, number>, mes: number) {
   const mejor = new Map<string, { km: number; lugar: Lugar; nivel: Nivel }>();
   for (const l of lugaresVisibles) {
     const km = distancias.get(l.properties.id);
-    if (km == null) continue;
+    if (km == null || km > RADIO_CERCA_KM) continue;
     for (const p of presenciaDe({ lugar: l.properties.id })) {
       const nivel = p.porMes[mes - 1];
       if (nivel !== 'muy_probable' && nivel !== 'a_veces') continue;
