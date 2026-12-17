@@ -1,5 +1,5 @@
 // Tu perfil: un panel tipo videojuego, todo en una pantalla. Nivel y puntos arriba;
-// luego el juego del día, avisos, misiones (cada una te lleva a su parte) y tus estampillas de regalo.
+// luego el juego del día, misiones (cada una te lleva a su parte) y tus estampillas de regalo.
 // Todo se calcula y se guarda en el teléfono. Sin rachas ni ranking.
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack } from 'expo-router';
@@ -17,7 +17,6 @@ import { avesParaVerAhora } from '../datos/explorar';
 import { juegoDelDia } from '../datos/juegos';
 import { LOGROS, logrado } from '../datos/logros';
 import { misionesActivas, type Contexto } from '../datos/misiones';
-import { llegadas } from '../datos/temporada';
 import { color } from '../tema';
 
 export default function Perfil() {
@@ -33,14 +32,7 @@ export default function Perfil() {
   const nivel = nivelDe(juegos.puntos);
   const logros = LOGROS.filter((l) => logrado(l, avistamientos)).length;
   const juego = juegoDelDia();
-  const llego = useMemo(() => llegadas(mes).find((e) => e.foto && !e.sensible && e.zona_piloto), [mes]);
-  const porCobrar = misiones.filter((m) => m.hecha(ctx) && !juegos.misiones.includes(m.id)).length;
-
-  // Avisos: solo cosas tuyas o de la temporada. Máximo 3, sin insistir.
-  const avisos: { icono: keyof typeof Ionicons.glyphMap; texto: string; ir: string }[] = [];
-  if (!jugoHoy) avisos.push({ icono: 'game-controller', texto: `Tu juego de hoy te espera: ${juego.nombre}`, ir: '/juegos' });
-  if (porCobrar > 0) avisos.push({ icono: 'gift', texto: porCobrar === 1 ? 'Tienes una misión lista para cobrar' : `Tienes ${porCobrar} misiones listas para cobrar`, ir: '' });
-  if (llego) avisos.push({ icono: 'airplane', texto: `Llegó ${llego.nombre_comun}: ya se puede ver en el sur`, ir: `/ave/${llego.id}` });
+  // Los avisos (juego de hoy, misión por cobrar, ave que llegó) viven en la campanita de Explorar.
 
   const barra = useRef(new Animated.Value(0)).current;
   useEffect(() => { Animated.timing(barra, { toValue: nivel.avance, duration: 700, useNativeDriver: false }).start(); }, [barra, nivel.avance]);

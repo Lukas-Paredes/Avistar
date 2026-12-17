@@ -4,15 +4,16 @@
 // Cuerda invisible: lo más grande es la postal más cercana; un toque y estás en el parque. Nada persigue a nadie.
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useEstado } from '../../almacen/Estado';
 import { useUbicacion } from '../../almacen/Ubicacion';
 import { prefsListas, leerPrefs, cambiarPrefs, usePrefs } from '../../almacen/Preferencias';
 import { programarAvisos } from '../../almacen/Avisos';
-import { hoy, nivelDe, useJuegos } from '../../almacen/Juegos';
+import { nivelDe, useJuegos } from '../../almacen/Juegos';
 import { Chucao } from '../../componentes/chucao/Chucao';
+import { BotonCampanita, marcarAvisosVistos, PanelAvisos, useAvisos, useAvisosNuevos } from '../../componentes/Campanita';
 import { Pista } from '../../componentes/Pista';
 import { FotoAve } from '../../componentes/FotoAve';
 import { Baldosa, Boleto, Cinta, esHumedal, Papel, Postal } from '../../componentes/Papel';
@@ -69,7 +70,9 @@ export default function Salir() {
   const prefs = usePrefs();
   const juegos = useJuegos();
   const nivel = nivelDe(juegos.puntos);
-  const hayNovedad = !juegos.dias[hoy()];
+  const avisos = useAvisos();
+  const nuevos = useAvisosNuevos(avisos);
+  const [verAvisos, setVerAvisos] = useState(false);
 
   // Primera vez: bienvenida (una sola vez). Y cada vez que se abre: avisos de la semana con datos frescos.
   useEffect(() => {
@@ -121,16 +124,17 @@ export default function Salir() {
             style={{ width: 48, height: 48, borderRadius: 24, borderWidth: 1.5, borderColor: color.osc, alignItems: 'center', justifyContent: 'center' }}>
             <Ionicons name="search" size={22} color={color.texto} />
           </Pressable>
-          {/* Tu perfil: el puntito avisa si hay juego de hoy (sin números que presionen). */}
-          <Pressable onPress={() => router.push('/perfil')} accessibilityRole="button" accessibilityLabel={`Tu perfil, nivel ${nivel.n}${hayNovedad ? '. Hay algo nuevo' : ''}`}
+          {/* Campanita de avisos, aparte del perfil (juego de hoy, misión por cobrar, ave que llegó). */}
+          <BotonCampanita abierta={verAvisos} alTocar={() => { if (!verAvisos) marcarAvisosVistos(avisos); setVerAvisos(!verAvisos); }} hay={nuevos} />
+          <Pressable onPress={() => router.push('/perfil')} accessibilityRole="button" accessibilityLabel={`Tu perfil, nivel ${nivel.n}`}
             style={{ width: 56, height: 56, borderRadius: 28, backgroundColor: color.osc, alignItems: 'center', justifyContent: 'center' }}>
             <Chucao tamano={46} traje="plumaje" borde={color.osc} parpadea={false} />
             <View style={{ position: 'absolute', bottom: -3, right: -3, minWidth: 22, height: 22, borderRadius: 11, paddingHorizontal: 4, backgroundColor: color.acento, borderWidth: 2, borderColor: color.fondo, alignItems: 'center', justifyContent: 'center' }}>
               <Text style={{ fontSize: 11, fontWeight: '800', color: color.acentoTexto }}>{nivel.n}</Text>
             </View>
-            {hayNovedad && <View style={{ position: 'absolute', top: 0, right: 0, width: 13, height: 13, borderRadius: 7, backgroundColor: '#D9483B', borderWidth: 2, borderColor: color.fondo }} />}
           </Pressable>
         </View>
+        {verAvisos && <PanelAvisos avisos={avisos} alCerrar={() => setVerAvisos(false)} />}
 
         <SalidaDeHoy />
 
