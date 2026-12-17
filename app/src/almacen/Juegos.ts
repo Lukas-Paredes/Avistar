@@ -60,5 +60,5 @@ const NOMBRES = ['Mirón de plaza', 'Caminante', 'Oído atento', 'Ojo de lince',
 export function nivelDe(puntos: number) {
   let n = 1, base = 0, paso = 120;
   while (puntos >= base + paso) { base += paso; n += 1; paso += 40; }
-  return { n, nombre: NOMBRES[Math.min(n - 1, NOMBRES.length - 1)], avance: (puntos - base) / paso, faltan: base + paso - puntos };
+  return { n, nombre: NOMBRES[Math.min(n - 1, NOMBRES.length - 1)], siguiente: NOMBRES[Math.min(n, NOMBRES.length - 1)], avance: (puntos - base) / paso, faltan: base + paso - puntos };
 }

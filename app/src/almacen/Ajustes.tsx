@@ -3,6 +3,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import { useColorScheme } from 'react-native';
+import { sonidosEncendidos } from './Sonidos';
 import { aplicarTema, fuente, fuenteLegible, TEMAS, type IdTema } from '../tema';
 
 const CLAVE = 'avistar.ajustes.v1';
@@ -14,8 +15,10 @@ export interface Ajustes {
   oscuroAuto: boolean;
   letra: TamanoLetra;
   legible: boolean;
+  /** Silbidos cortos de pajarito en momentos clave (¡Pah!, juegos, misiones). */
+  sonidos: boolean;
 }
-const INICIAL: Ajustes = { paleta: 'siete', oscuroAuto: true, letra: 'normal', legible: false };
+const INICIAL: Ajustes = { paleta: 'siete', oscuroAuto: true, letra: 'normal', legible: false, sonidos: true };
 const ESCALA: Record<TamanoLetra, number> = { normal: 1, grande: 1.15, muy_grande: 1.3 };
 
 let escala = 1;
@@ -52,6 +55,7 @@ export function ProveedorAjustes({ children }: { children: (clave: string) => Re
   // Se aplica antes de dibujar: todos los colores y letras salen de aquí.
   aplicarTema(tema);
   escala = ESCALA[ajustes.letra];
+  sonidosEncendidos(ajustes.sonidos);
   Object.assign(fuente, FUENTE_BASE, ajustes.legible ? fuenteLegible : {});
   if (!listo) return null;
   return (

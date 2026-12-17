@@ -1,6 +1,7 @@
 // Marcar avistamiento (docs/REDISENO_2.md §6): hoja corta abajo con el ave, cuándo y dónde.
 // Se guarda solo en el teléfono, con el lugar (id o nombre escrito), nunca coordenadas.
 // La ubicación solo se usa en memoria para sugerir y ordenar lugares.
+import { sonar } from '../almacen/Sonidos';
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
@@ -140,6 +141,7 @@ export default function Anotar() {
     if (params.sinNombre) quitarSinNombre(params.sinNombre);
     const id = await anotar(nuevo);
     pasito('marcar');
+    sonar('pah');
     if (Platform.OS !== 'web') Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
     // Si con esta ave ganas un logro, primero la celebración; si no, compartir.
     const ganados = logrosNuevos(avistamientos, [{ ...nuevo, id }, ...avistamientos]);

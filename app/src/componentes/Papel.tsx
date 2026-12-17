@@ -181,10 +181,10 @@ export function SelloHumedal({ lugar, km }: { lugar: Lugar; km?: number }) {
 }
 
 /** Baldosa cuadrada con foto y pie de papel oscuro (parques de una región, regiones). */
-export function Baldosa({ lugar, km, titulo, detalle, onPress, dos, tipo }: { lugar?: Lugar; km?: number; titulo: string; detalle?: string; onPress: () => void; dos?: boolean; tipo?: boolean }) {
+export function Baldosa({ lugar, km, titulo, detalle, onPress, dos, tipo, lleno }: { lugar?: Lugar; km?: number; titulo: string; detalle?: string; onPress: () => void; dos?: boolean; tipo?: boolean; lleno?: boolean }) {
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${titulo}${detalle ? `, ${detalle}` : ''}`}
-      style={{ width: dos ? '47%' : '30%', flexGrow: 1, maxWidth: dos ? '49%' : '33%' }}>
+      style={lleno ? { flex: 1 } : { width: dos ? '47%' : '30%', flexGrow: 1, maxWidth: dos ? '49%' : '33%' }}>
       <Papel>
         <View style={{ aspectRatio: 1, justifyContent: 'flex-end', backgroundColor: color.riel }}>
           {lugar && <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}><FotoLugar lugar={lugar} alto={400} sinTexto /></View>}

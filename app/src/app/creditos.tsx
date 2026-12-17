@@ -31,9 +31,9 @@ export default function Creditos() {
           <Text style={s.textoSuave}>Lista de aves: GBIF, Ministerio del Medio Ambiente, Wikidata, Catalogue of Life e ITIS.</Text>
           <Text style={s.textoSuave}>Textos: Wikipedia en español, CC BY-SA 4.0.</Text>
           <Text style={s.textoSuave}>Fotos: Wikimedia Commons e iNaturalist (solo CC0, CC BY y CC BY-SA).</Text>
-          <Text style={s.textoSuave}>Cantos: Wikimedia Commons, xeno-canto e iNaturalist (solo licencias sin NC).</Text>
+          <Text style={s.textoSuave}>Cantos: Wikimedia Commons, xeno-canto e iNaturalist (solo los que se pueden usar en una app comercial).</Text>
           <Text style={s.textoSuave}>Mapa: © OpenStreetMap (ODbL) vía OpenFreeMap; Natural Earth (dominio público); relieve Copernicus DEM. Motor: MapLibre GL (BSD-3).</Text>
-          <Text style={[s.textoSuave, { color: color.textoSuave }]}>Lista completa: docs/LICENCIAS.md del proyecto.</Text>
+          <Text style={[s.textoSuave, { color: color.textoSuave }]}>Sonidos de la app (los silbidos del ¡Pah!, juegos y misiones): hechos por Avistar desde cero, sin grabaciones de nadie (CC0). La lista completa de fuentes va con cada versión de la app.</Text>
         </Seccion>
       </View>
     </ScrollView>

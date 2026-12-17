@@ -5,7 +5,7 @@ import { BarraAbajo } from '../../componentes/BarraAbajo';
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Linking, Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
+import { Linking, Pressable, ScrollView, Share, useWindowDimensions, View } from 'react-native';
 import { Text } from '../../componentes/Texto';
 import { useEstado } from '../../almacen/Estado';
 import { useUbicacion } from '../../almacen/Ubicacion';
@@ -147,6 +147,13 @@ export default function Parque() {
 
       <Linea icono="car-outline" texto="Cómo llegar" detalle={km != null ? textoDistancia(km) : undefined} etiqueta="Cómo llegar. Se abre Google Maps" onPress={() => Linking.openURL(comoLlegar(l))} />
       <Linea icono="map-outline" texto="Ver en el mapa" detalle="beta" onPress={() => { elegirLugar(p.id); router.push(`/mapa?lugar=${p.id}`); }} />
+      {/* Grupo focal (Tomás, guía en Puerto Varas): "antes de la salida le mando al grupo qué aves buscar". Texto simple, solo nombres y el parque. */}
+      {casi.length > 0 && (
+        <Linea icono="paper-plane-outline" texto="Mandar la lista al grupo" detalle={`${casi.length + suerte.length} aves`}
+          etiqueta="Mandar por mensaje la lista de aves para buscar en este parque este mes"
+          onPress={() => Share.share({ message: [`Aves para buscar en ${p.nombre} este mes:`, `Casi seguro: ${casi.map((e) => e.nombre_comun).join(', ')}.`,
+            ...(suerte.length ? [`Con suerte: ${suerte.map((e) => e.nombre_comun).join(', ')}.`] : []), '(Avistar)'].join('\n') }).catch(() => {})} />
+      )}
       {entradas && <Linea icono="ticket-outline" texto="Entradas y horarios" detalle={entradas.quien} etiqueta={`Entradas y horarios en ${entradas.quien}. Se abre el navegador`} onPress={() => Linking.openURL(entradas.url)} />}
       {Platform.OS !== 'web' && urlsCantos.length > 0 && (
         <Linea icono={todosLosCantos ? 'cloud-done-outline' : 'cloud-download-outline'} texto={todosLosCantos ? 'Cantos guardados: suenan sin señal' : 'Guardar los cantos para el bosque'}

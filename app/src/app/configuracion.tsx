@@ -11,6 +11,7 @@ import { useAjustes, type TamanoLetra } from '../almacen/Ajustes';
 import { activarAvisos, desactivarAvisos, programarAvisos } from '../almacen/Avisos';
 import { useEstado } from '../almacen/Estado';
 import { cambiarPrefs, usePrefs } from '../almacen/Preferencias';
+import { sonar, sonidosEncendidos } from '../almacen/Sonidos';
 import { Text } from '../componentes/Texto';
 import { especie, fuenteFoto, lugar } from '../datos';
 import { color, ORDEN_TEMAS, TEMAS } from '../tema';
@@ -98,6 +99,9 @@ export default function Configuracion() {
             estado={`${LETRAS.indexOf(letra) + 1}/3`} onPress={() => cambiar({ letra: siguienteLetra.v })} />
           <Baldosa lado={lado} icono="glasses" titulo="Letra fácil de leer" estado={ajustes.legible ? 'Sí' : 'No'} encendida={ajustes.legible}
             etiqueta="Letra fácil de leer (Atkinson Hyperlegible)" onPress={() => cambiar({ legible: !ajustes.legible })} />
+          <Baldosa lado={lado} icono={ajustes.sonidos ? 'volume-high' : 'volume-mute'} titulo="Sonidos de pajarito" estado={ajustes.sonidos ? 'Sí' : 'No'} encendida={ajustes.sonidos}
+            etiqueta="Sonidos de pajarito: silbidos cortos al pegar un ave, en los juegos y al cobrar misiones. Los cantos de las aves suenan igual"
+            onPress={() => { const v = !ajustes.sonidos; cambiar({ sonidos: v }); if (v) { sonidosEncendidos(true); sonar('acierto'); } }} />
           <Baldosa lado={lado} icono="notifications" titulo="Aves de temporada" estado={prefs.avisos ? 'Sí' : 'No'} encendida={prefs.avisos}
             etiqueta="Aviso de aves de temporada: solo cuando llega o se va un ave que te falta, unas pocas veces al año" onPress={() => { if (prefs.avisos) desactivarAvisos(); else activarAvisos(vistas); }} />
           <Baldosa lado={lado} icono="calendar" titulo="Plan de fin de semana" estado={prefs.avisos && prefs.planFinde ? 'Sí' : 'No'} encendida={!!(prefs.avisos && prefs.planFinde)}

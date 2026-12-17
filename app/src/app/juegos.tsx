@@ -1,13 +1,15 @@
 // Minijuegos. Uno por día (vence a medianoche, no se acumula) y los demás se pueden repetir cuando quieras.
 // El del día da puntos y una estampilla de regalo para el álbum (no cuenta como avistada).
 // Juegos: ¿Qué ave es? (foto → nombre), ¿Quién canta? (canto → foto) y Sopa de aves (2 nombres escondidos).
+import { descripcionCorta } from '../datos/pistas';
+import { sonar } from '../almacen/Sonidos';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Platform, Pressable, ScrollView, View } from 'react-native';
 import { pasito } from '../almacen/Preferencias';
-import { hoy, terminarJuego, useJuegos } from '../almacen/Juegos';
+import { hoy, nivelDe, terminarJuego, useJuegos } from '../almacen/Juegos';
 import { Canto } from '../componentes/Canto';
 import { Chucao } from '../componentes/chucao/Chucao';
 import { FotoAve } from '../componentes/FotoAve';
@@ -49,7 +51,10 @@ export default function Juegos() {
 
   const terminar = (buenas: number, total: number, regalo?: string) => {
     pasito('minijuego');
+    const antes = nivelDe(estado.puntos).n;
     const r = terminarJuego(juego.id, buenas, total, esDelDia, regalo);
+    // Estampilla de regalo o subir de nivel: un trino corto, después del último acierto.
+    setTimeout(() => sonar(nivelDe(estado.puntos + r.puntos).n > antes ? 'nivel' : r.estampilla ? 'cobrar' : 'toque'), 350);
     setFin({ buenas, total, ...r });
   };
 
@@ -95,6 +100,7 @@ function Preguntas({ semilla, conCanto, alTerminar }: { semilla: number; conCant
     setElegida(id);
     const ok = id === ronda.e.id;
     if (ok) setBuenas((b) => b + 1);
+    sonar(ok ? 'acierto' : 'fallo');
     if (Platform.OS !== 'web') Haptics.notificationAsync(ok ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Warning).catch(() => {});
   };
   const siguiente = () => {
@@ -145,6 +151,14 @@ function Preguntas({ semilla, conCanto, alTerminar }: { semilla: number; conCant
           );
         })}
       </View>
+      {/* Grupo focal (Javiera): "acerté y ¿qué aprendí?". Después de responder, la frase corta del ave, como nota de libreta. */}
+      {elegida && descripcionCorta(ronda.e.id) && (
+        <View style={{ backgroundColor: color.tarjeta, borderLeftWidth: 4, borderLeftColor: color.acento, borderRadius: 6, paddingHorizontal: 12, paddingVertical: 10 }}>
+          <Text style={{ fontSize: 15, lineHeight: 21, color: color.texto }}>
+            <Text style={{ fontWeight: '800' }}>{ronda.e.nombre_comun}: </Text>{descripcionCorta(ronda.e.id)}
+          </Text>
+        </View>
+      )}
       {elegida && (
         <Pressable onPress={siguiente} accessibilityRole="button" style={{ minHeight: 56, borderRadius: 16, backgroundColor: color.osc, alignItems: 'center', justifyContent: 'center' }}>
           <Text style={{ color: '#FFFFFF', fontSize: 18, fontWeight: '800' }}>{elegida === ronda.e.id ? '¡Bien! ' : `Era ${ronda.e.nombre_comun}. `}{i + 1 >= rondas.length ? 'Ver resultado' : 'Siguiente'}</Text>
@@ -206,6 +220,7 @@ function Sopa({ semilla, alTerminar }: { semilla: number; alTerminar: (b: number
       && ((x.celdas[0] === inicio && x.celdas[x.celdas.length - 1] === c) || (x.celdas[0] === c && x.celdas[x.celdas.length - 1] === inicio)));
     if (p) {
       setHalladas((h) => [...h, p.palabra]);
+      sonar('acierto');
       if (Platform.OS !== 'web') Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
     } else {
       setError(c);
@@ -236,6 +251,7 @@ function Sopa({ semilla, alTerminar }: { semilla: number; alTerminar: (b: number
       && ((x.celdas[0] === a && x.celdas[x.celdas.length - 1] === b) || (x.celdas[0] === b && x.celdas[x.celdas.length - 1] === a)));
     if (p) {
       setHalladas((h) => [...h, p.palabra]);
+      sonar('acierto');
       if (Platform.OS !== 'web') Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
     } else { setError(b); setTimeout(() => setError(null), 400); }
     setInicio(null);

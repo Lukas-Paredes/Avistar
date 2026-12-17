@@ -1,5 +1,6 @@
 // Entrena el oído: 5 cantos de aves del sur que se ven este mes. Escuchas y eliges entre 4 fotos.
 // Las preguntas cambian cada día. Nunca aves sensibles. El canto se baja de internet al apretar.
+import { sonar } from '../almacen/Sonidos';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { router, Stack } from 'expo-router';
@@ -39,6 +40,7 @@ export default function Oido() {
     setElegida(id);
     const ok = id === r.e.id;
     if (ok) setBuenas((b) => b + 1);
+    sonar(ok ? 'acierto' : 'fallo');
     if (Platform.OS !== 'web') Haptics.notificationAsync(ok ? Haptics.NotificationFeedbackType.Success : Haptics.NotificationFeedbackType.Warning).catch(() => {});
   }
   function siguiente() {
