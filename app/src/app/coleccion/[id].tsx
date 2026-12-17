@@ -4,7 +4,8 @@ import { FlatList, View } from 'react-native';
 import { Text } from '../../componentes/Texto';
 import { useEstado } from '../../almacen/Estado';
 import { Creditos, LineaCredito } from '../../componentes/Creditos';
-import { Progreso, TarjetaAve } from '../../componentes/Tarjetas';
+import { Progreso } from '../../componentes/Tarjetas';
+import { Lamina } from '../../componentes/Lamina';
 import { especie, especies } from '../../datos';
 import { coleccion } from '../../datos/explorar';
 import { color } from '../../tema';
@@ -35,7 +36,8 @@ export default function Coleccion() {
           </View>
         }
         ListFooterComponent={<View style={{ marginTop: 12 }}><Creditos><LineaCredito texto={`Cómo se arma esta colección: ${c.fuente}.`} /></Creditos></View>}
-        renderItem={({ item }) => <TarjetaAve especie={item} vista={vistas.has(item.id)} />}
+        // Grupo focal (Ignacia, profesora): "en el álbum son láminas y aquí son fichas con check; parece otra app".
+        renderItem={({ item }) => <View style={{ flex: 1 }}><Lamina especie={item} /></View>}
       />
     </View>
   );

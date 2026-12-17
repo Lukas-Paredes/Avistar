@@ -236,19 +236,23 @@ def escribir():
     SALIDA_JSON.write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     SALIDA_SVG.mkdir(parents=True, exist_ok=True)
     navy = "#1E2B57"
-    # Ícono completo (tienda y Android antiguo): fondo azul con esquinas, chucao al 88 %.
-    (SALIDA_SVG / "icon.svg").write_text(_svg(100, f'<rect width="100" height="100" fill="{navy}"/><g transform="translate(6 6) scale(0.88)">{svg_chucao(uid="i")}</g>'))
+    # Patitas (las mismas del componente Chucao de la app). Lucas, 17 dic: el chucao siempre con patitas,
+    # también en el ícono, la pantalla de carga y los logos.
+    def patas(tinta="#3B3631"):
+        return (f'<g stroke="{tinta}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">'
+                '<path d="M55 79 L53 93 M53 93 L47 94 M53 93 L59 94"/><path d="M65 79 L66 93 M66 93 L60 94 M66 93 L72 94"/></g>')
+    # Ícono completo (tienda y Android antiguo): fondo azul con esquinas, chucao al 84 % (con patas es más alto).
+    (SALIDA_SVG / "icon.svg").write_text(_svg(100, f'<rect width="100" height="100" fill="{navy}"/><g transform="translate(8 6) scale(0.84)">{patas()}{svg_chucao(uid="i")}</g>'))
     # Ícono adaptativo: el sistema recorta un círculo o una gota; el ave va dentro del 62 % central.
-    (SALIDA_SVG / "android-icon-foreground.svg").write_text(_svg(100, f'<g transform="translate(19 19) scale(0.62)">{svg_chucao(uid="f")}</g>'))
+    (SALIDA_SVG / "android-icon-foreground.svg").write_text(_svg(100, f'<g transform="translate(19 16) scale(0.62)">{patas()}{svg_chucao(uid="f")}</g>'))
     (SALIDA_SVG / "android-icon-background.svg").write_text(_svg(100, f'<rect width="100" height="100" fill="{navy}"/>'))
-    (SALIDA_SVG / "android-icon-monochrome.svg").write_text(_svg(100, f'<g transform="translate(19 19) scale(0.62)">{svg_chucao(uid="m", tinta="#FFFFFF", borde="none")}</g>'))
-    # Pantalla de carga: el chucao con patitas, igual que en la app (Lucas, 17 dic: "al principio sale sin patitas").
-    patas = ('<g stroke="#3B3631" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">'
-             '<path d="M55 79 L53 93 M53 93 L47 94 M53 93 L59 94"/><path d="M65 79 L66 93 M66 93 L60 94 M66 93 L72 94"/></g>')
-    (SALIDA_SVG / "splash-icon.svg").write_text(_svg(100, f'<g transform="translate(5 5) scale(0.9)">{patas}{svg_chucao(uid="s")}</g>'))
-    (SALIDA_SVG / "logo.svg").write_text(_svg(100, f'<g transform="translate(5 5) scale(0.9)">{svg_chucao(uid="l", borde="#FFFFFF")}</g>'))
-    (SALIDA_SVG / "logo_blanco.svg").write_text(_svg(100, f'<g transform="translate(5 5) scale(0.9)">{svg_chucao(uid="b", tinta="#FFFFFF", borde="#1E2B57")}</g>'))
-    (SALIDA_SVG / "favicon.svg").write_text(_svg(100, f'<rect width="100" height="100" rx="23" fill="{navy}"/><g transform="translate(6 6) scale(0.88)">{svg_chucao(uid="v")}</g>'))
+    (SALIDA_SVG / "android-icon-monochrome.svg").write_text(_svg(100, f'<g transform="translate(19 16) scale(0.62)">{patas("#FFFFFF")}{svg_chucao(uid="m", tinta="#FFFFFF", borde="none")}</g>'))
+    # Pantalla de carga: Android 12+ recorta el dibujo en un círculo (solo se ve el 2/3 central), así que el chucao
+    # va chico y al centro para que no se le corten la cola ni las patas (Lucas, 17 dic: "la pantalla de carga se corta").
+    (SALIDA_SVG / "splash-icon.svg").write_text(_svg(100, f'<g transform="translate(13.4 15.5) scale(0.6)">{patas()}{svg_chucao(uid="s")}</g>'))
+    (SALIDA_SVG / "logo.svg").write_text(_svg(100, f'<g transform="translate(5 5) scale(0.9)">{patas()}{svg_chucao(uid="l", borde="#FFFFFF")}</g>'))
+    (SALIDA_SVG / "logo_blanco.svg").write_text(_svg(100, f'<g transform="translate(5 5) scale(0.9)">{patas("#FFFFFF")}{svg_chucao(uid="b", tinta="#FFFFFF", borde="#1E2B57")}</g>'))
+    (SALIDA_SVG / "favicon.svg").write_text(_svg(100, f'<rect width="100" height="100" rx="23" fill="{navy}"/><g transform="translate(8 6) scale(0.84)">{patas()}{svg_chucao(uid="v")}</g>'))
     (SALIDA_SVG / "bosque-dia.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844">{svg_bosque("dia")}</svg>\n')
     (SALIDA_SVG / "bosque-noche.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844">{svg_bosque("noche")}</svg>\n')
     print("formas.json y", len(list(SALIDA_SVG.glob("*.svg"))), "SVG escritos")

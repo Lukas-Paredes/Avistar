@@ -5,11 +5,12 @@
 // nada se redibuja mientras anima, así no se traba en teléfonos lentos. Se mueve a saltitos, como stop motion.
 // Mientras tanto se cargan las listas pesadas. Con "menos movimiento" queda quieta y espera el toque.
 import { useEffect, useRef, useState } from 'react';
-import { cambiarPrefs, leerPrefs, prefsListas } from '../../almacen/Preferencias';
 import { Animated, Easing, Image, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useMenosMovimiento } from '../../almacen/MenosMovimiento';
-import { especiesDelSur } from '../../datos';
-import { lugaresDelSur } from '../../datos/explorar';
+import { especiesDelSur, mesActual } from '../../datos';
+import { avesParaVerAhora, lugaresDeRegion, lugaresDelSur, PILOTO } from '../../datos/explorar';
+import { muroDeMuestra } from '../../datos/pajarera';
+import { hojaDelMes } from '../../datos/temporada';
 import { Text } from '../Texto';
 import { CartelMadera } from './CartelMadera';
 
@@ -68,16 +69,29 @@ export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
   const [cargado, setCargado] = useState(false);
   const [dibujado, setDibujado] = useState(false);
   const saliendo = useRef(false);
-  // La entrada completa (con 'Toca para comenzar') es solo la primera vez. Después la app entra sola apenas cargó
-  // (el sol alcanza a subir un poco) y un toque la salta: nadie quiere 6 segundos de espera cada vez (crítica de Matías).
-  const [rapida, setRapida] = useState<boolean | null>(null);
-  useEffect(() => { prefsListas.then(() => setRapida(!!leerPrefs().introVista)); }, []);
+  // La entrada se ve entera cada vez (Lucas, 17 dic: el atajo de la segunda vez la cortaba a la mitad).
+  // Un toque la salta en cualquier momento una vez que las listas cargaron.
 
+  // Mientras corre la entrada, la app prepara por detrás lo que Explorar necesita (Lucas, 17 dic: "que cargue otras
+  // cosas mientras"): listas del sur, hoja del mes, aves de cada región y el muro de muestra. Va en trozos chicos,
+  // con pausas, para no trabar la animación; si algo falla, se calcula al llegar.
   useEffect(() => {
-    const tarea = setTimeout(() => {
-      try { lugaresDelSur(); especiesDelSur(); } catch { /* si algo falla, se calcula después */ }
-      setCargado(true);
-    }, 400);
+    const mes = mesActual();
+    const pasos: (() => void)[] = [
+      () => { lugaresDelSur(); especiesDelSur(); },
+      () => { hojaDelMes(mes, () => avesParaVerAhora(mes, 20).filter((e) => e.foto && !e.sensible)); },
+      () => { PILOTO.forEach((r) => lugaresDeRegion(r)); },
+      () => { muroDeMuestra(); },
+    ];
+    let i = 0;
+    let tarea: ReturnType<typeof setTimeout>;
+    const siguiente = () => {
+      try { pasos[i]?.(); } catch { /* se calcula después */ }
+      i += 1;
+      if (i < pasos.length) tarea = setTimeout(siguiente, 250);
+      else setCargado(true);
+    };
+    tarea = setTimeout(siguiente, 300);
     return () => clearTimeout(tarea);
   }, []);
 
@@ -87,8 +101,10 @@ export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
     const principal = Animated.parallel([
       // Todo parte de inmediato: en la revisión cuadro a cuadro, el primer segundo se veía congelado
       // (el sol subía escondido detrás del cerro y la noche tardaba en aclarar).
-      Animated.timing(noche, { toValue: 0, duration: 3600, delay: 0, easing: cuadros(3600, Easing.inOut(Easing.quad)), ...nativo }),
-      Animated.timing(estrellas, { toValue: 0, duration: 2600, delay: 200, easing: cuadros(2600), ...nativo }),
+      // La luz (noche que aclara, estrellas que se apagan) cambia continua, sin saltitos: a saltos se veía como lag
+      // (Lucas, 17 dic). El stop motion queda solo para lo que se mueve: sol, nubes y chucao.
+      Animated.timing(noche, { toValue: 0, duration: 3600, delay: 0, easing: Easing.inOut(Easing.quad), ...nativo }),
+      Animated.timing(estrellas, { toValue: 0, duration: 2600, delay: 200, easing: Easing.inOut(Easing.quad), ...nativo }),
       Animated.timing(sol, { toValue: 0, duration: 3200, delay: 0, easing: cuadros(3200, Easing.bezier(0.3, 0.7, 0.3, 1)), ...nativo }),
       Animated.timing(entra, { toValue: 0, duration: 1600, delay: 1900, easing: cuadros(1600, Easing.bezier(0.25, 1.25, 0.5, 1)), ...nativo }),
       Animated.timing(marca, { toValue: 1, duration: 800, delay: 3300, ...nativo }),
@@ -117,13 +133,7 @@ export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dibujado, menos]);
 
-  const puede = (listo || rapida === true) && cargado;
-  useEffect(() => {
-    if (rapida !== true || !cargado || !dibujado) return;
-    const t = setTimeout(() => salir(), 1400);
-    return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [rapida, cargado, dibujado]);
+  const puede = listo && cargado;
   useEffect(() => {
     if (!puede || menos) return;
     const loop = Animated.loop(Animated.sequence([
@@ -137,7 +147,6 @@ export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
   const salir = () => {
     if (!puede || saliendo.current) return;
     saliendo.current = true;
-    cambiarPrefs({ introVista: true });
     Animated.timing(todo, { toValue: 0, duration: 400, useNativeDriver: true }).start(() => alTerminar());
   };
 

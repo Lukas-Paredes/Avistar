@@ -1,6 +1,7 @@
 // Tu perfil: un panel tipo videojuego, todo en una pantalla. Nivel y puntos arriba;
 // luego el juego del día, misiones (cada una te lleva a su parte) y tus estampillas de regalo.
 // Todo se calcula y se guarda en el teléfono. Sin rachas ni ranking.
+import { sonar } from '../almacen/Sonidos';
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -64,7 +65,7 @@ export default function Perfil() {
             accessibilityLabel={`${juegos.puntos} puntos. Faltan ${nivel.faltan} para el nivel ${nivel.n + 1}`}>
             <Animated.View style={{ height: 10, borderRadius: 5, backgroundColor: color.acento, width: barra.interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'] }) }} />
           </View>
-          <Text style={{ fontSize: 13, color: 'rgba(255,255,255,0.8)' }}>{juegos.puntos} puntos · faltan {nivel.faltan}</Text>
+          <Text style={{ fontSize: 13, color: 'rgba(255,255,255,0.8)' }}>{juegos.puntos} puntos · {nivel.faltan} para «{nivel.siguiente}»</Text>
         </View>
       </View>
 
@@ -103,7 +104,7 @@ export default function Perfil() {
               accessibilityLabel={cobrada ? `${m.titulo}: cobrada` : lista ? `${m.titulo}: lista, cobrar ${m.puntos} puntos` : `${m.titulo}: ir`}
               onPress={() => {
                 if (cobrada) return;
-                if (lista) { premiarMision(m.id, m.puntos); setPah(m.id); setTimeout(() => setPah(null), 1600); } else router.push(m.ir(ctx) as never);
+                if (lista) { sonar(nivelDe(juegos.puntos + m.puntos).n > nivel.n ? 'nivel' : 'cobrar'); premiarMision(m.id, m.puntos); setPah(m.id); setTimeout(() => setPah(null), 1600); } else router.push(m.ir(ctx) as never);
               }}
               style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'stretch', minHeight: 72, borderRadius: 4, overflow: 'hidden',
                 backgroundColor: encendida ? color.acento : color.tarjeta, borderWidth: 1.5, borderColor: color.osc, opacity: cobrada && !recien ? 0.55 : pressed ? 0.88 : 1 })}>
@@ -163,7 +164,9 @@ export default function Perfil() {
 function Cifra({ n, texto, icono, onPress }: { n: number; texto: string; icono: keyof typeof Ionicons.glyphMap; onPress: () => void }) {
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${n} ${texto}`}
-      style={{ flex: 1, minHeight: 76, borderRadius: 16, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde, alignItems: 'center', justifyContent: 'center', gap: 2 }}>
+      // Equipo visual: las tres cifras como fichas de papel con sombra dura, igual que láminas y boletos.
+      style={({ pressed }) => ({ flex: 1, minHeight: 76, borderRadius: 4, backgroundColor: color.tarjeta, borderWidth: 1.5, borderColor: color.osc, alignItems: 'center', justifyContent: 'center', gap: 2,
+        shadowColor: color.osc, shadowOffset: { width: 3, height: 3 }, shadowOpacity: 1, shadowRadius: 0, elevation: 3, transform: [{ translateY: pressed ? 2 : 0 }] })}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
         <Ionicons name={icono} size={16} color={color.bosque} />
         <Text style={{ fontSize: 24, fontWeight: '800', color: color.texto }}>{n}</Text>

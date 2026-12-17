@@ -8,7 +8,7 @@ import { useEstado } from '../almacen/Estado';
 import { useUbicacion } from '../almacen/Ubicacion';
 import { BotonCercania } from '../componentes/Cercania';
 import { textoDistancia } from '../datos/geo';
-import { TarjetaAve } from '../componentes/Tarjetas';
+import { Lamina } from '../componentes/Lamina';
 import { Text } from '../componentes/Texto';
 import { buscarEspecies, buscarLugares, especie, especies, fuenteFoto } from '../datos';
 import type { Especie } from '../datos/tipos';
@@ -122,7 +122,7 @@ export default function Explorar() {
             </Text>
           )}
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
-            {aves.map((e) => <View key={e.id} style={{ width: '47%', flexGrow: 1 }}><TarjetaAve especie={e} vista={vistas.has(e.id)} /></View>)}
+            {aves.map((e) => <View key={e.id} style={{ width: '47%', flexGrow: 1 }}><Lamina especie={e} /></View>)}
           </View>
           {aves.length === 0 && sitios.length === 0 && <Text style={{ fontSize: 16, color: color.textoSuave }}>No encontramos nada con ese nombre.</Text>}
         </>

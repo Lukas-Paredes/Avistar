@@ -31,6 +31,7 @@ export default function Terreno() {
     if (hoy.has(especieId)) return;
     await anotar({ especie: especieId, lugar: p.id });
     pasito('marcar');
+    // En terreno no suena nada: estás junto a las aves (regla 5: nada que las atraiga o espante).
     if (Platform.OS !== 'web') Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
     setHoy((s) => new Set(s).add(especieId));
   }

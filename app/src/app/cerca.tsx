@@ -14,7 +14,8 @@ import { Segmentos } from '../componentes/Pestanas';
 import { lugaresVisibles, MESES, mesActual, TEXTO_NIVEL } from '../datos';
 import { FotoAve } from '../componentes/FotoAve';
 import { useEstado } from '../almacen/Estado';
-import { avesFrecuentes, avesMasCercanas, avesParaVerAhora, esDestacado, fichaLugar, lugaresDelSur, nombreCorto, regionDe } from '../datos/explorar';
+import { avesDelLugar, avesFrecuentes, avesMasCercanas, avesParaVerAhora, fichaLugar, lugaresDelSur, nombreCorto, regionDe } from '../datos/explorar';
+import { Baldosa, nombreCortoLugar } from '../componentes/Papel';
 import { textoDistancia } from '../datos/geo';
 import { FOTOS_LUGARES } from '../datos/reales/lugares_fotos.generado';
 import type { Especie, Lugar, Nivel } from '../datos/tipos';
@@ -107,8 +108,8 @@ export default function Cerca() {
       <FlatList
         data={lista}
         keyExtractor={(l) => l.properties.id}
-        contentContainerStyle={{ padding: 16, gap: 10, paddingBottom: 32 }}
-        initialNumToRender={8}
+        contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 32 }}
+        initialNumToRender={6}
         ListHeaderComponent={
           <View style={{ gap: 10, marginBottom: 4 }}>
             {Selector}
@@ -119,28 +120,21 @@ export default function Cerca() {
             <Segmentos valor={filtro} onCambio={setFiltro} opciones={FILTROS.map((f) => [f.id, f.texto, f.icono] as const)} />
           </View>
         }
-        renderItem={({ item: l }) => {
-          const km = distancias?.get(l.properties.id);
-          const n = avesFrecuentes(l);
+        numColumns={2}
+        columnWrapperStyle={{ gap: 12 }}
+        renderItem={({ item: l, index }) => {
+          // Grupo focal (Tomás y Javiera): una lista de 30 filas iguales no invita; "87 aves frecuentes" no dice nada.
+          // Ahora: baldosas de papel con foto, km en matasellos y lo que te falta a ti en ese lugar.
+          const km = distancias?.get(l.properties.id) ?? undefined;
+          const frec = avesDelLugar(l.properties.id, mes).filter((a) => a.nivelMes === 'muy_probable' || a.nivelMes === 'a_veces');
+          const faltan = frec.filter((a) => !vistas.has(a.especie.id)).length;
+          const detalle = vistas.size ? (faltan ? `te faltan ${faltan}` : 'las tienes todas') : `${frec.length || avesFrecuentes(l)} aves`;
           return (
-            <Pressable onPress={() => router.push(`/lugar/${l.properties.id}`)} accessibilityRole="button"
-              accessibilityLabel={`${l.properties.nombre}${km != null ? `, ${textoDistancia(km)}` : ''}, ${n} aves frecuentes`}
-              style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 8, borderRadius: 18,
-                backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde, opacity: pressed ? 0.85 : 1 })}>
-              <Foto l={l} />
-              <View style={{ flex: 1, gap: 2 }}>
-                <Text style={{ fontSize: 16, fontWeight: '700', lineHeight: 20, color: color.texto }} numberOfLines={2}>{nombreSinTipo(l.properties.nombre)}</Text>
-                <Text style={{ fontSize: 13, color: color.textoSuave }} numberOfLines={1}>
-                  {nombreCorto(regionDe(l))}{esDestacado(l) ? ' · Destacado' : ''}
-                </Text>
-                <Text style={{ fontSize: 13, fontWeight: '700', color: color.ok }}>{n} aves frecuentes</Text>
-              </View>
-              {km != null ? (
-                <Text style={{ fontSize: 16, fontWeight: '800', color: color.bosque }}>{km < 0.05 ? 'Aquí' : textoDistancia(km).replace(/^a /, '')}</Text>
-              ) : (
-                <Ionicons name="chevron-forward" size={20} color={color.textoSuave} />
-              )}
-            </Pressable>
+            <>
+              <Baldosa lleno dos lugar={l} km={km} titulo={nombreCortoLugar(l)} detalle={`${nombreCorto(regionDe(l))} · ${detalle}`}
+                onPress={() => router.push(`/lugar/${l.properties.id}`)} />
+              {index === lista.length - 1 && index % 2 === 0 && <View style={{ flex: 1 }} />}
+            </>
           );
         }}
       />

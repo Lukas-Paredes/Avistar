@@ -39,13 +39,15 @@ export function Sello({ oido, linea1, fecha, tam }: { oido: boolean; linea1: str
   // Colores fijos: el sello va sobre papel claro fijo, así que no sigue al plumaje (en Noche de cóndor se perdía).
   const c = oido ? AZUL : VERDE;
   const chico = tam < 60;
+  const grande = tam >= 80;
+  const fs = chico ? 7.5 : grande ? Math.round(tam * 0.12) : 8.5;
   return (
     <View pointerEvents="none" style={{ position: 'absolute', right: 5, bottom: 5, width: tam, height: tam, borderRadius: tam / 2,
-      borderWidth: 2.5, borderColor: c, borderStyle: oido ? 'dashed' : 'solid', backgroundColor: 'rgba(255,255,255,0.86)',
+      borderWidth: grande ? 4 : 2.5, borderColor: c, borderStyle: oido ? 'dashed' : 'solid', backgroundColor: 'rgba(255,255,255,0.86)',
       alignItems: 'center', justifyContent: 'center', padding: 3, transform: [{ rotate: '-14deg' }] }}>
-      <Ionicons name={oido ? 'ear-outline' : 'eye-outline'} size={14} color={c} />
-      <Text style={{ fontSize: chico ? 7.5 : 8.5, fontWeight: '800', color: c, textAlign: 'center', lineHeight: chico ? 9 : 10 }} numberOfLines={chico ? 1 : 2}>{linea1}</Text>
-      <Text style={{ fontSize: chico ? 7.5 : 8.5, fontWeight: '800', color: c, textAlign: 'center', lineHeight: chico ? 9 : 10 }}>{fecha}</Text>
+      <Ionicons name={oido ? 'ear-outline' : 'eye-outline'} size={grande ? 22 : 14} color={c} />
+      <Text style={{ fontSize: fs, fontWeight: '800', color: c, textAlign: 'center', lineHeight: fs + 1.5 }} numberOfLines={chico ? 1 : 2}>{linea1}</Text>
+      <Text style={{ fontSize: fs, fontWeight: '800', color: c, textAlign: 'center', lineHeight: fs + 1.5 }}>{fecha}</Text>
     </View>
   );
 }
