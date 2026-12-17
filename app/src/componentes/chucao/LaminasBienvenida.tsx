@@ -1,14 +1,28 @@
-// Bienvenida en 3 láminas ilustradas: explorar con binoculares, marcar (la lámina se pega) y La Pajarera con amigos.
-// Se pasan deslizando de lado o con "Siguiente". La ilustración se anima al entrar a cada lámina.
+// Bienvenida en 3 láminas con el mismo mundo de la entrada: la maqueta de papel y lana (cerros, río, volcán)
+// y el chucao de fieltro con sus patitas. 1) Lo miras con binoculares, colgado de sus hilos; 2) su lámina se pega
+// en el álbum; 3) La Pajarera con amigos. Se pasan deslizando de lado o con "Siguiente".
+// El chucao siempre entra entero: los tamaños se calculan con altoChucaoMaqueta para que nada lo corte.
 import { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Pressable, ScrollView, useWindowDimensions, View, type ScrollViewInstance } from 'react-native';
+import { Animated, Easing, Image, Pressable, ScrollView, useWindowDimensions, View, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Svg, { Path } from 'react-native-svg';
 import { useMenosMovimiento } from '../../almacen/MenosMovimiento';
 import { color } from '../../tema';
 import { Text } from '../Texto';
-import { Bosque, percha } from './Bosque';
-import { Chucao } from './Chucao';
+import { altoChucaoMaqueta, ChucaoMaqueta } from './ChucaoMaqueta';
 import { t as tr } from '../../i18n';
+
+const CAPAS = [
+  require('../../../assets/maqueta/fondo.webp'),
+  require('../../../assets/maqueta/medio.webp'),
+  require('../../../assets/maqueta/frente.webp'),
+  require('../../../assets/maqueta/trama.webp'),
+];
+const LW = 360;
+const LH = 690;
+const PISO = 592; // donde se para el chucao en la entrada (cerro de adelante)
+const VERDE_FRENTE = '#3F5F35';
+const FIELTRO = '#2B2119';
 
 function useEntrada(activo: boolean, ms = 900, retraso = 0) {
   const menos = useMenosMovimiento();
@@ -22,27 +36,53 @@ function useEntrada(activo: boolean, ms = 900, retraso = 0) {
   return v;
 }
 
-function Binoculares({ activo, ancho }: { activo: boolean; ancho: number }) {
-  const v = useEntrada(activo, 1600);
-  const r = Math.min(ancho * 0.3, 120);
-  const vista = r * 2.9; // ancho del bosque que se ve
-  const alto = r * 2;
-  const bosqueAlto = vista * (844 / 390);
-  const p = percha(vista, bosqueAlto);
-  const desplazar = v.interpolate({ inputRange: [0, 1], outputRange: [-r * 0.8, 0] });
-  const ojo = (izq: number) => (
-    <View style={{ position: 'absolute', left: izq, top: 0, width: r * 2, height: r * 2, borderRadius: r, overflow: 'hidden', borderWidth: 5, borderColor: '#0F1736' }}>
-      <Animated.View style={{ position: 'absolute', left: -izq, top: -(p.y - alto * 0.78), width: vista, height: bosqueAlto, transform: [{ translateX: desplazar }] }}>
-        <Bosque ancho={vista} alto={bosqueAlto} />
-        <Chucao tamano={r * 0.95} traje="plumaje" borde="#B9CCB5" style={{ position: 'absolute', left: p.x - r * 0.57, top: p.y - r * 1.35 }} parpadea={false} />
-      </Animated.View>
-    </View>
-  );
+/** La maqueta de la entrada, quieta. escala = px por unidad del lienzo; arriba = dónde queda su borde de arriba. */
+function Escena({ ancho, escala, arriba, desplazar }: { ancho: number; escala: number; arriba: number; desplazar?: Animated.AnimatedInterpolation<number> }) {
+  const w = LW * escala;
+  const capa = { position: 'absolute' as const, left: 0, top: 0, width: w, height: LH * escala };
   return (
-    <View style={{ width: vista, height: alto }}>
-      {ojo(0)}
-      {ojo(vista - r * 2)}
-      <View style={{ position: 'absolute', left: vista / 2 - 10, top: 0, width: 20, height: r * 0.5, borderBottomLeftRadius: 10, borderBottomRightRadius: 10, backgroundColor: '#0F1736' }} />
+    <Animated.View style={{ position: 'absolute', left: (ancho - w) / 2, top: arriba, width: w, height: LH * escala, transform: desplazar ? [{ translateX: desplazar }] : [] }}>
+      {CAPAS.map((c, k) => <Image key={k} source={c} style={capa} />)}
+    </Animated.View>
+  );
+}
+
+/** Escena de fondo que llena el cuadro, con los cerros abajo (como la entrada). */
+function EscenaLlena({ ancho, alto, oscurecer = 0 }: { ancho: number; alto: number; oscurecer?: number }) {
+  const s = Math.max(ancho / LW, alto / (LH - 230));
+  return (
+    <>
+      <Escena ancho={ancho} escala={s} arriba={alto - LH * s} />
+      {oscurecer > 0 && <View style={{ position: 'absolute', left: 0, top: 0, right: 0, bottom: 0, backgroundColor: `rgba(30,22,16,${oscurecer})` }} />}
+    </>
+  );
+}
+
+function Binoculares({ activo, ancho, alto, arribaLibre }: { activo: boolean; ancho: number; alto: number; arribaLibre: number }) {
+  const v = useEntrada(activo, 1500);
+  const baja = useEntrada(activo, 1100, 350);
+  const r = Math.min(ancho * 0.29, (alto - arribaLibre) * 0.4);
+  const d = r * 0.66;
+  const cx = ancho / 2;
+  const cy = arribaLibre + (alto - arribaLibre) / 2;
+  const h = Math.sqrt(r * r - d * d);
+  const s = (ancho / LW) * 1.25; // un poco de zoom, como al mirar por binoculares
+  const chuAncho = Math.min(r * 1.05, ancho * 0.3);
+  const chuAlto = altoChucaoMaqueta(chuAncho);
+  const piso = cy + h * 0.78; // los pies, dentro de la parte común de los dos lentes
+  const hueco = `M${cx} ${cy - h} A${r} ${r} 0 1 0 ${cx} ${cy + h} A${r} ${r} 0 1 0 ${cx} ${cy - h} Z`;
+  return (
+    <View style={{ width: ancho, height: alto, backgroundColor: VERDE_FRENTE, overflow: 'hidden' }}>
+      <Escena ancho={ancho} escala={s} arriba={piso - PISO * s} desplazar={v.interpolate({ inputRange: [0, 1], outputRange: [-r * 0.7, 0] })} />
+      <Animated.View style={{ position: 'absolute', left: cx - chuAncho / 2, top: piso - chuAlto,
+        transform: [{ translateY: baja.interpolate({ inputRange: [0, 1], outputRange: [-(piso + 20), 0] }) }] }}>
+        <ChucaoMaqueta ancho={chuAncho} hilos />
+      </Animated.View>
+      <Svg width={ancho} height={alto} style={{ position: 'absolute', left: 0, top: 0 }}>
+        <Path d={`M0 0H${ancho}V${alto}H0Z ${hueco}`} fill={FIELTRO} fillRule="evenodd" />
+        <Path d={hueco} stroke="#1A130E" strokeWidth={8} fill="none" />
+        <Path d={hueco} stroke="#8A6A4C" strokeWidth={2} strokeDasharray="6 5" fill="none" />
+      </Svg>
     </View>
   );
 }
@@ -50,22 +90,23 @@ function Binoculares({ activo, ancho }: { activo: boolean; ancho: number }) {
 function LaminaPegada({ activo }: { activo: boolean }) {
   const v = useEntrada(activo, 700, 200);
   const pah = useEntrada(activo, 450, 750);
-  const hueco = { width: 88, height: 116, borderRadius: 12, borderWidth: 2, borderStyle: 'dashed' as const, borderColor: '#868F83' };
+  const hueco = { width: 84, height: 112, borderRadius: 10, borderWidth: 2, borderStyle: 'dashed' as const, borderColor: '#A8977A' };
   return (
-    <View style={{ alignItems: 'center' }}>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, width: 288 }}>
-        <Animated.View style={{ width: 88, height: 116, borderRadius: 12, backgroundColor: '#FFFFFF', overflow: 'hidden', opacity: v,
+    <View style={{ backgroundColor: '#FBF6E9', borderRadius: 14, padding: 14, borderWidth: 1.5, borderColor: '#D9CBAE',
+      shadowColor: '#000', shadowOpacity: 0.25, shadowRadius: 10, shadowOffset: { width: 0, height: 6 }, elevation: 6 }}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10, width: 272 }}>
+        <Animated.View style={{ width: 84, height: 112, borderRadius: 10, backgroundColor: '#FFFFFF', overflow: 'hidden', opacity: v, borderWidth: 1, borderColor: '#D9CBAE',
           transform: [{ scale: v.interpolate({ inputRange: [0, 1], outputRange: [1.9, 1] }) }, { rotate: v.interpolate({ inputRange: [0, 1], outputRange: ['-14deg', '0deg'] }) }] }}>
-          <View style={{ flex: 1, backgroundColor: '#DCE6DD', alignItems: 'center', justifyContent: 'flex-end' }}>
-            <Chucao tamano={80} traje="plumaje" borde="#DCE6DD" style={{ marginBottom: -8 }} />
+          <View style={{ flex: 1, backgroundColor: '#DCE6DD', alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 4 }}>
+            <ChucaoMaqueta ancho={62} />
           </View>
-          <Text style={{ fontSize: 13, fontWeight: '800', color: '#151A2E', paddingHorizontal: 8, paddingVertical: 5 }}>Chucao</Text>
+          <Text style={{ fontSize: 12, fontWeight: '800', color: '#151A2E', paddingHorizontal: 7, paddingVertical: 4 }}>Chucao</Text>
         </Animated.View>
         {[1, 2, 3, 4, 5].map((i) => <View key={i} style={hueco} />)}
       </View>
-      <Animated.View style={{ position: 'absolute', top: 70, left: 120, backgroundColor: '#F2D044', borderWidth: 2, borderColor: '#1E2B57', borderRadius: 99, paddingHorizontal: 18, paddingVertical: 6,
+      <Animated.View style={{ position: 'absolute', top: 64, left: 112, backgroundColor: '#F2D044', borderWidth: 2, borderColor: '#5A4636', borderRadius: 99, paddingHorizontal: 18, paddingVertical: 6,
         transform: [{ scale: pah }, { rotate: '-8deg' }] }}>
-        <Text style={{ fontSize: 32, fontWeight: '800', color: '#1E2B57' }}>¡Pah!</Text>
+        <Text style={{ fontSize: 30, fontWeight: '800', color: '#3A2A1E' }}>¡Pah!</Text>
       </Animated.View>
     </View>
   );
@@ -73,19 +114,20 @@ function LaminaPegada({ activo }: { activo: boolean }) {
 
 function Amigos({ activo }: { activo: boolean }) {
   const v = useEntrada(activo, 800, 150);
-  const gente: [string, string, boolean][] = [['C', '#3B5BA5', true], ['N', '#6E7A22', true], ['J', '#D2452D', false], ['F', '#1E2B57', false]];
+  const gente: [string, string, boolean][] = [['C', '#3B5BA5', true], ['N', '#6E7A22', true], ['J', '#D2452D', false], ['F', '#5A4636', false]];
   return (
-    <View style={{ alignItems: 'center', gap: 18 }}>
+    <View style={{ alignItems: 'center', gap: 16 }}>
       <View style={{ flexDirection: 'row', gap: 12 }}>
         {gente.map(([l, c, nuevo]) => (
-          <View key={l} style={{ width: 56, height: 56, borderRadius: 28, backgroundColor: c, borderWidth: 3, borderColor: nuevo ? '#F2D044' : '#FFFFFF', alignItems: 'center', justifyContent: 'center' }}>
-            <Text style={{ fontSize: 20, fontWeight: '800', color: '#FFFFFF' }}>{l}</Text>
+          <View key={l} style={{ width: 52, height: 52, borderRadius: 26, backgroundColor: c, borderWidth: 3, borderColor: nuevo ? '#F2D044' : '#FBF6E9', alignItems: 'center', justifyContent: 'center' }}>
+            <Text style={{ fontSize: 19, fontWeight: '800', color: '#FFFFFF' }}>{l}</Text>
           </View>
         ))}
       </View>
-      <Animated.View style={{ width: 240, borderRadius: 18, backgroundColor: '#FFFFFF', overflow: 'hidden', opacity: v, transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [40, 0] }) }] }}>
-        <View style={{ height: 136, backgroundColor: '#DCE6DD', alignItems: 'center', justifyContent: 'flex-end' }}>
-          <Chucao tamano={128} traje="plumaje" pose="alerta" borde="#DCE6DD" style={{ marginBottom: -12 }} />
+      <Animated.View style={{ width: 236, borderRadius: 14, backgroundColor: '#FBF6E9', overflow: 'hidden', opacity: v, borderWidth: 1.5, borderColor: '#D9CBAE',
+        transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [40, 0] }) }, { rotate: '-2deg' }] }}>
+        <View style={{ height: 140, backgroundColor: '#DCE6DD', alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 6 }}>
+          <ChucaoMaqueta ancho={108} />
         </View>
         <View style={{ flexDirection: 'row', alignItems: 'center', padding: 12 }}>
           <View style={{ flex: 1 }}>
@@ -100,11 +142,10 @@ function Amigos({ activo }: { activo: boolean }) {
 }
 
 const LAMINAS = [
-  { titulo: 'Explora con binoculares', texto: 'Cada parque te dice qué aves es probable ver este mes.', fondo: '#1E2B57' },
-  { titulo: 'Marca y se pega tu lámina', texto: 'Viste un ave: la marcas y queda en tu álbum. Sin señal también.', fondo: '#EFE8D6' },
-  { titulo: 'La Pajarera, con amigos', texto: 'Muy pronto: mira qué avistan tus amigos y regálales un Aleteo.', fondo: '#E6EBF3' },
+  { titulo: 'Explora con binoculares', texto: 'Cada parque te dice qué aves es probable ver este mes.' },
+  { titulo: 'Marca y se pega tu lámina', texto: 'Viste un ave: la marcas y queda en tu álbum. Sin señal también.' },
+  { titulo: 'La Pajarera, con amigos', texto: 'Muy pronto: mira qué avistan tus amigos y regálales un Aleteo.' },
 ];
-
 export function LaminasBienvenida({ alTerminar }: { alTerminar: () => void }) {
   const { width: W, height: H } = useWindowDimensions();
   const insets = useSafeAreaInsets();
@@ -118,8 +159,9 @@ export function LaminasBienvenida({ alTerminar }: { alTerminar: () => void }) {
         onMomentumScrollEnd={(e) => setI(Math.round(e.nativeEvent.contentOffset.x / W))}>
         {LAMINAS.map((l, n) => (
           <View key={n} style={{ width: W, flex: 1 }} accessible accessibilityLabel={tr(`Lámina ${n + 1} de 3. ${l.titulo}. ${l.texto}`)}>
-            <View style={{ height: altoDibujo, backgroundColor: l.fondo, alignItems: 'center', justifyContent: 'center', paddingTop: insets.top }}>
-              {n === 0 && <Binoculares activo={i === 0} ancho={W} />}
+            <View style={{ height: altoDibujo, overflow: 'hidden', alignItems: 'center', justifyContent: 'center', paddingTop: insets.top }}>
+              {n === 0 ? <View style={{ position: 'absolute', left: 0, top: 0 }}><Binoculares activo={i === 0} ancho={W} alto={altoDibujo} arribaLibre={insets.top} /></View>
+                : <EscenaLlena ancho={W} alto={altoDibujo} oscurecer={0.18} />}
               {n === 1 && <LaminaPegada activo={i === 1} />}
               {n === 2 && <Amigos activo={i === 2} />}
             </View>
