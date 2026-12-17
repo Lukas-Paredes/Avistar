@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useMenosMovimiento } from '../../almacen/MenosMovimiento';
 import { color } from '../../tema';
 import { Text } from '../Texto';
-import { FondoMaqueta, perchaMaqueta } from './FondoMaqueta';
+import { Bosque, percha } from './Bosque';
 import { Chucao } from './Chucao';
 
 function useEntrada(activo: boolean, ms = 900, retraso = 0) {
@@ -26,14 +26,14 @@ function Binoculares({ activo, ancho }: { activo: boolean; ancho: number }) {
   const r = Math.min(ancho * 0.3, 120);
   const vista = r * 2.9; // ancho del bosque que se ve
   const alto = r * 2;
-  const bosqueAlto = vista * (690 / 360);
-  const p = perchaMaqueta(vista, bosqueAlto);
+  const bosqueAlto = vista * (844 / 390);
+  const p = percha(vista, bosqueAlto);
   const desplazar = v.interpolate({ inputRange: [0, 1], outputRange: [-r * 0.8, 0] });
   const ojo = (izq: number) => (
     <View style={{ position: 'absolute', left: izq, top: 0, width: r * 2, height: r * 2, borderRadius: r, overflow: 'hidden', borderWidth: 5, borderColor: '#0F1736' }}>
       <Animated.View style={{ position: 'absolute', left: -izq, top: -(p.y - alto * 0.78), width: vista, height: bosqueAlto, transform: [{ translateX: desplazar }] }}>
-        <FondoMaqueta ancho={vista} alto={bosqueAlto} />
-        <Chucao tamano={r * 0.95} traje="plumaje" borde="#6B4A33" style={{ position: 'absolute', left: p.x - r * 0.57, top: p.y - r * 1.35 }} parpadea={false} />
+        <Bosque ancho={vista} alto={bosqueAlto} />
+        <Chucao tamano={r * 0.95} traje="natural" borde="#6B4A33" style={{ position: 'absolute', left: p.x - r * 0.57, top: p.y - r * 1.35 }} parpadea={false} />
       </Animated.View>
     </View>
   );
@@ -56,7 +56,7 @@ function LaminaPegada({ activo }: { activo: boolean }) {
         <Animated.View style={{ width: 88, height: 116, borderRadius: 12, backgroundColor: '#FFFFFF', overflow: 'hidden', opacity: v,
           transform: [{ scale: v.interpolate({ inputRange: [0, 1], outputRange: [1.9, 1] }) }, { rotate: v.interpolate({ inputRange: [0, 1], outputRange: ['-14deg', '0deg'] }) }] }}>
           <View style={{ flex: 1, backgroundColor: '#DCE6DD', alignItems: 'center', justifyContent: 'flex-end' }}>
-            <Chucao tamano={80} traje="plumaje" borde="#DCE6DD" style={{ marginBottom: -8 }} />
+            <Chucao tamano={80} traje="natural" borde="#DCE6DD" style={{ marginBottom: -8 }} />
           </View>
           <Text style={{ fontSize: 13, fontWeight: '800', color: '#151A2E', paddingHorizontal: 8, paddingVertical: 5 }}>Chucao</Text>
         </Animated.View>
@@ -84,7 +84,7 @@ function Amigos({ activo }: { activo: boolean }) {
       </View>
       <Animated.View style={{ width: 240, borderRadius: 18, backgroundColor: '#FFFFFF', overflow: 'hidden', opacity: v, transform: [{ translateY: v.interpolate({ inputRange: [0, 1], outputRange: [40, 0] }) }] }}>
         <View style={{ height: 136, backgroundColor: '#DCE6DD', alignItems: 'center', justifyContent: 'flex-end' }}>
-          <Chucao tamano={128} traje="plumaje" pose="alerta" borde="#DCE6DD" style={{ marginBottom: -12 }} />
+          <Chucao tamano={128} traje="natural" pose="alerta" borde="#DCE6DD" style={{ marginBottom: -12 }} />
         </View>
         <View style={{ flexDirection: 'row', alignItems: 'center', padding: 12 }}>
           <View style={{ flex: 1 }}>
