@@ -80,8 +80,9 @@ export default function Raiz() {
     Figtree_400Regular, Figtree_400Regular_Italic, Figtree_500Medium, Figtree_600SemiBold, Figtree_700Bold,
     AtkinsonHyperlegible_400Regular, AtkinsonHyperlegible_400Regular_Italic, AtkinsonHyperlegible_700Bold,
   });
-  // Entrada animada (bosque que amanece y el chucao) cada vez que se abre la app.
-  const [intro, setIntro] = useState(Platform.OS !== 'web');
+  // Entrada animada (teatro de títeres con el chucao) al abrir la app. En web no va, salvo para revisarla
+  // cuadro por cuadro con ?intro en la dirección (así la probamos sin teléfono).
+  const [intro, setIntro] = useState(Platform.OS !== 'web' || (typeof location !== 'undefined' && location.search.includes('intro')));
   if (!cargadas) return null;
   return (
     <>

@@ -22,12 +22,13 @@ const CAPAS = {
   chucao: require('../../../assets/maqueta/chucao.webp'),
   frente: require('../../../assets/maqueta/frente.webp'),
   estrellas: require('../../../assets/maqueta/estrellas.webp'),
+  trama: require('../../../assets/maqueta/trama.webp'), // hilos cruzados de la tela sobre los cerros, en una sola imagen
 };
 // Lienzo del dibujo: 360 × 690 (viewBox 0 -230 360 690). Los hilos cuelgan desde arriba (y = 0 del lienzo).
-// Stop motion: el movimiento avanza a saltitos, como títeres filmados cuadro a cuadro (12 cuadros por segundo,
-// como el stop motion de cine). Los pasos siguen una curva suave: cortos al empezar y terminar cada vaivén.
+// Stop motion: el movimiento avanza a saltitos, como títeres filmados cuadro a cuadro. A 12 cuadros por segundo
+// Lucas lo sintió "con lag" (17 dic), así que va a 24: se nota hecho a mano pero fluido. Los pasos siguen una curva suave: cortos al empezar y terminar cada vaivén.
 // La curva se calcula una vez y el driver nativo la reproduce: no se traba.
-const CPS = 12;
+const CPS = 24;
 const cuadros = (ms: number, curva: (t: number) => number = (x) => x) => {
   const n = Math.max(1, Math.round((ms / 1000) * CPS));
   return (t: number) => curva(Math.min(1, Math.floor(t * n) / n));
@@ -53,7 +54,7 @@ export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
 
   const noche = useRef(new Animated.Value(menos ? 0 : 0.78)).current;
   const estrellas = useRef(new Animated.Value(menos ? 0 : 1)).current;
-  const sol = useRef(new Animated.Value(menos ? 0 : 230)).current;
+  const sol = useRef(new Animated.Value(menos ? 0 : 150)).current;
   const mece = useRef(new Animated.Value(0)).current;
   const mece2 = useRef(new Animated.Value(0)).current; // otro ritmo: sol y chucao se balancean desfasados de las nubes
   const entra = useRef(new Animated.Value(menos ? 0 : -700)).current;
@@ -83,12 +84,14 @@ export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
     if (!dibujado || menos) return;
     const nativo = { useNativeDriver: true };
     const principal = Animated.parallel([
-      Animated.timing(noche, { toValue: 0, duration: 4500, delay: 300, easing: cuadros(4500, Easing.inOut(Easing.quad)), ...nativo }),
-      Animated.timing(estrellas, { toValue: 0, duration: 3000, delay: 600, easing: cuadros(3000), ...nativo }),
-      Animated.timing(sol, { toValue: 0, duration: 4000, delay: 500, easing: cuadros(4000, Easing.bezier(0.3, 0.7, 0.3, 1)), ...nativo }),
-      Animated.timing(entra, { toValue: 0, duration: 1800, delay: 2600, easing: cuadros(1800, Easing.bezier(0.25, 1.25, 0.5, 1)), ...nativo }),
-      Animated.timing(marca, { toValue: 1, duration: 1000, delay: 4200, ...nativo }),
-      Animated.timing(tap, { toValue: 1, duration: 800, delay: 5000, ...nativo }),
+      // Todo parte de inmediato: en la revisión cuadro a cuadro, el primer segundo se veía congelado
+      // (el sol subía escondido detrás del cerro y la noche tardaba en aclarar).
+      Animated.timing(noche, { toValue: 0, duration: 3600, delay: 0, easing: cuadros(3600, Easing.inOut(Easing.quad)), ...nativo }),
+      Animated.timing(estrellas, { toValue: 0, duration: 2600, delay: 200, easing: cuadros(2600), ...nativo }),
+      Animated.timing(sol, { toValue: 0, duration: 3200, delay: 0, easing: cuadros(3200, Easing.bezier(0.3, 0.7, 0.3, 1)), ...nativo }),
+      Animated.timing(entra, { toValue: 0, duration: 1600, delay: 1900, easing: cuadros(1600, Easing.bezier(0.25, 1.25, 0.5, 1)), ...nativo }),
+      Animated.timing(marca, { toValue: 1, duration: 800, delay: 3300, ...nativo }),
+      Animated.timing(tap, { toValue: 1, duration: 600, delay: 3900, ...nativo }),
     ]);
     const meceLoop = Animated.loop(Animated.sequence([
       Animated.timing(mece, { toValue: 1, duration: 4500, easing: cuadros(4500, Easing.inOut(Easing.sin)), ...nativo }),
@@ -108,7 +111,7 @@ export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
     principal.start(() => setListo(true));
     meceLoop.start();
     mece2Loop.start();
-    const t = setTimeout(() => saltoLoop.start(), 4400);
+    const t = setTimeout(() => saltoLoop.start(), 3500);
     return () => { principal.stop(); meceLoop.stop(); mece2Loop.stop(); saltoLoop.stop(); clearTimeout(t); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dibujado, menos]);
@@ -144,18 +147,13 @@ export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
     const giro = { rotate: mece.interpolate({ inputRange: [0, 1], outputRange: [`${-amp * fase}deg`, `${amp * fase}deg`] }) };
     return (
       <>
-        <Animated.Image source={fuente} style={[capa, SOMBRA, { transformOrigin: `${x * s}px 0px`, transform: [{ translateX: 5 * s }, { translateY: 7 * s }, giro] }]} />
-        <Animated.Image source={fuente} style={[capa, { transformOrigin: `${x * s}px 0px`, transform: [giro] }]} />
+        <Animated.Image source={fuente} renderToHardwareTextureAndroid style={[capa, SOMBRA, { transformOrigin: `${x * s}px 0px`, transform: [{ translateX: 5 * s }, { translateY: 7 * s }, giro] }]} />
+        <Animated.Image source={fuente} renderToHardwareTextureAndroid style={[capa, { transformOrigin: `${x * s}px 0px`, transform: [giro] }]} />
       </>
     );
   };
   const giroSol = mece2.interpolate({ inputRange: [-1, 1], outputRange: ['-1.6deg', '1.6deg'] });
   const giroChu = mece2.interpolate({ inputRange: [-1, 1], outputRange: ['2.2deg', '-2.2deg'] });
-  // Trama de tela sobre los cerros: hilos cruzados muy suaves, quietos (no cuestan nada al animar).
-  const TRAMA_DESDE = 420; // en unidades del lienzo, desde donde empiezan los cerros
-  const trama = [];
-  for (let y = TRAMA_DESDE; y < LH; y += 3.2) trama.push(<View key={`h${y}`} style={{ position: 'absolute', left: 0, width: ancho, top: y * s, height: Math.max(0.6, 0.5 * s), backgroundColor: '#FFF6E0', opacity: 0.07 }} />);
-  for (let x = 0; x < LW; x += 3.2) trama.push(<View key={`v${x}`} style={{ position: 'absolute', top: TRAMA_DESDE * s, bottom: 0, left: x * s, width: Math.max(0.6, 0.5 * s), backgroundColor: '#2A1C14', opacity: 0.06 }} />);
   const R = 260 * s; // radio de la luz de foco
 
   return (
@@ -169,22 +167,25 @@ export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
           <Animated.View style={{ position: 'absolute', left: 0, top: 0, width: ancho, height: alto, transformOrigin: `${SOL.hiloX * s}px 0px`, transform: [{ rotate: giroSol }] }}>
             <Animated.Image source={CAPAS.sol} style={{ position: 'absolute', left: (SOL.x + 5) * s, top: (SOL.y + 8) * s, width: SOL.w * s, height: SOL.h * s, ...SOMBRA,
               transform: [{ translateY: Animated.multiply(sol, s) }] }} />
-            <Animated.View style={{ position: 'absolute', left: SOL.hiloX * s, top: 0, width: Math.max(1, 1.2 * s), height: (SOL.arriba + 230) * s, backgroundColor: HILO,
-              transformOrigin: 'top', transform: [{ scaleY: sol.interpolate({ inputRange: [0, 230], outputRange: [SOL.arriba / (SOL.arriba + 230), 1] }) }] }} />
+            <Animated.View style={{ position: 'absolute', left: SOL.hiloX * s, top: 0, width: Math.max(1, 1.2 * s), height: (SOL.arriba + 150) * s, backgroundColor: HILO,
+              transformOrigin: 'top', transform: [{ scaleY: sol.interpolate({ inputRange: [0, 150], outputRange: [SOL.arriba / (SOL.arriba + 150), 1] }) }] }} />
             <Animated.Image source={CAPAS.sol} style={{ position: 'absolute', left: SOL.x * s, top: SOL.y * s, width: SOL.w * s, height: SOL.h * s,
               transform: [{ translateY: Animated.multiply(sol, s) }] }} />
           </Animated.View>
           <Animated.View style={{ position: 'absolute', left: (SOL.hiloX - 7) * s, top: 2 * s, width: 15 * s, height: 15 * s, borderRadius: 8 * s,
             backgroundColor: '#8A6A4C', borderWidth: Math.max(1, 1.4 * s), borderColor: HILO,
-            transform: [{ rotate: sol.interpolate({ inputRange: [0, 230], outputRange: ['1440deg', '0deg'] }) }] }}>
+            transform: [{ rotate: sol.interpolate({ inputRange: [0, 150], outputRange: ['1080deg', '0deg'] }) }] }}>
             <View style={{ position: 'absolute', left: '45%', top: 0, bottom: 0, width: Math.max(1, 1.4 * s), backgroundColor: HILO }} />
           </Animated.View>
           {nube(CAPAS.nube0, 70, 1, 2.5)}
           {nube(CAPAS.nube1, 100, -1)}
           {nube(CAPAS.nube2, 300, 1)}
-          <Image source={CAPAS.medio} style={capa} />
-          <Image source={CAPAS.frente} style={capa} />
-          <View pointerEvents="none" style={capa}>{trama}</View>
+          {/* Cerros y trama quietos en una sola textura de la GPU: no se vuelven a dibujar mientras lo demás se mueve. */}
+          <View pointerEvents="none" style={capa} renderToHardwareTextureAndroid>
+            <Image source={CAPAS.medio} style={capa} />
+            <Image source={CAPAS.frente} style={capa} />
+            <Image source={CAPAS.trama} style={capa} />
+          </View>
           {/* Sombra del chucao sobre el cerro: lo sigue al bajar y se achica cuando salta. */}
           <Animated.View pointerEvents="none" style={{ position: 'absolute', left: (CHU.x + 8) * s, top: (CHU.y + CHU.h - 6) * s, width: CHU.w * s, height: 12 * s,
             borderRadius: 60 * s, backgroundColor: '#1E140C',
@@ -192,7 +193,7 @@ export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
               salto.interpolate({ inputRange: [-26, 0], outputRange: [0.45, 1] })),
             transform: [{ scaleX: salto.interpolate({ inputRange: [-26, 0], outputRange: [0.7, 1] }) }] }} />
           {/* El chucao: títere grande adelante, baja colgado de dos hilos y después salta. */}
-          <Animated.View style={{ position: 'absolute', left: CHU.x * s, top: CHU.y * s, width: CHU.w * s, height: CHU.h * s,
+          <Animated.View renderToHardwareTextureAndroid style={{ position: 'absolute', left: CHU.x * s, top: CHU.y * s, width: CHU.w * s, height: CHU.h * s,
             transformOrigin: `${CHU.w * s / 2}px ${-300 * s}px`,
             transform: [{ translateY: Animated.multiply(Animated.add(entra, salto), s) },
               { rotate: entra.interpolate({ inputRange: [-700, 0], outputRange: ['8deg', '0deg'] }) }, { rotate: giroChu }] }}>

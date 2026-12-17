@@ -115,3 +115,22 @@ Con la ronda 1 ya aplicada, el equipo volvió a recorrer la app como alguien que
 - Los cantos guardados viven en la carpeta `cantos` del teléfono (la misma que usa el botón "Cómo suena"); se bajan de a uno y si falla uno se sigue con el siguiente.
 - "Mis avistamientos en texto" comparte un texto con tabulaciones (fecha, ave, nombre científico, lugar, vista/escuchada); sin coordenadas.
 - La postal se captura como imagen de la lámina completa (N°, marco, sello, crédito).
+
+## Ronda 4 (mañana): la entrada, cuadro por cuadro
+
+Lucas probó la APK: "la animación del principio tiene un poco de lag" y "al principio en la imagen sale sin patitas, pero en las otras sí". Pedido: revisarla cuadro por cuadro. Se capturó la entrada en web (`?intro` en la dirección) cada 150 ms, 40 cuadros, y el equipo la miró.
+
+Qué se vio:
+- **Cuadro 0 (antes de la app):** la pantalla de carga del sistema usa `splash-icon.png`, el chucao del logo **sin patas**. Es la "primera imagen". Las patas de la entrada sí están desde el primer cuadro en que aparece el títere.
+- **Cuadros 0–8 (primer 1,3 s):** nada se movía. La noche tardaba 0,3 s en empezar a aclarar y el sol subía escondido detrás del cerro hasta el segundo 1,3. Eso se siente como "se pegó" (Diego: en un teléfono lento se suma al tiempo de carga y parece congelado).
+- **Trama de tela:** eran ~200 vistas finas una encima de otra. En Android cada una es una vista nativa: caro de montar y de componer en cada cuadro mientras las nubes giran.
+- **12 cuadros por segundo:** los saltitos del stop motion, en pantalla chica, se leen como trabas (Matías: "parece que se le cae el frame rate").
+
+Qué se cambió:
+- Pantalla de carga con el chucao **con patitas** (mismas patas que en la app; `herramientas/formas_chucao.py` → `splash-icon.svg/png`).
+- La trama es **una sola imagen** (`assets/maqueta/trama.webp`, 346 bytes) en vez de 200 vistas. Cerros + trama se guardan como una textura de la GPU; nubes y chucao también (`renderToHardwareTextureAndroid`): girar o mover ya no redibuja la imagen.
+- **Sin tiempo muerto:** la noche y el sol parten en el cuadro 0, el sol arranca más arriba (se ve desde el primer segundo), el chucao baja al 1,9 s, "Avistar" al 3,3 s y "Toca para comenzar" al 3,9 s (antes 5 s).
+- **24 cuadros por segundo** en vez de 12: sigue a saltitos (se nota hecho a mano) pero fluido.
+- Para revisarla sin teléfono: abrir la versión web con `?intro` en la dirección.
+
+Lo que no se puede comprobar aquí: el teléfono real. Si todavía se traba, el siguiente paso es sacar las sombras de las nubes (3 imágenes grandes menos).
