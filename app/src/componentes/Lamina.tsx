@@ -41,13 +41,14 @@ export function Sello({ oido, linea1, fecha, tam }: { oido: boolean; linea1: str
   const c = oido ? AZUL : VERDE;
   const chico = tam < 60;
   const grande = tam >= 80;
+  // Nombres largos ("Huerquehue") se achican en vez de cortarse a media palabra.
   const fs = chico ? 7.5 : grande ? Math.round(tam * 0.12) : 8.5;
   return (
     <View pointerEvents="none" style={{ position: 'absolute', right: 5, bottom: 5, width: tam, height: tam, borderRadius: tam / 2,
       borderWidth: grande ? 4 : 2.5, borderColor: c, borderStyle: oido ? 'dashed' : 'solid', backgroundColor: 'rgba(255,255,255,0.86)',
       alignItems: 'center', justifyContent: 'center', padding: 3, transform: [{ rotate: '-14deg' }] }}>
       <Ionicons name={oido ? 'ear-outline' : 'eye-outline'} size={grande ? 22 : 14} color={c} />
-      <Text style={{ fontSize: fs, fontWeight: '800', color: c, textAlign: 'center', lineHeight: fs + 1.5 }} numberOfLines={chico ? 1 : 2}>{linea1}</Text>
+      <Text style={{ fontSize: fs, fontWeight: '800', color: c, textAlign: 'center', lineHeight: fs + 1.5 }} numberOfLines={chico ? 1 : 2} adjustsFontSizeToFit minimumFontScale={0.7}>{linea1}</Text>
       <Text style={{ fontSize: fs, fontWeight: '800', color: c, textAlign: 'center', lineHeight: fs + 1.5 }}>{fecha}</Text>
     </View>
   );

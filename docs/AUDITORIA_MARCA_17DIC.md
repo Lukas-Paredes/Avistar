@@ -28,3 +28,8 @@ Antes y después: `docs/capturas/marca_antes_despues_17dic.png`.
 - Bienvenida y Créditos ya usan la letra Ruteado (Dosis 800) por `Texto.tsx`.
 
 Para rehacer los PNG: `python3 herramientas/formas_chucao.py && cd app && node scripts/dibujar-iconos.js`.
+
+## Extra en el mismo PR (accesibilidad y pulido)
+- Lector de pantalla: "La vi / La escuché" y los plumajes ahora dicen cuál está marcado (faltaba `checked` en los botones de opción).
+- Sello del parque en la lámina chica: los nombres largos ("Huerquehue") se achican en vez de cortarse a media palabra.
+- Revisión automática (axe) de 14 pantallas en web: lo demás que marca son fotos sin texto alternativo dentro de botones que ya tienen nombre; en Android no afecta.
