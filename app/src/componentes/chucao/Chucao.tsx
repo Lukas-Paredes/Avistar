@@ -17,10 +17,10 @@ export type Pose = keyof typeof C.poses;
 export type Traje = keyof typeof C.trajes;
 export type Animacion = 'salto' | 'buscar' | 'respirar' | 'llegar' | null;
 
-/** Colores del traje según el plumaje en uso (el chucao de verdad si el plumaje es Chucao). */
+/** Lucas, 17 dic: la mascota es UNA sola, el chucao del ícono y de la entrada, en todas partes.
+ *  Antes se vestía con los colores del plumaje elegido y parecía otro pájaro: ya no. Solo de noche usa su traje oscuro. */
 export function trajeDelPlumaje(): Traje {
-  const id = temaActual.id;
-  return (id in C.trajes ? id : 'natural') as Traje;
+  return (temaActual.id === 'noche' && 'noche' in C.trajes ? 'noche' : 'natural') as Traje;
 }
 
 /** true si el color (#RRGGBB) es oscuro: luminancia relativa baja. */
