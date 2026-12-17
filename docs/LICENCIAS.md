@@ -48,7 +48,7 @@ Letras y bibliotecas que van dentro de la app. Todas permiten uso comercial.
 
 | Recurso | Fuente | Autor | Licencia | Enlace | Fecha |
 | --- | --- | --- | --- | --- | --- |
-| Letra Bricolage Grotesque (títulos), paquete `@expo-google-fonts/bricolage-grotesque` | Google Fonts | Mathieu Triay | SIL Open Font License 1.1 | https://fonts.google.com/specimen/Bricolage+Grotesque | 2026-12-16 |
+| Letra Dosis (títulos y negritas, estilo cartel de parque), paquete `@expo-google-fonts/dosis` | Google Fonts | Edgar Tolentino, Pablo Impallari, Igino Marini | SIL Open Font License 1.1 | https://fonts.google.com/specimen/Dosis | 2026-12-17 |
 | Letra Figtree (texto), paquete `@expo-google-fonts/figtree` | Google Fonts | Erik Kennedy | SIL Open Font License 1.1 | https://fonts.google.com/specimen/Figtree | 2026-12-16 |
 | Letra Atkinson Hyperlegible ("Letra más fácil de leer"), paquete `@expo-google-fonts/atkinson-hyperlegible` | Google Fonts | Braille Institute of America | SIL Open Font License 1.1 | https://fonts.google.com/specimen/Atkinson+Hyperlegible | 2026-12-16 |
 | Motor de mapas MapLibre GL JS 5 | MapLibre | Colaboradores de MapLibre | BSD 3-Clause | https://github.com/maplibre/maplibre-gl-js | 2026-12-15 |

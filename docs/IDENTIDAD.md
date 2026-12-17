@@ -52,15 +52,15 @@ Reglas de contraste (revisadas con WCAG y simulación de daltonismo):
 
 ## Letras (Google Fonts, licencia SIL OFL: uso comercial permitido)
 
-- Títulos, números y marca: **Bricolage Grotesque** 800 (600 para subtítulos).
-- Todo lo demás: **Figtree** 400, 500, 600, 700 (cursiva para nombre científico).
-- En Expo: `@expo-google-fonts/bricolage-grotesque` y `@expo-google-fonts/figtree`. Anotar la fila en `docs/LICENCIAS.md`.
+- Títulos, números, negritas y marca: **Dosis** 800 (700 para subtítulos y negritas). Letra de cartel de parque: redonda, como ruteada en madera (Lucas, 17 dic: la anterior era "muy genérica").
+- Todo lo demás: **Figtree** 400 y 500 (cursiva para nombre científico).
+- En Expo: `@expo-google-fonts/dosis` y `@expo-google-fonts/figtree`. Anotar la fila en `docs/LICENCIAS.md`.
 - Tamaños: título de pantalla 28, nombre del ave 34, sección 18, cuerpo 15 a 16, secundario 12 a 14. Mínimo 11 solo para créditos.
 
 ## Ícono y marca
 
 - Ícono: **pluma** con las 7 franjas de color de la paleta en uso y raquis (línea central) del color de fondo. En la tienda, la pluma de Siete colores sobre `#1E2B57`.
-- Marca escrita: "avistar" en minúsculas, Bricolage Grotesque 800.
+- Marca escrita: "Avistar" en Dosis 800. En la entrada va en MAYÚSCULAS sobre una tabla de madera con 4 clavos, colgada de dos hilos (`CartelMadera.tsx`).
 
 ## Piezas
 
