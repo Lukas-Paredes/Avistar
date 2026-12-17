@@ -56,7 +56,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/862980",
      "archivo": "https://static.inaturalist.org/sounds/862980.m4a?1703185811",
-     "actual": true,
+     "actual": false,
      "autor": "Nicolas Olejnik",
      "veredicto": "coincide",
      "confianza_ave": 0.0,
@@ -102,12 +102,13 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/483074",
      "archivo": "https://static.inaturalist.org/sounds/483074.m4a?1656270256",
-     "actual": false,
+     "actual": true,
      "autor": "stubbie7",
      "veredicto": "coincide",
      "confianza_ave": 0.843,
      "otra_ave": "Pandion haliaetus",
-     "confianza_otra": 0.449
+     "confianza_otra": 0.449,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/296855",
@@ -146,7 +147,7 @@
     {
      "pagina": "https://xeno-canto.org/250871",
      "archivo": "https://xeno-canto.org/250871/download",
-     "actual": true,
+     "actual": false,
      "autor": "Niels Krabbe",
      "veredicto": "coincide",
      "confianza_ave": 0.99,
@@ -175,7 +176,8 @@
      "veredicto": "coincide",
      "confianza_ave": 1.0,
      "otra_ave": "Serpophaga subcristata",
-     "confianza_otra": 0.813
+     "confianza_otra": 0.813,
+     "auditoria": "2026-12-17"
     }
    ]
   },
@@ -199,7 +201,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.997,
      "otra_ave": "Icterus spurius",
-     "confianza_otra": 0.163
+     "confianza_otra": 0.163,
+     "auditoria": "2026-12-17"
     }
    ]
   },
@@ -223,7 +226,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.878,
      "otra_ave": "Anas crecca",
-     "confianza_otra": 0.858
+     "confianza_otra": 0.858,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/1106665",
@@ -316,7 +320,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/1952353",
      "archivo": "https://static.inaturalist.org/sounds/1952353.m4a?1778862629",
-     "actual": true,
+     "actual": false,
      "autor": "Valentin Moser",
      "veredicto": "dudoso",
      "confianza_ave": 0.0,
@@ -340,7 +344,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/807308",
      "archivo": "https://static.inaturalist.org/sounds/807308.wav?1693955312",
-     "actual": true,
+     "actual": false,
      "autor": "Jose Luis Navarro",
      "veredicto": "coincide",
      "confianza_ave": 0.989,
@@ -364,7 +368,7 @@
     {
      "pagina": "https://xeno-canto.org/1008043",
      "archivo": "https://xeno-canto.org/1008043/download",
-     "actual": true,
+     "actual": false,
      "autor": "Contina Lab at UTRGV Brownsville",
      "veredicto": "coincide",
      "confianza_ave": 0.985,
@@ -374,12 +378,13 @@
     {
      "pagina": "https://xeno-canto.org/820556",
      "archivo": "https://xeno-canto.org/820556/download",
-     "actual": false,
+     "actual": true,
      "autor": "Rosa Elena Albornoz",
      "veredicto": "coincide",
      "confianza_ave": 0.999,
      "otra_ave": "Pitangus sulphuratus",
-     "confianza_otra": 0.13
+     "confianza_otra": 0.13,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/541688",
@@ -413,7 +418,8 @@
      "veredicto": "coincide",
      "confianza_ave": 1.0,
      "otra_ave": "Sterna aurantia",
-     "confianza_otra": 0.103
+     "confianza_otra": 0.103,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/587272",
@@ -477,7 +483,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.96,
      "otra_ave": "Linaria flavirostris",
-     "confianza_otra": 0.187
+     "confianza_otra": 0.187,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/2123243",
@@ -565,7 +572,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.998,
      "otra_ave": "Xanthocephalus xanthocephalus",
-     "confianza_otra": 0.348
+     "confianza_otra": 0.348,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/101288",
@@ -623,7 +631,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.995,
      "otra_ave": "Locustella fluviatilis",
-     "confianza_otra": 0.056
+     "confianza_otra": 0.056,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/796219",
@@ -677,7 +686,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.994,
      "otra_ave": "Phacellodomus erythrophthalmus",
-     "confianza_otra": 0.551
+     "confianza_otra": 0.551,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/251569",
@@ -726,7 +736,7 @@
     {
      "pagina": "https://xeno-canto.org/1180934",
      "archivo": "https://xeno-canto.org/1180934/download",
-     "actual": true,
+     "actual": false,
      "autor": "Lionel Triboulin",
      "veredicto": "dudoso",
      "confianza_ave": 0.482,
@@ -780,7 +790,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/472608",
      "archivo": "https://static.inaturalist.org/sounds/472608.m4a?1655313452",
-     "actual": true,
+     "actual": false,
      "autor": "Eduardo Luis Beltrocco",
      "veredicto": "no_coincide",
      "confianza_ave": 0.0,
@@ -824,7 +834,7 @@
     {
      "pagina": "https://xeno-canto.org/1088515",
      "archivo": "https://xeno-canto.org/1088515/download",
-     "actual": true,
+     "actual": false,
      "autor": "Sonothèque ADVL",
      "veredicto": "dudoso",
      "confianza_ave": 0.0,
@@ -883,7 +893,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.928,
      "otra_ave": "Butorides virescens",
-     "confianza_otra": 0.736
+     "confianza_otra": 0.736,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/924948",
@@ -976,12 +987,13 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/1772027",
      "archivo": "https://static.inaturalist.org/sounds/1772027.m4a?1771512933",
-     "actual": false,
+     "actual": true,
      "autor": "murl10",
      "veredicto": "coincide",
      "confianza_ave": 0.848,
      "otra_ave": "Egretta garzetta",
-     "confianza_otra": 0.761
+     "confianza_otra": 0.761,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/1525367",
@@ -1064,7 +1076,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/1734758",
      "archivo": "https://static.inaturalist.org/sounds/1734758.wav?1767749087",
-     "actual": true,
+     "actual": false,
      "autor": "Grete Pasch",
      "veredicto": "dudoso",
      "confianza_ave": 0.0,
@@ -1128,7 +1140,7 @@
     {
      "pagina": "https://xeno-canto.org/1187986",
      "archivo": "https://xeno-canto.org/1187986/download",
-     "actual": true,
+     "actual": false,
      "autor": "Philippe Grange",
      "veredicto": "coincide",
      "confianza_ave": 0.997,
@@ -1164,6 +1176,17 @@
      "confianza_ave": 0.997,
      "otra_ave": null,
      "confianza_otra": 0.0
+    },
+    {
+     "pagina": "https://xeno-canto.org/1198050",
+     "archivo": "https://xeno-canto.org/1198050/download",
+     "autor": "Petr Holecek",
+     "actual": true,
+     "veredicto": "coincide",
+     "confianza_ave": 0.973,
+     "otra_ave": "Corvus brachyrhynchos",
+     "confianza_otra": 0.06,
+     "auditoria": "2026-12-17"
     }
    ]
   },
@@ -1182,7 +1205,7 @@
     {
      "pagina": "https://xeno-canto.org/1107402",
      "archivo": "https://xeno-canto.org/1107402/download",
-     "actual": true,
+     "actual": false,
      "autor": "Rosa Elena Albornoz @rosaelena_naturaleza",
      "veredicto": "dudoso",
      "confianza_ave": 0.151,
@@ -1260,7 +1283,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/138409",
      "archivo": "https://static.inaturalist.org/sounds/138409.wav?1601059893",
-     "actual": true,
+     "actual": false,
      "autor": "Richard Littauer",
      "veredicto": "coincide",
      "confianza_ave": 0.542,
@@ -1309,7 +1332,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.997,
      "otra_ave": "Passerculus sandwichensis",
-     "confianza_otra": 0.221
+     "confianza_otra": 0.221,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/109656",
@@ -1338,7 +1362,7 @@
     {
      "pagina": "https://xeno-canto.org/1032639",
      "archivo": "https://xeno-canto.org/1032639/download",
-     "actual": true,
+     "actual": false,
      "autor": "Doug Hynes",
      "veredicto": "dudoso",
      "confianza_ave": 0.0,
@@ -1348,12 +1372,13 @@
     {
      "pagina": "https://xeno-canto.org/62728",
      "archivo": "https://xeno-canto.org/62728/download",
-     "actual": false,
+     "actual": true,
      "autor": "Jonathon Jongsma",
      "veredicto": "coincide",
      "confianza_ave": 0.999,
-     "otra_ave": null,
-     "confianza_otra": 0.0
+     "otra_ave": "",
+     "confianza_otra": 0.0,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/1188719",
@@ -1397,7 +1422,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.995,
      "otra_ave": "Pinicola enucleator",
-     "confianza_otra": 0.283
+     "confianza_otra": 0.283,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/934261",
@@ -1426,7 +1452,7 @@
     {
      "pagina": "https://xeno-canto.org/1182690",
      "archivo": "https://xeno-canto.org/1182690/download",
-     "actual": true,
+     "actual": false,
      "autor": "Sonothèque ADVL",
      "veredicto": "dudoso",
      "confianza_ave": 0.0,
@@ -1480,7 +1506,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/1491277",
      "archivo": "https://static.inaturalist.org/sounds/1491277.wav?1748498362",
-     "actual": true,
+     "actual": false,
      "autor": "Eric Schmidt",
      "veredicto": "no_coincide",
      "confianza_ave": 0.0,
@@ -1500,12 +1526,13 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/895040",
      "archivo": "https://static.inaturalist.org/sounds/895040.m4a?1707697390",
-     "actual": false,
+     "actual": true,
      "autor": "Max Alejandro",
      "veredicto": "coincide",
      "confianza_ave": 0.903,
      "otra_ave": "Myiopsitta monachus",
-     "confianza_otra": 0.453
+     "confianza_otra": 0.453,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/1753609",
@@ -1549,7 +1576,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.996,
      "otra_ave": "Strix nebulosa",
-     "confianza_otra": 0.283
+     "confianza_otra": 0.283,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/1136258",
@@ -1603,7 +1631,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.718,
      "otra_ave": "Passer domesticus",
-     "confianza_otra": 0.158
+     "confianza_otra": 0.158,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/1188043",
@@ -1642,7 +1671,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/1952956",
      "archivo": "https://static.inaturalist.org/sounds/1952956.wav?1778883820",
-     "actual": true,
+     "actual": false,
      "autor": "Joaquín Krasuk",
      "veredicto": "dudoso",
      "confianza_ave": 0.383,
@@ -1652,12 +1681,13 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/2007669",
      "archivo": "https://static.inaturalist.org/sounds/2007669.mp3?1780833628",
-     "actual": false,
+     "actual": true,
      "autor": "Joaquín Krasuk",
      "veredicto": "coincide",
      "confianza_ave": 0.741,
      "otra_ave": "Leucosarcia melanoleuca",
-     "confianza_otra": 0.061
+     "confianza_otra": 0.061,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/2000304",
@@ -1740,7 +1770,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/1868426",
      "archivo": "https://static.inaturalist.org/sounds/1868426.wav?1776559693",
-     "actual": true,
+     "actual": false,
      "autor": "Naelin",
      "veredicto": "dudoso",
      "confianza_ave": 0.0,
@@ -1760,12 +1790,13 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/76396",
      "archivo": "https://static.inaturalist.org/sounds/76396.mp3?1587912691",
-     "actual": false,
+     "actual": true,
      "autor": "Agustín Zarco",
      "veredicto": "coincide",
      "confianza_ave": 0.935,
      "otra_ave": "Myiopsitta monachus",
-     "confianza_otra": 0.81
+     "confianza_otra": 0.81,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/852139",
@@ -1799,7 +1830,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.992,
      "otra_ave": "Agelaioides badius",
-     "confianza_otra": 0.848
+     "confianza_otra": 0.848,
+     "auditoria": "2026-12-17"
     }
    ]
   },
@@ -1823,7 +1855,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.955,
      "otra_ave": "Zentrygon linearis",
-     "confianza_otra": 0.667
+     "confianza_otra": 0.667,
+     "auditoria": "2026-12-17"
     }
    ]
   },
@@ -1842,7 +1875,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/684897",
      "archivo": "https://static.inaturalist.org/sounds/684897.wav?1683423011",
-     "actual": true,
+     "actual": false,
      "autor": "Franco Arenas",
      "veredicto": "dudoso",
      "confianza_ave": 0.0,
@@ -1886,12 +1919,13 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/330678",
      "archivo": "https://static.inaturalist.org/sounds/330678.mp3?1637330485",
-     "actual": false,
+     "actual": true,
      "autor": "Alfonso Benítez-Mora",
      "veredicto": "coincide",
      "confianza_ave": 0.996,
      "otra_ave": "Ptiliogonys cinereus",
-     "confianza_otra": 0.129
+     "confianza_otra": 0.129,
+     "auditoria": "2026-12-17"
     }
    ]
   },
@@ -1910,7 +1944,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/330151",
      "archivo": "https://static.inaturalist.org/sounds/330151.wav?1637113778",
-     "actual": true,
+     "actual": false,
      "autor": "Pablo H Capovilla",
      "veredicto": "coincide",
      "confianza_ave": 0.659,
@@ -1920,12 +1954,13 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/58065",
      "archivo": "https://static.inaturalist.org/sounds/58065.mp3?1581946845",
-     "actual": false,
+     "actual": true,
      "autor": "RAP",
      "veredicto": "coincide",
      "confianza_ave": 0.898,
      "otra_ave": "Phytotoma raimondii",
-     "confianza_otra": 0.439
+     "confianza_otra": 0.439,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/510362",
@@ -1969,7 +2004,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.999,
      "otra_ave": "Crotophaga ani",
-     "confianza_otra": 0.068
+     "confianza_otra": 0.068,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/250728",
@@ -2018,7 +2054,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/1987506",
      "archivo": "https://static.inaturalist.org/sounds/1987506.mp3?1780065012",
-     "actual": true,
+     "actual": false,
      "autor": "Joaquín Krasuk",
      "veredicto": "dudoso",
      "confianza_ave": 0.142,
@@ -2058,12 +2094,13 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/1650327",
      "archivo": "https://static.inaturalist.org/sounds/1650327.m4a?1758989018",
-     "actual": false,
+     "actual": true,
      "autor": "Joaquín",
      "veredicto": "coincide",
      "confianza_ave": 0.998,
      "otra_ave": "Clamator jacobinus",
-     "confianza_otra": 0.157
+     "confianza_otra": 0.157,
+     "auditoria": "2026-12-17"
     }
    ]
   },
@@ -2079,7 +2116,7 @@
     {
      "pagina": "https://xeno-canto.org/1078628",
      "archivo": "https://xeno-canto.org/1078628/download",
-     "actual": true,
+     "actual": false,
      "autor": "Oscar Thomas",
      "veredicto": "dudoso",
      "confianza_ave": 0.0,
@@ -2102,7 +2139,7 @@
     {
      "pagina": "https://xeno-canto.org/864007",
      "archivo": "https://xeno-canto.org/864007/download",
-     "actual": true,
+     "actual": false,
      "autor": "Kevin Guille",
      "veredicto": "dudoso",
      "confianza_ave": 0.0,
@@ -2155,7 +2192,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.768,
      "otra_ave": "Phalacrocorax carbo",
-     "confianza_otra": 0.241
+     "confianza_otra": 0.241,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/864005",
@@ -2208,7 +2246,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/1921124",
      "archivo": "https://static.inaturalist.org/sounds/1921124.m4a?1777746578",
-     "actual": true,
+     "actual": false,
      "autor": "Miguel A. Paixão",
      "veredicto": "no_coincide",
      "confianza_ave": 0.081,
@@ -2272,7 +2310,7 @@
     {
      "pagina": "https://xeno-canto.org/750854",
      "archivo": "https://xeno-canto.org/750854/download",
-     "actual": true,
+     "actual": false,
      "autor": "Mirko Tomasi",
      "veredicto": "coincide",
      "confianza_ave": 0.899,
@@ -2331,7 +2369,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.998,
      "otra_ave": "Colaptes chrysoides",
-     "confianza_otra": 0.854
+     "confianza_otra": 0.854,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/254588",
@@ -2380,7 +2419,7 @@
     {
      "pagina": "https://xeno-canto.org/301943",
      "archivo": "https://xeno-canto.org/301943/download",
-     "actual": true,
+     "actual": false,
      "autor": "Gabriele Magurno",
      "veredicto": "coincide",
      "confianza_ave": 0.992,
@@ -2428,7 +2467,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/2023633",
      "archivo": "https://static.inaturalist.org/sounds/2023633.m4a?1781538343",
-     "actual": true,
+     "actual": false,
      "autor": "Camila",
      "veredicto": "coincide",
      "confianza_ave": 0.667,
@@ -2448,12 +2487,13 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/774774",
      "archivo": "https://static.inaturalist.org/sounds/774774.mp3?1689958636",
-     "actual": false,
+     "actual": true,
      "autor": "Leonardo Mondaca Lara",
      "veredicto": "coincide",
      "confianza_ave": 0.896,
      "otra_ave": "Spinus spinus",
-     "confianza_otra": 0.572
+     "confianza_otra": 0.572,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/520403",
@@ -2497,7 +2537,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.909,
      "otra_ave": "Atlapetes pallidiceps",
-     "confianza_otra": 0.6
+     "confianza_otra": 0.6,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/251553",
@@ -2546,7 +2587,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/1869226",
      "archivo": "https://static.inaturalist.org/sounds/1869226.m4a?1776603043",
-     "actual": true,
+     "actual": false,
      "autor": "Valentin Moser",
      "veredicto": "dudoso",
      "confianza_ave": 0.176,
@@ -2556,12 +2597,13 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/1363055",
      "archivo": "https://static.inaturalist.org/sounds/1363055.wav?1743885928",
-     "actual": false,
+     "actual": true,
      "autor": "Eric Schmidt",
      "veredicto": "coincide",
      "confianza_ave": 0.724,
      "otra_ave": "Zonotrichia leucophrys",
-     "confianza_otra": 0.283
+     "confianza_otra": 0.283,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/1390738",
@@ -2610,12 +2652,13 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/1607479",
      "archivo": "https://static.inaturalist.org/sounds/1607479.m4a?1755436757",
-     "actual": false,
+     "actual": true,
      "autor": "Valentín Alfano",
      "veredicto": "coincide",
      "confianza_ave": 0.922,
      "otra_ave": "Cinclodes excelsior",
-     "confianza_otra": 0.383
+     "confianza_otra": 0.383,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/345046",
@@ -2649,7 +2692,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.887,
      "otra_ave": "Leptasthenura aegithaloides",
-     "confianza_otra": 0.108
+     "confianza_otra": 0.108,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/1687332",
@@ -2713,7 +2757,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.969,
      "otra_ave": "Catherpes mexicanus",
-     "confianza_otra": 0.218
+     "confianza_otra": 0.218,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/509123",
@@ -2766,7 +2811,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/500770",
      "archivo": "https://static.inaturalist.org/sounds/500770.mp3?1658006671",
-     "actual": true,
+     "actual": false,
      "autor": "Nicolas Olejnik",
      "veredicto": "coincide",
      "confianza_ave": 0.69,
@@ -2790,7 +2835,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/1363043",
      "archivo": "https://static.inaturalist.org/sounds/1363043.wav?1743885449",
-     "actual": true,
+     "actual": false,
      "autor": "Eric Schmidt",
      "veredicto": "no_coincide",
      "confianza_ave": 0.0,
@@ -2820,12 +2865,13 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/835852",
      "archivo": "https://static.inaturalist.org/sounds/835852.m4a?1698083605",
-     "actual": false,
+     "actual": true,
      "autor": "Nicolas Olejnik",
      "veredicto": "coincide",
      "confianza_ave": 0.993,
      "otra_ave": "Apus melba",
-     "confianza_otra": 0.916
+     "confianza_otra": 0.916,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/835850",
@@ -2858,8 +2904,9 @@
      "autor": "Franco Arenas",
      "veredicto": "coincide",
      "confianza_ave": 0.894,
-     "otra_ave": null,
-     "confianza_otra": 0.0
+     "otra_ave": "",
+     "confianza_otra": 0.0,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/1981358",
@@ -2923,7 +2970,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.999,
      "otra_ave": "Elaenia albiceps",
-     "confianza_otra": 0.56
+     "confianza_otra": 0.56,
+     "auditoria": "2026-12-17"
     }
    ]
   },
@@ -2937,7 +2985,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/1707824",
      "archivo": "https://static.inaturalist.org/sounds/1707824.wav?1764707297",
-     "actual": true,
+     "actual": false,
      "autor": "Jan Ebr & Ivana Ebrová",
      "veredicto": "dudoso",
      "confianza_ave": 0.0,
@@ -2967,12 +3015,13 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/1672401",
      "archivo": "https://static.inaturalist.org/sounds/1672401.wav?1760909869",
-     "actual": false,
+     "actual": true,
      "autor": "Nicolas Olejnik",
      "veredicto": "coincide",
      "confianza_ave": 0.933,
      "otra_ave": "Theristicus melanopis",
-     "confianza_otra": 0.873
+     "confianza_otra": 0.873,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/766462",
@@ -3006,7 +3055,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.96,
      "otra_ave": "Lullula arborea",
-     "confianza_otra": 0.249
+     "confianza_otra": 0.249,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/818008",
@@ -3045,12 +3095,13 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/864286",
      "archivo": "https://static.inaturalist.org/sounds/864286.m4a?1703434211",
-     "actual": false,
+     "actual": true,
      "autor": "Nicolas Olejnik",
      "veredicto": "coincide",
      "confianza_ave": 0.995,
      "otra_ave": "Elaenia albiceps",
-     "confianza_otra": 0.328
+     "confianza_otra": 0.328,
+     "auditoria": "2026-12-17"
     }
    ]
   },
@@ -3069,7 +3120,7 @@
     {
      "pagina": "https://xeno-canto.org/757728",
      "archivo": "https://xeno-canto.org/757728/download",
-     "actual": true,
+     "actual": false,
      "autor": "Belén y Diego",
      "veredicto": "coincide",
      "confianza_ave": 0.618,
@@ -3132,7 +3183,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.992,
      "otra_ave": "Haematopus bachmani",
-     "confianza_otra": 0.444
+     "confianza_otra": 0.444,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/2035319",
@@ -3196,7 +3248,8 @@
      "veredicto": "coincide",
      "confianza_ave": 1.0,
      "otra_ave": "Delichon urbicum",
-     "confianza_otra": 0.67
+     "confianza_otra": 0.67,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/492100",
@@ -3245,7 +3298,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/1903353",
      "archivo": "https://static.inaturalist.org/sounds/1903353.wav?1777304521",
-     "actual": true,
+     "actual": false,
      "autor": "Gabriel Cardoso Fialho",
      "veredicto": "dudoso",
      "confianza_ave": 0.108,
@@ -3275,12 +3328,13 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/1593009",
      "archivo": "https://static.inaturalist.org/sounds/1593009.m4a?1754310710",
-     "actual": false,
+     "actual": true,
      "autor": "Miguel A. Paixão",
      "veredicto": "coincide",
      "confianza_ave": 0.887,
      "otra_ave": "Ploceus cucullatus",
-     "confianza_otra": 0.15
+     "confianza_otra": 0.15,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/1201142",
@@ -3314,7 +3368,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.999,
      "otra_ave": "Pitangus lictor",
-     "confianza_otra": 0.793
+     "confianza_otra": 0.793,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/254492",
@@ -3348,7 +3403,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.89,
      "otra_ave": "Vireo bellii",
-     "confianza_otra": 0.401
+     "confianza_otra": 0.401,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/318957",
@@ -3412,7 +3468,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.986,
      "otra_ave": "Petrochelidon pyrrhonota",
-     "confianza_otra": 0.361
+     "confianza_otra": 0.361,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/934153",
@@ -3495,7 +3552,7 @@
     {
      "pagina": "https://xeno-canto.org/863017",
      "archivo": "https://xeno-canto.org/863017/download",
-     "actual": true,
+     "actual": false,
      "autor": "Kevin Guille",
      "veredicto": "dudoso",
      "confianza_ave": 0.0,
@@ -3539,7 +3596,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/1734713",
      "archivo": "https://static.inaturalist.org/sounds/1734713.m4a?1767743464",
-     "actual": true,
+     "actual": false,
      "autor": "Max Alejandro",
      "veredicto": "dudoso",
      "confianza_ave": 0.084,
@@ -3608,7 +3665,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.997,
      "otra_ave": "Quiscalus mexicanus",
-     "confianza_otra": 0.692
+     "confianza_otra": 0.692,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/1363034",
@@ -3672,7 +3730,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.984,
      "otra_ave": "Turdus rufiventris",
-     "confianza_otra": 0.878
+     "confianza_otra": 0.878,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/242833",
@@ -3726,7 +3785,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.885,
      "otra_ave": "Zonotrichia capensis",
-     "confianza_otra": 0.666
+     "confianza_otra": 0.666,
+     "auditoria": "2026-12-17"
     }
    ]
   },
@@ -3745,7 +3805,7 @@
     {
      "pagina": "https://xeno-canto.org/1031260",
      "archivo": "https://xeno-canto.org/1031260/download",
-     "actual": true,
+     "actual": false,
      "autor": "Gean Carlo Valdés",
      "veredicto": "coincide",
      "confianza_ave": 0.646,
@@ -3755,12 +3815,13 @@
     {
      "pagina": "https://xeno-canto.org/243018",
      "archivo": "https://xeno-canto.org/243018/download",
-     "actual": false,
+     "actual": true,
      "autor": "Niels Krabbe",
      "veredicto": "coincide",
      "confianza_ave": 0.948,
      "otra_ave": "Human non-vocal",
-     "confianza_otra": 0.617
+     "confianza_otra": 0.617,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/1031262",
@@ -3823,7 +3884,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/827777",
      "archivo": "https://static.inaturalist.org/sounds/827777.m4a?1696856978",
-     "actual": true,
+     "actual": false,
      "autor": "Duban Espinoza",
      "veredicto": "dudoso",
      "confianza_ave": 0.22,
@@ -3843,12 +3904,13 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/483822",
      "archivo": "https://static.inaturalist.org/sounds/483822.mp3?1656343124",
-     "actual": false,
+     "actual": true,
      "autor": "Nicolas Olejnik",
      "veredicto": "coincide",
      "confianza_ave": 0.866,
      "otra_ave": "Turdus chiguanco",
-     "confianza_otra": 0.263
+     "confianza_otra": 0.263,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/307506",
@@ -3892,7 +3954,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.893,
      "otra_ave": "Fulica atra",
-     "confianza_otra": 0.312
+     "confianza_otra": 0.312,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/2055006",
@@ -3935,8 +3998,9 @@
      "autor": "Jonathon Jongsma",
      "veredicto": "coincide",
      "confianza_ave": 1.0,
-     "otra_ave": null,
-     "confianza_otra": 0.0
+     "otra_ave": "",
+     "confianza_otra": 0.0,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/428429",
@@ -3985,7 +4049,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/2063080",
      "archivo": "https://static.inaturalist.org/sounds/2063080.mp3?1783547008",
-     "actual": true,
+     "actual": false,
      "autor": "Joaquín Krasuk",
      "veredicto": "no_coincide",
      "confianza_ave": 0.054,
@@ -4005,12 +4069,13 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/777372",
      "archivo": "https://static.inaturalist.org/sounds/777372.m4a?1690228541",
-     "actual": false,
+     "actual": true,
      "autor": "Eduardo Luis Beltrocco",
      "veredicto": "coincide",
      "confianza_ave": 0.825,
      "otra_ave": "Chroicocephalus ridibundus",
-     "confianza_otra": 0.732
+     "confianza_otra": 0.732,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/493029",
@@ -4049,7 +4114,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/1584976",
      "archivo": "https://static.inaturalist.org/sounds/1584976.wav?1753708636",
-     "actual": true,
+     "actual": false,
      "autor": "Eric Schmidt",
      "veredicto": "no_coincide",
      "confianza_ave": 0.099,
@@ -4078,7 +4143,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.968,
      "otra_ave": "Thalasseus maximus",
-     "confianza_otra": 0.42
+     "confianza_otra": 0.42,
+     "auditoria": "2026-12-17"
     }
    ]
   },
@@ -4097,7 +4163,7 @@
     {
      "pagina": "https://xeno-canto.org/431990",
      "archivo": "https://xeno-canto.org/431990/download",
-     "actual": true,
+     "actual": false,
      "autor": "Joost van Bruggen",
      "veredicto": "coincide",
      "confianza_ave": 0.898,
@@ -4131,12 +4197,13 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/1596791",
      "archivo": "https://static.inaturalist.org/sounds/1596791.wav?1754600956",
-     "actual": false,
+     "actual": true,
      "autor": "Eric Schmidt",
      "veredicto": "coincide",
      "confianza_ave": 0.7,
      "otra_ave": "Engine",
-     "confianza_otra": 0.564
+     "confianza_otra": 0.564,
+     "auditoria": "2026-12-17"
     }
    ]
   },
@@ -4155,7 +4222,7 @@
     {
      "pagina": "https://xeno-canto.org/864008",
      "archivo": "https://xeno-canto.org/864008/download",
-     "actual": true,
+     "actual": false,
      "autor": "Kevin Guille",
      "veredicto": "coincide",
      "confianza_ave": 0.696,
@@ -4184,7 +4251,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.992,
      "otra_ave": "Ixobrychus exilis",
-     "confianza_otra": 0.287
+     "confianza_otra": 0.287,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/2074754",
@@ -4243,7 +4311,7 @@
     {
      "pagina": "https://xeno-canto.org/1199751",
      "archivo": "https://xeno-canto.org/1199751/download",
-     "actual": true,
+     "actual": false,
      "autor": "drytortuga",
      "veredicto": "dudoso",
      "confianza_ave": 0.108,
@@ -4282,7 +4350,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.924,
      "otra_ave": "Anous stolidus",
-     "confianza_otra": 0.156
+     "confianza_otra": 0.156,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/1669999",
@@ -4321,12 +4390,13 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/1730702",
      "archivo": "https://static.inaturalist.org/sounds/1730702.m4a?1767370814",
-     "actual": false,
+     "actual": true,
      "autor": "Ben Gruhot",
      "veredicto": "coincide",
      "confianza_ave": 0.91,
      "otra_ave": "Gelochelidon nilotica",
-     "confianza_otra": 0.301
+     "confianza_otra": 0.301,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/1730705",
@@ -4390,7 +4460,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.975,
      "otra_ave": "Setophaga striata",
-     "confianza_otra": 0.908
+     "confianza_otra": 0.908,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/898659",
@@ -4439,7 +4510,7 @@
     {
      "pagina": "https://xeno-canto.org/564600",
      "archivo": "https://xeno-canto.org/564600/download",
-     "actual": true,
+     "actual": false,
      "autor": "Doug Hynes",
      "veredicto": "coincide",
      "confianza_ave": 0.997,
@@ -4498,7 +4569,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.847,
      "otra_ave": "Alaudala raytal",
-     "confianza_otra": 0.09
+     "confianza_otra": 0.09,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/1009975",
@@ -4557,12 +4629,13 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/1057922",
      "archivo": "https://static.inaturalist.org/sounds/1057922.m4a?1716644283",
-     "actual": false,
+     "actual": true,
      "autor": "TEAMVALOR786 Succulents and cacti, The future of nature is in your hands",
      "veredicto": "coincide",
      "confianza_ave": 0.842,
      "otra_ave": "Thalasseus sandvicensis",
-     "confianza_otra": 0.321
+     "confianza_otra": 0.321,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/647550",
@@ -4611,7 +4684,7 @@
     {
      "pagina": "https://xeno-canto.org/1176900",
      "archivo": "https://xeno-canto.org/1176900/download",
-     "actual": true,
+     "actual": false,
      "autor": "Sonothèque ADVL",
      "veredicto": "coincide",
      "confianza_ave": 0.999,
@@ -4621,12 +4694,13 @@
     {
      "pagina": "https://xeno-canto.org/1042802",
      "archivo": "https://xeno-canto.org/1042802/download",
-     "actual": false,
+     "actual": true,
      "autor": "Sonothèque ADVL",
      "veredicto": "coincide",
      "confianza_ave": 0.987,
      "otra_ave": "Thalasseus maximus",
-     "confianza_otra": 0.43
+     "confianza_otra": 0.43,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/798369",
@@ -4689,7 +4763,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/120789",
      "archivo": "https://static.inaturalist.org/sounds/120789.mp3?1594750924",
-     "actual": true,
+     "actual": false,
      "autor": "RAP",
      "veredicto": "no_coincide",
      "confianza_ave": 0.0,
@@ -4718,7 +4792,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.983,
      "otra_ave": "Garrulax canorus",
-     "confianza_otra": 0.157
+     "confianza_otra": 0.157,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/778897",
@@ -4777,7 +4852,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/2178328",
      "archivo": "https://static.inaturalist.org/sounds/2178328.m4a?1790699658",
-     "actual": true,
+     "actual": false,
      "autor": "ferferrari",
      "veredicto": "dudoso",
      "confianza_ave": 0.14,
@@ -4846,7 +4921,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.99,
      "otra_ave": "Cisticola tinniens",
-     "confianza_otra": 0.483
+     "confianza_otra": 0.483,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/46363",
@@ -4934,7 +5010,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.998,
      "otra_ave": "Cardinalis sinuatus",
-     "confianza_otra": 0.261
+     "confianza_otra": 0.261,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/109664",
@@ -4963,7 +5040,7 @@
     {
      "pagina": "https://xeno-canto.org/1169889",
      "archivo": "https://xeno-canto.org/1169889/download",
-     "actual": true,
+     "actual": false,
      "autor": "Pascal Christe",
      "veredicto": "coincide",
      "confianza_ave": 0.985,
@@ -4973,12 +5050,13 @@
     {
      "pagina": "https://xeno-canto.org/671347",
      "archivo": "https://xeno-canto.org/671347/download",
-     "actual": false,
+     "actual": true,
      "autor": "Doug Hynes",
      "veredicto": "coincide",
      "confianza_ave": 0.993,
      "otra_ave": "Accipiter striatus",
-     "confianza_otra": 0.83
+     "confianza_otra": 0.83,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/670561",
@@ -5017,7 +5095,7 @@
     {
      "pagina": "https://xeno-canto.org/838122",
      "archivo": "https://xeno-canto.org/838122/download",
-     "actual": true,
+     "actual": false,
      "autor": "Basuelto",
      "veredicto": "coincide",
      "confianza_ave": 0.575,
@@ -5053,6 +5131,17 @@
      "confianza_ave": 0.987,
      "otra_ave": "Spodiornis rusticus",
      "confianza_otra": 0.915
+    },
+    {
+     "pagina": "https://xeno-canto.org/202064",
+     "archivo": "https://xeno-canto.org/202064/download",
+     "autor": "Gabriele Magurno",
+     "actual": true,
+     "veredicto": "coincide",
+     "confianza_ave": 0.967,
+     "otra_ave": "Setophaga pitiayumi",
+     "confianza_otra": 0.876,
+     "auditoria": "2026-12-17"
     }
    ]
   },
@@ -5076,7 +5165,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.927,
      "otra_ave": "Streptopelia decaocto",
-     "confianza_otra": 0.197
+     "confianza_otra": 0.197,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/1152144",
@@ -5169,12 +5259,13 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/2004585",
      "archivo": "https://static.inaturalist.org/sounds/2004585.mp3?1780726544",
-     "actual": false,
+     "actual": true,
      "autor": "Damien Wallace",
      "veredicto": "coincide",
      "confianza_ave": 0.991,
      "otra_ave": "Eupodotis afraoides",
-     "confianza_otra": 0.484
+     "confianza_otra": 0.484,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/2007238",
@@ -5223,7 +5314,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/326645",
      "archivo": "https://static.inaturalist.org/sounds/326645.wav?1636289811",
-     "actual": true,
+     "actual": false,
      "autor": "GERMAN LEONEL SARMIENTO CRUZ",
      "veredicto": "dudoso",
      "confianza_ave": 0.0,
@@ -5253,12 +5344,13 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/864132",
      "archivo": "https://static.inaturalist.org/sounds/864132.wav?1703394917",
-     "actual": false,
+     "actual": true,
      "autor": "Bob Nieman",
      "veredicto": "coincide",
      "confianza_ave": 0.931,
      "otra_ave": "Crex crex",
-     "confianza_otra": 0.897
+     "confianza_otra": 0.897,
+     "auditoria": "2026-12-17"
     }
    ]
   },
@@ -5282,7 +5374,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.977,
      "otra_ave": "Setophaga ruticilla",
-     "confianza_otra": 0.894
+     "confianza_otra": 0.894,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/1100644",
@@ -5331,7 +5424,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/927124",
      "archivo": "https://static.inaturalist.org/sounds/927124.mp3?1710342202",
-     "actual": true,
+     "actual": false,
      "autor": "Christoph Moning",
      "veredicto": "coincide",
      "confianza_ave": 0.559,
@@ -5341,12 +5434,13 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/587781",
      "archivo": "https://static.inaturalist.org/sounds/587781.wav?1674447376",
-     "actual": false,
+     "actual": true,
      "autor": "Franco Arenas",
      "veredicto": "coincide",
      "confianza_ave": 0.837,
      "otra_ave": "Buteo lineatus",
-     "confianza_otra": 0.34
+     "confianza_otra": 0.34,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/2125001",
@@ -5390,7 +5484,8 @@
      "veredicto": "coincide",
      "confianza_ave": 1.0,
      "otra_ave": "Pandion haliaetus",
-     "confianza_otra": 0.221
+     "confianza_otra": 0.221,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/584590",
@@ -5439,7 +5534,7 @@
     {
      "pagina": "https://xeno-canto.org/250695",
      "archivo": "https://xeno-canto.org/250695/download",
-     "actual": true,
+     "actual": false,
      "autor": "Niels Krabbe",
      "veredicto": "coincide",
      "confianza_ave": 1.0,
@@ -5478,7 +5573,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.91,
      "otra_ave": "Rallus semiplumbeus",
-     "confianza_otra": 0.138
+     "confianza_otra": 0.138,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/827932",
@@ -5541,8 +5637,9 @@
      "autor": "Pedro Sanetti",
      "veredicto": "coincide",
      "confianza_ave": 0.994,
-     "otra_ave": null,
-     "confianza_otra": 0.0
+     "otra_ave": "",
+     "confianza_otra": 0.0,
+     "auditoria": "2026-12-17"
     }
    ]
   },
@@ -5561,7 +5658,7 @@
     {
      "pagina": "https://xeno-canto.org/1200769",
      "archivo": "https://xeno-canto.org/1200769/download",
-     "actual": true,
+     "actual": false,
      "autor": "steve",
      "veredicto": "dudoso",
      "confianza_ave": 0.113,
@@ -5625,7 +5722,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/865071",
      "archivo": "https://static.inaturalist.org/sounds/865071.mp3?1703581870",
-     "actual": true,
+     "actual": false,
      "autor": "Oscar Dove",
      "veredicto": "coincide",
      "confianza_ave": 0.449,
@@ -5740,7 +5837,7 @@
     {
      "pagina": "https://xeno-canto.org/928917",
      "archivo": "https://xeno-canto.org/928917/download",
-     "actual": true,
+     "actual": false,
      "autor": "Frank DD4WH",
      "veredicto": "coincide",
      "confianza_ave": 1.0,
@@ -5779,7 +5876,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.991,
      "otra_ave": "Cyanocorax caeruleus",
-     "confianza_otra": 0.102
+     "confianza_otra": 0.102,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/895673",
@@ -5838,7 +5936,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/1334712",
      "archivo": "https://static.inaturalist.org/sounds/1334712.m4a?1741970711",
-     "actual": true,
+     "actual": false,
      "autor": "Luke Padon",
      "veredicto": "dudoso",
      "confianza_ave": 0.0,
@@ -5868,12 +5966,13 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/1306261",
      "archivo": "https://static.inaturalist.org/sounds/1306261.wav?1739474683",
-     "actual": false,
+     "actual": true,
      "autor": "Ezequiel Vera",
      "veredicto": "coincide",
      "confianza_ave": 0.998,
      "otra_ave": "Amazona albifrons",
-     "confianza_otra": 0.459
+     "confianza_otra": 0.459,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/351975",
@@ -5902,12 +6001,13 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/642006",
      "archivo": "https://static.inaturalist.org/sounds/642006.mp3?1681406674",
-     "actual": false,
+     "actual": true,
      "autor": "Leonardo Mondaca Lara",
      "veredicto": "coincide",
      "confianza_ave": 0.852,
      "otra_ave": "Myiopsitta monachus",
-     "confianza_otra": 0.338
+     "confianza_otra": 0.338,
+     "auditoria": "2026-12-17"
     }
    ]
   },
@@ -5926,7 +6026,7 @@
     {
      "pagina": "https://xeno-canto.org/1143450",
      "archivo": "https://xeno-canto.org/1143450/download",
-     "actual": true,
+     "actual": false,
      "autor": "Tanguy Loïs",
      "veredicto": "coincide",
      "confianza_ave": 0.98,
@@ -5960,7 +6060,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/788799",
      "archivo": "https://static.inaturalist.org/sounds/788799.wav?1691558241",
-     "actual": true,
+     "actual": false,
      "autor": "Franco Arenas",
      "veredicto": "dudoso",
      "confianza_ave": 0.165,
@@ -6038,7 +6138,7 @@
     {
      "pagina": "https://xeno-canto.org/436938",
      "archivo": "https://xeno-canto.org/436938/download",
-     "actual": true,
+     "actual": false,
      "autor": "Joost van Bruggen",
      "veredicto": "coincide",
      "confianza_ave": 0.997,
@@ -6048,12 +6148,13 @@
     {
      "pagina": "https://xeno-canto.org/1187926",
      "archivo": "https://xeno-canto.org/1187926/download",
-     "actual": false,
+     "actual": true,
      "autor": "Philippe Grange",
      "veredicto": "coincide",
      "confianza_ave": 0.988,
      "otra_ave": "Basileuterus rufifrons",
-     "confianza_otra": 0.052
+     "confianza_otra": 0.052,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/1186417",
@@ -6121,7 +6222,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.998,
      "otra_ave": "Automolus leucophthalmus",
-     "confianza_otra": 0.078
+     "confianza_otra": 0.078,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/1063756",
@@ -6185,7 +6287,8 @@
      "veredicto": "coincide",
      "confianza_ave": 1.0,
      "otra_ave": "Fulica rufifrons",
-     "confianza_otra": 0.363
+     "confianza_otra": 0.363,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/1981323",
@@ -6278,7 +6381,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/360279",
      "archivo": "https://static.inaturalist.org/sounds/360279.mp3?1645486063",
-     "actual": true,
+     "actual": false,
      "autor": "Nicolas Olejnik",
      "veredicto": "dudoso",
      "confianza_ave": 0.202,
@@ -6336,8 +6439,9 @@
      "autor": "Jan Ebr & Ivana Ebrová",
      "veredicto": "coincide",
      "confianza_ave": 1.0,
-     "otra_ave": null,
-     "confianza_otra": 0.0
+     "otra_ave": "",
+     "confianza_otra": 0.0,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/927070",
@@ -6396,7 +6500,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/927088",
      "archivo": "https://static.inaturalist.org/sounds/927088.mp3?1710340084",
-     "actual": true,
+     "actual": false,
      "autor": "Christoph Moning",
      "veredicto": "coincide",
      "confianza_ave": 0.687,
@@ -6430,7 +6534,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/788794",
      "archivo": "https://static.inaturalist.org/sounds/788794.wav?1691557868",
-     "actual": true,
+     "actual": false,
      "autor": "Franco Arenas",
      "veredicto": "dudoso",
      "confianza_ave": 0.0,
@@ -6459,7 +6563,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.996,
      "otra_ave": "Engine",
-     "confianza_otra": 0.197
+     "confianza_otra": 0.197,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/927069",
@@ -6523,7 +6628,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.991,
      "otra_ave": "Dryobates borealis",
-     "confianza_otra": 0.775
+     "confianza_otra": 0.775,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/751379",
@@ -6557,7 +6663,8 @@
      "veredicto": "coincide",
      "confianza_ave": 1.0,
      "otra_ave": "Sephanoides sephaniodes",
-     "confianza_otra": 0.997
+     "confianza_otra": 0.997,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/1150101",
@@ -6591,7 +6698,8 @@
      "veredicto": "coincide",
      "confianza_ave": 1.0,
      "otra_ave": "Pseudacris brimleyi",
-     "confianza_otra": 0.275
+     "confianza_otra": 0.275,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/1453772",
@@ -6655,7 +6763,8 @@
      "veredicto": "coincide",
      "confianza_ave": 1.0,
      "otra_ave": "Vanellus chilensis",
-     "confianza_otra": 0.985
+     "confianza_otra": 0.985,
+     "auditoria": "2026-12-17"
     }
    ]
   },
@@ -6677,7 +6786,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.998,
      "otra_ave": "Larus argentatus",
-     "confianza_otra": 0.407
+     "confianza_otra": 0.407,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/1092989",
@@ -6716,7 +6826,7 @@
     {
      "pagina": "https://xeno-canto.org/1176062",
      "archivo": "https://xeno-canto.org/1176062/download",
-     "actual": true,
+     "actual": false,
      "autor": "Noé Ferrari",
      "veredicto": "dudoso",
      "confianza_ave": 0.471,
@@ -6736,12 +6846,13 @@
     {
      "pagina": "https://xeno-canto.org/943483",
      "archivo": "https://xeno-canto.org/943483/download",
-     "actual": false,
+     "actual": true,
      "autor": "Tanguy Loïs",
      "veredicto": "coincide",
      "confianza_ave": 0.995,
      "otra_ave": "Tringa flavipes",
-     "confianza_otra": 0.905
+     "confianza_otra": 0.905,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/815490",
@@ -6775,7 +6886,8 @@
      "veredicto": "coincide",
      "confianza_ave": 1.0,
      "otra_ave": "Sturnella neglecta",
-     "confianza_otra": 0.448
+     "confianza_otra": 0.448,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/251249",
@@ -6809,7 +6921,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.98,
      "otra_ave": "Charadrius hiaticula",
-     "confianza_otra": 0.973
+     "confianza_otra": 0.973,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/938621",
@@ -6863,7 +6976,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.894,
      "otra_ave": "Phalaropus fulicarius",
-     "confianza_otra": 0.172
+     "confianza_otra": 0.172,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/1079664",
@@ -6946,7 +7060,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/464264",
      "archivo": "https://static.inaturalist.org/sounds/464264.wav?1654598955",
-     "actual": true,
+     "actual": false,
      "autor": "Dan MacNeal",
      "veredicto": "coincide",
      "confianza_ave": 0.943,
@@ -6994,7 +7108,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/313509",
      "archivo": "https://static.inaturalist.org/sounds/313509.m4a?1633537011",
-     "actual": true,
+     "actual": false,
      "autor": "Bill Levine",
      "veredicto": "coincide",
      "confianza_ave": 0.503,
@@ -7024,12 +7138,13 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/313510",
      "archivo": "https://static.inaturalist.org/sounds/313510.m4a?1633537076",
-     "actual": false,
+     "actual": true,
      "autor": "Bill Levine",
      "veredicto": "coincide",
      "confianza_ave": 0.792,
      "otra_ave": "Onychoprion aleuticus",
-     "confianza_otra": 0.178
+     "confianza_otra": 0.178,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/313512",
@@ -7058,7 +7173,7 @@
     {
      "pagina": "https://xeno-canto.org/250563",
      "archivo": "https://xeno-canto.org/250563/download",
-     "actual": true,
+     "actual": false,
      "autor": "Niels Krabbe",
      "veredicto": "coincide",
      "confianza_ave": 0.963,
@@ -7080,7 +7195,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/1476156",
      "archivo": "https://static.inaturalist.org/sounds/1476156.wav?1747846262",
-     "actual": true,
+     "actual": false,
      "autor": "Liren Varghese",
      "veredicto": "dudoso",
      "confianza_ave": 0.377,
@@ -7090,12 +7205,13 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/450509",
      "archivo": "https://static.inaturalist.org/sounds/450509.wav?1653478182",
-     "actual": false,
+     "actual": true,
      "autor": "Dan MacNeal",
      "veredicto": "coincide",
      "confianza_ave": 0.987,
      "otra_ave": "Ammospiza nelsoni",
-     "confianza_otra": 0.303
+     "confianza_otra": 0.303,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/1566090",
@@ -7149,7 +7265,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.923,
      "otra_ave": "Calidris melanotos",
-     "confianza_otra": 0.218
+     "confianza_otra": 0.218,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/1501971",
@@ -7198,7 +7315,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/2127658",
      "archivo": "https://static.inaturalist.org/sounds/2127658.wav?1787272422",
-     "actual": true,
+     "actual": false,
      "autor": "Fabrício Mil Homens Riella",
      "veredicto": "coincide",
      "confianza_ave": 0.918,
@@ -7227,7 +7344,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.924,
      "otra_ave": "Arenaria interpres",
-     "confianza_otra": 0.286
+     "confianza_otra": 0.286,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/458097",
@@ -7266,7 +7384,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/1919339",
      "archivo": "https://static.inaturalist.org/sounds/1919339.wav?1777692342",
-     "actual": true,
+     "actual": false,
      "autor": "Trinity Berry",
      "veredicto": "coincide",
      "confianza_ave": 0.362,
@@ -7354,7 +7472,7 @@
     {
      "pagina": "https://xeno-canto.org/1157162",
      "archivo": "https://xeno-canto.org/1157162/download",
-     "actual": true,
+     "actual": false,
      "autor": "Teet Sirotkin",
      "veredicto": "coincide",
      "confianza_ave": 0.986,
@@ -7364,12 +7482,13 @@
     {
      "pagina": "https://xeno-canto.org/1157161",
      "archivo": "https://xeno-canto.org/1157161/download",
-     "actual": false,
+     "actual": true,
      "autor": "Teet Sirotkin",
      "veredicto": "coincide",
      "confianza_ave": 0.717,
-     "otra_ave": null,
-     "confianza_otra": 0.0
+     "otra_ave": "",
+     "confianza_otra": 0.0,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/1178689",
@@ -7408,7 +7527,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/1248819",
      "archivo": "https://static.inaturalist.org/sounds/1248819.wav?1731299861",
-     "actual": true,
+     "actual": false,
      "autor": "Samuel Brown",
      "veredicto": "dudoso",
      "confianza_ave": 0.194,
@@ -7472,7 +7591,7 @@
     {
      "pagina": "https://xeno-canto.org/1157234",
      "archivo": "https://xeno-canto.org/1157234/download",
-     "actual": true,
+     "actual": false,
      "autor": "Teet Sirotkin",
      "veredicto": "dudoso",
      "confianza_ave": 0.065,
@@ -7492,12 +7611,13 @@
     {
      "pagina": "https://xeno-canto.org/1157235",
      "archivo": "https://xeno-canto.org/1157235/download",
-     "actual": false,
+     "actual": true,
      "autor": "Teet Sirotkin",
      "veredicto": "coincide",
      "confianza_ave": 0.97,
      "otra_ave": "Sternula albifrons",
-     "confianza_otra": 0.361
+     "confianza_otra": 0.361,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/1157167",
@@ -7531,7 +7651,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.977,
      "otra_ave": "Pseudacris crucifer",
-     "confianza_otra": 0.168
+     "confianza_otra": 0.168,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/1197757",
@@ -7565,7 +7686,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.997,
      "otra_ave": "Myiarchus venezuelensis",
-     "confianza_otra": 0.608
+     "confianza_otra": 0.608,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/2157893",
@@ -7619,7 +7741,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.996,
      "otra_ave": "Tringa flavipes",
-     "confianza_otra": 0.359
+     "confianza_otra": 0.359,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/1053309",
@@ -7673,7 +7796,8 @@
      "veredicto": "coincide",
      "confianza_ave": 1.0,
      "otra_ave": "Limosa lapponica",
-     "confianza_otra": 0.504
+     "confianza_otra": 0.504,
+     "auditoria": "2026-12-17"
     }
    ]
   },
@@ -7697,7 +7821,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.817,
      "otra_ave": "Actitis hypoleucos",
-     "confianza_otra": 0.121
+     "confianza_otra": 0.121,
+     "auditoria": "2026-12-17"
     }
    ]
   },
@@ -7715,7 +7840,7 @@
     {
      "pagina": "https://xeno-canto.org/1197087",
      "archivo": "https://xeno-canto.org/1197087/download",
-     "actual": true,
+     "actual": false,
      "autor": "steve",
      "veredicto": "coincide",
      "confianza_ave": 0.0,
@@ -7771,7 +7896,7 @@
     {
      "pagina": "https://xeno-canto.org/879318",
      "archivo": "https://xeno-canto.org/879318/download",
-     "actual": true,
+     "actual": false,
      "autor": "steve",
      "veredicto": "coincide",
      "confianza_ave": 1.0,
@@ -7829,7 +7954,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.965,
      "otra_ave": "Gavia pacifica",
-     "confianza_otra": 0.331
+     "confianza_otra": 0.331,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/2229362",
@@ -7888,7 +8014,7 @@
     {
      "pagina": "https://xeno-canto.org/1091471",
      "archivo": "https://xeno-canto.org/1091471/download",
-     "actual": true,
+     "actual": false,
      "autor": "Stella Zhang",
      "veredicto": "coincide",
      "confianza_ave": 0.686,
@@ -7917,7 +8043,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.994,
      "otra_ave": "Branta leucopsis",
-     "confianza_otra": 0.902
+     "confianza_otra": 0.902,
+     "auditoria": "2026-12-17"
     }
    ]
   },
@@ -7936,7 +8063,7 @@
     {
      "pagina": "https://xeno-canto.org/875609",
      "archivo": "https://xeno-canto.org/875609/download",
-     "actual": true,
+     "actual": false,
      "autor": "steve",
      "veredicto": "coincide",
      "confianza_ave": 1.0,
@@ -7966,12 +8093,13 @@
     {
      "pagina": "https://xeno-canto.org/953123",
      "archivo": "https://xeno-canto.org/953123/download",
-     "actual": false,
+     "actual": true,
      "autor": "steve",
      "veredicto": "coincide",
      "confianza_ave": 0.999,
      "otra_ave": "Branta bernicla",
-     "confianza_otra": 0.131
+     "confianza_otra": 0.131,
+     "auditoria": "2026-12-17"
     }
    ]
   },
@@ -7995,7 +8123,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.989,
      "otra_ave": "Buteo buteo",
-     "confianza_otra": 0.262
+     "confianza_otra": 0.262,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/755411",
@@ -8033,7 +8162,7 @@
     {
      "pagina": "https://xeno-canto.org/953125",
      "archivo": "https://xeno-canto.org/953125/download",
-     "actual": true,
+     "actual": false,
      "autor": "steve",
      "veredicto": "dudoso",
      "confianza_ave": 0.057,
@@ -8067,7 +8196,7 @@
     {
      "pagina": "https://xeno-canto.org/1157231",
      "archivo": "https://xeno-canto.org/1157231/download",
-     "actual": true,
+     "actual": false,
      "autor": "Teet Sirotkin",
      "veredicto": "coincide",
      "confianza_ave": 1.0,
@@ -8099,7 +8228,7 @@
     {
      "pagina": "https://xeno-canto.org/1105612",
      "archivo": "https://xeno-canto.org/1105612/download",
-     "actual": true,
+     "actual": false,
      "autor": "Kevin Guille",
      "veredicto": "dudoso",
      "confianza_ave": 0.0,
@@ -8158,7 +8287,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.99,
      "otra_ave": "Perisoreus infaustus",
-     "confianza_otra": 0.457
+     "confianza_otra": 0.457,
+     "auditoria": "2026-12-17"
     }
    ]
   },
@@ -8208,7 +8338,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.795,
      "otra_ave": "Glaucidium brasilianum",
-     "confianza_otra": 0.465
+     "confianza_otra": 0.465,
+     "auditoria": "2026-12-17"
     }
    ]
   },
@@ -8231,8 +8362,9 @@
      "autor": "Niels Krabbe",
      "veredicto": "coincide",
      "confianza_ave": 1.0,
-     "otra_ave": null,
-     "confianza_otra": 0.0
+     "otra_ave": "",
+     "confianza_otra": 0.0,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/250875",
@@ -8261,7 +8393,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/1707830",
      "archivo": "https://static.inaturalist.org/sounds/1707830.wav?1764707302",
-     "actual": true,
+     "actual": false,
      "autor": "Jan Ebr & Ivana Ebrová",
      "veredicto": "dudoso",
      "confianza_ave": 0.149,
@@ -8281,12 +8413,13 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/871343",
      "archivo": "https://static.inaturalist.org/sounds/871343.m4a?1704474242",
-     "actual": false,
+     "actual": true,
      "autor": "Rajan Rao",
      "veredicto": "coincide",
      "confianza_ave": 0.999,
      "otra_ave": "Trogon elegans",
-     "confianza_otra": 0.148
+     "confianza_otra": 0.148,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/866715",
@@ -8337,12 +8470,13 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/1610911",
      "archivo": "https://static.inaturalist.org/sounds/1610911.mp3?1755757210",
-     "actual": false,
+     "actual": true,
      "autor": "Damien Wallace",
      "veredicto": "coincide",
      "confianza_ave": 0.977,
      "otra_ave": "Fulica americana",
-     "confianza_otra": 0.339
+     "confianza_otra": 0.339,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/710938",
@@ -8376,7 +8510,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.987,
      "otra_ave": "Camptostoma obsoletum",
-     "confianza_otra": 0.768
+     "confianza_otra": 0.768,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/242448",
@@ -8430,7 +8565,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.945,
      "otra_ave": "Phylidonyris pyrrhopterus",
-     "confianza_otra": 0.17
+     "confianza_otra": 0.17,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/534429",
@@ -8494,7 +8630,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.877,
      "otra_ave": "Oreothlypis superciliosa",
-     "confianza_otra": 0.706
+     "confianza_otra": 0.706,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/242966",
@@ -8557,7 +8694,7 @@
     {
      "pagina": "https://xeno-canto.org/953379",
      "archivo": "https://xeno-canto.org/953379/download",
-     "actual": true,
+     "actual": false,
      "autor": "steve",
      "veredicto": "dudoso",
      "confianza_ave": 0.246,
@@ -8591,7 +8728,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/618836",
      "archivo": "https://static.inaturalist.org/sounds/618836.m4a?1679273061",
-     "actual": true,
+     "actual": false,
      "autor": "Lauu",
      "veredicto": "dudoso",
      "confianza_ave": 0.135,
@@ -8629,8 +8766,9 @@
      "autor": "Niels Krabbe",
      "veredicto": "coincide",
      "confianza_ave": 0.998,
-     "otra_ave": null,
-     "confianza_otra": 0.0
+     "otra_ave": "",
+     "confianza_otra": 0.0,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/242963",
@@ -8669,7 +8807,7 @@
     {
      "pagina": "https://xeno-canto.org/243180",
      "archivo": "https://xeno-canto.org/243180/download",
-     "actual": true,
+     "actual": false,
      "autor": "Niels Krabbe",
      "veredicto": "dudoso",
      "confianza_ave": 0.079,
@@ -8679,12 +8817,13 @@
     {
      "pagina": "https://xeno-canto.org/112743",
      "archivo": "https://xeno-canto.org/112743/download",
-     "actual": false,
+     "actual": true,
      "autor": "Niels Krabbe",
      "veredicto": "coincide",
      "confianza_ave": 0.984,
      "otra_ave": "Embernagra longicauda",
-     "confianza_otra": 0.545
+     "confianza_otra": 0.545,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/112739",
@@ -8723,7 +8862,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/788793",
      "archivo": "https://static.inaturalist.org/sounds/788793.wav?1691557784",
-     "actual": true,
+     "actual": false,
      "autor": "Franco Arenas",
      "veredicto": "dudoso",
      "confianza_ave": 0.076,
@@ -8771,8 +8910,9 @@
      "autor": "Gabriela Bergesio",
      "veredicto": "coincide",
      "confianza_ave": 0.931,
-     "otra_ave": null,
-     "confianza_otra": 0.0
+     "otra_ave": "",
+     "confianza_otra": 0.0,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/1799512",
@@ -8857,7 +8997,7 @@
     {
      "pagina": "https://xeno-canto.org/679110",
      "archivo": "https://xeno-canto.org/679110/download",
-     "actual": true,
+     "actual": false,
      "autor": "aves_SDA_Bogota",
      "veredicto": "dudoso",
      "confianza_ave": 0.378,
@@ -8891,12 +9031,13 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/558980",
      "archivo": "https://static.inaturalist.org/sounds/558980.m4a?1667563786",
-     "actual": false,
+     "actual": true,
      "autor": "Sean Vanderluit",
      "veredicto": "coincide",
      "confianza_ave": 0.82,
      "otra_ave": "Sicalis uropygialis",
-     "confianza_otra": 0.139
+     "confianza_otra": 0.139,
+     "auditoria": "2026-12-17"
     }
    ]
   },
@@ -8915,7 +9056,7 @@
     {
      "pagina": "https://xeno-canto.org/251565",
      "archivo": "https://xeno-canto.org/251565/download",
-     "actual": true,
+     "actual": false,
      "autor": "Niels Krabbe",
      "veredicto": "coincide",
      "confianza_ave": 0.899,
@@ -8925,12 +9066,13 @@
     {
      "pagina": "https://xeno-canto.org/243129",
      "archivo": "https://xeno-canto.org/243129/download",
-     "actual": false,
+     "actual": true,
      "autor": "Niels Krabbe",
      "veredicto": "coincide",
      "confianza_ave": 0.999,
      "otra_ave": "Melanopareia elegans",
-     "confianza_otra": 0.573
+     "confianza_otra": 0.573,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/243128",
@@ -8969,7 +9111,7 @@
     {
      "pagina": "https://xeno-canto.org/737282",
      "archivo": "https://xeno-canto.org/737282/download",
-     "actual": true,
+     "actual": false,
      "autor": "Justin Watts",
      "veredicto": "coincide",
      "confianza_ave": 0.968,
@@ -8979,12 +9121,13 @@
     {
      "pagina": "https://xeno-canto.org/251753",
      "archivo": "https://xeno-canto.org/251753/download",
-     "actual": false,
+     "actual": true,
      "autor": "Niels Krabbe",
      "veredicto": "coincide",
      "confianza_ave": 0.874,
      "otra_ave": "Geothlypis aequinoctialis",
-     "confianza_otra": 0.775
+     "confianza_otra": 0.775,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/251752",
@@ -9086,7 +9229,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.996,
      "otra_ave": "Theristicus caudatus",
-     "confianza_otra": 0.381
+     "confianza_otra": 0.381,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/497702",
@@ -9125,7 +9269,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/327562",
      "archivo": "https://static.inaturalist.org/sounds/327562.wav?1636498021",
-     "actual": true,
+     "actual": false,
      "autor": "Jose Luis Navarro",
      "veredicto": "dudoso",
      "confianza_ave": 0.381,
@@ -9159,7 +9303,7 @@
     {
      "pagina": "https://xeno-canto.org/251251",
      "archivo": "https://xeno-canto.org/251251/download",
-     "actual": true,
+     "actual": false,
      "autor": "Niels Krabbe",
      "veredicto": "coincide",
      "confianza_ave": 0.963,
@@ -9179,12 +9323,13 @@
     {
      "pagina": "https://xeno-canto.org/112728",
      "archivo": "https://xeno-canto.org/112728/download",
-     "actual": false,
+     "actual": true,
      "autor": "Niels Krabbe",
      "veredicto": "coincide",
      "confianza_ave": 0.953,
      "otra_ave": "Diglossa sittoides",
-     "confianza_otra": 0.944
+     "confianza_otra": 0.944,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/112727",
@@ -9213,7 +9358,7 @@
     {
      "pagina": "https://xeno-canto.org/935029",
      "archivo": "https://xeno-canto.org/935029/download",
-     "actual": true,
+     "actual": false,
      "autor": "Rosa Elena Albornoz",
      "veredicto": "no_coincide",
      "confianza_ave": 0.0,
@@ -9243,12 +9388,13 @@
     {
      "pagina": "https://xeno-canto.org/666151",
      "archivo": "https://xeno-canto.org/666151/download",
-     "actual": false,
+     "actual": true,
      "autor": "aves_SDA_Bogota",
      "veredicto": "coincide",
      "confianza_ave": 0.944,
      "otra_ave": "Parkesia noveboracensis",
-     "confianza_otra": 0.15
+     "confianza_otra": 0.15,
+     "auditoria": "2026-12-17"
     }
    ]
   },
@@ -9290,7 +9436,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/1887889",
      "archivo": "https://static.inaturalist.org/sounds/1887889.m4a?1777124514",
-     "actual": true,
+     "actual": false,
      "autor": "Valentin Moser",
      "veredicto": "dudoso",
      "confianza_ave": 0.226,
@@ -9310,12 +9456,13 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/707877",
      "archivo": "https://static.inaturalist.org/sounds/707877.m4a?1684748522",
-     "actual": false,
+     "actual": true,
      "autor": "leolahera",
      "veredicto": "coincide",
      "confianza_ave": 0.938,
      "otra_ave": "Calypte anna",
-     "confianza_otra": 0.245
+     "confianza_otra": 0.245,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/521269",
@@ -9354,7 +9501,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/1942030",
      "archivo": "https://static.inaturalist.org/sounds/1942030.m4a?1778446178",
-     "actual": true,
+     "actual": false,
      "autor": "Felix Seebauer",
      "veredicto": "dudoso",
      "confianza_ave": 0.0,
@@ -9378,7 +9525,7 @@
     {
      "pagina": "https://xeno-canto.org/242432",
      "archivo": "https://xeno-canto.org/242432/download",
-     "actual": true,
+     "actual": false,
      "autor": "Niels Krabbe",
      "veredicto": "dudoso",
      "confianza_ave": 0.079,
@@ -9434,7 +9581,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.739,
      "otra_ave": "Spinus barbatus",
-     "confianza_otra": 0.211
+     "confianza_otra": 0.211,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/1721132",
@@ -9498,7 +9646,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.998,
      "otra_ave": "Turdus plumbeus",
-     "confianza_otra": 0.738
+     "confianza_otra": 0.738,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/297341",
@@ -9537,7 +9686,7 @@
     {
      "pagina": "https://xeno-canto.org/243212",
      "archivo": "https://xeno-canto.org/243212/download",
-     "actual": true,
+     "actual": false,
      "autor": "Niels Krabbe",
      "veredicto": "coincide",
      "confianza_ave": 0.996,
@@ -9547,12 +9696,13 @@
     {
      "pagina": "https://xeno-canto.org/112741",
      "archivo": "https://xeno-canto.org/112741/download",
-     "actual": false,
+     "actual": true,
      "autor": "Niels Krabbe",
      "veredicto": "coincide",
      "confianza_ave": 0.957,
      "otra_ave": "Colibri coruscans",
-     "confianza_otra": 0.57
+     "confianza_otra": 0.57,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/243211",
@@ -9586,7 +9736,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.887,
      "otra_ave": "Turdus amaurochalinus",
-     "confianza_otra": 0.17
+     "confianza_otra": 0.17,
+     "auditoria": "2026-12-17"
     }
    ]
   },
@@ -9634,7 +9785,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.999,
      "otra_ave": "Empidonax difficilis",
-     "confianza_otra": 0.344
+     "confianza_otra": 0.344,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/248682",
@@ -9683,7 +9835,7 @@
     {
      "pagina": "https://xeno-canto.org/884178",
      "archivo": "https://xeno-canto.org/884178/download",
-     "actual": true,
+     "actual": false,
      "autor": "Alex Toledo",
      "veredicto": "coincide",
      "confianza_ave": 0.998,
@@ -9693,12 +9845,13 @@
     {
      "pagina": "https://xeno-canto.org/953382",
      "archivo": "https://xeno-canto.org/953382/download",
-     "actual": false,
+     "actual": true,
      "autor": "steve",
      "veredicto": "coincide",
      "confianza_ave": 0.942,
      "otra_ave": "Bombycilla garrulus",
-     "confianza_otra": 0.274
+     "confianza_otra": 0.274,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/250809",
@@ -9742,7 +9895,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.989,
      "otra_ave": "Emberiza schoeniclus",
-     "confianza_otra": 0.657
+     "confianza_otra": 0.657,
+     "auditoria": "2026-12-17"
     }
    ]
   },
@@ -9761,7 +9915,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/738755",
      "archivo": "https://static.inaturalist.org/sounds/738755.wav?1686795299",
-     "actual": true,
+     "actual": false,
      "autor": "Pablo H Capovilla",
      "veredicto": "coincide",
      "confianza_ave": 0.0,
@@ -9832,7 +9986,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.976,
      "otra_ave": "Pionus chalcopterus",
-     "confianza_otra": 0.183
+     "confianza_otra": 0.183,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/703335",
@@ -9881,7 +10036,7 @@
     {
      "pagina": "https://xeno-canto.org/953381",
      "archivo": "https://xeno-canto.org/953381/download",
-     "actual": true,
+     "actual": false,
      "autor": "steve",
      "veredicto": "dudoso",
      "confianza_ave": 0.0,
@@ -9910,7 +10065,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.992,
      "otra_ave": "Eremophila alpestris",
-     "confianza_otra": 0.919
+     "confianza_otra": 0.919,
+     "auditoria": "2026-12-17"
     }
    ]
   },
@@ -9934,7 +10090,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.999,
      "otra_ave": "Atlapetes pallidiceps",
-     "confianza_otra": 0.438
+     "confianza_otra": 0.438,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/250144",
@@ -9983,7 +10140,7 @@
     {
      "pagina": "https://xeno-canto.org/1028419",
      "archivo": "https://xeno-canto.org/1028419/download",
-     "actual": true,
+     "actual": false,
      "autor": "Gean Carlo Valdés",
      "veredicto": "coincide",
      "confianza_ave": 0.828,
@@ -10019,6 +10176,17 @@
      "confianza_ave": 0.917,
      "otra_ave": "Limnothlypis swainsonii",
      "confianza_otra": 0.861
+    },
+    {
+     "pagina": "https://xeno-canto.org/248744",
+     "archivo": "https://xeno-canto.org/248744/download",
+     "autor": "Niels Krabbe",
+     "actual": true,
+     "veredicto": "coincide",
+     "confianza_ave": 0.822,
+     "otra_ave": "Rupornis magnirostris",
+     "confianza_otra": 0.109,
+     "auditoria": "2026-12-17"
     }
    ]
   },
@@ -10037,7 +10205,7 @@
     {
      "pagina": "https://xeno-canto.org/653379",
      "archivo": "https://xeno-canto.org/653379/download",
-     "actual": true,
+     "actual": false,
      "autor": "Capovilla Pablo H",
      "veredicto": "coincide",
      "confianza_ave": 0.554,
@@ -10091,7 +10259,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/1316969",
      "archivo": "https://static.inaturalist.org/sounds/1316969.mp3?1740526957",
-     "actual": true,
+     "actual": false,
      "autor": "Ellky Arteta Paredes",
      "veredicto": "no_coincide",
      "confianza_ave": 0.0,
@@ -10111,12 +10279,13 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/1235370",
      "archivo": "https://static.inaturalist.org/sounds/1235370.m4a?1729563580",
-     "actual": false,
+     "actual": true,
      "autor": "Valentín Alfano",
      "veredicto": "coincide",
      "confianza_ave": 0.755,
      "otra_ave": "Cyanocorax yncas",
-     "confianza_otra": 0.2
+     "confianza_otra": 0.2,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/69619",
@@ -10155,7 +10324,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/788798",
      "archivo": "https://static.inaturalist.org/sounds/788798.wav?1691558203",
-     "actual": true,
+     "actual": false,
      "autor": "Franco Arenas",
      "veredicto": "dudoso",
      "confianza_ave": 0.186,
@@ -10175,12 +10344,13 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/1052124",
      "archivo": "https://static.inaturalist.org/sounds/1052124.wav?1716338597",
-     "actual": false,
+     "actual": true,
      "autor": "Pablo H Capovilla",
      "veredicto": "coincide",
      "confianza_ave": 0.898,
      "otra_ave": "Laterallus exilis",
-     "confianza_otra": 0.391
+     "confianza_otra": 0.391,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/764725",
@@ -10219,7 +10389,7 @@
     {
      "pagina": "https://xeno-canto.org/251728",
      "archivo": "https://xeno-canto.org/251728/download",
-     "actual": true,
+     "actual": false,
      "autor": "Niels Krabbe",
      "veredicto": "dudoso",
      "confianza_ave": 0.476,
@@ -10229,12 +10399,13 @@
     {
      "pagina": "https://xeno-canto.org/250399",
      "archivo": "https://xeno-canto.org/250399/download",
-     "actual": false,
+     "actual": true,
      "autor": "Niels Krabbe",
      "veredicto": "coincide",
      "confianza_ave": 0.961,
      "otra_ave": "Turdus albicollis",
-     "confianza_otra": 0.696
+     "confianza_otra": 0.696,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/250427",
@@ -10278,7 +10449,8 @@
      "veredicto": "coincide",
      "confianza_ave": 1.0,
      "otra_ave": "Myiothlypis flaveola",
-     "confianza_otra": 0.77
+     "confianza_otra": 0.77,
+     "auditoria": "2026-12-17"
     }
    ]
   },
@@ -10302,7 +10474,8 @@
      "veredicto": "coincide",
      "confianza_ave": 1.0,
      "otra_ave": "Auriparus flaviceps",
-     "confianza_otra": 0.493
+     "confianza_otra": 0.493,
+     "auditoria": "2026-12-17"
     },
     {
      "pagina": "https://xeno-canto.org/796025",
@@ -10356,7 +10529,8 @@
      "veredicto": "coincide",
      "confianza_ave": 0.998,
      "otra_ave": "Myiopsitta monachus",
-     "confianza_otra": 0.723
+     "confianza_otra": 0.723,
+     "auditoria": "2026-12-17"
     }
    ]
   }
