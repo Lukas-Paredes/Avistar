@@ -13,10 +13,10 @@ const sombra = Platform.select({
   default: { shadowColor: '#000', shadowOpacity: 0.14, shadowRadius: 14, shadowOffset: { width: 0, height: 4 } },
 });
 
-const PESTANAS: { ruta: Href; titulo: string; icono: keyof typeof Ionicons.glyphMap }[] = [
-  { ruta: '/', titulo: 'Explorar', icono: 'compass-outline' },
-  { ruta: '/album', titulo: 'Mi álbum', icono: 'book-outline' },
-  { ruta: '/pajarera', titulo: 'Pajarera', icono: 'people-outline' },
+const PESTANAS: { ruta: Href; titulo: string; corto: string; icono: keyof typeof Ionicons.glyphMap }[] = [
+  { ruta: '/', titulo: 'Explorar', corto: 'Explorar', icono: 'compass-outline' },
+  { ruta: '/album', titulo: 'Mi álbum', corto: 'Álbum', icono: 'book-outline' },
+  { ruta: '/pajarera', titulo: 'Pajarera', corto: 'Pajarera', icono: 'people-outline' },
 ];
 
 /** Vuelve a las pestañas (cierra lo que esté encima) y abre la elegida. */
@@ -35,7 +35,8 @@ export function BarraAbajo({ marcar, etiquetaMarcar = 'Marcar', nota }: { marcar
           {PESTANAS.map((p) => (
             <Pressable key={p.titulo} onPress={() => irAPestana(p.ruta)} accessibilityRole="tab" accessibilityState={{ selected: false }} accessibilityLabel={p.titulo}
               style={{ minWidth: 48, minHeight: 48, borderRadius: 999, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8 }}>
-              <Ionicons name={p.icono} size={22} color={color.textoSuave} />
+              <Ionicons name={p.icono} size={20} color={color.textoSuave} />
+              <Text style={{ color: color.textoSuave, fontWeight: '600', fontSize: 10, lineHeight: 12 }} numberOfLines={1}>{p.corto}</Text>
             </Pressable>
           ))}
         </View>
@@ -43,7 +44,7 @@ export function BarraAbajo({ marcar, etiquetaMarcar = 'Marcar', nota }: { marcar
           style={({ pressed }) => ({ flex: 1, height: 60, paddingHorizontal: 14, borderRadius: 30, backgroundColor: color.acento, borderWidth: 1.5, borderColor: color.osc,
             flexDirection: 'row', gap: 4, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.85 : 1, ...sombra })}>
           <Ionicons name="add" size={26} color={color.acentoTexto} />
-          <Text style={{ fontSize: 16, fontWeight: '800', color: color.acentoTexto }} numberOfLines={1}>{etiquetaMarcar}</Text>
+          <Text style={{ fontSize: 16, fontWeight: '800', color: color.acentoTexto, flexShrink: 1 }} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{etiquetaMarcar}</Text>
         </Pressable>
       </View>
     </View>

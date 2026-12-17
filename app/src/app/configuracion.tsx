@@ -41,7 +41,7 @@ function Baldosa({ lado, icono, titulo, estado, encendida, centro, onPress, etiq
           </View>
         )}
       </View>
-      <Text style={{ fontSize: 14, lineHeight: 17, fontWeight: '800', color: on ? '#FFFFFF' : color.texto }} numberOfLines={2}>{titulo}</Text>
+      <Text style={{ fontSize: 14, lineHeight: 17, fontWeight: '800', color: on ? '#FFFFFF' : color.texto }} numberOfLines={3} adjustsFontSizeToFit minimumFontScale={0.8}>{titulo}</Text>
     </Pressable>
   );
 }

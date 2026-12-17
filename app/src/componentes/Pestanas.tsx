@@ -19,7 +19,7 @@ export function Pestanas<K extends string>({ opciones, valor, onCambio, desplaza
         accessibilityLabel={cuenta != null ? `${n}, ${cuenta}` : n}
         style={{ minHeight: 48, justifyContent: 'flex-end', paddingHorizontal: 2, flex: desplazable ? undefined : 1, alignItems: desplazable ? 'flex-start' : 'center' }}>
         <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 5, paddingBottom: 9 }}>
-          <Text style={{ fontSize: 16, fontWeight: activo ? '800' : '600', color: activo ? color.texto : color.textoSuave }}>{n}</Text>
+          <Text style={{ fontSize: 16, fontWeight: activo ? '800' : '600', color: activo ? color.texto : color.textoSuave, flexShrink: 1 }} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{n}</Text>
           {cuenta != null && cuenta > 0 && (
             <Text style={{ fontSize: 13, fontWeight: '700', color: activo ? color.bosque : color.textoSuave }}>{cuenta}</Text>
           )}
