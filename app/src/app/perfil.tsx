@@ -1,9 +1,9 @@
 // Tu perfil: un panel tipo videojuego, todo en una pantalla. Nivel y puntos arriba;
-// luego el juego del día, avisos, misiones (cada una te lleva a su parte) y tus estampillas de regalo.
+// luego el juego del día, misiones (cada una te lleva a su parte) y tus estampillas de regalo.
 // Todo se calcula y se guarda en el teléfono. Sin rachas ni ranking.
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack } from 'expo-router';
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Pressable, ScrollView, View } from 'react-native';
 import { useEstado } from '../almacen/Estado';
 import { useGuardadas } from '../almacen/Guardadas';
@@ -17,7 +17,6 @@ import { avesParaVerAhora } from '../datos/explorar';
 import { juegoDelDia } from '../datos/juegos';
 import { LOGROS, logrado } from '../datos/logros';
 import { misionesActivas, type Contexto } from '../datos/misiones';
-import { llegadas } from '../datos/temporada';
 import { color } from '../tema';
 
 export default function Perfil() {
@@ -33,14 +32,8 @@ export default function Perfil() {
   const nivel = nivelDe(juegos.puntos);
   const logros = LOGROS.filter((l) => logrado(l, avistamientos)).length;
   const juego = juegoDelDia();
-  const llego = useMemo(() => llegadas(mes).find((e) => e.foto && !e.sensible && e.zona_piloto), [mes]);
-  const porCobrar = misiones.filter((m) => m.hecha(ctx) && !juegos.misiones.includes(m.id)).length;
-
-  // Avisos: solo cosas tuyas o de la temporada. Máximo 3, sin insistir.
-  const avisos: { icono: keyof typeof Ionicons.glyphMap; texto: string; ir: string }[] = [];
-  if (!jugoHoy) avisos.push({ icono: 'game-controller', texto: `Tu juego de hoy te espera: ${juego.nombre}`, ir: '/juegos' });
-  if (porCobrar > 0) avisos.push({ icono: 'gift', texto: porCobrar === 1 ? 'Tienes una misión lista para cobrar' : `Tienes ${porCobrar} misiones listas para cobrar`, ir: '' });
-  if (llego) avisos.push({ icono: 'airplane', texto: `Llegó ${llego.nombre_comun}: ya se puede ver en el sur`, ir: `/ave/${llego.id}` });
+  const [pah, setPah] = useState<string | null>(null);
+  // Los avisos (juego de hoy, misión por cobrar, ave que llegó) viven en la campanita de Explorar.
 
   const barra = useRef(new Animated.Value(0)).current;
   useEffect(() => { Animated.timing(barra, { toValue: nivel.avance, duration: 700, useNativeDriver: false }).start(); }, [barra, nivel.avance]);
@@ -96,28 +89,46 @@ export default function Perfil() {
         <Ionicons name="play-circle" size={36} color={color.osc} />
       </Pressable>
 
-      {/* Misiones: 3 baldosas; cada una te lleva a su parte o se cobra */}
+      {/* Misiones como boletos: cada una te lleva a su parte; lista = se cobra con un ¡Pah! */}
       <Titulo texto="Misiones" />
-      <View style={{ flexDirection: 'row', gap: 10 }}>
+      <View style={{ gap: 10 }}>
         {misiones.map((m) => {
           const lista = m.hecha(ctx);
           const cobrada = juegos.misiones.includes(m.id);
+          const encendida = lista && !cobrada;
+          const tinta = encendida ? color.acentoTexto : color.texto;
+          const recien = pah === m.id;
           return (
             <Pressable key={m.id} accessibilityRole="button"
               accessibilityLabel={cobrada ? `${m.titulo}: cobrada` : lista ? `${m.titulo}: lista, cobrar ${m.puntos} puntos` : `${m.titulo}: ir`}
-              onPress={() => (cobrada ? undefined : lista ? premiarMision(m.id, m.puntos) : router.push(m.ir(ctx) as never))}
-              style={{ flex: 1, minHeight: 150, borderRadius: 18, padding: 10, gap: 6, justifyContent: 'space-between',
-                backgroundColor: lista && !cobrada ? color.acento : color.tarjeta, borderWidth: 2, borderColor: lista && !cobrada ? color.osc : color.borde, opacity: cobrada ? 0.55 : 1 }}>
-              <View style={{ width: 40, height: 40, borderRadius: 12, backgroundColor: lista ? color.osc : color.riel, alignItems: 'center', justifyContent: 'center' }}>
-                <Ionicons name={cobrada ? 'checkmark' : m.icono} size={22} color={lista ? '#FFFFFF' : color.texto} />
+              onPress={() => {
+                if (cobrada) return;
+                if (lista) { premiarMision(m.id, m.puntos); setPah(m.id); setTimeout(() => setPah(null), 1600); } else router.push(m.ir(ctx) as never);
+              }}
+              style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'stretch', minHeight: 72, borderRadius: 4, overflow: 'hidden',
+                backgroundColor: encendida ? color.acento : color.tarjeta, borderWidth: 1.5, borderColor: color.osc, opacity: cobrada && !recien ? 0.55 : pressed ? 0.88 : 1 })}>
+              {/* Muescas del boleto */}
+              <View style={{ position: 'absolute', left: -10, top: '50%', marginTop: -9, width: 18, height: 18, borderRadius: 9, backgroundColor: color.fondo, borderWidth: 1.5, borderColor: color.osc }} />
+              <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12, paddingLeft: 18, paddingRight: 10, paddingVertical: 10 }}>
+                <View style={{ width: 40, height: 40, borderRadius: 4, backgroundColor: encendida ? color.osc : color.riel, alignItems: 'center', justifyContent: 'center' }}>
+                  <Ionicons name={cobrada ? 'checkmark' : m.icono} size={22} color={encendida ? '#FFFFFF' : color.texto} />
+                </View>
+                <View style={{ flex: 1, gap: 2 }}>
+                  <Text style={{ fontSize: recien ? 20 : 15, fontWeight: '800', color: tinta }} numberOfLines={2}>{recien ? `¡Pah! +${m.puntos}` : m.titulo}</Text>
+                  <Text style={{ fontSize: 13, fontWeight: '700', color: encendida ? color.acentoTexto : color.textoSuave }}>
+                    {cobrada ? 'Cobrada' : lista ? 'Lista: toca para cobrar' : 'Ir →'}
+                  </Text>
+                </View>
               </View>
-              <Text style={{ fontSize: 14, fontWeight: '800', color: lista && !cobrada ? color.acentoTexto : color.texto }} numberOfLines={3}>{m.titulo}</Text>
-              <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-                <Text style={{ fontSize: 13, fontWeight: '800', color: lista && !cobrada ? color.acentoTexto : color.bosque }}>+{m.puntos}</Text>
-                <Text style={{ fontSize: 13, fontWeight: '800', color: lista && !cobrada ? color.acentoTexto : color.textoSuave }}>
-                  {cobrada ? 'Hecha' : lista ? 'Cobrar' : 'Ir →'}
-                </Text>
+              {/* Talón con los puntos, separado por línea punteada */}
+              <View style={{ width: 1.5, justifyContent: 'space-evenly', paddingVertical: 4 }}>
+                {[0, 1, 2, 3, 4, 5].map((k) => <View key={k} style={{ height: 6, backgroundColor: color.osc }} />)}
               </View>
+              <View style={{ width: 70, alignItems: 'center', justifyContent: 'center' }}>
+                <Text style={{ fontSize: 20, fontWeight: '800', color: encendida ? color.acentoTexto : color.bosque }}>+{m.puntos}</Text>
+                <Text style={{ fontSize: 11, color: encendida ? color.acentoTexto : color.textoSuave }}>puntos</Text>
+              </View>
+              <View style={{ position: 'absolute', right: -10, top: '50%', marginTop: -9, width: 18, height: 18, borderRadius: 9, backgroundColor: color.fondo, borderWidth: 1.5, borderColor: color.osc }} />
             </Pressable>
           );
         })}

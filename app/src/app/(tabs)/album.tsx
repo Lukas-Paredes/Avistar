@@ -39,6 +39,7 @@ export default function Album() {
   const ordenCercania = useOrdenCercania();
   const [q, setQ] = useState('');
   const [vista, setVista] = useState<Vista>('mundos');
+  const [medallaAbierta, setMedallaAbierta] = useState<string | null>(null);
   const [seccion, setSeccion] = useState<'laminas' | 'logros' | 'salidas' | 'guardadas' | 'sinnombre'>('laminas');
   const sinNombre = useSinNombre();
   useEffect(() => { if (seccion === 'sinnombre' && sinNombre.length === 0) setSeccion('laminas'); }, [seccion, sinNombre.length]);
@@ -75,16 +76,6 @@ export default function Album() {
   const cabecera = (
     <View style={{ gap: 12 }}>
       {selectorSeccion}
-      <Pressable onPress={() => router.push('/logros')} accessibilityRole="button" accessibilityLabel={`Tu plumaje: ${logros} de 7 logros`}
-        style={{ flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: color.osc, borderRadius: 20, padding: 12 }}>
-        <Pluma alto={36} colores={LOGROS.map((l, i) => (logrado(l, avistamientos) ? temaActual.plumaje[i] : 'rgba(255,255,255,0.25)'))} raquis={color.osc} />
-        <View style={{ flex: 1 }}>
-          <Text style={{ fontSize: 13, color: color.acentoClaro, fontWeight: '700' }}>TU PLUMAJE</Text>
-          <Text style={{ fontSize: 16, fontWeight: '800', color: '#FFFFFF' }}>{logros === 0 ? 'Gana logros para pintarlo' : `${logros} de 7 franjas`}</Text>
-        </View>
-        <Ionicons name="chevron-forward" size={20} color="#FFFFFF" />
-      </Pressable>
-
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: color.tarjeta, borderRadius: 16, paddingHorizontal: 14, borderWidth: 1.5, borderColor: color.riel }}>
         <Ionicons name="search" size={20} color={color.bosque} />
         <TextInput value={q} onChangeText={setQ} placeholder="Busca un ave: chucao, cóndor…" placeholderTextColor={color.textoSuave}
@@ -170,7 +161,8 @@ export default function Album() {
           const hechos = LOGROS.filter((l) => logrado(l, avistamientos)).length;
           return (
             <>
-              <Pressable onPress={() => router.push('/logros')} accessibilityRole="button" accessibilityLabel={`Tu plumaje: ${hechos} de ${LOGROS.length} logros`}
+              {/* Los logros viven solo aquí: la pluma es el premio y cada medalla pinta una franja. */}
+              <View accessible accessibilityLabel={`Tu plumaje: ${hechos} de ${LOGROS.length} medallas. Cada medalla pinta una franja de tu pluma.`}
                 style={{ flexDirection: 'row', alignItems: 'center', gap: 14, padding: 14, borderRadius: 20, backgroundColor: color.osc }}>
                 <Pluma alto={56} colores={LOGROS.map((x, i) => (logrado(x, avistamientos) ? temaActual.plumaje[i] : 'rgba(255,255,255,0.25)'))} raquis={color.osc} />
                 <View style={{ flex: 1 }}>
@@ -178,14 +170,15 @@ export default function Album() {
                   <Text style={{ fontSize: 20, fontWeight: '800', color: '#FFFFFF' }}>{hechos} de {LOGROS.length} medallas</Text>
                   <Text style={{ fontSize: 14, color: 'rgba(255,255,255,0.85)' }}>Cada medalla pinta una franja de tu pluma.</Text>
                 </View>
-              </Pressable>
+              </View>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 18, marginTop: 6 }}>
                 {LOGROS.map((l, i) => {
                   const ok = logrado(l, avistamientos);
                   const p = l.progreso(avistamientos);
                   const ejemplos = ejemplosDeLogro(l, 3);
                   return (
-                    <Pressable key={l.id} onPress={() => router.push('/logros')} accessibilityRole="button"
+                    <Pressable key={l.id} onPress={() => setMedallaAbierta(medallaAbierta === l.id ? null : l.id)} accessibilityRole="button"
+                      accessibilityState={{ expanded: medallaAbierta === l.id }}
                       accessibilityLabel={`${l.titulo}. ${ok ? 'Medalla ganada' : `${p} de ${l.meta}`}`}
                       style={{ width: '48%', alignItems: 'center', gap: 4, paddingVertical: 12, paddingHorizontal: 8, borderRadius: 20, backgroundColor: color.tarjeta,
                         borderWidth: ok ? 2 : 1, borderColor: ok ? temaActual.plumaje[i % 7] : color.borde }}>
@@ -194,10 +187,11 @@ export default function Album() {
                       <Text style={{ fontSize: 14, fontWeight: '700', color: ok ? color.bosque : color.textoSuave }}>
                         {ok ? '¡Ganada!' : l.meta - p === 1 ? 'Te falta 1' : `Te faltan ${l.meta - p}`}
                       </Text>
-                      {!l.lugarDe && ejemplos.length > 0 && (
+                      {medallaAbierta === l.id && <Text style={{ fontSize: 13, color: color.texto, textAlign: 'center' }}>{l.frase}</Text>}
+                      {medallaAbierta !== l.id && !l.lugarDe && ejemplos.length > 0 && (
                         <Text style={{ fontSize: 13, color: color.textoSuave, textAlign: 'center' }} numberOfLines={2}>{ejemplos.join(', ')}…</Text>
                       )}
-                      {l.lugarDe && <Text style={{ fontSize: 13, color: color.textoSuave, textAlign: 'center' }} numberOfLines={2}>{l.meta} aves en un mismo lugar</Text>}
+                      {medallaAbierta !== l.id && l.lugarDe && <Text style={{ fontSize: 13, color: color.textoSuave, textAlign: 'center' }} numberOfLines={2}>{l.meta} aves en un mismo lugar</Text>}
                     </Pressable>
                   );
                 })}

@@ -23,9 +23,10 @@ const CAPAS = {
   estrellas: require('../../../assets/maqueta/estrellas.webp'),
 };
 // Lienzo del dibujo: 360 × 690 (viewBox 0 -230 360 690). Los hilos cuelgan desde arriba (y = 0 del lienzo).
-// Stop motion: el movimiento avanza a saltitos, como títeres filmados cuadro a cuadro (~10 cuadros por segundo).
+// Stop motion: el movimiento avanza a saltitos, como títeres filmados cuadro a cuadro (12 cuadros por segundo,
+// como el stop motion de cine). Los pasos siguen una curva suave: cortos al empezar y terminar cada vaivén.
 // La curva se calcula una vez y el driver nativo la reproduce: no se traba.
-const CPS = 10;
+const CPS = 12;
 const cuadros = (ms: number, curva: (t: number) => number = (x) => x) => {
   const n = Math.max(1, Math.round((ms / 1000) * CPS));
   return (t: number) => curva(Math.min(1, Math.floor(t * n) / n));
@@ -35,7 +36,11 @@ const HILO = '#5A4636';
 // Recortes en unidades del lienzo (de las capas a 4x). El sol termina arriba en y = 294,5; el hilo cae en x = 262.
 const SOL = { x: 230.75, y: 294.5, w: 62.5, h: 58.75, hiloX: 261.4, arriba: 296 };
 // El chucao, 1,7 veces más grande que en el dibujo y al centro, delante del cerro.
-const CHU = { w: 72.75 * 1.7, h: 69.5 * 1.7, x: 180 - (72.75 * 1.7) / 2, y: 592 - 69.5 * 1.7 };
+// h es el alto de la imagen; debajo cuelgan las patitas (pata) y los pies quedan sobre el cerro (y = 592).
+const CHU_IMG_H = 69.5 * 1.7;
+const PATA = 15;
+const CHU = { w: 72.75 * 1.7, h: CHU_IMG_H + PATA, img: CHU_IMG_H, x: 180 - (72.75 * 1.7) / 2, y: 592 - CHU_IMG_H - PATA };
+const TINTA_PATA = '#372920'; // el mismo café del contorno del chucao de fieltro
 const LH = 690;
 
 export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
@@ -86,10 +91,10 @@ export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
     ]));
     const saltoLoop = Animated.loop(Animated.sequence([
       Animated.delay(2100),
-      Animated.timing(salto, { toValue: -26, duration: 240, easing: cuadros(240, Easing.out(Easing.quad)), ...nativo }),
-      Animated.timing(salto, { toValue: 0, duration: 240, easing: cuadros(240, Easing.in(Easing.quad)), ...nativo }),
-      Animated.timing(salto, { toValue: -8, duration: 120, easing: cuadros(120), ...nativo }),
-      Animated.timing(salto, { toValue: 0, duration: 300, easing: cuadros(300), ...nativo }),
+      Animated.timing(salto, { toValue: -26, duration: 330, easing: cuadros(330, Easing.out(Easing.quad)), ...nativo }),
+      Animated.timing(salto, { toValue: 0, duration: 330, easing: cuadros(330, Easing.in(Easing.quad)), ...nativo }),
+      Animated.timing(salto, { toValue: -8, duration: 170, easing: cuadros(170, Easing.out(Easing.quad)), ...nativo }),
+      Animated.timing(salto, { toValue: 0, duration: 250, easing: cuadros(250, Easing.in(Easing.quad)), ...nativo }),
     ]));
     const mece2Loop = Animated.loop(Animated.sequence([
       Animated.timing(mece2, { toValue: 1, duration: 3300, easing: cuadros(3300, Easing.inOut(Easing.sin)), ...nativo }),
@@ -180,9 +185,16 @@ export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
             transform: [{ translateY: Animated.multiply(Animated.add(entra, salto), s) },
               { rotate: entra.interpolate({ inputRange: [-700, 0], outputRange: ['8deg', '0deg'] }) }, { rotate: giroChu }] }}>
             {[0.36, 0.72].map((fx) => (
-              <View key={fx} style={{ position: 'absolute', left: fx * CHU.w * s, bottom: (1 - 0.3) * CHU.h * s, width: Math.max(1, 1.2 * s), height: 1600 * s, backgroundColor: HILO }} />
+              <View key={fx} style={{ position: 'absolute', left: fx * CHU.w * s, bottom: ((1 - 0.3) * CHU.img + PATA) * s, width: Math.max(1, 1.2 * s), height: 1600 * s, backgroundColor: HILO }} />
             ))}
-            <Image source={CAPAS.chucao} style={{ width: '100%', height: '100%' }} />
+            {/* Patitas de lana: salen de atrás de la guata y los dedos miran hacia donde mira el chucao. */}
+            {[0.55, 0.69].map((fx) => (
+              <View key={`p${fx}`} pointerEvents="none" style={{ position: 'absolute', left: (fx * CHU.w - 1.8) * s, top: (CHU.img - 8) * s }}>
+                <View style={{ width: 3.6 * s, height: (PATA + 8) * s, borderRadius: 1.8 * s, backgroundColor: TINTA_PATA }} />
+                <View style={{ position: 'absolute', left: -2.5 * s, top: (PATA + 8 - 3.4) * s, width: 10.5 * s, height: 3.4 * s, borderRadius: 1.7 * s, backgroundColor: TINTA_PATA }} />
+              </View>
+            ))}
+            <Image source={CAPAS.chucao} style={{ position: 'absolute', left: 0, top: 0, width: CHU.w * s, height: CHU.img * s }} />
           </Animated.View>
           {/* Luz de foco cálida sobre el escenario y bordes en penumbra, como un teatro de títeres. */}
           <View pointerEvents="none" style={{ position: 'absolute', left: ancho / 2 - R, top: (CHU.y + CHU.h / 2) * s - R, width: 2 * R, height: 2 * R, borderRadius: R,
