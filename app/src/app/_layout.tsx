@@ -84,14 +84,22 @@ export default function Raiz() {
   // Entrada animada (teatro de títeres con el chucao) al abrir la app. En web no va, salvo para revisarla
   // cuadro por cuadro con ?intro en la dirección (así la probamos sin teléfono).
   const [intro, setIntro] = useState(Platform.OS !== 'web' || (typeof location !== 'undefined' && location.search.includes('intro')));
+  // La app de fondo (Explorar) se arma 1,2 s después de que parte la entrada: armarla al mismo tiempo trababa
+  // el primer segundo de la animación en teléfonos (Lucas, 17 dic: "se queda pegado un seg").
+  const [montarApp, setMontarApp] = useState(!intro);
+  useEffect(() => {
+    if (montarApp) return;
+    const t = setTimeout(() => setMontarApp(true), 1200);
+    return () => clearTimeout(t);
+  }, [montarApp]);
   if (!cargadas) return null;
   return (
     <>
-    <ProveedorEstado>
+    {montarApp && <ProveedorEstado>
       <ProveedorUbicacion>
         <ProveedorAjustes>{(clave) => <Navegacion clave={clave} />}</ProveedorAjustes>
       </ProveedorUbicacion>
-    </ProveedorEstado>
+    </ProveedorEstado>}
     {intro && <Intro alTerminar={() => setIntro(false)} />}
     </>
   );

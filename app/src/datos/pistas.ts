@@ -49,6 +49,9 @@ export const COLORES: { id: Color; titulo: string; hex: string }[] = [
 ];
 
 /** El tamaño "como un…" de un ave, o null si no hay cm con fuente. */
+/** Largo del ave en cm (fuente en pistas), o null. */
+export const cmDe = (id: string): number | null => PISTAS[id]?.tamano_cm ?? null;
+
 export function tamanoDe(id: string): Tamano | null {
   const cm = PISTAS[id]?.tamano_cm;
   if (cm == null) return null;

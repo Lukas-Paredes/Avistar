@@ -21,6 +21,7 @@ import { FOTOS_LUGARES } from '../datos/reales/lugares_fotos.generado';
 import type { Especie, Lugar, Nivel } from '../datos/tipos';
 import { color, nivelColor } from '../tema';
 import { t as tr } from '../i18n';
+import { claveFoto } from '../componentes/claveFoto';
 
 type Filtro = 'todos' | 'parques' | 'humedales';
 const FILTROS: { id: Filtro; texto: string; icono: 'grid-outline' | 'leaf-outline' | 'water-outline' }[] = [
@@ -33,7 +34,7 @@ function Foto({ l }: { l: Lugar }) {
   const a = fichaLugar(l.properties.id)?.foto?.archivo;
   const f = a?.startsWith('local:') ? FOTOS_LUGARES[a.slice(6)] : undefined;
   return f ? (
-    <Image source={f} style={{ width: 72, height: 72, borderRadius: 14 }} contentFit="cover" accessibilityIgnoresInvertColors />
+    <Image source={f} recyclingKey={claveFoto(f)} style={{ width: 72, height: 72, borderRadius: 14 }} contentFit="cover" accessibilityIgnoresInvertColors />
   ) : (
     <View style={{ width: 72, height: 72, borderRadius: 14, backgroundColor: `${color.textoSuave}1F`, alignItems: 'center', justifyContent: 'center' }}>
       <Ionicons name={l.properties.tipo === 'humedal' ? 'water-outline' : 'leaf-outline'} size={26} color={color.textoSuave} />

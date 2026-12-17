@@ -20,6 +20,7 @@ import { EstadoVacio } from '../../componentes/chucao/EstadoVacio';
 
 import { muroDeMuestra, type Post } from '../../datos/pajarera';
 import { t as tr } from '../../i18n';
+import { claveFoto } from '../../componentes/claveFoto';
 // Historias de amigos (de ejemplo): el ave que cada uno vio hace poco. Al tocar se abre la historia del ave.
 const HISTORIAS = [
   { persona: 'Camila', ave: 'tachuris-rubrigastra' }, { persona: 'Tomás', ave: 'campephilus-magellanicus' },
@@ -92,7 +93,7 @@ export default function Pajarera() {
               <Pressable key={persona} onPress={() => router.push(`/historia/${e!.id}`)} accessibilityRole="button"
                 accessibilityLabel={tr(`${persona} vio ${e!.nombre_comun}`)} style={{ width: 80, alignItems: 'center', gap: 2 }}>
                 <View style={{ width: 70, height: 70, borderRadius: 35, padding: 3, borderWidth: 2.5, borderColor: color.acento }}>
-                  <Image source={fuenteFoto(e!)} style={{ width: '100%', height: '100%', borderRadius: 31 }} contentFit="cover" />
+                  <Image source={fuenteFoto(e!)} recyclingKey={claveFoto(fuenteFoto(e!))} style={{ width: '100%', height: '100%', borderRadius: 31 }} contentFit="cover" />
                 </View>
                 <Text style={{ fontSize: 13, fontWeight: '800', color: color.texto }} numberOfLines={1}>{persona}</Text>
                 <Text style={{ fontSize: 13, color: color.textoSuave, textAlign: 'center' }} numberOfLines={2}>vio {e!.nombre_comun}</Text>
@@ -167,7 +168,7 @@ function Tarjeta({ p, aleteado, guardado, onAletear, onGuardar }: { p: Post; ale
         </View>
       </View>
       <Pressable onPress={() => router.push(`/ave/${e.id}`)} accessibilityRole="button" accessibilityLabel={tr(`Ver ficha de ${e.nombre_comun}`)}>
-        <Image source={fuenteFoto(e)} style={{ width: '100%', height: 260 }} contentFit="cover" accessibilityLabel={tr(e.nombre_comun)} />
+        <Image source={fuenteFoto(e)} recyclingKey={claveFoto(fuenteFoto(e))} style={{ width: '100%', height: 260 }} contentFit="cover" accessibilityLabel={tr(e.nombre_comun)} />
       </Pressable>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, padding: 12 }}>
         <View style={{ flex: 1 }}>
@@ -196,7 +197,7 @@ function QueAve({ voto, setVoto }: { voto: string | null; setVoto: (v: string) =
   const votos = voto ? 3 : 2; // muestra: con tu voto se confirma
   return (
     <View style={{ marginHorizontal: 16, borderRadius: 20, overflow: 'hidden', backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde }}>
-      <Image source={fuenteFoto(e)} style={{ width: '100%', height: 220 }} contentFit="cover" accessibilityLabel={tr('Foto de un ave por reconocer')} />
+      <Image source={fuenteFoto(e)} recyclingKey={claveFoto(fuenteFoto(e))} style={{ width: '100%', height: 220 }} contentFit="cover" accessibilityLabel={tr('Foto de un ave por reconocer')} />
       <View style={{ padding: 12, gap: 8 }}>
         <Text style={{ fontSize: 17, fontWeight: '800', color: color.texto }}>¿Qué ave es?</Text>
         <Text style={{ fontSize: 13, color: color.textoSuave }}>

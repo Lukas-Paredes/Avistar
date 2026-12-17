@@ -8,6 +8,7 @@ import { Text } from '../componentes/Texto';
 import { especie, fuenteFoto } from '../datos';
 import { color, ORDEN_TEMAS, TEMAS, type IdTema } from '../tema';
 import { t as tr } from '../i18n';
+import { claveFoto } from '../componentes/claveFoto';
 
 export default function Colores() {
   const { ajustes, cambiar, noche } = useAjustes();
@@ -30,7 +31,7 @@ export default function Colores() {
             borderWidth: enUso ? 2 : 1, borderColor: enUso ? color.bosque : color.borde }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
               <View style={{ width: 56, height: 56, borderRadius: 99, overflow: 'hidden', backgroundColor: color.borde }}>
-                {foto && <Image source={foto} style={{ width: 56, height: 56 }} contentFit="cover" />}
+                {foto && <Image source={foto} recyclingKey={claveFoto(foto)} style={{ width: 56, height: 56 }} contentFit="cover" />}
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={{ fontSize: 18, fontWeight: '800', color: color.texto }}>{t.nombre}</Text>

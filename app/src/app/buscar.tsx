@@ -19,6 +19,7 @@ import {
 import { FOTOS_LUGARES } from '../datos/reales/lugares_fotos.generado';
 import { color } from '../tema';
 import { t as tr } from '../i18n';
+import { claveFoto } from '../componentes/claveFoto';
 
 const fotoDeLugar = (id?: string) => {
   const a = id ? fichaLugar(id)?.foto?.archivo : undefined;
@@ -52,7 +53,7 @@ function Baldosa({ titulo, cuenta, ave, onPress }: { titulo: string; cuenta: num
       style={{ width: '48.5%', height: 64, flexDirection: 'row', alignItems: 'center', borderRadius: 14, overflow: 'hidden', backgroundColor: color.tarjeta,
         borderWidth: 1, borderColor: color.borde }}>
       <View style={{ width: 64, height: 64, backgroundColor: color.osc, alignItems: 'center', justifyContent: 'center' }}>
-        {ave ? <Image source={fuenteFoto(ave)} style={{ width: 64, height: 64 }} contentFit="cover" />
+        {ave ? <Image source={fuenteFoto(ave)} recyclingKey={claveFoto(fuenteFoto(ave))} style={{ width: 64, height: 64 }} contentFit="cover" />
           : <Ionicons name="albums" size={24} color={color.acentoClaro} />}
       </View>
       <View style={{ flex: 1, paddingHorizontal: 10 }}>
@@ -105,7 +106,7 @@ export default function Explorar() {
               accessibilityLabel={tr(l.properties.nombre)}
               style={{ flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: color.tarjeta, borderRadius: 16, padding: 8, borderWidth: 1, borderColor: color.borde }}>
               <View style={{ width: 56, height: 56, borderRadius: 12, overflow: 'hidden', backgroundColor: color.osc }}>
-                {fotoDeLugar(l.properties.id) && <Image source={fotoDeLugar(l.properties.id)} style={{ width: 56, height: 56 }} contentFit="cover" />}
+                {fotoDeLugar(l.properties.id) && <Image source={fotoDeLugar(l.properties.id)} recyclingKey={claveFoto(fotoDeLugar(l.properties.id))} style={{ width: 56, height: 56 }} contentFit="cover" />}
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={{ fontSize: 16, fontWeight: '700', color: color.texto }} numberOfLines={2}>{l.properties.nombre}</Text>
@@ -141,7 +142,7 @@ export default function Explorar() {
               <Pressable key={r} onPress={() => router.push(`/region/${slug(r)}`)} accessibilityRole="button"
                 accessibilityLabel={tr(`${nombreCorto(r)}, ${n} lugares, ${ids.size} aves${km != null ? `, ${textoDistancia(km)}` : ''}`)}
                 style={({ pressed }) => ({ height: 168, borderRadius: 22, overflow: 'hidden', backgroundColor: color.osc, opacity: pressed ? 0.9 : 1 })}>
-                {f && <Image source={f} style={{ position: 'absolute', width: '100%', height: '100%' }} contentFit="cover" />}
+                {f && <Image source={f} recyclingKey={claveFoto(f)} style={{ position: 'absolute', width: '100%', height: '100%' }} contentFit="cover" />}
                 {km != null && (
                   <View style={{ position: 'absolute', top: 10, right: 10, flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: color.tarjeta,
                     borderRadius: 99, paddingHorizontal: 10, paddingVertical: 5 }}>

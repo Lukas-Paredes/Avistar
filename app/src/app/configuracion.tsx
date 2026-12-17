@@ -16,6 +16,7 @@ import { Text } from '../componentes/Texto';
 import { especie, fuenteFoto, lugar } from '../datos';
 import { color, ORDEN_TEMAS, TEMAS } from '../tema';
 import { t as tr } from '../i18n';
+import { claveFoto } from '../componentes/claveFoto';
 
 type Icono = React.ComponentProps<typeof Ionicons>['name'];
 const toque = () => { if (Platform.OS !== 'web') Haptics.selectionAsync().catch(() => {}); };
@@ -78,7 +79,7 @@ export default function Configuracion() {
                 style={{ width: ladoPlumaje, gap: 5, opacity: bloqueada ? 0.45 : 1 }}>
                 <View style={{ width: ladoPlumaje, height: ladoPlumaje, borderRadius: 18, overflow: 'hidden', backgroundColor: color.borde,
                   borderWidth: 3, borderColor: enUso ? color.acento : 'transparent' }}>
-                  {foto && <Image source={foto} style={{ flex: 1 }} contentFit="cover" />}
+                  {foto && <Image source={foto} recyclingKey={claveFoto(foto)} style={{ flex: 1 }} contentFit="cover" />}
                   <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 10, flexDirection: 'row' }}>
                     {t.plumaje.map((c, i) => <View key={i} style={{ flex: 1, backgroundColor: c }} />)}
                   </View>
