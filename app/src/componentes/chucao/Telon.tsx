@@ -13,18 +13,25 @@ export function Telon({ ancho, alto, quieto = false }: { ancho: number; alto: nu
   useEffect(() => {
     if (quieto) return;
     const t = setTimeout(() => {
-      Animated.timing(abre, { toValue: 1, duration: 900, easing: Easing.inOut(Easing.cubic), useNativeDriver: true }).start();
-    }, 250);
+      Animated.timing(abre, { toValue: 1, duration: 950, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
+    }, 150);
     return () => clearTimeout(t);
   }, [abre, quieto]);
   const mitad = ancho / 2 + 6;
   const pliegues = Math.max(4, Math.round(mitad / 26));
+  // Al abrirse, cada paño se recoge hacia su lado (se angosta, los pliegues se juntan) y queda una franja
+  // delgada en el borde, como en un teatro de verdad. Revisado cuadro a cuadro el 17 dic.
+  const FRANJA = 10;
+  const RECOGIDO = 0.3;
   const pano = (lado: 'izq' | 'der') => {
     const signo = lado === 'izq' ? -1 : 1;
     return (
       <Animated.View pointerEvents="none" style={{ position: 'absolute', top: 0, bottom: 0, width: mitad, [lado === 'izq' ? 'left' : 'right']: -6,
-        backgroundColor: TELA, overflow: 'hidden',
-        transform: [{ translateX: abre.interpolate({ inputRange: [0, 1], outputRange: [0, signo * (mitad + 12)] }) }] }}>
+        backgroundColor: TELA, overflow: 'hidden', transformOrigin: lado === 'izq' ? 'left' : 'right',
+        transform: [
+          { translateX: abre.interpolate({ inputRange: [0, 1], outputRange: [0, signo * (mitad * RECOGIDO - FRANJA - 6)] }) },
+          { scaleX: abre.interpolate({ inputRange: [0, 1], outputRange: [1, RECOGIDO] }) },
+        ] }}>
         {Array.from({ length: pliegues }, (_, i) => (
           <View key={i} style={{ position: 'absolute', top: 0, bottom: 0, left: (i + 0.5) * (mitad / pliegues) - 5, width: 10, backgroundColor: PLIEGUE, opacity: 0.55 }} />
         ))}
