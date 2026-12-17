@@ -10,7 +10,8 @@ import { useEstado } from '../almacen/Estado';
 import { useMisFotos } from '../almacen/MisFotos';
 import { especies, fuenteFoto, lugar, proporcionFoto } from '../datos';
 import type { Especie } from '../datos/tipos';
-import { color } from '../tema';
+import { color, temaActual } from '../tema';
+import { Chucao } from './chucao/Chucao';
 import { FotoAve } from './FotoAve';
 import { FotoSinCorte } from './FotoSinCorte';
 import { nombreCortoLugar } from './Papel';
@@ -40,13 +41,14 @@ export function Sello({ oido, linea1, fecha, tam }: { oido: boolean; linea1: str
   const c = oido ? AZUL : VERDE;
   const chico = tam < 60;
   const grande = tam >= 80;
+  // Nombres largos ("Huerquehue") se achican en vez de cortarse a media palabra.
   const fs = chico ? 7.5 : grande ? Math.round(tam * 0.12) : 8.5;
   return (
     <View pointerEvents="none" style={{ position: 'absolute', right: 5, bottom: 5, width: tam, height: tam, borderRadius: tam / 2,
       borderWidth: grande ? 4 : 2.5, borderColor: c, borderStyle: oido ? 'dashed' : 'solid', backgroundColor: 'rgba(255,255,255,0.86)',
       alignItems: 'center', justifyContent: 'center', padding: 3, transform: [{ rotate: '-14deg' }] }}>
       <Ionicons name={oido ? 'ear-outline' : 'eye-outline'} size={grande ? 22 : 14} color={c} />
-      <Text style={{ fontSize: fs, fontWeight: '800', color: c, textAlign: 'center', lineHeight: fs + 1.5 }} numberOfLines={chico ? 1 : 2}>{linea1}</Text>
+      <Text style={{ fontSize: fs, fontWeight: '800', color: c, textAlign: 'center', lineHeight: fs + 1.5 }} numberOfLines={chico ? 1 : 2} adjustsFontSizeToFit minimumFontScale={0.7}>{linea1}</Text>
       <Text style={{ fontSize: fs, fontWeight: '800', color: c, textAlign: 'center', lineHeight: fs + 1.5 }}>{fecha}</Text>
     </View>
   );
@@ -66,10 +68,10 @@ export function LaminaPostal({ especie: e, lugarTexto, fecha, oido, miFoto, nume
   return (
     <View style={{ width: '100%', aspectRatio: 4 / 5, borderRadius: 10, borderWidth: 2, borderColor: color.osc, backgroundColor: '#FFFDF6', padding: 12, gap: 8 }}>
       <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8 }}>
-        <Text style={{ fontSize: 15, fontWeight: '800', color: color.tierra, fontVariant: ['tabular-nums'] }}>N° {n}</Text>
+        <Text style={{ fontSize: 15, fontWeight: '800', color: temaActual.id === 'noche' ? '#8A4A26' : color.tierra, fontVariant: ['tabular-nums'] }}>N° {n}</Text>
         <Text style={{ flex: 1, fontSize: 24, fontWeight: '800', lineHeight: 27, color: '#1E2B57' }} numberOfLines={2}>{e.nombre_comun}</Text>
       </View>
-      <View style={{ flex: 1, padding: 6, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: color.borde }}>
+      <View style={{ flex: 1, padding: 6, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E3E2DA' }}>
         {miFoto ? <Image source={{ uri: miFoto }} style={{ flex: 1 }} contentFit="cover" accessibilityLabel={`Tu foto de ${e.nombre_comun}`} />
           : fuenteFoto(e) ? <FotoSinCorte source={fuenteFoto(e)!} proporcion={proporcionFoto(e.id)} style={{ flex: 1 }} />
           : <View style={{ flex: 1 }}><FotoAve especie={e} vista={false} atenuar={false} alto={260} redondeo={0} /></View>}
@@ -81,12 +83,20 @@ export function LaminaPostal({ especie: e, lugarTexto, fecha, oido, miFoto, nume
           </View>
         )}
       </View>
-      <View style={{ gap: 2 }}>
-        <Text style={{ fontSize: 13, color: '#1E2B57' }} numberOfLines={1}>{oido ? 'La escuché' : 'La vi'} en {lugarTexto} · {f}</Text>
-        <Text style={{ fontSize: 11, color: color.textoSuave }} numberOfLines={1}>Ave n° {numeroAlbum} de mi álbum · avistar</Text>
-        <Text style={{ fontSize: 10, color: color.textoSuave }} numberOfLines={1}>
-          {miFoto ? 'Foto: mía' : e.foto ? `Foto: ${e.foto.autor}, ${e.foto.licencia}` : ''}
-        </Text>
+      {/* Pie: dónde y cuándo, y la marca (chucao + Avistar) para que la postal se reconozca al compartirla.
+          Colores fijos: la postal es papel claro también en Noche de cóndor. */}
+      <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 8 }}>
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text style={{ fontSize: 13, color: '#1E2B57' }} numberOfLines={1}>{oido ? 'La escuché' : 'La vi'} en {lugarTexto} · {f}</Text>
+          <Text style={{ fontSize: 11, color: '#545A6B' }} numberOfLines={1}>Ave n° {numeroAlbum} de mi álbum</Text>
+          <Text style={{ fontSize: 10, color: '#545A6B' }} numberOfLines={1}>
+            {miFoto ? 'Foto: mía' : e.foto ? `Foto: ${e.foto.autor}, ${e.foto.licencia}` : ''}
+          </Text>
+        </View>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 2 }} accessible accessibilityLabel="Avistar">
+          <Chucao tamano={34} borde="#FFFDF6" parpadea={false} />
+          <Text style={{ fontSize: 17, fontWeight: '800', color: '#1E2B57' }}>Avistar</Text>
+        </View>
       </View>
     </View>
   );

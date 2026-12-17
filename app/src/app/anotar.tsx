@@ -312,7 +312,7 @@ export default function Anotar() {
                 <Text style={{ fontSize: 13, fontWeight: '700', color: color.textoSuave }}>¿Cómo fue?</Text>
                 <View style={{ flexDirection: 'row', gap: 8 }}>
                   {([['vi', 'eye-outline', 'La vi'], ['oi', 'ear-outline', 'La escuché']] as const).map(([v, ic, t]) => (
-                    <Pressable key={v} onPress={() => setComo(v)} accessibilityRole="radio" accessibilityState={{ selected: como === v }} accessibilityLabel={t}
+                    <Pressable key={v} onPress={() => setComo(v)} accessibilityRole="radio" accessibilityState={{ checked: como === v, selected: como === v }} accessibilityLabel={t}
                       style={{ flex: 1, minHeight: 52, borderRadius: 14, borderWidth: 1.5, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8,
                         borderColor: como === v ? color.activo : color.borde, backgroundColor: como === v ? color.activo : 'transparent' }}>
                       <Ionicons name={ic} size={20} color={como === v ? color.activoTexto : color.texto} />

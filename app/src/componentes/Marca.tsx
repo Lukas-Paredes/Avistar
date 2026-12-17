@@ -27,8 +27,9 @@ export function Pluma({ alto = 30, colores, raquis }: { alto?: number; colores?:
 }
 
 /**
- * Logo: chucao hecho por Lucas con Gemini (16 dic 2026), a partir de fotos CC0 (ver /mnt/project-files/logo/ORIGEN.txt).
- * assets/logo.png = chucao en color, fondo transparente. Se usa en la bienvenida y en Explorar. El ícono de la app está aparte, en app.json (assets/icon.png y android-icon-*.png).
+ * Logo: el chucao de Avistar dibujado por nosotros en SVG (herramientas/formas_chucao.py), con patitas.
+ * assets/logo.png = chucao en color, fondo transparente. El ícono de la app está aparte, en app.json (assets/icon.png y android-icon-*.png).
+ * Regla de marca: siempre "Avistar" con A mayúscula, en la letra de títulos (Dosis, "Ruteado"); el cartel de la entrada va en mayúsculas.
  */
 const LOGO_IMAGEN: number | null = require('../../assets/logo.png');
 /** Silueta blanca del chucao, para ir sobre fondos oscuros (marco de compartir). */

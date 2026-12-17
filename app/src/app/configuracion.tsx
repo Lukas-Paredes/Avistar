@@ -70,7 +70,7 @@ export default function Configuracion() {
             const enUso = ajustes.paleta === id;
             return (
               <Pressable key={id} disabled={bloqueada} onPress={() => { toque(); cambiar({ paleta: id }); }}
-                accessibilityRole="radio" accessibilityState={{ selected: enUso, disabled: bloqueada }} accessibilityLabel={`Plumaje ${t.nombre}`}
+                accessibilityRole="radio" accessibilityState={{ checked: enUso, selected: enUso, disabled: bloqueada }} accessibilityLabel={`Plumaje ${t.nombre}`}
                 style={{ width: ladoPlumaje, gap: 5, opacity: bloqueada ? 0.45 : 1 }}>
                 <View style={{ width: ladoPlumaje, height: ladoPlumaje, borderRadius: 18, overflow: 'hidden', backgroundColor: color.borde,
                   borderWidth: 3, borderColor: enUso ? color.acento : 'transparent' }}>

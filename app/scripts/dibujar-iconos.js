@@ -9,7 +9,7 @@ const SVG = path.join(__dirname, '..', 'assets', 'fuente-svg');
 const SAL = path.join(__dirname, '..', 'assets');
 const TAMANOS = {
   icon: 1024, 'android-icon-foreground': 1024, 'android-icon-background': 1024, 'android-icon-monochrome': 1024,
-  'splash-icon': 1024, favicon: 196, logo: 512, logo_blanco: 256,
+  'splash-icon': 1024, favicon: 196, logo: 512, logo_blanco: 256, notificacion: 96,
 };
 
 (async () => {
