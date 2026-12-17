@@ -5,7 +5,6 @@
 // nada se redibuja mientras anima, así no se traba en teléfonos lentos. Se mueve a saltitos, como stop motion.
 // Mientras tanto se cargan las listas pesadas. Con "menos movimiento" queda quieta y espera el toque.
 import { useEffect, useRef, useState } from 'react';
-import { cambiarPrefs, leerPrefs, prefsListas } from '../../almacen/Preferencias';
 import { Animated, Easing, Image, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useMenosMovimiento } from '../../almacen/MenosMovimiento';
 import { especiesDelSur } from '../../datos';
@@ -67,10 +66,8 @@ export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
   const [cargado, setCargado] = useState(false);
   const [dibujado, setDibujado] = useState(false);
   const saliendo = useRef(false);
-  // La entrada completa (con 'Toca para comenzar') es solo la primera vez. Después la app entra sola apenas cargó
-  // (el sol alcanza a subir un poco) y un toque la salta: nadie quiere 6 segundos de espera cada vez (crítica de Matías).
-  const [rapida, setRapida] = useState<boolean | null>(null);
-  useEffect(() => { prefsListas.then(() => setRapida(!!leerPrefs().introVista)); }, []);
+  // La entrada se ve entera cada vez (Lucas, 17 dic: el atajo de la segunda vez la cortaba a la mitad).
+  // Un toque la salta en cualquier momento una vez que las listas cargaron.
 
   useEffect(() => {
     const tarea = setTimeout(() => {
@@ -118,13 +115,7 @@ export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dibujado, menos]);
 
-  const puede = (listo || rapida === true) && cargado;
-  useEffect(() => {
-    if (rapida !== true || !cargado || !dibujado) return;
-    const t = setTimeout(() => salir(), 1400);
-    return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [rapida, cargado, dibujado]);
+  const puede = listo && cargado;
   useEffect(() => {
     if (!puede || menos) return;
     const loop = Animated.loop(Animated.sequence([
@@ -138,7 +129,6 @@ export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
   const salir = () => {
     if (!puede || saliendo.current) return;
     saliendo.current = true;
-    cambiarPrefs({ introVista: true });
     Animated.timing(todo, { toValue: 0, duration: 400, useNativeDriver: true }).start(() => alTerminar());
   };
 
