@@ -117,14 +117,15 @@ export const nivelColor = {
 };
 aplicarTema('siete');
 
-/** Letras: Bricolage Grotesque para títulos y números, Figtree para el resto (SIL OFL). */
+/** Letras: Dosis (cartel de parque, ruteada en madera) para títulos y negritas, Figtree para el texto (SIL OFL). */
 export const fuente: Record<string, string> = {
-  titulo: 'BricolageGrotesque_800ExtraBold',
-  subtitulo: 'BricolageGrotesque_600SemiBold',
+  // Letra de cartel de parque (Dosis): redonda, como ruteada en madera. Va en títulos, subtítulos y negritas.
+  titulo: 'Dosis_800ExtraBold',
+  subtitulo: 'Dosis_700Bold',
   normal: 'Figtree_400Regular',
   media: 'Figtree_500Medium',
-  semi: 'Figtree_600SemiBold',
-  negrita: 'Figtree_700Bold',
+  semi: 'Dosis_700Bold',
+  negrita: 'Dosis_700Bold',
   cursiva: 'Figtree_400Regular_Italic',
 };
 /** "Letra más fácil de leer": Atkinson Hyperlegible para el texto (los títulos siguen igual). */

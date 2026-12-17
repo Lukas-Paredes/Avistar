@@ -12,6 +12,7 @@ import { avesParaVerAhora, lugaresDeRegion, lugaresDelSur, PILOTO } from '../../
 import { muroDeMuestra } from '../../datos/pajarera';
 import { hojaDelMes } from '../../datos/temporada';
 import { Text } from '../Texto';
+import { CartelMadera } from './CartelMadera';
 
 const CAPAS = {
   fondo: require('../../../assets/maqueta/fondo.webp'),
@@ -226,8 +227,10 @@ export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
           <Animated.View pointerEvents="none" style={[capa, { backgroundColor: '#1B2240', opacity: noche }]} />
           <Animated.Image source={CAPAS.estrellas} style={[capa, { opacity: estrellas }]} />
         </View>
-        <Animated.View pointerEvents="none" style={{ position: 'absolute', top: H * 0.09, left: 0, right: 0, alignItems: 'center', opacity: marca }}>
-          <Text style={{ fontSize: 44, fontWeight: '800', color: '#2A1C14', letterSpacing: -0.5 }}>Avistar</Text>
+        {/* El cartel de madera baja colgado de sus hilos y se mece un poquito, como el chucao. */}
+        <Animated.View pointerEvents="none" style={{ position: 'absolute', top: H * 0.08, left: 0, right: 0, alignItems: 'center', opacity: marca,
+          transform: [{ translateY: marca.interpolate({ inputRange: [0, 1], outputRange: [-H * 0.3, 0] }) }, { rotate: giroSol }] }}>
+          <CartelMadera hilo={HILO} alturaHilo={H} />
         </Animated.View>
         <Animated.View pointerEvents="none" style={{ position: 'absolute', bottom: Math.max(28, H * 0.04), left: 0, right: 0, alignItems: 'center',
           opacity: puede ? tap : 0, transform: [{ scale: latido.interpolate({ inputRange: [0, 1], outputRange: [1, 1.05] }) }] }}>
