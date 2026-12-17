@@ -45,6 +45,8 @@ jobs:
       # Solo arm64-v8a (casi todos los teléfonos Android actuales): la APK de prueba pesa menos de la mitad.
       - run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a
         working-directory: app/android
+      # Sin "artifact" de Actions: cada copia pesaba 67 MB y en dos días se llenó el almacenamiento gratis (0,5 GB).
+      # La APK se publica solo en la Release apk-prueba (enlace fijo), que no cuenta para ese cupo.
       - name: Publicar con enlace directo (Releases)
         if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
         working-directory: .
