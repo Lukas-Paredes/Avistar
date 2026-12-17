@@ -5,6 +5,7 @@
 import { Image } from 'expo-image';
 import { useState } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { t as tr } from '../i18n';
 
 const MINIMO_VISIBLE = 0.6;
 
@@ -32,7 +33,7 @@ export function FotoSinCorte({ source, proporcion, style, opacidad = 1, etiqueta
   }
   const deja = medida && (medida.w < caja!.w - 1 || medida.h < caja!.h - 1);
   return (
-    <View style={[{ overflow: 'hidden' }, style]} accessibilityLabel={etiqueta}
+    <View style={[{ overflow: 'hidden' }, style]} accessibilityLabel={tr(etiqueta)}
       onLayout={(e) => { const { width, height } = e.nativeEvent.layout; setCaja({ w: width, h: height }); }}>
       {deja && (
         <>

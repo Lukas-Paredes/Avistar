@@ -10,6 +10,7 @@ import { useMenosMovimiento } from '../../almacen/MenosMovimiento';
 import { temaActual } from '../../tema';
 import { Text } from '../Texto';
 import formas from './formas.json';
+import { t as tr } from '../../i18n';
 
 const C = formas.chucao;
 export type Pose = keyof typeof C.poses;
@@ -103,40 +104,40 @@ export function Chucao({
 
   return (
     <Animated.View style={[{ width: tamano, height: tamano, transform: animacion === 'buscar' || !animacion ? transform : [...transform, { scaleX: giro }] }, style]}
-      accessible={!!etiqueta} accessibilityLabel={etiqueta} importantForAccessibility={etiqueta ? 'yes' : 'no-hide-descendants'}>
+      accessible={!!etiqueta} accessibilityLabel={tr(etiqueta)} importantForAccessibility={etiqueta ? 'yes' : 'no-hide-descendants'}>
       <Svg width={tamano} height={tamano} viewBox="0 0 100 100">
         <Defs><ClipPath id={id}><Path d={C.cuerpo} /></ClipPath></Defs>
         <G transform="translate(5 5) scale(0.9)">
-          <Path d={C.colaAtras.d} transform={`translate(${C.colaAtras.x} ${C.colaAtras.y}) rotate(${p.colaAtras})`} fill={t('colaAtras')} stroke={fondo} strokeWidth={1.6} />
-          <Path d={C.colaFrente.d} transform={`translate(${C.colaFrente.x} ${C.colaFrente.y}) rotate(${p.colaFrente})`} fill={t('cuerpo')} stroke={fondo} strokeWidth={1.6} />
+          <Path d={C.colaAtras.d} transform={`translate(${C.colaAtras.x} ${C.colaAtras.y}) rotate(${p.colaAtras})`} fill={tr('colaAtras')} stroke={fondo} strokeWidth={1.6} />
+          <Path d={C.colaFrente.d} transform={`translate(${C.colaFrente.x} ${C.colaFrente.y}) rotate(${p.colaFrente})`} fill={tr('cuerpo')} stroke={fondo} strokeWidth={1.6} />
           {patas && (
             <G stroke={pata} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" fill="none">
               <Path d="M55 79 L53 93 M53 93 L47 94 M53 93 L59 94" />
               <Path d="M65 79 L66 93 M66 93 L60 94 M66 93 L72 94" />
             </G>
           )}
-          <Path d={C.cuerpo} fill={t('cuerpo')} />
+          <Path d={C.cuerpo} fill={tr('cuerpo')} />
           {!tinta && (
             <G clipPath={`url(#${id})`}>
-              <Path d={C.flancos} fill={t('flancos')} />
-              <Ellipse cx={C.mejilla.cx} cy={C.mejilla.cy} rx={C.mejilla.rx} ry={C.mejilla.ry} fill={t('mejilla')} />
-              <Path d={C.pecho} fill={t('pecho')} />
-              {C.zigzag.map((d) => <Path key={d} d={d} stroke={t('zigzag')} strokeWidth={1.7} fill="none" strokeLinejoin="round" strokeLinecap="round" />)}
+              <Path d={C.flancos} fill={tr('flancos')} />
+              <Ellipse cx={C.mejilla.cx} cy={C.mejilla.cy} rx={C.mejilla.rx} ry={C.mejilla.ry} fill={tr('mejilla')} />
+              <Path d={C.pecho} fill={tr('pecho')} />
+              {C.zigzag.map((d) => <Path key={d} d={d} stroke={tr('zigzag')} strokeWidth={1.7} fill="none" strokeLinejoin="round" strokeLinecap="round" />)}
               {/* Ala plegada: un tono más oscuro que el cuerpo, con dos plumas marcadas */}
               <Path d="M51 44 C61 43 67 53 65 63 C63 72 53 75 44 71 C39 67 41 52 51 44 Z" fill="rgba(35,22,12,0.30)" />
               <Path d="M45 63 C51 66 57 66 62 62 M44 56 C50 59 56 59 62 55" stroke="rgba(255,255,255,0.22)" strokeWidth={1.4} fill="none" strokeLinecap="round" />
             </G>
           )}
-          {!tinta && <Path d={C.ceja} stroke={t('ceja')} strokeWidth={3.2} fill="none" strokeLinecap="round" />}
-          <Path d={C.pico} fill={t('pico')} />
+          {!tinta && <Path d={C.ceja} stroke={tr('ceja')} strokeWidth={3.2} fill="none" strokeLinecap="round" />}
+          <Path d={C.pico} fill={tr('pico')} />
           {cerrado
             ? <Path d={C.ojoCerrado} stroke={tinta ? fondo : t('pupila')} strokeWidth={2.2} fill="none" strokeLinecap="round" />
             : tinta
               ? <Circle cx={70.5} cy={38} r={4} fill={fondo} />
               : <>
-                <Circle cx={e.cx} cy={e.cy} r={e.r} fill={t('ojo')} />
-                <Circle cx={e.pupila.cx} cy={e.pupila.cy} r={e.pupila.r} fill={t('pupila')} />
-                <Circle cx={e.brillo.cx} cy={e.brillo.cy} r={e.brillo.r} fill={t('ojo')} />
+                <Circle cx={e.cx} cy={e.cy} r={e.r} fill={tr('ojo')} />
+                <Circle cx={e.pupila.cx} cy={e.pupila.cy} r={e.pupila.r} fill={tr('pupila')} />
+                <Circle cx={e.brillo.cx} cy={e.brillo.cy} r={e.brillo.r} fill={tr('ojo')} />
               </>}
         </G>
       </Svg>
@@ -147,7 +148,7 @@ export function Chucao({
 /** Marca escrita en un color: chucao silueta + "avistar". Para encabezados y el sello de compartir. */
 export function MarcaTinta({ alto = 28, tinta = '#FFFFFF', fondo }: { alto?: number; tinta?: string; fondo: string }) {
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }} accessible accessibilityLabel="Avistar">
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }} accessible accessibilityLabel={tr('Avistar')}>
       <Chucao tamano={alto * 1.35} tinta={tinta} borde={fondo} />
       <Text style={{ fontWeight: '800', fontSize: alto * 0.8, color: tinta }}>Avistar</Text>
     </View>

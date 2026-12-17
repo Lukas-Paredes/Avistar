@@ -4,8 +4,9 @@
 // Cada vez que se abre la app se borran los avisos pendientes y se programan con datos frescos.
 // Nada sale del teléfono. Solo si la persona dijo que sí.
 import * as Notifications from 'expo-notifications';
+import { t as tr } from '../i18n';
 import { Platform } from 'react-native';
-import { lugar, lugaresVisibles, MESES } from '../datos';
+import { lugar, lugaresVisibles, MESES, mesMin } from '../datos';
 import { avesDelLugar, esDestacado, regionDe } from '../datos/explorar';
 import { despedidas, llegadas } from '../datos/temporada';
 import { nombreSinTipo } from '../componentes/Cercania';
@@ -52,7 +53,7 @@ function textoTemporada(mes: number, vistas: Set<string>) {
   const llega = llegadas(mes).find((e) => !vistas.has(e.id));
   if (llega) return { title: `Llegó ${llega.nombre_comun.toLowerCase()} al sur`, body: 'Viene a pasar la temporada. Mira dónde es más fácil verla.', url: `/ave/${llega.id}` };
   const seVa = despedidas(mes).find((e) => !vistas.has(e.id));
-  if (seVa) return { title: `${seVa.nombre_comun} se va pronto`, body: `Después de ${MESES[mes - 1].toLowerCase()} es difícil verla. Mira dónde está ahora.`, url: `/ave/${seVa.id}` };
+  if (seVa) return { title: `${seVa.nombre_comun} se va pronto`, body: `Después de ${mesMin(mes - 1)} es difícil verla. Mira dónde está ahora.`, url: `/ave/${seVa.id}` };
   // Si no llega ni se va nadie, no hay aviso: mejor silencio que ruido.
   return null;
 }
@@ -87,7 +88,7 @@ export async function programarAvisos(vistas: Set<string>) {
     for (const [cuando, c] of [[lunes, a], [jueves, b]] as const) {
       if (!c) continue;
       await Notifications.scheduleNotificationAsync({
-        content: { title: c.title, body: c.body, data: { url: c.url } },
+        content: { title: tr(c.title), body: tr(c.body), data: { url: c.url } },
         trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: cuando, channelId: 'avisos' },
       });
     }

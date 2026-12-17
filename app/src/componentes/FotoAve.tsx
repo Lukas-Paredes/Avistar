@@ -7,13 +7,14 @@ import { Text } from './Texto';
 import { fuenteFoto, proporcionFoto } from '../datos';
 import type { Especie } from '../datos/tipos';
 import { color } from '../tema';
+import { t as tr } from '../i18n';
 
 export function FotoAve({ especie, vista, alto = 96, redondeo = 12, atenuar = true }: { especie: Especie; vista: boolean; alto?: number; redondeo?: number; atenuar?: boolean }) {
   const foto = fuenteFoto(especie);
   return (
     <View
       accessible
-      accessibilityLabel={`${especie.nombre_comun}${foto ? '' : ', foto en camino'}${vista ? ', ya la viste' : ''}`}
+      accessibilityLabel={tr(`${especie.nombre_comun}${foto ? '' : ', foto en camino'}${vista ? ', ya la viste' : ''}`)}
       style={{ height: alto, borderRadius: redondeo, overflow: 'hidden', backgroundColor: vista ? color.bosqueClaro : '#ECE8E0' }}
     >
       {foto ? (

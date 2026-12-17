@@ -6,6 +6,7 @@ import pistasJson from './reales/pistas.json';
 import { especie, lugar, lugaresVisibles, presenciaDe, SENSIBLE_MIN_HA } from './index';
 import { PILOTO, regionesDe } from './explorar';
 import type { Especie, Nivel } from './tipos';
+import { enIngles, t as tr } from '../i18n';
 
 export type Sonido = 'silbido' | 'trino' | 'grito' | 'golpes' | 'bubu';
 export type Donde = 'suelo' | 'arbusto' | 'tronco' | 'arbol' | 'cielo' | 'agua';
@@ -145,24 +146,33 @@ export function ejemploDeSonido(s: Sonido, lugarId: string | null, mes: number):
 export function descripcionCorta(id: string): string | null {
   const p = PISTAS[id];
   if (!p?.revisada) return null;
-  const y = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} y ${xs[xs.length - 1]}`);
-  const PORTE: Record<Tamano, string> = {
+  const en = enIngles();
+  const y = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} ${en ? 'and' : 'y'} ${xs[xs.length - 1]}`);
+  const PORTE: Record<Tamano, string> = en ? {
+    chincol: 'Small, like a sparrow', zorzal: 'The size of a thrush', paloma: 'The size of a pigeon',
+    gallina: 'Large, like a hen', grande: 'Very large',
+  } : {
     chincol: 'Chica, como un chincol', zorzal: 'Del porte de un zorzal', paloma: 'Del porte de una paloma',
     gallina: 'Grande, como una gallina', grande: 'Muy grande',
   };
-  const DONDE: Record<Donde, string> = {
+  const DONDE: Record<Donde, string> = en ? {
+    suelo: 'on the ground', arbusto: 'in shrubs', tronco: 'clinging to trunks', arbol: 'high in the trees',
+    cielo: 'flying', agua: 'in the water or on the shore',
+  } : {
     suelo: 'en el suelo', arbusto: 'en arbustos', tronco: 'pegada a los troncos', arbol: 'arriba en los árboles',
     cielo: 'volando', agua: 'en el agua o la orilla',
   };
-  const SUENA: Record<Sonido, string> = {
+  const SUENA: Record<Sonido, string> = en ? {
+    silbido: 'whistles', trino: 'trills', grito: 'calls loudly', golpes: 'knocks on wood', bubu: 'makes a low "hoo-hoo"',
+  } : {
     silbido: 'silba', trino: 'trina', grito: 'grita fuerte', golpes: 'golpea la madera', bubu: 'hace un "bu-bu" grave',
   };
   const t = tamanoDe(id);
-  const colores = y(p.colores.map((c) => COLORES.find((x) => x.id === c)?.titulo.toLowerCase() ?? c));
+  const colores = y(p.colores.map((c) => { const ti = COLORES.find((x) => x.id === c)?.titulo; return ti ? tr(ti).toLowerCase() : c; }));
   const primera = [t ? PORTE[t] : '', colores].filter(Boolean).join(', ');
-  const anda = p.donde.length ? `Anda ${y(p.donde.slice(0, 2).map((d) => DONDE[d]))}` : '';
+  const anda = p.donde.length ? `${en ? 'Found' : 'Anda'} ${y(p.donde.slice(0, 2).map((d) => DONDE[d]))}` : '';
   const suena = p.sonido.length ? y(p.sonido.slice(0, 2).map((s) => SUENA[s])) : '';
-  const segunda = anda && suena ? `${anda} y ${suena}` : anda || (suena ? suena[0].toUpperCase() + suena.slice(1) : '');
+  const segunda = anda && suena ? `${anda} ${en ? 'and' : 'y'} ${suena}` : anda || (suena ? suena[0].toUpperCase() + suena.slice(1) : '');
   const frases = [primera, segunda].filter(Boolean).map((f) => f[0].toUpperCase() + f.slice(1) + '.');
   return frases.length ? frases.join(' ') : null;
 }

@@ -15,6 +15,7 @@ import { sonar, sonidosEncendidos } from '../almacen/Sonidos';
 import { Text } from '../componentes/Texto';
 import { especie, fuenteFoto, lugar } from '../datos';
 import { color, ORDEN_TEMAS, TEMAS } from '../tema';
+import { t as tr } from '../i18n';
 
 type Icono = React.ComponentProps<typeof Ionicons>['name'];
 const toque = () => { if (Platform.OS !== 'web') Haptics.selectionAsync().catch(() => {}); };
@@ -29,7 +30,7 @@ function Baldosa({ lado, icono, titulo, estado, encendida, centro, onPress, etiq
 }) {
   const on = encendida === true;
   return (
-    <Pressable onPress={() => { toque(); onPress(); }} accessibilityLabel={etiqueta}
+    <Pressable onPress={() => { toque(); onPress(); }} accessibilityLabel={tr(etiqueta)}
       accessibilityRole={encendida === undefined ? 'button' : 'switch'} accessibilityState={encendida === undefined ? undefined : { checked: on }}
       style={({ pressed }) => ({ width: lado, height: lado, borderRadius: 18, padding: 10, justifyContent: 'space-between',
         backgroundColor: on ? color.osc : color.tarjeta, borderWidth: on ? 0 : 1, borderColor: color.borde, transform: [{ scale: pressed ? 0.96 : 1 }] })}>
@@ -45,6 +46,9 @@ function Baldosa({ lado, icono, titulo, estado, encendida, centro, onPress, etiq
     </Pressable>
   );
 }
+
+// Nombres de idioma en su propio idioma (no se traducen), así cualquiera encuentra el suyo.
+const IDIOMAS = { auto: 'Auto', es: 'Español', en: 'English' } as const;
 
 export default function Configuracion() {
   const { ajustes, cambiar } = useAjustes();
@@ -70,7 +74,7 @@ export default function Configuracion() {
             const enUso = ajustes.paleta === id;
             return (
               <Pressable key={id} disabled={bloqueada} onPress={() => { toque(); cambiar({ paleta: id }); }}
-                accessibilityRole="radio" accessibilityState={{ checked: enUso, selected: enUso, disabled: bloqueada }} accessibilityLabel={`Plumaje ${t.nombre}`}
+                accessibilityRole="radio" accessibilityState={{ checked: enUso, selected: enUso, disabled: bloqueada }} accessibilityLabel={tr(`Plumaje ${t.nombre}`)}
                 style={{ width: ladoPlumaje, gap: 5, opacity: bloqueada ? 0.45 : 1 }}>
                 <View style={{ width: ladoPlumaje, height: ladoPlumaje, borderRadius: 18, overflow: 'hidden', backgroundColor: color.borde,
                   borderWidth: 3, borderColor: enUso ? color.acento : 'transparent' }}>
@@ -97,6 +101,9 @@ export default function Configuracion() {
           <Baldosa lado={lado} titulo={`Letra ${letra.t.toLowerCase()}`} etiqueta={`Tamaño de letra: ${letra.t}. Tocar para ${siguienteLetra.t}`}
             centro={<Text style={{ fontSize: letra.tam, lineHeight: letra.tam + 2, fontWeight: '800', color: color.bosque }}>Aa</Text>}
             estado={`${LETRAS.indexOf(letra) + 1}/3`} onPress={() => cambiar({ letra: siguienteLetra.v })} />
+          <Baldosa lado={lado} icono="language" titulo="Idioma" estado={IDIOMAS[ajustes.idioma]}
+            etiqueta={`Idioma: ${IDIOMAS[ajustes.idioma]}. Tocar para cambiar`}
+            onPress={() => cambiar({ idioma: ajustes.idioma === 'auto' ? 'es' : ajustes.idioma === 'es' ? 'en' : 'auto' })} />
           <Baldosa lado={lado} icono="glasses" titulo="Letra fácil de leer" estado={ajustes.legible ? 'Sí' : 'No'} encendida={ajustes.legible}
             etiqueta="Letra fácil de leer (Atkinson Hyperlegible)" onPress={() => cambiar({ legible: !ajustes.legible })} />
           <Baldosa lado={lado} icono={ajustes.sonidos ? 'volume-high' : 'volume-mute'} titulo="Sonidos de pajarito" estado={ajustes.sonidos ? 'Sí' : 'No'} encendida={ajustes.sonidos}
@@ -117,7 +124,7 @@ export default function Configuracion() {
                 const l = a.lugar ? lugar(a.lugar)?.properties.nombre : a.lugarTexto;
                 return `${a.fecha.slice(0, 10)}\t${e?.nombre_comun ?? a.especie}\t${e?.nombre_cientifico ?? ''}\t${l ?? ''}\t${a.como === 'oi' ? 'escuchada' : 'vista'}`;
               });
-              Share.share({ title: 'Mis avistamientos (Avistar)', message: ['Fecha\tAve\tNombre científico\tLugar\tCómo', ...lineas].join('\n') }).catch(() => {});
+              Share.share({ title: tr('Mis avistamientos (Avistar)'), message: ['Fecha\tAve\tNombre científico\tLugar\tCómo', ...lineas].join('\n') }).catch(() => {});
             }} />
           <Baldosa lado={lado} icono="ribbon" titulo="Créditos y licencias" etiqueta="Créditos y licencias" onPress={() => router.push('/creditos')} />
         </View>

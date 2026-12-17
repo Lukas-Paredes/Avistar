@@ -46,6 +46,8 @@ export const GRUPOS: Grupo[] = [
 
 type Indice = { e: Especie; nombre: string; otros: string[]; palabras: string[]; familia: string };
 let indice: Indice[] | null = null;
+/** Al cambiar de idioma cambian los nombres: se vuelve a armar el índice. */
+export const reiniciarBusqueda = () => { indice = null; };
 function armarIndice(especies: Especie[]) {
   indice = especies.map((e) => {
     const nombre = normalizar(e.nombre_comun);

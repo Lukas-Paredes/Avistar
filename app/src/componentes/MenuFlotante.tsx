@@ -7,6 +7,7 @@ import type { BottomTabBarProps } from 'expo-router/build/react-navigation/botto
 import { Platform, Pressable, View } from 'react-native';
 import { color } from '../tema';
 import { Text } from './Texto';
+import { t as tr } from '../i18n';
 
 const ICONOS: Record<string, keyof typeof Ionicons.glyphMap> = {
   index: 'compass-outline', album: 'book-outline', pajarera: 'people-outline',
@@ -35,7 +36,7 @@ export function MenuFlotante({ state, descriptors, emitter, navigateToTab, inset
           };
           return (
             <Pressable key={route.key} onPress={tocar} accessibilityRole="tab" accessibilityState={{ selected: activa }}
-              accessibilityLabel={titulo}
+              accessibilityLabel={tr(titulo)}
               style={{ flex: 1, minWidth: 48, minHeight: 48, borderRadius: 999, flexDirection: 'row', alignItems: 'center',
                 justifyContent: 'center', gap: 6, paddingHorizontal: 6, backgroundColor: activa ? color.osc : 'transparent' }}>
               <View style={{ alignItems: 'center' }}>
@@ -46,7 +47,7 @@ export function MenuFlotante({ state, descriptors, emitter, navigateToTab, inset
           );
         })}
       </View>
-      <Pressable onPress={() => router.push('/anotar')} accessibilityRole="button" accessibilityLabel="Marcar avistamiento"
+      <Pressable onPress={() => router.push('/anotar')} accessibilityRole="button" accessibilityLabel={tr('Marcar avistamiento')}
         style={{ height: 60, paddingHorizontal: 16, borderRadius: 30, backgroundColor: color.acento, flexDirection: 'row', gap: 4, alignItems: 'center', justifyContent: 'center', ...sombra }}>
         <Ionicons name="add" size={28} color={color.acentoTexto} />
         <Text style={{ fontSize: 16, fontWeight: '800', color: color.acentoTexto }}>Marcar</Text>

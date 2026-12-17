@@ -9,6 +9,7 @@ import type { Lugar } from '../datos/tipos';
 import { color } from '../tema';
 import { FotoLugar } from './Tarjetas';
 import { Text } from './Texto';
+import { t as tr } from '../i18n';
 
 /** Nombre corto para listas: sin "Parque Nacional", "Sitio RHRAP", etc. (la categoría se muestra aparte). */
 export const nombreSinTipo = (n: string) =>
@@ -32,7 +33,7 @@ export function CuadroLugar({ lugar, km, detalle }: { lugar: Lugar; km?: number;
   const p = lugar.properties;
   const abajo = [km != null ? textoDistancia(km) : null, detalle ?? (km != null ? null : nombreCorto(p.region.split(',')[0]))].filter(Boolean).join(' · ');
   return (
-    <Pressable onPress={() => router.push(`/lugar/${p.id}`)} accessibilityRole="button" accessibilityLabel={`${p.nombre}, ${abajo}`}
+    <Pressable onPress={() => router.push(`/lugar/${p.id}`)} accessibilityRole="button" accessibilityLabel={tr(`${p.nombre}, ${abajo}`)}
       style={({ pressed }) => ({ width: '47%', flexGrow: 1, maxWidth: '49%', backgroundColor: color.tarjeta, borderRadius: 18, overflow: 'hidden',
         borderWidth: 1, borderColor: color.borde, opacity: pressed ? 0.85 : 1 })}>
       <FotoLugar lugar={lugar} alto={104} sinTexto />
@@ -87,7 +88,7 @@ export function BotonCercania({ texto = 'Ver los más cercanos a ti' }: { texto?
   return (
     <View style={{ gap: 6 }}>
       <Pressable onPress={pedir} disabled={buscando} accessibilityRole="button"
-        accessibilityLabel={`${texto}. Usa tu ubicación solo en el teléfono`}
+        accessibilityLabel={tr(`${texto}. Usa tu ubicación solo en el teléfono`)}
         style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 48, borderRadius: 14,
           borderWidth: 1.5, borderColor: color.activo, backgroundColor: color.tarjeta, opacity: pressed || buscando ? 0.7 : 1 })}>
         <Ionicons name="navigate-outline" size={18} color={color.bosque} />

@@ -6,6 +6,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Pressable, ScrollView, View } from 'react-native';
 import { color } from '../tema';
 import { Text } from './Texto';
+import { t as tr } from '../i18n';
 
 type Opcion<K extends string> = readonly [K, string] | readonly [K, string, number | undefined];
 
@@ -65,7 +66,7 @@ export function Segmentos<K extends string>({ opciones, valor, onCambio }: {
 const DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
 export function DiaCalendario({ fecha, activo, etiqueta, arriba, onPress }: { fecha: Date; activo: boolean; etiqueta: string; arriba?: string; onPress: () => void }) {
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: activo }} accessibilityLabel={etiqueta}
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ selected: activo }} accessibilityLabel={tr(etiqueta)}
       style={{ width: 56, minHeight: 64, borderRadius: 14, alignItems: 'center', justifyContent: 'center', gap: 1,
         backgroundColor: activo ? color.osc : color.tarjeta, borderWidth: 1, borderColor: activo ? color.osc : color.borde }}>
       <Text style={{ fontSize: 12, fontWeight: '700', color: activo ? color.acentoClaro : color.textoSuave }}>{arriba ?? DIAS[fecha.getDay()]}</Text>

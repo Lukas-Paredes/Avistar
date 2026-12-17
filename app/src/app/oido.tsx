@@ -13,6 +13,7 @@ import { Text } from '../componentes/Texto';
 import { mesActual } from '../datos';
 import { avesParaVerAhora } from '../datos/explorar';
 import { color } from '../tema';
+import { t as tr } from '../i18n';
 
 export default function Oido() {
   const mes = mesActual();
@@ -51,7 +52,7 @@ export default function Oido() {
 
   return (
     <ScrollView style={{ flex: 1, backgroundColor: color.fondo }} contentContainerStyle={{ padding: 16, gap: 14, paddingBottom: 32 }}>
-      <Stack.Screen options={{ title: 'Entrena el oído' }} />
+      <Stack.Screen options={{ title: tr('Entrena el oído') }} />
       {rondas.length === 0 ? (
         <Text style={{ fontSize: 17, color: color.textoSuave }}>Este mes no tenemos suficientes cantos para jugar. Vuelve el próximo mes.</Text>
       ) : fin ? (
@@ -68,7 +69,7 @@ export default function Oido() {
         </View>
       ) : (
         <>
-          <View style={{ flexDirection: 'row', gap: 6 }} accessible accessibilityLabel={`Canto ${i + 1} de ${rondas.length}`}>
+          <View style={{ flexDirection: 'row', gap: 6 }} accessible accessibilityLabel={tr(`Canto ${i + 1} de ${rondas.length}`)}>
             {rondas.map((_, k) => <View key={k} style={{ flex: 1, height: 6, borderRadius: 3, backgroundColor: k < i ? color.bosque : k === i ? color.acento : color.borde }} />)}
           </View>
           <Text style={{ fontSize: 22, fontWeight: '800', color: color.texto }} accessibilityRole="header">Escucha. ¿Cuál es?</Text>
@@ -77,7 +78,7 @@ export default function Oido() {
             {r.op.map((o) => {
               const marca = elegida ? (o.id === r.e.id ? 'bien' : o.id === elegida ? 'mal' : null) : null;
               return (
-                <Pressable key={o.id} onPress={() => elegir(o.id)} accessibilityRole="button" accessibilityLabel={o.nombre_comun}
+                <Pressable key={o.id} onPress={() => elegir(o.id)} accessibilityRole="button" accessibilityLabel={tr(o.nombre_comun)}
                   accessibilityState={{ selected: elegida === o.id }}
                   style={{ flexBasis: '47%', flexGrow: 1, borderRadius: 16, overflow: 'hidden', backgroundColor: color.tarjeta, borderWidth: 3,
                     borderColor: marca === 'bien' ? '#2E8B57' : marca === 'mal' ? '#C0392B' : color.borde, opacity: elegida && !marca ? 0.5 : 1 }}>

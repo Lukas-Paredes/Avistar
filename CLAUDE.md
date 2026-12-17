@@ -33,6 +33,7 @@ python3 herramientas/seleccionar_lugares.py   # qué lugares se muestran, destac
 python3 herramientas/buscar_lugares_nuevos.py armar  # registros por comuna de la zona piloto → docs/LUGARES_CANDIDATOS.md
 python3 herramientas/armar_mundos.py          # mundos del álbum por ave → mundos.json
 python3 herramientas/verificar_cantos.py veredicto  # cantos comprobados escuchándolos (BirdNET) → docs/VERIFICACION_CANTOS.md
+python3 herramientas/nombres_ingles.py armar      # nombres de las aves en inglés (IOC + Wikidata) → nombres_ingles.json
 ```
 
 ## Reglas duras (no se negocian)

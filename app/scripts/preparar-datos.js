@@ -91,6 +91,7 @@ if (existe('lugares_evidencia.json')) {
 escribir('lugares_seleccion.json', seleccion);
 // Datos de turismo de cada lugar (Wikidata, CC0; herramientas/turismo_lugares.py): zona, web oficial, altura, año.
 escribir('lugares_turismo.json', existe('lugares_turismo.json') ? leer('lugares_turismo.json').lugares : []);
+escribir('nombres_ingles.json', existe('nombres_ingles.json') ? leer('nombres_ingles.json') : {});
 
 // Humedales y otras zonas de la zona piloto (OpenStreetMap, ODbL; herramientas/procesar_zonas_aves.py).
 // Van en un archivo aparte (base de datos ODbL separada de la capa SNASPE de la BCN); la app las junta al mostrar.

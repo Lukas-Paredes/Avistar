@@ -10,8 +10,9 @@ import { Canto } from '../../componentes/Canto';
 import { color } from '../../tema';
 import { FotoSinCorte } from '../../componentes/FotoSinCorte';
 import { Text } from '../../componentes/Texto';
-import { especie, fuenteFoto, MESES, proporcionFoto, textoDe } from '../../datos';
+import { especie, fuenteFoto, MESES, mesMin, proporcionFoto, textoDe } from '../../datos';
 import { descripcionCorta } from '../../datos/pistas';
+import { t as tr } from '../../i18n';
 
 const CATEGORIA: Record<string, string> = {
   CR: 'En peligro crítico', EN: 'En peligro', VU: 'Vulnerable', NT: 'Casi amenazada', LC: 'Preocupación menor', DD: 'Datos insuficientes',
@@ -29,7 +30,7 @@ export default function Historia() {
   const foto = fuenteFoto(e);
   const b = t?.bloques ?? {};
   const meses = e.meses_presente?.length && e.meses_presente.length < 12
-    ? `Se ve de ${MESES[Math.min(...e.meses_presente) - 1].toLowerCase()} a ${MESES[Math.max(...e.meses_presente) - 1].toLowerCase()}.`
+    ? `Se ve de ${mesMin(Math.min(...e.meses_presente) - 1)} a ${mesMin(Math.max(...e.meses_presente) - 1)}.`
     : 'Se puede ver todo el año.';
   const cat = e.conservacion.chile?.categoria ?? e.conservacion.uicn?.categoria;
   const laminas: { titulo: string; texto?: string; canto?: boolean }[] = [
@@ -49,8 +50,8 @@ export default function Historia() {
       {foto && <FotoSinCorte source={foto} proporcion={proporcionFoto(e.id)} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} />}
       <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.35)' }} />
       <View style={{ flexDirection: 'row', flex: 1 }}>
-        <Pressable style={{ flex: 1 }} onPress={() => setI(Math.max(0, i - 1))} accessibilityRole="button" accessibilityLabel="Lámina anterior" />
-        <Pressable style={{ flex: 2 }} onPress={avanzar} accessibilityRole="button" accessibilityLabel="Lámina siguiente" />
+        <Pressable style={{ flex: 1 }} onPress={() => setI(Math.max(0, i - 1))} accessibilityRole="button" accessibilityLabel={tr('Lámina anterior')} />
+        <Pressable style={{ flex: 2 }} onPress={avanzar} accessibilityRole="button" accessibilityLabel={tr('Lámina siguiente')} />
       </View>
       <View pointerEvents="box-none" style={{ position: 'absolute', top: insets.top + 8, left: 12, right: 12, gap: 10 }}>
         <View style={{ flexDirection: 'row', gap: 4 }}>
@@ -58,7 +59,7 @@ export default function Historia() {
         </View>
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           <Text style={{ flex: 1, color: '#FFFFFF', fontWeight: '800', fontSize: 17 }}>{e.nombre_comun}</Text>
-          <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Cerrar historia" hitSlop={10}
+          <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel={tr('Cerrar historia')} hitSlop={10}
             style={{ width: 48, height: 48, alignItems: 'center', justifyContent: 'center' }}>
             <Ionicons name="close" size={28} color="#FFFFFF" />
           </Pressable>
@@ -77,7 +78,7 @@ export default function Historia() {
             style={{ minHeight: 48, paddingHorizontal: 16, borderRadius: 999, backgroundColor: '#FFFFFF', justifyContent: 'center' }}>
             <Text style={{ color: '#111', fontWeight: '800' }}>Ver ficha</Text>
           </Pressable>
-          <Pressable onPress={() => router.replace(`/anotar?especie=${e.id}`)} accessibilityRole="button" accessibilityLabel={`Marcar avistamiento de ${e.nombre_comun}`}
+          <Pressable onPress={() => router.replace(`/anotar?especie=${e.id}`)} accessibilityRole="button" accessibilityLabel={tr(`Marcar avistamiento de ${e.nombre_comun}`)}
             style={{ minHeight: 48, paddingHorizontal: 16, borderRadius: 999, backgroundColor: color.acento, justifyContent: 'center' }}>
             <Text style={{ color: color.acentoTexto, fontWeight: '800' }}>+ Marcar</Text>
           </Pressable>

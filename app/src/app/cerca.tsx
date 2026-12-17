@@ -11,7 +11,7 @@ import { useUbicacion } from '../almacen/Ubicacion';
 import { BotonCercania, nombreSinTipo, useOrdenCercania } from '../componentes/Cercania';
 import { Text } from '../componentes/Texto';
 import { Segmentos } from '../componentes/Pestanas';
-import { lugaresVisibles, MESES, mesActual, TEXTO_NIVEL } from '../datos';
+import { lugaresVisibles, MESES, mesMin, mesActual, TEXTO_NIVEL } from '../datos';
 import { FotoAve } from '../componentes/FotoAve';
 import { useEstado } from '../almacen/Estado';
 import { PILOTO, soloCerca, avesDelLugar, avesFrecuentes, avesMasCercanas, avesParaVerAhora, fichaLugar, lugaresDelSur, nombreCorto, regionDe } from '../datos/explorar';
@@ -20,6 +20,7 @@ import { textoDistancia } from '../datos/geo';
 import { FOTOS_LUGARES } from '../datos/reales/lugares_fotos.generado';
 import type { Especie, Lugar, Nivel } from '../datos/tipos';
 import { color, nivelColor } from '../tema';
+import { t as tr } from '../i18n';
 
 type Filtro = 'todos' | 'parques' | 'humedales';
 const FILTROS: { id: Filtro; texto: string; icono: 'grid-outline' | 'leaf-outline' | 'water-outline' }[] = [
@@ -76,14 +77,14 @@ export default function Cerca() {
             <View style={{ gap: 10, marginBottom: 4 }}>
               {Selector}
               <Text style={{ fontSize: 15, color: color.textoSuave }}>
-                {distancias ? `Aves probables en ${MESES[mes - 1].toLowerCase()}, con el lugar más cercano para verlas.` : `Aves muy probables en ${MESES[mes - 1].toLowerCase()} en el sur. Da tu ubicación para saber dónde verlas más cerca.`}
+                {distancias ? `Aves probables en ${mesMin(mes - 1)}, con el lugar más cercano para verlas.` : `Aves muy probables en ${mesMin(mes - 1)} en el sur. Da tu ubicación para saber dónde verlas más cerca.`}
               </Text>
               <BotonCercania texto="Ordenar por cercanía" />
             </View>
           }
           renderItem={({ item: x }) => (
             <Pressable onPress={() => router.push(`/ave/${x.e.id}`)} accessibilityRole="button"
-              accessibilityLabel={`${x.e.nombre_comun}${x.lugar ? `, ${TEXTO_NIVEL[x.nivel]} en ${x.lugar.properties.nombre}, ${textoDistancia(x.km!)}` : ''}`}
+              accessibilityLabel={tr(`${x.e.nombre_comun}${x.lugar ? `, ${TEXTO_NIVEL[x.nivel]} en ${x.lugar.properties.nombre}, ${textoDistancia(x.km!)}` : ''}`)}
               style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 8, borderRadius: 18,
                 backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde, opacity: pressed ? 0.85 : 1 })}>
               <View style={{ width: 72 }}><FotoAve especie={x.e} vista={vistas.has(x.e.id)} alto={72} redondeo={14} atenuar={false} /></View>

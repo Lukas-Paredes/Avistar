@@ -9,11 +9,12 @@ import { FOTOS_LUGARES } from '../datos/reales/lugares_fotos.generado';
 import type { Especie, Lugar, Nivel } from '../datos/tipos';
 import { color, letra, nivelColor } from '../tema';
 import { FotoAve } from './FotoAve';
+import { t as tr } from '../i18n';
 
 export function Progreso({ vistas, total, claro, sinTexto, deQue = 'aves' }: { vistas: number; total: number; claro?: boolean; sinTexto?: boolean; deQue?: string }) {
   const pct = total ? Math.round((vistas / total) * 100) : 0;
   return (
-    <View accessible accessibilityLabel={`${vistas} de ${total} ${deQue} vistas`} style={{ gap: 4 }}>
+    <View accessible accessibilityLabel={tr(`${vistas} de ${total} ${deQue} vistas`)} style={{ gap: 4 }}>
       <View style={{ height: 10, borderRadius: 999, backgroundColor: claro ? 'rgba(255,255,255,0.3)' : color.borde, overflow: 'hidden' }}>
         <View style={{ width: `${Math.max(pct, vistas ? 3 : 0)}%`, height: '100%', backgroundColor: claro ? '#fff' : color.bosque, borderRadius: 999 }} />
       </View>
@@ -27,7 +28,7 @@ export function TarjetaAve({ especie, vista, nivel, lugarId }: { especie: Especi
   return (
     <View style={{ flex: 1, backgroundColor: color.tarjeta, borderRadius: 14, overflow: 'hidden', borderWidth: 2, borderColor: vista ? color.bosque : color.borde }}>
       <Pressable onPress={() => router.push(`/ave/${especie.id}`)} accessibilityRole="button"
-        accessibilityLabel={`${especie.nombre_comun}${vista ? ', vista' : ''}${nivel ? `, ${TEXTO_NIVEL[nivel]} ahora` : ''}. Abrir ficha`}>
+        accessibilityLabel={tr(`${especie.nombre_comun}${vista ? ', vista' : ''}${nivel ? `, ${TEXTO_NIVEL[nivel]} ahora` : ''}. Abrir ficha`)}>
         <FotoAve especie={especie} vista={vista} alto={120} redondeo={0} />
         <View style={{ padding: 8, gap: 2 }}>
           <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 2 }}>
@@ -43,7 +44,7 @@ export function TarjetaAve({ especie, vista, nivel, lugarId }: { especie: Especi
       </Pressable>
       {!vista && (
         <Pressable onPress={() => router.push(`/anotar?especie=${especie.id}${lugarId ? `&lugar=${lugarId}` : ''}`)}
-          accessibilityRole="button" accessibilityLabel={`Marcar avistamiento de ${especie.nombre_comun}`}
+          accessibilityRole="button" accessibilityLabel={tr(`Marcar avistamiento de ${especie.nombre_comun}`)}
           style={{ flexDirection: 'row', gap: 6, alignItems: 'center', justifyContent: 'center', borderTopWidth: 1, borderColor: color.borde, minHeight: 48 }}>
           <Ionicons name="checkmark-circle-outline" size={20} color={color.bosque} />
           <Text style={{ color: color.bosque, fontWeight: '700', fontSize: 15 }}>Marcar</Text>
@@ -59,7 +60,7 @@ export function FotoLugar({ lugar, alto, sinTexto }: { lugar: Lugar; alto: numbe
   const foto = archivo?.startsWith('local:') ? FOTOS_LUGARES[archivo.slice(6)] : archivo ? { uri: archivo } : undefined;
   return foto ? (
     <Image source={foto} style={{ height: alto, width: '100%' }} contentFit="cover" cachePolicy="disk"
-      accessibilityLabel={`Foto de ${lugar.properties.nombre}`} />
+      accessibilityLabel={tr(`Foto de ${lugar.properties.nombre}`)} />
   ) : sinTexto && aveDePortadaDeLugar(lugar.properties.id) ? (
     <FotoAve especie={aveDePortadaDeLugar(lugar.properties.id)!} vista={false} alto={alto} redondeo={0} atenuar={false} />
   ) : sinTexto ? (
@@ -78,7 +79,7 @@ export function TarjetaParque({ lugar, vistas, total }: { lugar: Lugar; vistas: 
   const p = lugar.properties;
   return (
     <Pressable onPress={() => router.push(`/lugar/${p.id}`)} accessibilityRole="button"
-      accessibilityLabel={`${p.nombre}. ${vistas} de ${total} aves vistas`}
+      accessibilityLabel={tr(`${p.nombre}. ${vistas} de ${total} aves vistas`)}
       style={{ backgroundColor: color.tarjeta, borderRadius: 16, overflow: 'hidden', borderWidth: 1, borderColor: color.borde }}>
       <FotoLugar lugar={lugar} alto={130} />
       <View style={{ padding: 12, gap: 6 }}>

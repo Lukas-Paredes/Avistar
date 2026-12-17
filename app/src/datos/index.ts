@@ -2,11 +2,13 @@
 // copiados a src/datos/reales/ por scripts/preparar-datos.js (npm install o npm run datos).
 import seleccionJson from './reales/lugares_seleccion.json';
 import especiesJson from './reales/especies.json';
+import nombresInglesJson from './reales/nombres_ingles.json';
+import { alCambiarIdioma, enIngles, mesesLargos } from '../i18n';
 import lugaresJson from './reales/lugares.json';
 import zonasJson from './reales/zonas.json';
 import presenciaJson from './reales/presencia.json';
 import textosJson from './reales/textos.json';
-import { buscarAves, normalizar } from './busqueda';
+import { buscarAves, normalizar, reiniciarBusqueda } from './busqueda';
 import { FOTOS, PROPORCION } from './reales/fotos.generado';
 import type { ArchivoEspecies, ColeccionLugares, Lugar, Nivel, Presencia, SeleccionLugar, TextoAve } from './tipos';
 
@@ -72,16 +74,45 @@ export const lugar = (id: string) => lugaresPorId.get(id);
 
 const ORDEN: Record<Nivel, number> = { muy_probable: 0, a_veces: 1, rara: 2 };
 
+export const MESES = [
+  'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+  'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre',
+];
+
+/** Mes en minúscula para dentro de una frase (en inglés los meses van con mayúscula). */
+export const mesMin = (i: number) => (enIngles() ? MESES[i] : MESES[i].toLowerCase());
+
 export const TEXTO_NIVEL: Record<Nivel, string> = {
   muy_probable: 'Muy probable',
   a_veces: 'A veces',
   rara: 'Rara',
 };
 
-export const MESES = [
-  'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
-  'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre',
-];
+// Inglés: nombres de aves (IOC/Wikidata, nombres_ingles.json), meses y niveles. Se cambian en el mismo
+// objeto para que toda la app los vea; el número de cada ave en el álbum no cambia (orden en español).
+const NOMBRES_EN = nombresInglesJson as Record<string, string>;
+const NOMBRE_ES = new Map(especies.map((e) => [e.id, e.nombre_comun]));
+const OTROS_ES = new Map(especies.map((e) => [e.id, e.otros_nombres ?? []]));
+const NIVEL_ES = { ...TEXTO_NIVEL };
+const NIVEL_EN: Record<Nivel, string> = { muy_probable: 'Very likely', a_veces: 'Sometimes', rara: 'Rare' };
+/** Nombre en español de un ave (para buscar y para quien quiera verlo en inglés). */
+export const nombreEspanol = (id: string) => NOMBRE_ES.get(id);
+export const nombreIngles = (id: string) => NOMBRES_EN[id];
+function aplicarIdiomaDatos(i: 'es' | 'en') {
+  for (const e of especies) {
+    const es = NOMBRE_ES.get(e.id)!;
+    const ing = NOMBRES_EN[e.id];
+    e.nombre_comun = i === 'en' && ing ? ing : es;
+    // Se puede buscar en los dos idiomas siempre.
+    e.otros_nombres = [...(OTROS_ES.get(e.id) ?? []), ...(i === 'en' ? [es] : ing ? [ing] : [])];
+  }
+  reiniciarBusqueda();
+  MESES.splice(0, 12, ...mesesLargos());
+  Object.assign(TEXTO_NIVEL, i === 'en' ? NIVEL_EN : NIVEL_ES);
+}
+aplicarIdiomaDatos('es');
+alCambiarIdioma(aplicarIdiomaDatos);
+
 
 /** Mes actual, 1 a 12. */
 export const mesActual = () => new Date().getMonth() + 1;
