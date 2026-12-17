@@ -7,8 +7,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Image, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useMenosMovimiento } from '../../almacen/MenosMovimiento';
-import { especiesDelSur } from '../../datos';
-import { lugaresDelSur } from '../../datos/explorar';
+import { especiesDelSur, mesActual } from '../../datos';
+import { avesParaVerAhora, lugaresDeRegion, lugaresDelSur, PILOTO } from '../../datos/explorar';
+import { muroDeMuestra } from '../../datos/pajarera';
+import { hojaDelMes } from '../../datos/temporada';
 import { Text } from '../Texto';
 
 const CAPAS = {
@@ -69,11 +71,26 @@ export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
   // La entrada se ve entera cada vez (Lucas, 17 dic: el atajo de la segunda vez la cortaba a la mitad).
   // Un toque la salta en cualquier momento una vez que las listas cargaron.
 
+  // Mientras corre la entrada, la app prepara por detrás lo que Explorar necesita (Lucas, 17 dic: "que cargue otras
+  // cosas mientras"): listas del sur, hoja del mes, aves de cada región y el muro de muestra. Va en trozos chicos,
+  // con pausas, para no trabar la animación; si algo falla, se calcula al llegar.
   useEffect(() => {
-    const tarea = setTimeout(() => {
-      try { lugaresDelSur(); especiesDelSur(); } catch { /* si algo falla, se calcula después */ }
-      setCargado(true);
-    }, 400);
+    const mes = mesActual();
+    const pasos: (() => void)[] = [
+      () => { lugaresDelSur(); especiesDelSur(); },
+      () => { hojaDelMes(mes, () => avesParaVerAhora(mes, 20).filter((e) => e.foto && !e.sensible)); },
+      () => { PILOTO.forEach((r) => lugaresDeRegion(r)); },
+      () => { muroDeMuestra(); },
+    ];
+    let i = 0;
+    let tarea: ReturnType<typeof setTimeout>;
+    const siguiente = () => {
+      try { pasos[i]?.(); } catch { /* se calcula después */ }
+      i += 1;
+      if (i < pasos.length) tarea = setTimeout(siguiente, 250);
+      else setCargado(true);
+    };
+    tarea = setTimeout(siguiente, 300);
     return () => clearTimeout(tarea);
   }, []);
 
