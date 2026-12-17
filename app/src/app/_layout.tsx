@@ -83,15 +83,21 @@ export default function Raiz() {
   // Entrada animada (teatro de títeres con el chucao) al abrir la app. En web no va, salvo para revisarla
   // cuadro por cuadro con ?intro en la dirección (así la probamos sin teléfono).
   const [intro, setIntro] = useState(Platform.OS !== 'web' || (typeof location !== 'undefined' && location.search.includes('intro')));
+  // Las pantallas de verdad (Explorar y el resto) se arman recién cuando el telón ya se abrió: si se arman junto con la
+  // entrada, ese trabajo pesado deja la entrada pegada un segundo al empezar (Lucas lo vio en el teléfono, 17 dic).
+  // Mientras tanto la entrada anima con el driver nativo, así que armar las pantallas por detrás no la traba.
+  const [escena, setEscena] = useState(!intro);
   if (!cargadas) return null;
   return (
     <>
-    <ProveedorEstado>
-      <ProveedorUbicacion>
-        <ProveedorAjustes>{(clave) => <Navegacion clave={clave} />}</ProveedorAjustes>
-      </ProveedorUbicacion>
-    </ProveedorEstado>
-    {intro && <Intro alTerminar={() => setIntro(false)} />}
+    {escena && (
+      <ProveedorEstado>
+        <ProveedorUbicacion>
+          <ProveedorAjustes>{(clave) => <Navegacion clave={clave} />}</ProveedorAjustes>
+        </ProveedorUbicacion>
+      </ProveedorEstado>
+    )}
+    {intro && <Intro alAbrir={() => setEscena(true)} alTerminar={() => setIntro(false)} />}
     </>
   );
 }

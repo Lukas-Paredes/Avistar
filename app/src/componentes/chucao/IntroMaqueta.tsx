@@ -48,7 +48,7 @@ const CHU = { w: 72.75 * 1.7, h: CHU_IMG_H + PATA, img: CHU_IMG_H, x: 180 - (72.
 const TINTA_PATA = '#372920'; // el mismo café del contorno del chucao de fieltro
 const LH = 690;
 
-export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
+export function IntroMaqueta({ alAbrir, alTerminar }: { alAbrir?: () => void; alTerminar: () => void }) {
   const { width: W, height: H } = useWindowDimensions();
   const menos = useMenosMovimiento();
   const s = Math.max(W / LW, H / LH); // como "cover": llena la pantalla y recorta lo que sobra
@@ -92,9 +92,18 @@ export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
       if (i < pasos.length) tarea = setTimeout(siguiente, 250);
       else setCargado(true);
     };
-    tarea = setTimeout(siguiente, 300);
+    tarea = setTimeout(siguiente, 1500); // después de que se abrió el telón y se armaron las pantallas
     return () => clearTimeout(tarea);
   }, []);
+
+  // Avisa cuando el telón ya se abrió (1,2 s después del primer cuadro): recién ahí la app arma sus pantallas por detrás.
+  const avisado = useRef(false);
+  useEffect(() => {
+    if (!dibujado && !menos) return;
+    const t = setTimeout(() => { if (!avisado.current) { avisado.current = true; alAbrir?.(); } }, menos ? 0 : 1200);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dibujado, menos]);
 
   useEffect(() => {
     if (!dibujado || menos) return;
