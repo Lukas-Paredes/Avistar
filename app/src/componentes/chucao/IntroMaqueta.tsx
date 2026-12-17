@@ -12,6 +12,7 @@ import { avesParaVerAhora, lugaresDeRegion, lugaresDelSur, PILOTO } from '../../
 import { muroDeMuestra } from '../../datos/pajarera';
 import { hojaDelMes } from '../../datos/temporada';
 import { Text } from '../Texto';
+import { Telon } from './Telon';
 
 const CAPAS = {
   fondo: require('../../../assets/maqueta/fondo.webp'),
@@ -226,6 +227,7 @@ export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
           <Animated.View pointerEvents="none" style={[capa, { backgroundColor: '#1B2240', opacity: noche }]} />
           <Animated.Image source={CAPAS.estrellas} style={[capa, { opacity: estrellas }]} />
         </View>
+        <Telon ancho={W} alto={H} quieto={menos} />
         <Animated.View pointerEvents="none" style={{ position: 'absolute', top: H * 0.09, left: 0, right: 0, alignItems: 'center', opacity: marca }}>
           <Text style={{ fontSize: 44, fontWeight: '800', color: '#2A1C14', letterSpacing: -0.5 }}>Avistar</Text>
         </Animated.View>
