@@ -1,52 +1,90 @@
-// Lámina del álbum: foto, número y nombre ("Por avistar" si aún no la ves).
-// Al tocarla se abre directo la ficha del ave (con su canto). Si pusiste tu foto, se ve la tuya.
+// Lámina del álbum (decisión del equipo, 16 dic): ficha numerada con marco de álbum de fotos.
+// Arriba "N° 094 Chucao" con margen fino. Por avistar: hueco punteado con la foto apagada, sin etiqueta encima.
+// Vista: esquinas de foto y sello del parque con la fecha. De oído: sello azul punteado con oreja.
+// Tu foto: reemplaza la nuestra y las esquinas son naranjas. Al tocarla se abre la ficha del ave.
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { Pressable, View } from 'react-native';
 import { useEstado } from '../almacen/Estado';
 import { useMisFotos } from '../almacen/MisFotos';
-import { especies } from '../datos';
+import { especies, lugar } from '../datos';
 import type { Especie } from '../datos/tipos';
 import { color } from '../tema';
 import { FotoAve } from './FotoAve';
+import { nombreCortoLugar } from './Papel';
 import { Text } from './Texto';
 
 const numero = new Map(especies.map((e, i) => [e.id, i + 1]));
+const AZUL = '#2F4C8A';
+const MESES_CORTOS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+
+/** Esquina de álbum de fotos (triángulo) en una de las 4 puntas. */
+function Esquina({ pos, tam, c }: { pos: 'a' | 'b' | 'c' | 'd'; tam: number; c: string }) {
+  const arriba = pos === 'a' || pos === 'b';
+  const izq = pos === 'a' || pos === 'c';
+  return (
+    <View pointerEvents="none" style={{
+      position: 'absolute', zIndex: 2, width: 0, height: 0, borderStyle: 'solid',
+      ...(arriba ? { top: -2, borderTopWidth: tam, borderTopColor: c } : { bottom: -2, borderBottomWidth: tam, borderBottomColor: c }),
+      ...(izq ? { left: -2, borderRightWidth: tam, borderRightColor: 'transparent' } : { right: -2, borderLeftWidth: tam, borderLeftColor: 'transparent' }),
+    }} />
+  );
+}
+
+/** Sello redondo girado: parque y fecha (vista) u oreja y "De oído". */
+function Sello({ oido, linea1, fecha, tam }: { oido: boolean; linea1: string; fecha: string; tam: number }) {
+  const c = oido ? AZUL : color.bosque;
+  const chico = tam < 60;
+  return (
+    <View pointerEvents="none" style={{ position: 'absolute', right: 5, bottom: 5, width: tam, height: tam, borderRadius: tam / 2,
+      borderWidth: 2.5, borderColor: c, borderStyle: oido ? 'dashed' : 'solid', backgroundColor: 'rgba(255,255,255,0.86)',
+      alignItems: 'center', justifyContent: 'center', padding: 3, transform: [{ rotate: '-14deg' }] }}>
+      <Ionicons name={oido ? 'ear-outline' : 'eye-outline'} size={14} color={c} />
+      <Text style={{ fontSize: chico ? 7.5 : 8.5, fontWeight: '800', color: c, textAlign: 'center', lineHeight: chico ? 9 : 10 }} numberOfLines={chico ? 1 : 2}>{linea1}</Text>
+      <Text style={{ fontSize: chico ? 7.5 : 8.5, fontWeight: '800', color: c, textAlign: 'center', lineHeight: chico ? 9 : 10 }}>{fecha}</Text>
+    </View>
+  );
+}
 
 export function Lamina({ especie: e, alto: ALTO = 220 }: { especie: Especie; alto?: number }) {
   const { vistas, avistamientos } = useEstado();
   const miFoto = useMisFotos()[e.id];
   const vista = vistas.has(e.id);
-  // Solo escuchada (nunca vista): la lámina lleva una oreja.
-  const soloOida = vista && avistamientos.filter((a) => a.especie === e.id).every((a) => a.como === 'oi');
+  const mias = avistamientos.filter((a) => a.especie === e.id).sort((a, b) => a.fecha.localeCompare(b.fecha));
+  // Solo escuchada (nunca vista): sello azul con oreja.
+  const soloOida = vista && mias.every((a) => a.como === 'oi');
+  const primera = mias.find((a) => (soloOida ? true : a.como !== 'oi')) ?? mias[0];
   const n = String(numero.get(e.id) ?? 0).padStart(3, '0');
+  const l = primera?.lugar ? lugar(primera.lugar) : undefined;
+  const dondeSello = soloOida ? 'De oído' : l ? nombreCortoLugar(l) : primera?.lugarTexto ?? 'Vista';
+  const d = primera ? new Date(primera.fecha) : null;
+  const fecha = d ? `${d.getDate()} ${MESES_CORTOS[d.getMonth()]}` : '';
+  const altoFoto = ALTO - 50;
+  const esq = miFoto ? color.acento : color.osc;
+  const tamEsq = ALTO < 190 ? 11 : 14;
   return (
     <Pressable onPress={() => router.push(`/ave/${e.id}`)} accessibilityRole="button" accessibilityHint="Abre la ficha del ave"
-      accessibilityLabel={`N° ${n}. ${vista ? `${e.nombre_comun}${soloOida ? ', escuchada' : ''}` : `${e.nombre_comun}, por avistar`}`}
-      style={({ pressed }) => ({ height: ALTO, borderRadius: 18, overflow: 'hidden', backgroundColor: color.tarjeta,
-        borderWidth: 1, borderColor: color.borde, opacity: pressed ? 0.85 : 1 })}>
-      {miFoto ? <Image source={{ uri: miFoto }} style={{ height: ALTO - 58, width: '100%' }} contentFit="cover" accessibilityLabel={`Tu foto de ${e.nombre_comun}`} />
-        : <FotoAve especie={e} vista={vista} alto={ALTO - 58} redondeo={0} />}
-      {miFoto && (
-        <View style={{ position: 'absolute', top: 8, right: 8, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999, backgroundColor: color.acento }}>
-          <Text style={{ fontSize: 12, fontWeight: '800', color: color.acentoTexto }}>Tu foto</Text>
+      accessibilityLabel={`N° ${n}. ${e.nombre_comun}${vista ? (soloOida ? ', de oído' : `, vista${l ? ` en ${dondeSello}` : ''}`) : ', por avistar'}`}
+      style={({ pressed }) => ({ opacity: pressed ? 0.88 : 1 })}>
+      <View style={{ position: 'absolute', top: 3, left: 3, right: -3, bottom: -3, borderRadius: 8, backgroundColor: color.osc }} />
+      <View style={{ height: ALTO, borderRadius: 8, borderWidth: 1.5, borderColor: color.osc, backgroundColor: color.tarjeta, padding: 6 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 6, paddingHorizontal: 3, paddingBottom: 6, minHeight: 36 }}>
+          <Text style={{ fontSize: 12, fontWeight: '800', color: color.tierra, fontVariant: ['tabular-nums'] }}>N° {n}</Text>
+          <Text style={{ flex: 1, fontSize: 15, fontWeight: '800', lineHeight: 17, color: vista ? color.texto : color.textoSuave }} numberOfLines={2}>{e.nombre_comun}</Text>
         </View>
-      )}
-      {soloOida && (
-        <View style={{ position: 'absolute', top: 8, left: 8, flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999, backgroundColor: color.tarjeta }}>
-          <Ionicons name="ear-outline" size={14} color={color.texto} />
-          <Text style={{ fontSize: 12, fontWeight: '700', color: color.texto }}>Escuchada</Text>
+        <View style={{ flex: 1, padding: 5, backgroundColor: vista ? '#FFFFFF' : 'transparent',
+          borderWidth: vista ? 1 : 2, borderColor: vista ? color.borde : color.riel, borderStyle: vista ? 'solid' : 'dashed' }}>
+          {miFoto ? <Image source={{ uri: miFoto }} style={{ flex: 1 }} contentFit="cover" accessibilityLabel={`Tu foto de ${e.nombre_comun}`} />
+            : <View style={{ flex: 1, opacity: vista ? 1 : 0.6 }}><FotoAve especie={e} vista={false} atenuar={!vista} alto={altoFoto - 12} redondeo={0} /></View>}
+          {vista && (['a', 'b', 'c', 'd'] as const).map((p) => <Esquina key={p} pos={p} tam={tamEsq} c={esq} />)}
+          {vista && <Sello oido={soloOida} linea1={dondeSello} fecha={fecha} tam={ALTO < 190 ? 56 : 64} />}
+          {miFoto && (
+            <View style={{ position: 'absolute', left: 8, top: 8, backgroundColor: color.acento, paddingHorizontal: 7, paddingVertical: 2, transform: [{ rotate: '-4deg' }] }}>
+              <Text style={{ fontSize: 11, fontWeight: '800', color: color.acentoTexto }}>Tu foto</Text>
+            </View>
+          )}
         </View>
-      )}
-      {!vista && (
-        <View style={{ position: 'absolute', top: 8, left: 8, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999, backgroundColor: 'rgba(0,0,0,0.55)' }}>
-          <Text style={{ fontSize: 12, fontWeight: '700', color: '#FFFFFF' }}>Por avistar</Text>
-        </View>
-      )}
-      <View style={{ paddingHorizontal: 10, paddingVertical: 6 }}>
-        <Text style={{ fontSize: 12, fontWeight: '700', color: color.textoSuave }}>N° {n}</Text>
-        <Text style={{ fontSize: 15, fontWeight: '700', color: vista ? color.texto : color.textoSuave }} numberOfLines={1}>{e.nombre_comun}</Text>
       </View>
     </Pressable>
   );

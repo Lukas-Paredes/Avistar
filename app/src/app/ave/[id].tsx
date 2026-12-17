@@ -18,6 +18,7 @@ import { FotoAve } from '../../componentes/FotoAve';
 import { especie, MESES, mesActual, TEXTO_NIVEL, textoDe } from '../../datos';
 import { dondeVerAve, nombreCorto, PILOTO, regionDe, regionesDe } from '../../datos/explorar';
 import { descripcionCorta } from '../../datos/pistas';
+import { BarraAbajo } from '../../componentes/BarraAbajo';
 import { color, nivelColor } from '../../tema';
 
 const CATEGORIA: Record<string, string> = {
@@ -262,16 +263,9 @@ export default function FichaAve() {
         </View>
       </ScrollView>
 
-      {/* Anotar avistamiento, fijo abajo */}
-      <View style={{ paddingHorizontal: 16, paddingTop: 10, paddingBottom: 12, gap: 6, backgroundColor: color.fondo, borderTopWidth: 1, borderColor: color.borde }}>
-        <Pressable onPress={() => router.push(`/anotar?especie=${e.id}${lugarDesde ? `&lugar=${lugarDesde}` : ''}`)} accessibilityRole="button" accessibilityLabel={`Anotar avistamiento de ${e.nombre_comun}`}
-          style={({ pressed }) => ({ minHeight: 54, borderRadius: 18, backgroundColor: color.acento, borderWidth: 1.5, borderColor: color.osc,
-            alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8, opacity: pressed ? 0.85 : 1 })}>
-          {vista && <Ionicons name="checkmark-circle" size={22} color={color.acentoTexto} />}
-          <Text style={{ fontSize: 18, fontWeight: '800', color: color.acentoTexto }}>{vista ? 'Ya la viste · Marcar otra vez' : 'Marcar avistamiento'}</Text>
-        </Pressable>
-        <Text style={{ fontSize: 12, color: color.textoSuave, textAlign: 'center' }}>Avista a distancia. Si se va, se fue.</Text>
-      </View>
+      {/* Barra de abajo con el botón de marcar esta ave */}
+      <BarraAbajo marcar={() => router.push(`/anotar?especie=${e.id}${lugarDesde ? `&lugar=${lugarDesde}` : ''}`)}
+        etiquetaMarcar={vista ? 'Marcar otra vez' : 'Marcar'} nota="Avista a distancia. Si se va, se fue." />
     </View>
   );
 }

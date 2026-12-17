@@ -1,6 +1,7 @@
 // Ficha de un parque (o humedal), como una página de guía de terreno:
 // foto a sangre con matasellos de km, pie de papel con nombre, "Casi seguro las ves" (9 estampillas del mes),
 // "Con suerte", ¿Qué ave es?, cómo llegar / mapa / entradas, y tu sello de este parque. Todas las aves al final.
+import { BarraAbajo } from '../../componentes/BarraAbajo';
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
@@ -174,6 +175,7 @@ export default function Parque() {
         )}
         {pie}
       </ScrollView>
+      <BarraAbajo marcar={() => router.push(`/anotar?lugar=${p.id}`)} etiquetaMarcar="Marcar aquí" />
     </View>
   );
 }

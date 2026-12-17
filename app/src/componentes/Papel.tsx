@@ -13,10 +13,37 @@ import { FotoLugar } from './Tarjetas';
 import { Text } from './Texto';
 
 export const esHumedal = (l: Lugar) => tipoLugar(l) === 'Humedal' || l.properties.tipo === ('humedal' as string);
-const sinPrefijoHumedal = (n: string) =>
-  n.replace(/^(Sitio RHRAP|Santuario de la Naturaleza|Humedal Urbano|Humedal Marino|Circuito Humedales|Sistema de Humedales|Humedales|Humedal)\s*(de |del )?/i, '');
+const PREFIJO_HUMEDAL = /^(Sitio RHRAP|Santuario de la Naturaleza|Humedal Urbano|Humedal Marino|Humedal Costero|Circuito Humedales|Sistema de Humedales|Humedales|Humedal)\s*(de la |de los |de las |de |del )?/i;
+/** "Sitio RHRAP Humedal Marino de Coihuín" → "Coihuín" (se sacan los prefijos uno tras otro). */
+const sinPrefijoHumedal = (n: string) => {
+  let r = n.trim();
+  for (let i = 0; i < 4; i++) { const s = r.replace(PREFIJO_HUMEDAL, '').trim(); if (s === r || !s) break; r = s; }
+  return r.charAt(0).toUpperCase() + r.slice(1);
+};
 export const nombreCortoLugar = (l: Lugar) => (esHumedal(l) ? sinPrefijoHumedal(l.properties.nombre) : nombreSinTipo(l.properties.nombre));
 export const zonaDe = (l: Lugar) => subzonaDe(l) ?? nombreCorto(regionDe(l));
+
+/** El tipo del lugar en palabras chicas, para ir bajo el nombre corto ("humedal junto al mar"). */
+export function tipoCorto(l: Lugar): string {
+  const t = tipoLugar(l);
+  if (t === 'Humedal') return /marin|coster|bah[ií]a|estuario|playa|desembocadura|marisma|caleta/i.test(l.properties.nombre) ? 'humedal junto al mar' : 'humedal';
+  return t.toLowerCase();
+}
+
+/** Dibujo chico del tipo de lugar: olas (humedal), pino (parque o reserva), cerro (monumento), flor (santuario). */
+export function DibujoTipo({ lugar, tam = 22, trazo }: { lugar: Lugar; tam?: number; trazo?: string }) {
+  const t = tipoLugar(lugar);
+  const c = trazo ?? color.osc;
+  if (t === 'Humedal') return <Olas ancho={tam * 1.25} trazo={c} />;
+  const d = t === 'Monumento natural' ? 'M2 21 L9 8 L13 14 L16 10 L22 21 Z'
+    : t === 'Santuario de la naturaleza' ? 'M12 21 V12 M12 12 C8 12 7 7 9 5 C10 7 11 8 12 9 C13 8 14 7 15 5 C17 7 16 12 12 12 Z'
+    : 'M12 2 L5 11 H9 L4 17 H11 V22 H13 V17 H20 L15 11 H19 Z';
+  return (
+    <Svg width={tam} height={tam} viewBox="0 0 24 24">
+      <Path d={d} stroke={c} strokeWidth={1.8} fill="none" strokeLinejoin="round" strokeLinecap="round" />
+    </Svg>
+  );
+}
 
 /** Aves que casi seguro se ven este mes (muy probables), sin las sensibles. */
 export const casiSeguras = (l: Lugar, mes: number) =>
@@ -70,8 +97,11 @@ export function Postal({ lugar, km, mes, mesNombre }: { lugar: Lugar; km?: numbe
           {km != null && <Matasellos km={km} style={{ position: 'absolute', top: 8, right: 8 }} tam={hum ? 52 : 64} />}
         </View>
         <View style={{ backgroundColor: color.osc, paddingHorizontal: 10, paddingTop: 8, paddingBottom: 10, minHeight: 64 }}>
-          <Text style={{ fontSize: 11.5, color: 'rgba(255,255,255,0.85)' }} numberOfLines={1}>{hum ? 'Humedal' : tipoLugar(lugar)} · {zonaDe(lugar)}</Text>
-          <Text style={{ fontSize: 16, fontWeight: '800', color: '#FFFFFF', lineHeight: 18, marginTop: 2 }} numberOfLines={2}>{nombreCortoLugar(lugar)}</Text>
+          <Text style={{ fontSize: 19, fontWeight: '800', color: '#FFFFFF', lineHeight: 21 }} numberOfLines={2}>{nombreCortoLugar(lugar)}</Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 3 }}>
+            <DibujoTipo lugar={lugar} tam={16} trazo="rgba(255,255,255,0.9)" />
+            <Text style={{ fontSize: 11.5, color: 'rgba(255,255,255,0.85)', flexShrink: 1 }} numberOfLines={1}>{tipoCorto(lugar)} · {zonaDe(lugar)}</Text>
+          </View>
           {!hum && n > 0 && (
             <Text style={{ fontSize: 11.5, color: 'rgba(255,255,255,0.85)', marginTop: 2 }}>
               <Text style={{ color: '#7BD389', fontWeight: '800' }}>● </Text>{n} aves casi seguras en {mesNombre}
@@ -142,8 +172,8 @@ export function SelloHumedal({ lugar, km }: { lugar: Lugar; km?: number }) {
       <Papel sombra={2}>
         <View style={{ alignItems: 'center', gap: 4, paddingVertical: 8, paddingHorizontal: 4, minHeight: 92 }}>
           <Olas ancho={44} />
-          <Text style={{ fontSize: 11, fontWeight: '700', color: color.texto, textAlign: 'center', lineHeight: 13 }} numberOfLines={3}>{nombreCortoLugar(lugar).slice(0, 40)}</Text>
-          {km != null && <Text style={{ fontSize: 11, color: color.textoSuave }}>{Math.round(km)} km</Text>}
+          <Text style={{ fontSize: 13, fontWeight: '800', color: color.texto, textAlign: 'center', lineHeight: 15 }} numberOfLines={2}>{nombreCortoLugar(lugar).slice(0, 40)}</Text>
+          <Text style={{ fontSize: 10.5, color: color.textoSuave, textAlign: 'center' }} numberOfLines={1}>{tipoCorto(lugar) === 'humedal' ? 'humedal' : 'junto al mar'}{km != null ? ` · ${Math.round(km)} km` : ''}</Text>
         </View>
       </Papel>
     </Pressable>
@@ -151,7 +181,7 @@ export function SelloHumedal({ lugar, km }: { lugar: Lugar; km?: number }) {
 }
 
 /** Baldosa cuadrada con foto y pie de papel oscuro (parques de una región, regiones). */
-export function Baldosa({ lugar, km, titulo, detalle, onPress, dos }: { lugar?: Lugar; km?: number; titulo: string; detalle?: string; onPress: () => void; dos?: boolean }) {
+export function Baldosa({ lugar, km, titulo, detalle, onPress, dos, tipo }: { lugar?: Lugar; km?: number; titulo: string; detalle?: string; onPress: () => void; dos?: boolean; tipo?: boolean }) {
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${titulo}${detalle ? `, ${detalle}` : ''}`}
       style={{ width: dos ? '47%' : '30%', flexGrow: 1, maxWidth: dos ? '49%' : '33%' }}>
@@ -160,8 +190,13 @@ export function Baldosa({ lugar, km, titulo, detalle, onPress, dos }: { lugar?: 
           {lugar && <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}><FotoLugar lugar={lugar} alto={400} sinTexto /></View>}
           {km != null && <Matasellos km={km} tam={dos ? 56 : 46} style={{ position: 'absolute', top: 6, right: 6 }} />}
           <View style={{ backgroundColor: color.osc, paddingHorizontal: 9, paddingVertical: 7 }}>
-            <Text style={{ fontSize: dos ? 15 : 14, fontWeight: '800', color: '#FFFFFF', lineHeight: 17 }} numberOfLines={2}>{titulo}</Text>
-            {detalle && <Text style={{ fontSize: 11, color: 'rgba(255,255,255,0.85)', marginTop: 2 }} numberOfLines={1}>{detalle}</Text>}
+            <Text style={{ fontSize: dos ? 18 : 15, fontWeight: '800', color: '#FFFFFF', lineHeight: dos ? 20 : 17 }} numberOfLines={2}>{titulo}</Text>
+            {detalle && (
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 2 }}>
+                {lugar && tipo && <DibujoTipo lugar={lugar} tam={14} trazo="rgba(255,255,255,0.9)" />}
+                <Text style={{ fontSize: 11, color: 'rgba(255,255,255,0.85)', flexShrink: 1 }} numberOfLines={1}>{detalle}</Text>
+              </View>
+            )}
           </View>
         </View>
       </Papel>

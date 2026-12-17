@@ -1,8 +1,10 @@
 // Mi álbum: lo tuyo, en casa. Láminas (Mundos, Parques o Todas), Logros, Salidas (dudas por resolver y postales) y Guardadas.
+import { quitarSinNombre, useSinNombre } from '../../almacen/SinNombre';
+import { nombreCortoLugar } from '../../componentes/Papel';
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, Pressable, ScrollView, Switch, TextInput, useWindowDimensions, View } from 'react-native';
 import { useEstado } from '../../almacen/Estado';
 import { useGuardadas } from '../../almacen/Guardadas';
@@ -37,7 +39,9 @@ export default function Album() {
   const ordenCercania = useOrdenCercania();
   const [q, setQ] = useState('');
   const [vista, setVista] = useState<Vista>('mundos');
-  const [seccion, setSeccion] = useState<'laminas' | 'logros' | 'salidas' | 'guardadas'>('laminas');
+  const [seccion, setSeccion] = useState<'laminas' | 'logros' | 'salidas' | 'guardadas' | 'sinnombre'>('laminas');
+  const sinNombre = useSinNombre();
+  useEffect(() => { if (seccion === 'sinnombre' && sinNombre.length === 0) setSeccion('laminas'); }, [seccion, sinNombre.length]);
   const [mundo, setMundo] = useState(MUNDOS[0]?.id ?? '');
   const [soloSur, setSoloSur] = useState(true);
   const delSur = useMemo(() => especiesDelSur(), []);
@@ -64,7 +68,8 @@ export default function Album() {
 
   const selectorSeccion = (
     <Pestanas desplazable valor={seccion} onCambio={setSeccion}
-      opciones={[['laminas', 'Láminas', vistas.size], ['logros', 'Logros', logros], ['salidas', 'Salidas', dudas.length || undefined], ['guardadas', 'Guardadas', guardadas.size]] as const} />
+      opciones={[['laminas', 'Láminas', vistas.size], ['logros', 'Logros', logros], ['salidas', 'Salidas', dudas.length || undefined], ['guardadas', 'Guardadas', guardadas.size],
+        ...(sinNombre.length ? [['sinnombre', 'Sin nombre', sinNombre.length] as const] : [])]} />
   );
 
   const cabecera = (
@@ -154,7 +159,7 @@ export default function Album() {
     </View>
   );
 
-  if (seccion === 'logros' || seccion === 'salidas') {
+  if (seccion === 'logros' || seccion === 'salidas' || seccion === 'sinnombre') {
     const pestanas = (
       selectorSeccion
     );
@@ -200,6 +205,32 @@ export default function Album() {
             </>
           );
         })()}
+        {seccion === 'sinnombre' && (
+          <>
+            <Text style={{ fontSize: 15, color: color.textoSuave }}>Fotos que sacaste sin saber qué ave era. Tócala para compararla con las del parque; al elegir el ave, pasa a su lámina.</Text>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+              {sinNombre.map((f) => {
+                const d = new Date(f.fecha);
+                const l = f.lugar ? lugar(f.lugar) : undefined;
+                const hoy = d.toDateString() === new Date().toDateString();
+                const pie = `${l ? nombreCortoLugar(l) : 'Sin lugar'} · ${hoy ? 'hoy' : `${d.getDate()} ${MESES[d.getMonth()].slice(0, 3).toLowerCase()}`}`;
+                return (
+                  <View key={f.id} style={{ width: '31%', flexGrow: 1, maxWidth: '33%' }}>
+                    <Pressable onPress={() => router.push(`/anotar?foto=${encodeURIComponent(f.uri)}&sinNombre=${f.id}${f.lugar ? `&lugar=${f.lugar}` : ''}`)}
+                      accessibilityRole="button" accessibilityLabel={`Foto sin nombre, ${pie}. Elegir qué ave es`}>
+                      <Image source={{ uri: f.uri }} style={{ width: '100%', aspectRatio: 1, borderWidth: 1.5, borderColor: color.osc }} contentFit="cover" />
+                      <Text style={{ fontSize: 12, color: color.textoSuave, marginTop: 3 }} numberOfLines={1}>{pie}</Text>
+                    </Pressable>
+                    <Pressable onPress={() => quitarSinNombre(f.id, true)} accessibilityRole="button" accessibilityLabel="Borrar esta foto"
+                      style={{ position: 'absolute', top: 2, right: 2, width: 36, height: 36, borderRadius: 18, backgroundColor: 'rgba(0,0,0,0.5)', alignItems: 'center', justifyContent: 'center' }}>
+                      <Ionicons name="close" size={20} color="#FFFFFF" />
+                    </Pressable>
+                  </View>
+                );
+              })}
+            </View>
+          </>
+        )}
         {seccion === 'salidas' && dudas.length > 0 && (
           <Text style={{ fontSize: 18, fontWeight: '800', color: color.texto }} accessibilityRole="header">Por resolver</Text>
         )}

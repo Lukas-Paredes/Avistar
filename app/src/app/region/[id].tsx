@@ -5,8 +5,8 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { useUbicacion } from '../../almacen/Ubicacion';
-import { nombreSinTipo, tipoLugar, useOrdenCercania } from '../../componentes/Cercania';
-import { Baldosa, esHumedal, SelloHumedal } from '../../componentes/Papel';
+import { useOrdenCercania } from '../../componentes/Cercania';
+import { Baldosa, esHumedal, nombreCortoLugar, SelloHumedal, tipoCorto } from '../../componentes/Papel';
 import { Pestanas } from '../../componentes/Pestanas';
 import { Text } from '../../componentes/Texto';
 import { esDestacado, lugaresDeRegion, nombreCorto, puntaje, regionPorSlug, subzonaDe } from '../../datos/explorar';
@@ -47,7 +47,7 @@ export default function Region() {
       </View>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
         {parques.map((l) => (
-          <Baldosa key={l.properties.id} dos lugar={l} km={km(l)} titulo={nombreSinTipo(l.properties.nombre)} detalle={tipoLugar(l)}
+          <Baldosa key={l.properties.id} dos tipo lugar={l} km={km(l)} titulo={nombreCortoLugar(l)} detalle={tipoCorto(l)}
             onPress={() => router.push(`/lugar/${l.properties.id}`)} />
         ))}
         {parques.length % 2 === 1 && <View style={{ width: '47%', flexGrow: 1, maxWidth: '49%' }} />}

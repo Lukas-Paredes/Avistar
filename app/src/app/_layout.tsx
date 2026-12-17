@@ -1,4 +1,5 @@
 import { AtkinsonHyperlegible_400Regular, AtkinsonHyperlegible_400Regular_Italic, AtkinsonHyperlegible_700Bold } from '@expo-google-fonts/atkinson-hyperlegible';
+import { BotonCerrar, BotonVolver } from '../componentes/BarraAbajo';
 import { BricolageGrotesque_600SemiBold, BricolageGrotesque_800ExtraBold } from '@expo-google-fonts/bricolage-grotesque';
 import {
   Figtree_400Regular, Figtree_400Regular_Italic, Figtree_500Medium, Figtree_600SemiBold, Figtree_700Bold,
@@ -13,7 +14,7 @@ import { StatusBar } from 'expo-status-bar';
 import { ProveedorAjustes, useAjustes } from '../almacen/Ajustes';
 import { ProveedorEstado } from '../almacen/Estado';
 import { ProveedorUbicacion } from '../almacen/Ubicacion';
-import { Intro } from '../componentes/chucao/Intro';
+import { IntroMaqueta as Intro } from '../componentes/chucao/IntroMaqueta';
 import { color, fuente } from '../tema';
 
 /** Al tocar un aviso, abre la pantalla que nombra (un ave o un lugar). */
@@ -40,6 +41,9 @@ function Navegacion({ clave }: { clave: string }) {
           headerTitleStyle: { fontFamily: fuente.titulo },
           headerShadowVisible: false,
           contentStyle: { backgroundColor: color.fondo },
+          // Flecha ← grande para volver (decisión del equipo: se ve fácil desde cualquier ficha).
+          headerLeft: ({ canGoBack }) => (canGoBack ? <BotonVolver /> : undefined),
+          headerBackVisible: false,
         }}
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
@@ -60,7 +64,7 @@ function Navegacion({ clave }: { clave: string }) {
         <Stack.Screen name="logro/[id]" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'fade' }} />
         <Stack.Screen name="aves/[id]" options={{ headerShown: false }} />
         <Stack.Screen name="oido" options={{ title: 'Minijuego del día' }} />
-        <Stack.Screen name="identificar" options={{ title: '' }} />
+        <Stack.Screen name="identificar" options={{ title: '', headerLeft: () => <BotonCerrar /> }} />
         <Stack.Screen name="duda-guardada" options={{ title: '' }} />
         <Stack.Screen name="terreno/[id]" options={{ title: 'Modo terreno' }} />
         <Stack.Screen name="bienvenida" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'fade' }} />

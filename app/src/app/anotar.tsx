@@ -9,6 +9,7 @@ import * as Haptics from 'expo-haptics';
 import { Image } from 'expo-image';
 import { useEstado } from '../almacen/Estado';
 import { ponerMiFoto, ponerMiFotoDesdeUri, quitarMiFoto, useMisFotos } from '../almacen/MisFotos';
+import { guardarSinNombre, quitarSinNombre, sacarFotoRapida } from '../almacen/SinNombre';
 import { Canto } from '../componentes/Canto';
 import { useUbicacion } from '../almacen/Ubicacion';
 import { nombreSinTipo } from '../componentes/Cercania';
@@ -58,7 +59,7 @@ function BotonChico({ icono, texto, onPress }: { icono: keyof typeof Ionicons.gl
 }
 
 export default function Anotar() {
-  const params = useLocalSearchParams<{ especie?: string; lugar?: string; foto?: string }>();
+  const params = useLocalSearchParams<{ especie?: string; lugar?: string; foto?: string; sinNombre?: string }>();
   const { anotar, avistamientos } = useEstado();
   const misFotos = useMisFotos();
   const { distancias } = useUbicacion();
@@ -84,6 +85,18 @@ export default function Anotar() {
   const [otro, setOtro] = useState(false);
   const [confirmar, setConfirmar] = useState(false);
   const [como, setComo] = useState<'vi' | 'oi'>('vi');
+  // Foto rápida ("Saqué una foto"): primero la foto, después qué ave es, o "No sé todavía" → Mi álbum › Sin nombre.
+  const [fotoRapida, setFotoRapida] = useState<string | null>(null);
+  const foto = params.foto ?? fotoRapida ?? undefined;
+  async function tomarFoto(desde: 'camara' | 'galeria') {
+    const uri = await sacarFotoRapida(desde);
+    if (uri) setFotoRapida(uri);
+  }
+  function noSeTodavia() {
+    if (!foto) return;
+    if (!params.sinNombre) guardarSinNombre(foto, lugarId);
+    router.back();
+  }
 
   const elegida = especie(especieId);
   const nivel = elegida && lugarId ? nivelEn(lugarId, elegida.id, fecha.getMonth() + 1) : null;
@@ -112,7 +125,8 @@ export default function Anotar() {
     const f = new Date(fecha); const ahora = new Date(); f.setHours(ahora.getHours(), ahora.getMinutes());
     const nuevo = { especie: elegida.id, lugar: lugarId, lugarTexto: lugarId ? undefined : lugarTexto.trim() || undefined, fecha: f.toISOString(), como };
     // Si venía con una foto elegida en "Subir foto", queda como tu foto de esta ave.
-    if (params.foto && !misFotos[elegida.id]) ponerMiFotoDesdeUri(elegida.id, params.foto);
+    if (foto && !misFotos[elegida.id]) ponerMiFotoDesdeUri(elegida.id, foto);
+    if (params.sinNombre) quitarSinNombre(params.sinNombre);
     const id = await anotar(nuevo);
     pasito('marcar');
     if (Platform.OS !== 'web') Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
@@ -168,10 +182,23 @@ export default function Anotar() {
           {!elegida ? (
             <>
               <Text style={{ fontSize: 24, fontWeight: '800', color: color.texto }} accessibilityRole="header">¿Qué ave viste?</Text>
-              {params.foto && (
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-                  <Image source={{ uri: params.foto }} style={{ width: 72, height: 72, borderRadius: 12 }} accessibilityLabel="Tu foto" />
-                  <Text style={{ flex: 1, fontSize: 15, color: color.textoSuave }}>Elige qué ave es tu foto.</Text>
+              {foto ? (
+                <View style={{ gap: 8 }}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                    <Image source={{ uri: foto }} style={{ width: 84, height: 84, borderRadius: 8, borderWidth: 1.5, borderColor: color.osc }} accessibilityLabel="Tu foto" />
+                    <Text style={{ flex: 1, fontSize: 15, color: color.texto }}>Compárala con las aves de abajo{lugarId ? ' (las de este lugar primero)' : ''} y toca la que es.</Text>
+                  </View>
+                  <Pressable onPress={noSeTodavia} accessibilityRole="button" accessibilityLabel="No sé todavía: guardar la foto en Sin nombre"
+                    style={{ minHeight: 52, borderRadius: 14, borderWidth: 1.5, borderColor: color.osc, borderStyle: 'dashed', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
+                    <Ionicons name="help-circle-outline" size={20} color={color.texto} />
+                    <Text style={{ fontSize: 16, fontWeight: '800', color: color.texto }}>No sé todavía</Text>
+                  </Pressable>
+                  <Text style={{ fontSize: 13, color: color.textoSuave }}>Queda en Mi álbum › Sin nombre para verla en casa. Solo en tu teléfono, con el parque, nunca el punto exacto.</Text>
+                </View>
+              ) : (
+                <View style={{ flexDirection: 'row', gap: 8 }}>
+                  {Platform.OS !== 'web' && <BotonChico icono="camera-outline" texto="Saqué una foto" onPress={() => tomarFoto('camara')} />}
+                  <BotonChico icono="images-outline" texto={Platform.OS === 'web' ? 'Saqué una foto' : 'De la galería'} onPress={() => tomarFoto('galeria')} />
                 </View>
               )}
               <Fila titulo="Dónde" valor={nombreLugar} abierto={abierto === 'donde'} onCambiar={() => setAbierto(abierto === 'donde' ? null : 'donde')} />
@@ -243,9 +270,9 @@ export default function Anotar() {
 
               <View style={{ paddingVertical: 10, borderTopWidth: 1, borderColor: color.borde, gap: 8 }}>
                 <Text style={{ fontSize: 13, fontWeight: '700', color: color.textoSuave }}>Tu foto (opcional)</Text>
-                {params.foto && !misFotos[elegida.id] ? (
+                {foto && !misFotos[elegida.id] ? (
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-                    <Image source={{ uri: params.foto }} style={{ width: 64, height: 64, borderRadius: 12 }} />
+                    <Image source={{ uri: foto }} style={{ width: 64, height: 64, borderRadius: 12 }} />
                     <Text style={{ flex: 1, fontSize: 15, color: color.texto }}>Esta foto quedará en tu lámina y en la postal.</Text>
                   </View>
                 ) : misFotos[elegida.id] ? (
