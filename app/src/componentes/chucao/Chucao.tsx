@@ -22,6 +22,15 @@ export function trajeDelPlumaje(): Traje {
   return (id in C.trajes ? id : 'natural') as Traje;
 }
 
+/** true si el color (#RRGGBB) es oscuro: luminancia relativa baja. */
+function esOscuro(c: string) {
+  const m = /^#([0-9a-f]{6})$/i.exec(c);
+  if (!m) return false;
+  const n = parseInt(m[1], 16);
+  const l = (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
+  return l < 0.35;
+}
+
 export function Chucao({
   tamano = 120, traje = 'natural', tinta, pose = 'parado', borde, animacion = null, mirar = 'derecha', parpadea = true, style, etiqueta, patas = true,
 }: {
@@ -39,7 +48,7 @@ export function Chucao({
   style?: ViewStyle;
   /** Texto para lector de pantalla; sin etiqueta el dibujo es decorativo. */
   etiqueta?: string;
-  /** Patitas (sí en pantallas; el ícono de la app no las lleva). */
+  /** Patitas (siempre, también en el ícono y la pantalla de carga; se pueden quitar solo si el dibujo va recortado). */
   patas?: boolean;
 }) {
   const id = `ch${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
@@ -49,6 +58,8 @@ export function Chucao({
   const p = C.poses[pose];
   const col = tinta ? null : C.trajes[traje === 'plumaje' ? trajeDelPlumaje() : traje];
   const fondo = borde ?? temaActual.fondo;
+  // Sobre fondo oscuro (azul de la marca, Noche de cóndor) las patitas van en café claro; si no, desaparecen.
+  const pata = tinta ?? (esOscuro(fondo) ? '#C8B89C' : '#3B3631');
 
   // Parpadeo cada tanto (no al dormir ni con menos movimiento).
   useEffect(() => {
@@ -99,7 +110,7 @@ export function Chucao({
           <Path d={C.colaAtras.d} transform={`translate(${C.colaAtras.x} ${C.colaAtras.y}) rotate(${p.colaAtras})`} fill={t('colaAtras')} stroke={fondo} strokeWidth={1.6} />
           <Path d={C.colaFrente.d} transform={`translate(${C.colaFrente.x} ${C.colaFrente.y}) rotate(${p.colaFrente})`} fill={t('cuerpo')} stroke={fondo} strokeWidth={1.6} />
           {patas && (
-            <G stroke={tinta ?? '#3B3631'} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" fill="none">
+            <G stroke={pata} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" fill="none">
               <Path d="M55 79 L53 93 M53 93 L47 94 M53 93 L59 94" />
               <Path d="M65 79 L66 93 M66 93 L60 94 M66 93 L72 94" />
             </G>
@@ -138,7 +149,7 @@ export function MarcaTinta({ alto = 28, tinta = '#FFFFFF', fondo }: { alto?: num
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }} accessible accessibilityLabel="Avistar">
       <Chucao tamano={alto * 1.35} tinta={tinta} borde={fondo} />
-      <Text style={{ fontWeight: '800', fontSize: alto * 0.8, color: tinta, letterSpacing: -0.3 }}>avistar</Text>
+      <Text style={{ fontWeight: '800', fontSize: alto * 0.8, color: tinta }}>Avistar</Text>
     </View>
   );
 }

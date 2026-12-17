@@ -241,18 +241,38 @@ def escribir():
     def patas(tinta="#3B3631"):
         return (f'<g stroke="{tinta}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">'
                 '<path d="M55 79 L53 93 M53 93 L47 94 M53 93 L59 94"/><path d="M65 79 L66 93 M66 93 L60 94 M66 93 L72 94"/></g>')
-    # Ícono completo (tienda y Android antiguo): fondo azul con esquinas, chucao al 84 % (con patas es más alto).
-    (SALIDA_SVG / "icon.svg").write_text(_svg(100, f'<rect width="100" height="100" fill="{navy}"/><g transform="translate(8 6) scale(0.84)">{patas()}{svg_chucao(uid="i")}</g>'))
-    # Ícono adaptativo: el sistema recorta un círculo o una gota; el ave va dentro del 62 % central.
-    (SALIDA_SVG / "android-icon-foreground.svg").write_text(_svg(100, f'<g transform="translate(19 16) scale(0.62)">{patas()}{svg_chucao(uid="f")}</g>'))
+    # Auditoría de marca (17 dic): sobre el azul de la marca las patitas oscuras desaparecían; sobre fondo oscuro
+    # van en un café claro (la misma regla que usa el componente Chucao de la app).
+    PATA_OSC = "#C8B89C"
+
+    def silueta(uid, color="#FFFFFF"):
+        """Chucao de un color con el ojo y el zigzag del flanco calados (transparentes): así se reconoce
+        como chucao también en el ícono monocromo de Android y en tamaños chicos."""
+        c = CHUCAO
+        hueco = "".join(f'<path d="{z}" stroke="#000" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>' for z in c["zigzag"])
+        mascara = (f'<mask id="{uid}k" maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="140">'
+                   f'<rect x="-20" y="-20" width="140" height="140" fill="#000"/>'
+                   f'<g fill="#FFF" stroke="#FFF">{patas("#FFF")}{svg_chucao(uid=uid, tinta="#FFF", borde="#000")}</g>'
+                   f'<circle cx="70.5" cy="38" r="4.6" fill="#000"/><g clip-path="url(#{uid}c)">{hueco}</g></mask>'
+                   f'<clipPath id="{uid}c"><path d="{c["cuerpo"]}"/></clipPath>')
+        return f'<defs>{mascara}</defs><rect x="-20" y="-20" width="140" height="140" fill="{color}" mask="url(#{uid}k)"/>'
+
+    # Ícono completo (tienda y Android antiguo): fondo azul, chucao al 84 % (con patas es más alto).
+    (SALIDA_SVG / "icon.svg").write_text(_svg(100, f'<rect width="100" height="100" fill="{navy}"/><g transform="translate(7 6) scale(0.84)">{patas(PATA_OSC)}{svg_chucao(uid="i")}</g>'))
+    # Ícono adaptativo: el sistema recorta un círculo o una gota; el ave va dentro del círculo seguro (66 de 108)
+    # y centrada a ojo (la cola pesa a la izquierda, el pico a la derecha).
+    (SALIDA_SVG / "android-icon-foreground.svg").write_text(_svg(100, f'<g transform="translate(16.6 16.4) scale(0.62)">{patas(PATA_OSC)}{svg_chucao(uid="f")}</g>'))
     (SALIDA_SVG / "android-icon-background.svg").write_text(_svg(100, f'<rect width="100" height="100" fill="{navy}"/>'))
-    (SALIDA_SVG / "android-icon-monochrome.svg").write_text(_svg(100, f'<g transform="translate(19 16) scale(0.62)">{patas("#FFFFFF")}{svg_chucao(uid="m", tinta="#FFFFFF", borde="none")}</g>'))
-    # Pantalla de carga: Android 12+ recorta el dibujo en un círculo (solo se ve el 2/3 central), así que el chucao
-    # va chico y al centro para que no se le corten la cola ni las patas (Lucas, 17 dic: "la pantalla de carga se corta").
-    (SALIDA_SVG / "splash-icon.svg").write_text(_svg(100, f'<g transform="translate(13.4 15.5) scale(0.6)">{patas()}{svg_chucao(uid="s")}</g>'))
+    (SALIDA_SVG / "android-icon-monochrome.svg").write_text(_svg(100, f'<g transform="translate(16.6 16.4) scale(0.62)">{silueta("m")}</g>'))
+    # Pantalla de carga (fondo azul): Android 12+ recorta el dibujo en un círculo (solo se ve el 2/3 central), así que
+    # el chucao va chico y centrado para que no se le corten la cola ni las patas.
+    (SALIDA_SVG / "splash-icon.svg").write_text(_svg(100, f'<g transform="translate(17.6 17.6) scale(0.6)">{patas(PATA_OSC)}{svg_chucao(uid="s")}</g>'))
     (SALIDA_SVG / "logo.svg").write_text(_svg(100, f'<g transform="translate(5 5) scale(0.9)">{patas()}{svg_chucao(uid="l", borde="#FFFFFF")}</g>'))
-    (SALIDA_SVG / "logo_blanco.svg").write_text(_svg(100, f'<g transform="translate(5 5) scale(0.9)">{patas("#FFFFFF")}{svg_chucao(uid="b", tinta="#FFFFFF", borde="#1E2B57")}</g>'))
-    (SALIDA_SVG / "favicon.svg").write_text(_svg(100, f'<rect width="100" height="100" rx="23" fill="{navy}"/><g transform="translate(8 6) scale(0.84)">{patas()}{svg_chucao(uid="v")}</g>'))
+    (SALIDA_SVG / "logo_blanco.svg").write_text(_svg(100, f'<g transform="translate(5 5) scale(0.9)">{silueta("b")}</g>'))
+    # Ícono de notificación (barra de arriba de Android): solo blanco sobre transparente, ave grande y con huecos.
+    (SALIDA_SVG / "notificacion.svg").write_text(_svg(100, f'<g transform="translate(-2 -1) scale(1.02)">{silueta("n")}</g>'))
+    # Favicon (pestaña del navegador, 16 a 32 px): el ave más grande, casi tocando el borde, para que se lea.
+    (SALIDA_SVG / "favicon.svg").write_text(_svg(100, f'<rect width="100" height="100" rx="22" fill="{navy}"/><g transform="translate(-3 -1) scale(1.02)">{patas(PATA_OSC)}{svg_chucao(uid="v")}</g>'))
     (SALIDA_SVG / "bosque-dia.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844">{svg_bosque("dia")}</svg>\n')
     (SALIDA_SVG / "bosque-noche.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844">{svg_bosque("noche")}</svg>\n')
     print("formas.json y", len(list(SALIDA_SVG.glob("*.svg"))), "SVG escritos")
