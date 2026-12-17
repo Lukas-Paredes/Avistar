@@ -33,3 +33,20 @@ Para rehacer los PNG: `python3 herramientas/formas_chucao.py && cd app && node s
 - Lector de pantalla: "La vi / La escuché" y los plumajes ahora dicen cuál está marcado (faltaba `checked` en los botones de opción).
 - Sello del parque en la lámina chica: los nombres largos ("Huerquehue") se achican en vez de cortarse a media palabra.
 - Revisión automática (axe) de 14 pantallas en web: lo demás que marca son fotos sin texto alternativo dentro de botones que ya tienen nombre; en Android no afecta.
+
+## Color de la marca (Lucas: "si quieres el azul que no sea azul... audita el color")
+
+Se probaron 7 fondos para el ícono (azul marino actual, bosque, liquen, papel, lago, ciruela, musgo) en pantalla clara, oscura y con foto, a 120, 48 y 32 px (`docs/capturas/marca_opciones_color_17dic.png`). Contraste del chucao contra el fondo:
+
+| Fondo | Cuerpo café | Pecho naranjo | Cola | Comentario del equipo |
+| --- | --- | --- | --- | --- |
+| Azul marino #1E2B57 | 2,6 | 4,0 | 1,7 | Se lee, pero la cola se pierde y "parece app de banco" (Valentina) |
+| Bosque #1F4A3A | 1,9 | 3,0 | 1,2 | Muy CONAF; el café se funde |
+| **Liquen #C6E06A** | **3,5** | 2,3 | **5,6** | El chucao entero se lee; resalta en fondos oscuros y con foto; fresco para 20-40 años |
+| Papel #F3ECDD | 4,4 | 2,9 | 7,0 | Desaparece en pantallas claras |
+| Lago, ciruela, musgo | 1,1-2,4 | 1,7-3,6 | 1,4-1,5 | El café queda barroso |
+
+**Decisión del equipo: verde liquen #C6E06A** (el liquen que cuelga de los coigües). Solo cambia la marca (ícono, tienda, favicon). Los 4 plumajes de adentro no se tocan.
+- Pantalla de carga: fondo #2A2440, el mismo color con que parte la entrada de títeres (sin salto de color), y al centro el ícono: disco liquen con el chucao.
+- Color de las notificaciones: naranjo del pecho, más oscuro (#B4561F), que se lee en el panel claro y en el oscuro.
+- Antes y después: `docs/capturas/marca_color_17dic.png`.
