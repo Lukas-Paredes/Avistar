@@ -7,6 +7,7 @@ import Svg, { ClipPath, Defs, G, Path, Rect } from 'react-native-svg';
 import { COLECCIONES } from '../datos/explorar';
 import { color, plumajeSobreOsc, temaActual } from '../tema';
 import { Text } from './Texto';
+import { t as tr } from '../i18n';
 
 const PLUMA = 'M20 2 C34 12 34 36 22 52 L20 58 L18 52 C6 36 6 12 20 2 Z';
 let n = 0;
@@ -39,7 +40,7 @@ export const LOGO_BLANCO: number = require('../../assets/logo_blanco.png');
 export function Logo({ alto = 22, claro }: { alto?: number; claro?: boolean }) {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-      {LOGO_IMAGEN ? <Image source={claro ? LOGO_BLANCO : LOGO_IMAGEN} style={{ width: alto * 1.4, height: alto * 1.4 }} contentFit="contain" accessibilityLabel="Chucao, logo de Avistar" /> : <Pluma alto={alto} />}
+      {LOGO_IMAGEN ? <Image source={claro ? LOGO_BLANCO : LOGO_IMAGEN} style={{ width: alto * 1.4, height: alto * 1.4 }} contentFit="contain" accessibilityLabel={tr('Chucao, logo de Avistar')} /> : <Pluma alto={alto} />}
       <Text style={{ fontWeight: '800', fontSize: alto * 0.75, color: claro ? '#FFFFFF' : color.texto }}>Avistar</Text>
     </View>
   );
@@ -65,7 +66,7 @@ export function Plumaje({ vistas }: { vistas: Set<string> }) {
     return { id: c.id, titulo: c.titulo, v, total: ids.size };
   });
   return (
-    <View style={{ gap: 8 }} accessible accessibilityLabel={`Tu plumaje: ${vistas.size} aves avistadas. ${barras.map((b) => `${b.titulo}: ${b.v} de ${b.total}`).join('. ')}`}>
+    <View style={{ gap: 8 }} accessible accessibilityLabel={tr(`Tu plumaje: ${vistas.size} aves avistadas. ${barras.map((b) => `${b.titulo}: ${b.v} de ${b.total}`).join('. ')}`)}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
           <Pluma alto={15} raquis={temaActual.osc} />

@@ -6,6 +6,7 @@ import { marcarPista, pistasListas, pistaVista } from '../almacen/Pistas';
 import { color } from '../tema';
 import { Chucao } from './chucao/Chucao';
 import { Text } from './Texto';
+import { t as tr } from '../i18n';
 
 export function Pista({ clave, texto }: { clave: string; texto: string }) {
   const [ver, setVer] = useState(false);
@@ -23,7 +24,7 @@ export function Pista({ clave, texto }: { clave: string; texto: string }) {
   }, [clave, a]);
   if (!ver) return null;
   return (
-    <Pressable onPress={() => setVer(false)} accessibilityRole="button" accessibilityLabel={`${texto}. Tocar para cerrar`}>
+    <Pressable onPress={() => setVer(false)} accessibilityRole="button" accessibilityLabel={tr(`${texto}. Tocar para cerrar`)}>
       <Animated.View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginHorizontal: 16, marginTop: 6,
         opacity: menos ? 1 : a, transform: menos ? [] : [{ translateY: a.interpolate({ inputRange: [0, 1], outputRange: [10, 0] }) }] }}>
         <Chucao tamano={44} pose="alerta" parpadea={false} />

@@ -9,6 +9,7 @@ import { mesActual } from '../datos';
 import { avesParaVerAhora } from '../datos/explorar';
 import { hojaDelMes } from '../datos/temporada';
 import { color } from '../tema';
+import { t as tr } from '../i18n';
 
 export default function Temporada() {
   const mes = mesActual();
@@ -18,7 +19,7 @@ export default function Temporada() {
   for (let i = 0; i < hoja.aves.length; i += 3) filas.push(hoja.aves.slice(i, i + 3));
   return (
     <ScrollView style={{ flex: 1, backgroundColor: color.fondo }} contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 40 }}>
-      <Stack.Screen options={{ title: '' }} />
+      <Stack.Screen options={{ title: tr('') }} />
       <Text style={{ fontSize: 30, fontWeight: '800', color: color.texto, lineHeight: 34 }} accessibilityRole="header">{hoja.titulo}</Text>
       <Text style={{ fontSize: 15, color: color.textoSuave }}>{hoja.frase}</Text>
       <Papel>

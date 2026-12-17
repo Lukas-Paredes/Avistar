@@ -31,6 +31,7 @@ export default function Creditos() {
           <Text style={s.textoSuave}>Qué aves hay en cada lugar y mes: GBIF.org, registros CC0 y CC BY 4.0 (incluye eBird Observation Dataset).</Text>
           <Text style={s.textoSuave}>Lista de aves: GBIF, Ministerio del Medio Ambiente, Wikidata, Catalogue of Life e ITIS.</Text>
           <Text style={s.textoSuave}>Textos: Wikipedia en español, CC BY-SA 4.0.</Text>
+          <Text style={s.textoSuave}>Nombres de las aves en inglés: IOC World Bird List (Gill, Donsker y Rasmussen), CC BY 3.0, y Wikidata (CC0).</Text>
           <Text style={s.textoSuave}>Fotos: Wikimedia Commons e iNaturalist (solo CC0, CC BY y CC BY-SA).</Text>
           <Text style={s.textoSuave}>Cantos: Wikimedia Commons, xeno-canto e iNaturalist (solo los que se pueden usar en una app comercial).</Text>
           <Text style={s.textoSuave}>Mapa: © OpenStreetMap (ODbL) vía OpenFreeMap; Natural Earth (dominio público); relieve Copernicus DEM. Motor: MapLibre GL (BSD-3).</Text>

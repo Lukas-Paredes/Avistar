@@ -8,6 +8,7 @@ import { color } from '../../tema';
 import { Text } from '../Texto';
 import { Bosque, percha } from './Bosque';
 import { Chucao } from './Chucao';
+import { t as tr } from '../../i18n';
 
 function useEntrada(activo: boolean, ms = 900, retraso = 0) {
   const menos = useMenosMovimiento();
@@ -116,7 +117,7 @@ export function LaminasBienvenida({ alTerminar }: { alTerminar: () => void }) {
       <ScrollView ref={ref} horizontal pagingEnabled showsHorizontalScrollIndicator={false} style={{ flex: 1 }}
         onMomentumScrollEnd={(e) => setI(Math.round(e.nativeEvent.contentOffset.x / W))}>
         {LAMINAS.map((l, n) => (
-          <View key={n} style={{ width: W, flex: 1 }} accessible accessibilityLabel={`Lámina ${n + 1} de 3. ${l.titulo}. ${l.texto}`}>
+          <View key={n} style={{ width: W, flex: 1 }} accessible accessibilityLabel={tr(`Lámina ${n + 1} de 3. ${l.titulo}. ${l.texto}`)}>
             <View style={{ height: altoDibujo, backgroundColor: l.fondo, alignItems: 'center', justifyContent: 'center', paddingTop: insets.top }}>
               {n === 0 && <Binoculares activo={i === 0} ancho={W} />}
               {n === 1 && <LaminaPegada activo={i === 1} />}
@@ -130,7 +131,7 @@ export function LaminasBienvenida({ alTerminar }: { alTerminar: () => void }) {
         ))}
       </ScrollView>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 22, paddingBottom: insets.bottom + 20, paddingTop: 10 }}>
-        <View style={{ flexDirection: 'row', gap: 6, flex: 1 }} accessible accessibilityLabel={`Lámina ${i + 1} de 3`}>
+        <View style={{ flexDirection: 'row', gap: 6, flex: 1 }} accessible accessibilityLabel={tr(`Lámina ${i + 1} de 3`)}>
           {[0, 1, 2].map((k) => <View key={k} style={{ width: k === i ? 24 : 8, height: 8, borderRadius: 4, backgroundColor: k === i ? color.bosque : color.borde }} />)}
         </View>
         {i < 2 && (

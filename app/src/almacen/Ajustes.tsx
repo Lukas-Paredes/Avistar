@@ -4,6 +4,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import { useColorScheme } from 'react-native';
 import { sonidosEncendidos } from './Sonidos';
+import { fijarIdioma, idiomaDelTelefono, type PreferenciaIdioma } from '../i18n';
 import { aplicarTema, fuente, fuenteLegible, TEMAS, type IdTema } from '../tema';
 
 const CLAVE = 'avistar.ajustes.v1';
@@ -17,8 +18,10 @@ export interface Ajustes {
   legible: boolean;
   /** Silbidos cortos de pajarito en momentos clave (¡Pah!, juegos, misiones). */
   sonidos: boolean;
+  /** Idioma: 'auto' toma el del teléfono. */
+  idioma: PreferenciaIdioma;
 }
-const INICIAL: Ajustes = { paleta: 'siete', oscuroAuto: true, letra: 'normal', legible: false, sonidos: true };
+const INICIAL: Ajustes = { paleta: 'siete', oscuroAuto: true, letra: 'normal', legible: false, sonidos: true, idioma: 'auto' };
 const ESCALA: Record<TamanoLetra, number> = { normal: 1, grande: 1.15, muy_grande: 1.3 };
 
 let escala = 1;
@@ -56,11 +59,13 @@ export function ProveedorAjustes({ children }: { children: (clave: string) => Re
   aplicarTema(tema);
   escala = ESCALA[ajustes.letra];
   sonidosEncendidos(ajustes.sonidos);
+  const lengua = ajustes.idioma === 'auto' ? idiomaDelTelefono() : ajustes.idioma;
+  fijarIdioma(lengua);
   Object.assign(fuente, FUENTE_BASE, ajustes.legible ? fuenteLegible : {});
   if (!listo) return null;
   return (
     <Contexto.Provider value={{ ajustes, cambiar, noche }}>
-      {children(`${tema}-${ajustes.letra}-${ajustes.legible}`)}
+      {children(`${tema}-${ajustes.letra}-${ajustes.legible}-${lengua}`)}
     </Contexto.Provider>
   );
 }

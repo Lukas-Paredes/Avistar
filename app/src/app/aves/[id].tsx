@@ -12,16 +12,17 @@ import { Canto } from '../../componentes/Canto';
 import { nombreSinTipo } from '../../componentes/Cercania';
 import { FotoSinCorte } from '../../componentes/FotoSinCorte';
 import { Text } from '../../componentes/Texto';
-import { fuenteFoto, lugar, MESES, mesActual, proporcionFoto, SENSIBLE_MIN_HA } from '../../datos';
+import { fuenteFoto, lugar, MESES, mesMin, mesActual, proporcionFoto, SENSIBLE_MIN_HA } from '../../datos';
 import { avesDelLugar, type AveEnLugar } from '../../datos/explorar';
 import { color } from '../../tema';
+import { t as tr } from '../../i18n';
 
 const NIVEL: Record<string, string> = { muy_probable: 'Muy probable', a_veces: 'A veces', rara: 'Rara' };
 const PUNTO: Record<string, string> = { muy_probable: '#7BD88F', a_veces: '#F2D044', rara: '#FFFFFF' };
 
 function textoMeses(meses: number[]) {
   if (meses.length >= 11) return 'casi todo el año';
-  return meses.map((m) => MESES[m - 1].slice(0, 3).toLowerCase()).join(', ');
+  return meses.map((m) => mesMin(m - 1).slice(0, 3)).join(', ');
 }
 
 export default function AvesDelLugar() {
@@ -56,10 +57,10 @@ export default function AvesDelLugar() {
         renderItem={({ item: a, index }) => {
           const e = a.especie;
           const foto = misFotos[e.id] ? { uri: misFotos[e.id] } : fuenteFoto(e);
-          const nivel = a.nivelMes ? `${NIVEL[a.nivelMes]} en ${MESES[mes - 1].toLowerCase()}` : `Este mes es difícil. Se ve en ${textoMeses(a.meses)}`;
+          const nivel = a.nivelMes ? `${NIVEL[a.nivelMes]} en ${mesMin(mes - 1)}` : `Este mes es difícil. Se ve en ${textoMeses(a.meses)}`;
           return (
             <View style={{ height, width }}>
-              <Pressable onPress={() => router.push(`/ave/${e.id}`)} accessibilityRole="button" accessibilityLabel={`Ver ficha de ${e.nombre_comun}`}
+              <Pressable onPress={() => router.push(`/ave/${e.id}`)} accessibilityRole="button" accessibilityLabel={tr(`Ver ficha de ${e.nombre_comun}`)}
                 style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}>
                 {foto && <FotoSinCorte source={foto} proporcion={misFotos[e.id] ? undefined : proporcionFoto(e.id)} centroAlto={0.4} style={{ width: '100%', height: '100%' }} />}
               </Pressable>
@@ -71,14 +72,14 @@ export default function AvesDelLugar() {
                 </Text>
                 <View style={{ flexDirection: 'row', gap: 10, marginTop: 6 }}>
                   {e.sonido ? <Canto sonido={e.sonido} nombre={e.nombre_comun} sobreFoto /> : null}
-                  <Pressable onPress={() => router.push(`/anotar?especie=${e.id}&lugar=${l.properties.id}`)} accessibilityRole="button" accessibilityLabel={`Marcar avistamiento de ${e.nombre_comun}`}
+                  <Pressable onPress={() => router.push(`/anotar?especie=${e.id}&lugar=${l.properties.id}`)} accessibilityRole="button" accessibilityLabel={tr(`Marcar avistamiento de ${e.nombre_comun}`)}
                     style={{ flex: 1, minHeight: 52, borderRadius: 999, backgroundColor: color.acento, alignItems: 'center', justifyContent: 'center' }}>
                     <Text style={{ fontSize: 17, fontWeight: '800', color: color.acentoTexto }} numberOfLines={1}>+ Marcar</Text>
                   </Pressable>
                 </View>
                 {index < aves.length - 1 && (
                   <Pressable onPress={() => lista.current?.scrollToIndex({ index: index + 1, animated: true })} accessibilityRole="button"
-                    accessibilityLabel="Siguiente ave" style={{ alignSelf: 'center', minHeight: 48, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                    accessibilityLabel={tr('Siguiente ave')} style={{ alignSelf: 'center', minHeight: 48, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                     <Ionicons name="chevron-forward" size={18} color="#FFFFFF" />
                     <Text style={{ color: '#FFFFFF', fontSize: 14, fontWeight: '700' }}>Siguiente ave</Text>
                   </Pressable>
@@ -94,7 +95,7 @@ export default function AvesDelLugar() {
       />
       {/* Arriba: volver, lugar y en cuál vas */}
       <View pointerEvents="box-none" style={{ position: 'absolute', top: insets.top + 6, left: 8, right: 12, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-        <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Volver"
+        <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel={tr('Volver')}
           style={{ width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(0,0,0,0.4)' }}>
           <Ionicons name="arrow-back" size={24} color="#FFFFFF" />
         </Pressable>

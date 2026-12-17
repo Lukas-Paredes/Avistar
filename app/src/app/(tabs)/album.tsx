@@ -16,7 +16,7 @@ import { Lamina } from '../../componentes/Lamina';
 import { gruposDeBusqueda } from '../../datos/busqueda';
 import { Pestanas, Segmentos } from '../../componentes/Pestanas';
 import { Text } from '../../componentes/Texto';
-import { buscarEspecies, especie, especies, especiesDelSur, fuenteFoto, lugar, lugaresVisibles, MESES } from '../../datos';
+import { buscarEspecies, especie, especies, especiesDelSur, fuenteFoto, lugar, lugaresVisibles, MESES, mesMin } from '../../datos';
 import { FotoAve } from '../../componentes/FotoAve';
 import { aveDePortada } from '../../datos/explorar';
 import { aveDeLogro, ejemplosDeLogro, LOGROS, logrado } from '../../datos/logros';
@@ -25,6 +25,7 @@ import mundosJson from '../../datos/reales/mundos.json';
 import type { Especie } from '../../datos/tipos';
 import { color, letra, temaActual } from '../../tema';
 import { EstadoVacio } from '../../componentes/chucao/EstadoVacio';
+import { t as tr } from '../../i18n';
 
 type Mundo = { id: string; titulo: string; frase: string };
 const MUNDOS = (mundosJson as { mundos: Mundo[] }).mundos;
@@ -95,11 +96,11 @@ export default function Album() {
       {selectorSeccion}
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: color.tarjeta, borderRadius: 16, paddingHorizontal: 14, borderWidth: 1.5, borderColor: color.riel }}>
         <Ionicons name="search" size={20} color={color.bosque} />
-        <TextInput value={q} onChangeText={setQ} placeholder="Busca un ave: chucao, cóndor…" placeholderTextColor={color.textoSuave}
-          accessibilityLabel="Buscar ave por nombre" returnKeyType="search" autoCorrect={false}
+        <TextInput value={q} onChangeText={setQ} placeholder={tr('Busca un ave: chucao, cóndor…')} placeholderTextColor={color.textoSuave}
+          accessibilityLabel={tr('Buscar ave por nombre')} returnKeyType="search" autoCorrect={false}
           style={{ flex: 1, fontSize: letra.normal, paddingVertical: 11, color: color.texto }} />
         {q.length > 0 && (
-          <Pressable onPress={() => setQ('')} accessibilityRole="button" accessibilityLabel="Borrar búsqueda" style={{ padding: 6 }}>
+          <Pressable onPress={() => setQ('')} accessibilityRole="button" accessibilityLabel={tr('Borrar búsqueda')} style={{ padding: 6 }}>
             <Ionicons name="close-circle" size={22} color={color.textoSuave} />
           </Pressable>
         )}
@@ -122,7 +123,7 @@ export default function Album() {
               const e = portadas[x.id];
               const activo = x.id === mundo;
               return (
-                <Pressable key={x.id} onPress={() => setMundo(x.id)} accessibilityRole="button" accessibilityState={{ selected: activo }} accessibilityLabel={x.titulo}
+                <Pressable key={x.id} onPress={() => setMundo(x.id)} accessibilityRole="button" accessibilityState={{ selected: activo }} accessibilityLabel={tr(x.titulo)}
                   style={{ width: 150, height: 110, borderRadius: 18, overflow: 'hidden', backgroundColor: color.osc, borderWidth: 3, borderColor: activo ? color.acento : 'transparent' }}>
                   {e && <Image source={fuenteFoto(e)} style={{ position: 'absolute', width: '100%', height: '100%' }} contentFit="cover" />}
                   <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, padding: 8, backgroundColor: 'rgba(0,0,0,0.5)' }}>
@@ -148,7 +149,7 @@ export default function Album() {
             <Text style={{ fontSize: 16, fontWeight: '700', color: color.texto }}>Solo aves del sur</Text>
             <Text style={{ fontSize: 13, color: color.textoSuave }}>{soloSur ? `${delSur.length} de La Araucanía, Los Ríos y Los Lagos` : `Todo Chile: ${especies.length} aves`}</Text>
           </View>
-          <Switch value={soloSur} onValueChange={setSoloSur} accessibilityLabel="Solo aves del sur"
+          <Switch value={soloSur} onValueChange={setSoloSur} accessibilityLabel={tr('Solo aves del sur')}
             trackColor={{ false: color.borde, true: color.bosque }} thumbColor="#FFFFFF" />
         </View>
       )}
@@ -179,7 +180,7 @@ export default function Album() {
           return (
             <>
               {/* Los logros viven solo aquí: la pluma es el premio y cada medalla pinta una franja. */}
-              <View accessible accessibilityLabel={`Tu plumaje: ${hechos} de ${LOGROS.length} medallas. Cada medalla pinta una franja de tu pluma.`}
+              <View accessible accessibilityLabel={tr(`Tu plumaje: ${hechos} de ${LOGROS.length} medallas. Cada medalla pinta una franja de tu pluma.`)}
                 style={{ flexDirection: 'row', alignItems: 'center', gap: 14, padding: 14, borderRadius: 20, backgroundColor: color.osc }}>
                 <Pluma alto={56} colores={LOGROS.map((x, i) => (logrado(x, avistamientos) ? temaActual.plumaje[i] : 'rgba(255,255,255,0.25)'))} raquis={color.osc} />
                 <View style={{ flex: 1 }}>
@@ -196,7 +197,7 @@ export default function Album() {
                   return (
                     <Pressable key={l.id} onPress={() => setMedallaAbierta(medallaAbierta === l.id ? null : l.id)} accessibilityRole="button"
                       accessibilityState={{ expanded: medallaAbierta === l.id }}
-                      accessibilityLabel={`${l.titulo}. ${ok ? 'Medalla ganada' : `${p} de ${l.meta}`}`}
+                      accessibilityLabel={tr(`${l.titulo}. ${ok ? 'Medalla ganada' : `${p} de ${l.meta}`}`)}
                       style={{ width: '48%', alignItems: 'center', gap: 4, paddingVertical: 12, paddingHorizontal: 8, borderRadius: 20, backgroundColor: color.tarjeta,
                         borderWidth: ok ? 2 : 1, borderColor: ok ? temaActual.plumaje[i % 7] : color.borde }}>
                       <Medalla ave={aveDeLogro(l, vistas)} pct={(p / l.meta) * 100} ganada={ok} tinte={temaActual.plumaje[i % 7]} tam={112} numero={i + 1} />
@@ -224,15 +225,15 @@ export default function Album() {
                 const d = new Date(f.fecha);
                 const l = f.lugar ? lugar(f.lugar) : undefined;
                 const hoy = d.toDateString() === new Date().toDateString();
-                const pie = `${l ? nombreCortoLugar(l) : 'Sin lugar'} · ${hoy ? 'hoy' : `${d.getDate()} ${MESES[d.getMonth()].slice(0, 3).toLowerCase()}`}`;
+                const pie = `${l ? nombreCortoLugar(l) : 'Sin lugar'} · ${hoy ? 'hoy' : `${d.getDate()} ${mesMin(d.getMonth()).slice(0, 3)}`}`;
                 return (
                   <View key={f.id} style={{ width: '31%', flexGrow: 1, maxWidth: '33%' }}>
                     <Pressable onPress={() => router.push(`/anotar?foto=${encodeURIComponent(f.uri)}&sinNombre=${f.id}${f.lugar ? `&lugar=${f.lugar}` : ''}`)}
-                      accessibilityRole="button" accessibilityLabel={`Foto sin nombre, ${pie}. Elegir qué ave es`}>
+                      accessibilityRole="button" accessibilityLabel={tr(`Foto sin nombre, ${pie}. Elegir qué ave es`)}>
                       <Image source={{ uri: f.uri }} style={{ width: '100%', aspectRatio: 1, borderWidth: 1.5, borderColor: color.osc }} contentFit="cover" />
                       <Text style={{ fontSize: 12, color: color.textoSuave, marginTop: 3 }} numberOfLines={1}>{pie}</Text>
                     </Pressable>
-                    <Pressable onPress={() => quitarSinNombre(f.id, true)} accessibilityRole="button" accessibilityLabel="Borrar esta foto"
+                    <Pressable onPress={() => quitarSinNombre(f.id, true)} accessibilityRole="button" accessibilityLabel={tr('Borrar esta foto')}
                       style={{ position: 'absolute', top: 2, right: 2, width: 36, height: 36, borderRadius: 18, backgroundColor: 'rgba(0,0,0,0.5)', alignItems: 'center', justifyContent: 'center' }}>
                       <Ionicons name="close" size={20} color="#FFFFFF" />
                     </Pressable>
@@ -251,17 +252,17 @@ export default function Album() {
           const que = d.sonido ? `Oí ${SONIDOS.find((s) => s.id === d.sonido)?.titulo.toLowerCase() ?? 'algo'}` : d.tamano ? `Vi una ${TAMANOS.find((t) => t.id === d.tamano)?.titulo.toLowerCase() ?? 'ave'}` : 'Algo que no pillé';
           return (
             <View key={d.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 10, borderRadius: 16, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde }}>
-              <Pressable onPress={() => router.push(`/identificar?duda=${d.id}`)} accessibilityRole="button" accessibilityLabel={`Retomar duda: ${que}, ${donde}`}
+              <Pressable onPress={() => router.push(`/identificar?duda=${d.id}`)} accessibilityRole="button" accessibilityLabel={tr(`Retomar duda: ${que}, ${donde}`)}
                 style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
                 <View style={{ width: 44, height: 44, borderRadius: 14, backgroundColor: color.acento, alignItems: 'center', justifyContent: 'center' }}>
                   <Text style={{ fontSize: 24, fontWeight: '800', color: color.acentoTexto }}>?</Text>
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={{ fontSize: 16, fontWeight: '800', color: color.texto }}>{que}</Text>
-                  <Text style={{ fontSize: 14, color: color.textoSuave }} numberOfLines={1}>{d2.getDate()} de {MESES[d2.getMonth()].toLowerCase()} · {donde}{d.candidatas.length ? ` · ${d.candidatas.length} candidatas` : ''}</Text>
+                  <Text style={{ fontSize: 14, color: color.textoSuave }} numberOfLines={1}>{d2.getDate()} de {mesMin(d2.getMonth())} · {donde}{d.candidatas.length ? ` · ${d.candidatas.length} candidatas` : ''}</Text>
                 </View>
               </Pressable>
-              <Pressable onPress={() => quitarDuda(d.id)} accessibilityRole="button" accessibilityLabel="Olvidar esta duda" style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}>
+              <Pressable onPress={() => quitarDuda(d.id)} accessibilityRole="button" accessibilityLabel={tr('Olvidar esta duda')} style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}>
                 <Ionicons name="close" size={22} color={color.textoSuave} />
               </Pressable>
             </View>
@@ -276,12 +277,12 @@ export default function Album() {
         {seccion === 'salidas' && salidas.map((sal) => {
           const abierta = salidaAbierta === sal.clave;
           const hoyEs = sal.fecha.toDateString() === new Date().toDateString();
-          const cuando = hoyEs ? 'Hoy' : `${sal.fecha.getDate()} de ${MESES[sal.fecha.getMonth()].toLowerCase()}`;
+          const cuando = hoyEs ? 'Hoy' : `${sal.fecha.getDate()} de ${mesMin(sal.fecha.getMonth())}`;
           const especiesDeSalida = [...new Set(sal.aves.map((a) => a.especie))];
           return (
             <View key={sal.clave} style={{ borderRadius: 6, borderWidth: 1.5, borderColor: color.osc, backgroundColor: color.tarjeta, overflow: 'hidden' }}>
               <Pressable onPress={() => setSalidaAbierta(abierta ? null : sal.clave)} accessibilityRole="button" accessibilityState={{ expanded: abierta }}
-                accessibilityLabel={`Salida a ${sal.donde}, ${cuando}, ${especiesDeSalida.length} aves`}
+                accessibilityLabel={tr(`Salida a ${sal.donde}, ${cuando}, ${especiesDeSalida.length} aves`)}
                 style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 10 }}>
                 <View style={{ flex: 1, gap: 6 }}>
                   <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8 }}>
@@ -302,7 +303,7 @@ export default function Album() {
                 const e = especie(a.especie);
                 if (!e) return null;
                 return (
-                  <Pressable key={a.id} onPress={() => router.push(`/compartir/${a.id}`)} accessibilityRole="button" accessibilityLabel={`Postal de ${e.nombre_comun}`}
+                  <Pressable key={a.id} onPress={() => router.push(`/compartir/${a.id}`)} accessibilityRole="button" accessibilityLabel={tr(`Postal de ${e.nombre_comun}`)}
                     style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 10, paddingVertical: 8, borderTopWidth: 1, borderColor: color.borde }}>
                     <View style={{ width: 48 }}><FotoAve especie={e} vista alto={48} atenuar={false} /></View>
                     <View style={{ flex: 1 }}>
@@ -330,7 +331,7 @@ export default function Album() {
         <>
           {!buscando && seccion === 'laminas' && vista === 'mundos' && (
             <View style={{ marginHorizontal: 16, marginTop: 8, height: 6, borderRadius: 3, backgroundColor: color.borde, overflow: 'hidden' }}
-              accessible accessibilityLabel={`${datos.filter((e) => vistas.has(e.id)).length} de ${datos.length} vistas`}>
+              accessible accessibilityLabel={tr(`${datos.filter((e) => vistas.has(e.id)).length} de ${datos.length} vistas`)}>
               <View style={{ width: `${(datos.filter((e) => vistas.has(e.id)).length / datos.length) * 100}%`, height: '100%', backgroundColor: color.bosque }} />
             </View>
           )}
@@ -370,12 +371,12 @@ function Hojas({ aves }: { aves: Especie[] }) {
       />
       {hojas.length > 1 && (
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 12 }}>
-          <Pressable onPress={() => ir(Math.max(0, hoja - 1))} disabled={hoja === 0} accessibilityRole="button" accessibilityLabel="Hoja anterior"
+          <Pressable onPress={() => ir(Math.max(0, hoja - 1))} disabled={hoja === 0} accessibilityRole="button" accessibilityLabel={tr('Hoja anterior')}
             style={{ width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center', opacity: hoja === 0 ? 0.3 : 1 }}>
             <Ionicons name="chevron-back" size={24} color={color.texto} />
           </Pressable>
           <Text style={{ fontSize: 14, fontWeight: '700', color: color.textoSuave }}>Hoja {hoja + 1} de {hojas.length}</Text>
-          <Pressable onPress={() => ir(Math.min(hojas.length - 1, hoja + 1))} disabled={hoja === hojas.length - 1} accessibilityRole="button" accessibilityLabel="Hoja siguiente"
+          <Pressable onPress={() => ir(Math.min(hojas.length - 1, hoja + 1))} disabled={hoja === hojas.length - 1} accessibilityRole="button" accessibilityLabel={tr('Hoja siguiente')}
             style={{ width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center', opacity: hoja === hojas.length - 1 ? 0.3 : 1 }}>
             <Ionicons name="chevron-forward" size={24} color={color.texto} />
           </Pressable>

@@ -19,6 +19,7 @@ import { juegoDelDia } from '../datos/juegos';
 import { LOGROS, logrado } from '../datos/logros';
 import { misionesActivas, type Contexto } from '../datos/misiones';
 import { color } from '../tema';
+import { t as tr } from '../i18n';
 
 export default function Perfil() {
   const { avistamientos, vistas } = useEstado();
@@ -42,9 +43,9 @@ export default function Perfil() {
   return (
     <ScrollView style={{ flex: 1, backgroundColor: color.fondo }} contentContainerStyle={{ padding: 16, gap: 14, paddingBottom: 40 }}>
       <Stack.Screen options={{
-        title: 'Tu perfil',
+        title: tr('Tu perfil'),
         headerRight: () => (
-          <Pressable onPress={() => router.push('/configuracion')} accessibilityRole="button" accessibilityLabel="Configuración" hitSlop={10} style={{ padding: 6 }}>
+          <Pressable onPress={() => router.push('/configuracion')} accessibilityRole="button" accessibilityLabel={tr('Configuración')} hitSlop={10} style={{ padding: 6 }}>
             <Ionicons name="settings-outline" size={24} color={color.texto} />
           </Pressable>
         ),
@@ -62,7 +63,7 @@ export default function Perfil() {
           <Text style={{ fontSize: 12, fontWeight: '800', color: color.acentoClaro, letterSpacing: 1 }}>NIVEL {nivel.n}</Text>
           <Text style={{ fontSize: 22, fontWeight: '800', color: '#FFFFFF' }}>{nivel.nombre}</Text>
           <View style={{ height: 10, borderRadius: 5, backgroundColor: 'rgba(255,255,255,0.18)', overflow: 'hidden' }}
-            accessibilityLabel={`${juegos.puntos} puntos. Faltan ${nivel.faltan} para el nivel ${nivel.n + 1}`}>
+            accessibilityLabel={tr(`${juegos.puntos} puntos. Faltan ${nivel.faltan} para el nivel ${nivel.n + 1}`)}>
             <Animated.View style={{ height: 10, borderRadius: 5, backgroundColor: color.acento, width: barra.interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'] }) }} />
           </View>
           <Text style={{ fontSize: 13, color: 'rgba(255,255,255,0.8)' }}>{juegos.puntos} puntos · {nivel.faltan} para «{nivel.siguiente}»</Text>
@@ -163,7 +164,7 @@ export default function Perfil() {
 
 function Cifra({ n, texto, icono, onPress }: { n: number; texto: string; icono: keyof typeof Ionicons.glyphMap; onPress: () => void }) {
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${n} ${texto}`}
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={tr(`${n} ${texto}`)}
       // Equipo visual: las tres cifras como fichas de papel con sombra dura, igual que láminas y boletos.
       style={({ pressed }) => ({ flex: 1, minHeight: 76, borderRadius: 4, backgroundColor: color.tarjeta, borderWidth: 1.5, borderColor: color.osc, alignItems: 'center', justifyContent: 'center', gap: 2,
         shadowColor: color.osc, shadowOffset: { width: 3, height: 3 }, shadowOpacity: 1, shadowRadius: 0, elevation: 3, transform: [{ translateY: pressed ? 2 : 0 }] })}>

@@ -10,9 +10,10 @@ import { pasito } from '../../almacen/Preferencias';
 import { nombreSinTipo } from '../../componentes/Cercania';
 import { FotoAve } from '../../componentes/FotoAve';
 import { Text } from '../../componentes/Texto';
-import { lugar, MESES, mesActual, SENSIBLE_MIN_HA } from '../../datos';
+import { lugar, MESES, mesMin, mesActual, SENSIBLE_MIN_HA } from '../../datos';
 import { avesDelLugar } from '../../datos/explorar';
 import { color } from '../../tema';
+import { t as tr } from '../../i18n';
 
 const NIVEL: Record<string, string> = { muy_probable: 'Muy probable', a_veces: 'A veces', rara: 'Rara' };
 
@@ -38,16 +39,16 @@ export default function Terreno() {
 
   return (
     <ScrollView style={{ flex: 1, backgroundColor: color.fondo }} contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 32 }}>
-      <Stack.Screen options={{ title: 'Modo terreno' }} />
+      <Stack.Screen options={{ title: tr('Modo terreno') }} />
       <Text style={{ fontSize: 28, fontWeight: '800', color: color.texto }} accessibilityRole="header">{nombreSinTipo(p.nombre)}</Text>
-      <Text style={{ fontSize: 17, color: color.textoSuave }}>Las {aves.length} más probables en {MESES[mes - 1].toLowerCase()}. Toca "Marcar" cuando veas una. Funciona sin señal.</Text>
+      <Text style={{ fontSize: 17, color: color.textoSuave }}>Las {aves.length} más probables en {mesMin(mes - 1)}. Toca "Marcar" cuando veas una. Funciona sin señal.</Text>
       {aves.length === 0 && <Text style={{ fontSize: 18, color: color.textoSuave }}>No hay aves probables con foto para este lugar este mes.</Text>}
       {aves.map(({ especie: e, nivelMes }) => {
         const marcada = hoy.has(e.id);
         return (
           <View key={e.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 10, borderRadius: 18, backgroundColor: color.tarjeta,
             borderWidth: 2, borderColor: marcada ? color.bosque : color.borde }}>
-            <Pressable onPress={() => router.push(`/ave/${e.id}`)} accessibilityRole="button" accessibilityLabel={`Ficha de ${e.nombre_comun}`}
+            <Pressable onPress={() => router.push(`/ave/${e.id}`)} accessibilityRole="button" accessibilityLabel={tr(`Ficha de ${e.nombre_comun}`)}
               style={{ width: 84, height: 84, borderRadius: 14, overflow: 'hidden' }}>
               <FotoAve especie={e} vista={false} alto={84} redondeo={14} atenuar={false} />
             </Pressable>

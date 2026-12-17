@@ -18,6 +18,7 @@ import { Text } from '../componentes/Texto';
 import { especie } from '../datos';
 import { nombreCorto, PILOTO } from '../datos/explorar';
 import { color } from '../tema';
+import { t as tr } from '../i18n';
 
 // Aves que casi todos han visto en el sur (también en ciudades y campos).
 const COMUNES = ['turdus-falcklandii', 'zonotrichia-capensis', 'milvago-chimango', 'vanellus-chilensis'];
@@ -62,7 +63,7 @@ export default function Bienvenida() {
   }
 
   const puntos = (
-    <View style={{ flexDirection: 'row', gap: 6, alignSelf: 'center' }} accessible accessibilityLabel={`Paso ${paso + 1} de 3`}>
+    <View style={{ flexDirection: 'row', gap: 6, alignSelf: 'center' }} accessible accessibilityLabel={tr(`Paso ${paso + 1} de 3`)}>
       {[0, 1, 2].map((i) => <View key={i} style={{ width: i === paso ? 22 : 8, height: 8, borderRadius: 4, backgroundColor: i === paso ? color.bosque : color.borde }} />)}
     </View>
   );
@@ -103,7 +104,7 @@ export default function Bienvenida() {
           <Text style={{ fontSize: 17, lineHeight: 24, color: color.textoSuave }}>Toca una y será tu primera lámina.</Text>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
             {COMUNES.map(especie).filter((e) => e && e.foto).map((e) => (
-              <Pressable key={e!.id} onPress={() => terminar(e!.id)} accessibilityRole="button" accessibilityLabel={`La vi: ${e!.nombre_comun}`}
+              <Pressable key={e!.id} onPress={() => terminar(e!.id)} accessibilityRole="button" accessibilityLabel={tr(`La vi: ${e!.nombre_comun}`)}
                 style={{ flexBasis: '47%', flexGrow: 1, borderRadius: 18, overflow: 'hidden', backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde }}>
                 <FotoAve especie={e!} vista={false} alto={130} redondeo={0} atenuar={false} />
                 <Text style={{ fontSize: 16, fontWeight: '800', color: color.texto, padding: 10 }} numberOfLines={1}>{e!.nombre_comun}</Text>

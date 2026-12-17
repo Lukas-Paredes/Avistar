@@ -7,6 +7,7 @@ import { BarraQueCrece, Pluma } from '../componentes/Marca';
 import { Text } from '../componentes/Texto';
 import { aveDeLogro, ejemplosDeLogro, LOGROS, logrado, nombreLugarLogro } from '../datos/logros';
 import { color, temaActual } from '../tema';
+import { t as tr } from '../i18n';
 
 export default function Logros() {
   const { avistamientos, vistas } = useEstado();
@@ -14,7 +15,7 @@ export default function Logros() {
   const n = hechos.filter(Boolean).length;
   return (
     <ScrollView style={{ flex: 1, backgroundColor: color.fondo }} contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 32 }}>
-      <Stack.Screen options={{ title: 'Tu plumaje' }} />
+      <Stack.Screen options={{ title: tr('Tu plumaje') }} />
       <View style={{ alignItems: 'center', gap: 8, paddingVertical: 12 }}>
         <Pluma alto={150} colores={LOGROS.map((_, i) => (hechos[i] ? temaActual.plumaje[i] : color.borde))} raquis={color.fondo} />
         <Text style={{ fontSize: 17, fontWeight: '700', color: color.texto }}>{n === 0 ? 'Cada logro pinta una franja' : n === 7 ? '¡Pluma completa!' : `${n} de 7 franjas pintadas`}</Text>
@@ -24,7 +25,7 @@ export default function Logros() {
         const e = aveDeLogro(l, vistas);
         const lugar = hechos[i] && l.lugarDe ? nombreLugarLogro(l.lugarDe(avistamientos)) : null;
         return (
-          <View key={l.id} accessible accessibilityLabel={`${l.titulo}. ${p} de ${l.meta}. ${l.frase}`}
+          <View key={l.id} accessible accessibilityLabel={tr(`${l.titulo}. ${p} de ${l.meta}. ${l.frase}`)}
             style={{ flexDirection: 'row', gap: 12, padding: 12, borderRadius: 18, backgroundColor: color.tarjeta, borderWidth: 1,
               borderColor: hechos[i] ? temaActual.plumaje[i] : color.borde }}>
             <Medalla ave={e} pct={(p / l.meta) * 100} ganada={hechos[i]} tinte={temaActual.plumaje[i]} tam={76} />

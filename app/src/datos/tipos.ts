@@ -135,4 +135,10 @@ export interface SeleccionLugar {
   especies: number;
   /** Aves que algún mes son muy probables o a veces. */
   especies_frecuentes: number;
+  /** Aves que aparecen en 25 % o más de las listas completas de este lugar (lugares_evidencia.json), de más a menos. */
+  aves_seguras_ids?: string[];
+  /** comprobado / dudoso / sin_evidencia (lugares_evidencia.json). */
+  evidencia?: string;
+  /** Visitas con aves anotadas (eventos distintos en GBIF): mide qué tan visitado es por pajareros. */
+  visitas?: number;
 }

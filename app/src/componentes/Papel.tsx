@@ -6,11 +6,13 @@ import { Pressable, View, type ViewStyle } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { avesDelLugar, subzonaDe, nombreCorto, regionDe } from '../datos/explorar';
 import type { Especie, Lugar } from '../datos/tipos';
+import { seleccionDe } from '../datos';
 import { color } from '../tema';
 import { nombreSinTipo, tipoLugar } from './Cercania';
 import { FotoAve } from './FotoAve';
 import { FotoLugar } from './Tarjetas';
 import { Text } from './Texto';
+import { t as tr } from '../i18n';
 
 export const esHumedal = (l: Lugar) => tipoLugar(l) === 'Humedal' || l.properties.tipo === ('humedal' as string);
 const PREFIJO_HUMEDAL = /^(Sitio RHRAP|Santuario de la Naturaleza|Humedal Urbano|Humedal Marino|Humedal Costero|Circuito Humedales|Sistema de Humedales|Humedales|Humedal)\s*(de la |de los |de las |de |del )?/i;
@@ -45,11 +47,27 @@ export function DibujoTipo({ lugar, tam = 22, trazo }: { lugar: Lugar; tam?: num
   );
 }
 
-/** Aves que casi seguro se ven este mes (muy probables), sin las sensibles. */
-export const casiSeguras = (l: Lugar, mes: number) =>
-  avesDelLugar(l.properties.id, mes).filter((a) => a.nivelMes === 'muy_probable' && !a.especie.sensible && a.especie.foto).map((a) => a.especie);
-export const conSuerte = (l: Lugar, mes: number) =>
-  avesDelLugar(l.properties.id, mes).filter((a) => a.nivelMes === 'a_veces' && !a.especie.sensible && a.especie.foto).map((a) => a.especie);
+/** "Casi seguro las ves": muy probables este mes y, si el lugar tiene suficientes listas, además "aves seguras"
+ *  (salen en 25 % o más de las listas completas de ese lugar). Ordenadas de la más segura a la menos. Sin sensibles. */
+function segurasDe(l: Lugar) {
+  const ids = seleccionDe(l.properties.id)?.aves_seguras_ids;
+  return ids?.length ? new Map(ids.map((id, i) => [id, i])) : null;
+}
+export const casiSeguras = (l: Lugar, mes: number) => {
+  const seg = segurasDe(l);
+  return avesDelLugar(l.properties.id, mes)
+    .filter((a) => a.nivelMes === 'muy_probable' && !a.especie.sensible && a.especie.foto && (!seg || seg.has(a.especie.id)))
+    .sort((a, b) => (seg ? (seg.get(a.especie.id)! - seg.get(b.especie.id)!) : 0))
+    .map((a) => a.especie);
+};
+/** "Con suerte": las que salen a veces este mes, y las muy probables que no alcanzan a ser seguras en este lugar. */
+export const conSuerte = (l: Lugar, mes: number) => {
+  const seg = segurasDe(l);
+  return avesDelLugar(l.properties.id, mes)
+    .filter((a) => !a.especie.sensible && a.especie.foto
+      && (a.nivelMes === 'a_veces' || (a.nivelMes === 'muy_probable' && !!seg && !seg.has(a.especie.id))))
+    .map((a) => a.especie);
+};
 
 /** Papel recortado: sombra dura de 3 px, sin difuminar. */
 export function Papel({ children, style, sombra = 3 }: { children: ReactNode; style?: ViewStyle; sombra?: number }) {
@@ -65,7 +83,7 @@ export function Papel({ children, style, sombra = 3 }: { children: ReactNode; st
 export function Matasellos({ km, tam = 64, style }: { km: number; tam?: number; style?: ViewStyle }) {
   const n = km < 10 ? km.toFixed(1).replace('.', ',') : String(Math.round(km));
   return (
-    <View accessibilityLabel={`a ${n} kilómetros`} style={[{ width: tam, height: tam, borderRadius: tam / 2, borderWidth: 2.5, borderColor: color.osc,
+    <View accessibilityLabel={tr(`a ${n} kilómetros`)} style={[{ width: tam, height: tam, borderRadius: tam / 2, borderWidth: 2.5, borderColor: color.osc,
       backgroundColor: `${color.tarjeta}E0`, alignItems: 'center', justifyContent: 'center', transform: [{ rotate: '8deg' }] }, style]}>
       <View style={{ position: 'absolute', top: 3, left: 3, right: 3, bottom: 3, borderRadius: tam, borderWidth: 1.5, borderColor: color.osc }} />
       <Text style={{ fontSize: tam * 0.27, fontWeight: '800', color: color.osc, lineHeight: tam * 0.3 }}>{n}</Text>
@@ -89,7 +107,7 @@ export function Postal({ lugar, km, mes, mesNombre }: { lugar: Lugar; km?: numbe
   const n = hum ? 0 : casiSeguras(lugar, mes).length;
   return (
     <Pressable onPress={() => router.push(`/lugar/${lugar.properties.id}`)} accessibilityRole="button"
-      accessibilityLabel={`${lugar.properties.nombre}${km != null ? `, a ${Math.round(km)} kilómetros` : ''}`}
+      accessibilityLabel={tr(`${lugar.properties.nombre}${km != null ? `, a ${Math.round(km)} kilómetros` : ''}`)}
       style={({ pressed }) => ({ width: hum ? 170 : 236, opacity: pressed ? 0.9 : 1 })}>
       <Papel style={{ borderRadius: 5 }}>
         <View style={{ height: hum ? 96 : 148, alignItems: 'center', justifyContent: 'center', backgroundColor: hum ? `${color.osc}1F` : color.riel }}>
@@ -117,7 +135,7 @@ export function Postal({ lugar, km, mes, mesNombre }: { lugar: Lugar; km?: numbe
 export function Boleto({ onPress, children, etiqueta, oscuro, alto = 56 }: { onPress: () => void; children: ReactNode; etiqueta: string; oscuro?: boolean; alto?: number }) {
   const fondo = oscuro ? color.osc : color.acento;
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={etiqueta}
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={tr(etiqueta)}
       style={({ pressed }) => ({ minHeight: alto, borderRadius: 4, backgroundColor: fondo, borderWidth: 1.5, borderColor: color.osc,
         flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingHorizontal: 22, overflow: 'hidden', opacity: pressed ? 0.88 : 1 })}>
       <View style={{ position: 'absolute', left: -10, width: 18, height: 18, borderRadius: 9, backgroundColor: color.fondo, borderWidth: 1.5, borderColor: color.osc }} />
@@ -142,7 +160,7 @@ const SE_OYE = new Set(['scelorchilus-rubecula', 'pteroptochos-tarnii', 'scytalo
 /** Estampilla de un ave (borde de papel picado, girada un poco). Toque → ficha. */
 export function EstampillaAve({ especie, i = 0, ancho, conNombre = true, vista, lugarId }: { especie: Especie; i?: number; ancho?: number; conNombre?: boolean; vista?: boolean; lugarId?: string }) {
   return (
-    <Pressable onPress={() => router.push(`/ave/${especie.id}${lugarId ? `?lugar=${lugarId}` : ''}`)} accessibilityRole="button" accessibilityLabel={especie.nombre_comun}
+    <Pressable onPress={() => router.push(`/ave/${especie.id}${lugarId ? `?lugar=${lugarId}` : ''}`)} accessibilityRole="button" accessibilityLabel={tr(especie.nombre_comun)}
       style={{ width: ancho, flex: ancho ? undefined : 1 }}>
       <View style={{ padding: 4, backgroundColor: '#FFFDF6', borderWidth: 1.5, borderStyle: 'dashed', borderColor: '#C9BC9F', transform: [{ rotate: GIROS[i % 3] }],
         shadowColor: '#000', shadowOpacity: 0.18, shadowOffset: { width: 2, height: 2 }, shadowRadius: 0, elevation: 2 }}>
@@ -167,7 +185,7 @@ export function EstampillaAve({ especie, i = 0, ancho, conNombre = true, vista, 
 /** Humedal chico, como sello (3 por fila). */
 export function SelloHumedal({ lugar, km }: { lugar: Lugar; km?: number }) {
   return (
-    <Pressable onPress={() => router.push(`/lugar/${lugar.properties.id}`)} accessibilityRole="button" accessibilityLabel={lugar.properties.nombre}
+    <Pressable onPress={() => router.push(`/lugar/${lugar.properties.id}`)} accessibilityRole="button" accessibilityLabel={tr(lugar.properties.nombre)}
       style={{ width: '31%', flexGrow: 1, maxWidth: '33%' }}>
       <Papel sombra={2}>
         <View style={{ alignItems: 'center', gap: 4, paddingVertical: 8, paddingHorizontal: 4, minHeight: 92 }}>
@@ -183,7 +201,7 @@ export function SelloHumedal({ lugar, km }: { lugar: Lugar; km?: number }) {
 /** Baldosa cuadrada con foto y pie de papel oscuro (parques de una región, regiones). */
 export function Baldosa({ lugar, km, titulo, detalle, onPress, dos, tipo, lleno }: { lugar?: Lugar; km?: number; titulo: string; detalle?: string; onPress: () => void; dos?: boolean; tipo?: boolean; lleno?: boolean }) {
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${titulo}${detalle ? `, ${detalle}` : ''}`}
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={tr(`${titulo}${detalle ? `, ${detalle}` : ''}`)}
       style={lleno ? { flex: 1 } : { width: dos ? '47%' : '30%', flexGrow: 1, maxWidth: dos ? '49%' : '33%' }}>
       <Papel>
         <View style={{ aspectRatio: 1, justifyContent: 'flex-end', backgroundColor: color.riel }}>

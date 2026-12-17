@@ -20,6 +20,7 @@ import type { Especie } from '../datos/tipos';
 import { color } from '../tema';
 import { Estampilla } from '../componentes/Estampilla';
 import { JUEGOS, juegoDelDia, numeroDia, type IdJuego } from '../datos/juegos';
+import { t as tr } from '../i18n';
 
 /** Números al azar pero iguales todo el día (mismo juego para todos ese día). */
 function azar(semilla: number) {
@@ -60,7 +61,7 @@ export default function Juegos() {
 
   return (
     <ScrollView style={{ flex: 1, backgroundColor: color.fondo }} contentContainerStyle={{ padding: 16, gap: 14, paddingBottom: 40 }}>
-      <Stack.Screen options={{ title: juego.nombre }} />
+      <Stack.Screen options={{ title: tr(juego.nombre) }} />
       {/* Cinta: del día o para repetir */}
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
         <View style={{ paddingHorizontal: 10, paddingVertical: 4, borderRadius: 6, backgroundColor: esDelDia ? color.acento : color.riel }}>
@@ -112,7 +113,7 @@ function Preguntas({ semilla, conCanto, alTerminar }: { semilla: number; conCant
   return (
     <View style={{ gap: 14 }}>
       {/* Puntitos de avance */}
-      <View style={{ flexDirection: 'row', gap: 6, justifyContent: 'center' }} accessibilityLabel={`Pregunta ${i + 1} de ${rondas.length}`}>
+      <View style={{ flexDirection: 'row', gap: 6, justifyContent: 'center' }} accessibilityLabel={tr(`Pregunta ${i + 1} de ${rondas.length}`)}>
         {rondas.map((_, k) => <View key={k} style={{ width: k === i ? 22 : 8, height: 8, borderRadius: 4, backgroundColor: k <= i ? color.bosque : color.riel }} />)}
       </View>
       {conCanto ? (
@@ -121,7 +122,7 @@ function Preguntas({ semilla, conCanto, alTerminar }: { semilla: number; conCant
           <Canto key={ronda.e.id} sonido={ronda.e.sonido!} nombre="esta ave" />
         </View>
       ) : (
-        <View style={{ borderRadius: 20, overflow: 'hidden' }} accessible accessibilityLabel="Foto del ave misteriosa">
+        <View style={{ borderRadius: 20, overflow: 'hidden' }} accessible accessibilityLabel={tr('Foto del ave misteriosa')}>
           <FotoAve especie={ronda.e} vista={false} alto={260} redondeo={20} atenuar={false} />
         </View>
       )}
@@ -291,7 +292,7 @@ function Sopa({ semilla, alTerminar }: { semilla: number; alTerminar: (b: number
         }}
         onResponderRelease={() => { if (arrastre) soltar(arrastre.desde, arrastre.hasta); setArrastre(null); }}
         onResponderTerminate={() => setArrastre(null)}
-        accessibilityLabel="Sopa de letras: pasa el dedo sobre un nombre"
+        accessibilityLabel={tr('Sopa de letras: pasa el dedo sobre un nombre')}
         style={{ flexDirection: 'row', flexWrap: 'wrap', borderRadius: 4, overflow: 'hidden', borderWidth: 2, borderColor: color.osc, backgroundColor: color.tarjeta,
           // Equipo visual (Elena, juegos): hoja cuadriculada de libreta con sombra de papel, no una planilla.
           shadowColor: color.osc, shadowOffset: { width: 4, height: 4 }, shadowOpacity: 1, shadowRadius: 0, elevation: 4 }}>
@@ -299,7 +300,7 @@ function Sopa({ semilla, alTerminar }: { semilla: number; alTerminar: (b: number
           const marcando = trazo.includes(c);
           const fondo = enHallada.has(c) ? color.acento : marcando ? '#9CC7A4' : c === inicio ? color.bosque : c === error ? '#E8A39B' : 'transparent';
           return (
-            <View key={c} pointerEvents="none" accessibilityLabel={`Letra ${l}`}
+            <View key={c} pointerEvents="none" accessibilityLabel={tr(`Letra ${l}`)}
               style={{ width: `${100 / LADO}%`, aspectRatio: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: fondo,
                 borderRightWidth: c % LADO === LADO - 1 ? 0 : 1, borderBottomWidth: c >= LADO * (LADO - 1) ? 0 : 1, borderColor: `${color.bosque}22` }}>
               <Text style={{ fontSize: 20, fontWeight: '800', color: c === inicio ? '#FFFFFF' : enHallada.has(c) ? color.acentoTexto : color.texto }}>{l}</Text>
@@ -342,7 +343,7 @@ function Final({ fin, juego, otraVez }: { fin: { buenas: number; total: number; 
       {/* Otros juegos para repetir */}
       <View style={{ flexDirection: 'row', gap: 10, alignSelf: 'stretch' }}>
         {JUEGOS.filter((x) => x.id !== juego).map((x) => (
-          <Pressable key={x.id} onPress={() => router.replace(`/juegos?j=${x.id}`)} accessibilityRole="button" accessibilityLabel={`Jugar ${x.nombre}`}
+          <Pressable key={x.id} onPress={() => router.replace(`/juegos?j=${x.id}`)} accessibilityRole="button" accessibilityLabel={tr(`Jugar ${x.nombre}`)}
             style={{ flex: 1, minHeight: 64, borderRadius: 14, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde, alignItems: 'center', justifyContent: 'center', gap: 4, padding: 8 }}>
             <Ionicons name={x.icono} size={20} color={color.bosque} />
             <Text style={{ fontSize: 14, fontWeight: '700', color: color.texto }}>{x.nombre}</Text>

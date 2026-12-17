@@ -16,6 +16,7 @@ import { lugaresDeRegion, nombreCorto, PILOTO } from '../datos/explorar';
 import { textoDistancia } from '../datos/geo';
 import type { Lugar } from '../datos/tipos';
 import { color } from '../tema';
+import { t as tr } from '../i18n';
 
 const GRANDES = new Set(['parque', 'reserva', 'monumento']);
 
@@ -86,7 +87,7 @@ export default function Mapa() {
 
   return (
     <View style={{ flex: 1, backgroundColor: color.fondo }}>
-      <Stack.Screen options={{ title: elegido ? 'En el mapa' : 'Mapa' }} />
+      <Stack.Screen options={{ title: tr(elegido ? 'En el mapa' : 'Mapa') }} />
       {/* Pestañas con raya (no cápsulas), como en el resto de la app. */}
       <View style={{ paddingHorizontal: 16, paddingTop: 4 }}>
         <Pestanas desplazable valor={zona as never} onCambio={(z: string) => elegirZona(z)}
@@ -99,7 +100,7 @@ export default function Mapa() {
             <Text style={{ fontSize: 15, fontWeight: '800', color: color.texto }}>Parques y reservas más cercanos</Text>
             {cercanos.map(({ l, km }) => (
               <Pressable key={l.properties.id} onPress={() => abrirLugar(l.properties.id)} accessibilityRole="button"
-                accessibilityLabel={`${l.properties.nombre}, ${textoDistancia(km)}`}
+                accessibilityLabel={tr(`${l.properties.nombre}, ${textoDistancia(km)}`)}
                 style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 48 }}>
                 <Ionicons name="leaf" size={16} color={color.bosque} />
                 <Text style={{ flex: 1, fontSize: 15, fontWeight: '600', color: color.texto }} numberOfLines={1}>{nombreSinTipo(l.properties.nombre)}</Text>
