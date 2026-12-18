@@ -1,5 +1,5 @@
 import { AtkinsonHyperlegible_400Regular, AtkinsonHyperlegible_400Regular_Italic, AtkinsonHyperlegible_700Bold } from '@expo-google-fonts/atkinson-hyperlegible';
-import { BotonCerrar, BotonVolver } from '../componentes/BarraAbajo';
+import { BarraGlobal, BotonCerrar, BotonVolver } from '../componentes/BarraAbajo';
 import { Dosis_700Bold, Dosis_800ExtraBold } from '@expo-google-fonts/dosis';
 import {
   Figtree_400Regular, Figtree_400Regular_Italic, Figtree_500Medium,
@@ -10,7 +10,7 @@ import { Stack } from 'expo-router/stack';
 import * as Notifications from 'expo-notifications';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useState } from 'react';
-import { Platform } from 'react-native';
+import { Platform, View } from 'react-native';
 
 // La pantalla de carga del sistema (chucao sobre la noche) se queda hasta que las pantallas de la app estén armadas:
 // así la espera se ve como carga normal y no como una noche con el telón cerrado (Lucas, 18 dic).
@@ -43,6 +43,8 @@ function Navegacion({ clave, alMontar }: { clave: string; alMontar?: () => void 
     <>
       {Platform.OS !== 'web' && <AbrirAviso />}
       <StatusBar style={noche ? 'light' : 'dark'} />
+      {/* La barra de abajo va fuera del Stack, así está en todas las pantallas y ninguna la tapa ni queda tapada. */}
+      <View style={{ flex: 1 }}>
       <Stack
         key={clave}
         screenOptions={{
@@ -80,6 +82,8 @@ function Navegacion({ clave, alMontar }: { clave: string; alMontar?: () => void 
         <Stack.Screen name="bienvenida" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'fade' }} />
         <Stack.Screen name="historia/[id]" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'fade' }} />
       </Stack>
+      </View>
+      <BarraGlobal />
     </>
   );
 }

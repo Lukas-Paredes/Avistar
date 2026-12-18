@@ -1,7 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router/js-tabs';
 import { View } from 'react-native';
-import { MenuFlotante } from '../../componentes/MenuFlotante';
 import { color, fuente } from '../../tema';
 import { t } from '../../i18n';
 
@@ -16,7 +15,8 @@ const icono = (nombre: keyof typeof Ionicons.glyphMap) =>
 export default function Pestanas() {
   return (
     <Tabs
-      tabBar={(p) => <MenuFlotante {...p} />}
+      // Sin barra propia: la BarraGlobal del layout raíz va en todas las pantallas (Lucas, 18 dic).
+      tabBar={() => null}
       screenOptions={{
         tabBarActiveTintColor: color.bosque,
         tabBarInactiveTintColor: color.textoSuave,
