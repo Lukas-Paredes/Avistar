@@ -51,7 +51,8 @@ const TINTA_PATA = '#372920'; // el mismo café del contorno del chucao de fielt
 const LH = 690;
 
 /** esperar: la app de fondo todavía se está armando; la entrada muestra su primer cuadro quieto y no parte hasta que termine. */
-export function IntroMaqueta({ esperar = false, alTerminar }: { esperar?: boolean; alTerminar: () => void }) {
+/** appLista: las pantallas de fondo ya están armadas ("Toca para comenzar" espera esto). alArrancar: avisa cuando la animación parte. */
+export function IntroMaqueta({ esperar = false, appLista = true, alArrancar, alTerminar }: { esperar?: boolean; appLista?: boolean; alArrancar?: () => void; alTerminar: () => void }) {
   const { width: W, height: H } = useWindowDimensions();
   const menos = useMenosMovimiento();
   const s = Math.max(W / LW, H / LH); // como "cover": llena la pantalla y recorta lo que sobra
@@ -78,6 +79,8 @@ export function IntroMaqueta({ esperar = false, alTerminar }: { esperar?: boolea
   // pesado de armar Explorar pasa escondido detrás del primer cuadro quieto (parece la carga), no en medio de la animación
   // ni al final, antes de "Toca para comenzar" (Lucas, 17 dic: "uno o dos segundos al final que se pega").
   const arranca = dibujado && !esperar;
+  useEffect(() => { if (arranca) alArrancar?.(); // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [arranca]);
   const saliendo = useRef(false);
   // La entrada se ve entera cada vez (Lucas, 17 dic: el atajo de la segunda vez la cortaba a la mitad).
   // Un toque la salta en cualquier momento una vez que las listas cargaron.
@@ -102,7 +105,7 @@ export function IntroMaqueta({ esperar = false, alTerminar }: { esperar?: boolea
       if (i < pasos.length) tarea = setTimeout(siguiente, 250);
       else setCargado(true);
     };
-    tarea = setTimeout(siguiente, 1500); // después de que se abrió el telón
+    tarea = setTimeout(siguiente, 2600); // después del telón y de que Explorar se armó por partes
     return () => clearTimeout(tarea);
   }, [arranca]);
 
@@ -155,7 +158,7 @@ export function IntroMaqueta({ esperar = false, alTerminar }: { esperar?: boolea
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [arranca, menos]);
 
-  const puede = listo && cargado;
+  const puede = listo && cargado && appLista;
   useEffect(() => {
     if (!puede || menos) return;
     const loop = Animated.loop(Animated.sequence([

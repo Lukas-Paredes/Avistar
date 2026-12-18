@@ -1,5 +1,5 @@
 // Telón de teatro de títeres que se abre al empezar la entrada (idea de Lucas, 17 dic). Dos paños de tela roja
-// con pliegues, una cenefa arriba y un cordón dorado. Se abre en 0,4 s, suave, con el driver nativo.
+// con pliegues, una cenefa arriba y un cordón dorado. Se abre en 1 s, suave, con el driver nativo.
 import { useEffect, useRef } from 'react';
 import { Animated, Easing, View } from 'react-native';
 
@@ -13,9 +13,9 @@ export function Telon({ ancho, alto, quieto = false, abrir = true }: { ancho: nu
   const abre = useRef(new Animated.Value(quieto ? 1 : 0)).current;
   useEffect(() => {
     if (quieto || !abrir) return;
-    // Lucas (18 dic): "corta el telón, menos de la mitad": 0,4 s y sin espera previa.
+    // Lucas (18 dic): chucao de la carga ~1 s, después el telón en "un segundo, un segundo y medio".
     const t = setTimeout(() => {
-      Animated.timing(abre, { toValue: 1, duration: 400, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
+      Animated.timing(abre, { toValue: 1, duration: 1000, easing: Easing.inOut(Easing.cubic), useNativeDriver: true }).start();
     }, 0);
     return () => clearTimeout(t);
   }, [abre, quieto, abrir]);

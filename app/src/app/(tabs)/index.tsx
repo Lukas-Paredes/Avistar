@@ -5,7 +5,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
+import { Platform, Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useEstado } from '../../almacen/Estado';
 import { useUbicacion } from '../../almacen/Ubicacion';
@@ -79,6 +79,15 @@ export default function Salir() {
   const [verAvisos, setVerAvisos] = useState(false);
   // Cambiar de zona desde aquí mismo (crítica de Camila: está en Pucón y la app le muestra Los Lagos).
   const [elegirZona, setElegirZona] = useState(false);
+  // Explorar se arma por partes (0: cabecera, 1: cerca de ti, 2: este mes, 3: regiones y Pajarera) con una pausa
+  // chica entre una y otra: armarlo entero de una traba el teléfono varios segundos y la entrada se quedaba pegada
+  // (Lucas, 18 dic). Pasa escondido detrás de la entrada; en web no hay entrada, así que va de una.
+  const [fase, setFase] = useState(Platform.OS === 'web' ? 3 : 0);
+  useEffect(() => {
+    if (fase >= 3) return;
+    const t = setTimeout(() => setFase(fase + 1), 180);
+    return () => clearTimeout(t);
+  }, [fase]);
   const [porRegion, setPorRegion] = useState(false);
 
   // Primera vez: bienvenida (una sola vez). Y cada vez que se abre: avisos de la semana con datos frescos.
@@ -184,6 +193,7 @@ export default function Salir() {
 
         <SalidaDeHoy />
 
+        {fase >= 1 && (<>
         {/* 1 · Cerca de ti */}
         <Titulo texto={conKm ? 'Cerca de ti' : `Para salir en ${zona}`} detalle="desliza →" />
         <ScrollView horizontal showsHorizontalScrollIndicator={false} snapToAlignment="start" decelerationRate="fast"
@@ -210,6 +220,9 @@ export default function Salir() {
           </Boleto>
         </View>
 
+        </>)}
+
+        {fase >= 2 && (<>
         {/* 3 · Este mes: una sola hoja */}
         <Titulo texto="Este mes" />
         {hoja.aves.length > 0 && (
@@ -240,6 +253,9 @@ export default function Salir() {
           </Pressable>
         )}
 
+        </>)}
+
+        {fase >= 3 && (<>
         {/* 4 · Parques por región */}
         <Titulo texto="Parques por región" />
         <View style={{ flexDirection: 'row', gap: 10, paddingHorizontal: 16 }}>
@@ -268,6 +284,7 @@ export default function Salir() {
           <Ionicons name="information-circle-outline" size={16} color={color.textoSuave} />
           <Text style={{ color: color.textoSuave, fontSize: 12 }}>Fotos con licencia libre: créditos en ⓘ{distancias ? ' · km en línea recta' : ''}</Text>
         </Pressable>
+        </>)}
       </ScrollView>
     </View>
   );

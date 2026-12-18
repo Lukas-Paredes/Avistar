@@ -15,6 +15,7 @@ import { Platform } from 'react-native';
 // La pantalla de carga del sistema (chucao sobre la noche) se queda hasta que las pantallas de la app estén armadas:
 // así la espera se ve como carga normal y no como una noche con el telón cerrado (Lucas, 18 dic).
 SplashScreen.preventAutoHideAsync().catch(() => {});
+const INICIO = Date.now();
 import { StatusBar } from 'expo-status-bar';
 import { ProveedorAjustes, useAjustes } from '../almacen/Ajustes';
 import { ProveedorEstado } from '../almacen/Estado';
@@ -96,39 +97,35 @@ export default function Raiz() {
   // no parte hasta que estén armadas; mientras tanto sigue la pantalla de carga del sistema. Armarlas a mitad de la
   // animación o al final la dejaba pegada uno o dos segundos (Lucas lo vio en el teléfono, 17 dic). Por si el aviso
   // nunca llega, la entrada parte igual a los 6 s.
-  const [appLista, setAppLista] = useState(!intro);
-  const [montada, setMontada] = useState(false);
-  // Que las pantallas estén montadas no basta: después del montaje Explorar sigue trabajando un rato y traba el hilo de
-  // JS, y el telón (que parte desde JS) se quedaba cerrado hasta 5 s (Lucas, 18 dic). Sonda: un temporizador corto que
-  // se cumple a tiempo = JS libre; recién ahí se va la pantalla de carga y parte la entrada. Tope 6 s por si acaso.
+  // Orden (Lucas, 18 dic): pantalla de carga con el chucao ~1 s → se abre el telón y amanece → el títere baja.
+  // Las pantallas de verdad se arman DESPUÉS de que la entrada ya partió (sus animaciones van en el hilo nativo y
+  // siguen solas), y Explorar se arma por partes chicas para no trabar el teléfono. Antes se armaban antes de la
+  // entrada y la carga o el telón cerrado se quedaban 5 s en los teléfonos lentos.
+  const [listaParaPartir, setListaParaPartir] = useState(!intro);
   useEffect(() => {
-    if (appLista) return;
-    let vivo = true;
-    const inicio = Date.now();
-    const sonda = () => {
-      const t = Date.now();
-      setTimeout(() => {
-        if (!vivo) return;
-        const libre = Date.now() - t < 120;
-        if ((montada && libre) || Date.now() - inicio > 6000) setAppLista(true);
-        else sonda();
-      }, 60);
-    };
-    sonda();
-    return () => { vivo = false; };
-  }, [appLista, montada]);
-  useEffect(() => {
-    if (cargadas && appLista) SplashScreen.hideAsync().catch(() => {});
-  }, [cargadas, appLista]);
+    if (listaParaPartir) return;
+    const t = setTimeout(() => setListaParaPartir(true), Math.max(0, 900 - (Date.now() - INICIO)));
+    return () => clearTimeout(t);
+  }, [listaParaPartir]);
+  const [montarApp, setMontarApp] = useState(!intro);
+  const [montada, setMontada] = useState(!intro);
+  const arranco = () => {
+    SplashScreen.hideAsync().catch(() => {});
+    // Un respiro para que el telón ya esté en movimiento antes del trabajo pesado.
+    setTimeout(() => setMontarApp(true), 350);
+  };
+  useEffect(() => { if (!intro) SplashScreen.hideAsync().catch(() => {}); }, [intro]);
   if (!cargadas) return null;
   return (
     <>
-    <ProveedorEstado>
-      <ProveedorUbicacion>
-        <ProveedorAjustes>{(clave) => <Navegacion clave={clave} alMontar={() => setMontada(true)} />}</ProveedorAjustes>
-      </ProveedorUbicacion>
-    </ProveedorEstado>
-    {intro && <Intro esperar={!appLista} alTerminar={() => setIntro(false)} />}
+    {montarApp && (
+      <ProveedorEstado>
+        <ProveedorUbicacion>
+          <ProveedorAjustes>{(clave) => <Navegacion clave={clave} alMontar={() => setMontada(true)} />}</ProveedorAjustes>
+        </ProveedorUbicacion>
+      </ProveedorEstado>
+    )}
+    {intro && <Intro esperar={!listaParaPartir} appLista={montada} alArrancar={arranco} alTerminar={() => setIntro(false)} />}
     </>
   );
 }
