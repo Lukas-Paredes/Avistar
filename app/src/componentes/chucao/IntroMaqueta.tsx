@@ -150,7 +150,7 @@ export function IntroMaqueta({ esperar = false, alTerminar }: { esperar?: boolea
     const t = setTimeout(() => saltoLoop.start(), 3500);
     // Un silbido suave cuando el chucao títere llega (Lucas, 17 dic: "ponle sonido de pajarito, pero si lo arruina no").
     // Respeta "Sonidos de pajarito" de Configuración; sintetizado por nosotros (CC0).
-    const t2 = setTimeout(() => sonar('saludo'), 3450);
+    const t2 = setTimeout(() => sonar('chucao'), 3450);
     return () => { principal.stop(); meceLoop.stop(); mece2Loop.stop(); saltoLoop.stop(); clearTimeout(t); clearTimeout(t2); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [arranca, menos]);

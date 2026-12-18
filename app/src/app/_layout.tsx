@@ -95,13 +95,28 @@ export default function Raiz() {
   // Las pantallas de verdad (Explorar y el resto) se arman desde el principio, junto con la entrada, pero la entrada
   // no parte hasta que estén armadas; mientras tanto sigue la pantalla de carga del sistema. Armarlas a mitad de la
   // animación o al final la dejaba pegada uno o dos segundos (Lucas lo vio en el teléfono, 17 dic). Por si el aviso
-  // nunca llega, la entrada parte igual a los 2,5 s.
+  // nunca llega, la entrada parte igual a los 6 s.
   const [appLista, setAppLista] = useState(!intro);
+  const [montada, setMontada] = useState(false);
+  // Que las pantallas estén montadas no basta: después del montaje Explorar sigue trabajando un rato y traba el hilo de
+  // JS, y el telón (que parte desde JS) se quedaba cerrado hasta 5 s (Lucas, 18 dic). Sonda: un temporizador corto que
+  // se cumple a tiempo = JS libre; recién ahí se va la pantalla de carga y parte la entrada. Tope 6 s por si acaso.
   useEffect(() => {
     if (appLista) return;
-    const t = setTimeout(() => setAppLista(true), 2500);
-    return () => clearTimeout(t);
-  }, [appLista]);
+    let vivo = true;
+    const inicio = Date.now();
+    const sonda = () => {
+      const t = Date.now();
+      setTimeout(() => {
+        if (!vivo) return;
+        const libre = Date.now() - t < 120;
+        if ((montada && libre) || Date.now() - inicio > 6000) setAppLista(true);
+        else sonda();
+      }, 60);
+    };
+    sonda();
+    return () => { vivo = false; };
+  }, [appLista, montada]);
   useEffect(() => {
     if (cargadas && appLista) SplashScreen.hideAsync().catch(() => {});
   }, [cargadas, appLista]);
@@ -110,7 +125,7 @@ export default function Raiz() {
     <>
     <ProveedorEstado>
       <ProveedorUbicacion>
-        <ProveedorAjustes>{(clave) => <Navegacion clave={clave} alMontar={() => setAppLista(true)} />}</ProveedorAjustes>
+        <ProveedorAjustes>{(clave) => <Navegacion clave={clave} alMontar={() => setMontada(true)} />}</ProveedorAjustes>
       </ProveedorUbicacion>
     </ProveedorEstado>
     {intro && <Intro esperar={!appLista} alTerminar={() => setIntro(false)} />}

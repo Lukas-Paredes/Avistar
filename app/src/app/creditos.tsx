@@ -35,7 +35,7 @@ export default function Creditos() {
           <Text style={s.textoSuave}>Fotos: Wikimedia Commons e iNaturalist (solo CC0, CC BY y CC BY-SA).</Text>
           <Text style={s.textoSuave}>Cantos: Wikimedia Commons, xeno-canto e iNaturalist (solo los que se pueden usar en una app comercial).</Text>
           <Text style={s.textoSuave}>Mapa: © OpenStreetMap (ODbL) vía OpenFreeMap; Natural Earth (dominio público); relieve Copernicus DEM. Motor: MapLibre GL (BSD-3).</Text>
-          <Text style={[s.textoSuave, { color: color.textoSuave }]}>Sonidos de la app (los silbidos del ¡Pah!, juegos y misiones): hechos por Avistar desde cero, sin grabaciones de nadie (CC0). La lista completa de fuentes va con cada versión de la app.</Text>
+          <Text style={[s.textoSuave, { color: color.textoSuave }]}>Sonidos de la app (los silbidos del ¡Pah!, juegos y misiones): hechos por Avistar desde cero, sin grabaciones de nadie (CC0). El canto del chucao de la entrada es de Alex Toledo (xeno-canto XC884167, CC BY-SA 4.0). La lista completa de fuentes va con cada versión de la app.</Text>
           <Text style={s.textoSuave}>El chucao, el logo, el ícono, la entrada de títeres y los dibujos: dibujados para Avistar desde cero, sin usar imágenes de nadie más.</Text>
           <Text style={s.textoSuave}>Letras: Dosis (títulos) y Figtree (texto), de Google Fonts, licencia SIL Open Font License 1.1.</Text>
         </Seccion>
