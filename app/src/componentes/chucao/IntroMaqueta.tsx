@@ -13,7 +13,7 @@ import { muroDeMuestra } from '../../datos/pajarera';
 import { hojaDelMes } from '../../datos/temporada';
 import { Text } from '../Texto';
 import { CartelMadera } from './CartelMadera';
-import { sonar } from '../../almacen/Sonidos';
+import { precargar, sonar } from '../../almacen/Sonidos';
 import { Telon } from './Telon';
 import { t as tr } from '../../i18n';
 
@@ -81,6 +81,7 @@ export function IntroMaqueta({ esperar = false, appLista = true, alArrancar, alT
   const arranca = dibujado && !esperar;
   useEffect(() => { if (arranca) alArrancar?.(); // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [arranca]);
+  useEffect(() => { precargar('chucao'); }, []);
   const saliendo = useRef(false);
   // La entrada se ve entera cada vez (Lucas, 17 dic: el atajo de la segunda vez la cortaba a la mitad).
   // Un toque la salta en cualquier momento una vez que las listas cargaron.
@@ -151,9 +152,9 @@ export function IntroMaqueta({ esperar = false, appLista = true, alArrancar, alT
     meceLoop.start();
     mece2Loop.start();
     const t = setTimeout(() => saltoLoop.start(), 3500);
-    // Un silbido suave cuando el chucao títere llega (Lucas, 17 dic: "ponle sonido de pajarito, pero si lo arruina no").
-    // Respeta "Sonidos de pajarito" de Configuración; sintetizado por nosotros (CC0).
-    const t2 = setTimeout(() => sonar('chucao'), 3450);
+    // El canto del chucao parte apenas se abre el telón (Lucas, 18 dic: "el sonido es la previa de que el pájaro sale"):
+    // suena mientras amanece y el títere baja justo cuando termina. Respeta "Sonidos de pajarito" de Configuración.
+    const t2 = setTimeout(() => sonar('chucao'), 1000);
     return () => { principal.stop(); meceLoop.stop(); mece2Loop.stop(); saltoLoop.stop(); clearTimeout(t); clearTimeout(t2); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [arranca, menos]);

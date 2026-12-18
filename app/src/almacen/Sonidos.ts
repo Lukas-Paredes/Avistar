@@ -28,6 +28,17 @@ let cantoSonando = false;
 /** Canto.tsx avisa cuando suena un canto real: ahí la interfaz se calla. */
 export function marcarCantoSonando(v: boolean) { cantoSonando = v; }
 
+/** Deja un sonido listo en memoria para que suene al tiro cuando se pida (la entrada lo usa con el canto del chucao). */
+export function precargar(s: Sonido) {
+  try {
+    if (!reproductores[s]) {
+      const p = createAudioPlayer(ARCHIVOS[s]);
+      p.volume = VOLUMEN[s];
+      reproductores[s] = p;
+    }
+  } catch { /* sin audio */ }
+}
+
 export function sonar(s: Sonido) {
   if (!encendidos || cantoSonando) return;
   try {
