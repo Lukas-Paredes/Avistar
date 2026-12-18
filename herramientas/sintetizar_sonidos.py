@@ -91,6 +91,14 @@ SONIDOS = {
         pausa(0.03),
         silbido(0.26, 3500, 4200, curva=0.4, trino=0.03, vol=0.58),
     ),
+    # Saludo de la entrada: silbido suave de 3 notas al estilo "chu-ca-o", bajito, cuando el chucao títere llega.
+    "saludo": lambda: unir(
+        silbido(0.11, 1900, 2250, curva=0.7, vol=0.34, armonico=0.08),
+        pausa(0.05),
+        silbido(0.10, 2500, 2300, curva=0.8, vol=0.32, armonico=0.08),
+        pausa(0.04),
+        silbido(0.30, 2050, 2700, curva=0.45, trino=0.03, vel_trino=30, vol=0.38, armonico=0.10),
+    ),
     # Toque: un "pit" mínimo para elegir algo importante (no se usa en cada botón).
     "toque": lambda: silbido(0.045, 3200, 3900, vol=0.3, ataque=0.004),
 }

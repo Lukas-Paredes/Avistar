@@ -40,7 +40,7 @@ export default function BuscarParque() {
               )}
             </View>
             <BotonCercania />
-            <Text style={{ fontSize: 13, color: color.textoSuave }}>{lista.length} {lista.length === 1 ? 'lugar' : 'lugares'}</Text>
+            <Text style={{ fontSize: 13, color: color.textoSuave }}>{lista.length} {lista.length === 1 ? 'sitio de avistamiento' : 'sitios de avistamiento'}</Text>
           </View>
         }
         ListEmptyComponent={<Text style={{ fontSize: 17, color: color.textoSuave }}>No encontramos ese lugar.</Text>}

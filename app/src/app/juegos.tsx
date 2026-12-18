@@ -408,14 +408,18 @@ function MasGrande({ semilla, alTerminar }: { semilla: number; alTerminar: (b: n
     const pozo = mezclar(avesParaVerAhora(mesActual(), 80).filter((e) => e.foto && !e.sensible && cmDe(e.id) != null), r);
     const out: [Especie, Especie][] = [];
     const usadas = new Set<string>();
-    for (const a of pozo) {
-      if (out.length === 4) break;
-      if (usadas.has(a.id)) continue;
-      // Que se note la diferencia (al menos 15 %), si no es injusto.
-      const b = pozo.find((x) => !usadas.has(x.id) && x.id !== a.id && Math.abs(cmDe(x.id)! - cmDe(a.id)!) / Math.max(cmDe(x.id)!, cmDe(a.id)!) >= 0.15);
-      if (!b) continue;
-      usadas.add(a.id); usadas.add(b.id);
-      out.push([a, b]);
+    // Diferencia relativa entre las dos aves: que se note (≥ 12 %) pero que no sea obvia (≤ 40 %); si no, es muy fácil
+    // (Lucas, 17 dic: 4 de 4 al tiro). Si el mes no da para 4 pares así, se completa con pares más fáciles.
+    const dif = (x: Especie, y: Especie) => Math.abs(cmDe(x.id)! - cmDe(y.id)!) / Math.max(cmDe(x.id)!, cmDe(y.id)!);
+    for (const [min, max] of [[0.12, 0.4], [0.12, 1]] as const) {
+      for (const a of pozo) {
+        if (out.length === 4) break;
+        if (usadas.has(a.id)) continue;
+        const b = pozo.find((x) => !usadas.has(x.id) && x.id !== a.id && dif(x, a) >= min && dif(x, a) <= max);
+        if (!b) continue;
+        usadas.add(a.id); usadas.add(b.id);
+        out.push([a, b]);
+      }
     }
     return out;
   }, [semilla]);
@@ -485,9 +489,12 @@ function Final({ fin, juego, otraVez }: { fin: { buenas: number; total: number; 
       </Text>
       <Text style={{ fontSize: 18, color: color.texto }}>{fin.buenas} de {fin.total} · <Text style={{ fontWeight: '800', color: color.bosque }}>+{fin.puntos} puntos</Text></Text>
       {regalo && (
-        <Animated.View style={{ alignItems: 'center', gap: 6, transform: [{ scale: golpe.interpolate({ inputRange: [0, 1], outputRange: [2.2, 1] }) }, { rotate: '-4deg' }], opacity: golpe }}>
-          <Estampilla especie={regalo} ancho={130} />
-          <Text style={{ fontSize: 14, color: color.textoSuave, textAlign: 'center' }}>Estampilla de regalo para tu álbum.{'\n'}No cuenta como avistada: esa la marcas tú en terreno.</Text>
+        <Animated.View style={{ alignItems: 'center', gap: 10, opacity: golpe }}>
+          {/* Solo la estampilla va torcida; el texto queda derecho y centrado (Lucas, 17 dic). */}
+          <Animated.View style={{ transform: [{ scale: golpe.interpolate({ inputRange: [0, 1], outputRange: [2.2, 1] }) }, { rotate: '-4deg' }] }}>
+            <Estampilla especie={regalo} ancho={130} />
+          </Animated.View>
+          <Text style={{ fontSize: 14, color: color.textoSuave, textAlign: 'center', paddingHorizontal: 24 }}>Estampilla de regalo para tu álbum.{'\n'}No cuenta como avistada: esa la marcas tú en terreno.</Text>
         </Animated.View>
       )}
       <View style={{ flexDirection: 'row', gap: 10, alignSelf: 'stretch', marginTop: 6 }}>

@@ -1,5 +1,5 @@
 import { AtkinsonHyperlegible_400Regular, AtkinsonHyperlegible_400Regular_Italic, AtkinsonHyperlegible_700Bold } from '@expo-google-fonts/atkinson-hyperlegible';
-import { BotonCerrar, BotonVolver } from '../componentes/BarraAbajo';
+import { BarraGlobal, BotonCerrar, BotonVolver } from '../componentes/BarraAbajo';
 import { Dosis_700Bold, Dosis_800ExtraBold } from '@expo-google-fonts/dosis';
 import {
   Figtree_400Regular, Figtree_400Regular_Italic, Figtree_500Medium,
@@ -8,8 +8,14 @@ import { useFonts } from 'expo-font';
 import { router } from 'expo-router';
 import { Stack } from 'expo-router/stack';
 import * as Notifications from 'expo-notifications';
+import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useState } from 'react';
-import { Platform } from 'react-native';
+import { Platform, View } from 'react-native';
+
+// La pantalla de carga del sistema (chucao sobre la noche) se queda hasta que las pantallas de la app estén armadas:
+// así la espera se ve como carga normal y no como una noche con el telón cerrado (Lucas, 18 dic).
+SplashScreen.preventAutoHideAsync().catch(() => {});
+const INICIO = Date.now();
 import { StatusBar } from 'expo-status-bar';
 import { ProveedorAjustes, useAjustes } from '../almacen/Ajustes';
 import { ProveedorEstado } from '../almacen/Estado';
@@ -28,12 +34,17 @@ function AbrirAviso() {
   return null;
 }
 
-function Navegacion({ clave }: { clave: string }) {
+function Navegacion({ clave, alMontar }: { clave: string; alMontar?: () => void }) {
   const { noche } = useAjustes();
+  // Avisa una vez que las pantallas ya están armadas (la entrada espera esto para partir).
+  useEffect(() => { alMontar?.(); // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   return (
     <>
       {Platform.OS !== 'web' && <AbrirAviso />}
       <StatusBar style={noche ? 'light' : 'dark'} />
+      {/* La barra de abajo va fuera del Stack, así está en todas las pantallas y ninguna la tapa ni queda tapada. */}
+      <View style={{ flex: 1 }}>
       <Stack
         key={clave}
         screenOptions={{
@@ -71,6 +82,8 @@ function Navegacion({ clave }: { clave: string }) {
         <Stack.Screen name="bienvenida" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'fade' }} />
         <Stack.Screen name="historia/[id]" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'fade' }} />
       </Stack>
+      </View>
+      <BarraGlobal />
     </>
   );
 }
@@ -84,23 +97,40 @@ export default function Raiz() {
   // Entrada animada (teatro de títeres con el chucao) al abrir la app. En web no va, salvo para revisarla
   // cuadro por cuadro con ?intro en la dirección (así la probamos sin teléfono).
   const [intro, setIntro] = useState(Platform.OS !== 'web' || (typeof location !== 'undefined' && location.search.includes('intro')));
-  // La app de fondo (Explorar) se arma 1,2 s después de que parte la entrada: armarla al mismo tiempo trababa
-  // el primer segundo de la animación en teléfonos (Lucas, 17 dic: "se queda pegado un seg").
-  const [montarApp, setMontarApp] = useState(!intro);
+  // Las pantallas de verdad (Explorar y el resto) se arman desde el principio, junto con la entrada, pero la entrada
+  // no parte hasta que estén armadas; mientras tanto sigue la pantalla de carga del sistema. Armarlas a mitad de la
+  // animación o al final la dejaba pegada uno o dos segundos (Lucas lo vio en el teléfono, 17 dic). Por si el aviso
+  // nunca llega, la entrada parte igual a los 6 s.
+  // Orden (Lucas, 18 dic): pantalla de carga con el chucao ~1 s → se abre el telón y amanece → el títere baja.
+  // Las pantallas de verdad se arman DESPUÉS de que la entrada ya partió (sus animaciones van en el hilo nativo y
+  // siguen solas), y Explorar se arma por partes chicas para no trabar el teléfono. Antes se armaban antes de la
+  // entrada y la carga o el telón cerrado se quedaban 5 s en los teléfonos lentos.
+  const [listaParaPartir, setListaParaPartir] = useState(!intro);
   useEffect(() => {
-    if (montarApp) return;
-    const t = setTimeout(() => setMontarApp(true), 1200);
+    if (listaParaPartir) return;
+    const t = setTimeout(() => setListaParaPartir(true), Math.max(0, 900 - (Date.now() - INICIO)));
     return () => clearTimeout(t);
-  }, [montarApp]);
+  }, [listaParaPartir]);
+  const [montarApp, setMontarApp] = useState(!intro);
+  const [montada, setMontada] = useState(!intro);
+  const arranco = () => {
+    SplashScreen.hideAsync().catch(() => {});
+    // La app se arma recién cuando el telón terminó de abrirse (1,2 s): antes, el trabajo pesado en el hilo
+    // principal dejaba la pantalla de carga pegada 2,6 s (grabación de Lucas, 18 dic).
+    setTimeout(() => setMontarApp(true), 1200);
+  };
+  useEffect(() => { if (!intro) SplashScreen.hideAsync().catch(() => {}); }, [intro]);
   if (!cargadas) return null;
   return (
     <>
-    {montarApp && <ProveedorEstado>
-      <ProveedorUbicacion>
-        <ProveedorAjustes>{(clave) => <Navegacion clave={clave} />}</ProveedorAjustes>
-      </ProveedorUbicacion>
-    </ProveedorEstado>}
-    {intro && <Intro alTerminar={() => setIntro(false)} />}
+    {montarApp && (
+      <ProveedorEstado>
+        <ProveedorUbicacion>
+          <ProveedorAjustes>{(clave) => <Navegacion clave={clave} alMontar={() => setMontada(true)} />}</ProveedorAjustes>
+        </ProveedorUbicacion>
+      </ProveedorEstado>
+    )}
+    {intro && <Intro esperar={!listaParaPartir} appLista={montada} alArrancar={arranco} alTerminar={() => setIntro(false)} />}
     </>
   );
 }
