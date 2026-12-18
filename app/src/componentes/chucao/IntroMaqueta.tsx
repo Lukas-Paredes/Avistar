@@ -251,7 +251,7 @@ export function IntroMaqueta({ esperar = false, alTerminar }: { esperar?: boolea
           <Animated.View pointerEvents="none" style={[capa, { backgroundColor: '#1B2240', opacity: noche }]} />
           <Animated.Image source={CAPAS.estrellas} style={[capa, { opacity: estrellas }]} />
         </View>
-        <Telon ancho={W} alto={H} quieto={menos} />
+        <Telon ancho={W} alto={H} quieto={menos} abrir={arranca} />
         {/* El cartel de madera baja colgado de sus hilos y se mece un poquito, como el chucao. */}
         <Animated.View pointerEvents="none" style={{ position: 'absolute', top: H * 0.135, left: 0, right: 0, alignItems: 'center',
           transform: [{ translateY: marca.interpolate({ inputRange: [0, 1], outputRange: [-H * 0.4, 0] }) },

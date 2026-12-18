@@ -8,8 +8,13 @@ import { useFonts } from 'expo-font';
 import { router } from 'expo-router';
 import { Stack } from 'expo-router/stack';
 import * as Notifications from 'expo-notifications';
+import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useState } from 'react';
 import { Platform } from 'react-native';
+
+// La pantalla de carga del sistema (chucao sobre la noche) se queda hasta que las pantallas de la app estén armadas:
+// así la espera se ve como carga normal y no como una noche con el telón cerrado (Lucas, 18 dic).
+SplashScreen.preventAutoHideAsync().catch(() => {});
 import { StatusBar } from 'expo-status-bar';
 import { ProveedorAjustes, useAjustes } from '../almacen/Ajustes';
 import { ProveedorEstado } from '../almacen/Estado';
@@ -88,15 +93,18 @@ export default function Raiz() {
   // cuadro por cuadro con ?intro en la dirección (así la probamos sin teléfono).
   const [intro, setIntro] = useState(Platform.OS !== 'web' || (typeof location !== 'undefined' && location.search.includes('intro')));
   // Las pantallas de verdad (Explorar y el resto) se arman desde el principio, junto con la entrada, pero la entrada
-  // no parte hasta que estén armadas: muestra su primer cuadro quieto (la noche) mientras tanto. Armarlas a mitad de la
+  // no parte hasta que estén armadas; mientras tanto sigue la pantalla de carga del sistema. Armarlas a mitad de la
   // animación o al final la dejaba pegada uno o dos segundos (Lucas lo vio en el teléfono, 17 dic). Por si el aviso
-  // nunca llega, la entrada parte igual a los 3 s.
+  // nunca llega, la entrada parte igual a los 2,5 s.
   const [appLista, setAppLista] = useState(!intro);
   useEffect(() => {
     if (appLista) return;
-    const t = setTimeout(() => setAppLista(true), 3000);
+    const t = setTimeout(() => setAppLista(true), 2500);
     return () => clearTimeout(t);
   }, [appLista]);
+  useEffect(() => {
+    if (cargadas && appLista) SplashScreen.hideAsync().catch(() => {});
+  }, [cargadas, appLista]);
   if (!cargadas) return null;
   return (
     <>

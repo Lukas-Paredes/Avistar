@@ -8,15 +8,16 @@ const PLIEGUE = '#6E1F1F';
 const BRILLO = '#A63A36';
 const DORADO = '#D9A441';
 
-export function Telon({ ancho, alto, quieto = false }: { ancho: number; alto: number; quieto?: boolean }) {
+/** abrir: recién cuando la entrada parte de verdad (no mientras la app se arma detrás). */
+export function Telon({ ancho, alto, quieto = false, abrir = true }: { ancho: number; alto: number; quieto?: boolean; abrir?: boolean }) {
   const abre = useRef(new Animated.Value(quieto ? 1 : 0)).current;
   useEffect(() => {
-    if (quieto) return;
+    if (quieto || !abrir) return;
     const t = setTimeout(() => {
       Animated.timing(abre, { toValue: 1, duration: 950, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
     }, 150);
     return () => clearTimeout(t);
-  }, [abre, quieto]);
+  }, [abre, quieto, abrir]);
   const mitad = ancho / 2 + 6;
   const pliegues = Math.max(4, Math.round(mitad / 26));
   // Al abrirse, cada paño se recoge hacia su lado (se angosta, los pliegues se juntan) y queda una franja
