@@ -115,8 +115,9 @@ export default function Raiz() {
   const [montada, setMontada] = useState(!intro);
   const arranco = () => {
     SplashScreen.hideAsync().catch(() => {});
-    // Un respiro para que el telón ya esté en movimiento antes del trabajo pesado.
-    setTimeout(() => setMontarApp(true), 350);
+    // La app se arma recién cuando el telón terminó de abrirse (1,2 s): antes, el trabajo pesado en el hilo
+    // principal dejaba la pantalla de carga pegada 2,6 s (grabación de Lucas, 18 dic).
+    setTimeout(() => setMontarApp(true), 1200);
   };
   useEffect(() => { if (!intro) SplashScreen.hideAsync().catch(() => {}); }, [intro]);
   if (!cargadas) return null;
