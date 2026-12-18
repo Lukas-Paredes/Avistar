@@ -206,8 +206,8 @@ export default function FichaAve() {
             ) : (
               <View style={{ flex: 1, minHeight: 64, backgroundColor: color.tarjeta, borderWidth: 1.5, borderColor: color.osc, borderRadius: 4, paddingHorizontal: 12, paddingVertical: 8, justifyContent: 'center',
                 shadowColor: color.osc, shadowOffset: { width: 3, height: 3 }, shadowOpacity: 1, shadowRadius: 0, elevation: 3 }}>
-                <Text style={{ fontSize: 20, fontWeight: '800', color: color.texto }}>{esteMes.length} {esteMes.length === 1 ? 'lugar' : 'lugares'}</Text>
-                <Text style={{ fontSize: 12, color: color.textoSuave }}>{distancias ? 'cerca de ti este mes' : `en ${zona} este mes`}</Text>
+                <Text style={{ fontSize: 20, fontWeight: '800', color: color.texto }}>{esteMes.length} {esteMes.length === 1 ? 'sitio' : 'sitios'}</Text>
+                <Text style={{ fontSize: 12, color: color.textoSuave }}>{distancias ? 'de avistamiento cerca de ti este mes' : `de avistamiento en ${zona} este mes`}</Text>
               </View>
             )}
           </View>
@@ -278,7 +278,7 @@ export default function FichaAve() {
           ))}
           {donde.length > 3 && (
             <Pressable onPress={() => setMasLugares(!masLugares)} accessibilityRole="button" style={{ minHeight: 48, justifyContent: 'center' }}>
-              <Text style={{ color: color.bosque, fontWeight: '700' }}>{masLugares ? 'Ver menos' : `Ver los ${donde.length} lugares de Chile`}</Text>
+              <Text style={{ color: color.bosque, fontWeight: '700' }}>{masLugares ? 'Ver menos' : `Ver los ${donde.length} sitios de avistamiento de Chile`}</Text>
             </Pressable>
           )}
 
