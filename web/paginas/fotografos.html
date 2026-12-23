@@ -1,0 +1,59 @@
+<!-- titulo: Muro de fotógrafos de Avistar -->
+<!-- descripcion: Fotos de aves de Chile con el nombre y la cuenta de quien las tomó. Postula la tuya. -->
+<section class="banda oscuro">
+  <div class="par">
+    <div>
+      <h1 style="font-size:clamp(42px,7vw,68px)">Tu foto, con tu nombre</h1>
+      <p class="bajada">Buscamos fotos de aves del sur para la app y esta página. Cada una lleva tu nombre y un enlace a tu Instagram.</p>
+      <div class="botones"><a class="boton" href="#postula">Postular una foto</a></div>
+    </div>
+    <div style="text-align:center">{{sello_grande}}</div>
+  </div>
+</section>
+
+<section class="banda arena">
+  <h2>El muro</h2>
+  <p class="bajada">{{intro_muro}}</p>
+  <div class="muro">{{muro}}</div>
+</section>
+
+<section class="banda">
+  <div class="par" style="align-items:start">
+    <div>
+      <h2>Qué ganas</h2>
+      <ul class="puntada">
+        <li>Tu nombre y tu cuenta junto a la foto en el muro y, si la usamos ahí, en la app.</li>
+        <li>El sello Fotógrafo Avistar.</li>
+        <li>Una publicación en @avistar.app que etiqueta tu cuenta.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Qué pedimos</h2>
+      <ul class="puntada">
+        <li>Que la foto sea tuya y se vea bien el ave.</li>
+        <li>Nada de nidos, ni aves atraídas con cantos o comida.</li>
+        <li>El lugar, solo a nivel de parque. Si el ave está amenazada, solo la región.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="banda oscuro" id="postula">
+  <div class="par" style="align-items:start">
+    <div>
+      <h2>Postula</h2>
+      <p class="bajada">Llena esto y te armamos el mensaje. Lo mandas tú por Instagram, junto con la foto. La página no guarda lo que escribes.</p>
+      <p class="bajada">La foto sigue siendo tuya. Si después quieres sacarla, nos avisas y la sacamos. Está todo en los <a href="terminos.html#fotos">términos</a>.</p>
+    </div>
+    <form class="arma" data-arma="fotografo">
+      <label for="f-nombre">Tu nombre<input id="f-nombre" name="nombre" autocomplete="name" required></label>
+      <label for="f-cuenta">Tu Instagram<input id="f-cuenta" name="cuenta" placeholder="@tucuenta" required></label>
+      <label for="f-comuna">Comuna<input id="f-comuna" name="comuna" required></label>
+      <label for="f-ave">Qué ave es<input id="f-ave" name="ave" placeholder="chucao" required></label>
+      <label class="marca-si" for="f-si"><input type="checkbox" id="f-si" name="si" required><span>La foto es mía y autorizo su uso, según los <a href="terminos.html#fotos">términos</a>.</span></label>
+      <output></output>
+      <div class="botones"><button class="boton" type="submit">Copiar mensaje</button><a class="boton claro" href="https://www.instagram.com/avistar.app/">Abrir Instagram</a></div>
+      <p role="status"></p>
+    </form>
+  </div>
+</section>

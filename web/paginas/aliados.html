@@ -1,0 +1,68 @@
+<!-- titulo: Avistar para aliados del turismo -->
+<!-- descripcion: Alojamientos, guías, tours y plataformas de reserva del sur de Chile: cómo aparecer junto a cada parque en Avistar. -->
+<section class="banda niebla">
+  <h1 style="font-size:clamp(42px,7vw,68px);max-width:14em">Las aves dan la razón para viajar. Tú recibes a la gente.</h1>
+  <p class="bajada">Avistar muestra qué aves se pueden ver en cada parque del sur según el mes. Quien arma su salida necesita dónde dormir, con quién ir y cómo reservar.</p>
+  <div class="cifras">
+    <div><b>{{n_lugares}}</b><span>parques, reservas y humedales</span></div>
+    <div><b>{{n_aves}}</b><span>aves del sur, mes a mes</span></div>
+    <div><b>3</b><span>regiones para partir: La Araucanía, Los Ríos y Los Lagos</span></div>
+  </div>
+  <p class="nota">Datos de la app en preparación. La presencia de aves se calcula con registros públicos de GBIF.</p>
+</section>
+
+<section class="banda">
+  <h2>Para quién es</h2>
+  <div class="tres">
+    <div><h3>Alojamientos</h3><p>Hoteles, lodges y cabañas cerca de un parque. Tus huéspedes saben qué aves tienen al lado, también fuera del verano.</p></div>
+    <div><h3>Guías y tours</h3><p>Apareces en los parques donde trabajas, con enlace directo a tu WhatsApp o tu página.</p></div>
+    <div><h3>Plataformas de reserva</h3><p>La reserva se hace en tu sitio. Avistar no vende entradas ni alojamiento: te manda a quienes ya eligieron dónde ir.</p></div>
+  </div>
+</section>
+
+<section class="banda oscuro">
+  <div class="par">
+    <div class="ficha">
+      <div class="franja">Parque Nacional Alerce Andino</div>
+      <h3>Para tu salida</h3>
+      <div class="caso"><span class="pago">Patrocinado</span><b>Tu alojamiento</b>A pocos minutos del parque. Reserva directo contigo.</div>
+      <div class="caso"><span class="pago">Patrocinado</span><b>Tu salida guiada</b>Medio día por el bosque, en grupo chico.</div>
+    </div>
+    <div>
+      <h2>Así te verían</h2>
+      <p class="bajada">Al final de la página de cada parque, después de sus aves. Pocos por lugar y siempre marcado como patrocinado.</p>
+      <p class="nota">Ejemplo de diseño. Todavía no está en la app: la estamos armando con los primeros aliados.</p>
+    </div>
+  </div>
+</section>
+
+<section class="banda arena">
+  <div class="par">
+    <h2>Lo que no se vende</h2>
+    <ul class="puntada">
+      <li>La lista de aves de un parque. Sale de los registros y no cambia por plata.</li>
+      <li>La ubicación ni las anotaciones de las personas.</li>
+      <li>Lugares exactos de nidos o de aves amenazadas.</li>
+      <li>Espacio para quien atraiga aves con grabaciones.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="banda" id="conversemos">
+  <div class="par" style="align-items:start">
+    <div>
+      <h2>Conversemos</h2>
+      <p class="bajada">Buscamos a los primeros alojamientos, guías y plataformas, y también a instituciones que apoyen el turismo de naturaleza en el sur.</p>
+      <p class="bajada">Llena esto y te armamos el mensaje para mandarlo a <a href="https://www.instagram.com/avistar.app/">@avistar.app</a>. La página no guarda lo que escribes.</p>
+    </div>
+    <form class="arma" data-arma="aliado">
+      <label for="a-nombre">Tu nombre<input id="a-nombre" name="nombre" autocomplete="name" required></label>
+      <label for="a-negocio">Negocio o institución<input id="a-negocio" name="negocio" autocomplete="organization" required></label>
+      <label for="a-tipo">Qué haces<select id="a-tipo" name="tipo"><option>Alojamiento</option><option>Guía o tours</option><option>Plataforma de reserva</option><option>Institución o fondo</option><option>Otro</option></select></label>
+      <label for="a-comuna">Comuna<input id="a-comuna" name="comuna" required></label>
+      <output></output>
+      <div class="botones"><button class="boton" type="submit">Copiar mensaje</button><a class="boton claro" href="https://www.instagram.com/avistar.app/">Abrir Instagram</a></div>
+      <p role="status"></p>
+    </form>
+  </div>
+</section>

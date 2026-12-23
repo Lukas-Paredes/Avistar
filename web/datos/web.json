@@ -1,0 +1,23 @@
+{
+  "parques": [
+    ["parque-nacional-conguillio", "Conguillío"],
+    ["parque-nacional-huerquehue", "Huerquehue"],
+    ["monumento-natural-cerro-nielol", "Cerro Ñielol"],
+    ["santuario-de-la-naturaleza-rio-cruces-y-chorocamayo", "Río Cruces"],
+    ["parque-nacional-vicente-perez-rosales", "Vicente Pérez Rosales"],
+    ["parque-nacional-alerce-andino", "Alerce Andino"]
+  ],
+  "aves": [
+    "scelorchilus-rubecula", "sephanoides-sephaniodes", "tachuris-rubrigastra", "megaceryle-torquata",
+    "phrygilus-patagonicus", "cygnus-melancoryphus", "enicognathus-ferrugineus", "aphrastura-spinicauda",
+    "colaptes-pitius", "fulica-rufifrons", "agelasticus-thilius", "xolmis-pyrope", "pygarrhichas-albogularis",
+    "veniliornis-lignarius", "anairetes-parulus", "caracara-plancus", "scytalopus-magellanicus", "podiceps-major",
+    "anas-flavirostris", "vanellus-chilensis", "curaeus-curaeus", "colorhamphus-parvirostris", "hymenops-perspicillatus",
+    "cinclodes-patagonicus", "zonotrichia-capensis", "ardea-alba", "fulica-armillata", "mimus-thenca", "larus-dominicanus"
+  ],
+  "muro_libre": [
+    "sephanoides-sephaniodes", "tachuris-rubrigastra", "megaceryle-torquata", "xolmis-pyrope",
+    "phrygilus-patagonicus", "fulica-rufifrons", "caracara-plancus", "agelasticus-thilius", "colaptes-pitius"
+  ],
+  "encuadre": { "sephanoides-sephaniodes": [0.5, 0.05], "scelorchilus-rubecula": [0.4, 0.5], "cygnus-melancoryphus": [0.4, 0.5] }
+}
