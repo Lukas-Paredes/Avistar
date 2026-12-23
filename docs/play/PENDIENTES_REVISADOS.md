@@ -10,7 +10,7 @@
 | Seguridad de los datos | **Respuestas listas** en SEGURIDAD_DE_DATOS.md |
 | Versión de Android que exige Google (API 36) | **Cumple** |
 | Enlaces de entradas de CONAF en el teléfono | **Falta probar** en un teléfono |
-| Correo de contacto público | **Falta**, lo elige Lucas. Al tenerlo: `CORREO` en `app/src/datos/contacto.ts` y la política de privacidad |
+| Correo de contacto público | **Falta.** Será hola@avistarchile.cl cuando exista el dominio. Al tenerlo: `correo` en `app/src/datos/contacto.json` (cambia la app y la web) |
 
 ## Permisos que se quitaron
 
@@ -23,4 +23,4 @@
 ## Por decidir
 
 - **La Pajarera.** La muestra tenía personas y fotos inventadas, y Google puede verla como una función sin terminar. Por ahora la pestaña dice "Muy pronto" y Explorar no muestra esas fotos (`VER_MUESTRA` en `app/src/datos/pajarera.ts`). Lucas confirma.
-- **Identificador de la app.** Es `cl.avistar.app` y no se puede cambiar después de subirla a Google. Solo se ve en la dirección de la tienda. El dominio avistar.cl es de otra empresa (Avistar SpA), así que conviene decidirlo antes de la primera subida.
+- **Identificador de la app.** Queda `cl.avistarchile.app` (lo decidió el consejo de marca el 23 de diciembre). No se puede cambiar después de la primera subida, así que no se sube nada hasta que avistarchile.cl sea de Lucas.

@@ -46,3 +46,12 @@ def test_permisos_que_google_pide_justificar_siguen_bloqueados():
     android = json.loads((RAIZ / "app/app.json").read_text(encoding="utf-8"))["expo"]["android"]
     bloqueados = {p.rsplit(".", 1)[1] for p in android["blockedPermissions"]}
     assert {"ACCESS_FINE_LOCATION", "FOREGROUND_SERVICE", "SYSTEM_ALERT_WINDOW"} <= bloqueados
+
+
+def test_identificador_y_direcciones_calzan():
+    """El identificador no se puede cambiar después de la primera subida."""
+    assert json.loads((RAIZ / "app/app.json").read_text(encoding="utf-8"))["expo"]["android"]["package"] == "cl.avistarchile.app"
+    contacto = json.loads((RAIZ / "app/src/datos/contacto.json").read_text(encoding="utf-8"))
+    assert contacto["sitio"].endswith("/") and not contacto["instagram"].startswith("@")
+    for doc in ("FICHA_TIENDA.md", "SEGURIDAD_DE_DATOS.md"):
+        assert f'{contacto["sitio"]}privacidad.html' in (PLAY / doc).read_text(encoding="utf-8"), doc
