@@ -52,6 +52,12 @@ jobs:
           echo "CLAVE_FIRMA=$CLAVE" >> "$GITHUB_ENV"
       - run: npm ci
       # Motor para reconocer aves por su canto (docs/ESCUCHAR.md). Sin él la app se arma, pero no reconoce.
+      # Copia guardada del archivo original, para no depender de que Zenodo responda en cada compilación.
+      - uses: actions/cache@v4
+        with:
+          path: .cache/motor_canto
+          key: motor-canto-${{ hashFiles('herramientas/motor_canto.py') }}
+          restore-keys: motor-canto-
       - run: pip install onnx numpy && python3 herramientas/motor_canto.py modelo
         working-directory: .
       - run: npx expo prebuild --platform android --no-install

@@ -15,9 +15,11 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import http.client
 import json
 import pathlib
 import sys
+import time
 import urllib.parse
 import urllib.request
 
@@ -66,8 +68,16 @@ def bajar(nombre: str) -> pathlib.Path:
     destino = CACHE / nombre
     if not destino.exists():
         pedido = urllib.request.Request(ZENODO.format(urllib.parse.quote(nombre)), headers={"User-Agent": "avistar-herramientas"})
-        with urllib.request.urlopen(pedido, timeout=300) as r:
-            destino.write_bytes(r.read())
+        for intento in range(6):  # Zenodo a veces responde 504 o corta: se insiste con pausas cada vez más largas
+            try:
+                with urllib.request.urlopen(pedido, timeout=300) as r:
+                    destino.write_bytes(r.read())
+                break
+            except (OSError, http.client.HTTPException) as ex:
+                if intento == 5 or getattr(ex, "code", 500) in (403, 404):
+                    raise
+                print(f"{nombre}: {ex}; reintento {intento + 1}", file=sys.stderr)
+                time.sleep(10 * 2 ** intento)
     md5 = hashlib.md5(destino.read_bytes()).hexdigest()
     if md5 != ARCHIVOS[nombre]:
         destino.unlink()
