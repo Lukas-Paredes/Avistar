@@ -1,6 +1,6 @@
 # La web de Avistar
 
-Página estática, sin servidor, sin cookies y sin medir visitas. Se arma con `python3 herramientas/armar_web.py`
+Página estática, sin cookies y sin medir visitas. Se arma con `python3 herramientas/armar_web.py`
 y queda en `web/publicar/` (esa carpeta no se sube). GitHub la publica sola cuando algo entra a `main`
 (`.github/workflows/web.yml`), una vez que Pages esté activado en el repositorio.
 
@@ -9,7 +9,12 @@ y queda en `web/publicar/` (esa carpeta no se sube). GitHub la publica sola cuan
 - `datos/web.json`: qué parques y aves se muestran. Las aves de cada mes salen de `presencia.json`.
 - `datos/fotografos.json`: el muro.
 
-## Agregar a alguien al muro
+- `datos/pajarera.json`: dirección y llave pública de Supabase. Vacío, la web queda sin La Pajarera: postulan
+  por mensaje y no existen `galeria`, `misfotos` ni `revisar`. Lleno, aparece todo eso. Ver `docs/PAJARERA.md`.
+- `pajarera.js`: galería, subida y panel. `pajarera-demo.js` es la versión de mentira de la vista previa.
+- En las páginas, `{{#pajarera}}…{{/pajarera}}` sale solo con servidor y `{{^pajarera}}…{{/pajarera}}` solo sin él.
+
+## Agregar a alguien al muro a mano
 
 Solo cuando la persona haya dicho que sí **por escrito**. Guarda la captura fuera del repositorio
 (es público) y agrega:

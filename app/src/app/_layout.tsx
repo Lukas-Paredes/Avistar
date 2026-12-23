@@ -49,6 +49,7 @@ function Navegacion({ clave }: { clave: string }) {
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="ave/[id]" options={{ title: '' }} />
+        <Stack.Screen name="fotografo/[cuenta]" options={{ title: '' }} />
         <Stack.Screen name="anotar" options={{ headerShown: false, presentation: 'transparentModal', animation: 'slide_from_bottom' }} />
         <Stack.Screen name="compartir/[id]" options={{ title: t('Compartir') }} />
         <Stack.Screen name="lugar/[id]" options={{ title: '' }} />

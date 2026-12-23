@@ -51,3 +51,36 @@ def test_enlaces_y_archivos_existen(sitio):
             assert (sitio / (archivo or nombre)).exists(), ref
             if ancla and destino and "textPath" not in ref and not re.fullmatch(r"\w+[ab]", ancla):
                 assert f'id="{ancla}"' in destino, ref
+
+
+@pytest.fixture(scope="module")
+def sitio_con_pajarera(tmp_path_factory):
+    con = pytest.MonkeyPatch()
+    con.setattr(w, "leer_servidor", lambda: {"url": "https://ejemplo.supabase.co", "clave": "sb_publishable_x"})
+    sitio = w.armar(tmp_path_factory.mktemp("web") / "publicar")
+    con.undo()
+    return sitio
+
+
+def test_sin_servidor_no_hay_pajarera(tmp_path, monkeypatch):
+    monkeypatch.setattr(w, "leer_servidor", lambda: None)
+    sitio = w.armar(tmp_path / "publicar")
+    assert not (sitio / "misfotos.html").exists() and not (sitio / "pajarera.js").exists()
+    assert "Avistar no tiene cuentas ni servidor propio" in (sitio / "privacidad.html").read_text(encoding="utf-8")
+
+
+def test_con_servidor_la_privacidad_lo_dice(sitio_con_pajarera):
+    test_enlaces_y_archivos_existen(sitio_con_pajarera)
+    privacidad = (sitio_con_pajarera / "privacidad.html").read_text(encoding="utf-8")
+    assert "Supabase" in privacidad and "ni servidor propio" not in privacidad
+    assert "noindex" in (sitio_con_pajarera / "revisar.html").read_text(encoding="utf-8")
+    assert not (sitio_con_pajarera / "pajarera-demo.js").exists()
+
+
+@pytest.mark.parametrize("clave", ["sb_secret_abc", "eyJhbGciOiJIUzI1NiJ9.x.y", ""])
+def test_nunca_publica_una_llave_secreta(clave, tmp_path, monkeypatch):
+    (tmp_path / "datos").mkdir()
+    (tmp_path / "datos" / "pajarera.json").write_text(f'{{"url": "https://abc.supabase.co", "clave": "{clave}"}}')
+    monkeypatch.setattr(w, "WEB", tmp_path)
+    with pytest.raises(SystemExit):
+        w.leer_servidor()
