@@ -15,7 +15,7 @@ import { Image } from 'expo-image';
 import { BotonCercania, nombreSinTipo } from '../../componentes/Cercania';
 import { textoDistancia } from '../../datos/geo';
 import { Canto } from '../../componentes/Canto';
-import { LineaCredito } from '../../componentes/Creditos';
+import { EnlaceReportar, LineaCredito } from '../../componentes/Creditos';
 import { FranjaPlumaje } from '../../componentes/Marca';
 import { FotoAve } from '../../componentes/FotoAve';
 import { especie, lugar as lugarPorId, MESES, mesMin, mesActual, TEXTO_NIVEL, textoDe } from '../../datos';
@@ -299,6 +299,7 @@ export default function FichaAve() {
               <LineaCredito texto="Escucha el canto para aprender; no lo pongas en terreno para atraer aves." />
             </View>
           )}
+          <EnlaceReportar ave={e.id} />
         </View>
       </ScrollView>
 

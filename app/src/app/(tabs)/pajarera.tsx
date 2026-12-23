@@ -18,7 +18,7 @@ import { color } from '../../tema';
 import { useNetworkState } from 'expo-network';
 import { EstadoVacio } from '../../componentes/chucao/EstadoVacio';
 
-import { muroDeMuestra, type Post } from '../../datos/pajarera';
+import { muroDeMuestra, VER_MUESTRA, type Post } from '../../datos/pajarera';
 import { t as tr } from '../../i18n';
 import { claveFoto } from '../../componentes/claveFoto';
 // Historias de amigos (de ejemplo): el ave que cada uno vio hace poco. Al tocar se abre la historia del ave.
@@ -36,6 +36,18 @@ type Seg = 'vuelo' | 'mas' | 'guard' | 'perfil';
 const corto = (id: string) => nombreSinTipo(lugar(id)?.properties.nombre ?? '');
 
 export default function Pajarera() {
+  return VER_MUESTRA ? <Muestra /> : <MuyPronto />;
+}
+
+function MuyPronto() {
+  return (
+    <ScrollView style={{ flex: 1, backgroundColor: color.fondo }} contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 24 }}>
+      <EstadoVacio tipo="buscando" titulo="Muy pronto" texto="Aquí verás las aves que encuentra la gente en cada parque. Mientras tanto, llena tu álbum." />
+    </ScrollView>
+  );
+}
+
+function Muestra() {
   const red = useNetworkState();
   const [seg, setSeg] = useState<Seg>('vuelo');
   const [parque, setParque] = useState<string | null>(null);

@@ -9,9 +9,9 @@ Además de los parques y reservas del Estado (`lugares.geojson`, SNASPE), la app
 - Original sin editar: `datos/fuentes/osm/overture_osm_zona_piloto.geojson` (3.210 objetos dentro de la caja de la zona).
 - Atribución que debe verse en la app: **"© colaboradores de OpenStreetMap"** (va en la esquina del mapa y en la pantalla de cada zona).
 
-### Qué exige la ODbL (pendiente antes de Google Play)
+### Qué exige la ODbL (hecho el 23 dic 2026)
 
-`zonas_aves.geojson` es una base de datos derivada de OSM, así que queda bajo ODbL. Si la app la usa en público hay que **ofrecer una copia** del archivo (o de los cambios) a quien la pida, en formato legible por máquina. Por eso va en un archivo aparte (no se mezcla con la capa de la BCN) y la app lo lee por separado (`app/src/datos/reales/zonas.json`). Antes de publicar la app: poner en la pantalla de créditos un enlace para descargar `zonas_aves.geojson` (por ejemplo, desde una página pública del proyecto).
+`zonas_aves.geojson` es una base de datos derivada de OSM, así que queda bajo ODbL. Si la app la usa en público hay que **ofrecer una copia** del archivo (o de los cambios) a quien la pida, en formato legible por máquina. Por eso va en un archivo aparte (no se mezcla con la capa de la BCN) y la app lo lee por separado (`app/src/datos/reales/zonas.json`). La pantalla de créditos tiene el enlace para bajar `zonas_aves.geojson` desde este repositorio público (`app/src/datos/contacto.ts`). Si el repositorio pasa a privado, hay que mover el archivo a la web y cambiar ese enlace.
 
 ## Cómo se arma
 
