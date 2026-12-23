@@ -1,0 +1,41 @@
+# TEMPORAL: prueba "¿Quién canta?" en un Android simulado y guarda capturas. Se borra antes de unir.
+name: prueba-escuchar
+on:
+  push:
+    branches: ["claude/project-thread-cs0zfm"]
+    paths: ["app/**", ".github/workflows/prueba-escuchar.yml", ".github/prueba-escuchar.sh"]
+concurrency:
+  group: prueba-escuchar
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  emulador:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with: { node-version: "22", cache: npm, cache-dependency-path: app/package-lock.json }
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a
+      - run: npm ci
+        working-directory: app
+      - run: sudo apt-get install -y -q ffmpeg; pip install onnx numpy && python3 herramientas/motor_canto.py modelo
+      - run: npx expo prebuild --platform android --no-install && cd android && ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=x86_64
+        working-directory: app
+      - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 34
+          arch: x86_64
+          profile: pixel_6
+          target: google_apis
+          script: bash .github/prueba-escuchar.sh
+      - name: Capturas
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release delete prueba-escuchar --yes --cleanup-tag || true
+          gh release create prueba-escuchar capturas/* --prerelease --title "Capturas de prueba (temporal)" --notes "Temporal"
