@@ -57,7 +57,14 @@ const ESTATUS: Record<string, string> = {
 };
 
 export default function FichaAve() {
-  const { id, lugar: lugarDesde } = useLocalSearchParams<{ id: string; lugar?: string }>();
+  const { id, lugar: lugarDesde, ver } = useLocalSearchParams<{ id: string; lugar?: string; ver?: 'donde' }>();
+  // Desde una foto de La Pajarera se entra directo a "Dónde encontrarla".
+  const rollo = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const alturas = useRef({ bloque: 0, donde: 0, listo: ver !== 'donde' });
+  const bajar = (parte: 'bloque' | 'donde', y: number) => {
+    const a = alturas.current; a[parte] = y;
+    if (!a.listo && a.bloque && a.donde) { a.listo = true; setTimeout(() => rollo.current?.scrollTo({ y: a.bloque + a.donde - 12, animated: false }), 50); }
+  };
   const { vistas } = useEstado();
   const { distancias } = useUbicacion();
   const prefs = usePrefs();
@@ -106,7 +113,7 @@ export default function FichaAve() {
   return (
     <View style={{ flex: 1, backgroundColor: color.fondo }}>
       <Stack.Screen options={{ title: tr('') }} />
-      <ScrollView contentContainerStyle={{ paddingBottom: 24 }}>
+      <ScrollView ref={rollo} contentContainerStyle={{ paddingBottom: 24 }}>
         <View>
           {misFotos[e.id] ? <Image source={{ uri: misFotos[e.id] }} style={{ height: 280, width: '100%' }} contentFit="cover" accessibilityLabel={tr(`Tu foto de ${e.nombre_comun}`)} />
             : <FotoAve especie={e} vista={false} alto={280} redondeo={0} atenuar={false} />}
@@ -136,7 +143,7 @@ export default function FichaAve() {
           </View>
         )}
         <FranjaPlumaje />
-        <View style={{ padding: 16, gap: 14 }}>
+        <View style={{ padding: 16, gap: 14 }} onLayout={(x) => bajar('bloque', x.nativeEvent.layout.y)}>
           <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 10 }}>
             <View style={{ flex: 1 }}>
               <Text style={{ fontSize: 13, fontWeight: '800', letterSpacing: 1, color: color.tierra, fontVariant: ['tabular-nums'] }}>LÁMINA N° {numeroLamina(e.id)}</Text>
@@ -255,7 +262,9 @@ export default function FichaAve() {
             </>
           )}
 
-          <Text style={{ fontSize: 18, fontWeight: '800', color: color.texto }} accessibilityRole="header">Dónde encontrarla</Text>
+          <View onLayout={(x) => bajar('donde', x.nativeEvent.layout.y)}>
+            <Text style={{ fontSize: 18, fontWeight: '800', color: color.texto }} accessibilityRole="header">Dónde encontrarla</Text>
+          </View>
           {e.sensible && <Text style={{ fontSize: 14, color: color.textoSuave }}>Ave sensible: mostramos solo el parque, nunca el punto exacto. Mírala de lejos.</Text>}
           {donde.length === 0 && <Text style={{ fontSize: 15, color: color.textoSuave }}>Todavía no hay registros abiertos de esta ave en los lugares del mapa.</Text>}
           {(masLugares ? donde : donde.slice(0, 3)).map((d) => (

@@ -97,6 +97,7 @@ const Pajarera = (() => {
 
     return {
       foto: (f, cual) => `${url}/storage/v1/object/public/pajarera/${f.id}/${cual}.jpg`,
+      donde: () => fetch('donde.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
       perfiles: () => pedir('/rest/v1/perfiles?fotos=gt.0&order=fotos.desc,nombre'),
       perfil: async (de) => (await pedir(`/rest/v1/perfiles?instagram=eq.${encodeURIComponent(de)}`))[0],
       galeria: (de) => pedir(`/rest/v1/galeria?order=publicada.desc,id&limit=60${de ? `&instagram=eq.${encodeURIComponent(de)}` : ''}`),
@@ -168,6 +169,9 @@ const Pajarera = (() => {
     const instagram = (cuenta) => el('a', { href: `https://www.instagram.com/${encodeURIComponent(cuenta)}/` }, `@${cuenta}`);
     const perfilDe = (cuenta) => (conf.demo ? `#de-${cuenta}` : `galeria.html?de=${encodeURIComponent(cuenta)}`);
     const donde = (f) => (f.lugar ? `${f.lugar}, ${f.region}` : f.region);
+    const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    const cuando = (f) => { const [a, m, d] = f.tomada.split('-').map(Number); return `${f.delicada ? '' : `${d} de `}${MESES[m - 1]} de ${a}`; };
+    const hoy = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
     const explicar = (e) => {
       if (e instanceof Aviso) return e.message;
       if (e.codigo === 'invalid_credentials') return 'El correo o la clave no coinciden.';
@@ -206,15 +210,31 @@ const Pajarera = (() => {
     const abrir = (src, previa, alt, pie) => {
       const im = el('img', { src: previa, alt }), grande = new Image();
       grande.onload = () => { im.src = src; }; grande.src = src;
-      visor.replaceChildren(im, el('div', { className: 'pie' }, el('p', {}, pie), boton('Cerrar', () => visor.close(), 'boton claro')));
+      visor.replaceChildren(im, el('div', { className: 'pie' }, typeof pie === 'string' ? el('p', {}, pie) : pie, boton('Cerrar', () => visor.close(), 'boton claro')));
       visor.showModal();
+    };
+
+    /** La fichita que se ve al abrir una foto: qué ave es, dónde y cuándo se tomó, y dónde verla este mes. */
+    let sitios = null;
+    const fichita = (f, autor) => {
+      const dato = (t, ...v) => el('div', {}, el('dt', {}, t), el('dd', {}, ...v));
+      const cientifico = el('i'), ver = el('div', { className: 'verla' }), mes = new Date().getMonth();
+      (sitios ||= api.donde().catch((e) => { sitios = null; throw e; })).then(({ lugares, aves }) => {
+        const a = aves[f.ave]; if (!a) return;
+        cientifico.textContent = a.cientifico;
+        if (f.delicada) ver.append(el('p', {}, 'Es un ave delicada, así que no decimos en qué parques está.'));
+        else if (a.meses[mes]) ver.append(el('h3', {}, `Dónde verla en ${MESES[mes]}`), el('p', {}, a.meses[mes][0] ? 'Muy probable en:' : 'A veces se ve en:'), el('ul', {}, ...a.meses[mes][1].map((k) => el('li', {}, lugares[k]))));
+        else ver.append(el('p', {}, `No tenemos registros de esta ave en ${MESES[mes]} en los parques del mapa.`));
+      }).catch((e) => console.error(e));
+      return el('div', { className: 'fichita' }, el('h2', {}, f.ave_nombre), cientifico,
+        el('dl', {}, dato('Lugar', donde(f)), dato('Fecha', cuando(f)), dato('Foto', autor), f.nota ? dato('Nota', f.nota) : ''), ver);
     };
 
     const tarjeta = (f, conAutor = true) => {
       const im = el('img', { src: api.foto(f, 'chica'), alt: f.ave_nombre, width: f.ancho, height: f.alto, loading: 'lazy' });
       const autor = f.credito || `${f.autor}, @${f.instagram}`;
       return el('figure', { className: 'foto' },
-        el('button', { type: 'button', className: 'abre', 'aria-label': `Ver ${f.ave_nombre} en grande`, onclick: () => abrir(api.foto(f, 'grande'), im.src, f.ave_nombre, `${f.ave_nombre}. ${donde(f)}. Foto: ${autor}`) }, im),
+        el('button', { type: 'button', className: 'abre', 'aria-label': `Ver ${f.ave_nombre} en grande`, onclick: () => abrir(api.foto(f, 'grande'), im.src, f.ave_nombre, fichita(f, autor)) }, im),
         el('figcaption', {}, corazones(f), el('b', {}, f.ave_nombre), conAutor ? el('a', { href: perfilDe(f.instagram) }, `${f.autor}, @${f.instagram}`) : '', conAutor ? el('br') : '', donde(f),
           f.credito ? el('small', {}, el('br'), f.credito) : ''));
     };
@@ -304,11 +324,13 @@ const Pajarera = (() => {
       };
       const aveElegida = () => listas?.aves.find((a) => a.nombre.toLowerCase() === sube.elements.ave.value.trim().toLowerCase());
       const acomodar = () => {
-        const delicada = !!aveElegida()?.delicada, lugar = sube.elements.lugar;
-        $('#s-delicada').hidden = !delicada; lugar.disabled = delicada; if (delicada) lugar.value = '';
+        const delicada = !!aveElegida()?.delicada, { lugar, nota } = sube.elements;
+        $('#s-delicada').hidden = !delicada; $('#s-nota').hidden = delicada;
+        lugar.disabled = nota.disabled = delicada; if (delicada) lugar.value = nota.value = '';
         const l = listas?.lugares.find((x) => x.id === lugar.value);
         sube.elements.region.disabled = !!l; if (l) sube.elements.region.value = l.region;
       };
+      sube.elements.tomada.max = hoy();
       sube.elements.ave.addEventListener('input', acomodar);
       sube.elements.lugar.addEventListener('change', acomodar);
       sube.elements.archivo.addEventListener('change', async () => {
@@ -328,7 +350,9 @@ const Pajarera = (() => {
           if (!lista) throw new Aviso('Elige una foto y espera a que esté preparada.');
           if (!ave) throw new Aviso('Elige el ave de la lista.');
           if (!sube.elements.region.value) throw new Aviso('Elige el parque o la región.');
-          await api.subir({ ...lista, ave: ave.id, lugar: sube.elements.lugar.value || null, region: sube.elements.region.value, terminos: conf.terminos });
+          const nota = sube.elements.nota.value.trim();
+          if (/https?:|www\.|\d[.,]\d{3}|\d\s*°/i.test(nota)) throw new Aviso('La nota no puede llevar enlaces ni coordenadas.');
+          await api.subir({ ...lista, ave: ave.id, tomada: sube.elements.tomada.value, nota, lugar: sube.elements.lugar.value || null, region: sube.elements.region.value, terminos: conf.terminos });
           sube.reset(); lista = null; $('#s-previa').hidden = true; $('#s-dice').textContent = ''; acomodar(); await pintarMias();
           estadoSubir.textContent = 'Recibida. La revisamos antes de publicarla.';
         });
@@ -344,7 +368,7 @@ const Pajarera = (() => {
             if (quitar.dataset.seguro) conAviso(quitar, aviso, 'Retirando…', async () => { await api.retirar(f); await pintarMias(); });
             else { quitar.dataset.seguro = 1; quitar.textContent = 'Sí, retirar para siempre'; }
           }, 'boton claro chico');
-          return el('figure', { className: 'foto' }, f.estado === 'rechazada' ? '' : im, el('figcaption', {}, el('b', {}, f.ave_.nombre), `${textos[f.estado]}. ${f.lugar_?.nombre || f.region}`, f.motivo ? el('p', {}, f.motivo) : '', el('br'), quitar, aviso));
+          return el('figure', { className: 'foto' }, f.estado === 'rechazada' ? '' : im, el('figcaption', {}, el('b', {}, f.ave_.nombre), `${textos[f.estado]}. ${f.lugar_?.nombre || f.region}, ${cuando({ ...f, delicada: false })}`, f.motivo ? el('p', {}, f.motivo) : '', el('br'), quitar, aviso));
         }));
       };
       await actualizar();
@@ -376,13 +400,13 @@ const Pajarera = (() => {
           el('div', { className: 'pila' }, ...fotos.map((f) => {
             const [corre, aviso] = decide(), im = el('img', { alt: f.ave_.nombre, width: f.ancho, height: f.alto });
             let vista = null;
-            const motivo = el('select', { 'aria-label': 'Motivo' }, ...['¿Por qué no?', 'Se ve un nido, huevos o pichones.', 'El ave no se distingue bien.', 'El ave parece ser otra. Revísala y súbela de nuevo.', 'Se nota que el ave fue atraída o molestada.', 'La foto necesita más calidad.', 'Aparece una persona o un lugar que se puede reconocer.'].map((t, k) => el('option', { value: k ? t : '' }, t)));
+            const motivo = el('select', { 'aria-label': 'Motivo' }, ...['¿Por qué no?', 'Se ve un nido, huevos o pichones.', 'El ave no se distingue bien.', 'El ave parece ser otra. Revísala y súbela de nuevo.', 'Se nota que el ave fue atraída o molestada.', 'La foto necesita más calidad.', 'La nota dice un lugar exacto o un nido. Súbela de nuevo sin eso.', 'Aparece una persona o un lugar que se puede reconocer.'].map((t, k) => el('option', { value: k ? t : '' }, t)));
             const si = boton('Publicar', () => corre(si, 'Publicando…', () => api.decidirFoto(f, true, '', vista.archivo)));
             si.disabled = true; im.addEventListener('load', () => { si.disabled = false; });
             bajar(f).then((v) => { vista = v; im.src = v.url; }).catch((e) => { aviso.textContent = explicar(e); });
             const no = boton('No publicar', () => (motivo.value ? corre(no, 'Guardando…', () => api.decidirFoto(f, false, motivo.value)) : (aviso.textContent = 'Elige el motivo. Se lo mostramos a quien la subió.')), 'boton claro');
             return el('article', { className: 'arma' }, el('button', { type: 'button', className: 'abre', 'aria-label': 'Ver en grande', onclick: () => vista && abrir(vista.url, vista.url, f.ave_.nombre, f.ave_.nombre) }, im),
-              el('h3', {}, f.ave_.nombre), el('p', {}, `${f.fotografo_.nombre}, @${f.fotografo_.instagram}. `, f.lugar_?.nombre || `Solo región: ${f.region}`, f.ave_.delicada ? '. Ave delicada.' : '.'), si, motivo, no, aviso);
+              el('h3', {}, f.ave_.nombre), el('p', {}, `${f.fotografo_.nombre}, @${f.fotografo_.instagram}. `, f.lugar_?.nombre || `Solo región: ${f.region}`, f.ave_.delicada ? '. Ave delicada.' : '.', ` ${cuando({ ...f, delicada: false })}.`), f.nota ? el('p', {}, el('b', {}, 'Nota: '), f.nota) : '', si, motivo, no, aviso);
           })));
       };
       const parte = async () => { try { await pintar(); } catch (e) { caja.replaceChildren(el('p', { className: 'bajada' }, explicar(e))); } };

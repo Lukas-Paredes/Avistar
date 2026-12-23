@@ -3,8 +3,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, FlatList, Linking, Modal, Pressable, View } from 'react-native';
-import { especie } from '../datos';
+import { ActivityIndicator, FlatList, Linking, Modal, Pressable, ScrollView, View } from 'react-native';
+import { especie, lugar, mesMin } from '../datos';
 import { aletear, misAleteos, pedirFotos, pedirPerfil, urlFoto, type Foto, type Perfil } from '../datos/galeria';
 import { t as tr } from '../i18n';
 import { color } from '../tema';
@@ -62,17 +62,57 @@ export function Galeria({ cuenta }: { cuenta?: string }) {
           <View style={{ flex: 1, backgroundColor: '#0C1226' }}>
             <Image source={{ uri: urlFoto(grande, 'grande') }} placeholder={{ uri: urlFoto(grande, 'chica') }} placeholderContentFit="contain"
               style={{ flex: 1 }} contentFit="contain" accessibilityLabel={grande.ave_nombre} />
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, paddingBottom: 32 }}>
-              <Text style={{ flex: 1, fontSize: 15, color: '#F4F1EA' }}>{`${grande.ave_nombre}. ${grande.autor}, @${grande.instagram}`}</Text>
-              <Pressable onPress={() => setGrande(null)} accessibilityRole="button" accessibilityLabel={tr('Cerrar')}
-                style={{ width: 48, height: 48, alignItems: 'center', justifyContent: 'center' }}>
-                <Ionicons name="close" size={28} color="#F4F1EA" />
-              </Pressable>
-            </View>
+            <Fichita f={grande} alCerrar={() => setGrande(null)} />
           </View>
         )}
       </Modal>
     </>
+  );
+}
+
+const CLARO = '#F4F1EA';
+const enTexto = (f: Foto) => (f.lugar ? `${f.lugar}, ${f.region}` : f.region);
+
+/** Lo que se lee al abrir una foto: ave, lugar, fecha y nota, con el paso a la ficha del ave y a dónde verla. */
+function Fichita({ f, alCerrar }: { f: Foto; alCerrar: () => void }) {
+  const ave = especie(f.ave);
+  const [a, m, d] = f.tomada.split('-').map(Number);
+  const ir = (ruta: `/${string}`) => { alCerrar(); router.push(ruta); };
+  const conFicha = !!f.lugar_id && !!lugar(f.lugar_id);
+  return (
+    <ScrollView style={{ flexGrow: 0, maxHeight: '48%' }} contentContainerStyle={{ padding: 16, paddingBottom: 32, gap: 10 }}>
+      <View style={{ flexDirection: 'row', gap: 12 }}>
+        <View style={{ flex: 1 }}>
+          <Text style={{ fontSize: 24, fontWeight: '800', color: '#C6E06A' }} accessibilityRole="header">{f.ave_nombre}</Text>
+          {ave && <Text style={{ fontSize: 15, fontStyle: 'italic', color: CLARO }}>{ave.nombre_cientifico}</Text>}
+        </View>
+        <Pressable onPress={alCerrar} accessibilityRole="button" accessibilityLabel={tr('Cerrar')}
+          style={{ width: 48, height: 48, alignItems: 'center', justifyContent: 'center' }}>
+          <Ionicons name="close" size={28} color={CLARO} />
+        </Pressable>
+      </View>
+      <Dato icono="location-outline" texto={enTexto(f)} alTocar={conFicha ? () => ir(`/lugar/${f.lugar_id}`) : undefined} />
+      <Dato icono="calendar-outline" texto={`${f.delicada ? '' : `${d} `}${mesMin(m - 1)} ${a}`} />
+      <Dato icono="camera-outline" texto={`${f.autor}, @${f.instagram}`} />
+      {!!f.nota && <Dato icono="create-outline" texto={f.nota} />}
+      {f.delicada && <Text style={{ fontSize: 14, color: CLARO }}>Ave delicada: mostramos solo la región y el mes.</Text>}
+      {ave && (
+        <View style={{ flexDirection: 'row', gap: 10, marginTop: 4 }}>
+          <Boton texto="Ficha del ave" onPress={() => ir(`/ave/${f.ave}`)} estilo={{ flex: 1 }} />
+          <Boton texto="Dónde verla" onPress={() => ir(`/ave/${f.ave}?ver=donde`)} estilo={{ flex: 1 }} />
+        </View>
+      )}
+    </ScrollView>
+  );
+}
+
+function Dato({ icono, texto, alTocar }: { icono: keyof typeof Ionicons.glyphMap; texto: string; alTocar?: () => void }) {
+  return (
+    <Pressable disabled={!alTocar} onPress={alTocar} accessibilityRole={alTocar ? 'link' : 'text'}
+      style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: alTocar ? 44 : undefined }}>
+      <Ionicons name={icono} size={20} color="#C6E06A" />
+      <Text style={{ flex: 1, fontSize: 16, lineHeight: 22, color: CLARO, textDecorationLine: alTocar ? 'underline' : 'none' }}>{texto}</Text>
+    </Pressable>
   );
 }
 
@@ -94,7 +134,6 @@ function Cabecera({ p, total }: { p: Perfil; total: number }) {
 
 function Tarjeta({ f, mio, conAutor, onCorazon, onAbrir }: { f: Foto; mio: boolean; conAutor: boolean; onCorazon: () => void; onAbrir: () => void }) {
   const chica = urlFoto(f, 'chica');
-  const donde = f.lugar ? `${f.lugar}, ${f.region}` : f.region;
   return (
     <View style={{ borderRadius: 20, overflow: 'hidden', backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde }}>
       <Pressable onPress={onAbrir} accessibilityRole="button" accessibilityLabel={tr(`Ver ${f.ave_nombre} en grande`)}>
@@ -111,7 +150,7 @@ function Tarjeta({ f, mio, conAutor, onCorazon, onAbrir }: { f: Foto; mio: boole
               <Text style={{ fontSize: 15, fontWeight: '700', color: color.bosque, textDecorationLine: 'underline' }}>{f.autor}</Text>
             </Pressable>
           )}
-          <Text style={{ fontSize: 14, color: color.textoSuave }}>{donde}</Text>
+          <Text style={{ fontSize: 14, color: color.textoSuave }}>{enTexto(f)}</Text>
         </View>
         <Pressable onPress={onCorazon} accessibilityRole="button" accessibilityState={{ selected: mio }} accessibilityLabel={tr(`Aletear, ${f.aleteos} aleteos`)}
           style={{ minWidth: 72, minHeight: 48, paddingHorizontal: 14, borderRadius: 999, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6,

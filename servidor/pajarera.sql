@@ -4,6 +4,7 @@ begin;
 -- Reglas que cuida la base, aunque alguien se salte la página:
 --   · Solo sube fotos quien fue aprobado, y nada se ve hasta que un admin lo aprueba.
 --   · El lugar es un parque de la lista. Si el ave es delicada, solo la región. No hay dónde poner coordenadas.
+--   · La fichita lleva fecha y una nota. De las aves delicadas se muestra solo el mes y no hay nota, porque podría decir el lugar.
 --   · El correo, la comuna sin aprobar y el código de cada persona solo los ven ella y los admins.
 
 create table if not exists public.aves (id text primary key, nombre text not null, delicada boolean not null);
@@ -33,6 +34,9 @@ create table if not exists public.fotos (
   lugar text references public.lugares,
   region text not null check (region in ('Arica y Parinacota', 'Tarapacá', 'Antofagasta', 'Atacama', 'Coquimbo', 'Valparaíso',
     'Metropolitana', 'O''Higgins', 'Maule', 'Ñuble', 'Biobío', 'La Araucanía', 'Los Ríos', 'Los Lagos', 'Aysén', 'Magallanes')),
+  tomada date not null check (tomada >= '1950-01-01'),
+  -- Sin enlaces ni nada que parezca una coordenada.
+  nota text not null default '' check (char_length(nota) <= 280 and nota !~* 'https?:|www\.|\d[.,]\d{3}|\d\s*°'),
   ancho int not null check (ancho between 1 and 20000),
   alto int not null check (alto between 1 and 20000),
   terminos text not null check (terminos ~ '^\d{4}-\d{2}-\d{2}$'),
@@ -69,20 +73,25 @@ begin
     end if;
     select region into new.region from public.lugares where id = new.lugar;
   end if;
+  if new.nota <> '' and (select delicada from public.aves where id = new.ave) then
+    raise exception 'Esta ave es delicada: la foto va sin nota';
+  end if;
+  -- Un día de margen, porque el reloj del servidor va adelantado respecto de Chile.
+  if new.tomada > current_date + 1 then raise exception 'Revisa la fecha: todavía no llega ese día'; end if;
   if tg_op = 'INSERT' and (select count(*) from public.fotos where fotografo = new.fotografo and estado = 'pendiente') >= 20 then
     raise exception 'Ya tienes 20 fotos en revisión';
   end if;
   return new;
 end $$;
 drop trigger if exists revisar_lugar on public.fotos;
-create trigger revisar_lugar before insert or update of ave, lugar, region on public.fotos
+create trigger revisar_lugar before insert or update of ave, lugar, region, tomada, nota on public.fotos
   for each row execute function public.revisar_lugar();
 
--- Si un ave pasa a ser delicada, sus fotos ya subidas pierden el parque.
+-- Si un ave pasa a ser delicada, sus fotos ya subidas pierden el parque y la nota.
 create or replace function public.cuidar_ave() returns trigger
 language plpgsql security definer set search_path = '' as $$
 begin
-  if new.delicada then update public.fotos set lugar = null where ave = new.id and lugar is not null; end if;
+  if new.delicada then update public.fotos set lugar = null, nota = '' where ave = new.id and (lugar is not null or nota <> ''); end if;
   return new;
 end $$;
 drop trigger if exists cuidar_ave on public.aves;
@@ -105,7 +114,8 @@ end $$;
 
 -- Lo único que ve el público.
 create or replace view public.galeria as
-  select f.id, f.ave, a.nombre as ave_nombre, l.nombre as lugar, f.region, f.ancho, f.alto,
+  select f.id, f.ave, a.nombre as ave_nombre, a.delicada, f.lugar as lugar_id, l.nombre as lugar, f.region,
+    case when a.delicada then date_trunc('month', f.tomada)::date else f.tomada end as tomada, f.nota, f.ancho, f.alto,
     f.revisada_en::date as publicada, p.nombre as autor, p.instagram,
     (select count(*) from public.aleteos x where x.foto = f.id)::int as aleteos
   from public.fotos f
@@ -147,7 +157,7 @@ revoke execute on function public.es_admin(), public.es_fotografo(), public.revi
 
 grant select on public.aves, public.lugares, public.galeria, public.perfiles to anon, authenticated;
 grant select, delete on public.fotos to authenticated;
-grant insert (id, ave, lugar, region, ancho, alto, terminos) on public.fotos to authenticated;
+grant insert (id, ave, lugar, region, tomada, nota, ancho, alto, terminos) on public.fotos to authenticated;
 grant select on public.fotografos to authenticated;
 grant insert (nombre, instagram, comuna, sobre, terminos) on public.fotografos to authenticated;
 grant execute on function public.aletear(uuid, uuid, boolean) to anon, authenticated;

@@ -955,9 +955,6 @@
 "Últimas semanas para verlas antes de que viajen al norte.": "Last weeks to see them before they fly north.",
 "área protegida": "protected area",
 "…ahora toca la última letra.": "…now tap the last letter.",
-"● Muy probable": "● Very likely",
-"● Muy probable aquí en {x}": "● Very likely here in {x}",
-"✓ Ya la viste": "✓ Already seen",
 "La app escucha y te dice qué ave es": "The app listens and tells you the bird",
 "Escuchar: reconocer un ave por su canto": "Listen: identify a bird by its song",
 "Que la app escuche ahora": "Let the app listen now",
@@ -994,5 +991,11 @@
 "Es un audio largo: escuché los primeros 2 minutos.": "It's a long recording: I listened to the first 2 minutes.",
 "Parar de escuchar": "Stop listening",
 "Empezar a escuchar": "Start listening",
-"El sonido no se guarda ni sale de tu teléfono.": "The sound isn't saved and never leaves your phone."
+"El sonido no se guarda ni sale de tu teléfono.": "The sound isn't saved and never leaves your phone.",
+"● Muy probable": "● Very likely",
+"● Muy probable aquí en {x}": "● Very likely here in {x}",
+"✓ Ya la viste": "✓ Already seen",
+"Ficha del ave": "Bird page",
+"Dónde verla": "Where to see it",
+"Ave delicada: mostramos solo la región y el mes.": "Sensitive bird: we only show the region and month."
 }
