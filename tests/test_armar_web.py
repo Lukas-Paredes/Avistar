@@ -69,6 +69,16 @@ def test_sin_servidor_no_hay_pajarera(tmp_path, monkeypatch):
     assert "Avistar no tiene cuentas ni servidor propio" in (sitio / "privacidad.html").read_text(encoding="utf-8")
 
 
+def test_donde_verla_no_dice_lugares_de_aves_delicadas(sitio_con_pajarera):
+    import json
+    d = json.loads((sitio_con_pajarera / "donde.json").read_text(encoding="utf-8"))
+    crudas = w.leer(w.PROCESADOS / "especies.json")
+    for a in crudas["especies"] if isinstance(crudas, dict) else crudas:
+        assert w.es_delicada(a) == ("meses" not in d["aves"][a["id"]]), a["id"]
+    nivel, lugares = d["aves"]["scelorchilus-rubecula"]["meses"][11]
+    assert nivel == 1 and 1 <= len(lugares) <= 3 and all(d["lugares"][k] for k in lugares)
+
+
 def test_con_servidor_la_privacidad_lo_dice(sitio_con_pajarera):
     test_enlaces_y_archivos_existen(sitio_con_pajarera)
     privacidad = (sitio_con_pajarera / "privacidad.html").read_text(encoding="utf-8")

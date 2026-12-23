@@ -74,7 +74,7 @@ def main():
     ver("solo un admin aprueba", pedir("POST", "/rest/v1/rpc/decidir_fotografo", {"cual": id_ana, "aprobar": True}, ana)[0] >= 400)
 
     f1, f2 = str(uuid.uuid4()), str(uuid.uuid4())
-    foto = {"id": f1, "ave": CHUCAO, "lugar": PARQUE, "region": "Los Lagos", "ancho": 4000, "alto": 3000, "terminos": "2026-12-23"}
+    foto = {"id": f1, "ave": CHUCAO, "lugar": PARQUE, "region": "Los Lagos", "tomada": "2026-11-15", "nota": "Cantaba", "ancho": 4000, "alto": 3000, "terminos": "2026-12-23"}
     ver("sin aprobar no sube archivos", subir(ana, "revision", f"{id_ana}/{f1}/grande.jpg") >= 400)
     ver("sin aprobar no sube fotos", pedir("POST", "/rest/v1/fotos", foto, ana)[0] == 403)
     r = pedir("POST", "/rest/v1/rpc/decidir_fotografo", {"cual": id_ana, "aprobar": True}, jefa)
@@ -89,7 +89,12 @@ def main():
     ver("anota la foto y queda pendiente", r[0] == 201 and r[1][0]["estado"] == "pendiente", r)
     ver("no sube una foto ya aprobada", pedir("POST", "/rest/v1/fotos", {**foto, "id": f2, "estado": "aprobada"}, ana)[0] == 403)
     ver("ave delicada con parque se rechaza", pedir("POST", "/rest/v1/fotos", {**foto, "id": f2, "ave": DELICADA}, ana)[0] == 400)
-    ver("ave delicada con región pasa", pedir("POST", "/rest/v1/fotos", {**foto, "id": f2, "ave": DELICADA, "lugar": None}, ana)[0] == 201)
+    ver("ave delicada con región pasa", pedir("POST", "/rest/v1/fotos", {**foto, "id": f2, "ave": DELICADA, "lugar": None, "nota": ""}, ana)[0] == 201)
+    ver("ave delicada con nota se rechaza", pedir("POST", "/rest/v1/fotos", {**foto, "id": str(uuid.uuid4()), "ave": DELICADA, "lugar": None}, ana)[0] == 400)
+    for nota in ("Está en -41.5866, -72.5218", "41° 35' sur", "Mira https://maps.app/x"):
+        ver(f"nota rechazada: {nota}", pedir("POST", "/rest/v1/fotos", {**foto, "id": str(uuid.uuid4()), "nota": nota}, ana)[0] == 400)
+    ver("fecha futura se rechaza", pedir("POST", "/rest/v1/fotos", {**foto, "id": str(uuid.uuid4()), "tomada": "2090-01-01"}, ana)[0] == 400)
+    ver("sin fecha se rechaza", pedir("POST", "/rest/v1/fotos", {k: v for k, v in foto.items() if k != "tomada"} | {"id": str(uuid.uuid4())}, ana)[0] == 400)
     ver("región inventada se rechaza", pedir("POST", "/rest/v1/fotos", {**foto, "id": str(uuid.uuid4()), "lugar": None, "region": "-41.58, -72.52"}, ana)[0] == 400)
 
     en_galeria = lambda: [x for x in pedir("GET", f"/rest/v1/galeria?instagram=eq.{ig}")[1]]
@@ -105,6 +110,11 @@ def main():
     ver("la admin publica", pedir("POST", "/rest/v1/rpc/decidir_foto", {"cual": f1, "aprobar": True}, jefa)[0] in (200, 204))
     g = en_galeria()
     ver("sale en la galería", len(g) == 1 and g[0]["autor"] == "Ana", g)
+    ver("lleva su fichita", (g[0]["tomada"], g[0]["nota"], g[0]["lugar_id"], g[0]["delicada"]) == ("2026-11-15", "Cantaba", PARQUE, False), g)
+    pedir("POST", "/rest/v1/rpc/decidir_foto", {"cual": f2, "aprobar": True}, jefa)
+    d = next((x for x in en_galeria() if x["id"] == f2), {})
+    ver("de la delicada se ve solo región y mes", (d.get("lugar"), d.get("tomada"), d.get("delicada")) == (None, "2026-11-01", True), d)
+    pedir("DELETE", f"/rest/v1/fotos?id=eq.{f2}", None, ana)
     ver("la galería no muestra ids de persona ni correos", not {"fotografo", "codigo", "email"} & set(g[0]))
     ver("el público abre la foto", pedir("GET", f"/storage/v1/object/public/pajarera/{f1}/grande.jpg")[0] == 200)
 

@@ -7,7 +7,9 @@ export const SERVIDOR = { url: '', clave: '' };
 export const HAY_PAJARERA = SERVIDOR.url !== '';
 
 export type Foto = {
-  id: string; ave: string; ave_nombre: string; lugar: string | null; region: string;
+  id: string; ave: string; ave_nombre: string; lugar: string | null; lugar_id: string | null; region: string;
+  /** AAAA-MM-DD. De un ave delicada llega solo el mes (día 1) y sin nota. */
+  tomada: string; nota: string; delicada: boolean;
   ancho: number; alto: number; autor: string; instagram: string; aleteos: number;
 };
 export type Perfil = { nombre: string; instagram: string; comuna: string; sobre: string; fotos: number };

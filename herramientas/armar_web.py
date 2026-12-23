@@ -126,6 +126,37 @@ def aves_del_mes(presencia: list[dict], lugares: list[str], mes: int, orden: lis
     return elegidas
 
 
+def donde_verla() -> dict:
+    """Los tres mejores lugares de cada ave en cada mes, para la fichita de las fotos: {ave: {cientifico,
+    meses: [[1 si es muy probable, [lugares]] o null]}}. Las aves delicadas van sin lugares."""
+    from armar_pajarera import lugares
+
+    # El sur primero, porque es por donde parte Avistar.
+    piloto = ("La Araucanía", "Los Ríos", "Los Lagos")
+    muestra = {i: (n, r not in piloto) for i, n, r in lugares()}
+    registros: dict[str, list] = {}
+    for r in leer(PROCESADOS / "presencia.json"):
+        if r["lugar"] in muestra:
+            registros.setdefault(r["especie"], []).append((muestra[r["lugar"]], r["porMes"]))
+    nombres: dict[str, int] = {}
+    aves = {}
+    crudas = leer(PROCESADOS / "especies.json")
+    for a in crudas["especies"] if isinstance(crudas, dict) else crudas:
+        aves[a["id"]] = ave = {"cientifico": a["nombre_cientifico"]}
+        if es_delicada(a):
+            continue
+        ave["meses"] = []
+        suyos = registros.get(a["id"], [])
+        for mes in range(12):
+            for nivel in ("muy_probable", "a_veces"):
+                hay = sorted((lejos, -pm.count("muy_probable"), n) for (n, lejos), pm in suyos if pm[mes] == nivel)[:3]
+                if hay:
+                    break
+            ave["meses"].append([int(nivel == "muy_probable"), [nombres.setdefault(n, len(nombres)) for *_, n in hay]]
+                                if hay else None)
+    return {"lugares": list(nombres), "aves": aves}
+
+
 def credito(foto: dict) -> str:
     autor = re.sub(r"^Flickr user ", "", foto["autor"])
     autor = re.split(r" from | Alternative| \. ", autor)[0].strip()
@@ -299,6 +330,7 @@ def armar(destino: Path = SALIDA) -> Path:
         conf = json.dumps({**servidor, "terminos": TERMINOS})
         guiones += f'<script>window.PAJARERA={conf}</script><script src="pajarera.js"></script>'
         shutil.copy(WEB / "pajarera.js", destino / "pajarera.js")
+        (destino / "donde.json").write_text(json.dumps(donde_verla(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     for nombre, (titulo, desc, cuerpo) in contenidos(destino, bool(servidor)).items():
         url = SITIO + ("" if nombre == "index" else f"{nombre}.html")
         t, d = html.escape(titulo), html.escape(desc)
@@ -325,7 +357,8 @@ def datos_demo(base: Path) -> str:
                 "licencia": fotos[i]["licencia"], "medidas": medidas(base / f"img/muro/{i}.webp")}
                for i in leer(WEB / "datos" / "web.json")["muro_libre"]]
     return json.dumps({"fotos": muestra, "aves": [{"id": i, "nombre": n, "delicada": d} for i, n, d in aves()],
-                       "lugares": [{"id": i, "nombre": n, "region": r} for i, n, r in lugares()]},
+                       "lugares": [{"id": i, "nombre": n, "region": r} for i, n, r in lugares()],
+                       "donde": donde_verla()},
                       ensure_ascii=False).replace("<", "\\u003c")
 
 

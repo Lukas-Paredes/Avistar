@@ -129,6 +129,17 @@ select,input,textarea{min-height:48px;padding:9px 12px;border:2px solid var(--no
 .visor[open]{display:flex;flex-direction:column}
 .visor img{flex:1;min-height:0;width:100%;object-fit:contain}
 .visor .pie{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px}
+.visor .fichita{flex:1;min-width:0}
+.visor .fichita h2{margin:0;font-size:28px;color:var(--liquen)}
+.visor .fichita h3{margin:14px 0 0;font-size:20px;color:var(--liquen)}
+.visor .fichita p,.visor .fichita ul{margin:4px 0 0}
+.visor .fichita dl{display:grid;gap:6px;margin:10px 0 0}
+.visor .fichita dl div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px}
+.visor .fichita dt{font-weight:700;color:#C9D2E8}
+.visor .fichita dd{margin:0;overflow-wrap:anywhere}
+.visor:has(.fichita) .pie{align-items:flex-start;max-height:46dvh;overflow:auto}
+.visor:has(.fichita) .boton{position:sticky;top:0;flex:none}
+@media(min-width:900px){.visor[open]:has(.fichita){flex-direction:row}.visor:has(.fichita) img{width:auto;min-width:0;height:100%}.visor:has(.fichita) .pie{width:380px;max-height:none;padding:24px}}
 .pila{display:grid;gap:26px;max-width:640px;margin:22px 0 48px}
 .pila img{max-height:70vh;object-fit:contain}
 .juntos{display:grid;gap:16px}
