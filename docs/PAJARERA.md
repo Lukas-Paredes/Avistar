@@ -8,12 +8,16 @@ perfil. El resto mira y da ♥. Nada se publica sin que un admin lo apruebe. Pub
 1. La persona postula en `misfotos.html` y recibe un código. Lo manda por Instagram desde su cuenta, y así
    sabemos que es suya.
 2. Un admin la aprueba en `revisar.html`.
-3. Sube fotos. El navegador borra la ubicación y los datos de la cámara antes de enviarlas. Si la foto es un JPG de hasta
+3. Sube fotos y llena la fichita de cada una: ave, parque o región, fecha y una nota opcional. El navegador borra la ubicación y los datos de la cámara antes de enviarlas. Si la foto es un JPG de hasta
    4096 píxeles y 8 MB, la imagen queda intacta, sin volver a comprimirla. Si es más grande, se achica a 4096.
 4. El admin publica o elige un motivo. Al publicar, los archivos se limpian otra vez.
 5. Sale en `fotografos.html`, en su perfil (`galeria.html?de=cuenta`) y en la pestaña Pajarera de la app.
 
-Si el ave es sensible o amenazada, la base solo acepta la región. No hay dónde guardar coordenadas.
+Al abrir una foto se ve su fichita. En la web dice además en qué parques es más probable ver esa ave este mes, según los
+registros de GBIF (`donde.json`, lo arma `armar_web.py`). En la app lleva a la ficha del ave, a dónde verla y al parque.
+
+Si el ave es sensible o amenazada, la base solo acepta la región, el público ve solo el mes y no hay nota, porque podría
+decir el lugar. No hay dónde guardar coordenadas, y la nota no acepta nada que parezca una.
 
 ## Echarla a andar (una vez)
 
