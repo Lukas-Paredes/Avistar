@@ -5,14 +5,21 @@
     <div>
       <h1 style="font-size:clamp(42px,7vw,68px)">Tu foto, con tu nombre</h1>
       <p class="bajada">Buscamos fotos de aves del sur para la app y esta página. Cada una lleva tu nombre y un enlace a tu Instagram.</p>
-      <div class="botones"><a class="boton" href="#postula">Postular una foto</a></div>
+      <div class="botones">{{^pajarera}}<a class="boton" href="#postula">Postular una foto</a>{{/pajarera}}{{#pajarera}}<a class="boton" href="misfotos.html">Postular</a><a class="boton claro" href="misfotos.html">Ya soy parte</a>{{/pajarera}}</div>
     </div>
     <div style="text-align:center">{{sello_grande}}</div>
   </div>
 </section>
 
-<section class="banda arena">
-  <h2>El muro</h2>
+{{#pajarera}}<section class="banda niebla" id="con-gente" hidden>
+  <h2>La Pajarera</h2>
+  <p class="bajada">Fotos de quienes son parte de Avistar. Toca una para verla en grande y deja tu ♥.</p>
+  <div class="elige" id="quienes"></div>
+  <div class="muro" id="muro-vivo"></div>
+</section>
+
+{{/pajarera}}<section class="banda arena">
+  <h2>{{^pajarera}}El muro{{/pajarera}}{{#pajarera}}Fotos libres{{/pajarera}}</h2>
   <p class="bajada">{{intro_muro}}</p>
   <div class="muro">{{muro}}</div>
 </section>
@@ -38,7 +45,7 @@
   </div>
 </section>
 
-<section class="banda oscuro" id="postula">
+{{^pajarera}}<section class="banda oscuro" id="postula">
   <div class="par" style="align-items:start">
     <div>
       <h2>Postula</h2>
@@ -56,4 +63,9 @@
       <p role="status"></p>
     </form>
   </div>
-</section>
+</section>{{/pajarera}}{{#pajarera}}<section class="banda oscuro" id="postula">
+  <h2>Súmate</h2>
+  <p class="bajada">Es gratis. Creas tu cuenta, nos mandas un código por Instagram y te aprobamos. Desde ahí tienes tu perfil y subes tus fotos en alta calidad.</p>
+  <p class="bajada">Revisamos cada foto antes de publicarla. Sigue siendo tuya y la puedes retirar cuando quieras. Está todo en los <a href="terminos.html#fotos">términos</a>.</p>
+  <div class="botones"><a class="boton" href="misfotos.html">Crear mi perfil</a></div>
+</section>{{/pajarera}}

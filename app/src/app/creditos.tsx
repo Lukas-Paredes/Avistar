@@ -7,6 +7,7 @@ import { Text } from '../componentes/Texto';
 import { useEstado } from '../almacen/Estado';
 import { Boton, s, Seccion } from '../componentes/ui';
 import { URL_LICENCIA_ODBL, URL_LICENCIAS, URL_PRIVACIDAD, URL_TERMINOS, URL_ZONAS_ODBL } from '../datos/contacto';
+import { HAY_PAJARERA } from '../datos/galeria';
 import { color } from '../tema';
 
 const AVISO_COPERNICUS = 'produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.';
@@ -26,7 +27,8 @@ export default function Creditos() {
     <ScrollView style={s.pantalla}>
       <View style={s.contenido}>
         <Seccion titulo="Tu privacidad">
-          <Text style={s.texto}>Tus aves y tu ubicación quedan solo en este teléfono. No hay cuentas ni servidor. Llevas {avistamientos.length} anotaciones.</Text>
+          <Text style={s.texto}>Tus aves y tu ubicación quedan solo en este teléfono. No necesitas cuenta. Llevas {avistamientos.length} anotaciones.</Text>
+          {HAY_PAJARERA && <Text style={s.textoSuave}>La Pajarera trae sus fotos de nuestro servidor. Si das un ♥, guardamos un número al azar que no dice quién eres.</Text>}
           <Text style={s.textoSuave}>El mapa necesita internet: OpenFreeMap recibe la zona que miras (si diste permiso de ubicación, parte cerca de ti), sin tu nombre ni tus aves. Los cantos se bajan de xeno-canto e iNaturalist.</Text>
           <Enlace texto="Política de privacidad" url={URL_PRIVACIDAD} />
           <Enlace texto="Términos de uso" url={URL_TERMINOS} />
