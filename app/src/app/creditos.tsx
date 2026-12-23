@@ -27,7 +27,7 @@ export default function Creditos() {
       <View style={s.contenido}>
         <Seccion titulo="Tu privacidad">
           <Text style={s.texto}>Tus aves y tu ubicación quedan solo en este teléfono. No hay cuentas ni servidor. Llevas {avistamientos.length} anotaciones.</Text>
-          <Text style={s.textoSuave}>El mapa necesita internet: OpenFreeMap recibe la zona que miras, sin tu nombre ni tus aves.</Text>
+          <Text style={s.textoSuave}>El mapa necesita internet: OpenFreeMap recibe la zona que miras (si diste permiso de ubicación, parte cerca de ti), sin tu nombre ni tus aves. Los cantos se bajan de xeno-canto e iNaturalist.</Text>
           <Enlace texto="Política de privacidad" url={URL_PRIVACIDAD} />
           <Enlace texto="Términos de uso" url={URL_TERMINOS} />
           {!confirmar ? (
