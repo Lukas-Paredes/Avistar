@@ -123,7 +123,11 @@ create or replace function public.aletear(cual uuid, de uuid, si boolean) return
 language plpgsql security definer set search_path = '' as $$
 begin
   if not exists (select 1 from public.galeria where id = cual) then raise exception 'Esa foto no está publicada'; end if;
-  if si then insert into public.aleteos values (cual, de) on conflict do nothing;
+  if si then
+    -- Tope por foto: nadie puede llenar la base (y botar La Pajarera) inventando números al azar.
+    if (select count(*) from public.aleteos where foto = cual) < 5000 then
+      insert into public.aleteos values (cual, de) on conflict do nothing;
+    end if;
   else delete from public.aleteos where foto = cual and quien = de; end if;
   return (select count(*) from public.aleteos where foto = cual);
 end $$;
@@ -180,13 +184,21 @@ $$;
 revoke execute on function public.es_mi_foto(text) from public, anon;
 grant execute on function public.es_mi_foto(text) to authenticated;
 
+-- Tope de archivos esperando revisión por persona: 20 fotos de 2 archivos, y un margen por subidas cortadas.
+create or replace function public.cabe_otro_archivo() returns boolean
+language sql volatile security definer set search_path = '' as $$
+  select count(*) < 44 from storage.objects where bucket_id = 'revision' and name like auth.uid()::text || '/%'
+$$;
+revoke execute on function public.cabe_otro_archivo() from public, anon;
+grant execute on function public.cabe_otro_archivo() to authenticated;
+
 drop policy if exists pajarera_admin on storage.objects;
 create policy pajarera_admin on storage.objects for all to authenticated
   using (bucket_id in ('revision', 'pajarera') and (select public.es_admin()))
   with check (bucket_id in ('revision', 'pajarera') and (select public.es_admin()));
 drop policy if exists revision_subir on storage.objects;
 create policy revision_subir on storage.objects for insert to authenticated with check (
-  bucket_id = 'revision' and (select public.es_fotografo())
+  bucket_id = 'revision' and (select public.es_fotografo()) and public.cabe_otro_archivo()
   and name ~ ('^' || (select auth.uid())::text || '/[0-9a-f-]{36}/(grande|chica)\.jpg$'));
 drop policy if exists revision_ver on storage.objects;
 create policy revision_ver on storage.objects for select to authenticated
