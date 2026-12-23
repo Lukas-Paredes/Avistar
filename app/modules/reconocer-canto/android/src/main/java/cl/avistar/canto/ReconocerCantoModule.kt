@@ -3,6 +3,7 @@ package cl.avistar.canto
 import ai.onnxruntime.OnnxTensor
 import ai.onnxruntime.OrtEnvironment
 import ai.onnxruntime.OrtSession
+import android.net.Uri
 import expo.modules.kotlin.exception.Exceptions
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
@@ -43,6 +44,12 @@ class ReconocerCantoModule : Module() {
           }
         }
       }
+    }
+
+    // Un audio que la persona eligió (content:// o file://) → Float32 mono a 32 kHz, en bytes little-endian.
+    AsyncFunction("leerAudio") { uri: String, maximoSegundos: Int ->
+      val contexto = appContext.reactContext ?: throw Exceptions.ReactContextLost()
+      LectorDeAudio(contexto).leer(Uri.parse(uri), maximoSegundos)
     }
 
     // Al salir de la pantalla se suelta la memoria.

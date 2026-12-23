@@ -6,7 +6,7 @@ import motor from './reales/motor_canto.json';
 import { especie } from './index';
 import type { Especie } from './tipos';
 
-interface Nativo { preparar(): Promise<boolean>; reconocer(audio: Uint8Array): Promise<number[]>; soltar(): Promise<void> }
+interface Nativo { preparar(): Promise<boolean>; reconocer(audio: Uint8Array): Promise<number[]>; leerAudio(uri: string, maximoSegundos: number): Promise<Uint8Array>; soltar(): Promise<void> }
 const nativo = requireOptionalNativeModule<Nativo>('ReconocerCanto');
 
 /** Por ahora solo Android. */
@@ -15,6 +15,13 @@ export const preparar = () => nativo?.preparar() ?? Promise.resolve(false);
 export const soltar = () => nativo?.soltar().catch(() => {});
 
 export const HZ = motor.hz;
+
+/** Un audio guardado en el teléfono (descargado o de la grabadora) → muestras a 32 kHz. Vacío si no tiene sonido. */
+export async function leerAudio(uri: string, maximoSegundos: number): Promise<Float32Array> {
+  if (!nativo) return new Float32Array(0);
+  const b = await nativo.leerAudio(uri, maximoSegundos);
+  return new Float32Array(b.byteOffset % 4 ? b.slice().buffer : b.buffer, b.byteOffset % 4 ? 0 : b.byteOffset, b.byteLength >> 2);
+}
 const LARGO = motor.hz * motor.segundos;
 const CLASES = motor.clases as { tipo: string; id: string }[];
 

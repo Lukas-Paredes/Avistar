@@ -18,13 +18,16 @@ import { Papel } from '../componentes/Papel';
 import { Text } from '../componentes/Texto';
 import { lugar, lugaresVisibles, mesActual, nivelEn } from '../datos';
 import { PILOTO, regionDe } from '../datos/explorar';
-import { Escucha, HZ, leerWav, preparar, PUEDE_ESCUCHAR, soltar, type Oida, type Resultado } from '../datos/oido';
+import { Escucha, HZ, leerAudio, leerWav, preparar, PUEDE_ESCUCHAR, soltar, type Oida, type Resultado } from '../datos/oido';
 import { color } from '../tema';
 import { t as tr } from '../i18n';
 
 type Estado = 'listo' | 'oyendo' | 'pensando' | 'fin';
-type Problema = 'permiso' | 'microfono' | 'motor' | null;
+type Problema = 'permiso' | 'microfono' | 'motor' | 'archivo' | null;
+type Origen = 'microfono' | 'ejemplo' | 'archivo';
 const MAXIMO_S = 60;
+/** De un audio guardado se oyen los primeros dos minutos. */
+const MAXIMO_ARCHIVO_S = 120;
 const BARRAS = 24;
 /** Más lejos que esto, el parque más cercano no dice nada de lo que suena aquí. */
 const CERCA_KM = 3;
@@ -36,7 +39,7 @@ const OTRO: Record<NonNullable<Resultado['otro']>, string> = {
   ruido: 'Hay mucho ruido. Prueba más lejos de motores o música.',
 };
 
-function FilaAve({ o, lugarId, mes, vista, ejemplo, oyendo }: { o: Oida; lugarId: string | null; mes: number; vista: boolean; ejemplo: boolean; oyendo: boolean }) {
+function FilaAve({ o, lugarId, mes, vista, origen, oyendo }: { o: Oida; lugarId: string | null; mes: number; vista: boolean; origen: Origen; oyendo: boolean }) {
   const e = o.especie;
   const comun = lugarId && nivelEn(lugarId, e.id, mes) === 'muy_probable';
   return (
@@ -56,10 +59,10 @@ function FilaAve({ o, lugarId, mes, vista, ejemplo, oyendo }: { o: Oida; lugarId
         {/* Mientras escucha no se puede tocar un canto: el micrófono oiría al teléfono. */}
         {e.sonido && !oyendo && <View style={{ flex: 1 }}><Canto sonido={e.sonido} nombre={e.nombre_comun} /></View>}
         {/* Un canto de ejemplo nunca se puede marcar como ave escuchada. */}
-        {!ejemplo && (
+        {origen !== 'ejemplo' && (
           <Pressable onPress={() => router.push(`/anotar?especie=${e.id}&como=oi${lugarId ? `&lugar=${lugarId}` : ''}`)} accessibilityRole="button" accessibilityLabel={tr(`Sí, es ${e.nombre_comun}. Marcar como escuchada`)}
             style={{ flex: 1, minHeight: 48, borderRadius: 999, backgroundColor: color.acento, borderWidth: 1.5, borderColor: color.osc, alignItems: 'center', justifyContent: 'center' }}>
-            <Text style={{ fontSize: 16, fontWeight: '800', color: color.acentoTexto }}>Sí, es esta</Text>
+            <Text style={{ fontSize: 16, fontWeight: '800', color: color.acentoTexto }}>{origen === 'archivo' ? 'La escuché yo' : 'Sí, es esta'}</Text>
           </Pressable>
         )}
       </View>
@@ -87,7 +90,8 @@ export default function Escuchar() {
   const [res, setRes] = useState<Resultado>({ aves: [], otro: null });
   const [segundos, setSegundos] = useState(0);
   const [barras, setBarras] = useState<number[]>(() => Array(BARRAS).fill(0));
-  const [ejemplo, setEjemplo] = useState(false);
+  const [origen, setOrigen] = useState<Origen>('microfono');
+  const [archivo, setArchivo] = useState({ nombre: '', cortado: false });
   const escucha = useRef<Escucha | null>(null);
   const reloj = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -117,10 +121,10 @@ export default function Escuchar() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const nueva = () => {
+  const nueva = (soloSur = enElSur) => {
     escucha.current?.cancelar();
     setRes({ aves: [], otro: null }); setSegundos(0); setBarras(Array(BARRAS).fill(0)); setProblema(null);
-    escucha.current = new Escucha(enElSur, setRes, () => setProblema('motor'));
+    escucha.current = new Escucha(soloSur, setRes, () => setProblema('motor'));
     return escucha.current;
   };
 
@@ -135,7 +139,7 @@ export default function Escuchar() {
   }
 
   async function empezar() {
-    setEjemplo(false);
+    setOrigen('microfono');
     const permiso = await requestRecordingPermissionsAsync();
     if (!permiso.granted) { setProblema('permiso'); return; }
     nueva();
@@ -159,7 +163,7 @@ export default function Escuchar() {
 
   // Para entender cómo funciona sin tener aves cerca: pasa un canto grabado por el mismo camino que el micrófono.
   async function probarEjemplo() {
-    setEjemplo(true);
+    setOrigen('ejemplo');
     const e = nueva();
     setEstado('pensando');
     try {
@@ -167,6 +171,29 @@ export default function Escuchar() {
       e.agregar(leerWav(await new File(a.localUri ?? a.uri).bytes()), HZ);
       await e.terminar();
     } catch { setProblema('motor'); }
+    if (escucha.current === e) setEstado('fin');
+  }
+
+  // Un audio descargado o hecho con la grabadora. No se sabe dónde se grabó: valen las aves de todo Chile y no se usa el parque.
+  async function elegirAudio() {
+    let elegido;
+    try { elegido = await File.pickFileAsync({ mimeTypes: ['audio/*', 'video/*', 'application/ogg'] }); } catch { setProblema('archivo'); return; }
+    if (elegido.canceled) return;
+    setOrigen('archivo');
+    const e = nueva(false);
+    setEstado('pensando');
+    try {
+      const f = elegido.result;
+      const x = await leerAudio(f.uri, MAXIMO_ARCHIVO_S);
+      if (escucha.current !== e) return;
+      if (!x.length) throw new Error('sin sonido');
+      setArchivo({ nombre: f.name, cortado: x.length >= MAXIMO_ARCHIVO_S * HZ });
+      e.agregar(x, HZ);
+    } catch {
+      if (escucha.current === e) { setProblema('archivo'); setEstado('listo'); }
+      return;
+    }
+    await e.terminar();
     if (escucha.current === e) setEstado('fin');
   }
   useEffect(() => { if (params.ejemplo && PUEDE_ESCUCHAR) probarEjemplo();
@@ -187,7 +214,7 @@ export default function Escuchar() {
   const hay = res.aves.length > 0;
   const titulo = oyendo ? 'Escuchando…' : estado === 'pensando' ? 'Reconociendo…' : estado === 'fin' ? (hay ? 'Esto se escucha' : 'No reconocí ningún ave') : '¿Quién canta?';
   const sub = oyendo ? 'Quieto y apuntando el teléfono hacia el canto.'
-    : estado === 'fin' ? (hay ? 'Compara con el canto grabado y elige. Puede haber más de una cantando.' : 'Quédate en el sendero, espera a que cante de nuevo y prueba otra vez.')
+    : estado === 'fin' ? (hay ? 'Compara con el canto grabado y elige. Puede haber más de una cantando.' : origen === 'archivo' ? 'Prueba con otro audio donde el ave se oiga más cerca.' : 'Quédate en el sendero, espera a que cante de nuevo y prueba otra vez.')
     : estado === 'listo' ? 'Toca el micrófono cuando cante un ave. Funciona sin señal.' : 'Un momento.';
 
   return (
@@ -197,7 +224,7 @@ export default function Escuchar() {
         <View style={{ gap: 4 }} accessibilityLiveRegion="polite">
           <Text style={{ fontSize: 30, lineHeight: 34, fontWeight: '800', color: color.texto }} accessibilityRole="header">{titulo}</Text>
           <Text style={{ fontSize: 15, color: color.textoSuave }}>{sub}</Text>
-          {l && <Text style={{ fontSize: 13, fontWeight: '700', color: color.bosque }}>{nombreSinTipo(l.properties.nombre)}</Text>}
+          {l && origen !== 'archivo' && <Text style={{ fontSize: 13, fontWeight: '700', color: color.bosque }}>{nombreSinTipo(l.properties.nombre)}</Text>}
         </View>
 
         {estado === 'listo' && <Chucao tamano={150} pose="alerta" animacion="buscar" borde={color.fondo} style={{ alignSelf: 'center', marginTop: 12 }} />}
@@ -219,9 +246,13 @@ export default function Escuchar() {
         {problema === 'microfono' && <Text style={{ fontSize: 15, color: color.texto }}>Otra app está usando el micrófono. Ciérrala y prueba de nuevo.</Text>}
         {problema === 'motor' && <Text style={{ fontSize: 15, color: color.texto }}>El reconocimiento no funcionó en este teléfono. Puedes responder unas preguntas para encontrar el ave.</Text>}
 
-        {ejemplo && estado === 'fin' && <Text style={{ fontSize: 14, color: color.textoSuave }}>Esto fue un canto grabado de ejemplo, no lo que suena donde estás.</Text>}
+        {problema === 'archivo' && <Text style={{ fontSize: 15, color: color.texto }}>No pude abrir ese archivo. Prueba con otro audio (mp3, m4a, ogg o wav).</Text>}
+        {origen === 'archivo' && estado === 'fin' && <Text style={{ fontSize: 14, color: color.textoSuave }} numberOfLines={2}>{archivo.nombre}</Text>}
+        {origen === 'archivo' && estado === 'fin' && archivo.cortado && <Text style={{ fontSize: 14, color: color.textoSuave }}>Es un audio largo: escuché los primeros 2 minutos.</Text>}
+
+        {origen === 'ejemplo' && estado === 'fin' && <Text style={{ fontSize: 14, color: color.textoSuave }}>Esto fue un canto grabado de ejemplo, no lo que suena donde estás.</Text>}
         {res.otro && <Text style={{ fontSize: 16, fontWeight: '700', color: color.texto }}>{OTRO[res.otro]}</Text>}
-        {res.aves.map((o) => <FilaAve key={o.especie.id} o={o} lugarId={ejemplo ? null : lugarId} mes={mes} vista={vistas.has(o.especie.id)} ejemplo={ejemplo} oyendo={oyendo} />)}
+        {res.aves.map((o) => <FilaAve key={o.especie.id} o={o} lugarId={origen === 'microfono' ? lugarId : null} mes={mes} vista={vistas.has(o.especie.id)} origen={origen} oyendo={oyendo} />)}
 
         {estado === 'fin' && (
           <Pressable onPress={() => router.replace(`/identificar${lugarId ? `?lugar=${lugarId}` : ''}`)} accessibilityRole="button" style={{ minHeight: 48, justifyContent: 'center', alignItems: 'center' }}>
@@ -241,6 +272,13 @@ export default function Escuchar() {
           style={{ width: 84, height: 84, borderRadius: 42, borderWidth: 3, borderColor: color.osc, backgroundColor: oyendo ? color.osc : color.acento, alignItems: 'center', justifyContent: 'center', opacity: estado === 'pensando' ? 0.5 : 1 }}>
           <Ionicons name={oyendo ? 'stop' : 'mic'} size={38} color={oyendo ? '#FFFFFF' : color.acentoTexto} />
         </Pressable>
+        {!oyendo && (
+          <Pressable onPress={elegirAudio} disabled={estado === 'pensando'} accessibilityRole="button" accessibilityState={{ disabled: estado === 'pensando' }}
+            style={{ flexDirection: 'row', gap: 8, minHeight: 48, paddingHorizontal: 20, borderRadius: 999, borderWidth: 1.5, borderColor: color.osc, alignItems: 'center', justifyContent: 'center', opacity: estado === 'pensando' ? 0.5 : 1 }}>
+            <Ionicons name="musical-notes" size={20} color={color.texto} />
+            <Text style={{ fontSize: 16, fontWeight: '800', color: color.texto }}>Elegir un audio</Text>
+          </Pressable>
+        )}
         <Text style={{ fontSize: 13, color: color.textoSuave }}>{oyendo ? `${segundos} s` : 'El sonido no se guarda ni sale de tu teléfono.'}</Text>
       </View>
     </View>

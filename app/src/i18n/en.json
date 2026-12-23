@@ -987,6 +987,11 @@
 "Ninguna es. Buscarla con preguntas": "None of these. Find it with questions",
 "Buscarla con preguntas": "Find it with questions",
 "Probar con un canto de ejemplo": "Try an example song",
+"Elegir un audio": "Choose an audio file",
+"La escuché yo": "I heard it myself",
+"Prueba con otro audio donde el ave se oiga más cerca.": "Try another recording where the bird sounds closer.",
+"No pude abrir ese archivo. Prueba con otro audio (mp3, m4a, ogg o wav).": "I couldn't open that file. Try another one (mp3, m4a, ogg or wav).",
+"Es un audio largo: escuché los primeros 2 minutos.": "It's a long recording: I listened to the first 2 minutes.",
 "Parar de escuchar": "Stop listening",
 "Empezar a escuchar": "Start listening",
 "El sonido no se guarda ni sale de tu teléfono.": "The sound isn't saved and never leaves your phone."

@@ -10,6 +10,8 @@ Reemplaza la decisión anterior de no reconocer con inteligencia artificial. Las
 3. Muestra hasta 4 aves: "Suena mucho a" (puntaje 0,7 o más) o "Podría ser" (0,1 o más).
 4. La persona compara con el canto grabado y confirma. Queda marcada como escuchada. La app nunca marca sola.
 
+También se puede **elegir un audio** ya guardado (descargado, de la grabadora o de WhatsApp): mp3, m4a, ogg, wav o el sonido de un video. Android lo abre (`LectorDeAudio.kt`) y pasa por el mismo camino que el micrófono. Oye los primeros 2 minutos, sugiere aves de todo Chile porque no se sabe dónde se grabó, y no usa el parque donde estás.
+
 En el sur solo sugiere aves habituales u ocasionales de la zona piloto. El audio no se guarda ni se envía. No se guarda el punto exacto.
 
 ## El motor
