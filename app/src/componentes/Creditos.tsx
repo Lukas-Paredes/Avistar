@@ -1,6 +1,7 @@
 // Créditos plegados: un ícono pequeño "ⓘ Créditos" que se abre al tocarlo.
 // Mostrar autor y licencia es obligatorio, pero no tiene que tapar la foto ni el texto.
 import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 import { Text } from './Texto';
@@ -25,4 +26,15 @@ export function Creditos({ children, claro }: { children: ReactNode; claro?: boo
 
 export function LineaCredito({ texto }: { texto: string }) {
   return <Text style={{ fontSize: 13, color: color.textoSuave, lineHeight: 18 }}>{texto}</Text>;
+}
+
+/** Al pie de la ficha: avisar que un canto, foto o dato está mal, sin tener que explicar de qué ficha se trata. */
+export function EnlaceReportar({ ave, lugar }: { ave?: string; lugar?: string }) {
+  return (
+    <Pressable onPress={() => router.push(ave ? `/reportar?ave=${ave}` : `/reportar?lugar=${lugar}`)} accessibilityRole="button"
+      style={{ flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 48, alignSelf: 'flex-start' }}>
+      <Ionicons name="flag-outline" size={16} color={color.textoSuave} />
+      <Text style={{ fontSize: 13, color: color.textoSuave, textDecorationLine: 'underline' }}>¿Algo está mal? Avísanos</Text>
+    </Pressable>
+  );
 }
