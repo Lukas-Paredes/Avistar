@@ -21,7 +21,7 @@ import { Text } from '../../componentes/Texto';
 import { especie, especies, fuenteFoto, lugar as lugarPorId, lugaresVisibles, MESES, mesActual } from '../../datos';
 import { puntajeSalida, soloCerca, avesParaVerAhora, esDestacado, fichaLugar, lugarDePortada, lugaresDeRegion, lugaresDelSur, nombreCorto, PILOTO, regionDe, slug, subzonaDe } from '../../datos/explorar';
 import { hojaDelMes } from '../../datos/temporada';
-import { muroDeMuestra } from '../../datos/pajarera';
+import { muroDeMuestra, VER_MUESTRA } from '../../datos/pajarera';
 import { Image } from 'expo-image';
 import type { Especie, Lugar } from '../../datos/tipos';
 import { color } from '../../tema';
@@ -266,6 +266,7 @@ export default function Salir() {
         </View>
 
         {/* 5 · La Pajarera aquí mismo: fotos de la gente y, entre medio, el parque donde las vieron (cuadrados). */}
+        {VER_MUESTRA && <>
         <Titulo texto="En la Pajarera" detalle="así se verá · gente de ejemplo" />
         <MuroMezclado />
         <Pressable onPress={() => router.navigate('/pajarera')} accessibilityRole="button" accessibilityLabel={tr('Ver toda la Pajarera')}
@@ -273,6 +274,7 @@ export default function Salir() {
           <Text style={{ fontSize: 15, fontWeight: '800', color: color.bosque }}>Ver toda la Pajarera</Text>
           <Ionicons name="arrow-forward" size={16} color={color.bosque} />
         </Pressable>
+        </>}
 
         <Pressable onPress={() => router.push('/creditos')} accessibilityRole="button"
           style={{ flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'center', marginTop: 22, minHeight: 44 }}>

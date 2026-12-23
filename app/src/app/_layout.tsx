@@ -56,6 +56,7 @@ function Navegacion({ clave }: { clave: string }) {
         <Stack.Screen name="coleccion/[id]" options={{ title: '' }} />
         <Stack.Screen name="buscar-parque" options={{ title: t('Buscar un lugar') }} />
         <Stack.Screen name="creditos" options={{ title: t('Créditos y privacidad') }} />
+        <Stack.Screen name="reportar" options={{ title: t('Reportar un problema') }} />
         <Stack.Screen name="configuracion" options={{ title: t('Configuración') }} />
         <Stack.Screen name="colores" options={{ title: '' }} />
         <Stack.Screen name="mapa" options={{ title: t('Mapa (beta)') }} />

@@ -1,0 +1,38 @@
+# Publica la web (web/) en GitHub Pages cuando algo entra a main.
+# Requiere activar Pages una vez: Settings > Pages > Source: GitHub Actions.
+name: Web
+
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", "herramientas/armar_web.py", "datos/procesados/**", ".github/workflows/web.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: web
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - run: python3 herramientas/armar_web.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/publicar
+          retention-days: 1
+      - id: pages
+        uses: actions/deploy-pages@v4

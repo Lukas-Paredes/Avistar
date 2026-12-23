@@ -1,0 +1,53 @@
+import re
+import sys
+from pathlib import Path
+
+import pytest
+
+RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / "herramientas"))
+import armar_web as w  # noqa: E402
+
+LC = {"categoria": "LC"}
+AVES = {
+    "chucao": {"nombre_comun": "Chucao", "sensible": False, "conservacion": {"chile": LC, "uicn": LC}},
+    "rara": {"nombre_comun": "Rara", "sensible": False, "conservacion": {"chile": {"categoria": "EN"}, "uicn": LC}},
+}
+BUENA = {"nombre": "Ana Soto", "instagram": "ana.aves", "foto": "fotos/a.jpg", "especie": "chucao",
+         "donde": "Parque Nacional Alerce Andino", "permiso": "2026-12-28"}
+
+
+def test_muro_acepta_una_entrada_completa():
+    assert w.revisar_fotografos([BUENA], AVES) == []
+
+
+@pytest.mark.parametrize("cambio", [
+    {"permiso": ""}, {"permiso": "sí"}, {"instagram": "@ana"}, {"donde": "-41.5819, -72.5235"},
+    {"especie": "no-existe"}, {"foto": "../secreto.jpg"}, {"especie": "rara"},
+])
+def test_muro_rechaza(cambio):
+    assert w.revisar_fotografos([{**BUENA, **cambio}], AVES)
+
+
+def test_ave_amenazada_va_solo_con_region():
+    assert w.revisar_fotografos([{**BUENA, "especie": "rara", "donde": "Los Lagos"}], AVES) == []
+
+
+@pytest.fixture(scope="module")
+def sitio(tmp_path_factory):
+    return w.armar(tmp_path_factory.mktemp("web") / "publicar")
+
+
+def test_enlaces_y_archivos_existen(sitio):
+    paginas = {p.name: p.read_text(encoding="utf-8") for p in sitio.glob("*.html")}
+    assert {"index.html", "privacidad.html", "terminos.html"} <= set(paginas)
+    for nombre, texto in paginas.items():
+        assert "{{" not in texto
+        for ref in re.findall(r'(?:href|src)="([^"]+)"', texto):
+            if ref.startswith("http"):
+                continue
+            archivo, _, ancla = ref.partition("#")
+            destino = paginas[archivo or nombre] if (archivo or nombre).endswith(".html") else None
+            assert (sitio / (archivo or nombre)).exists(), ref
+            if ancla and destino and "textPath" not in ref and not re.fullmatch(r"\w+[ab]", ancla):
+                assert f'id="{ancla}"' in destino, ref

@@ -1,0 +1,88 @@
+# Arma el archivo para Google Play (.aab) firmado con la llave de subida de Avistar.
+# Se corre a mano: Actions > "Google Play" > Run workflow. No lo sube a Google: eso lo hace Lucas en Play Console.
+# La llave NO está en el repositorio (es público): va en Settings > Secrets > Actions como
+# PLAY_LLAVE_BASE64 y PLAY_LLAVE_CLAVE. Ver docs/play/PASOS_PARA_LUCAS.md.
+# En un PR que toque este archivo o app.json solo se prueba que arme, con una llave de mentira y sin publicar nada.
+name: Google Play
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: [".github/workflows/play.yml", "app/app.json", "app/package.json"]
+permissions:
+  contents: write
+concurrency:
+  group: play-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  aab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Preparar la llave de subida
+        working-directory: .
+        env:
+          LLAVE: ${{ github.event_name == 'workflow_dispatch' && secrets.PLAY_LLAVE_BASE64 || '' }}
+          CLAVE: ${{ github.event_name == 'workflow_dispatch' && secrets.PLAY_LLAVE_CLAVE || '' }}
+        run: |
+          if [ -n "$LLAVE" ] && [ -n "$CLAVE" ]; then
+            echo "$LLAVE" | base64 -d > "$RUNNER_TEMP/llave.p12"
+          elif [ "${{ github.event_name }}" = "pull_request" ]; then
+            CLAVE=solo-prueba
+            keytool -genkeypair -storetype PKCS12 -keystore "$RUNNER_TEMP/llave.p12" -storepass "$CLAVE" -alias avistar-subida \
+              -keyalg RSA -keysize 2048 -validity 2 -dname "CN=Prueba"
+          else
+            echo "::error::Faltan los secretos PLAY_LLAVE_BASE64 y PLAY_LLAVE_CLAVE (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+          echo "::add-mask::$CLAVE"
+          echo "CLAVE_FIRMA=$CLAVE" >> "$GITHUB_ENV"
+      - run: npm ci
+      # Motor para reconocer aves por su canto (docs/ESCUCHAR.md). Sin él la app se arma, pero no reconoce.
+      - run: pip install onnx numpy && python3 herramientas/motor_canto.py modelo
+        working-directory: .
+      - run: npx expo prebuild --platform android --no-install
+      # Google pide un número mayor en cada subida: se usa el número de esta corrida.
+      - run: sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/" android/app/build.gradle && grep "versionCode ${{ github.run_number }}" android/app/build.gradle
+      - run: ./gradlew bundleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a,x86_64
+        working-directory: app/android
+      - name: Firmar y revisar
+        run: |
+          cp android/app/build/outputs/bundle/release/app-release.aab avistar.aab
+          zip -q -d avistar.aab 'META-INF/*.SF' 'META-INF/*.RSA' 'META-INF/MANIFEST.MF' || true
+          jarsigner -keystore "$RUNNER_TEMP/llave.p12" -storetype PKCS12 -storepass:env CLAVE_FIRMA -digestalg SHA-256 -sigalg SHA256withRSA avistar.aab avistar-subida
+          jarsigner -verify avistar.aab | grep "jar verified"
+          keytool -printcert -jarfile avistar.aab | grep -E "Owner|Propietario|SHA256:"
+          ls -lh avistar.aab
+      - name: Permisos que verá Google
+        run: |
+          M=$(find android/app/build/intermediates/merged_manifest*/release android/app/build/intermediates/bundle_manifest/release -name AndroidManifest.xml 2>/dev/null | head -1)
+          echo "$M"; grep -oE 'uses-permission[^>]*' "$M" | sort
+          grep -oE 'targetSdkVersion="[0-9]+"' "$M"
+          # Permisos que obligarían a declarar más cosas (o a grabar un video) en Play Console.
+          if grep -E 'uses-permission[^>]*(ACCESS_FINE_LOCATION|FOREGROUND_SERVICE|SYSTEM_ALERT_WINDOW|READ_MEDIA_|ACCESS_BACKGROUND_LOCATION|SCHEDULE_EXACT_ALARM|USE_EXACT_ALARM|AD_ID)' "$M"; then
+            echo "::error::Hay un permiso que Google pide justificar."; exit 1
+          fi
+      # Sin "artifact" de Actions (llena el espacio gratis): queda como Release con enlace fijo.
+      - name: Dejar el archivo en Releases
+        if: github.event_name == 'workflow_dispatch'
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete play --yes --cleanup-tag || true
+          gh release create play app/avistar.aab --prerelease --target "${{ github.sha }}" --title "Avistar · archivo para Google Play" \
+            --notes "Versión ${{ github.run_number }}. Es el archivo que se sube en Play Console. No se instala directo en el teléfono: para eso está la APK de prueba."

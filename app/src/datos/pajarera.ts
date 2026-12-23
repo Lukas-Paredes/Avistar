@@ -38,3 +38,9 @@ export const FEED_FIJO: Post[] = [
 let cache: Post[] | null = null;
 /** Se arma la primera vez que se pide (no al abrir la app: la entrada precarga lo pesado). */
 export const muroDeMuestra = () => (cache ??= armarMuro());
+
+/**
+ * La muestra trae personas inventadas: sirve para maquetas, no para la tienda (Google puede verla como función sin terminar).
+ * En false la pestaña dice "muy pronto" y Explorar no muestra sus fotos. Volver a true solo para mostrar la idea.
+ */
+export const VER_MUESTRA = false;

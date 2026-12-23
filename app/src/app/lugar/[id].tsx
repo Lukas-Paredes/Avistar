@@ -13,7 +13,7 @@ import { nombreSinTipo, tipoLugar } from '../../componentes/Cercania';
 import { Boleto, casiSeguras, conSuerte, EstampillaAve, esHumedal, Matasellos, Olas, Papel, zonaDe } from '../../componentes/Papel';
 import { Pista } from '../../componentes/Pista';
 import { textoDistancia } from '../../datos/geo';
-import { Creditos, LineaCredito } from '../../componentes/Creditos';
+import { Creditos, EnlaceReportar, LineaCredito } from '../../componentes/Creditos';
 import { cantosGuardados, guardarCantos } from '../../componentes/Canto';
 import { Platform } from 'react-native';
 import { FotoLugar, TarjetaAve } from '../../componentes/Tarjetas';
@@ -222,6 +222,7 @@ export default function Parque() {
         {tur && <LineaCredito texto="Zona, año y página del lugar: Wikidata (CC0)." />}
         {ficha?.descripcion && <LineaCredito texto={`Texto: Wikipedia${ficha.descripcion.titulo ? ` («${ficha.descripcion.titulo}»)` : ''} · ${ficha.descripcion.licencia}`} />}
       </Creditos>
+      <EnlaceReportar lugar={p.id} />
     </View>
   );
 

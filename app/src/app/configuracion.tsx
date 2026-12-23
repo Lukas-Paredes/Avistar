@@ -6,7 +6,7 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { Platform, Pressable, ScrollView, Share, useWindowDimensions, View } from 'react-native';
+import { Linking, Platform, Pressable, ScrollView, Share, useWindowDimensions, View } from 'react-native';
 import { useSinRearmar, useAjustes, type TamanoLetra } from '../almacen/Ajustes';
 import { activarAvisos, desactivarAvisos, programarAvisos } from '../almacen/Avisos';
 import { useEstado } from '../almacen/Estado';
@@ -14,6 +14,7 @@ import { cambiarPrefs, usePrefs } from '../almacen/Preferencias';
 import { sonar, sonidosEncendidos } from '../almacen/Sonidos';
 import { Text } from '../componentes/Texto';
 import { especie, fuenteFoto, lugar } from '../datos';
+import { URL_PRIVACIDAD } from '../datos/contacto';
 import { color, ORDEN_TEMAS, TEMAS } from '../tema';
 import { t as tr } from '../i18n';
 import { claveFoto } from '../componentes/claveFoto';
@@ -129,6 +130,9 @@ export default function Configuracion() {
               Share.share({ title: tr('Mis avistamientos (Avistar)'), message: ['Fecha\tAve\tNombre científico\tLugar\tCómo', ...lineas].join('\n') }).catch(() => {});
             }} />
           <Baldosa lado={lado} icono="ribbon" titulo="Créditos y licencias" etiqueta="Créditos y licencias" onPress={() => router.push('/creditos')} />
+          <Baldosa lado={lado} icono="shield-checkmark" titulo="Política de privacidad" etiqueta="Política de privacidad. Se abre el navegador"
+            onPress={() => { Linking.openURL(URL_PRIVACIDAD).catch(() => {}); }} />
+          <Baldosa lado={lado} icono="chatbox-ellipses" titulo="Reportar un problema" etiqueta="Reportar un problema" onPress={() => router.push('/reportar')} />
         </View>
 
         <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center', marginTop: 4 }}>
