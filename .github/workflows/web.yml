@@ -5,7 +5,7 @@ name: Web
 on:
   push:
     branches: [main]
-    paths: ["web/**", "herramientas/armar_web.py", "datos/procesados/**", ".github/workflows/web.yml"]
+    paths: ["web/**", "herramientas/armar_web.py", "app/src/datos/contacto.json", "datos/procesados/**", ".github/workflows/web.yml"]
   workflow_dispatch:
 
 permissions:

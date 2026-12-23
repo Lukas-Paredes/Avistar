@@ -285,8 +285,8 @@ const Pajarera = (() => {
           mostrar('espera');
           $('#p-espera').replaceChildren(...(f.estado === 'pendiente'
             ? [el('h2', {}, 'Falta un paso'), el('p', { className: 'bajada' }, 'Mándanos este código por Instagram desde ', el('b', {}, `@${f.instagram}`), '. Así sabemos que la cuenta es tuya.'), el('p', { className: 'codigo' }, f.codigo),
-              el('div', { className: 'botones' }, el('a', { className: 'boton', href: 'https://ig.me/m/avistar.app' }, 'Abrir Instagram')), el('p', { className: 'nota' }, 'Cuando te aprobemos, aquí mismo vas a poder subir tus fotos.')]
-            : [el('h2', {}, 'Por ahora no'), el('p', { className: 'bajada' }, 'No aprobamos esta postulación. Si crees que es un error, escríbenos a @avistar.app.')]));
+              el('div', { className: 'botones' }, el('a', { className: 'boton', href: 'https://ig.me/m/{{cuenta}}' }, 'Abrir Instagram')), el('p', { className: 'nota' }, 'Cuando te aprobemos, aquí mismo vas a poder subir tus fotos.')]
+            : [el('h2', {}, 'Por ahora no'), el('p', { className: 'bajada' }, 'No aprobamos esta postulación. Si crees que es un error, escríbenos a @{{cuenta}}.')]));
           return undefined;
         }
         mostrar('subir');

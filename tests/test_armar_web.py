@@ -44,13 +44,25 @@ def test_enlaces_y_archivos_existen(sitio):
     for nombre, texto in paginas.items():
         assert "{{" not in texto
         for ref in re.findall(r'(?:href|src)="([^"]+)"', texto):
-            if ref.startswith("http"):
+            if ref.startswith(("http", "mailto:")):
                 continue
             archivo, _, ancla = ref.partition("#")
             destino = paginas[archivo or nombre] if (archivo or nombre).endswith(".html") else None
             assert (sitio / (archivo or nombre)).exists(), ref
             if ancla and destino and "textPath" not in ref and not re.fullmatch(r"\w+[ab]", ancla):
                 assert f'id="{ancla}"' in destino, ref
+
+
+def test_cambiar_la_direccion_cambia_toda_la_web(tmp_path, monkeypatch):
+    """El día que se compre el dominio basta con tocar contacto.json."""
+    monkeypatch.setattr(w, "leer_servidor", lambda: {"url": "https://ejemplo.supabase.co", "clave": "sb_publishable_x"})
+    monkeypatch.setitem(w.CONTACTO, "instagram", "cuentanueva")
+    monkeypatch.setitem(w.CONTACTO, "correo", "hola@ejemplo.cl")
+    sitio = w.armar(tmp_path / "publicar")
+    for archivo in [*sitio.glob("*.html"), *sitio.glob("*.js")]:
+        texto = archivo.read_text(encoding="utf-8").split("<footer>")[0]
+        assert "{{" not in texto and "avistar.app" not in texto, archivo.name
+    assert "mailto:hola@ejemplo.cl" in (sitio / "privacidad.html").read_text(encoding="utf-8")
 
 
 @pytest.fixture(scope="module")

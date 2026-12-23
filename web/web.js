@@ -65,10 +65,10 @@
       e.preventDefault(); armar();
       try {
         await navigator.clipboard.writeText(salida.textContent);
-        aviso.textContent = 'Copiado. Ahora abre Instagram y pégalo en un mensaje a @avistar.app.';
+        aviso.textContent = 'Copiado. Ahora abre Instagram y pégalo en un mensaje a @{{cuenta}}.';
       } catch {
         getSelection().selectAllChildren(salida);
-        aviso.textContent = 'Mantén apretado el mensaje para copiarlo y mándalo a @avistar.app.';
+        aviso.textContent = 'Mantén apretado el mensaje para copiarlo y mándalo a @{{cuenta}}.';
       }
     });
     armar();

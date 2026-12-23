@@ -5,7 +5,7 @@ function pajareraDemo() {
   const YO = 'yo', espera = () => new Promise((r) => setTimeout(r, 250));
   let dentro = false, ficha = null;
   const ave = (id) => base.aves.find((a) => a.id === id), lugar = (id) => base.lugares.find((l) => l.id === id) || null;
-  const persona = { id: 'ejemplo', nombre: 'Perfil de ejemplo', instagram: 'avistar.app', comuna: 'Puerto Montt', sobre: 'Así se ve un perfil. Las fotos son de ejemplo, con licencia libre y su autor indicado.', estado: 'aprobado' };
+  const persona = { id: 'ejemplo', nombre: 'Perfil de ejemplo', instagram: '{{cuenta}}', comuna: 'Puerto Montt', sobre: 'Así se ve un perfil. Las fotos son de ejemplo, con licencia libre y su autor indicado.', estado: 'aprobado' };
   const pone = (f, dueno, estado) => ({ id: f.id, fotografo: dueno, ave: f.id, lugar: null, region: 'Los Lagos', tomada: '2026-11-15', nota: 'Nota de ejemplo: aquí quien tomó la foto cuenta algo del ave.', ancho: f.medidas[0], alto: f.medidas[1], estado, motivo: '', url: f.foto, credito: `Foto de ejemplo: ${f.autor}, ${f.licencia}`, aleteos: 0 });
   const fotos = base.fotos.map((f, k) => pone(f, 'ejemplo', k ? 'aprobada' : 'pendiente'));
   const personas = () => [persona, ficha].filter(Boolean), duena = (f) => personas().find((p) => p.id === f.fotografo);

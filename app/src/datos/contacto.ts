@@ -1,16 +1,18 @@
-// Cómo escribirle a Avistar y dónde están las páginas públicas. Un solo lugar para cambiarlo.
+// Cómo escribirle a Avistar y dónde están las páginas públicas.
+// La dirección, la cuenta y el correo se cambian en contacto.json, que también usa la web (docs/DOMINIO.md).
+import contacto from './contacto.json';
 
 /**
- * Correo público de contacto. Vacío hasta que Lucas elija uno: mientras tanto los reportes van por Instagram.
+ * Correo público de contacto. Vacío, los reportes van por Instagram.
  * Al llenarlo, "Reportar un problema" pasa solo a abrir el correo.
  */
-export const CORREO = '';
+export const CORREO: string = contacto.correo;
 
-export const INSTAGRAM = '@avistar.app';
+export const INSTAGRAM = `@${contacto.instagram}`;
 /** Abre el chat con la cuenta (en la app de Instagram o en el navegador). */
-export const URL_CHAT_INSTAGRAM = 'https://ig.me/m/avistar.app';
+export const URL_CHAT_INSTAGRAM = `https://ig.me/m/${contacto.instagram}`;
 
-export const SITIO = 'https://lukas-paredes.github.io/Avistar/';
+export const SITIO: string = contacto.sitio;
 export const URL_PRIVACIDAD = `${SITIO}privacidad.html`;
 export const URL_TERMINOS = `${SITIO}terminos.html`;
 

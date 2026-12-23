@@ -2,9 +2,11 @@
 
 Calendario: con la cuenta lista esta semana y los probadores inscritos cerca del 5 de enero, los 14 días terminan cerca del 19. Google puede tardar unos días más en aprobar. **Fines de enero es posible, pero justo.** Cada día que se atrase la cuenta se atrasa el lanzamiento.
 
-## 1. Un correo para Avistar (5 minutos)
+## 1. El dominio y el correo de Avistar
 
-Crea un Gmail, por ejemplo `avistar.app@gmail.com` o parecido. Google lo muestra a todos en la tienda, así que mejor que no sea el tuyo. Dímelo y lo pongo en la app y en la web.
+Compra **avistarchile.cl** en https://www.nic.cl y avísame. El correo público será `hola@avistarchile.cl` y te guío para que te llegue a tu Gmail (ver `docs/DOMINIO.md`). Google lo muestra a todos en la tienda.
+
+No subas la app a Google antes de tener el dominio: el identificador `cl.avistarchile.app` no se puede cambiar después.
 
 ## 2. La cuenta de Google Play (US$25, una sola vez)
 
@@ -38,7 +40,7 @@ Dime "arma el archivo para Google" o hazlo tú: https://github.com/Lukas-Paredes
 
 ## 6. Crea la app en Play Console
 
-1. **Crear app**: nombre "Avistar: aves de Chile", español (Latinoamérica), app, gratis.
+1. **Crear app**: nombre "Avistar Chile: aves y cantos", español (Latinoamérica), app, gratis.
 2. **Contenido de la app**: copia las respuestas de SEGURIDAD_DE_DATOS.md.
 3. **Ficha de Play Store**: copia los textos de FICHA_TIENDA.md y sube las imágenes de `graficos`. Después agrega el inglés.
 

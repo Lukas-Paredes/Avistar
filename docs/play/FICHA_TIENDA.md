@@ -5,14 +5,14 @@ Textos para copiar y pegar. `tests/test_play.py` revisa que quepan. Gráficos en
 - **Categoría:** Viajes y guías. **Etiquetas:** guía de viaje, naturaleza, aves (elegir las más parecidas de la lista).
 - **Sitio web:** https://lukas-paredes.github.io/Avistar/
 - **Política de privacidad:** https://lukas-paredes.github.io/Avistar/privacidad.html
-- **Correo de contacto:** falta. Google lo exige y lo muestra a todos.
+- **Correo de contacto:** será hola@avistarchile.cl, cuando exista el dominio. Google lo exige y lo muestra a todos.
 
 ## Español (Latinoamérica), idioma principal
 
 ### Nombre
 
 ```
-Avistar: aves de Chile
+Avistar Chile: aves y cantos
 ```
 
 ### Descripción corta
@@ -56,7 +56,7 @@ Fotos de las capturas (recortadas): Haplochromis, Suemili, Mauricio Peñaloza, C
 ### Name
 
 ```
-Avistar: birds of Chile
+Avistar Chile: birds & songs
 ```
 
 ### Short description
