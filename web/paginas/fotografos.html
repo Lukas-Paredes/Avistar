@@ -18,13 +18,7 @@
   <div class="muro" id="muro-vivo"></div>
 </section>
 
-{{/pajarera}}<section class="banda arena">
-  <h2>{{^pajarera}}El muro{{/pajarera}}{{#pajarera}}Fotos libres{{/pajarera}}</h2>
-  <p class="bajada">{{intro_muro}}</p>
-  <div class="muro">{{muro}}</div>
-</section>
-
-<section class="banda">
+{{/pajarera}}<section class="banda">
   <div class="par" style="align-items:start">
     <div>
       <h2>Qué ganas</h2>
@@ -43,6 +37,12 @@
       </ul>
     </div>
   </div>
+</section>
+
+<section class="banda arena">
+  <h2>{{^pajarera}}El muro{{/pajarera}}{{#pajarera}}Fotos libres{{/pajarera}}</h2>
+  <p class="bajada">{{intro_muro}}</p>
+  <div class="muro">{{muro}}</div>
 </section>
 
 {{^pajarera}}<section class="banda oscuro" id="postula">

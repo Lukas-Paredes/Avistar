@@ -36,7 +36,7 @@ REGIONES = set(ORDEN_REGIONES)
 OCULTAS = {"misfotos", "revisar"}
 # Versión de los términos que acepta quien publica en La Pajarera. Cambiarla cuando cambie lo que se autoriza.
 TERMINOS = "2026-12-23"
-MENU = [("index", "Inicio"), ("fotografos", "Fotógrafos"), ("aliados", "Aliados"), ("sumate", "Súmate")]
+MENU = [("index.html#album", "Álbum"), ("fotografos.html", "Fotógrafos"), ("aliados.html", "Aliados"), ("sumate.html", "Súmate")]
 
 
 def leer(ruta: Path):
@@ -106,9 +106,20 @@ def armar_aliados(lista: list[dict], grupo: str, destino: Path) -> str:
         achicar(WEB / a["foto"], destino / nombre, 640)
         tarjetas.append(f'<a class="foto" href="{e(a["enlace"])}">{sello(f"{grupo}{n}", GRUPOS_ALIADOS[grupo])}<figure><img src="{e(nombre)}" alt="" loading="lazy">'
                         f'<figcaption><b>{e(a["nombre"])}</b>{e(a["linea"])}{acredita}</figcaption></figure></a>')
-    if len(tarjetas) < 3 and grupo != "restaurante":  # va en la misma fila que los alojamientos
-        tarjetas.append('<a class="foto vacia" href="sumate.html#conversemos">Este espacio puede ser tuyo</a>')
     return "".join(tarjetas)
+
+
+def armar_red(lista: list[dict], destino: Path) -> str:
+    """Los grupos que ya tienen gente. Mientras no haya nadie, una sola invitación en vez de cajones vacíos."""
+    grupos = [("Guías de naturaleza", ["guia"]), ("Dónde dormir y comer", ["alojamiento", "restaurante"]),
+              ("Ilustradores y emprendimientos", ["emprendimiento"])]
+    partes = []
+    for titulo, claves in grupos:
+        if tarjetas := "".join(armar_aliados(lista, g, destino) for g in claves):
+            partes.append(f'<h3 class="grupo">{titulo}</h3><div class="red">{tarjetas}</div>')
+    partes.append('<a class="invita" href="sumate.html#conversemos"><b>Este espacio puede ser tuyo</b>'
+                  'Guías, hoteles, cabañas, restaurantes, ilustradores y emprendimientos.</a>')
+    return "".join(partes)
 
 
 def aves_del_mes(presencia: list[dict], lugares: list[str], mes: int, orden: list[str], tope: int = 6) -> dict:
@@ -219,6 +230,16 @@ def armar_muro(fotografos, conf, especies, fotos, destino: Path) -> tuple[str, s
     return "".join(tarjetas + libres), intro
 
 
+def tira_muro(fotografos, conf, especies, fotos) -> str:
+    """Cuatro fotos del muro para la portada. Usa los archivos que ya dejó `armar_muro`."""
+    e = html.escape
+    suyas = [(Path(f["foto"]).stem, f["especie"], f'{e(f["nombre"])}, @{e(f["instagram"])}') for f in fotografos]
+    libres = [(i, i, credito(fotos[i])) for i in conf["muro_libre"]] if len(suyas) < 4 else []
+    return "".join(f'<figure class="foto"><img src="img/muro/{e(a)}.webp" alt="{e(especies[i]["nombre_comun"])}" loading="lazy">'
+                   f'<figcaption><b>{e(especies[i]["nombre_comun"])}</b>{autor}</figcaption></figure>'
+                   for a, i, autor in (suyas + libres)[:4])
+
+
 def leer_servidor() -> dict | None:
     """Dirección y llave pública de La Pajarera, o None si todavía no hay servidor. La llave va en la página,
     así que solo puede ser la que Supabase llama «publishable»."""
@@ -246,8 +267,8 @@ def pagina(nombre: str, cuerpo: str) -> tuple[str, str, str]:
 
 
 def cabecera(actual: str) -> str:
-    enlaces = "".join(f'<a href="{p}.html"{" aria-current=page" if p == actual else ""}>{t}</a>' for p, t in MENU)
-    return (f'<header class="cab"><a class="marca" href="index.html"><img src="img/logo.webp" alt="">Avistar</a>'
+    enlaces = "".join(f'<a href="{p}"{" aria-current=page" if p == f"{actual}.html" else ""}>{t}</a>' for p, t in MENU)
+    return (f'<header class="cab"><a class="marca" href="index.html"><img src="img/logo.webp" alt=""><span>Avistar</span></a>'
             f'<nav aria-label="Páginas">{enlaces}</nav></header>')
 
 
@@ -274,8 +295,13 @@ def contenidos(destino: Path, con_pajarera: bool) -> dict[str, tuple[str, str, s
     for carpeta in ("img", "fuentes", "canto"):
         shutil.copytree(WEB / carpeta, destino / carpeta, dirs_exist_ok=True)
     por_mes = [aves_del_mes(presencia, [i for i, _ in conf["parques"]], m, conf["aves"]) for m in range(12)]
-    parques = [{"id": i, "nombre": n, "meses": [m[i] for m in por_mes]}
-               for i, n in conf["parques"]]
+    fichas = {x["lugar"]: x for x in leer(PROCESADOS / "lugares_fichas.json")}
+    parques = []
+    for i, n in conf["parques"]:
+        parques.append({"id": i, "nombre": n, "meses": [m[i] for m in por_mes]})
+        if foto := fichas.get(i, {}).get("foto"):
+            achicar(PROCESADOS / foto["archivo"], destino / f"img/parques/{i}.webp", 760)
+            parques[-1]["foto"] = f"img/parques/{i}.webp"
     usadas = sorted({a for p in parques for m in p["meses"] for a in m})
     for i in usadas:
         achicar(PROCESADOS / fotos[i]["archivo"], destino / f"img/aves/{i}.webp", 400,
@@ -287,11 +313,10 @@ def contenidos(destino: Path, con_pajarera: bool) -> dict[str, tuple[str, str, s
     # En las capturas de la app también salen estas fotos.
     en_creditos += [i for i in ("scelorchilus-rubecula", "tachuris-rubrigastra", "campephilus-magellanicus",
                                 "zonotrichia-capensis", "troglodytes-musculus", "cathartes-aura") if i not in en_creditos]
-    ficha = next(x for x in leer(PROCESADOS / "lugares_fichas.json") if x["lugar"] == "parque-nacional-alerce-andino")
+    ficha = fichas["parque-nacional-alerce-andino"]
     valores = {
-        "botones_parques": "".join(
-            f'<button class="boton" type="button" data-parque="{p["id"]}" aria-pressed="{str(k == 0).lower()}">'
-            f'{html.escape(p["nombre"])}</button>' for k, p in enumerate(parques)),
+        "opciones_parques": "".join(f'<option value="{p["id"]}">{html.escape(p["nombre"])}</option>' for p in parques),
+        "tira_muro": tira_muro(fotografos, conf, especies, fotos),
         "meses": "".join(f'<option value="{k}">{m}</option>' for k, m in enumerate(MESES)),
         "datos": json.dumps(datos, ensure_ascii=False).replace("<", "\\u003c"),
         "sello_grande": sello("g").replace('class="sello"', 'class="sello" style="width:min(270px,70%)"'),
@@ -300,11 +325,10 @@ def contenidos(destino: Path, con_pajarera: bool) -> dict[str, tuple[str, str, s
         "n_lugares": str(sum(x["mostrar"] for x in leer(PROCESADOS / "lugares_seleccion.json")["lugares"])),
         "n_aves": str(len(leer(PROCESADOS / "zona_piloto.json")["especies"])),
         "creditos_fotos": "".join(f'<li>{html.escape(especies[i]["nombre_comun"])}: {credito(fotos[i])}</li>'
-                                  for i in en_creditos),
-        "aliados_guia": armar_aliados(aliados, "guia", destino),
-        "aliados_alojamiento": armar_aliados(aliados, "alojamiento", destino),
-        "aliados_restaurante": armar_aliados(aliados, "restaurante", destino),
-        "aliados_emprendimiento": armar_aliados(aliados, "emprendimiento", destino),
+                                  for i in en_creditos)
+        + "".join(f'<li>{html.escape(n)}: {credito(fichas[i]["foto"])}</li>' for i, n in conf["parques"]
+                  if fichas.get(i, {}).get("foto")),
+        "aliados": armar_red(aliados, destino),
         "intro_aliados": ("Gente que ayuda a que más personas miren aves. Aparecer aquí es gratis." if aliados else
                           "Estamos partiendo. Los primeros que se sumen aparecen gratis, como aliados fundadores."),
         "regiones": "".join(f"<option>{html.escape(r)}</option>" for r in ORDEN_REGIONES),
