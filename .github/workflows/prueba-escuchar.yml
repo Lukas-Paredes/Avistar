@@ -3,7 +3,7 @@ name: prueba-escuchar
 on:
   push:
     branches: ["claude/project-thread-cs0zfm"]
-    paths: ["app/**", ".github/workflows/prueba-escuchar.yml"]
+    paths: ["app/**", ".github/workflows/prueba-escuchar.yml", ".github/prueba-escuchar.sh"]
 concurrency:
   group: prueba-escuchar
   cancel-in-progress: true

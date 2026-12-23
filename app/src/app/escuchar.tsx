@@ -5,9 +5,9 @@ import { Ionicons } from '@expo/vector-icons';
 import { Asset } from 'expo-asset';
 import { requestRecordingPermissionsAsync, useAudioStream } from 'expo-audio';
 import { File } from 'expo-file-system';
-import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Linking, Pressable, ScrollView, View } from 'react-native';
+import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AppState, Linking, Pressable, ScrollView, View } from 'react-native';
 import { useEstado } from '../almacen/Estado';
 import { useUbicacion } from '../almacen/Ubicacion';
 import { Canto } from '../componentes/Canto';
@@ -36,7 +36,7 @@ const OTRO: Record<NonNullable<Resultado['otro']>, string> = {
   ruido: 'Hay mucho ruido. Prueba más lejos de motores o música.',
 };
 
-function FilaAve({ o, lugarId, mes, vista, ejemplo }: { o: Oida; lugarId: string | null; mes: number; vista: boolean; ejemplo: boolean }) {
+function FilaAve({ o, lugarId, mes, vista, ejemplo, oyendo }: { o: Oida; lugarId: string | null; mes: number; vista: boolean; ejemplo: boolean; oyendo: boolean }) {
   const e = o.especie;
   const comun = lugarId && nivelEn(lugarId, e.id, mes) === 'muy_probable';
   return (
@@ -53,7 +53,8 @@ function FilaAve({ o, lugarId, mes, vista, ejemplo }: { o: Oida; lugarId: string
         </View>
       </View>
       <View style={{ flexDirection: 'row', gap: 8, paddingHorizontal: 10, paddingBottom: 10, alignItems: 'center' }}>
-        {e.sonido && <View style={{ flex: 1 }}><Canto sonido={e.sonido} nombre={e.nombre_comun} /></View>}
+        {/* Mientras escucha no se puede tocar un canto: el micrófono oiría al teléfono. */}
+        {e.sonido && !oyendo && <View style={{ flex: 1 }}><Canto sonido={e.sonido} nombre={e.nombre_comun} /></View>}
         {/* Un canto de ejemplo nunca se puede marcar como ave escuchada. */}
         {!ejemplo && (
           <Pressable onPress={() => router.push(`/anotar?especie=${e.id}&como=oi${lugarId ? `&lugar=${lugarId}` : ''}`)} accessibilityRole="button" accessibilityLabel={tr(`Sí, es ${e.nombre_comun}. Marcar como escuchada`)}
@@ -148,6 +149,14 @@ export default function Escuchar() {
     }, 500);
   }
 
+  // El micrófono se apaga solo si sales de la pantalla o de la app.
+  const pararRef = useRef(parar);
+  pararRef.current = parar;
+  useFocusEffect(useCallback(() => {
+    const s = AppState.addEventListener('change', (e) => { if (e === 'background' && reloj.current) pararRef.current(); });
+    return () => { s.remove(); if (reloj.current) pararRef.current(); };
+  }, []));
+
   // Para entender cómo funciona sin tener aves cerca: pasa un canto grabado por el mismo camino que el micrófono.
   async function probarEjemplo() {
     setEjemplo(true);
@@ -212,7 +221,7 @@ export default function Escuchar() {
 
         {ejemplo && estado === 'fin' && <Text style={{ fontSize: 14, color: color.textoSuave }}>Esto fue un canto grabado de ejemplo, no lo que suena donde estás.</Text>}
         {res.otro && <Text style={{ fontSize: 16, fontWeight: '700', color: color.texto }}>{OTRO[res.otro]}</Text>}
-        {res.aves.map((o) => <FilaAve key={o.especie.id} o={o} lugarId={ejemplo ? null : lugarId} mes={mes} vista={vistas.has(o.especie.id)} ejemplo={ejemplo} />)}
+        {res.aves.map((o) => <FilaAve key={o.especie.id} o={o} lugarId={ejemplo ? null : lugarId} mes={mes} vista={vistas.has(o.especie.id)} ejemplo={ejemplo} oyendo={oyendo} />)}
 
         {estado === 'fin' && (
           <Pressable onPress={() => router.replace(`/identificar${lugarId ? `?lugar=${lugarId}` : ''}`)} accessibilityRole="button" style={{ minHeight: 48, justifyContent: 'center', alignItems: 'center' }}>
