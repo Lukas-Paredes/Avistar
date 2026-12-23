@@ -4,6 +4,7 @@ import ai.onnxruntime.OnnxTensor
 import ai.onnxruntime.OrtEnvironment
 import ai.onnxruntime.OrtSession
 import android.net.Uri
+import android.provider.OpenableColumns
 import expo.modules.kotlin.exception.Exceptions
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
@@ -50,6 +51,13 @@ class ReconocerCantoModule : Module() {
     AsyncFunction("leerAudio") { uri: String, maximoSegundos: Int ->
       val contexto = appContext.reactContext ?: throw Exceptions.ReactContextLost()
       LectorDeAudio(contexto).leer(Uri.parse(uri), maximoSegundos)
+    }
+
+    // El nombre que la persona ve en su teléfono (la dirección del archivo suele ser solo un número).
+    AsyncFunction("nombreAudio") { uri: String ->
+      val contexto = appContext.reactContext ?: throw Exceptions.ReactContextLost()
+      contexto.contentResolver.query(Uri.parse(uri), arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
+        ?.use { if (it.moveToFirst()) it.getString(0) else null }
     }
 
     // Al salir de la pantalla se suelta la memoria.

@@ -18,7 +18,7 @@ import { Papel } from '../componentes/Papel';
 import { Text } from '../componentes/Texto';
 import { lugar, lugaresVisibles, mesActual, nivelEn } from '../datos';
 import { PILOTO, regionDe } from '../datos/explorar';
-import { Escucha, HZ, leerAudio, leerWav, preparar, PUEDE_ESCUCHAR, soltar, type Oida, type Resultado } from '../datos/oido';
+import { Escucha, HZ, leerAudio, leerWav, nombreAudio, preparar, PUEDE_ESCUCHAR, soltar, type Oida, type Resultado } from '../datos/oido';
 import { color } from '../tema';
 import { t as tr } from '../i18n';
 
@@ -184,10 +184,10 @@ export default function Escuchar() {
     setEstado('pensando');
     try {
       const f = elegido.result;
-      const x = await leerAudio(f.uri, MAXIMO_ARCHIVO_S);
+      const [x, nombre] = await Promise.all([leerAudio(f.uri, MAXIMO_ARCHIVO_S), nombreAudio(f.uri)]);
       if (escucha.current !== e) return;
       if (!x.length) throw new Error('sin sonido');
-      setArchivo({ nombre: f.name, cortado: x.length >= MAXIMO_ARCHIVO_S * HZ });
+      setArchivo({ nombre: nombre ?? '', cortado: x.length >= MAXIMO_ARCHIVO_S * HZ });
       e.agregar(x, HZ);
     } catch {
       if (escucha.current === e) { setProblema('archivo'); setEstado('listo'); }
@@ -247,7 +247,7 @@ export default function Escuchar() {
         {problema === 'motor' && <Text style={{ fontSize: 15, color: color.texto }}>El reconocimiento no funcionó en este teléfono. Puedes responder unas preguntas para encontrar el ave.</Text>}
 
         {problema === 'archivo' && <Text style={{ fontSize: 15, color: color.texto }}>No pude abrir ese archivo. Prueba con otro audio (mp3, m4a, ogg o wav).</Text>}
-        {origen === 'archivo' && estado === 'fin' && <Text style={{ fontSize: 14, color: color.textoSuave }} numberOfLines={2}>{archivo.nombre}</Text>}
+        {origen === 'archivo' && estado === 'fin' && !!archivo.nombre && <Text style={{ fontSize: 14, color: color.textoSuave }} numberOfLines={2}>{archivo.nombre}</Text>}
         {origen === 'archivo' && estado === 'fin' && archivo.cortado && <Text style={{ fontSize: 14, color: color.textoSuave }}>Es un audio largo: escuché los primeros 2 minutos.</Text>}
 
         {origen === 'ejemplo' && estado === 'fin' && <Text style={{ fontSize: 14, color: color.textoSuave }}>Esto fue un canto grabado de ejemplo, no lo que suena donde estás.</Text>}
