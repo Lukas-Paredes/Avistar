@@ -3,7 +3,7 @@
 <article class="legal">
   <h1>Política de privacidad</h1>
   <p>App Avistar para Android y esta página web. Última actualización: 23 de diciembre de 2026.</p>
-  <p class="resumen">Avistar no tiene cuentas ni servidor propio. Lo que anotas, tus fotos y tu ubicación se quedan en tu teléfono. No vendemos datos, no mostramos publicidad de terceros y no medimos lo que haces.</p>
+  <p class="resumen">{{^pajarera}}Avistar no tiene cuentas ni servidor propio. {{/pajarera}}Lo que anotas, {{#pajarera}}las fotos de tu álbum{{/pajarera}}{{^pajarera}}tus fotos{{/pajarera}} y tu ubicación se quedan en tu teléfono.{{#pajarera}} Solo quienes publican en La Pajarera, nuestra galería de fotógrafos, crean una cuenta.{{/pajarera}} No vendemos datos, no mostramos publicidad de terceros y no medimos lo que haces.</p>
 
   <h2>Qué usa la app</h2>
   <ul>
@@ -24,11 +24,20 @@
   </ul>
   <p>Si tienes activada la copia de seguridad de Android, Google puede guardar una copia de los datos de tus apps, incluida Avistar, en tu cuenta de Google. Eso se controla en los ajustes del teléfono.</p>
 
-  <h2>Cuánto tiempo y cómo borrarlos</h2>
-  <p>Tus datos quedan en el teléfono hasta que los borres. En la app, entra a Créditos y privacidad y toca "Borrar mis anotaciones". Para borrar todo, incluidas tus fotos y ajustes, borra los datos de la app en los ajustes de Android o desinstálala. Nosotros no tenemos copia, así que tampoco podemos recuperarlos.</p>
+{{#pajarera}}  <h2 id="pajarera">La Pajarera</h2>
+  <p>Las fotos y las cuentas de La Pajarera se guardan en Supabase, una empresa que nos presta el servidor, en São Paulo, Brasil.</p>
+  <ul>
+    <li><b>Si solo miras:</b> no necesitas cuenta. Supabase recibe la dirección IP de tu teléfono o computador, como cualquier servidor. Si das un ♥, guardamos un número al azar para no contarlo dos veces. No dice quién eres.</li>
+    <li><b>Si publicas fotos:</b> guardamos tu correo, tu clave cifrada, tu nombre, tu Instagram, tu comuna, lo que cuentes sobre ti, tus fotos y la fecha en que aceptaste los términos. Tu correo no se publica. Lo demás, salvo la clave, sale en tu perfil cuando te aprobamos.</li>
+    <li><b>Ubicación de las fotos:</b> se borra en tu teléfono o computador antes de subirlas, junto con los datos de la cámara. Mostramos el parque o, si el ave es delicada, solo la región.</li>
+    <li><b>Cómo borrarlas:</b> puedes retirar cada foto desde tu página. Para borrar tu cuenta completa, escríbenos y lo hacemos en un máximo de 10 días.</li>
+  </ul>
+
+{{/pajarera}}  <h2>Cuánto tiempo y cómo borrarlos</h2>
+  <p>{{#pajarera}}Lo que anotas en la app queda{{/pajarera}}{{^pajarera}}Tus datos quedan{{/pajarera}} en el teléfono hasta que {{#pajarera}}lo{{/pajarera}}{{^pajarera}}los{{/pajarera}} borres. En la app, entra a Créditos y privacidad y toca "Borrar mis anotaciones". Para borrar todo, incluidas tus fotos y ajustes, borra los datos de la app en los ajustes de Android o desinstálala. Nosotros no tenemos copia, así que tampoco podemos recuperarlos.</p>
 
   <h2>Esta página web</h2>
-  <p>No usa cookies ni mide visitas. Está alojada en GitHub Pages, que registra la dirección IP de quienes entran por seguridad. Los formularios arman un mensaje en tu navegador: no se guarda ni se envía nada hasta que tú lo mandas por Instagram.</p>
+  <p>No usa cookies ni mide visitas.{{#pajarera}} Si das un ♥ o entras a tu cuenta, tu navegador lo recuerda hasta que salgas o borres los datos del sitio.{{/pajarera}} Está alojada en GitHub Pages, que registra la dirección IP de quienes entran por seguridad. {{#pajarera}}El formulario para aliados arma un mensaje{{/pajarera}}{{^pajarera}}Los formularios arman un mensaje{{/pajarera}} en tu navegador: no se guarda ni se envía nada hasta que tú lo mandas por Instagram.</p>
 
   <h2>Si nos escribes o nos das una foto</h2>
   <p>Usamos tu nombre, tu cuenta y tu mensaje para responderte y, si autorizas una foto, para darte el crédito. Guardamos tu autorización mientras usemos la foto. Puedes pedir que saquemos tu foto y tus datos cuando quieras.</p>
@@ -37,7 +46,7 @@
   <p>La ley chilena de datos personales (Ley 19.628, modificada por la Ley 21.719) te permite pedir acceso, corrección, eliminación, oposición, bloqueo y portabilidad de tus datos. Pedirlo es gratis.</p>
 
   <h2>Niños y niñas</h2>
-  <p>La app no pide nombre, correo ni edad, y no tiene mensajes entre personas.</p>
+  <p>{{#pajarera}}Para publicar en La Pajarera hay que tener 18 años o más. {{/pajarera}}La app no pide nombre, correo ni edad, y no tiene mensajes entre personas.</p>
 
   <h2>Contacto</h2>
   <p>Para cualquier consulta de privacidad, escribe a <a href="https://www.instagram.com/avistar.app/">@avistar.app en Instagram</a>. Si esta política cambia, publicaremos aquí la nueva versión con su fecha.</p>

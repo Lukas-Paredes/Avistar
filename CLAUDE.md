@@ -15,6 +15,7 @@ El dueño es Lucas. No es técnico: escríbele en español, en palabras simples.
 | `herramientas/` | Scripts en Python 3, solo biblioteca estándar salvo que sea muy necesario. |
 | `app/` | La app (Expo). Vacía hasta la Tarea 7. |
 | `web/` | La página web (estática). Cómo armarla y cómo agregar fotógrafos: `web/LEEME.md`. |
+| `servidor/` | La base de La Pajarera (Supabase): tablas y permisos. `pajarera.sql` se genera. Ver `docs/PAJARERA.md`. |
 | `docs/` | Contexto, reglas, licencias y notas. |
 | `tests/` | Pruebas con pytest. |
 
@@ -37,6 +38,8 @@ python3 herramientas/verificar_cantos.py veredicto  # cantos comprobados escuch�
 python3 herramientas/nombres_ingles.py armar      # nombres de las aves en inglés (IOC + Wikidata) → nombres_ingles.json
 python3 herramientas/auditar_cantos.py            # auditoría estricta de todos los cantos (BirdNET) → cantos_auditoria.json + especies.json
 python3 herramientas/armar_web.py                 # la web, con los datos de la app → web/publicar/ (no se sube)
+python3 herramientas/armar_pajarera.py            # lo que se pega en Supabase → servidor/pajarera.sql
+python3 herramientas/probar_pajarera.py LLAVE     # permisos de La Pajarera, contra un Supabase local
 python3 herramientas/comparar_cantos_chile.py referencias|comparar|aplicar  # 2.ª pasada: ¿se parece al canto grabado en Chile? → cantos_comparacion_chile.json
 ```
 

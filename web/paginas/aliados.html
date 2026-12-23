@@ -1,5 +1,5 @@
-<!-- titulo: Avistar para aliados del turismo -->
-<!-- descripcion: Alojamientos, guías, tours y plataformas de reserva del sur de Chile: cómo aparecer junto a cada parque en Avistar. -->
+<!-- titulo: Aliados de Avistar -->
+<!-- descripcion: Fotógrafos, guías, alojamientos y emprendimientos de aves que son parte de Avistar, y cómo sumarte. -->
 <section class="banda niebla">
   <h1 style="font-size:clamp(42px,7vw,68px);max-width:14em">Las aves dan la razón para viajar. Tú recibes a la gente.</h1>
   <p class="bajada">Avistar muestra qué aves se pueden ver en cada parque del sur según el mes. Quien arma su salida necesita dónde dormir, con quién ir y cómo reservar.</p>
@@ -20,6 +20,18 @@
   </div>
 </section>
 
+<section class="banda arena" id="red">
+  <h2>Nuestros aliados</h2>
+  <p class="bajada">{{intro_aliados}}</p>
+  <h3 class="grupo">Fotógrafos</h3>
+  <p>Comparten sus fotos de aves con su nombre y su cuenta. <a href="fotografos.html">Ver el muro</a></p>
+  <h3 class="grupo">Guías y alojamientos</h3>
+  <div class="red">{{aliados_guia}}</div>
+  <h3 class="grupo">Emprendimientos</h3>
+  <p>Ilustración, artesanía y productos de aves. Compras directo con quien los hace.</p>
+  <div class="red">{{aliados_emprendimiento}}</div>
+</section>
+
 <section class="banda oscuro">
   <div class="par">
     <div class="ficha">
@@ -36,7 +48,7 @@
   </div>
 </section>
 
-<section class="banda arena">
+<section class="banda niebla">
   <div class="par">
     <h2>Lo que no se vende</h2>
     <ul class="puntada">
@@ -52,13 +64,13 @@
   <div class="par" style="align-items:start">
     <div>
       <h2>Conversemos</h2>
-      <p class="bajada">Buscamos a los primeros alojamientos, guías y plataformas, y también a instituciones que apoyen el turismo de naturaleza en el sur.</p>
+      <p class="bajada">Buscamos a los primeros alojamientos, guías, plataformas y emprendimientos de aves, y también a instituciones que apoyen el turismo de naturaleza en el sur.</p>
       <p class="bajada">Llena esto y te armamos el mensaje para mandarlo a <a href="https://www.instagram.com/avistar.app/">@avistar.app</a>. La página no guarda lo que escribes.</p>
     </div>
     <form class="arma" data-arma="aliado">
       <label for="a-nombre">Tu nombre<input id="a-nombre" name="nombre" autocomplete="name" required></label>
       <label for="a-negocio">Negocio o institución<input id="a-negocio" name="negocio" autocomplete="organization" required></label>
-      <label for="a-tipo">Qué haces<select id="a-tipo" name="tipo"><option>Alojamiento</option><option>Guía o tours</option><option>Plataforma de reserva</option><option>Institución o fondo</option><option>Otro</option></select></label>
+      <label for="a-tipo">Qué haces<select id="a-tipo" name="tipo"><option>Alojamiento</option><option>Guía o tours</option><option>Ilustración, artesanía o productos</option><option>Plataforma de reserva</option><option>Institución o fondo</option><option>Otro</option></select></label>
       <label for="a-comuna">Comuna<input id="a-comuna" name="comuna" required></label>
       <output></output>
       <div class="botones"><button class="boton" type="submit">Copiar mensaje</button><a class="boton claro" href="https://www.instagram.com/avistar.app/">Abrir Instagram</a></div>

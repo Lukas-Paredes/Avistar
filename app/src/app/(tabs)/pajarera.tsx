@@ -1,4 +1,5 @@
-// La Pajarera DE MUESTRA: así se verá cuando haya gente de verdad (necesita servidor y cuentas).
+// La Pajarera: con servidor, las fotos de fotógrafos aprobados (componentes/Galeria.tsx); sin servidor, "Muy pronto".
+// Lo que sigue es la MUESTRA de una red abierta a todos, solo para maquetas.
 // Todo es de ejemplo y local: las fotos son las de la app (con su autor), los nombres son inventados,
 // los aleteos y votos se quedan en esta pantalla. Siempre el parque, nunca el punto exacto; sin aves sensibles.
 import { Ionicons } from '@expo/vector-icons';
@@ -18,6 +19,8 @@ import { color } from '../../tema';
 import { useNetworkState } from 'expo-network';
 import { EstadoVacio } from '../../componentes/chucao/EstadoVacio';
 
+import { Galeria } from '../../componentes/Galeria';
+import { HAY_PAJARERA } from '../../datos/galeria';
 import { muroDeMuestra, VER_MUESTRA, type Post } from '../../datos/pajarera';
 import { t as tr } from '../../i18n';
 import { claveFoto } from '../../componentes/claveFoto';
@@ -36,13 +39,14 @@ type Seg = 'vuelo' | 'mas' | 'guard' | 'perfil';
 const corto = (id: string) => nombreSinTipo(lugar(id)?.properties.nombre ?? '');
 
 export default function Pajarera() {
-  return VER_MUESTRA ? <Muestra /> : <MuyPronto />;
+  if (VER_MUESTRA) return <Muestra />;
+  return HAY_PAJARERA ? <Galeria /> : <MuyPronto />;
 }
 
 function MuyPronto() {
   return (
     <ScrollView style={{ flex: 1, backgroundColor: color.fondo }} contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', padding: 24 }}>
-      <EstadoVacio tipo="buscando" titulo="Muy pronto" texto="Aquí verás las aves que encuentra la gente en cada parque. Mientras tanto, llena tu álbum." />
+      <EstadoVacio tipo="buscando" titulo="Muy pronto" texto="Aquí verás fotos de aves de Chile, con el perfil de quien las tomó. Mientras tanto, llena tu álbum." />
     </ScrollView>
   );
 }

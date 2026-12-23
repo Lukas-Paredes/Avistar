@@ -28,10 +28,14 @@ SITIO = "https://lukas-paredes.github.io/Avistar/"
 
 MESES = ("enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre").split()
 AMENAZADAS = {"VU", "EN", "CR", "EW", "EX"}
-REGIONES = {
+ORDEN_REGIONES = [
     "Arica y Parinacota", "Tarapacá", "Antofagasta", "Atacama", "Coquimbo", "Valparaíso", "Metropolitana",
     "O'Higgins", "Maule", "Ñuble", "Biobío", "La Araucanía", "Los Ríos", "Los Lagos", "Aysén", "Magallanes",
-}
+]
+REGIONES = set(ORDEN_REGIONES)
+OCULTAS = {"misfotos", "revisar"}
+# Versión de los términos que acepta quien publica en La Pajarera. Cambiarla cuando cambie lo que se autoriza.
+TERMINOS = "2026-12-23"
 MENU = [("index", "Inicio"), ("fotografos", "Fotógrafos"), ("aliados", "Aliados")]
 
 
@@ -67,6 +71,41 @@ def revisar_fotografos(lista: list[dict], especies: dict[str, dict]) -> list[str
         elif ave and es_delicada(ave) and f.get("donde") not in REGIONES:
             errores.append(f"{quien}: {ave['nombre_comun']} es delicada, «donde» solo puede ser una región")
     return errores
+
+
+GRUPOS_ALIADOS = {"guia", "emprendimiento"}
+
+
+def revisar_aliados(lista: list[dict]) -> list[str]:
+    errores = []
+    for n, a in enumerate(lista, 1):
+        quien = a.get("nombre") or f"entrada {n}"
+        for campo in ("nombre", "grupo", "linea", "foto", "enlace", "permiso"):
+            if not a.get(campo):
+                errores.append(f"{quien}: falta «{campo}»")
+        if a.get("grupo") and a["grupo"] not in GRUPOS_ALIADOS:
+            errores.append(f"{quien}: «grupo» es guia o emprendimiento")
+        if len(a.get("linea", "")) > 100:
+            errores.append(f"{quien}: «linea» va en 100 letras o menos")
+        if a.get("enlace") and not re.fullmatch(r"https://[^\s\"<>]+", a["enlace"]):
+            errores.append(f"{quien}: el enlace debe partir con https://")
+        if a.get("foto") and not re.fullmatch(r"aliados/[\w.-]+", a["foto"]):
+            errores.append(f"{quien}: la foto debe estar en web/aliados/")
+        if a.get("permiso") and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", a["permiso"]):
+            errores.append(f"{quien}: «permiso» es la fecha en que aceptó, AAAA-MM-DD")
+    return errores
+
+
+def armar_aliados(lista: list[dict], grupo: str, destino: Path) -> str:
+    e, tarjetas = html.escape, []
+    for a in (x for x in lista if x["grupo"] == grupo):
+        nombre = f"img/{Path(a['foto']).with_suffix('.webp')}"
+        achicar(WEB / a["foto"], destino / nombre, 640)
+        tarjetas.append(f'<a class="foto" href="{e(a["enlace"])}"><figure><img src="{e(nombre)}" alt="" loading="lazy">'
+                        f'<figcaption><b>{e(a["nombre"])}</b>{e(a["linea"])}</figcaption></figure></a>')
+    if len(tarjetas) < 3:
+        tarjetas.append('<a class="foto vacia" href="#conversemos">Este espacio puede ser tuyo</a>')
+    return "".join(tarjetas)
 
 
 def aves_del_mes(presencia: list[dict], lugares: list[str], mes: int, orden: list[str], tope: int = 6) -> dict:
@@ -146,6 +185,25 @@ def armar_muro(fotografos, conf, especies, fotos, destino: Path) -> tuple[str, s
     return "".join(tarjetas + libres), intro
 
 
+def leer_servidor() -> dict | None:
+    """Dirección y llave pública de La Pajarera, o None si todavía no hay servidor. La llave va en la página,
+    así que solo puede ser la que Supabase llama «publishable»."""
+    s = leer(WEB / "datos" / "pajarera.json")
+    if not s["url"]:
+        return None
+    if not re.fullmatch(r"https://[a-z0-9]+\.supabase\.co", s["url"]):
+        raise SystemExit("pajarera.json: la dirección debe ser https://….supabase.co")
+    if not re.fullmatch(r"sb_publishable_[\w-]+", s["clave"]):
+        raise SystemExit("pajarera.json: la llave debe partir con sb_publishable_. Nunca pongas aquí la secreta.")
+    return s
+
+
+def elegir(texto: str, hay_pajarera: bool) -> str:
+    """Deja {{#pajarera}}…{{/pajarera}} solo si hay servidor, y {{^pajarera}}…{{/pajarera}} solo si no."""
+    return re.sub(r"\{\{([#^])pajarera\}\}(.*?)\{\{/pajarera\}\}",
+                  lambda m: m[2] if (m[1] == "#") == hay_pajarera else "", texto, flags=re.S)
+
+
 def pagina(nombre: str, cuerpo: str) -> tuple[str, str, str]:
     """Saca título y descripción de los comentarios de la página."""
     titulo = re.search(r"<!-- titulo: (.*?) -->", cuerpo)[1]
@@ -163,7 +221,7 @@ PIE = """<footer><div><a href="https://www.instagram.com/avistar.app/">@avistar.
 <p>Avistar. Hecho en el sur de Chile.</p></footer>"""
 
 
-def contenidos(destino: Path) -> dict[str, tuple[str, str, str]]:
+def contenidos(destino: Path, con_pajarera: bool) -> dict[str, tuple[str, str, str]]:
     """Copia los recursos a `destino` y devuelve (título, descripción, cuerpo) de cada página."""
     conf = leer(WEB / "datos" / "web.json")
     crudas = leer(PROCESADOS / "especies.json")
@@ -173,6 +231,9 @@ def contenidos(destino: Path) -> dict[str, tuple[str, str, str]]:
     fotografos = leer(WEB / "datos" / "fotografos.json")
     if errores := revisar_fotografos(fotografos, especies):
         raise SystemExit("El muro tiene problemas:\n- " + "\n- ".join(errores))
+    aliados = leer(WEB / "datos" / "aliados.json")
+    if errores := revisar_aliados(aliados):
+        raise SystemExit("Los aliados tienen problemas:\n- " + "\n- ".join(errores))
     if malas := [i for i in conf["aves"] + conf["muro_libre"] if es_delicada(especies[i])]:
         raise SystemExit(f"Aves delicadas en web.json: {malas}")
 
@@ -205,11 +266,19 @@ def contenidos(destino: Path) -> dict[str, tuple[str, str, str]]:
         "n_aves": str(len(leer(PROCESADOS / "zona_piloto.json")["especies"])),
         "creditos_fotos": "".join(f'<li>{html.escape(especies[i]["nombre_comun"])}: {credito(fotos[i])}</li>'
                                   for i in en_creditos),
+        "aliados_guia": armar_aliados(aliados, "guia", destino),
+        "aliados_emprendimiento": armar_aliados(aliados, "emprendimiento", destino),
+        "intro_aliados": ("Gente que ayuda a que más personas miren aves. Aparecer aquí es gratis." if aliados else
+                          "Estamos partiendo. Los primeros que se sumen aparecen gratis, como aliados fundadores."),
+        "regiones": "".join(f"<option>{html.escape(r)}</option>" for r in ORDEN_REGIONES),
         "credito_parque": credito(ficha["foto"]),
     }
     paginas = {}
     for ruta in sorted((WEB / "paginas").glob("*.html")):
-        cuerpo = re.sub(r"\{\{(\w+)\}\}", lambda m: valores[m[1]], ruta.read_text(encoding="utf-8"))
+        crudo = ruta.read_text(encoding="utf-8")
+        if "<!-- solo: pajarera" in crudo and not con_pajarera:
+            continue
+        cuerpo = re.sub(r"\{\{(\w+)\}\}", lambda m: valores[m[1]], elegir(crudo, con_pajarera))
         paginas[ruta.stem] = pagina(ruta.stem, cuerpo)
     return paginas
 
@@ -218,15 +287,21 @@ def armar(destino: Path = SALIDA) -> Path:
     if destino.exists():
         shutil.rmtree(destino)
     destino.mkdir(parents=True)
-    for nombre, (titulo, desc, cuerpo) in contenidos(destino).items():
+    servidor = leer_servidor()
+    guiones = '<script src="web.js"></script>'
+    if servidor:
+        conf = json.dumps({**servidor, "terminos": TERMINOS})
+        guiones += f'<script>window.PAJARERA={conf}</script><script src="pajarera.js"></script>'
+        shutil.copy(WEB / "pajarera.js", destino / "pajarera.js")
+    for nombre, (titulo, desc, cuerpo) in contenidos(destino, bool(servidor)).items():
         url = SITIO + ("" if nombre == "index" else f"{nombre}.html")
         t, d = html.escape(titulo), html.escape(desc)
         (destino / f"{nombre}.html").write_text(f"""<!DOCTYPE html>
 <html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{t}</title><meta name="description" content="{d}"><link rel="canonical" href="{url}">
 <meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITIO}img/icono.png">
-<meta name="theme-color" content="#1E2B57"><link rel="icon" href="img/icono.png"><link rel="stylesheet" href="estilo.css"></head><body>
-{cabecera(nombre)}<main>{cuerpo}</main>{PIE}<script src="web.js"></script></body></html>
+<meta name="theme-color" content="#1E2B57"><link rel="icon" href="img/icono.png"><link rel="stylesheet" href="estilo.css">{'<meta name="robots" content="noindex">' if nombre in OCULTAS else ''}</head><body>
+{cabecera(nombre)}<main>{cuerpo}</main>{PIE}{guiones}</body></html>
 """, encoding="utf-8")
     for f in ("estilo.css", "web.js"):
         shutil.copy(WEB / f, destino / f)
@@ -234,29 +309,54 @@ def armar(destino: Path = SALIDA) -> Path:
     return destino
 
 
+def datos_demo(base: Path) -> str:
+    """Fotos libres del muro, para mostrar La Pajarera en la vista previa sin servidor ni personas inventadas."""
+    fotos = leer(PROCESADOS / "fotos.json")["fotos"]
+    from armar_pajarera import aves, lugares
+
+    nombres = {i: n for i, n, _ in aves()}
+    muestra = [{"id": i, "ave": nombres[i], "foto": f"img/muro/{i}.webp", "autor": fotos[i]["autor"],
+                "licencia": fotos[i]["licencia"], "medidas": medidas(base / f"img/muro/{i}.webp")}
+               for i in leer(WEB / "datos" / "web.json")["muro_libre"]]
+    return json.dumps({"fotos": muestra, "aves": [{"id": i, "nombre": n, "delicada": d} for i, n, d in aves()],
+                       "lugares": [{"id": i, "nombre": n, "region": r} for i, n, r in lugares()]},
+                      ensure_ascii=False).replace("<", "\\u003c")
+
+
+def medidas(ruta: Path) -> tuple[int, int]:
+    from PIL import Image
+
+    with Image.open(ruta) as im:
+        return im.size
+
+
 def armar_vista(archivo: Path) -> None:
-    """Todas las páginas en un solo archivo, con las imágenes adentro. Solo para revisar."""
+    """Todas las páginas en un solo archivo, con las imágenes adentro. Solo para revisar. La Pajarera
+    funciona de mentira: lo que se suba queda en la memoria de esa pestaña."""
     import tempfile
 
     with tempfile.TemporaryDirectory() as tmp:
         base = Path(tmp)
-        paginas = contenidos(base)
+        paginas = contenidos(base, True)
         incrustar = lambda r: (f"data:{mimetypes.guess_type(r)[0] or 'font/woff2'};base64,"
                                + base64.b64encode((base / r).read_bytes()).decode())
         ruta = r"(?:img|fuentes|canto)/[\w./-]+\.(?:webp|png|svg|woff2|mp3)"
         cuerpo = cabecera("index") + "".join(
             f'<main data-pagina="{n}"{"" if n == "index" else " hidden"}>{c}</main>' for n, (_, _, c) in paginas.items()) + PIE
+        cuerpo += f'<script type="application/json" id="demo">{datos_demo(base)}</script>'
         cuerpo = re.sub(r'href="(\w+)\.html(?:#(\w+))?"', lambda m: f'href="#{m[2] or m[1]}"', cuerpo)
         estilo = re.sub(ruta, lambda m: incrustar(m[0]), (WEB / "estilo.css").read_text(encoding="utf-8"))
-        cambio = """<script>{const ver=()=>{const h=location.hash.slice(1)||'index',m=[...document.querySelectorAll('main')];
+        cambio = """<script>{const ver=()=>{const h=(location.hash.slice(1)||'index').replace(/^de-.*/,'galeria'),m=[...document.querySelectorAll('main')];
 let d=m.find(x=>x.dataset.pagina===h),t=null;if(!d){t=document.getElementById(h);d=t&&t.closest('main')}if(!d)d=m[0];
 m.forEach(x=>x.hidden=x!==d);document.querySelectorAll('.cab nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+d.dataset.pagina));
 t?t.scrollIntoView():scrollTo(0,0)};addEventListener('hashchange',ver);ver()}</script>"""
+        pajarera = "".join(f"<script>{(WEB / f).read_text(encoding='utf-8')}</script>" for f in ("pajarera-demo.js", "pajarera.js"))
+        pajarera = f'<script>window.PAJARERA={{demo:true,terminos:"{TERMINOS}"}}</script>{pajarera}'
         archivo.write_text(f"""<!DOCTYPE html>
 <html lang="es-CL"><head><meta charset="utf-8"><title>Web de Avistar</title>
 <meta name="claude:search" content="Vista previa de la web de Avistar, una app de aves del sur de Chile: portada, adivinar quién canta, aves por parque y mes, muro de fotógrafos, página para aliados, privacidad y términos. Estilo de papel recortado y cartel de madera.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><style>{estilo}</style></head><body>
-{re.sub(ruta, lambda m: incrustar(m[0]), cuerpo)}<script>{(WEB / 'web.js').read_text(encoding='utf-8')}</script>{cambio}</body></html>
+{re.sub(ruta, lambda m: incrustar(m[0]), cuerpo)}<script>{(WEB / 'web.js').read_text(encoding='utf-8')}</script>{cambio}{pajarera}</body></html>
 """, encoding="utf-8")
 
 
