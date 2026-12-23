@@ -70,7 +70,7 @@ jobs:
           echo "$M"; grep -oE 'uses-permission[^>]*' "$M" | sort
           grep -oE 'targetSdkVersion="[0-9]+"' "$M"
           # Permisos que obligarían a declarar más cosas (o a grabar un video) en Play Console.
-          if grep -E 'uses-permission[^>]*(FOREGROUND_SERVICE|SYSTEM_ALERT_WINDOW|READ_MEDIA_|ACCESS_BACKGROUND_LOCATION|SCHEDULE_EXACT_ALARM|USE_EXACT_ALARM|AD_ID)' "$M"; then
+          if grep -E 'uses-permission[^>]*(ACCESS_FINE_LOCATION|FOREGROUND_SERVICE|SYSTEM_ALERT_WINDOW|READ_MEDIA_|ACCESS_BACKGROUND_LOCATION|SCHEDULE_EXACT_ALARM|USE_EXACT_ALARM|AD_ID)' "$M"; then
             echo "::error::Hay un permiso que Google pide justificar."; exit 1
           fi
       # Sin "artifact" de Actions (llena el espacio gratis): queda como Release con enlace fijo.
