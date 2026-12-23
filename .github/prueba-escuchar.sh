@@ -14,14 +14,16 @@ for n in re.findall(r'<node [^>]*>',sys.stdin.read()):
   cat /tmp/xy; adb shell input tap $(cat /tmp/xy)
 }
 adb shell am start -W -a android.intent.action.VIEW -d "avistar://escuchar?ejemplo=1" cl.avistar.app
-sleep 30; foto 1-ejemplo
-sleep 15; foto 2-ejemplo-despues
+sleep 30; foto 0-entrada
+adb shell input tap 540 1200; sleep 6; foto 1-ejemplo
+adb shell input swipe 540 1700 540 700; sleep 2; foto 2-ejemplo-abajo
 adb shell am start -W -a android.intent.action.VIEW -d "avistar://escuchar" cl.avistar.app
 sleep 8; foto 3-listo
 tocar "Empezar a escuchar"; sleep 8; foto 4-oyendo
 tocar "Parar de escuchar"; sleep 8; foto 5-fin
 adb shell am start -W -a android.intent.action.VIEW -d "avistar:///" cl.avistar.app
-sleep 8; foto 6-inicio
+sleep 8; foto 6-bienvenida
+tocar 'desc="Skip'; sleep 6; foto 7-inicio
 adb shell dumpsys meminfo cl.avistar.app | head -40 > capturas/memoria.txt
 adb logcat -d | grep -iE "ReactNativeJS|AndroidRuntime|FATAL|canto|onnx|avistar" | tail -200 > capturas/registro.txt
 cat capturas/registro.txt | tail -60

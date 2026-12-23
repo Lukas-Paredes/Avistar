@@ -11,7 +11,7 @@ const DORADO = '#D9A441';
 export function Telon({ ancho, alto, quieto = false }: { ancho: number; alto: number; quieto?: boolean }) {
   const abre = useRef(new Animated.Value(quieto ? 1 : 0)).current;
   useEffect(() => {
-    if (quieto) return;
+    if (quieto) { abre.setValue(1); return; }
     const t = setTimeout(() => {
       Animated.timing(abre, { toValue: 1, duration: 950, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
     }, 150);
