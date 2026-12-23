@@ -49,6 +49,7 @@ Solo con su sí por escrito, y con una foto que nos haya pasado para esto. Va en
 }
 ```
 
-`grupo` es `guia` (guías y alojamientos) o `emprendimiento`. No vendemos nada: el enlace lleva a su tienda o Instagram.
+`grupo` es `guia` (guías de naturaleza, no solo de aves, y alojamientos) o `emprendimiento`. Si trabaja con animales
+amenazados (pudú, huemul, huillín), ni la línea ni la foto pueden mostrar el lugar exacto: solo el parque o la región. No vendemos nada: el enlace lleva a su tienda o Instagram.
 
 Vista de una sola página para revisar en el celular: `python3 herramientas/armar_web.py --vista vista.html`.
