@@ -133,6 +133,7 @@ select,input,textarea{min-height:48px;padding:9px 12px;border:2px solid var(--no
 .visor .fichita h2{margin:0;font-size:28px;color:var(--liquen)}
 .visor .fichita h3{margin:14px 0 0;font-size:20px;color:var(--liquen)}
 .visor .fichita p,.visor .fichita ul{margin:4px 0 0}
+.visor .fichita ul{padding-left:20px}
 .visor .fichita dl{display:grid;gap:6px;margin:10px 0 0}
 .visor .fichita dl div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px}
 .visor .fichita dt{font-weight:700;color:#C9D2E8}
