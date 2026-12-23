@@ -30,6 +30,7 @@ function pajareraDemo() {
     misFotos: async () => fotos.filter((f) => f.fotografo === YO).map(completa).reverse(),
     subir: async ({ grande, chica, ...f }) => { await espera(); fotos.push({ id: crypto.randomUUID(), fotografo: YO, estado: 'pendiente', motivo: '', aleteos: 0, ...f, url: URL.createObjectURL(chica), urlGrande: URL.createObjectURL(grande) }); },
     retirar: async (f) => { fotos.splice(fotos.findIndex((x) => x.id === f.id), 1); },
+    porRevisar: async (f) => (await fetch(f.urlGrande || f.url)).blob(),
     async privada(f, cual) { return this.foto(f, cual); },
     pendientes: async () => ({ personas: personas().filter((p) => p.estado === 'pendiente'), fotos: fotos.filter((f) => f.estado === 'pendiente').map(completa) }),
     decidirPersona: async (id, si) => { await espera(); ficha.estado = si ? 'aprobado' : 'rechazado'; },

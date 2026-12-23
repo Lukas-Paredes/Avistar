@@ -129,6 +129,7 @@ const Pajarera = (() => {
         await Promise.all([borrarDe('revision', enRevision(f)), borrarDe('pajarera', publicas(f))]);
         await pedir(`/rest/v1/fotos?id=eq.${f.id}`, { metodo: 'DELETE' });
       },
+      porRevisar: (f) => bajarDe('revision', enRevision(f)[0]),
       // Muestra al dueño o al admin una foto, esté o no publicada.
       async privada(f, cual) { return f.estado === 'aprobada' ? this.foto(f, cual) : URL.createObjectURL(await bajarDe('revision', `${f.fotografo}/${f.id}/${cual}.jpg`)); },
 
@@ -138,11 +139,16 @@ const Pajarera = (() => {
         return { personas, fotos };
       },
       decidirPersona: (id, si) => pedir('/rest/v1/rpc/decidir_fotografo', { metodo: 'POST', cuerpo: { cual: id, aprobar: si } }),
-      async decidirFoto(f, si, porque = '') {
+      /** `vista` es el archivo que el admin tuvo en pantalla. */
+      async decidirFoto(f, si, porque = '', vista = null) {
         const rutas = enRevision(f), publica = publicas(f);
         if (si) {
           // Se limpia otra vez aquí: así ninguna ubicación llega a lo público, aunque alguien suba sin pasar por esta página.
-          await Promise.all(rutas.map(async (r, k) => subirA('pajarera', publica[k], limpiarJpeg(await (await bajarDe('revision', r)).arrayBuffer()))));
+          // Se publica lo mismo que se vio, y la chica sale de ahí: si alguien cambia el archivo mientras tanto, o manda
+          // una chica distinta de la grande, no llega a lo público.
+          const grande = limpiarJpeg(await vista.arrayBuffer());
+          const chica = (await dibujar(await createImageBitmap(vista, { imageOrientation: 'from-image' }), LADO_CHICA, 0.82)).archivo;
+          await Promise.all([subirA('pajarera', publica[0], grande), subirA('pajarera', publica[1], chica)]);
         }
         await pedir('/rest/v1/rpc/decidir_foto', { metodo: 'POST', cuerpo: { cual: f.id, aprobar: si, por_que: porque } });
         await borrarDe('revision', rutas).catch(() => {});
@@ -373,6 +379,11 @@ const Pajarera = (() => {
     async function revisar() {
       const caja = $('#revisar'); if (!caja) return;
       const nada = (t) => el('p', { className: 'bajada' }, t);
+      const bajadas = new Map(); // la grande de cada foto pendiente, para no bajarla de nuevo tras cada decisión
+      const bajar = async (f) => {
+        if (!bajadas.has(f.id)) { const archivo = await api.porRevisar(f); bajadas.set(f.id, { archivo, url: URL.createObjectURL(archivo) }); }
+        return bajadas.get(f.id);
+      };
       const pintar = async () => {
         if (!api.conSesion() || !(await api.yo()).admin) { caja.replaceChildren(el('h1', {}, 'Revisar'), nada('Esta página es solo para quienes administran Avistar.'), el('div', { className: 'botones' }, el('a', { className: 'boton', href: 'misfotos.html' }, 'Entrar'))); return; }
         const { personas, fotos } = await api.pendientes();
@@ -388,11 +399,13 @@ const Pajarera = (() => {
           el('h2', {}, `Fotos (${fotos.length})`), fotos.length ? '' : nada('No hay fotos por revisar.'),
           el('div', { className: 'pila' }, ...fotos.map((f) => {
             const [corre, aviso] = decide(), im = el('img', { alt: f.ave_.nombre, width: f.ancho, height: f.alto });
-            let chica = ''; api.privada(f, 'chica').then((u) => { chica = im.src = u; }).catch((e) => { aviso.textContent = explicar(e); });
+            let vista = null;
             const motivo = el('select', { 'aria-label': 'Motivo' }, ...['¿Por qué no?', 'Se ve un nido, huevos o pichones.', 'El ave no se distingue bien.', 'El ave parece ser otra. Revísala y súbela de nuevo.', 'Se nota que el ave fue atraída o molestada.', 'La foto necesita más calidad.', 'La nota dice un lugar exacto o un nido. Súbela de nuevo sin eso.', 'Aparece una persona o un lugar que se puede reconocer.'].map((t, k) => el('option', { value: k ? t : '' }, t)));
-            const si = boton('Publicar', () => corre(si, 'Publicando…', () => api.decidirFoto(f, true)));
+            const si = boton('Publicar', () => corre(si, 'Publicando…', () => api.decidirFoto(f, true, '', vista.archivo)));
+            si.disabled = true; im.addEventListener('load', () => { si.disabled = false; });
+            bajar(f).then((v) => { vista = v; im.src = v.url; }).catch((e) => { aviso.textContent = explicar(e); });
             const no = boton('No publicar', () => (motivo.value ? corre(no, 'Guardando…', () => api.decidirFoto(f, false, motivo.value)) : (aviso.textContent = 'Elige el motivo. Se lo mostramos a quien la subió.')), 'boton claro');
-            return el('article', { className: 'arma' }, el('button', { type: 'button', className: 'abre', 'aria-label': 'Ver en grande', onclick: () => api.privada(f, 'grande').then((u) => abrir(u, chica, f.ave_.nombre, f.ave_.nombre)) }, im),
+            return el('article', { className: 'arma' }, el('button', { type: 'button', className: 'abre', 'aria-label': 'Ver en grande', onclick: () => vista && abrir(vista.url, vista.url, f.ave_.nombre, f.ave_.nombre) }, im),
               el('h3', {}, f.ave_.nombre), el('p', {}, `${f.fotografo_.nombre}, @${f.fotografo_.instagram}. `, f.lugar_?.nombre || `Solo región: ${f.region}`, f.ave_.delicada ? '. Ave delicada.' : '.', ` ${cuando({ ...f, delicada: false })}.`), f.nota ? el('p', {}, el('b', {}, 'Nota: '), f.nota) : '', si, motivo, no, aviso);
           })));
       };

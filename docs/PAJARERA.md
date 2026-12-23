@@ -25,16 +25,20 @@ decir el lugar. No hay dónde guardar coordenadas, y la nota no acepta nada que 
 2. En **SQL Editor**, pegar completo `servidor/pajarera.sql` y apretar **Run**.
 3. En **Authentication > Sign In / Providers > Email**, apagar **Confirm email**. El correo gratis de Supabase no le
    llega a cualquiera, así que nadie podría confirmar. La identidad la revisamos con el código de Instagram.
-4. Poner la dirección y la llave **publishable** en `web/datos/pajarera.json` y en `app/src/datos/galeria.ts`. Las dos
-   son públicas. La llave secreta no se usa en ninguna parte y nunca va en el repositorio.
-5. Juntar el PR. Con eso la web se publica sola.
-6. Crear la cuenta de admin: en **Authentication > Users > Add user**. Después, en **SQL Editor**, con ese correo:
+4. Crear la cuenta de admin **antes de que la web esté encendida**, con una clave larga que no se use en otra parte:
+   en **Authentication > Users > Add user**. Si dice que ese correo ya existe, parar: alguien se registró con él. Se
+   borra ese usuario y se crea de nuevo. Después, en **SQL Editor**, con ese correo:
 
    ```sql
    insert into public.admins select id from auth.users where email = 'CORREO';
    ```
 
-   Entrar en `misfotos.html` y abrir `revisar.html`.
+   El orden importa: como no se confirman correos, cualquiera podría registrarse primero con el correo del admin
+   y quedar con sus permisos.
+5. Poner la dirección y la llave **publishable** en `web/datos/pajarera.json` y en `app/src/datos/galeria.ts`. Las dos
+   son públicas. La llave secreta no se usa en ninguna parte y nunca va en el repositorio.
+6. Juntar el PR. Con eso la web se publica sola.
+7. Entrar en `misfotos.html` y abrir `revisar.html`.
 
 ## Cuánto aguanta gratis
 
@@ -51,7 +55,12 @@ revise los permisos, por eso no va en esta etapa.
 - Recuperar la clave por correo. Mientras tanto se cambia a mano en Authentication > Users.
 - Editar el perfil o borrar la cuenta sola. Se pide por Instagram. Para borrarla: retirar sus fotos en Storage y en
   la tabla `fotos`, y después borrar a la persona en Authentication > Users.
-- Frenar a quien quiera inflar los ♥ a propósito. El número al azar evita contar dos veces a la gente normal.
+- Frenar a quien quiera inflar los ♥ a propósito. El número al azar evita contar dos veces a la gente normal, y hay
+  un tope de 5.000 por foto para que nadie llene la base.
+- Copias de respaldo. El plan gratis no las hace. Una vez al mes, y antes de cambiar algo en Supabase, sacar una con
+  `pg_dump` (la dirección sale en el botón **Connect**) y bajar los archivos de Storage. Se guarda en un lugar
+  privado, nunca en este repositorio: lleva correos.
+- Pedir un segundo paso (código en el teléfono) a la cuenta de admin. Mientras tanto la protege solo su clave.
 - Cobrar por estar. Lo decide Lucas más adelante.
 
 ## Antes de subir a Google Play una versión con La Pajarera encendida

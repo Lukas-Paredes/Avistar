@@ -15,52 +15,54 @@ concurrency:
   cancel-in-progress: true
 jobs:
   aab:
+    # La versión para la tienda sale solo de main, que es lo que Lucas aprobó.
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     defaults:
       run:
         working-directory: app
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "22"
           cache: npm
           cache-dependency-path: app/package-lock.json
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
         with:
           distribution: temurin
           java-version: "17"
-      - uses: gradle/actions/setup-gradle@v4
-      - name: Preparar la llave de subida
-        working-directory: .
-        env:
-          LLAVE: ${{ github.event_name == 'workflow_dispatch' && secrets.PLAY_LLAVE_BASE64 || '' }}
-          CLAVE: ${{ github.event_name == 'workflow_dispatch' && secrets.PLAY_LLAVE_CLAVE || '' }}
-        run: |
-          if [ -n "$LLAVE" ] && [ -n "$CLAVE" ]; then
-            echo "$LLAVE" | base64 -d > "$RUNNER_TEMP/llave.p12"
-          elif [ "${{ github.event_name }}" = "pull_request" ]; then
-            CLAVE=solo-prueba
-            keytool -genkeypair -storetype PKCS12 -keystore "$RUNNER_TEMP/llave.p12" -storepass "$CLAVE" -alias avistar-subida \
-              -keyalg RSA -keysize 2048 -validity 2 -dname "CN=Prueba"
-          else
-            echo "::error::Faltan los secretos PLAY_LLAVE_BASE64 y PLAY_LLAVE_CLAVE (Settings > Secrets and variables > Actions)."
-            exit 1
-          fi
-          echo "::add-mask::$CLAVE"
-          echo "CLAVE_FIRMA=$CLAVE" >> "$GITHUB_ENV"
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
       - run: npm ci
       - run: npx expo prebuild --platform android --no-install
       # Google pide un número mayor en cada subida: se usa el número de esta corrida.
       - run: sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/" android/app/build.gradle && grep "versionCode ${{ github.run_number }}" android/app/build.gradle
       - run: ./gradlew bundleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a,x86_64
         working-directory: app/android
+      # La llave aparece recién aquí, cuando ya no corre código de otras personas (npm, Gradle).
       - name: Firmar y revisar
+        env:
+          LLAVE: ${{ github.event_name == 'workflow_dispatch' && secrets.PLAY_LLAVE_BASE64 || '' }}
+          CLAVE_FIRMA: ${{ github.event_name == 'workflow_dispatch' && secrets.PLAY_LLAVE_CLAVE || '' }}
         run: |
+          P12="$RUNNER_TEMP/llave.p12"
+          trap 'rm -f "$P12"' EXIT
+          if [ -n "$LLAVE" ] && [ -n "$CLAVE_FIRMA" ]; then
+            echo "$LLAVE" | base64 -d > "$P12"
+          elif [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            export CLAVE_FIRMA=solo-prueba
+            keytool -genkeypair -storetype PKCS12 -keystore "$P12" -storepass:env CLAVE_FIRMA -alias avistar-subida \
+              -keyalg RSA -keysize 2048 -validity 2 -dname "CN=Prueba"
+          else
+            echo "::error::Faltan los secretos PLAY_LLAVE_BASE64 y PLAY_LLAVE_CLAVE (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
           cp android/app/build/outputs/bundle/release/app-release.aab avistar.aab
           zip -q -d avistar.aab 'META-INF/*.SF' 'META-INF/*.RSA' 'META-INF/MANIFEST.MF' || true
-          jarsigner -keystore "$RUNNER_TEMP/llave.p12" -storetype PKCS12 -storepass:env CLAVE_FIRMA -digestalg SHA-256 -sigalg SHA256withRSA avistar.aab avistar-subida
+          jarsigner -keystore "$P12" -storetype PKCS12 -storepass:env CLAVE_FIRMA -digestalg SHA-256 -sigalg SHA256withRSA avistar.aab avistar-subida
           jarsigner -verify avistar.aab | grep "jar verified"
           keytool -printcert -jarfile avistar.aab | grep -E "Owner|Propietario|SHA256:"
           ls -lh avistar.aab

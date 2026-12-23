@@ -350,16 +350,22 @@ def armar(destino: Path = SALIDA) -> Path:
     destino.mkdir(parents=True)
     servidor = leer_servidor()
     guiones = '<script src="web.js"></script>'
+    nube = f" {servidor['url']}" if servidor else ""
+    conecta = nube.strip() or "'none'"
+    # Lista cerrada de lo que la página puede cargar: aunque alguien lograra colar código, el navegador no lo corre.
+    csp = (f"default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; "
+           f"img-src 'self' data: blob:{nube}; connect-src {conecta}; base-uri 'none'; form-action 'none'")
     if servidor:
         conf = json.dumps({**servidor, "terminos": TERMINOS})
-        guiones += f'<script>window.PAJARERA={conf}</script><script src="pajarera.js"></script>'
+        (destino / "conf.js").write_text(f"window.PAJARERA={conf};\n", encoding="utf-8")
+        guiones += '<script src="conf.js"></script><script src="pajarera.js"></script>'
         shutil.copy(WEB / "pajarera.js", destino / "pajarera.js")
         (destino / "donde.json").write_text(json.dumps(donde_verla(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     for nombre, (titulo, desc, cuerpo) in contenidos(destino, bool(servidor)).items():
         url = SITIO + ("" if nombre == "index" else f"{nombre}.html")
         t, d = html.escape(titulo), html.escape(desc)
         (destino / f"{nombre}.html").write_text(f"""<!DOCTYPE html>
-<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es-CL"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="{csp}"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{t}</title><meta name="description" content="{d}"><link rel="canonical" href="{url}">
 <meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITIO}img/icono.png">
 <meta name="theme-color" content="#1E2B57"><link rel="icon" href="img/icono.png"><link rel="stylesheet" href="estilo.css">{'<meta name="robots" content="noindex">' if nombre in OCULTAS else ''}</head><body>
