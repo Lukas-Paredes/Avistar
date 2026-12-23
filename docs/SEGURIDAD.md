@@ -33,7 +33,7 @@ Revisión del 23 de diciembre de 2026. Los pasos que son de Lucas (cuentas y cla
 
 ## Pasos de Lucas
 
-1. **Verificación en dos pasos** en Google (la cuenta de Play y del correo) y en GitHub, con claves distintas. Guardar los
+1. **Verificación en dos pasos** en Google (la cuenta de Play y del correo), GitHub e Instagram, con claves distintas. Guardar los
    códigos de recuperación en papel.
 2. **Copia de la llave** de la app (`avistar-llave-subida.p12` y `LEEME_LLAVE.txt`) en un pendrive.
 3. **Cuidar `main`**: https://github.com/Lukas-Paredes/Avistar/settings/rules > New branch ruleset. Nombre "Cuidar main", Enforcement
