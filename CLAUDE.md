@@ -14,6 +14,7 @@ El dueño es Lucas. No es técnico: escríbele en español, en palabras simples.
 | `datos/procesados/` | Datos limpios que usa la app. Cada archivo con su fila en `docs/LICENCIAS.md`. |
 | `herramientas/` | Scripts en Python 3, solo biblioteca estándar salvo que sea muy necesario. |
 | `app/` | La app (Expo). Vacía hasta la Tarea 7. |
+| `web/` | La página web (estática). Cómo armarla y cómo agregar fotógrafos: `web/LEEME.md`. |
 | `docs/` | Contexto, reglas, licencias y notas. |
 | `tests/` | Pruebas con pytest. |
 
@@ -35,6 +36,7 @@ python3 herramientas/armar_mundos.py          # mundos del álbum por ave → mu
 python3 herramientas/verificar_cantos.py veredicto  # cantos comprobados escuchándolos (BirdNET) → docs/VERIFICACION_CANTOS.md
 python3 herramientas/nombres_ingles.py armar      # nombres de las aves en inglés (IOC + Wikidata) → nombres_ingles.json
 python3 herramientas/auditar_cantos.py            # auditoría estricta de todos los cantos (BirdNET) → cantos_auditoria.json + especies.json
+python3 herramientas/armar_web.py                 # la web, con los datos de la app → web/publicar/ (no se sube)
 python3 herramientas/comparar_cantos_chile.py referencias|comparar|aplicar  # 2.ª pasada: ¿se parece al canto grabado en Chile? → cantos_comparacion_chile.json
 ```
 
