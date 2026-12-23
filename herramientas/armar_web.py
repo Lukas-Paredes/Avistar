@@ -24,7 +24,9 @@ RAIZ = Path(__file__).resolve().parent.parent
 WEB = RAIZ / "web"
 PROCESADOS = RAIZ / "datos" / "procesados"
 SALIDA = WEB / "publicar"
-SITIO = "https://lukas-paredes.github.io/Avistar/"
+# Dirección de la web, cuenta de Instagram y correo: los mismos que usa la app. Ver docs/DOMINIO.md.
+CONTACTO = json.loads((RAIZ / "app/src/datos/contacto.json").read_text(encoding="utf-8"))
+SITIO = CONTACTO["sitio"]
 
 MESES = ("enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre").split()
 AMENAZADAS = {"VU", "EN", "CR", "EW", "EX"}
@@ -220,7 +222,23 @@ def cabecera(actual: str) -> str:
             f'<nav aria-label="Páginas">{enlaces}</nav></header>')
 
 
-PIE = """<footer><div><a href="https://www.instagram.com/avistar.app/">@avistar.app</a><a href="fotografos.html">Fotógrafos</a><a href="aliados.html">Aliados</a><a href="sumate.html">Súmate</a><a href="privacidad.html">Privacidad</a><a href="terminos.html">Términos</a><a href="creditos.html">Créditos</a></div>
+def enlace_correo() -> str:
+    correo = html.escape(CONTACTO["correo"])
+    return f'<a href="mailto:{correo}">{correo}</a>' if correo else ""
+
+
+def contacto() -> str:
+    """Dónde escribirnos, para privacidad y términos: el correo si ya hay uno, y siempre Instagram."""
+    cuenta = CONTACTO["instagram"]
+    insta = f'<a href="https://www.instagram.com/{cuenta}/">@{cuenta} en Instagram</a>'
+    return f"{enlace_correo()} o a {insta}" if CONTACTO["correo"] else insta
+
+
+def con_cuenta(texto: str) -> str:
+    return texto.replace("{{cuenta}}", CONTACTO["instagram"])
+
+
+PIE = f"""<footer><div><a href="https://www.instagram.com/{CONTACTO["instagram"]}/">@{CONTACTO["instagram"]}</a>{enlace_correo()}<a href="fotografos.html">Fotógrafos</a><a href="aliados.html">Aliados</a><a href="sumate.html">Súmate</a><a href="privacidad.html">Privacidad</a><a href="terminos.html">Términos</a><a href="creditos.html">Créditos</a></div>
 <p>Avistar. Hecho en el sur de Chile.</p></footer>"""
 
 
@@ -278,6 +296,8 @@ def contenidos(destino: Path, con_pajarera: bool) -> dict[str, tuple[str, str, s
                           "Estamos partiendo. Los primeros que se sumen aparecen gratis, como aliados fundadores."),
         "regiones": "".join(f"<option>{html.escape(r)}</option>" for r in ORDEN_REGIONES),
         "credito_parque": credito(ficha["foto"]),
+        "cuenta": CONTACTO["instagram"],
+        "contacto": contacto(),
     }
     paginas = {}
     for ruta in sorted((WEB / "paginas").glob("*.html")):
@@ -311,6 +331,8 @@ def armar(destino: Path = SALIDA) -> Path:
 """, encoding="utf-8")
     for f in ("estilo.css", "web.js"):
         shutil.copy(WEB / f, destino / f)
+    for guion in destino.glob("*.js"):
+        guion.write_text(con_cuenta(guion.read_text(encoding="utf-8")), encoding="utf-8")
     (destino / ".nojekyll").touch()
     return destino
 
@@ -356,13 +378,13 @@ def armar_vista(archivo: Path) -> None:
 let d=m.find(x=>x.dataset.pagina===h),t=null;if(!d){t=document.getElementById(h);d=t&&t.closest('main')}if(!d)d=m[0];
 m.forEach(x=>x.hidden=x!==d);document.querySelectorAll('.cab nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+d.dataset.pagina));
 t?t.scrollIntoView():scrollTo(0,0)};addEventListener('hashchange',ver);ver()}</script>"""
-        pajarera = "".join(f"<script>{(WEB / f).read_text(encoding='utf-8')}</script>" for f in ("pajarera-demo.js", "pajarera.js"))
+        pajarera = "".join(f"<script>{con_cuenta((WEB / f).read_text(encoding='utf-8'))}</script>" for f in ("pajarera-demo.js", "pajarera.js"))
         pajarera = f'<script>window.PAJARERA={{demo:true,terminos:"{TERMINOS}"}}</script>{pajarera}'
         archivo.write_text(f"""<!DOCTYPE html>
 <html lang="es-CL"><head><meta charset="utf-8"><title>Web de Avistar</title>
 <meta name="claude:search" content="Vista previa de la web de Avistar, una app de aves del sur de Chile: portada, adivinar quién canta, aves por parque y mes, muro de fotógrafos, página para aliados, privacidad y términos. Estilo de papel recortado y cartel de madera.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><style>{estilo}</style></head><body>
-{re.sub(ruta, lambda m: incrustar(m[0]), cuerpo)}<script>{(WEB / 'web.js').read_text(encoding='utf-8')}</script>{cambio}{pajarera}</body></html>
+{re.sub(ruta, lambda m: incrustar(m[0]), cuerpo)}<script>{con_cuenta((WEB / 'web.js').read_text(encoding='utf-8'))}</script>{cambio}{pajarera}</body></html>
 """, encoding="utf-8")
 
 
