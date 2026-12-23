@@ -180,3 +180,7 @@ const presencia = path.join(origen, 'presencia.json');
 escribir('presencia.json', fs.existsSync(presencia) ? JSON.parse(fs.readFileSync(presencia, 'utf8')) : []);
 
 console.log(`Datos reales copiados a ${path.relative(process.cwd(), destino)}: ${especies.especies.length} aves`);
+
+// Reconocer por el canto (docs/ESCUCHAR.md): clases del motor y un canto grabado para probar sin aves cerca.
+escribir('motor_canto.json', leer('motor_canto.json'));
+fs.copyFileSync(path.join(origen, 'ejemplo_canto.wav'), path.join(destino, 'ejemplo_canto.wav'));

@@ -142,6 +142,14 @@ export default function Parque() {
       )}
 
       <View style={{ marginTop: 18 }}>
+        <Boleto oscuro alto={76} onPress={() => router.push(`/escuchar?lugar=${p.id}`)} etiqueta="Escuchar: reconocer un ave por su canto">
+          <Ionicons name="mic" size={28} color={color.acentoClaro} />
+          <View>
+            <Text style={{ fontSize: 20, fontWeight: '800', color: '#FFFFFF' }}>¿Quién canta?</Text>
+            <Text style={{ fontSize: 13, color: '#FFFFFF', opacity: 0.85 }}>La app escucha y te dice qué ave es</Text>
+          </View>
+        </Boleto>
+        <View style={{ height: 10 }} />
         <Boleto onPress={() => router.push(`/identificar?lugar=${p.id}`)} etiqueta="¿Qué ave es? La escuché o la vi">
           <Ionicons name="ear-outline" size={22} color={color.acentoTexto} />
           <Text style={{ fontSize: 18, fontWeight: '800', color: color.acentoTexto }}>¿Qué ave es?</Text>

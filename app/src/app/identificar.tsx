@@ -191,6 +191,7 @@ export default function Identificar() {
         <Stack.Screen options={{ title: tr('') }} />
         <ScrollView contentContainerStyle={{ padding: 16, gap: 10, paddingBottom: 32 }}>
           <Titulo texto="¿Qué ave es?" sub="Tres o cuatro toques." />
+          {!duda && <BotonGrande texto="Que la app escuche ahora" onPress={() => router.replace(`/escuchar${lugarEf ? `?lugar=${lugarEf}` : ''}`)} />}
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
             <Baldosa titulo="La escuché" pie="cómo sonaba" especieId="scelorchilus-rubecula" icono="ear" activo={false} alto={150} onPress={() => empezar('oi')} />
             <Baldosa titulo="La vi" pie="tamaño y colores" especieId="tachuris-rubrigastra" icono="eye" activo={false} alto={150} onPress={() => empezar('vi')} />

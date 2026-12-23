@@ -1,0 +1,28 @@
+set -x
+mkdir -p capturas
+adb install app/android/app/build/outputs/apk/release/app-release.apk
+adb shell pm grant cl.avistar.app android.permission.RECORD_AUDIO
+adb logcat -c
+foto() { adb exec-out screencap -p > capturas/$1.png; adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb exec-out cat /sdcard/u.xml > capturas/$1.xml; }
+tocar() { # toca el elemento cuya etiqueta o texto contiene $1
+  adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1
+  adb exec-out cat /sdcard/u.xml | python3 -c "
+import re,sys
+for n in re.findall(r'<node [^>]*>',sys.stdin.read()):
+    if '$1' in n:
+        a,b,c,d=map(int,re.search(r'bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]',n).groups());print((a+c)//2,(b+d)//2);break" > /tmp/xy
+  cat /tmp/xy; adb shell input tap $(cat /tmp/xy)
+}
+adb shell am start -W -a android.intent.action.VIEW -d "avistar://escuchar?ejemplo=1" cl.avistar.app
+sleep 30; foto 1-ejemplo
+sleep 15; foto 2-ejemplo-despues
+adb shell am start -W -a android.intent.action.VIEW -d "avistar://escuchar" cl.avistar.app
+sleep 8; foto 3-listo
+tocar "Empezar a escuchar"; sleep 8; foto 4-oyendo
+tocar "Parar de escuchar"; sleep 8; foto 5-fin
+adb shell am start -W -a android.intent.action.VIEW -d "avistar:///" cl.avistar.app
+sleep 8; foto 6-inicio
+adb shell dumpsys meminfo cl.avistar.app | head -40 > capturas/memoria.txt
+adb logcat -d | grep -iE "ReactNativeJS|AndroidRuntime|FATAL|canto|onnx|avistar" | tail -200 > capturas/registro.txt
+cat capturas/registro.txt | tail -60
+true

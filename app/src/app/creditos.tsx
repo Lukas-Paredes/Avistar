@@ -34,6 +34,7 @@ export default function Creditos() {
           <Text style={s.textoSuave}>Nombres de las aves en inglés: IOC World Bird List (Gill, Donsker y Rasmussen), CC BY 3.0, y Wikidata (CC0).</Text>
           <Text style={s.textoSuave}>Fotos: Wikimedia Commons e iNaturalist (solo CC0, CC BY y CC BY-SA).</Text>
           <Text style={s.textoSuave}>Cantos: Wikimedia Commons, xeno-canto e iNaturalist (solo los que se pueden usar en una app comercial).</Text>
+          <Text style={s.textoSuave}>Reconocer por el canto: usa los pesos de BirdNET+ V3.0 (Lasseck, Eibl, Klinck y Kahl, 2026, doi.org/10.5281/zenodo.24362980), licencia Apache 2.0, recortados por Avistar a las aves de Chile. Avistar no es parte del proyecto BirdNET. Corre con ONNX Runtime (Microsoft, MIT). Canto de ejemplo: Alex Toledo, xeno-canto XC884167, CC BY-SA 4.0, recortado.</Text>
           <Text style={s.textoSuave}>Mapa: © OpenStreetMap (ODbL) vía OpenFreeMap; Natural Earth (dominio público); relieve Copernicus DEM. Motor: MapLibre GL (BSD-3).</Text>
           <Text style={[s.textoSuave, { color: color.textoSuave }]}>Sonidos de la app (los silbidos del ¡Pah!, juegos y misiones): hechos por Avistar desde cero, sin grabaciones de nadie (CC0). La lista completa de fuentes va con cada versión de la app.</Text>
           <Text style={s.textoSuave}>El chucao, el logo, el ícono, la entrada de títeres y los dibujos: dibujados para Avistar desde cero, sin usar imágenes de nadie más.</Text>

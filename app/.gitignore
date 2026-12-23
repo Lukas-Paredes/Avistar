@@ -43,3 +43,5 @@ src/componentes/maplibre.generado.ts
 src/datos/reales/
 src/componentes/mapaBase.generado.ts
 src/componentes/relieve.generado.ts
+# Motor de cantos: lo arma herramientas/motor_canto.py (43 MB)
+modules/reconocer-canto/android/src/main/assets/*.onnx

@@ -31,7 +31,7 @@
           "locationWhenInUsePermission": "Avistar usa tu ubicación solo para saber en qué parque estás. No sale de tu teléfono."
         }
       ],
-      "expo-audio",
+      ["expo-audio", { "microphonePermission": "Avistar usa el micrófono solo mientras escuchas un ave. El sonido no sale de tu teléfono." }],
       "expo-sharing",
       "expo-image",
       [
@@ -39,7 +39,7 @@
         {
           "photosPermission": "Avistar usa tus fotos solo si eliges una para tu lámina. Queda en tu teléfono.",
           "cameraPermission": "Avistar usa la cámara solo si sacas una foto para tu lámina. Queda en tu teléfono.",
-          "microphonePermission": false
+          "microphonePermission": "Avistar usa el micrófono solo mientras escuchas un ave. El sonido no sale de tu teléfono."
         }
       ],
       [
