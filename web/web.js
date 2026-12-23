@@ -21,23 +21,30 @@
     }));
   }
 
-  // Aves por parque y mes
+  // El álbum: un parque, un mes y las aves muy probables. Marcar es de muestra y se olvida al cerrar.
   const laminas = $('#laminas');
   if (laminas) {
-    const datos = JSON.parse($('#datos').textContent), mes = $('#mes'), parques = $$('[data-parque]');
-    let parque = datos.parques[0].id;
+    const datos = JSON.parse($('#datos').textContent), mes = $('#mes'), cual = $('#parque'), vistas = new Set();
+    const contar = (ids, p) => {
+      const n = ids.filter((id) => vistas.has(id)).length;
+      $('#llevas').textContent = !ids.length ? '' : n === ids.length ? `¡Página completa en ${p.nombre}!` : `Llevas ${n} de ${ids.length}`;
+    };
     const pintar = () => {
-      const ids = datos.parques.find((p) => p.id === parque).meses[+mes.value];
+      const p = datos.parques.find((x) => x.id === cual.value), ids = p.meses[+mes.value];
+      $('#tapa').style.backgroundImage = p.foto ? `linear-gradient(#1e2b5700 25%,#1e2b57f2 80%),url("${p.foto}")` : '';
       laminas.replaceChildren(...ids.map((id) => {
-        const f = document.createElement('figure'), c = document.createElement('figcaption'), i = new Image();
-        f.className = 'lamina'; c.textContent = datos.aves[id].nombre;
-        i.src = datos.aves[id].foto; i.alt = datos.aves[id].nombre; f.append(c, i); return f;
+        const b = document.createElement('button'), t = document.createElement('b'), i = new Image(), s = document.createElement('span');
+        b.type = 'button'; b.className = 'lamina'; t.textContent = datos.aves[id].nombre;
+        i.src = datos.aves[id].foto; i.alt = ''; s.className = 'vista'; s.textContent = 'La vi';
+        const poner = () => { b.setAttribute('aria-pressed', String(vistas.has(id))); };
+        b.addEventListener('click', () => { if (!vistas.delete(id)) vistas.add(id); poner(); contar(ids, p); });
+        poner(); b.append(t, i, s); return b;
       }));
+      contar(ids, p);
       $('#sin-aves').hidden = ids.length > 0;
     };
     mes.value = String(new Date().getMonth());
-    mes.addEventListener('change', pintar);
-    parques.forEach((b) => b.addEventListener('click', () => { parque = b.dataset.parque; marcar(parques, b); pintar(); }));
+    mes.addEventListener('change', pintar); cual.addEventListener('change', pintar);
     pintar();
   }
 

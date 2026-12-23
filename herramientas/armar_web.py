@@ -38,7 +38,7 @@ REGIONES = set(ORDEN_REGIONES)
 OCULTAS = {"misfotos", "revisar"}
 # Versión de los términos que acepta quien publica en La Pajarera. Cambiarla cuando cambie lo que se autoriza.
 TERMINOS = "2026-12-23"
-MENU = [("index", "Inicio"), ("fotografos", "Fotógrafos"), ("aliados", "Aliados"), ("sumate", "Súmate")]
+MENU = [("index.html#album", "Álbum"), ("fotografos.html", "Fotógrafos"), ("aliados.html", "Aliados"), ("sumate.html", "Súmate")]
 
 
 def leer(ruta: Path):
@@ -108,9 +108,20 @@ def armar_aliados(lista: list[dict], grupo: str, destino: Path) -> str:
         achicar(WEB / a["foto"], destino / nombre, 640)
         tarjetas.append(f'<a class="foto" href="{e(a["enlace"])}">{sello(f"{grupo}{n}", GRUPOS_ALIADOS[grupo])}<figure><img src="{e(nombre)}" alt="" loading="lazy">'
                         f'<figcaption><b>{e(a["nombre"])}</b>{e(a["linea"])}{acredita}</figcaption></figure></a>')
-    if len(tarjetas) < 3 and grupo != "restaurante":  # va en la misma fila que los alojamientos
-        tarjetas.append('<a class="foto vacia" href="sumate.html#conversemos">Este espacio puede ser tuyo</a>')
     return "".join(tarjetas)
+
+
+def armar_red(lista: list[dict], destino: Path) -> str:
+    """Los grupos que ya tienen gente. Mientras no haya nadie, una sola invitación en vez de cajones vacíos."""
+    grupos = [("Guías de naturaleza", ["guia"]), ("Dónde dormir y comer", ["alojamiento", "restaurante"]),
+              ("Ilustradores y emprendimientos", ["emprendimiento"])]
+    partes = []
+    for titulo, claves in grupos:
+        if tarjetas := "".join(armar_aliados(lista, g, destino) for g in claves):
+            partes.append(f'<h3 class="grupo">{titulo}</h3><div class="red">{tarjetas}</div>')
+    partes.append('<a class="invita" href="sumate.html#conversemos"><b>Este espacio puede ser tuyo</b>'
+                  'Guías, hoteles, cabañas, restaurantes, ilustradores y emprendimientos.</a>')
+    return "".join(partes)
 
 
 def aves_del_mes(presencia: list[dict], lugares: list[str], mes: int, orden: list[str], tope: int = 6) -> dict:
@@ -126,6 +137,37 @@ def aves_del_mes(presencia: list[dict], lugares: list[str], mes: int, orden: lis
         hay = [i for i in orden if i in s]
         elegidas[lugar] = (hay[:2] + sorted(hay[2:], key=lambda i: en_cuantos[i]))[:tope]
     return elegidas
+
+
+def donde_verla() -> dict:
+    """Los tres mejores lugares de cada ave en cada mes, para la fichita de las fotos: {ave: {cientifico,
+    meses: [[1 si es muy probable, [lugares]] o null]}}. Las aves delicadas van sin lugares."""
+    from armar_pajarera import lugares
+
+    # El sur primero, porque es por donde parte Avistar.
+    piloto = ("La Araucanía", "Los Ríos", "Los Lagos")
+    muestra = {i: (n, r not in piloto) for i, n, r in lugares()}
+    registros: dict[str, list] = {}
+    for r in leer(PROCESADOS / "presencia.json"):
+        if r["lugar"] in muestra:
+            registros.setdefault(r["especie"], []).append((muestra[r["lugar"]], r["porMes"]))
+    nombres: dict[str, int] = {}
+    aves = {}
+    crudas = leer(PROCESADOS / "especies.json")
+    for a in crudas["especies"] if isinstance(crudas, dict) else crudas:
+        aves[a["id"]] = ave = {"cientifico": a["nombre_cientifico"]}
+        if es_delicada(a):
+            continue
+        ave["meses"] = []
+        suyos = registros.get(a["id"], [])
+        for mes in range(12):
+            for nivel in ("muy_probable", "a_veces"):
+                hay = sorted((lejos, -pm.count("muy_probable"), n) for (n, lejos), pm in suyos if pm[mes] == nivel)[:3]
+                if hay:
+                    break
+            ave["meses"].append([int(nivel == "muy_probable"), [nombres.setdefault(n, len(nombres)) for *_, n in hay]]
+                                if hay else None)
+    return {"lugares": list(nombres), "aves": aves}
 
 
 def credito(foto: dict) -> str:
@@ -190,6 +232,16 @@ def armar_muro(fotografos, conf, especies, fotos, destino: Path) -> tuple[str, s
     return "".join(tarjetas + libres), intro
 
 
+def tira_muro(fotografos, conf, especies, fotos) -> str:
+    """Cuatro fotos del muro para la portada. Usa los archivos que ya dejó `armar_muro`."""
+    e = html.escape
+    suyas = [(Path(f["foto"]).stem, f["especie"], f'{e(f["nombre"])}, @{e(f["instagram"])}') for f in fotografos]
+    libres = [(i, i, credito(fotos[i])) for i in conf["muro_libre"]] if len(suyas) < 4 else []
+    return "".join(f'<figure class="foto"><img src="img/muro/{e(a)}.webp" alt="{e(especies[i]["nombre_comun"])}" loading="lazy">'
+                   f'<figcaption><b>{e(especies[i]["nombre_comun"])}</b>{autor}</figcaption></figure>'
+                   for a, i, autor in (suyas + libres)[:4])
+
+
 def leer_servidor() -> dict | None:
     """Dirección y llave pública de La Pajarera, o None si todavía no hay servidor. La llave va en la página,
     así que solo puede ser la que Supabase llama «publishable»."""
@@ -217,8 +269,8 @@ def pagina(nombre: str, cuerpo: str) -> tuple[str, str, str]:
 
 
 def cabecera(actual: str) -> str:
-    enlaces = "".join(f'<a href="{p}.html"{" aria-current=page" if p == actual else ""}>{t}</a>' for p, t in MENU)
-    return (f'<header class="cab"><a class="marca" href="index.html"><img src="img/logo.webp" alt="">Avistar</a>'
+    enlaces = "".join(f'<a href="{p}"{" aria-current=page" if p == f"{actual}.html" else ""}>{t}</a>' for p, t in MENU)
+    return (f'<header class="cab"><a class="marca" href="index.html"><img src="img/logo.webp" alt=""><span>Avistar</span></a>'
             f'<nav aria-label="Páginas">{enlaces}</nav></header>')
 
 
@@ -261,8 +313,13 @@ def contenidos(destino: Path, con_pajarera: bool) -> dict[str, tuple[str, str, s
     for carpeta in ("img", "fuentes", "canto"):
         shutil.copytree(WEB / carpeta, destino / carpeta, dirs_exist_ok=True)
     por_mes = [aves_del_mes(presencia, [i for i, _ in conf["parques"]], m, conf["aves"]) for m in range(12)]
-    parques = [{"id": i, "nombre": n, "meses": [m[i] for m in por_mes]}
-               for i, n in conf["parques"]]
+    fichas = {x["lugar"]: x for x in leer(PROCESADOS / "lugares_fichas.json")}
+    parques = []
+    for i, n in conf["parques"]:
+        parques.append({"id": i, "nombre": n, "meses": [m[i] for m in por_mes]})
+        if foto := fichas.get(i, {}).get("foto"):
+            achicar(PROCESADOS / foto["archivo"], destino / f"img/parques/{i}.webp", 760)
+            parques[-1]["foto"] = f"img/parques/{i}.webp"
     usadas = sorted({a for p in parques for m in p["meses"] for a in m})
     for i in usadas:
         achicar(PROCESADOS / fotos[i]["archivo"], destino / f"img/aves/{i}.webp", 400,
@@ -274,11 +331,10 @@ def contenidos(destino: Path, con_pajarera: bool) -> dict[str, tuple[str, str, s
     # En las capturas de la app también salen estas fotos.
     en_creditos += [i for i in ("scelorchilus-rubecula", "tachuris-rubrigastra", "campephilus-magellanicus",
                                 "zonotrichia-capensis", "troglodytes-musculus", "cathartes-aura") if i not in en_creditos]
-    ficha = next(x for x in leer(PROCESADOS / "lugares_fichas.json") if x["lugar"] == "parque-nacional-alerce-andino")
+    ficha = fichas["parque-nacional-alerce-andino"]
     valores = {
-        "botones_parques": "".join(
-            f'<button class="boton" type="button" data-parque="{p["id"]}" aria-pressed="{str(k == 0).lower()}">'
-            f'{html.escape(p["nombre"])}</button>' for k, p in enumerate(parques)),
+        "opciones_parques": "".join(f'<option value="{p["id"]}">{html.escape(p["nombre"])}</option>' for p in parques),
+        "tira_muro": tira_muro(fotografos, conf, especies, fotos),
         "meses": "".join(f'<option value="{k}">{m}</option>' for k, m in enumerate(MESES)),
         "datos": json.dumps(datos, ensure_ascii=False).replace("<", "\\u003c"),
         "sello_grande": sello("g").replace('class="sello"', 'class="sello" style="width:min(270px,70%)"'),
@@ -287,11 +343,10 @@ def contenidos(destino: Path, con_pajarera: bool) -> dict[str, tuple[str, str, s
         "n_lugares": str(sum(x["mostrar"] for x in leer(PROCESADOS / "lugares_seleccion.json")["lugares"])),
         "n_aves": str(len(leer(PROCESADOS / "zona_piloto.json")["especies"])),
         "creditos_fotos": "".join(f'<li>{html.escape(especies[i]["nombre_comun"])}: {credito(fotos[i])}</li>'
-                                  for i in en_creditos),
-        "aliados_guia": armar_aliados(aliados, "guia", destino),
-        "aliados_alojamiento": armar_aliados(aliados, "alojamiento", destino),
-        "aliados_restaurante": armar_aliados(aliados, "restaurante", destino),
-        "aliados_emprendimiento": armar_aliados(aliados, "emprendimiento", destino),
+                                  for i in en_creditos)
+        + "".join(f'<li>{html.escape(n)}: {credito(fichas[i]["foto"])}</li>' for i, n in conf["parques"]
+                  if fichas.get(i, {}).get("foto")),
+        "aliados": armar_red(aliados, destino),
         "intro_aliados": ("Gente que ayuda a que más personas miren aves. Aparecer aquí es gratis." if aliados else
                           "Estamos partiendo. Los primeros que se sumen aparecen gratis, como aliados fundadores."),
         "regiones": "".join(f"<option>{html.escape(r)}</option>" for r in ORDEN_REGIONES),
@@ -315,15 +370,22 @@ def armar(destino: Path = SALIDA) -> Path:
     destino.mkdir(parents=True)
     servidor = leer_servidor()
     guiones = '<script src="web.js"></script>'
+    nube = f" {servidor['url']}" if servidor else ""
+    conecta = f"'self'{nube}" if servidor else "'none'"  # 'self' es por donde.json
+    # Lista cerrada de lo que la página puede cargar: aunque alguien lograra colar código, el navegador no lo corre.
+    csp = (f"default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; "
+           f"img-src 'self' data: blob:{nube}; connect-src {conecta}; base-uri 'none'; form-action 'none'")
     if servidor:
         conf = json.dumps({**servidor, "terminos": TERMINOS})
-        guiones += f'<script>window.PAJARERA={conf}</script><script src="pajarera.js"></script>'
+        (destino / "conf.js").write_text(f"window.PAJARERA={conf};\n", encoding="utf-8")
+        guiones += '<script src="conf.js"></script><script src="pajarera.js"></script>'
         shutil.copy(WEB / "pajarera.js", destino / "pajarera.js")
+        (destino / "donde.json").write_text(json.dumps(donde_verla(), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     for nombre, (titulo, desc, cuerpo) in contenidos(destino, bool(servidor)).items():
         url = SITIO + ("" if nombre == "index" else f"{nombre}.html")
         t, d = html.escape(titulo), html.escape(desc)
         (destino / f"{nombre}.html").write_text(f"""<!DOCTYPE html>
-<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es-CL"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="{csp}"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{t}</title><meta name="description" content="{d}"><link rel="canonical" href="{url}">
 <meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITIO}img/icono.png">
 <meta name="theme-color" content="#1E2B57"><link rel="icon" href="img/icono.png"><link rel="stylesheet" href="estilo.css">{'<meta name="robots" content="noindex">' if nombre in OCULTAS else ''}</head><body>
@@ -347,7 +409,8 @@ def datos_demo(base: Path) -> str:
                 "licencia": fotos[i]["licencia"], "medidas": medidas(base / f"img/muro/{i}.webp")}
                for i in leer(WEB / "datos" / "web.json")["muro_libre"]]
     return json.dumps({"fotos": muestra, "aves": [{"id": i, "nombre": n, "delicada": d} for i, n, d in aves()],
-                       "lugares": [{"id": i, "nombre": n, "region": r} for i, n, r in lugares()]},
+                       "lugares": [{"id": i, "nombre": n, "region": r} for i, n, r in lugares()],
+                       "donde": donde_verla()},
                       ensure_ascii=False).replace("<", "\\u003c")
 
 

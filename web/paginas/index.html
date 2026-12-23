@@ -4,22 +4,26 @@
   <img class="cuelga c1" src="img/nube0.webp" alt=""><img class="cuelga c3" src="img/nube1.webp" alt=""><img class="cuelga c2" src="img/nube2.webp" alt=""><img class="sol" src="img/sol.webp" alt="">
   <div class="texto"><h1 class="cartel">AVISTAR</h1>
   <p>Sal a mirar aves del sur de Chile y llena tu álbum.</p>
-  <div class="botones"><a class="boton" href="#canta">¿Quién canta?</a></div></div>
+  <div class="botones"><a class="boton" href="#album">Abrir el álbum</a><a class="boton claro" href="#canta">¿Quién canta?</a></div></div>
   <div class="cerros"></div><img class="titere" src="img/chucao.webp" alt="El chucao de Avistar">
 </section>
 
-<section class="banda app" id="album">
-  <div>
-    <h2>Tu álbum de aves</h2>
-    <p class="bajada">Cada ave que encuentras se queda en tu álbum, con su foto, su historia y su canto. La app te dice qué aves buscar en cada parque y te ayuda a saber cuál viste.</p>
-    <p class="bajada">Primero sale en Android. Estamos terminándola.</p>
-    <div class="botones"><a class="boton" href="https://www.instagram.com/{{cuenta}}/">Avísame por Instagram</a></div>
+<section class="banda arena" id="album">
+  <h2>Tu álbum del sur</h2>
+  <p class="bajada">Elige un parque y toca las aves que ya has visto.</p>
+  <div class="libro">
+    <div class="tapa" id="tapa">
+      <label>Parque<select id="parque">{{opciones_parques}}</select></label>
+      <label>Mes<select id="mes">{{meses}}</select></label>
+      <p id="llevas" role="status"></p>
+    </div>
+    <div class="hoja">
+      <div class="laminas" id="laminas"></div>
+      <p id="sin-aves" hidden>Para este mes hay pocos registros aquí. Prueba con otro mes u otro parque.</p>
+    </div>
   </div>
-  <div class="fonos">
-    <div class="fono"><img src="img/app-lugar.webp" alt="Pantalla de un parque, con las aves que casi seguro ves" loading="lazy"></div>
-    <div class="fono"><img src="img/app-album.webp" alt="El álbum, con las láminas de las aves encontradas" loading="lazy"></div>
-    <div class="fono"><img src="img/app-ave.webp" alt="Pantalla del chucao, con su foto y su canto" loading="lazy"></div>
-  </div>
+  <p class="nota">Aves muy probables según registros de GBIF. Esto es una muestra: la página no guarda lo que marcas.</p>
+  <script type="application/json" id="datos">{{datos}}</script>
 </section>
 
 <section class="banda oscuro canta" id="canta">
@@ -35,20 +39,32 @@
   <div class="bosque"></div>
 </section>
 
-<section class="banda arena" id="parques">
-  <h2>¿Qué puedes ver y dónde?</h2>
-  <div class="elige">{{botones_parques}}</div>
-  <label class="mes">Muy probables en <select id="mes">{{meses}}</select></label>
-  <div class="laminas" id="laminas"></div>
-  <p id="sin-aves" hidden>Para este mes hay pocos registros aquí. Prueba con otro mes u otro lugar.</p>
-  <script type="application/json" id="datos">{{datos}}</script>
+<section class="banda app" id="app">
+  <div>
+    <h2>Llévalo en el bolsillo</h2>
+    <p class="bajada">En la app, cada ave que encuentras queda en tu álbum con su foto, su historia y su canto. También te dice qué buscar en cada parque y te ayuda a saber cuál viste.</p>
+    <p class="bajada">Primero sale en Android. Estamos terminándola.</p>
+    <div class="botones"><a class="boton" href="https://www.instagram.com/{{cuenta}}/">Avísame por Instagram</a></div>
+  </div>
+  <div class="fonos">
+    <div class="fono"><img src="img/app-lugar.webp" alt="Pantalla de un parque, con las aves que casi seguro ves" loading="lazy"></div>
+    <div class="fono"><img src="img/app-album.webp" alt="El álbum, con las láminas de las aves encontradas" loading="lazy"></div>
+    <div class="fono"><img src="img/app-ave.webp" alt="Pantalla del chucao, con su foto y su canto" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="banda oscuro" id="gente">
+  <h2>Fotos con nombre y apellido</h2>
+  <p class="bajada">Buscamos a quienes salen con la cámara. Tu foto en el álbum, con tu nombre y tu Instagram.</p>
+  <div class="tira">{{tira_muro}}</div>
+  <div class="botones"><a class="boton" href="fotografos.html">Ver el muro</a></div>
 </section>
 
 <section class="banda niebla">
   <div class="par">
     <div>
       <h2>Empezamos por las aves</h2>
-      <p class="bajada">Son una buena razón para salir. Fotógrafos, ilustradores, guías, hoteles, restaurantes y parques pueden ser parte.</p>
+      <p class="bajada">Son una buena razón para salir. Guías, hoteles, restaurantes, ilustradores y parques también pueden ser parte.</p>
       <div class="botones"><a class="boton" href="sumate.html">Súmate</a></div>
     </div>
     <ul class="puntada">

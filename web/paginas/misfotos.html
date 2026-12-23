@@ -45,9 +45,11 @@
       <p id="s-dice" role="status"></p>
       <label>Qué ave es<input name="ave" list="s-aves" autocomplete="off" placeholder="Chucao" required></label>
       <datalist id="s-aves"></datalist>
-      <p id="s-delicada" class="ojo" hidden>Esta ave es delicada, así que solo mostramos la región.</p>
+      <p id="s-delicada" class="ojo" hidden>Esta ave es delicada, así que solo mostramos la región y el mes, y va sin nota.</p>
       <label>Parque o reserva<select name="lugar" id="s-lugar"><option value="">Otro lugar, solo la región</option></select></label>
       <label>Región<select name="region"><option value="">Elige</option>{{regiones}}</select></label>
+      <label>Cuándo la tomaste<input name="tomada" type="date" min="1950-01-01" required></label>
+      <label id="s-nota">Nota<small>Opcional. Qué hacía el ave o cómo la viste. Sin nidos ni el punto exacto.</small><textarea name="nota" rows="2" maxlength="280"></textarea></label>
       <label class="marca-si"><input type="checkbox" required><span>La tomé yo. No muestra un nido y no atraje al ave con cantos ni comida.</span></label>
       <div class="botones"><button class="boton" type="submit">Subir foto</button></div>
       <p role="status"></p>
