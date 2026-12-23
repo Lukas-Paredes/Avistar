@@ -49,8 +49,10 @@
       salida.textContent = form.dataset.arma === 'fotografo'
         ? `Hola, Avistar. Soy ${v('nombre')} (@${v('cuenta').replace(/^@/, '')}), de ${v('comuna')}, y quiero estar en el muro con mi foto de ${v('ave')}.`
           + (si.checked ? '\n\nLa foto es mía. Autorizo a Avistar a usarla en la app, la web y sus redes, también con fines comerciales, siempre con mi nombre y mi cuenta, según sus términos.' : '')
-        : `Hola, Avistar. Soy ${v('nombre')}, de ${v('negocio')} (${v('tipo').toLowerCase()}), en ${v('comuna')}. Me interesa ser aliado y me gustaría conversar.`;
+        : `Hola, Avistar. Soy ${v('nombre')}, de ${v('negocio')} (${v('tipo').toLowerCase()}), en ${v('comuna')}. ${form.elements.registro?.value.trim() ? `Tengo ${form.elements.registro.value.trim()}. ` : ''}Quiero sumarme y me gustaría conversar.`;
     };
+    // Súmate: la puerta que tocas deja elegido quién eres
+    $$('[data-tipo]').forEach((a) => a.addEventListener('click', () => { if (form.elements.tipo) { form.elements.tipo.value = a.dataset.tipo; armar(); } }));
     form.addEventListener('input', () => { armar(); aviso.textContent = ''; });
     form.addEventListener('submit', async (e) => {
       e.preventDefault(); armar();
