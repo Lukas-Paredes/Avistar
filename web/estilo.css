@@ -103,6 +103,14 @@ select,input,textarea{min-height:48px;padding:9px 12px;border:2px solid var(--no
 .sello{width:124px;height:auto;transform:rotate(-9deg)}
 @media(max-width:900px){.muro{columns:2}}@media(max-width:560px){.muro{columns:1}}
 
+/* aliados */
+.grupo{margin-top:34px}
+.red{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:16px}
+.red .foto{margin:0;text-decoration:none}
+.red .foto img{aspect-ratio:4/3;object-fit:cover}
+.red .foto.vacia{min-height:190px}
+@media(max-width:760px){.red{grid-template-columns:minmax(0,1fr)}}
+
 /* La Pajarera */
 .abre{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
 .abre img,.foto img{height:auto}

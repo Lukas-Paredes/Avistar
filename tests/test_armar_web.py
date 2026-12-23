@@ -84,3 +84,28 @@ def test_nunca_publica_una_llave_secreta(clave, tmp_path, monkeypatch):
     monkeypatch.setattr(w, "WEB", tmp_path)
     with pytest.raises(SystemExit):
         w.leer_servidor()
+
+
+ALIADO = {"nombre": "Taller", "grupo": "emprendimiento", "linea": "Láminas", "foto": "aliados/a.jpg",
+          "enlace": "https://www.instagram.com/taller/", "permiso": "2026-12-28"}
+
+
+def test_aliado_completo_pasa():
+    assert w.revisar_aliados([ALIADO]) == []
+
+
+@pytest.mark.parametrize("cambio", [{"permiso": ""}, {"grupo": "otro"}, {"enlace": "javascript:alert(1)"},
+                                    {"foto": "../x.jpg"}, {"linea": "x" * 101}])
+def test_aliado_rechaza(cambio):
+    assert w.revisar_aliados([{**ALIADO, **cambio}])
+
+
+def test_aliado_sale_en_su_grupo(tmp_path, monkeypatch):
+    from PIL import Image
+
+    (tmp_path / "aliados").mkdir()
+    Image.new("RGB", (900, 600)).save(tmp_path / "aliados" / "a.jpg")
+    monkeypatch.setattr(w, "WEB", tmp_path)
+    assert "Taller" in w.armar_aliados([ALIADO], "emprendimiento", tmp_path / "sale")
+    assert "Taller" not in w.armar_aliados([ALIADO], "guia", tmp_path / "sale")
+    assert (tmp_path / "sale" / "img" / "aliados" / "a.webp").exists()

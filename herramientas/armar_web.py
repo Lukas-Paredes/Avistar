@@ -73,6 +73,41 @@ def revisar_fotografos(lista: list[dict], especies: dict[str, dict]) -> list[str
     return errores
 
 
+GRUPOS_ALIADOS = {"guia", "emprendimiento"}
+
+
+def revisar_aliados(lista: list[dict]) -> list[str]:
+    errores = []
+    for n, a in enumerate(lista, 1):
+        quien = a.get("nombre") or f"entrada {n}"
+        for campo in ("nombre", "grupo", "linea", "foto", "enlace", "permiso"):
+            if not a.get(campo):
+                errores.append(f"{quien}: falta «{campo}»")
+        if a.get("grupo") and a["grupo"] not in GRUPOS_ALIADOS:
+            errores.append(f"{quien}: «grupo» es guia o emprendimiento")
+        if len(a.get("linea", "")) > 100:
+            errores.append(f"{quien}: «linea» va en 100 letras o menos")
+        if a.get("enlace") and not re.fullmatch(r"https://[^\s\"<>]+", a["enlace"]):
+            errores.append(f"{quien}: el enlace debe partir con https://")
+        if a.get("foto") and not re.fullmatch(r"aliados/[\w.-]+", a["foto"]):
+            errores.append(f"{quien}: la foto debe estar en web/aliados/")
+        if a.get("permiso") and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", a["permiso"]):
+            errores.append(f"{quien}: «permiso» es la fecha en que aceptó, AAAA-MM-DD")
+    return errores
+
+
+def armar_aliados(lista: list[dict], grupo: str, destino: Path) -> str:
+    e, tarjetas = html.escape, []
+    for a in (x for x in lista if x["grupo"] == grupo):
+        nombre = f"img/{Path(a['foto']).with_suffix('.webp')}"
+        achicar(WEB / a["foto"], destino / nombre, 640)
+        tarjetas.append(f'<a class="foto" href="{e(a["enlace"])}"><figure><img src="{e(nombre)}" alt="" loading="lazy">'
+                        f'<figcaption><b>{e(a["nombre"])}</b>{e(a["linea"])}</figcaption></figure></a>')
+    if len(tarjetas) < 3:
+        tarjetas.append('<a class="foto vacia" href="#conversemos">Este espacio puede ser tuyo</a>')
+    return "".join(tarjetas)
+
+
 def aves_del_mes(presencia: list[dict], lugares: list[str], mes: int, orden: list[str], tope: int = 6) -> dict:
     """Aves «muy probables» de cada lugar. Parte con las dos primeras de `orden` y sigue con las que
     se repiten en menos lugares, para que cada parque muestre lo suyo."""
@@ -196,6 +231,9 @@ def contenidos(destino: Path, con_pajarera: bool) -> dict[str, tuple[str, str, s
     fotografos = leer(WEB / "datos" / "fotografos.json")
     if errores := revisar_fotografos(fotografos, especies):
         raise SystemExit("El muro tiene problemas:\n- " + "\n- ".join(errores))
+    aliados = leer(WEB / "datos" / "aliados.json")
+    if errores := revisar_aliados(aliados):
+        raise SystemExit("Los aliados tienen problemas:\n- " + "\n- ".join(errores))
     if malas := [i for i in conf["aves"] + conf["muro_libre"] if es_delicada(especies[i])]:
         raise SystemExit(f"Aves delicadas en web.json: {malas}")
 
@@ -228,6 +266,10 @@ def contenidos(destino: Path, con_pajarera: bool) -> dict[str, tuple[str, str, s
         "n_aves": str(len(leer(PROCESADOS / "zona_piloto.json")["especies"])),
         "creditos_fotos": "".join(f'<li>{html.escape(especies[i]["nombre_comun"])}: {credito(fotos[i])}</li>'
                                   for i in en_creditos),
+        "aliados_guia": armar_aliados(aliados, "guia", destino),
+        "aliados_emprendimiento": armar_aliados(aliados, "emprendimiento", destino),
+        "intro_aliados": ("Gente que ayuda a que más personas miren aves. Aparecer aquí es gratis." if aliados else
+                          "Estamos partiendo. Los primeros que se sumen aparecen gratis, como aliados fundadores."),
         "regiones": "".join(f"<option>{html.escape(r)}</option>" for r in ORDEN_REGIONES),
         "credito_parque": credito(ficha["foto"]),
     }

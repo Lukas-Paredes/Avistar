@@ -34,4 +34,21 @@ La foto va en `web/fotos/`. El script le borra los metadatos (y con ellos la ubi
 sensible o amenazada, `donde` solo puede ser una región, y el script se detiene si no lo es.
 Las fotos de nidos no van.
 
+## Agregar un aliado
+
+Solo con su sí por escrito, y con una foto que nos haya pasado para esto. Va en `web/aliados/`, y en `datos/aliados.json`:
+
+```json
+{
+  "nombre": "Nombre del negocio",
+  "grupo": "emprendimiento",
+  "linea": "Láminas de aves pintadas en acuarela",
+  "foto": "aliados/nombre.jpg",
+  "enlace": "https://www.instagram.com/sucuenta/",
+  "permiso": "2026-12-28"
+}
+```
+
+`grupo` es `guia` (guías y alojamientos) o `emprendimiento`. No vendemos nada: el enlace lleva a su tienda o Instagram.
+
 Vista de una sola página para revisar en el celular: `python3 herramientas/armar_web.py --vista vista.html`.
