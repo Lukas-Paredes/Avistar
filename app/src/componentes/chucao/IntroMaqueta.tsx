@@ -13,6 +13,7 @@ import { muroDeMuestra } from '../../datos/pajarera';
 import { hojaDelMes } from '../../datos/temporada';
 import { Text } from '../Texto';
 import { CartelMadera } from './CartelMadera';
+import { precargar, sonar } from '../../almacen/Sonidos';
 import { Telon } from './Telon';
 import { t as tr } from '../../i18n';
 
@@ -49,7 +50,9 @@ const CHU = { w: 72.75 * 1.7, h: CHU_IMG_H + PATA, img: CHU_IMG_H, x: 180 - (72.
 const TINTA_PATA = '#372920'; // el mismo café del contorno del chucao de fieltro
 const LH = 690;
 
-export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
+/** esperar: la app de fondo todavía se está armando; la entrada muestra su primer cuadro quieto y no parte hasta que termine. */
+/** appLista: las pantallas de fondo ya están armadas ("Toca para comenzar" espera esto). alArrancar: avisa cuando la animación parte. */
+export function IntroMaqueta({ esperar = false, appLista = true, alArrancar, alTerminar }: { esperar?: boolean; appLista?: boolean; alArrancar?: () => void; alTerminar: () => void }) {
   const { width: W, height: H } = useWindowDimensions();
   const menos = useMenosMovimiento();
   const s = Math.max(W / LW, H / LH); // como "cover": llena la pantalla y recorta lo que sobra
@@ -64,78 +67,85 @@ export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
   const entra = useRef(new Animated.Value(menos ? 0 : -700)).current;
   const salto = useRef(new Animated.Value(0)).current;
   const marca = useRef(new Animated.Value(menos ? 1 : 0)).current;
+  // Balanceo del cartel justo después de caer (grados): se mece y se calma.
+  const cartelGiro = useRef(new Animated.Value(0)).current;
   const tap = useRef(new Animated.Value(menos ? 1 : 0)).current;
   const latido = useRef(new Animated.Value(0)).current;
   const todo = useRef(new Animated.Value(1)).current;
   const [listo, setListo] = useState(menos);
-  const [cargado, setCargado] = useState(false);
   const [dibujado, setDibujado] = useState(false);
+  // Parte recién cuando el primer cuadro ya está en pantalla Y la app de fondo terminó de armarse: así el trabajo
+  // pesado de armar Explorar pasa escondido detrás del primer cuadro quieto (parece la carga), no en medio de la animación
+  // ni al final, antes de "Toca para comenzar" (Lucas, 17 dic: "uno o dos segundos al final que se pega").
+  const arranca = dibujado && !esperar;
+  useEffect(() => { if (arranca) alArrancar?.(); // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [arranca]);
+  useEffect(() => { precargar('chucao'); }, []);
   const saliendo = useRef(false);
   // La entrada se ve entera cada vez (Lucas, 17 dic: el atajo de la segunda vez la cortaba a la mitad).
   // Un toque la salta en cualquier momento una vez que las listas cargaron.
 
-  // Mientras corre la entrada, la app prepara por detrás lo que Explorar necesita (Lucas, 17 dic: "que cargue otras
-  // cosas mientras"): listas del sur, hoja del mes, aves de cada región y el muro de muestra. Va en trozos chicos,
-  // con pausas, para no trabar la animación; si algo falla, se calcula al llegar.
+  // ---------- PARTITURA (segundos desde que empieza a abrirse el telón; Lucas, 18 dic) ----------
+  // 0,0  el telón empieza a abrirse (1 s) · el cielo empieza a aclarar y el sol sube por su hilo (3 s)
+  // 0,6  canta el chucao (grabación real, 3,6 s): es la "previa" de que el títere viene
+  // 1,3  el títere baja colgado de sus hilos (1,6 s) y aterriza a los 2,9
+  // 2,3  cae el cartel AVISTAR y rebota (1,1 s); después se mece y se calma (1,5 s)
+  // 3,3  primer salto del chucao; luego uno cada 4,4 s · aparece "Toca para comenzar" (si la app ya está armada)
+  // Ninguna parte espera al teléfono: todas las esperas van DENTRO de la curva de cada animación (driver nativo).
+  // El `delay` de Animated, las secuencias y los setTimeout corren en JS; si JS está ocupado armando Explorar
+  // llegaban tarde (en la grabación de Lucas el chucao bajó 1,6 s tarde y el salto empezó de golpe).
   useEffect(() => {
-    const mes = mesActual();
-    const pasos: (() => void)[] = [
-      () => { lugaresDelSur(); especiesDelSur(); },
-      () => { hojaDelMes(mes, () => avesParaVerAhora(mes, 20).filter((e) => e.foto && !e.sensible)); },
-      () => { PILOTO.forEach((r) => lugaresDeRegion(r)); },
-      () => { muroDeMuestra(); },
-    ];
-    let i = 0;
-    let tarea: ReturnType<typeof setTimeout>;
-    const siguiente = () => {
-      try { pasos[i]?.(); } catch { /* se calcula después */ }
-      i += 1;
-      if (i < pasos.length) tarea = setTimeout(siguiente, 250);
-      else setCargado(true);
-    };
-    tarea = setTimeout(siguiente, 300);
-    return () => clearTimeout(tarea);
-  }, []);
-
-  useEffect(() => {
-    if (!dibujado || menos) return;
+    if (!arranca || menos) return;
     const nativo = { useNativeDriver: true };
+    const lineal = (t: number) => t;
+    /** Espera `ms` quieto y después recorre `curva` en `dur` ms, todo dentro de una sola animación. */
+    const espera = (ms: number, dur: number, curva: (t: number) => number) => {
+      const d = ms / (ms + dur);
+      return (t: number) => (t < d ? 0 : curva(Math.min(1, (t - d) / (1 - d))));
+    };
+    /** Varios tramos seguidos en una sola animación: [duración, desde, hasta, curva]. Devuelve el valor real (no 0..1),
+     *  así que se usa con toValue 1 partiendo de 0. */
+    const tramos = (partes: [number, number, number, (t: number) => number][]) => {
+      const total = partes.reduce((acc, p) => acc + p[0], 0);
+      return (t: number) => {
+        let x = Math.max(0, Math.min(1, t)) * total;
+        for (const [dur, de, a, curva] of partes) {
+          if (x <= dur) return de + (a - de) * curva(Math.max(0, Math.min(1, x / dur)));
+          x -= dur;
+        }
+        return partes[partes.length - 1][2];
+      };
+    };
     const principal = Animated.parallel([
-      // Todo parte de inmediato: en la revisión cuadro a cuadro, el primer segundo se veía congelado
-      // (el sol subía escondido detrás del cerro y la noche tardaba en aclarar).
-      // La luz (noche que aclara, estrellas que se apagan) cambia continua, sin saltitos: a saltos se veía como lag
-      // (Lucas, 17 dic). El stop motion queda solo para lo que se mueve: sol, nubes y chucao.
-      Animated.timing(noche, { toValue: 0, duration: 3600, delay: 0, easing: Easing.inOut(Easing.quad), ...nativo }),
-      Animated.timing(estrellas, { toValue: 0, duration: 2600, delay: 200, easing: Easing.inOut(Easing.quad), ...nativo }),
-      Animated.timing(sol, { toValue: 0, duration: 3200, delay: 0, easing: cuadros(3200, Easing.bezier(0.3, 0.7, 0.3, 1)), ...nativo }),
-      Animated.timing(entra, { toValue: 0, duration: 1600, delay: 1900, easing: cuadros(1600, Easing.bezier(0.25, 1.25, 0.5, 1)), ...nativo }),
-      Animated.timing(marca, { toValue: 1, duration: 800, delay: 3300, ...nativo }),
-      Animated.timing(tap, { toValue: 1, duration: 600, delay: 3900, ...nativo }),
+      Animated.timing(noche, { toValue: 0, duration: 3000, easing: Easing.inOut(Easing.quad), ...nativo }),
+      Animated.timing(estrellas, { toValue: 0, duration: 2600, easing: espera(200, 2400, Easing.inOut(Easing.quad)), ...nativo }),
+      Animated.timing(sol, { toValue: 0, duration: 2800, easing: cuadros(2800, Easing.bezier(0.3, 0.7, 0.3, 1)), ...nativo }),
+      Animated.timing(entra, { toValue: 0, duration: 2900, easing: cuadros(2900, espera(1300, 1600, Easing.bezier(0.25, 1.25, 0.5, 1))), ...nativo }),
+      // El cartel cae colgado de sus hilos y rebota al llegar; después se balancea y se calma (grados).
+      Animated.timing(marca, { toValue: 1, duration: 3400, easing: espera(2300, 1100, Easing.bounce), ...nativo }),
+      Animated.timing(cartelGiro, { toValue: 1, duration: 4900, easing: tramos([
+        [3400, 0, 0, lineal], [260, 0, 2.5, Easing.out(Easing.quad)], [420, 2.5, -1.8, Easing.inOut(Easing.sin)],
+        [420, -1.8, 1, Easing.inOut(Easing.sin)], [400, 1, 0, Easing.inOut(Easing.sin)]]), ...nativo }),
+      Animated.timing(tap, { toValue: 1, duration: 3900, easing: espera(3300, 600, lineal), ...nativo }),
     ]);
-    const meceLoop = Animated.loop(Animated.sequence([
-      Animated.timing(mece, { toValue: 1, duration: 4500, easing: cuadros(4500, Easing.inOut(Easing.sin)), ...nativo }),
-      Animated.timing(mece, { toValue: 0, duration: 4500, easing: cuadros(4500, Easing.inOut(Easing.sin)), ...nativo }),
-    ]));
-    const saltoLoop = Animated.loop(Animated.sequence([
-      Animated.delay(2100),
-      Animated.timing(salto, { toValue: -26, duration: 330, easing: cuadros(330, Easing.out(Easing.quad)), ...nativo }),
-      Animated.timing(salto, { toValue: 0, duration: 330, easing: cuadros(330, Easing.in(Easing.quad)), ...nativo }),
-      Animated.timing(salto, { toValue: -8, duration: 170, easing: cuadros(170, Easing.out(Easing.quad)), ...nativo }),
-      Animated.timing(salto, { toValue: 0, duration: 250, easing: cuadros(250, Easing.in(Easing.quad)), ...nativo }),
-    ]));
-    const mece2Loop = Animated.loop(Animated.sequence([
-      Animated.timing(mece2, { toValue: 1, duration: 3300, easing: cuadros(3300, Easing.inOut(Easing.sin)), ...nativo }),
-      Animated.timing(mece2, { toValue: -1, duration: 3300, easing: cuadros(3300, Easing.inOut(Easing.sin)), ...nativo }),
-    ]));
+    // Los vaivenes y el salto son UNA animación cada uno que se repite en el hilo nativo (sin secuencias en JS).
+    const vaiven = (t: number) => 0.5 - 0.5 * Math.cos(2 * Math.PI * t); // 0 → 1 → 0
+    const meceLoop = Animated.loop(Animated.timing(mece, { toValue: 1, duration: 9000, easing: cuadros(9000, vaiven), ...nativo }), { iterations: -1 });
+    const mece2Loop = Animated.loop(Animated.timing(mece2, { toValue: 1, duration: 6600, easing: cuadros(6600, (t) => Math.sin(2 * Math.PI * t)), ...nativo }), { iterations: -1 });
+    const saltoLoop = Animated.loop(Animated.timing(salto, { toValue: 1, duration: 3300 + 1080, easing: cuadros(4380, tramos([
+      [3300, 0, 0, lineal], [330, 0, -26, Easing.out(Easing.quad)], [330, -26, 0, Easing.in(Easing.quad)],
+      [170, 0, -8, Easing.out(Easing.quad)], [250, -8, 0, Easing.in(Easing.quad)]])), ...nativo }), { iterations: -1 });
     principal.start(() => setListo(true));
     meceLoop.start();
     mece2Loop.start();
-    const t = setTimeout(() => saltoLoop.start(), 3500);
-    return () => { principal.stop(); meceLoop.stop(); mece2Loop.stop(); saltoLoop.stop(); clearTimeout(t); };
+    saltoLoop.start();
+    // El canto parte a los 0,6 s, antes de que la app empiece a armarse (a los 1,2 s), así no se atrasa.
+    const t2 = setTimeout(() => sonar('chucao'), 600);
+    return () => { principal.stop(); meceLoop.stop(); mece2Loop.stop(); saltoLoop.stop(); clearTimeout(t2); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dibujado, menos]);
+  }, [arranca, menos]);
 
-  const puede = listo && cargado;
+  const puede = listo && appLista;
   useEffect(() => {
     if (!puede || menos) return;
     const loop = Animated.loop(Animated.sequence([
@@ -231,10 +241,11 @@ export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
           <Animated.View pointerEvents="none" style={[capa, { backgroundColor: '#1B2240', opacity: noche }]} />
           <Animated.Image source={CAPAS.estrellas} style={[capa, { opacity: estrellas }]} />
         </View>
-        <Telon ancho={W} alto={H} quieto={menos} />
+        <Telon ancho={W} alto={H} quieto={menos} abrir={arranca} />
         {/* El cartel de madera baja colgado de sus hilos y se mece un poquito, como el chucao. */}
-        <Animated.View pointerEvents="none" style={{ position: 'absolute', top: H * 0.08, left: 0, right: 0, alignItems: 'center', opacity: marca,
-          transform: [{ translateY: marca.interpolate({ inputRange: [0, 1], outputRange: [-H * 0.3, 0] }) }, { rotate: giroSol }] }}>
+        <Animated.View pointerEvents="none" style={{ position: 'absolute', top: H * 0.135, left: 0, right: 0, alignItems: 'center',
+          transform: [{ translateY: marca.interpolate({ inputRange: [0, 1], outputRange: [-H * 0.4, 0] }) },
+            { rotate: cartelGiro.interpolate({ inputRange: [-3, 3], outputRange: ['-3deg', '3deg'] }) }, { rotate: giroSol }] }}>
           <CartelMadera hilo={HILO} alturaHilo={H} />
         </Animated.View>
         <Animated.View pointerEvents="none" style={{ position: 'absolute', bottom: Math.max(28, H * 0.04), left: 0, right: 0, alignItems: 'center',

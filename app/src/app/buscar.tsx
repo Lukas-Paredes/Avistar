@@ -140,7 +140,7 @@ export default function Explorar() {
             const ids = especiesDeRegion(r);
             return (
               <Pressable key={r} onPress={() => router.push(`/region/${slug(r)}`)} accessibilityRole="button"
-                accessibilityLabel={tr(`${nombreCorto(r)}, ${n} lugares, ${ids.size} aves${km != null ? `, ${textoDistancia(km)}` : ''}`)}
+                accessibilityLabel={tr(`${nombreCorto(r)}, ${n} sitios de avistamiento, ${ids.size} aves${km != null ? `, ${textoDistancia(km)}` : ''}`)}
                 style={({ pressed }) => ({ height: 168, borderRadius: 22, overflow: 'hidden', backgroundColor: color.osc, opacity: pressed ? 0.9 : 1 })}>
                 {f && <Image source={f} recyclingKey={claveFoto(f)} style={{ position: 'absolute', width: '100%', height: '100%' }} contentFit="cover" />}
                 {km != null && (
@@ -152,7 +152,7 @@ export default function Explorar() {
                 )}
                 <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingVertical: 10, paddingHorizontal: 14, backgroundColor: `${color.osc}D9` }}>
                   <Text style={{ fontSize: 24, fontWeight: '800', color: '#FFFFFF' }}>{nombreCorto(r)}</Text>
-                  <Text style={{ fontSize: 13, color: '#FFFFFF' }}>{ids.size} aves · {n} lugares</Text>
+                  <Text style={{ fontSize: 13, color: '#FFFFFF' }}>{ids.size} aves · {n} sitios de avistamiento</Text>
                 </View>
               </Pressable>
             );
@@ -187,11 +187,11 @@ export default function Explorar() {
             const v = [...ids].filter((id) => vistas.has(id)).length;
             return (
               <Pressable key={r} onPress={() => router.push(`/region/${slug(r)}`)} accessibilityRole="button"
-                accessibilityLabel={tr(`${nombreCorto(r)}, ${n} lugares, ${v} de ${ids.size} aves vistas`)}
+                accessibilityLabel={tr(`${nombreCorto(r)}, ${n} sitios de avistamiento, ${v} de ${ids.size} aves vistas`)}
                 style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 52, paddingHorizontal: 14, borderBottomWidth: 1, borderColor: color.borde }}>
                 <Text style={{ flex: 1, fontSize: 16, fontWeight: '700', color: color.texto }}>{nombreCorto(r)}</Text>
                 <Text style={{ fontSize: 13, color: color.textoSuave }}>
-                  {distancias ? `${textoDistancia(kmRegion(r))} · ` : ''}{ids.size} aves · {n} {n === 1 ? 'lugar' : 'lugares'}
+                  {distancias ? `${textoDistancia(kmRegion(r))} · ` : ''}{ids.size} aves · {n} {n === 1 ? 'sitio de avistamiento' : 'sitios de avistamiento'}
                 </Text>
                 <Ionicons name="chevron-forward" size={18} color={color.bosque} />
               </Pressable>

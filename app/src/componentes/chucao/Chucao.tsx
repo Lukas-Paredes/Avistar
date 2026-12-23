@@ -4,13 +4,14 @@
 // - tinta: un solo color (encabezado, sello de compartir).
 // Poses: parado, alerta, celebra, durmiendo. Animaciones suaves y opcionales; nada se mueve con "Reducir movimiento".
 import { useEffect, useId, useRef, useState } from 'react';
-import { Animated, Easing, View, type ViewStyle } from 'react-native';
+import { Animated, Easing, Image, View, type ViewStyle } from 'react-native';
 import Svg, { Circle, ClipPath, Defs, Ellipse, G, Path } from 'react-native-svg';
 import { useMenosMovimiento } from '../../almacen/MenosMovimiento';
 import { temaActual } from '../../tema';
 import { Text } from '../Texto';
-import formas from './formas.json';
 import { t as tr } from '../../i18n';
+import formas from './formas.json';
+import { IMAGENES_CHUCAO } from './imagenes';
 
 const C = formas.chucao;
 export type Pose = keyof typeof C.poses;
@@ -102,9 +103,27 @@ export function Chucao({
   const t = (k: keyof typeof C.trajes.natural) => tinta ?? col![k];
   const e = C.ojo;
 
+  const caja = [{ width: tamano, height: tamano, transform: animacion === 'buscar' || !animacion ? transform : [...transform, { scaleX: giro }] }, style];
+  const acc = { accessible: !!etiqueta, accessibilityLabel: etiqueta ? tr(etiqueta) : undefined, importantForAccessibility: (etiqueta ? 'yes' : 'no-hide-descendants') as 'yes' | 'no-hide-descendants' };
+
+  if (!tinta) {
+    // Con colores va como imagen (scripts/dibujar-chucao.js): en Android el dibujo vectorial salía como un huevo gris.
+    // Dos imágenes (ojo abierto y cerrado) siempre montadas, para que el parpadeo no cargue nada.
+    const trajeReal = traje === 'plumaje' ? trajeDelPlumaje() : traje;
+    const base = `${trajeReal === 'chucao' ? 'natural' : trajeReal}-${pose}`;
+    const abierto = IMAGENES_CHUCAO[`${base}-abierto`];
+    const cerradoImg = IMAGENES_CHUCAO[`${base}-cerrado`] ?? abierto;
+    const img = { position: 'absolute' as const, left: 0, top: 0, width: tamano, height: tamano };
+    return (
+      <Animated.View style={caja} {...acc}>
+        {patas && <Image source={IMAGENES_CHUCAO[esOscuro(fondo) ? 'patas-oscuro' : 'patas-claro']} style={img} fadeDuration={0} />}
+        <Image source={cerrado ? cerradoImg : abierto} style={img} fadeDuration={0} />
+      </Animated.View>
+    );
+  }
+
   return (
-    <Animated.View style={[{ width: tamano, height: tamano, transform: animacion === 'buscar' || !animacion ? transform : [...transform, { scaleX: giro }] }, style]}
-      accessible={!!etiqueta} accessibilityLabel={tr(etiqueta)} importantForAccessibility={etiqueta ? 'yes' : 'no-hide-descendants'}>
+    <Animated.View style={caja} {...acc}>
       <Svg width={tamano} height={tamano} viewBox="0 0 100 100">
         <Defs><ClipPath id={id}><Path d={C.cuerpo} /></ClipPath></Defs>
         <G transform="translate(5 5) scale(0.9)">

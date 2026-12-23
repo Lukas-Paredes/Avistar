@@ -20,6 +20,7 @@ import { FranjaPlumaje } from '../../componentes/Marca';
 import { FotoAve } from '../../componentes/FotoAve';
 import { especie, lugar as lugarPorId, MESES, mesMin, mesActual, TEXTO_NIVEL, textoDe } from '../../datos';
 import { nombreCortoLugar } from '../../componentes/Papel';
+import type { Lugar } from '../../datos/tipos';
 import { dondeVerAve, esIsla, nombreCorto, PILOTO, regionDe, regionesDe, soloCerca } from '../../datos/explorar';
 import { usePrefs } from '../../almacen/Preferencias';
 import { descripcionCorta } from '../../datos/pistas';
@@ -89,6 +90,14 @@ export default function FichaAve() {
   const conKm = (lista: typeof donde) => (distancias ? lista.map((d) => ({ ...d, km: distancias.get(d.lugar.properties.id) ?? Infinity }))
     .filter((d) => d.km < Infinity).sort((a, b) => a.km - b.km) : []);
   const probablesMes = esteMes.filter((d) => d.porMes[mes - 1] !== 'rara');
+  // Lucas (18 dic): "salen humedales típicos, pero parques recomendados también". Entre los primeros que se muestran
+  // va siempre al menos un parque nacional si lo hay en la lista (reemplaza al último).
+  const conParque = <T extends { lugar: Lugar }>(lista: T[], n: number): T[] => {
+    const primeros = lista.slice(0, n);
+    if (primeros.some((d) => d.lugar.properties.tipo === 'parque')) return primeros;
+    const parque = lista.slice(n).find((d) => d.lugar.properties.tipo === 'parque');
+    return parque ? [...primeros.slice(0, Math.max(0, n - 1)), parque] : primeros;
+  };
   const cercanos = conKm(probablesMes.length ? probablesMes : esteMes.length ? esteMes : cercaYa);
   const masCerca = cercanos[0];
   const chile = e.conservacion.chile?.categoria;
@@ -206,8 +215,8 @@ export default function FichaAve() {
             ) : (
               <View style={{ flex: 1, minHeight: 64, backgroundColor: color.tarjeta, borderWidth: 1.5, borderColor: color.osc, borderRadius: 4, paddingHorizontal: 12, paddingVertical: 8, justifyContent: 'center',
                 shadowColor: color.osc, shadowOffset: { width: 3, height: 3 }, shadowOpacity: 1, shadowRadius: 0, elevation: 3 }}>
-                <Text style={{ fontSize: 20, fontWeight: '800', color: color.texto }}>{esteMes.length} {esteMes.length === 1 ? 'lugar' : 'lugares'}</Text>
-                <Text style={{ fontSize: 12, color: color.textoSuave }}>{distancias ? 'cerca de ti este mes' : `en ${zona} este mes`}</Text>
+                <Text style={{ fontSize: 20, fontWeight: '800', color: color.texto }}>{esteMes.length} {esteMes.length === 1 ? 'sitio' : 'sitios'}</Text>
+                <Text style={{ fontSize: 12, color: color.textoSuave }}>{distancias ? 'de avistamiento cerca de ti este mes' : `de avistamiento en ${zona} este mes`}</Text>
               </View>
             )}
           </View>
@@ -217,7 +226,7 @@ export default function FichaAve() {
               <Text style={{ fontSize: 14, fontWeight: '700', color: color.texto }}>
                 {esteMes.length ? `Más cerca de ti en ${mesMin(mes - 1)}` : 'Más cerca de ti (en otros meses)'}
               </Text>
-              {cercanos.slice(0, 3).map((d) => {
+              {conParque(cercanos, 3).map((d) => {
                 const n = d.porMes[mes - 1];
                 return (
                   <Pressable key={d.lugar.properties.id} onPress={() => router.push(`/lugar/${d.lugar.properties.id}`)} accessibilityRole="button"
@@ -240,11 +249,11 @@ export default function FichaAve() {
                   <Text style={{ fontSize: 14, fontWeight: '700', color: color.texto }}>Muy probable en {mesMin(mes - 1)} en {zona}</Text>
                   {/* Antes eran cápsulas con nombres; ahora baldosas de papel con la foto del parque. */}
                   <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-                    {muyProbable.slice(0, 6).map((d) => (
+                    {conParque(muyProbable, 6).map((d) => (
                       <Baldosa key={d.lugar.properties.id} lugar={d.lugar} titulo={nombreCortoLugar(d.lugar)} detalle={nombreCorto(regionDe(d.lugar))}
                         onPress={() => router.push(`/lugar/${d.lugar.properties.id}`)} />
                     ))}
-                    {muyProbable.slice(0, 6).length % 3 !== 0 && Array.from({ length: 3 - (muyProbable.slice(0, 6).length % 3) }, (_, k) => <View key={k} style={{ width: '30%', flexGrow: 1, maxWidth: '33%' }} />)}
+                    {conParque(muyProbable, 6).length % 3 !== 0 && Array.from({ length: 3 - (conParque(muyProbable, 6).length % 3) }, (_, k) => <View key={k} style={{ width: '30%', flexGrow: 1, maxWidth: '33%' }} />)}
                   </View>
                 </>
               )}
@@ -256,9 +265,25 @@ export default function FichaAve() {
           )}
 
           <Text style={{ fontSize: 18, fontWeight: '800', color: color.texto }} accessibilityRole="header">Dónde encontrarla</Text>
+          {/* Leyenda chiquitita de los colorcitos de los meses (Lucas, 18 dic: "que te explique los colorcitos, arriba, sin mucho espacio"). */}
+          {donde.length > 0 && (
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 10, marginTop: -4 }}
+              accessible accessibilityLabel={tr('Colores de los meses: muy probable, a veces, rara, sin registros')}>
+              {([['muy_probable', 1], ['a_veces', 1], ['rara', 0.6]] as const).map(([n, op]) => (
+                <View key={n} style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+                  <View style={{ width: 10, height: 10, borderRadius: 2, backgroundColor: nivelColor[n], opacity: op }} />
+                  <Text style={{ fontSize: 11, color: color.textoSuave }}>{TEXTO_NIVEL[n]}</Text>
+                </View>
+              ))}
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+                <View style={{ width: 10, height: 10, borderRadius: 2, backgroundColor: color.borde }} />
+                <Text style={{ fontSize: 11, color: color.textoSuave }}>Sin registros</Text>
+              </View>
+            </View>
+          )}
           {e.sensible && <Text style={{ fontSize: 14, color: color.textoSuave }}>Ave sensible: mostramos solo el parque, nunca el punto exacto. Mírala de lejos.</Text>}
           {donde.length === 0 && <Text style={{ fontSize: 15, color: color.textoSuave }}>Todavía no hay registros abiertos de esta ave en los lugares del mapa.</Text>}
-          {(masLugares ? donde : donde.slice(0, 3)).map((d) => (
+          {(masLugares ? donde : conParque(donde, 3)).map((d) => (
             <Pressable key={d.lugar.properties.id} onPress={() => router.push(`/lugar/${d.lugar.properties.id}`)} accessibilityRole="button"
               accessibilityLabel={tr(`${d.lugar.properties.nombre}, ${TEXTO_NIVEL[d.mejorNivel]}`)}
               style={{ marginBottom: 2 }}>
@@ -278,7 +303,7 @@ export default function FichaAve() {
           ))}
           {donde.length > 3 && (
             <Pressable onPress={() => setMasLugares(!masLugares)} accessibilityRole="button" style={{ minHeight: 48, justifyContent: 'center' }}>
-              <Text style={{ color: color.bosque, fontWeight: '700' }}>{masLugares ? 'Ver menos' : `Ver los ${donde.length} lugares de Chile`}</Text>
+              <Text style={{ color: color.bosque, fontWeight: '700' }}>{masLugares ? 'Ver menos' : `Ver los ${donde.length} sitios de avistamiento de Chile`}</Text>
             </Pressable>
           )}
 

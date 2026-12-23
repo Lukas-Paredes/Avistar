@@ -2,7 +2,7 @@
 // la misma píldora Explorar / Mi álbum / Pajarera y el botón amarillo de marcar (decisión del equipo, 16 dic).
 // En tareas (marcar, ¿Qué ave es?, cámara) no va barra: arriba queda una ✕ (BotonCerrar).
 import { Ionicons } from '@expo/vector-icons';
-import { router, type Href } from 'expo-router';
+import { router, usePathname, type Href } from 'expo-router';
 import { Platform, Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { color } from '../tema';
@@ -26,20 +26,23 @@ export function irAPestana(ruta: Href) {
   router.navigate(ruta);
 }
 
-export function BarraAbajo({ marcar, etiquetaMarcar = 'Marcar', nota }: { marcar: () => void; etiquetaMarcar?: string; nota?: string }) {
+export function BarraAbajo({ marcar, etiquetaMarcar = 'Marcar', nota, actual }: { marcar: () => void; etiquetaMarcar?: string; nota?: string; actual?: string }) {
   const insets = useSafeAreaInsets();
   return (
     <View style={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: Math.max(insets.bottom, 0) + 12, backgroundColor: color.fondo, gap: 6 }}>
       {nota && <Text style={{ fontSize: 12, color: color.textoSuave, textAlign: 'center' }}>{nota}</Text>}
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
         <View accessibilityRole="tablist" style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: color.tarjeta, borderRadius: 999, padding: 6, gap: 2, ...sombra }}>
-          {PESTANAS.map((p) => (
-            <Pressable key={p.titulo} onPress={() => irAPestana(p.ruta)} accessibilityRole="tab" accessibilityState={{ selected: false }} accessibilityLabel={tr(p.titulo)}
-              style={{ minWidth: 48, minHeight: 48, borderRadius: 999, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8 }}>
-              <Ionicons name={p.icono} size={20} color={color.textoSuave} />
-              <Text style={{ color: color.textoSuave, fontWeight: '600', fontSize: 10, lineHeight: 12 }} numberOfLines={1}>{p.corto}</Text>
-            </Pressable>
-          ))}
+          {PESTANAS.map((p) => {
+            const activa = p.ruta === actual;
+            return (
+              <Pressable key={p.titulo} onPress={() => irAPestana(p.ruta)} accessibilityRole="tab" accessibilityState={{ selected: activa }} accessibilityLabel={tr(p.titulo)}
+                style={{ minWidth: 48, minHeight: 48, borderRadius: 999, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8, backgroundColor: activa ? color.osc : 'transparent' }}>
+                <Ionicons name={p.icono} size={20} color={activa ? '#FFFFFF' : color.textoSuave} />
+                <Text style={{ color: activa ? '#FFFFFF' : color.textoSuave, fontWeight: activa ? '800' : '600', fontSize: 10, lineHeight: 12 }} numberOfLines={1}>{p.corto}</Text>
+              </Pressable>
+            );
+          })}
         </View>
         <Pressable onPress={marcar} accessibilityRole="button" accessibilityLabel={tr(etiquetaMarcar)}
           style={({ pressed }) => ({ flex: 1, height: 60, paddingHorizontal: 14, borderRadius: 30, backgroundColor: color.acento, borderWidth: 1.5, borderColor: color.osc,
@@ -70,4 +73,17 @@ export function BotonCerrar() {
       <Ionicons name="close" size={30} color={color.texto} />
     </Pressable>
   );
+}
+
+// Pantallas donde la barra NO va: tareas y pantallas a pantalla completa (marcar, ¿Qué ave es?, bienvenida, historia,
+// mundo del álbum, logro, modo terreno, compartir) y las dos que ya traen su propia barra con "Marcar aquí" (ave, lugar).
+const SIN_BARRA = [/^\/anotar/, /^\/identificar/, /^\/bienvenida/, /^\/historia\//, /^\/aves\//, /^\/logro\//, /^\/terreno\//, /^\/compartir\//, /^\/ave\//, /^\/lugar\//];
+
+/** Barra siempre abajo, en todas las pantallas (Lucas, 18 dic: "como Instagram, para saltar de una sección a otra").
+ *  Resalta la sección en la que estás. */
+export function BarraGlobal() {
+  const ruta = usePathname();
+  if (SIN_BARRA.some((r) => r.test(ruta))) return null;
+  const actual = ruta === '/' || ruta === '/index' ? '/' : ruta.startsWith('/album') ? '/album' : ruta.startsWith('/pajarera') ? '/pajarera' : undefined;
+  return <BarraAbajo marcar={() => router.push('/anotar')} actual={actual} />;
 }
