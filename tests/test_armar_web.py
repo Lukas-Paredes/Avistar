@@ -77,6 +77,15 @@ def test_con_servidor_la_privacidad_lo_dice(sitio_con_pajarera):
     assert not (sitio_con_pajarera / "pajarera-demo.js").exists()
 
 
+def test_la_web_solo_carga_lo_suyo(sitio, sitio_con_pajarera):
+    for carpeta, conecta in ((sitio, "'none'"), (sitio_con_pajarera, "https://ejemplo.supabase.co")):
+        for p in carpeta.glob("*.html"):
+            texto = p.read_text(encoding="utf-8")
+            assert "script-src 'self';" in texto and f"connect-src {conecta};" in texto
+            # Con esa regla, un script o un onclick escrito en la página no correría.
+            assert not re.search(r"<script(?![^>]*(?:src=|application/json))|<[^>]+\son\w+=", texto), p.name
+
+
 @pytest.mark.parametrize("clave", ["sb_secret_abc", "eyJhbGciOiJIUzI1NiJ9.x.y", ""])
 def test_nunca_publica_una_llave_secreta(clave, tmp_path, monkeypatch):
     (tmp_path / "datos").mkdir()
