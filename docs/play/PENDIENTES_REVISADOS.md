@@ -22,4 +22,5 @@
 
 ## Por decidir
 
-- **La Pajarera** hoy muestra personas y fotos de ejemplo. Está avisado en pantalla, pero en la tienda puede parecer una función sin terminar, y Google puede rechazar por eso.
+- **La Pajarera.** La muestra tenía personas y fotos inventadas, y Google puede verla como una función sin terminar. Por ahora la pestaña dice "Muy pronto" y Explorar no muestra esas fotos (`VER_MUESTRA` en `app/src/datos/pajarera.ts`). Lucas confirma.
+- **Identificador de la app.** Es `cl.avistar.app` y no se puede cambiar después de subirla a Google. Solo se ve en la dirección de la tienda. El dominio avistar.cl es de otra empresa (Avistar SpA), así que conviene decidirlo antes de la primera subida.

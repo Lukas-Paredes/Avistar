@@ -105,6 +105,6 @@ Photos in the screenshots (cropped): Haplochromis, Suemili, Mauricio Peñaloza, 
 | Gráfico destacado | `graficos/destacado-es.jpg` y `destacado-en.jpg` | 1024 × 500 |
 | Capturas de teléfono (6 por idioma) | `graficos/es/` y `graficos/en/`, en orden | 1080 × 1920 |
 
-Las capturas son pantallas reales de la app con avistamientos de prueba y fecha de enero. No muestran La Pajarera, porque hoy es una muestra con personas inventadas.
+Las capturas son pantallas reales de la app con avistamientos de prueba y fecha de enero.
 
 Google pide marcar las imágenes hechas con IA. El chucao, el ícono y el gráfico destacado se dibujaron con ayuda de IA: **márcalos**. Las capturas son de la app y no llevan la marca.
