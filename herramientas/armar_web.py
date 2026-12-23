@@ -351,7 +351,7 @@ def armar(destino: Path = SALIDA) -> Path:
     servidor = leer_servidor()
     guiones = '<script src="web.js"></script>'
     nube = f" {servidor['url']}" if servidor else ""
-    conecta = nube.strip() or "'none'"
+    conecta = f"'self'{nube}" if servidor else "'none'"  # 'self' es por donde.json
     # Lista cerrada de lo que la página puede cargar: aunque alguien lograra colar código, el navegador no lo corre.
     csp = (f"default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; "
            f"img-src 'self' data: blob:{nube}; connect-src {conecta}; base-uri 'none'; form-action 'none'")

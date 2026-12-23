@@ -106,7 +106,7 @@ def test_con_servidor_la_privacidad_lo_dice(sitio_con_pajarera):
 
 
 def test_la_web_solo_carga_lo_suyo(sitio, sitio_con_pajarera):
-    for carpeta, conecta in ((sitio, "'none'"), (sitio_con_pajarera, "https://ejemplo.supabase.co")):
+    for carpeta, conecta in ((sitio, "'none'"), (sitio_con_pajarera, "'self' https://ejemplo.supabase.co")):
         for p in carpeta.glob("*.html"):
             texto = p.read_text(encoding="utf-8")
             assert "script-src 'self';" in texto and f"connect-src {conecta};" in texto
