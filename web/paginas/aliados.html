@@ -1,5 +1,5 @@
 <!-- titulo: Aliados de Avistar -->
-<!-- descripcion: Fotógrafos, guías de naturaleza, alojamientos y emprendimientos que son parte de Avistar, y cómo sumarte. -->
+<!-- descripcion: Fotógrafos, guías de naturaleza, hoteles, restaurantes e ilustradores que son parte de Avistar, y cómo sumarte. -->
 <section class="banda niebla">
   <h1 style="font-size:clamp(42px,7vw,68px);max-width:14em">Las aves dan la razón para viajar. Tú recibes a la gente.</h1>
   <p class="bajada">Avistar muestra qué aves se pueden ver en cada parque del sur según el mes. Quien arma su salida necesita dónde dormir, con quién ir y cómo reservar.</p>
@@ -14,7 +14,7 @@
 <section class="banda">
   <h2>Para quién es</h2>
   <div class="tres">
-    <div><h3>Alojamientos</h3><p>Hoteles, lodges y cabañas cerca de un parque. Tus huéspedes saben qué aves tienen al lado, también fuera del verano.</p></div>
+    <div><h3>Hoteles y restaurantes</h3><p>Dónde dormir y comer cerca de un parque. Tus clientes saben qué aves tienen al lado, también fuera del verano.</p></div>
     <div><h3>Guías de naturaleza</h3><p>Aves, pudúes, ballenas, bosque o lo que muestres. Apareces en los parques donde trabajas, con enlace directo a tu WhatsApp o tu página.</p></div>
     <div><h3>Plataformas de reserva</h3><p>La reserva se hace en tu sitio. Avistar no vende entradas ni alojamiento: te manda a quienes ya eligieron dónde ir.</p></div>
   </div>
@@ -25,11 +25,14 @@
   <p class="bajada">{{intro_aliados}}</p>
   <h3 class="grupo">Fotógrafos</h3>
   <p>Comparten sus fotos de aves con su nombre y su cuenta. <a href="fotografos.html">Ver el muro</a></p>
-  <h3 class="grupo">Guías de naturaleza y alojamientos</h3>
+  <h3 class="grupo">Guías de naturaleza</h3>
   <p>Salidas para ver aves y otros animales del sur, siempre de lejos y sin atraerlos.</p>
   <div class="red">{{aliados_guia}}</div>
-  <h3 class="grupo">Emprendimientos</h3>
-  <p>Ilustración, artesanía y productos de aves. Compras directo con quien los hace.</p>
+  <h3 class="grupo">Dónde dormir y comer</h3>
+  <p>Hoteles, cabañas y restaurantes cerca de los parques.</p>
+  <div class="red">{{aliados_alojamiento}}{{aliados_restaurante}}</div>
+  <h3 class="grupo">Ilustradores y emprendimientos</h3>
+  <p>Dibujos, libros, artesanía y productos de aves. Compras directo con quien los hace.</p>
   <div class="red">{{aliados_emprendimiento}}</div>
 </section>
 
@@ -44,6 +47,8 @@
     <div>
       <h2>Así te verían</h2>
       <p class="bajada">Al final de la página de cada parque, después de sus aves. Pocos por lugar y siempre marcado como patrocinado.</p>
+      <p class="bajada">Los primeros 10 guías, hoteles y restaurantes lo usan gratis por tres meses. Después se paga, y te decimos el precio antes.</p>
+      <p class="bajada">No seguimos a nadie. Quien llega te dice «vengo de Avistar» y tú llevas la cuenta.</p>
       <p class="nota">Ejemplo de diseño. Todavía no está en la app: la estamos armando con los primeros aliados.</p>
     </div>
   </div>
@@ -61,21 +66,8 @@
   </div>
 </section>
 
-<section class="banda" id="conversemos">
-  <div class="par" style="align-items:start">
-    <div>
-      <h2>Conversemos</h2>
-      <p class="bajada">Buscamos a los primeros alojamientos, guías de naturaleza, plataformas y emprendimientos, y también a instituciones que apoyen el turismo de naturaleza en el sur.</p>
-      <p class="bajada">Llena esto y te armamos el mensaje para mandarlo a <a href="https://www.instagram.com/avistar.app/">@avistar.app</a>. La página no guarda lo que escribes.</p>
-    </div>
-    <form class="arma" data-arma="aliado">
-      <label for="a-nombre">Tu nombre<input id="a-nombre" name="nombre" autocomplete="name" required></label>
-      <label for="a-negocio">Negocio o institución<input id="a-negocio" name="negocio" autocomplete="organization" required></label>
-      <label for="a-tipo">Qué haces<select id="a-tipo" name="tipo"><option>Alojamiento</option><option>Guía de naturaleza o tours</option><option>Ilustración, artesanía o productos</option><option>Plataforma de reserva</option><option>Institución o fondo</option><option>Otro</option></select></label>
-      <label for="a-comuna">Comuna<input id="a-comuna" name="comuna" required></label>
-      <output></output>
-      <div class="botones"><button class="boton" type="submit">Copiar mensaje</button><a class="boton claro" href="https://www.instagram.com/avistar.app/">Abrir Instagram</a></div>
-      <p role="status"></p>
-    </form>
-  </div>
+<section class="banda">
+  <h2>¿Te sumas?</h2>
+  <p class="bajada">Buscamos a los primeros guías, hoteles, restaurantes e ilustradores, y a parques e instituciones del sur.</p>
+  <div class="botones"><a class="boton" href="sumate.html">Súmate</a></div>
 </section>

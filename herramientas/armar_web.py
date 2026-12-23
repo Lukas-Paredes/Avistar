@@ -36,7 +36,7 @@ REGIONES = set(ORDEN_REGIONES)
 OCULTAS = {"misfotos", "revisar"}
 # Versión de los términos que acepta quien publica en La Pajarera. Cambiarla cuando cambie lo que se autoriza.
 TERMINOS = "2026-12-23"
-MENU = [("index", "Inicio"), ("fotografos", "Fotógrafos"), ("aliados", "Aliados")]
+MENU = [("index", "Inicio"), ("fotografos", "Fotógrafos"), ("aliados", "Aliados"), ("sumate", "Súmate")]
 
 
 def leer(ruta: Path):
@@ -73,7 +73,9 @@ def revisar_fotografos(lista: list[dict], especies: dict[str, dict]) -> list[str
     return errores
 
 
-GRUPOS_ALIADOS = {"guia", "emprendimiento"}
+# Grupo de cada aliado → palabra de su sello.
+GRUPOS_ALIADOS = {"guia": "GUÍA", "alojamiento": "ALIADO", "restaurante": "ALIADO",
+                  "emprendimiento": "ALIADO"}
 
 
 def revisar_aliados(lista: list[dict]) -> list[str]:
@@ -84,7 +86,7 @@ def revisar_aliados(lista: list[dict]) -> list[str]:
             if not a.get(campo):
                 errores.append(f"{quien}: falta «{campo}»")
         if a.get("grupo") and a["grupo"] not in GRUPOS_ALIADOS:
-            errores.append(f"{quien}: «grupo» es guia o emprendimiento")
+            errores.append(f"{quien}: «grupo» es {", ".join(GRUPOS_ALIADOS)}")
         if len(a.get("linea", "")) > 100:
             errores.append(f"{quien}: «linea» va en 100 letras o menos")
         if a.get("enlace") and not re.fullmatch(r"https://[^\s\"<>]+", a["enlace"]):
@@ -98,13 +100,14 @@ def revisar_aliados(lista: list[dict]) -> list[str]:
 
 def armar_aliados(lista: list[dict], grupo: str, destino: Path) -> str:
     e, tarjetas = html.escape, []
-    for a in (x for x in lista if x["grupo"] == grupo):
+    for n, a in enumerate(x for x in lista if x["grupo"] == grupo):
+        acredita = f'<br>{e(a["acredita"])}' if a.get("acredita") else ""
         nombre = f"img/{Path(a['foto']).with_suffix('.webp')}"
         achicar(WEB / a["foto"], destino / nombre, 640)
-        tarjetas.append(f'<a class="foto" href="{e(a["enlace"])}"><figure><img src="{e(nombre)}" alt="" loading="lazy">'
-                        f'<figcaption><b>{e(a["nombre"])}</b>{e(a["linea"])}</figcaption></figure></a>')
-    if len(tarjetas) < 3:
-        tarjetas.append('<a class="foto vacia" href="#conversemos">Este espacio puede ser tuyo</a>')
+        tarjetas.append(f'<a class="foto" href="{e(a["enlace"])}">{sello(f"{grupo}{n}", GRUPOS_ALIADOS[grupo])}<figure><img src="{e(nombre)}" alt="" loading="lazy">'
+                        f'<figcaption><b>{e(a["nombre"])}</b>{e(a["linea"])}{acredita}</figcaption></figure></a>')
+    if len(tarjetas) < 3 and grupo != "restaurante":  # va en la misma fila que los alojamientos
+        tarjetas.append('<a class="foto vacia" href="sumate.html#conversemos">Este espacio puede ser tuyo</a>')
     return "".join(tarjetas)
 
 
@@ -146,14 +149,14 @@ def achicar(origen: Path, destino: Path, lado: int, centro=None) -> None:
     limpia.save(destino, "WEBP", quality=80)
 
 
-def sello(n: str) -> str:
+def sello(n: str, palabra: str = "FOTÓGRAFO") -> str:
     dientes = "".join(f'<circle cx="60" cy="4" r="5" transform="rotate({g} 60 60)"/>' for g in range(0, 360, 12))
-    return (f'<svg class="sello" viewBox="0 0 120 120" role="img" aria-label="Sello Fotógrafo Avistar">'
+    return (f'<svg class="sello" viewBox="0 0 120 120" role="img" aria-label="Sello {palabra.capitalize()} Avistar">'
             f'<g fill="#C6E06A"><circle cx="60" cy="60" r="56"/>{dientes}</g>'
             f'<circle cx="60" cy="60" r="53" fill="none" stroke="#1E2B57" stroke-width="2" stroke-dasharray="5 4"/>'
             f'<defs><path id="{n}a" d="M22 60a38 38 0 0 1 76 0"/><path id="{n}b" d="M17 60a43 43 0 0 0 86 0"/></defs>'
             f'<g fill="#1E2B57" font-family="Dosis,sans-serif" font-weight="800" font-size="14" text-anchor="middle">'
-            f'<text><textPath href="#{n}a" startOffset="50%">FOTÓGRAFO</textPath></text>'
+            f'<text><textPath href="#{n}a" startOffset="50%">{palabra}</textPath></text>'
             f'<text letter-spacing="1"><textPath href="#{n}b" startOffset="50%">AVISTAR</textPath></text></g>'
             f'<image href="img/chucao.webp" x="37" y="37" width="46" height="44"/></svg>')
 
@@ -217,7 +220,7 @@ def cabecera(actual: str) -> str:
             f'<nav aria-label="Páginas">{enlaces}</nav></header>')
 
 
-PIE = """<footer><div><a href="https://www.instagram.com/avistar.app/">@avistar.app</a><a href="fotografos.html">Fotógrafos</a><a href="aliados.html">Aliados</a><a href="privacidad.html">Privacidad</a><a href="terminos.html">Términos</a><a href="creditos.html">Créditos</a></div>
+PIE = """<footer><div><a href="https://www.instagram.com/avistar.app/">@avistar.app</a><a href="fotografos.html">Fotógrafos</a><a href="aliados.html">Aliados</a><a href="sumate.html">Súmate</a><a href="privacidad.html">Privacidad</a><a href="terminos.html">Términos</a><a href="creditos.html">Créditos</a></div>
 <p>Avistar. Hecho en el sur de Chile.</p></footer>"""
 
 
@@ -250,8 +253,9 @@ def contenidos(destino: Path, con_pajarera: bool) -> dict[str, tuple[str, str, s
              "aves": {i: {"nombre": especies[i]["nombre_comun"], "foto": f"img/aves/{i}.webp"} for i in usadas}}
     muro, intro = armar_muro(fotografos, conf, especies, fotos, destino)
     en_creditos = sorted(set(usadas) | set(conf["muro_libre"]), key=lambda i: especies[i]["nombre_comun"])
-    # En las capturas de la app también salen estas dos fotos.
-    en_creditos += [i for i in ("scelorchilus-rubecula", "tachuris-rubrigastra") if i not in en_creditos]
+    # En las capturas de la app también salen estas fotos.
+    en_creditos += [i for i in ("scelorchilus-rubecula", "tachuris-rubrigastra", "campephilus-magellanicus",
+                                "zonotrichia-capensis", "troglodytes-musculus", "cathartes-aura") if i not in en_creditos]
     ficha = next(x for x in leer(PROCESADOS / "lugares_fichas.json") if x["lugar"] == "parque-nacional-alerce-andino")
     valores = {
         "botones_parques": "".join(
@@ -267,6 +271,8 @@ def contenidos(destino: Path, con_pajarera: bool) -> dict[str, tuple[str, str, s
         "creditos_fotos": "".join(f'<li>{html.escape(especies[i]["nombre_comun"])}: {credito(fotos[i])}</li>'
                                   for i in en_creditos),
         "aliados_guia": armar_aliados(aliados, "guia", destino),
+        "aliados_alojamiento": armar_aliados(aliados, "alojamiento", destino),
+        "aliados_restaurante": armar_aliados(aliados, "restaurante", destino),
         "aliados_emprendimiento": armar_aliados(aliados, "emprendimiento", destino),
         "intro_aliados": ("Gente que ayuda a que más personas miren aves. Aparecer aquí es gratis." if aliados else
                           "Estamos partiendo. Los primeros que se sumen aparecen gratis, como aliados fundadores."),

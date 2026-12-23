@@ -76,7 +76,7 @@ select,input,textarea{min-height:48px;padding:9px 12px;border:2px solid var(--no
 .fonos{display:flex;justify-content:center;gap:18px}
 .fono{flex:0 1 210px;border:7px solid #17171A;border-radius:28px;overflow:hidden;background:#17171A;box-shadow:0 12px 24px #1e2b5740}
 .fono:nth-child(2){transform:translateY(22px)}
-.fono img{width:100%;border-radius:20px}
+.fono img{width:100%;aspect-ratio:585/1010;object-fit:cover;object-position:top;border-radius:20px}
 @media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.fonos{gap:10px}.fono{border-width:4px;border-radius:18px}.fono img{border-radius:14px}}
 
@@ -110,6 +110,14 @@ select,input,textarea{min-height:48px;padding:9px 12px;border:2px solid var(--no
 .red .foto img{aspect-ratio:4/3;object-fit:cover}
 .red .foto.vacia{min-height:190px}
 @media(max-width:760px){.red{grid-template-columns:minmax(0,1fr)}}
+
+/* súmate */
+.puertas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.puertas a{display:block;padding:18px;border:2px solid var(--noche);border-radius:14px;background:var(--papel);color:var(--noche);text-decoration:none;box-shadow:5px 5px 0 #0006}
+.puertas a:first-child{background:var(--liquen)}
+.puertas a:hover{background:var(--oro)}
+.puertas b{display:block;margin-bottom:3px;font:800 25px/1.1 Dosis,sans-serif}
+@media(max-width:760px){.puertas{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.puertas a{padding:14px;font-size:16px;line-height:1.4}.puertas b{font-size:21px}}
 
 /* La Pajarera */
 .abre{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}

@@ -108,4 +108,8 @@ def test_aliado_sale_en_su_grupo(tmp_path, monkeypatch):
     monkeypatch.setattr(w, "WEB", tmp_path)
     assert "Taller" in w.armar_aliados([ALIADO], "emprendimiento", tmp_path / "sale")
     assert "Taller" not in w.armar_aliados([ALIADO], "guia", tmp_path / "sale")
+    guia = w.armar_aliados([{**ALIADO, "grupo": "guia"}], "guia", tmp_path / "sale")
+    assert "Sello Guía Avistar" in guia
+    aloja = w.armar_aliados([{**ALIADO, "grupo": "restaurante", "acredita": "Registro Sernatur"}], "restaurante", tmp_path / "sale")
+    assert "Sello Aliado Avistar" in aloja and "Este espacio" not in aloja and "Registro Sernatur" in aloja
     assert (tmp_path / "sale" / "img" / "aliados" / "a.webp").exists()
