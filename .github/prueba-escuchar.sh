@@ -25,12 +25,13 @@ for n in re.findall(r'<node [^>]*>',sys.stdin.read()):
   cat /tmp/xy; [ -s /tmp/xy ] && adb shell input tap $(cat /tmp/xy)
 }
 adb shell pm grant cl.avistar.app android.permission.RECORD_AUDIO
+adb shell settings put global hide_error_dialogs 1; sleep 20; tocar 'text="Wait"'; tocar 'text="Wait"'
 adb shell cmd connectivity airplane-mode enable; sleep 5
 adb shell am start -W -a android.intent.action.VIEW -d "avistar://escuchar" cl.avistar.app
-sleep 25; tocar 'Tap to start'; sleep 8; foto 0-listo
+sleep 25; tocar 'text="Wait"'; tocar 'Tap to start'; sleep 8; foto 0-listo
 for f in audios/a1* audios/a2* audios/a3* audios/a4*; do
   n=$(basename $f); b=${n%%.*}
-  tocar 'text="Choose an audio file'; sleep 5
+  tocar 'text="Wait"'; tocar 'text="Choose an audio file'; sleep 5
   if [ ! -f /tmp/ya ]; then tocar 'Show roots'; sleep 2; tocar 'text="Downloads"'; sleep 3; tocar 'List view'; sleep 2; touch /tmp/ya; fi
   tocar "text=\"$b"
   sleep 25; foto $b
