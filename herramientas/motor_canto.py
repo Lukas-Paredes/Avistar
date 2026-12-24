@@ -3,7 +3,9 @@
 Parte de BirdNET+ V3.0 (pesos con licencia Apache 2.0, versión 3.0.1 del 19 nov 2026) y
 le quita las salidas que no sirven aquí: de 11.725 clases del mundo quedan las aves de
 especies.json, las ranas de Chile y los ruidos (persona, perro, motor...), que solo sirven
-para decir "eso no es un ave". Los puntajes no cambian; el archivo baja de 72 a unos 43 MB.
+para decir "eso no es un ave". Los puntajes no cambian; el archivo baja de 174 a unos 53 MB.
+Se parte del modelo completo (tres cabezas) y no del "pruned" (una): recortado pesa casi lo mismo
+y acierta más (docs/ESCUCHAR.md).
 
     python3 herramientas/motor_canto.py etiquetas   # labels + GBIF → datos/procesados/motor_canto.json
     python3 herramientas/motor_canto.py modelo      # baja el modelo y lo recorta → app/modules/reconocer-canto/…/motor_canto.onnx
@@ -31,7 +33,7 @@ CACHE = RAIZ / ".cache" / "motor_canto"
 ZENODO = "https://zenodo.org/records/24362980/files/{}?download=1"
 ARCHIVOS = {  # nombre en Zenodo → md5 publicado ahí
     "BirdNET+_V3.0_Global_12K_Labels.csv": "bb25847af8a581e1382081382f01e762",
-    "BirdNET+_V3.0_Global_12K_FP16_pruned.onnx": "6b42d8905f25f856fb8ad91544138914",
+    "BirdNET+_V3.0_Global_12K_FP16.onnx": "3f284bdeae7ffb38718c391839b58b60",
 }
 CLASES_ORIGINALES = 11725
 
@@ -141,7 +143,7 @@ def paso_modelo() -> None:
     from onnx import numpy_helper
 
     clases = [c["origen"] for c in json.loads(SALIDA.read_text(encoding="utf-8"))["clases"]]
-    m = onnx.load(str(bajar("BirdNET+_V3.0_Global_12K_FP16_pruned.onnx")))
+    m = onnx.load(str(bajar("BirdNET+_V3.0_Global_12K_FP16.onnx")))
     recortados = 0
     for t in m.graph.initializer:
         a = numpy_helper.to_array(t)
@@ -156,7 +158,7 @@ def paso_modelo() -> None:
         for d in s.type.tensor_type.shape.dim:
             if d.dim_value == CLASES_ORIGINALES:
                 d.dim_value = len(clases)
-    assert recortados == 3, f"el modelo cambió por dentro ({recortados} partes)"
+    assert recortados == 11, f"el modelo cambió por dentro ({recortados} partes)"
     aviso = m.metadata_props.add()
     aviso.key, aviso.value = "avistar", "Modificado por Avistar: solo se recortaron las clases de salida."
     onnx.checker.check_model(m)

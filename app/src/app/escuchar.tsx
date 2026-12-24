@@ -1,11 +1,13 @@
 // "¿Quién canta?": la app escucha con el micrófono y sugiere qué aves suenan (docs/ESCUCHAR.md).
-// Reconoce dentro del teléfono, sin internet. El audio no se guarda ni se envía. Siempre decide la persona:
+// Reconoce dentro del teléfono, sin internet. El audio no se guarda ni se envía, salvo que la persona lo comparta. Siempre decide la persona:
 // la app sugiere, tú comparas con el canto grabado y confirmas. Nunca se guarda un punto exacto.
 import { Ionicons } from '@expo/vector-icons';
 import { Asset } from 'expo-asset';
 import { requestRecordingPermissionsAsync, useAudioStream } from 'expo-audio';
-import { File } from 'expo-file-system';
+import { File, Paths } from 'expo-file-system';
+import { useNetworkState } from 'expo-network';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import * as Sharing from 'expo-sharing';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState, Linking, Pressable, ScrollView, View } from 'react-native';
 import { useEstado } from '../almacen/Estado';
@@ -18,12 +20,12 @@ import { Papel } from '../componentes/Papel';
 import { Text } from '../componentes/Texto';
 import { lugar, lugaresVisibles, mesActual, nivelEn } from '../datos';
 import { PILOTO, regionDe } from '../datos/explorar';
-import { Escucha, HZ, leerAudio, leerWav, nombreAudio, preparar, PUEDE_ESCUCHAR, soltar, type Oida, type Resultado } from '../datos/oido';
+import { Escucha, hacerWav, HZ, leerAudio, leerWav, nombreAudio, preparar, PUEDE_ESCUCHAR, soltar, type Oida, type Resultado } from '../datos/oido';
 import { color } from '../tema';
 import { t as tr } from '../i18n';
 
 type Estado = 'listo' | 'oyendo' | 'pensando' | 'fin';
-type Problema = 'permiso' | 'microfono' | 'motor' | 'archivo' | null;
+type Problema = 'permiso' | 'microfono' | 'motor' | 'archivo' | 'compartir' | null;
 type Origen = 'microfono' | 'ejemplo' | 'archivo';
 const MAXIMO_S = 60;
 /** De un audio guardado se oyen los primeros dos minutos. */
@@ -75,6 +77,8 @@ export default function Escuchar() {
   const { distancias } = useUbicacion();
   const { vistas } = useEstado();
   const mes = mesActual();
+  const red = useNetworkState();
+  const sinRed = red.isConnected === false || red.isInternetReachable === false;
 
   // Lugar: el del parque de donde vienes o el más cercano. Solo sirve para elegir qué aves son posibles.
   const { lugarId, enElSur } = useMemo(() => {
@@ -121,10 +125,10 @@ export default function Escuchar() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const nueva = (soloSur = enElSur) => {
+  const nueva = (soloSur = enElSur, enVivo = false) => {
     escucha.current?.cancelar();
     setRes({ aves: [], otro: null }); setSegundos(0); setBarras(Array(BARRAS).fill(0)); setProblema(null);
-    escucha.current = new Escucha(soloSur, setRes, () => setProblema('motor'));
+    escucha.current = new Escucha(soloSur, enVivo, setRes, () => setProblema('motor'));
     return escucha.current;
   };
 
@@ -142,7 +146,7 @@ export default function Escuchar() {
     setOrigen('microfono');
     const permiso = await requestRecordingPermissionsAsync();
     if (!permiso.granted) { setProblema('permiso'); return; }
-    nueva();
+    nueva(enElSur, true);
     try { await stream.start(); } catch { setProblema('microfono'); setEstado('listo'); return; }
     setEstado('oyendo');
     const inicio = Date.now();
@@ -172,6 +176,18 @@ export default function Escuchar() {
       await e.terminar();
     } catch { setProblema('motor'); }
     if (escucha.current === e) setEstado('fin');
+  }
+
+  // Solo si la persona lo pide: arma un archivo con lo que se escuchó y abre el menú de compartir del teléfono.
+  async function compartirGrabacion() {
+    if (!escucha.current) return;
+    setProblema(null);
+    try {
+      const f = new File(Paths.cache, 'avistar-canto.wav');
+      f.create({ overwrite: true });
+      f.write(hacerWav(escucha.current.oido));
+      await Sharing.shareAsync(f.uri, { mimeType: 'audio/wav' });
+    } catch { setProblema('compartir'); }
   }
 
   // Un audio descargado o hecho con la grabadora. No se sabe dónde se grabó: valen las aves de todo Chile y no se usa el parque.
@@ -247,6 +263,7 @@ export default function Escuchar() {
         {problema === 'motor' && <Text style={{ fontSize: 15, color: color.texto }}>El reconocimiento no funcionó en este teléfono. Puedes responder unas preguntas para encontrar el ave.</Text>}
 
         {problema === 'archivo' && <Text style={{ fontSize: 15, color: color.texto }}>No pude abrir ese archivo. Prueba con otro audio (mp3, m4a, ogg o wav).</Text>}
+        {problema === 'compartir' && <Text style={{ fontSize: 15, color: color.texto }}>No se pudo compartir. Intenta de nuevo.</Text>}
         {origen === 'archivo' && estado === 'fin' && !!archivo.nombre && <Text style={{ fontSize: 14, color: color.textoSuave }} numberOfLines={2}>{archivo.nombre}</Text>}
         {origen === 'archivo' && estado === 'fin' && archivo.cortado && <Text style={{ fontSize: 14, color: color.textoSuave }}>Es un audio largo: escuché los primeros 2 minutos.</Text>}
 
@@ -254,6 +271,13 @@ export default function Escuchar() {
         {res.otro && <Text style={{ fontSize: 16, fontWeight: '700', color: color.texto }}>{OTRO[res.otro]}</Text>}
         {res.aves.map((o) => <FilaAve key={o.especie.id} o={o} lugarId={origen === 'microfono' ? lugarId : null} mes={mes} vista={vistas.has(o.especie.id)} origen={origen} oyendo={oyendo} />)}
 
+        {hay && !oyendo && sinRed && <Text style={{ fontSize: 14, color: color.textoSuave }}>Estás sin internet. Reconocer funciona igual, pero "Cómo suena" solo toca los cantos que ya guardaste.</Text>}
+        {estado === 'fin' && origen === 'microfono' && (
+          <Pressable onPress={compartirGrabacion} accessibilityRole="button" style={{ flexDirection: 'row', gap: 8, minHeight: 48, justifyContent: 'center', alignItems: 'center' }}>
+            <Ionicons name="share-social" size={18} color={color.bosque} />
+            <Text style={{ fontSize: 15, fontWeight: '800', color: color.bosque }}>Guardar o mandar la grabación</Text>
+          </Pressable>
+        )}
         {estado === 'fin' && (
           <Pressable onPress={() => router.replace(`/identificar${lugarId ? `?lugar=${lugarId}` : ''}`)} accessibilityRole="button" style={{ minHeight: 48, justifyContent: 'center', alignItems: 'center' }}>
             <Text style={{ fontSize: 15, fontWeight: '800', color: color.bosque }}>{hay ? 'Ninguna es. Buscarla con preguntas' : 'Buscarla con preguntas'}</Text>
@@ -279,7 +303,7 @@ export default function Escuchar() {
             <Text style={{ fontSize: 16, fontWeight: '800', color: color.texto }}>Elegir un audio</Text>
           </Pressable>
         )}
-        <Text style={{ fontSize: 13, color: color.textoSuave }}>{oyendo ? `${segundos} s` : 'El sonido no se guarda ni sale de tu teléfono.'}</Text>
+        <Text style={{ fontSize: 13, color: color.textoSuave }}>{oyendo ? `${segundos} s` : 'Funciona sin internet. El sonido no sale de tu teléfono si tú no lo mandas.'}</Text>
       </View>
     </View>
   );

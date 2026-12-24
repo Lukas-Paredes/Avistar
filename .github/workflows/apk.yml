@@ -44,7 +44,7 @@ jobs:
           java-version: "17"
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
       - run: npm ci
-      # Motor para reconocer aves por su canto (43 MB, no se sube al repositorio; docs/ESCUCHAR.md).
+      # Motor para reconocer aves por su canto (53 MB, no se sube al repositorio; docs/ESCUCHAR.md).
       # Copia guardada del archivo original, para no depender de que Zenodo responda en cada compilación.
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:

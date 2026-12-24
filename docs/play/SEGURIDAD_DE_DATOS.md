@@ -1,6 +1,6 @@
 # Respuestas para Play Console (Contenido de la app)
 
-Vale para la versión con reconocimiento por canto ("¿Quién canta?"). La app pide el micrófono, pero el sonido se analiza dentro del teléfono, no se guarda y no se envía: por eso el audio no se declara.
+Vale para la versión con reconocimiento por canto ("¿Quién canta?"). La app pide el micrófono, pero el sonido se analiza dentro del teléfono, no se guarda y la app no lo envía (la persona puede guardar o mandar la grabación con el menú de compartir del teléfono): por eso el audio no se declara.
 
 ## Seguridad de los datos
 
