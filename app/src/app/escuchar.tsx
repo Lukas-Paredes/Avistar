@@ -296,13 +296,12 @@ export default function Escuchar() {
           style={{ width: 84, height: 84, borderRadius: 42, borderWidth: 3, borderColor: color.osc, backgroundColor: oyendo ? color.osc : color.acento, alignItems: 'center', justifyContent: 'center', opacity: estado === 'pensando' ? 0.5 : 1 }}>
           <Ionicons name={oyendo ? 'stop' : 'mic'} size={38} color={oyendo ? '#FFFFFF' : color.acentoTexto} />
         </Pressable>
-        {!oyendo && (
-          <Pressable onPress={elegirAudio} disabled={estado === 'pensando'} accessibilityRole="button" accessibilityState={{ disabled: estado === 'pensando' }}
-            style={{ flexDirection: 'row', gap: 8, minHeight: 48, paddingHorizontal: 20, borderRadius: 999, borderWidth: 1.5, borderColor: color.osc, alignItems: 'center', justifyContent: 'center', opacity: estado === 'pensando' ? 0.5 : 1 }}>
-            <Ionicons name="musical-notes" size={20} color={color.texto} />
-            <Text style={{ fontSize: 16, fontWeight: '800', color: color.texto }}>Elegir un audio</Text>
-          </Pressable>
-        )}
+        {/* Mientras escucha se esconde sin sacarlo: así el botón de parar queda justo donde estaba el micrófono. */}
+        <Pressable onPress={elegirAudio} accessibilityElementsHidden={oyendo} importantForAccessibility={oyendo ? 'no-hide-descendants' : 'auto'} disabled={oyendo || estado === 'pensando'} accessibilityRole="button" accessibilityState={{ disabled: estado === 'pensando' }}
+          style={{ flexDirection: 'row', gap: 8, minHeight: 48, paddingHorizontal: 20, borderRadius: 999, borderWidth: 1.5, borderColor: color.osc, alignItems: 'center', justifyContent: 'center', opacity: oyendo ? 0 : estado === 'pensando' ? 0.5 : 1 }}>
+          <Ionicons name="musical-notes" size={20} color={color.texto} />
+          <Text style={{ fontSize: 16, fontWeight: '800', color: color.texto }}>Elegir un audio</Text>
+        </Pressable>
         <Text style={{ fontSize: 13, color: color.textoSuave }}>{oyendo ? `${segundos} s` : 'Funciona sin internet. El sonido no sale de tu teléfono si tú no lo mandas.'}</Text>
       </View>
     </View>

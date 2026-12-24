@@ -60,7 +60,7 @@ Cuidado con estos números:
 
 - Son grabaciones que alguien eligió subir. En terreno, con viento o el ave lejos, va a acertar menos. Falta medirlo con teléfonos reales.
 - Muchas "fallas" son dos aves cantando a la vez. Por eso la pantalla muestra varias.
-- Con la versión del 23 dic, de 161 sonidos de ranas, insectos y mamíferos, en 22 sugirió un ave con seguridad. En varios hay aves de fondo, pero no se revisó uno por uno.
+- De 161 sonidos de ranas, insectos y mamíferos, en 25 sugirió (22 con la versión del 23 dic) un ave con seguridad. En varios hay aves de fondo, pero no se revisó uno por uno.
 - La mayoría de las especies tiene pocas grabaciones de prueba (de 1 a 10).
 - Hay 26 aves de la app que el motor no conoce (`sin_motor` en `motor_canto.json`), casi todas de alta mar.
 

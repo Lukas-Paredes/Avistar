@@ -29,7 +29,7 @@ adb shell settings put global hide_error_dialogs 1; sleep 20; tocar 'text="Wait"
 adb shell cmd connectivity airplane-mode enable; sleep 5
 adb shell am start -W -a android.intent.action.VIEW -d "avistar://escuchar" cl.avistar.app
 sleep 25; tocar 'text="Wait"'; tocar 'Tap to start'; sleep 8; foto 0-listo
-for f in audios/a1* audios/a2* audios/a3* audios/a4*; do
+for f in audios/a1*; do
   n=$(basename $f); b=${n%%.*}
   tocar 'text="Wait"'; tocar 'text="Choose an audio file'; sleep 5
   if [ ! -f /tmp/ya ]; then tocar 'Show roots'; sleep 2; tocar 'text="Downloads"'; sleep 3; tocar 'List view'; sleep 2; touch /tmp/ya; fi
@@ -45,7 +45,7 @@ adb shell cmd connectivity airplane-mode disable; sleep 20
 tocar 'needs internet'; sleep 6; foto b2-canto-con-red; sleep 15
 tocar 'desc="Start listening'; sleep 9; adb exec-out screencap -p > capturas/c1-oyendo.png
 adb shell input tap $(cat /tmp/xy); sleep 8; foto c2-fin
-tocar 'Save or send'; sleep 5; foto c3-compartir
+tocar 'Save or send'; sleep 6; foto c3-compartir; adb shell run-as cl.avistar.app ls -la cache 2>&1 | head -5
 adb shell dumpsys meminfo cl.avistar.app | head -40 > capturas/memoria.txt
 adb shell ls -la /data/data/cl.avistar.app/cache 2>&1 | head
 adb logcat -d | grep -iE "ReactNativeJS|AndroidRuntime|FATAL|canto|onnx|avistar" | tail -150 > capturas/registro.txt
