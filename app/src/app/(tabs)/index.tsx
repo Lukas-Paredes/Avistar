@@ -182,6 +182,17 @@ export default function Salir() {
           </View>
         )}
 
+        {/* Lo central (Lucas, 23 dic): las aves se escuchan más de lo que se ven. */}
+        <View style={{ paddingHorizontal: 16, marginTop: 14 }}>
+          <Boleto oscuro alto={76} onPress={() => router.push('/escuchar')} etiqueta="Escuchar: reconocer un ave por su canto">
+            <Ionicons name="mic" size={28} color={color.acentoClaro} />
+            <View>
+              <Text style={{ fontSize: 20, fontWeight: '800', color: '#FFFFFF' }}>¿Quién canta?</Text>
+              <Text style={{ fontSize: 13, color: '#FFFFFF', opacity: 0.85 }}>La app escucha y te dice qué ave es</Text>
+            </View>
+          </Boleto>
+        </View>
+
         <SalidaDeHoy />
 
         {/* 1 · Cerca de ti */}

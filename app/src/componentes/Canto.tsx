@@ -14,6 +14,9 @@ import { marcarCantoSonando } from '../almacen/Sonidos';
 // Solo suena un canto a la vez: al apretar otro, el anterior se detiene.
 let sonandoAhora: AudioPlayer | null = null;
 
+/** Lo que se espera a que baje un canto antes de avisar que no carga. */
+const ESPERA_MS = 25_000;
+
 /** Nombre corto y fijo para guardar el canto en el teléfono. */
 function nombreArchivo(url: string) {
   let h = 0;
@@ -28,8 +31,18 @@ async function fuenteCanto(url: string): Promise<string> {
   if (!dir.exists) dir.create({ intermediates: true });
   const archivo = new File(dir, nombreArchivo(url));
   if (archivo.exists && (archivo.size ?? 0) > 1000) return archivo.uri;
-  const bajado = await File.downloadFileAsync(url, archivo, { idempotent: true });
-  return bajado.uri;
+  // Con mala señal no se queda cargando para siempre, y un canto a medias nunca se guarda como si estuviera completo.
+  const parte = new File(dir, `${nombreArchivo(url)}.parte`);
+  const corte = new AbortController();
+  const reloj = setTimeout(() => corte.abort(), ESPERA_MS);
+  try {
+    await File.downloadFileAsync(url, parte, { idempotent: true, signal: corte.signal });
+    if (archivo.exists) archivo.delete();
+    await parte.move(archivo);
+  } finally {
+    clearTimeout(reloj);
+  }
+  return new File(dir, nombreArchivo(url)).uri;
 }
 
 /** Cuántos de estos cantos ya están guardados en el teléfono. */
@@ -95,7 +108,7 @@ export function Canto({ sonido, nombre, sobreFoto }: { sonido: Credito; nombre: 
     if (estado.didJustFinish || (estado.duration && estado.currentTime >= estado.duration)) player.seekTo(0);
     player.play();
   };
-  const textoEstado = sonando ? 'Escuchando…' : cargando ? 'Cargando…' : error ? 'Sin señal: prueba con internet' : sobreFoto ? 'Canto' : 'Cómo suena';
+  const textoEstado = sonando ? 'Escuchando…' : cargando ? 'Cargando…' : error ? 'No cargó: necesita internet' : sobreFoto ? 'Canto' : 'Cómo suena';
 
   return (
     <Pressable

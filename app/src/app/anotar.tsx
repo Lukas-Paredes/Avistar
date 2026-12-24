@@ -65,7 +65,7 @@ function BotonChico({ icono, texto, onPress }: { icono: keyof typeof Ionicons.gl
 const nombreCortoDe = (id: string) => { const l = lugar(id); return l ? nombreCortoLugar(l) : ''; };
 
 export default function Anotar() {
-  const params = useLocalSearchParams<{ especie?: string; lugar?: string; foto?: string; sinNombre?: string }>();
+  const params = useLocalSearchParams<{ especie?: string; lugar?: string; foto?: string; sinNombre?: string; como?: string }>();
   const { anotar, avistamientos } = useEstado();
   const misFotos = useMisFotos();
   const { distancias } = useUbicacion();
@@ -90,7 +90,7 @@ export default function Anotar() {
   const [qLugar, setQLugar] = useState('');
   const [otro, setOtro] = useState(false);
   const [confirmar, setConfirmar] = useState(false);
-  const [como, setComo] = useState<'vi' | 'oi'>('vi');
+  const [como, setComo] = useState<'vi' | 'oi'>(params.como === 'oi' ? 'oi' : 'vi');
   // Foto rápida ("Saqué una foto"): primero la foto, después qué ave es, o "No sé todavía" → Mi álbum › Sin nombre.
   const [fotoRapida, setFotoRapida] = useState<string | null>(null);
   const [elegirFoto, setElegirFoto] = useState(false);

@@ -40,7 +40,7 @@
       [
         "expo-audio",
         {
-          "recordAudioAndroid": false,
+          "microphonePermission": "Avistar usa el micrófono solo mientras escuchas un ave. El sonido no sale de tu teléfono.",
           "enableBackgroundPlayback": false
         }
       ],
@@ -51,7 +51,7 @@
         {
           "photosPermission": "Avistar usa tus fotos solo si eliges una para tu lámina. Queda en tu teléfono.",
           "cameraPermission": "Avistar usa la cámara solo si sacas una foto para tu lámina. Queda en tu teléfono.",
-          "microphonePermission": false
+          "microphonePermission": "Avistar usa el micrófono solo mientras escuchas un ave. El sonido no sale de tu teléfono."
         }
       ],
       [
