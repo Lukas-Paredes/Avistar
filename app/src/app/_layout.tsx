@@ -68,6 +68,7 @@ function Navegacion({ clave }: { clave: string }) {
         <Stack.Screen name="aves/[id]" options={{ headerShown: false }} />
         <Stack.Screen name="oido" options={{ title: t('Minijuego del día') }} />
         <Stack.Screen name="identificar" options={{ title: '', headerLeft: () => <BotonCerrar /> }} />
+        <Stack.Screen name="foto-ave" options={{ title: '', headerLeft: () => <BotonCerrar /> }} />
         <Stack.Screen name="duda-guardada" options={{ title: '' }} />
         <Stack.Screen name="terreno/[id]" options={{ title: t('Modo terreno') }} />
         <Stack.Screen name="bienvenida" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'fade' }} />

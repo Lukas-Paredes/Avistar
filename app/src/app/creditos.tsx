@@ -30,6 +30,7 @@ export default function Creditos() {
           <Text style={s.texto}>Tus aves y tu ubicación quedan solo en este teléfono. No necesitas cuenta. Llevas {avistamientos.length} anotaciones.</Text>
           {HAY_PAJARERA && <Text style={s.textoSuave}>La Pajarera trae sus fotos de nuestro servidor. Si das un ♥, guardamos un número al azar que no dice quién eres.</Text>}
           <Text style={s.textoSuave}>El mapa necesita internet: OpenFreeMap recibe la zona que miras (si diste permiso de ubicación, parte cerca de ti), sin tu nombre ni tus aves. Los cantos se bajan de xeno-canto e iNaturalist.</Text>
+          <Text style={s.textoSuave}>Si usas "Tengo una foto", la foto se mira dentro del teléfono, sin internet, y no se guarda (salvo que la pongas en tu lámina).</Text>
           <Enlace texto="Política de privacidad" url={URL_PRIVACIDAD} />
           <Enlace texto="Términos de uso" url={URL_TERMINOS} />
           {!confirmar ? (
@@ -54,6 +55,7 @@ export default function Creditos() {
           <Text style={s.textoSuave}>Nombres de las aves en inglés: IOC World Bird List (Gill, Donsker y Rasmussen), CC BY 3.0, y Wikidata (CC0).</Text>
           <Text style={s.textoSuave}>Fotos: Wikimedia Commons e iNaturalist (solo CC0, CC BY y CC BY-SA).</Text>
           <Text style={s.textoSuave}>Cantos: Wikimedia Commons, xeno-canto e iNaturalist (solo los que se pueden usar en una app comercial).</Text>
+          <Text style={s.textoSuave}>Reconocer por foto (prueba): aprendió con miles de fotos de iNaturalist de cientos de personas (solo CC0 y CC BY; lista completa en las fuentes y licencias). Base EfficientNetV2 de Keras (Apache 2.0), motor LiteRT de Google (Apache 2.0).</Text>
           <Text style={s.textoSuave}>Mapa: © colaboradores de OpenStreetMap (ODbL), vía OpenFreeMap; Natural Earth (dominio público). Motor: MapLibre GL (BSD-3).</Text>
           <Text style={s.textoSuave}>Humedales y zonas: © colaboradores de OpenStreetMap, Overture Maps Foundation. Esta base de datos tiene licencia ODbL 1.0: puedes bajarla y reutilizarla.</Text>
           <Enlace texto="Bajar los datos de humedales y zonas" url={URL_ZONAS_ODBL} />

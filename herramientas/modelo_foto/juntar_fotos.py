@@ -12,6 +12,7 @@ Uso:
     python3 herramientas/modelo_foto/juntar_fotos.py lista              # elige las aves
     python3 herramientas/modelo_foto/juntar_fotos.py buscar             # arma el listado de fotos (con autor y licencia)
     python3 herramientas/modelo_foto/juntar_fotos.py bajar CARPETA      # descarga las fotos (tamaño medium, ~500 px)
+    python3 herramientas/modelo_foto/juntar_fotos.py creditos           # lista de fotógrafos → docs/FOTO_ID_CREDITOS.md
 
 Las fotos NO se guardan en el repositorio (pesan cientos de MB): solo el listado con
 autor, licencia y enlace de cada una, en datos/fuentes/modelo_foto/fotos.csv.
@@ -85,6 +86,8 @@ def fotos_de(ave: dict) -> list[dict]:
                 for m in r.get("media", []):
                     lic = LICENCIAS_OK.get((m.get("license") or "").replace("https://", "http://").rstrip("/") + "/")
                     url = m.get("identifier") or ""
+                    if m.get("type") != "StillImage" or "/photos/" not in url:
+                        continue  # a veces vienen sonidos en la misma observación
                     if not lic or "inaturalist" not in url or n >= FOTOS_POR_OBS:
                         continue
                     filas.append({
@@ -113,11 +116,19 @@ def buscar() -> None:
     print(f"{len(todas)} fotos → {SALIDA / 'fotos.csv'}")
 
 
+def archivo_foto(carpeta: Path, fila: dict) -> Path:
+    return carpeta / fila["ave"] / (fila["url"].split("/photos/")[1].split("/")[0] + ".jpg")
+
+
+def filas_fotos() -> list[dict]:
+    return [f for f in csv.DictReader(open(SALIDA / "fotos.csv")) if "/photos/" in f["url"]]
+
+
 def bajar(carpeta: Path) -> None:
-    filas = list(csv.DictReader(open(SALIDA / "fotos.csv")))
+    filas = filas_fotos()
 
     def uno(f: dict) -> bool:
-        destino = carpeta / f["ave"] / (f["url"].split("/photos/")[1].split("/")[0] + ".jpg")
+        destino = archivo_foto(carpeta, f)
         if destino.exists():
             return True
         destino.parent.mkdir(parents=True, exist_ok=True)
@@ -135,12 +146,37 @@ def bajar(carpeta: Path) -> None:
     print(f"{ok}/{len(filas)} fotos en {carpeta}")
 
 
+def creditos() -> None:
+    """Lista de quienes sacaron las fotos con que aprendió el modelo (las CC BY-SA no se usan al entrenar)."""
+    filas = [f for f in filas_fotos() if "SA" not in f["licencia"]]
+    por_autor: dict[str, dict[str, int]] = {}
+    for f in filas:
+        por_autor.setdefault(f["autor"] or "(sin nombre)", {}).setdefault(f["licencia"], 0)
+        por_autor[f["autor"] or "(sin nombre)"][f["licencia"]] += 1
+    lineas = [
+        "# Fotos con que aprendió «Tengo una foto» (beta)",
+        "",
+        f"{len(filas)} fotos de {len(por_autor)} personas, de observaciones de iNaturalist publicadas en GBIF "
+        f"(https://www.gbif.org/dataset/{INAT}). Solo CC0 y CC BY: cada foto, con su enlace y licencia, "
+        "está en `datos/fuentes/modelo_foto/fotos.csv`. Las fotos no van dentro de la app; solo el modelo que aprendió de ellas.",
+        "",
+        "| Autor | Fotos | Licencias |",
+        "| --- | --- | --- |",
+    ]
+    for autor, lic in sorted(por_autor.items(), key=lambda kv: kv[0].lower()):
+        lineas.append(f"| {autor.replace('|', '/')} | {sum(lic.values())} | {', '.join(sorted(lic))} |")
+    (RAIZ / "docs" / "FOTO_ID_CREDITOS.md").write_text("\n".join(lineas) + "\n")
+    print(f"{len(por_autor)} autores → docs/FOTO_ID_CREDITOS.md")
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "lista":
         lista()
     elif cmd == "buscar":
         buscar()
+    elif cmd == "creditos":
+        creditos()
     elif cmd == "bajar":
         bajar(Path(sys.argv[2]))
     else:

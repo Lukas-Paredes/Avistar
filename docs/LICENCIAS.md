@@ -57,6 +57,10 @@ Letras y bibliotecas que van dentro de la app. Todas permiten uso comercial.
 | Letras de la web (`web/fuentes/`), paquetes `@fontsource-variable/dosis` y `@fontsource-variable/figtree` 5.3.1; textos de licencia en la misma carpeta | Google Fonts vía Fontsource | Dosis: Tolentino, Impallari, Marini; Figtree: Erik Kennedy | SIL Open Font License 1.1 | https://fontsource.org/ | 2026-12-23 |
 | Letra Atkinson Hyperlegible ("Letra más fácil de leer"), paquete `@expo-google-fonts/atkinson-hyperlegible` | Google Fonts | Braille Institute of America | SIL Open Font License 1.1 | https://fonts.google.com/specimen/Atkinson+Hyperlegible | 2026-12-16 |
 | Motor de mapas MapLibre GL JS 5 | MapLibre | Colaboradores de MapLibre | BSD 3-Clause | https://github.com/maplibre/maplibre-gl-js | 2026-12-15 |
+| Modelo «Tengo una foto» (`app/assets/modelo/aves.tflite`, beta): aprendió con 16.698 fotos de 61 aves de observaciones grado de investigación de iNaturalist vía GBIF; licencia revisada foto por foto (CC BY-SA se deja fuera al entrenar). Las fotos no van en la app. Lista por foto: `datos/fuentes/modelo_foto/fotos.csv`; por autor: [FOTO_ID_CREDITOS.md](FOTO_ID_CREDITOS.md). Ver [FOTO_ID.md](FOTO_ID.md) | iNaturalist / GBIF (conjunto 50c9509d-22c7-4a22-a47d-8c48425ef4a7) | 910 personas (ver FOTO_ID_CREDITOS.md) | CC0 1.0 y CC BY 4.0 (según cada foto) | https://www.gbif.org/dataset/50c9509d-22c7-4a22-a47d-8c48425ef4a7 | 2026-12-25 |
+| Base del modelo: EfficientNetV2-B0 con pesos ImageNet (Keras Applications) | Keras / TensorFlow | Google y colaboradores de Keras | Apache 2.0 | https://github.com/keras-team/keras/blob/master/LICENSE | 2026-12-25 |
+| Motor del modelo en el teléfono: `react-native-fast-tflite` 3 (con LiteRT de Google) y `react-native-nitro-modules` | Margelo / Google | Marc Rousavy; Google | MIT (fast-tflite, nitro); Apache 2.0 (LiteRT) | https://github.com/mrousavy/react-native-fast-tflite | 2026-12-25 |
+| Lector de JPEG `jpeg-js` | npm | Eugene Ware y colaboradores | BSD 3-Clause | https://github.com/jpeg-js/jpeg-js | 2026-12-25 |
 
 ## Marca de la app (fuera de `datos/procesados/`)
 
