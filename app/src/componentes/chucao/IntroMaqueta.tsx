@@ -14,6 +14,7 @@ import { hojaDelMes } from '../../datos/temporada';
 import { Text } from '../Texto';
 import { CartelMadera } from './CartelMadera';
 import { Telon } from './Telon';
+import { t as tr } from '../../i18n';
 
 const CAPAS = {
   fondo: require('../../../assets/maqueta/fondo.webp'),
@@ -170,7 +171,7 @@ export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
   return (
     <Animated.View style={[StyleSheet.absoluteFill, { opacity: todo, backgroundColor: '#2A2440', zIndex: 100, elevation: 100 }]}>
       <Pressable style={StyleSheet.absoluteFill} onPress={salir} accessibilityRole="button"
-        accessibilityLabel={puede ? 'Toca para comenzar' : 'Cargando Avistar'} accessibilityState={{ disabled: !puede }}>
+        accessibilityLabel={tr(puede ? 'Toca para comenzar' : 'Cargando Avistar')} accessibilityState={{ disabled: !puede }}>
         <View style={{ position: 'absolute', left: (W - ancho) / 2, top: (H - alto) / 2, width: ancho, height: alto }}
           onLayout={() => requestAnimationFrame(() => requestAnimationFrame(() => setDibujado(true)))}>
           <Image source={CAPAS.fondo} style={capa} />
@@ -204,7 +205,9 @@ export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
               salto.interpolate({ inputRange: [-26, 0], outputRange: [0.45, 1] })),
             transform: [{ scaleX: salto.interpolate({ inputRange: [-26, 0], outputRange: [0.7, 1] }) }] }} />
           {/* El chucao: títere grande adelante, baja colgado de dos hilos y después salta. */}
-          <Animated.View renderToHardwareTextureAndroid style={{ position: 'absolute', left: CHU.x * s, top: CHU.y * s, width: CHU.w * s, height: CHU.h * s,
+          {/* Sin textura de GPU aquí: en Android recortaba todo lo que sale del cuadro del chucao, o sea, sus hilos
+              (en el teléfono de Lucas se veían dos hilitos cortos sobre la cabeza). overflow visible por si acaso. */}
+          <Animated.View style={{ position: 'absolute', left: CHU.x * s, top: CHU.y * s, width: CHU.w * s, height: CHU.h * s, overflow: 'visible',
             transformOrigin: `${CHU.w * s / 2}px ${-300 * s}px`,
             transform: [{ translateY: Animated.multiply(Animated.add(entra, salto), s) },
               { rotate: entra.interpolate({ inputRange: [-700, 0], outputRange: ['8deg', '0deg'] }) }, { rotate: giroChu }] }}>

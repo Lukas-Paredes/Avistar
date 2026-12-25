@@ -16,6 +16,7 @@ import { ProveedorEstado } from '../almacen/Estado';
 import { ProveedorUbicacion } from '../almacen/Ubicacion';
 import { IntroMaqueta as Intro } from '../componentes/chucao/IntroMaqueta';
 import { color, fuente } from '../tema';
+import { t } from '../i18n';
 
 /** Al tocar un aviso, abre la pantalla que nombra (un ave o un lugar). */
 function AbrirAviso() {
@@ -48,25 +49,27 @@ function Navegacion({ clave }: { clave: string }) {
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="ave/[id]" options={{ title: '' }} />
+        <Stack.Screen name="fotografo/[cuenta]" options={{ title: '' }} />
         <Stack.Screen name="anotar" options={{ headerShown: false, presentation: 'transparentModal', animation: 'slide_from_bottom' }} />
-        <Stack.Screen name="compartir/[id]" options={{ title: 'Compartir' }} />
+        <Stack.Screen name="compartir/[id]" options={{ title: t('Compartir') }} />
         <Stack.Screen name="lugar/[id]" options={{ title: '' }} />
         <Stack.Screen name="region/[id]" options={{ title: '' }} />
         <Stack.Screen name="coleccion/[id]" options={{ title: '' }} />
-        <Stack.Screen name="buscar-parque" options={{ title: 'Buscar un lugar' }} />
-        <Stack.Screen name="creditos" options={{ title: 'Créditos y privacidad' }} />
-        <Stack.Screen name="configuracion" options={{ title: 'Configuración' }} />
+        <Stack.Screen name="buscar-parque" options={{ title: t('Buscar un lugar') }} />
+        <Stack.Screen name="creditos" options={{ title: t('Créditos y privacidad') }} />
+        <Stack.Screen name="reportar" options={{ title: t('Reportar un problema') }} />
+        <Stack.Screen name="configuracion" options={{ title: t('Configuración') }} />
         <Stack.Screen name="colores" options={{ title: '' }} />
-        <Stack.Screen name="mapa" options={{ title: 'Mapa (beta)' }} />
-        <Stack.Screen name="buscar" options={{ title: 'Buscar' }} />
-        <Stack.Screen name="cerca" options={{ title: 'Cerca de ti' }} />
-        <Stack.Screen name="logros" options={{ title: 'Tu plumaje' }} />
+        <Stack.Screen name="mapa" options={{ title: t('Mapa (beta)') }} />
+        <Stack.Screen name="buscar" options={{ title: t('Buscar') }} />
+        <Stack.Screen name="cerca" options={{ title: t('Cerca de ti') }} />
+        <Stack.Screen name="logros" options={{ title: t('Tu plumaje') }} />
         <Stack.Screen name="logro/[id]" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'fade' }} />
         <Stack.Screen name="aves/[id]" options={{ headerShown: false }} />
-        <Stack.Screen name="oido" options={{ title: 'Minijuego del día' }} />
+        <Stack.Screen name="oido" options={{ title: t('Minijuego del día') }} />
         <Stack.Screen name="identificar" options={{ title: '', headerLeft: () => <BotonCerrar /> }} />
         <Stack.Screen name="duda-guardada" options={{ title: '' }} />
-        <Stack.Screen name="terreno/[id]" options={{ title: 'Modo terreno' }} />
+        <Stack.Screen name="terreno/[id]" options={{ title: t('Modo terreno') }} />
         <Stack.Screen name="bienvenida" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'fade' }} />
         <Stack.Screen name="historia/[id]" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'fade' }} />
       </Stack>
@@ -83,14 +86,22 @@ export default function Raiz() {
   // Entrada animada (teatro de títeres con el chucao) al abrir la app. En web no va, salvo para revisarla
   // cuadro por cuadro con ?intro en la dirección (así la probamos sin teléfono).
   const [intro, setIntro] = useState(Platform.OS !== 'web' || (typeof location !== 'undefined' && location.search.includes('intro')));
+  // La app de fondo (Explorar) se arma 1,2 s después de que parte la entrada: armarla al mismo tiempo trababa
+  // el primer segundo de la animación en teléfonos (Lucas, 17 dic: "se queda pegado un seg").
+  const [montarApp, setMontarApp] = useState(!intro);
+  useEffect(() => {
+    if (montarApp) return;
+    const t = setTimeout(() => setMontarApp(true), 1200);
+    return () => clearTimeout(t);
+  }, [montarApp]);
   if (!cargadas) return null;
   return (
     <>
-    <ProveedorEstado>
+    {montarApp && <ProveedorEstado>
       <ProveedorUbicacion>
         <ProveedorAjustes>{(clave) => <Navegacion clave={clave} />}</ProveedorAjustes>
       </ProveedorUbicacion>
-    </ProveedorEstado>
+    </ProveedorEstado>}
     {intro && <Intro alTerminar={() => setIntro(false)} />}
     </>
   );

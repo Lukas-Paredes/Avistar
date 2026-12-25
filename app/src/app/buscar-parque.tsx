@@ -9,6 +9,7 @@ import { Text } from '../componentes/Texto';
 import { buscarLugares } from '../datos';
 import { PILOTO, regionDe } from '../datos/explorar';
 import { color, letra } from '../tema';
+import { t as tr } from '../i18n';
 
 export default function BuscarParque() {
   const [q, setQ] = useState('');
@@ -18,7 +19,7 @@ export default function BuscarParque() {
   const lista = ordenCercania(porRegion);
   return (
     <View style={{ flex: 1, backgroundColor: color.fondo }}>
-      <Stack.Screen options={{ title: distancias ? 'Lugares cerca de ti' : 'Buscar un lugar' }} />
+      <Stack.Screen options={{ title: tr(distancias ? 'Lugares cerca de ti' : 'Buscar un lugar') }} />
       <FlatList
         data={lista}
         keyExtractor={(l) => l.properties.id}
@@ -30,10 +31,10 @@ export default function BuscarParque() {
           <View style={{ gap: 10, marginBottom: 4 }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: color.tarjeta, borderRadius: 14, paddingHorizontal: 12, borderWidth: 1, borderColor: color.riel }}>
               <Ionicons name="search" size={20} color={color.textoSuave} />
-              <TextInput value={q} onChangeText={setQ} placeholder="Ej: Puyehue, Conguillío, humedal" placeholderTextColor={color.textoSuave}
-                accessibilityLabel="Buscar lugar por nombre" style={{ flex: 1, fontSize: letra.normal, paddingVertical: 12, color: color.texto }} />
+              <TextInput value={q} onChangeText={setQ} placeholder={tr('Ej: Puyehue, Conguillío, humedal')} placeholderTextColor={color.textoSuave}
+                accessibilityLabel={tr('Buscar lugar por nombre')} style={{ flex: 1, fontSize: letra.normal, paddingVertical: 12, color: color.texto }} />
               {q.length > 0 && (
-                <Pressable onPress={() => setQ('')} accessibilityRole="button" accessibilityLabel="Borrar búsqueda" style={{ padding: 6 }}>
+                <Pressable onPress={() => setQ('')} accessibilityRole="button" accessibilityLabel={tr('Borrar búsqueda')} style={{ padding: 6 }}>
                   <Ionicons name="close-circle" size={20} color={color.textoSuave} />
                 </Pressable>
               )}

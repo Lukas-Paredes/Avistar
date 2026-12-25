@@ -23,6 +23,7 @@ export function ProveedorUbicacion({ children }: { children: ReactNode }) {
   const leer = useCallback(async () => {
     setEstado('buscando');
     try {
+      // Solo ubicación aproximada (barrio o pueblo): app.json bloquea la precisa, que Google Play pide justificar.
       // Primero la última conocida (rápida, sirve sin señal); después una nueva con GPS.
       const ultima = await Location.getLastKnownPositionAsync({ maxAge: 30 * 60 * 1000 });
       if (ultima) {

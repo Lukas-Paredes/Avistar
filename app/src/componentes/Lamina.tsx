@@ -16,11 +16,11 @@ import { FotoAve } from './FotoAve';
 import { FotoSinCorte } from './FotoSinCorte';
 import { nombreCortoLugar } from './Papel';
 import { Text } from './Texto';
+import { mesesCortos, t as tr } from '../i18n';
 
 const numero = new Map(especies.map((e, i) => [e.id, i + 1]));
 const AZUL = '#2F4C8A';
 const VERDE = '#2E6B3F';
-const MESES_CORTOS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 
 /** Esquina de álbum de fotos (triángulo) en una de las 4 puntas. */
 export function Esquina({ pos, tam, c }: { pos: 'a' | 'b' | 'c' | 'd'; tam: number; c: string }) {
@@ -64,7 +64,7 @@ export function LaminaPostal({ especie: e, lugarTexto, fecha, oido, miFoto, nume
 }) {
   const n = numeroLamina(e.id);
   const esq = miFoto ? color.acento : color.osc;
-  const f = `${fecha.getDate()} ${MESES_CORTOS[fecha.getMonth()]} ${fecha.getFullYear()}`;
+  const f = `${fecha.getDate()} ${mesesCortos()[fecha.getMonth()]} ${fecha.getFullYear()}`;
   return (
     <View style={{ width: '100%', aspectRatio: 4 / 5, borderRadius: 10, borderWidth: 2, borderColor: color.osc, backgroundColor: '#FFFDF6', padding: 12, gap: 8 }}>
       <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8 }}>
@@ -72,11 +72,11 @@ export function LaminaPostal({ especie: e, lugarTexto, fecha, oido, miFoto, nume
         <Text style={{ flex: 1, fontSize: 24, fontWeight: '800', lineHeight: 27, color: '#1E2B57' }} numberOfLines={2}>{e.nombre_comun}</Text>
       </View>
       <View style={{ flex: 1, padding: 6, backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: '#E3E2DA' }}>
-        {miFoto ? <Image source={{ uri: miFoto }} style={{ flex: 1 }} contentFit="cover" accessibilityLabel={`Tu foto de ${e.nombre_comun}`} />
+        {miFoto ? <Image source={{ uri: miFoto }} style={{ flex: 1 }} contentFit="cover" accessibilityLabel={tr(`Tu foto de ${e.nombre_comun}`)} />
           : fuenteFoto(e) ? <FotoSinCorte source={fuenteFoto(e)!} proporcion={proporcionFoto(e.id)} style={{ flex: 1 }} />
           : <View style={{ flex: 1 }}><FotoAve especie={e} vista={false} atenuar={false} alto={260} redondeo={0} /></View>}
         {(['a', 'b', 'c', 'd'] as const).map((p) => <Esquina key={p} pos={p} tam={18} c={esq} />)}
-        <Sello oido={oido} linea1={oido ? 'De oído' : lugarTexto} fecha={`${fecha.getDate()} ${MESES_CORTOS[fecha.getMonth()]}`} tam={84} />
+        <Sello oido={oido} linea1={oido ? 'De oído' : lugarTexto} fecha={`${fecha.getDate()} ${mesesCortos()[fecha.getMonth()]}`} tam={84} />
         {miFoto && (
           <View style={{ position: 'absolute', left: 10, top: 10, backgroundColor: color.acento, paddingHorizontal: 8, paddingVertical: 3, transform: [{ rotate: '-4deg' }] }}>
             <Text style={{ fontSize: 12, fontWeight: '800', color: color.acentoTexto }}>Mi foto</Text>
@@ -93,7 +93,7 @@ export function LaminaPostal({ especie: e, lugarTexto, fecha, oido, miFoto, nume
             {miFoto ? 'Foto: mía' : e.foto ? `Foto: ${e.foto.autor}, ${e.foto.licencia}` : ''}
           </Text>
         </View>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 2 }} accessible accessibilityLabel="Avistar">
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 2 }} accessible accessibilityLabel={tr('Avistar')}>
           <Chucao tamano={34} borde="#FFFDF6" parpadea={false} />
           <Text style={{ fontSize: 17, fontWeight: '800', color: '#1E2B57' }}>Avistar</Text>
         </View>
@@ -114,13 +114,13 @@ export function Lamina({ especie: e, alto: ALTO = 220 }: { especie: Especie; alt
   const l = primera?.lugar ? lugar(primera.lugar) : undefined;
   const dondeSello = soloOida ? 'De oído' : l ? nombreCortoLugar(l) : primera?.lugarTexto ?? 'Vista';
   const d = primera ? new Date(primera.fecha) : null;
-  const fecha = d ? `${d.getDate()} ${MESES_CORTOS[d.getMonth()]}` : '';
+  const fecha = d ? `${d.getDate()} ${mesesCortos()[d.getMonth()]}` : '';
   const altoFoto = ALTO - 50;
   const esq = miFoto ? color.acento : color.osc;
   const tamEsq = ALTO < 190 ? 11 : 14;
   return (
-    <Pressable onPress={() => router.push(`/ave/${e.id}`)} accessibilityRole="button" accessibilityHint="Abre la ficha del ave"
-      accessibilityLabel={`N° ${n}. ${e.nombre_comun}${vista ? (soloOida ? ', de oído' : `, vista${l ? ` en ${dondeSello}` : ''}`) : ', por avistar'}`}
+    <Pressable onPress={() => router.push(`/ave/${e.id}`)} accessibilityRole="button" accessibilityHint={tr('Abre la ficha del ave')}
+      accessibilityLabel={tr(`N° ${n}. ${e.nombre_comun}${vista ? (soloOida ? ', de oído' : `, vista${l ? ` en ${dondeSello}` : ''}`) : ', por avistar'}`)}
       style={({ pressed }) => ({ opacity: pressed ? 0.88 : 1 })}>
       <View style={{ position: 'absolute', top: 3, left: 3, right: -3, bottom: -3, borderRadius: 8, backgroundColor: color.osc }} />
       <View style={{ height: ALTO, borderRadius: 8, borderWidth: 1.5, borderColor: color.osc, backgroundColor: color.tarjeta, padding: 6 }}>
@@ -130,7 +130,7 @@ export function Lamina({ especie: e, alto: ALTO = 220 }: { especie: Especie; alt
         </View>
         <View style={{ flex: 1, padding: 5, backgroundColor: vista ? '#FFFFFF' : 'transparent',
           borderWidth: vista ? 1 : 2, borderColor: vista ? color.borde : color.riel, borderStyle: vista ? 'solid' : 'dashed' }}>
-          {miFoto ? <Image source={{ uri: miFoto }} style={{ flex: 1 }} contentFit="cover" accessibilityLabel={`Tu foto de ${e.nombre_comun}`} />
+          {miFoto ? <Image source={{ uri: miFoto }} style={{ flex: 1 }} contentFit="cover" accessibilityLabel={tr(`Tu foto de ${e.nombre_comun}`)} />
             : <View style={{ flex: 1, opacity: vista ? 1 : 0.6 }}><FotoAve especie={e} vista={false} atenuar={!vista} alto={altoFoto - 12} redondeo={0} /></View>}
           {vista && (['a', 'b', 'c', 'd'] as const).map((p) => <Esquina key={p} pos={p} tam={tamEsq} c={esq} />)}
           {vista && <Sello oido={soloOida} linea1={dondeSello} fecha={fecha} tam={ALTO < 190 ? 56 : 64} />}

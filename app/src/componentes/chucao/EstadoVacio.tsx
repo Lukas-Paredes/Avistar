@@ -5,6 +5,7 @@ import { useMenosMovimiento } from '../../almacen/MenosMovimiento';
 import { color } from '../../tema';
 import { Text } from '../Texto';
 import { Chucao } from './Chucao';
+import { t as tr } from '../../i18n';
 
 function Zeta({ retraso, tamano, left, top }: { retraso: number; tamano: number; left: number; top: number }) {
   const menos = useMenosMovimiento();
@@ -26,7 +27,7 @@ function Zeta({ retraso, tamano, left, top }: { retraso: number; tamano: number;
 export function EstadoVacio({ tipo, titulo, texto, chico }: { tipo: 'buscando' | 'durmiendo'; titulo: string; texto?: string; chico?: boolean }) {
   const k = chico ? 0.7 : 1;
   return (
-    <View style={{ alignItems: 'center', gap: 8, paddingVertical: 12 * k }} accessible accessibilityLabel={`${titulo}. ${texto ?? ''}`}>
+    <View style={{ alignItems: 'center', gap: 8, paddingVertical: 12 * k }} accessible accessibilityLabel={tr(`${titulo}. ${texto ?? ''}`)}>
       {tipo === 'buscando' ? (
         <View style={{ width: 230 * k, height: 180 * k }}>
           <View style={{ position: 'absolute', left: 24 * k, top: 4 * k, width: 100 * k, height: 132 * k, borderRadius: 14, borderWidth: 2.5, borderStyle: 'dashed', borderColor: color.riel }} />

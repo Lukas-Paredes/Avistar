@@ -3,6 +3,7 @@ import { Tabs } from 'expo-router/js-tabs';
 import { View } from 'react-native';
 import { MenuFlotante } from '../../componentes/MenuFlotante';
 import { color, fuente } from '../../tema';
+import { t } from '../../i18n';
 
 // Pestaña activa: pastilla con fondo de marca e ícono claro (docs/IDENTIDAD.md).
 const icono = (nombre: keyof typeof Ionicons.glyphMap) =>
@@ -27,9 +28,9 @@ export default function Pestanas() {
         headerTitleStyle: { fontFamily: fuente.titulo, fontSize: 26 },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: 'Explorar', headerShown: false, tabBarIcon: icono('compass-outline') }} />
-      <Tabs.Screen name="album" options={{ title: 'Mi álbum', tabBarIcon: icono('book-outline') }} />
-      <Tabs.Screen name="pajarera" options={{ title: 'Pajarera', tabBarIcon: icono('people-outline') }} />
+      <Tabs.Screen name="index" options={{ title: t('Explorar'), headerShown: false, tabBarIcon: icono('compass-outline') }} />
+      <Tabs.Screen name="album" options={{ title: t('Mi álbum'), tabBarIcon: icono('book-outline') }} />
+      <Tabs.Screen name="pajarera" options={{ title: t('Pajarera'), tabBarIcon: icono('people-outline') }} />
     </Tabs>
   );
 }

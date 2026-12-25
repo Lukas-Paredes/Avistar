@@ -2,13 +2,16 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { Pressable, ScrollView, View } from 'react-native';
-import { useAjustes } from '../almacen/Ajustes';
+import { useSinRearmar, useAjustes } from '../almacen/Ajustes';
 import { useEstado } from '../almacen/Estado';
 import { Text } from '../componentes/Texto';
 import { especie, fuenteFoto } from '../datos';
 import { color, ORDEN_TEMAS, TEMAS, type IdTema } from '../tema';
+import { t as tr } from '../i18n';
+import { claveFoto } from '../componentes/claveFoto';
 
 export default function Colores() {
+  useSinRearmar();
   const { ajustes, cambiar, noche } = useAjustes();
   const { vistas } = useEstado();
   return (
@@ -29,7 +32,7 @@ export default function Colores() {
             borderWidth: enUso ? 2 : 1, borderColor: enUso ? color.bosque : color.borde }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
               <View style={{ width: 56, height: 56, borderRadius: 99, overflow: 'hidden', backgroundColor: color.borde }}>
-                {foto && <Image source={foto} style={{ width: 56, height: 56 }} contentFit="cover" />}
+                {foto && <Image source={foto} recyclingKey={claveFoto(foto)} style={{ width: 56, height: 56 }} contentFit="cover" />}
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={{ fontSize: 18, fontWeight: '800', color: color.texto }}>{t.nombre}</Text>
@@ -51,7 +54,7 @@ export default function Colores() {
                   <Text style={{ fontSize: 13, color: color.textoSuave }}>Se activa con tu primer {e?.nombre_comun.toLowerCase() ?? 'avistamiento'}</Text>
                 </View>
               ) : (
-                <Pressable onPress={() => cambiar({ paleta: id as IdTema })} accessibilityRole="button" accessibilityLabel={`Usar los colores ${t.nombre}`}
+                <Pressable onPress={() => cambiar({ paleta: id as IdTema })} accessibilityRole="button" accessibilityLabel={tr(`Usar los colores ${t.nombre}`)}
                   style={{ backgroundColor: color.activo, minHeight: 48, justifyContent: 'center', paddingHorizontal: 20, borderRadius: 99 }}>
                   <Text style={{ fontSize: 14, fontWeight: '700', color: color.activoTexto }}>Usar</Text>
                 </Pressable>

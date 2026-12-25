@@ -15,15 +15,17 @@ import { Image } from 'expo-image';
 import { BotonCercania, nombreSinTipo } from '../../componentes/Cercania';
 import { textoDistancia } from '../../datos/geo';
 import { Canto } from '../../componentes/Canto';
-import { LineaCredito } from '../../componentes/Creditos';
+import { EnlaceReportar, LineaCredito } from '../../componentes/Creditos';
 import { FranjaPlumaje } from '../../componentes/Marca';
 import { FotoAve } from '../../componentes/FotoAve';
-import { especie, lugar as lugarPorId, MESES, mesActual, TEXTO_NIVEL, textoDe } from '../../datos';
+import { especie, lugar as lugarPorId, MESES, mesMin, mesActual, TEXTO_NIVEL, textoDe } from '../../datos';
 import { nombreCortoLugar } from '../../componentes/Papel';
-import { dondeVerAve, nombreCorto, PILOTO, regionDe, regionesDe } from '../../datos/explorar';
+import { dondeVerAve, esIsla, nombreCorto, PILOTO, regionDe, regionesDe, soloCerca } from '../../datos/explorar';
+import { usePrefs } from '../../almacen/Preferencias';
 import { descripcionCorta } from '../../datos/pistas';
 import { BarraAbajo } from '../../componentes/BarraAbajo';
 import { color, nivelColor } from '../../tema';
+import { t as tr } from '../../i18n';
 
 const CATEGORIA: Record<string, string> = {
   CR: 'En peligro crítico', EN: 'En peligro', VU: 'Vulnerable', NT: 'Casi amenazada', LC: 'Preocupación menor', DD: 'Datos insuficientes',
@@ -37,7 +39,7 @@ function Meses({ porMes }: { porMes: (string | null)[] }) {
     return <Text style={{ fontSize: 13, color: color.textoSuave }}>Se ve todo el año</Text>;
   return (
     <View style={{ flexDirection: 'row', gap: 3 }} accessible
-      accessibilityLabel={`Meses con registros: ${porMes.map((n, i) => (n ? MESES[i] : null)).filter(Boolean).join(', ')}`}>
+      accessibilityLabel={tr(`Meses con registros: ${porMes.map((n, i) => (n ? MESES[i] : null)).filter(Boolean).join(', ')}`)}>
       {porMes.map((n, i) => (
         <View key={i} style={{ flex: 1, alignItems: 'center', gap: 2 }}>
           <View style={{ height: 14, alignSelf: 'stretch', borderRadius: 3,
@@ -55,9 +57,17 @@ const ESTATUS: Record<string, string> = {
 };
 
 export default function FichaAve() {
-  const { id, lugar: lugarDesde } = useLocalSearchParams<{ id: string; lugar?: string }>();
+  const { id, lugar: lugarDesde, ver } = useLocalSearchParams<{ id: string; lugar?: string; ver?: 'donde' }>();
+  // Desde una foto de La Pajarera se entra directo a "Dónde encontrarla".
+  const rollo = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const alturas = useRef({ bloque: 0, donde: 0, listo: ver !== 'donde' });
+  const bajar = (parte: 'bloque' | 'donde', y: number) => {
+    const a = alturas.current; a[parte] = y;
+    if (!a.listo && a.bloque && a.donde) { a.listo = true; setTimeout(() => rollo.current?.scrollTo({ y: a.bloque + a.donde - 12, animated: false }), 50); }
+  };
   const { vistas } = useEstado();
   const { distancias } = useUbicacion();
+  const prefs = usePrefs();
   const [masLugares, setMasLugares] = useState(false);
   const [verCreditos, setVerCreditos] = useState(false);
   const [elegirFoto, setElegirFoto] = useState(false);
@@ -67,19 +77,26 @@ export default function FichaAve() {
   if (!e) return <Text>No encontramos esta ave.</Text>;
   const vista = vistas.has(e.id);
   const texto = textoDe(e.id);
-  // Con tu ubicación: del más cercano al más lejano. Sin ella: primero el sur (La Araucanía, Los Ríos, Los Lagos).
+  // Solo lo que de verdad está cerca (Lucas: "tienes cerca el siete colores acá y en Juan Fernández, ridículo"):
+  // con ubicación, a menos de 300 km y por distancia; sin ella, tu región o el sur. Las islas lejanas van al final de "Ver todos".
+  const regiones = prefs.region && PILOTO.includes(prefs.region) ? [prefs.region] : PILOTO;
+  const zona = regiones.length === 1 ? nombreCorto(regiones[0]) : 'el sur';
   const dondeBase = dondeVerAve(e.id);
-  const donde = distancias
-    ? dondeBase.slice().sort((a, b) => (distancias.get(a.lugar.properties.id) ?? 1e9) - (distancias.get(b.lugar.properties.id) ?? 1e9))
-    : dondeBase.slice().sort((a, b) => Number(regionesDe(b.lugar).some((r) => PILOTO.includes(r))) - Number(regionesDe(a.lugar).some((r) => PILOTO.includes(r))));
+  const cercaYa = soloCerca(dondeBase, (d) => d.lugar, distancias, regiones);
+  const idsCerca = new Set(cercaYa.map((d) => d.lugar.properties.id));
+  const km = (d: (typeof dondeBase)[number]) => distancias?.get(d.lugar.properties.id) ?? 1e9;
+  const resto = dondeBase.filter((d) => !idsCerca.has(d.lugar.properties.id))
+    .sort((a, b) => Number(esIsla(a.lugar)) - Number(esIsla(b.lugar))
+      || (distancias ? km(a) - km(b) : Number(regionesDe(b.lugar).some((r) => PILOTO.includes(r))) - Number(regionesDe(a.lugar).some((r) => PILOTO.includes(r)))));
+  const donde = [...cercaYa, ...resto];
   const mes = mesActual();
-  const esteMes = donde.filter((d) => d.porMes[mes - 1]);
+  const esteMes = cercaYa.filter((d) => d.porMes[mes - 1]);
   const muyProbable = esteMes.filter((d) => d.porMes[mes - 1] === 'muy_probable');
-  // Con tu ubicación: los lugares donde es probable verla este mes (si no hay, cualquier mes), del más cercano al más lejano.
+  // Con tu ubicación: los lugares cercanos donde es probable verla este mes (si no hay, cualquier mes), del más cercano al más lejano.
   const conKm = (lista: typeof donde) => (distancias ? lista.map((d) => ({ ...d, km: distancias.get(d.lugar.properties.id) ?? Infinity }))
     .filter((d) => d.km < Infinity).sort((a, b) => a.km - b.km) : []);
   const probablesMes = esteMes.filter((d) => d.porMes[mes - 1] !== 'rara');
-  const cercanos = conKm(probablesMes.length ? probablesMes : esteMes.length ? esteMes : donde);
+  const cercanos = conKm(probablesMes.length ? probablesMes : esteMes.length ? esteMes : cercaYa);
   const masCerca = cercanos[0];
   const chile = e.conservacion.chile?.categoria;
   const fichaCampo = [texto?.tamano ? { t: 'TAMAÑO', v: texto.tamano } : null, e.estatus ? { t: 'CUÁNDO', v: ESTATUS[e.estatus] } : null,
@@ -95,23 +112,23 @@ export default function FichaAve() {
 
   return (
     <View style={{ flex: 1, backgroundColor: color.fondo }}>
-      <Stack.Screen options={{ title: '' }} />
-      <ScrollView contentContainerStyle={{ paddingBottom: 24 }}>
+      <Stack.Screen options={{ title: tr('') }} />
+      <ScrollView ref={rollo} contentContainerStyle={{ paddingBottom: 24 }}>
         <View>
-          {misFotos[e.id] ? <Image source={{ uri: misFotos[e.id] }} style={{ height: 280, width: '100%' }} contentFit="cover" accessibilityLabel={`Tu foto de ${e.nombre_comun}`} />
+          {misFotos[e.id] ? <Image source={{ uri: misFotos[e.id] }} style={{ height: 280, width: '100%' }} contentFit="cover" accessibilityLabel={tr(`Tu foto de ${e.nombre_comun}`)} />
             : <FotoAve especie={e} vista={false} alto={280} redondeo={0} atenuar={false} />}
           {/* Equipo visual (Rocío, dirección de arte): "el check amarillo es de app de tareas". Si la tienes, el sello del parque cae como timbrazo. */}
           {vista && <SelloTimbrado oido={mias.every((a) => a.como === 'oi')} linea1={mias.every((a) => a.como === 'oi') ? 'De oído' : lugarMio ? nombreCortoLugar(lugarMio) : primeraMia?.lugarTexto ?? 'Vista'}
-            fecha={fechaMia ? `${fechaMia.getDate()} ${MESES[fechaMia.getMonth()].slice(0, 3).toLowerCase()}` : ''} />}
+            fecha={fechaMia ? `${fechaMia.getDate()} ${mesMin(fechaMia.getMonth()).slice(0, 3)}` : ''} />}
           {/* Tu propia foto para la lámina del álbum: queda solo en tu teléfono. */}
           <Pressable onPress={() => setElegirFoto(!elegirFoto)} accessibilityRole="button"
-            accessibilityLabel={misFotos[e.id] ? 'Cambiar tu foto de esta ave' : 'Poner tu foto en la lámina'}
+            accessibilityLabel={tr(misFotos[e.id] ? 'Cambiar tu foto de esta ave' : 'Poner tu foto en la lámina')}
             style={{ position: 'absolute', right: 12, bottom: 12, minHeight: 48, paddingHorizontal: 14, borderRadius: 999, flexDirection: 'row', gap: 6,
               alignItems: 'center', backgroundColor: 'rgba(0,0,0,0.6)' }}>
             <Ionicons name="camera-outline" size={20} color="#FFFFFF" />
             <Text style={{ color: '#FFFFFF', fontWeight: '800' }}>Tu foto</Text>
           </Pressable>
-          <Pressable onPress={() => router.push(`/historia/${e.id}`)} accessibilityRole="button" accessibilityLabel={`Ver la historia de ${e.nombre_comun}`}
+          <Pressable onPress={() => router.push(`/historia/${e.id}`)} accessibilityRole="button" accessibilityLabel={tr(`Ver la historia de ${e.nombre_comun}`)}
             style={{ position: 'absolute', left: 12, bottom: 12, minHeight: 48, paddingHorizontal: 14, borderRadius: 999, flexDirection: 'row', gap: 6,
               alignItems: 'center', backgroundColor: 'rgba(0,0,0,0.6)' }}>
             <Ionicons name="play-circle" size={20} color="#FFFFFF" />
@@ -126,7 +143,7 @@ export default function FichaAve() {
           </View>
         )}
         <FranjaPlumaje />
-        <View style={{ padding: 16, gap: 14 }}>
+        <View style={{ padding: 16, gap: 14 }} onLayout={(x) => bajar('bloque', x.nativeEvent.layout.y)}>
           <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 10 }}>
             <View style={{ flex: 1 }}>
               <Text style={{ fontSize: 13, fontWeight: '800', letterSpacing: 1, color: color.tierra, fontVariant: ['tabular-nums'] }}>LÁMINA N° {numeroLamina(e.id)}</Text>
@@ -134,12 +151,12 @@ export default function FichaAve() {
               <Text style={{ fontSize: 15, fontStyle: 'italic', color: color.textoSuave, marginTop: 2 }}>{e.nombre_cientifico}</Text>
               {fechaMia && (
                 <Text style={{ fontSize: 13, fontWeight: '700', color: color.bosque, marginTop: 4 }}>
-                  En tu álbum desde el {fechaMia.getDate()} {MESES[fechaMia.getMonth()].slice(0, 3).toLowerCase()}{lugarMio ? ` · ${nombreCortoLugar(lugarMio)}` : primeraMia?.lugarTexto ? ` · ${primeraMia.lugarTexto}` : ''}{mias.length > 1 ? ` · ${mias.length} veces` : ''}
+                  En tu álbum desde el {fechaMia.getDate()} {mesMin(fechaMia.getMonth()).slice(0, 3)}{lugarMio ? ` · ${nombreCortoLugar(lugarMio)}` : primeraMia?.lugarTexto ? ` · ${primeraMia.lugarTexto}` : ''}{mias.length > 1 ? ` · ${mias.length} veces` : ''}
                 </Text>
               )}
             </View>
             <Pressable onPress={() => alternarGuardada(e.id)} accessibilityRole="button" accessibilityState={{ selected: guardadas.has(e.id) }}
-              accessibilityLabel={guardadas.has(e.id) ? 'Quitar de guardadas' : 'Guardar esta ave'}
+              accessibilityLabel={tr(guardadas.has(e.id) ? 'Quitar de guardadas' : 'Guardar esta ave')}
               style={{ minHeight: 48, paddingHorizontal: 14, borderRadius: 999, borderWidth: 1.5, borderColor: guardadas.has(e.id) ? color.acento : color.borde,
                 backgroundColor: guardadas.has(e.id) ? color.acento : 'transparent', flexDirection: 'row', alignItems: 'center', gap: 6 }}>
               <Ionicons name={guardadas.has(e.id) ? 'star' : 'star-outline'} size={18} color={guardadas.has(e.id) ? color.acentoTexto : color.texto} />
@@ -183,7 +200,7 @@ export default function FichaAve() {
           <View style={{ flexDirection: 'row', gap: 10 }}>
             {masCerca ? (
               <Pressable onPress={() => router.push(`/lugar/${masCerca.lugar.properties.id}`)} accessibilityRole="button"
-                accessibilityLabel={`Lugar más cercano para verla: ${masCerca.lugar.properties.nombre}, ${textoDistancia(masCerca.km)}`}
+                accessibilityLabel={tr(`Lugar más cercano para verla: ${masCerca.lugar.properties.nombre}, ${textoDistancia(masCerca.km)}`)}
                 style={{ flex: 1, minHeight: 64, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.riel, borderRadius: 16, paddingHorizontal: 12, paddingVertical: 8, justifyContent: 'center' }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
                   <Ionicons name="navigate" size={16} color={color.bosque} />
@@ -197,7 +214,7 @@ export default function FichaAve() {
               <View style={{ flex: 1, minHeight: 64, backgroundColor: color.tarjeta, borderWidth: 1.5, borderColor: color.osc, borderRadius: 4, paddingHorizontal: 12, paddingVertical: 8, justifyContent: 'center',
                 shadowColor: color.osc, shadowOffset: { width: 3, height: 3 }, shadowOpacity: 1, shadowRadius: 0, elevation: 3 }}>
                 <Text style={{ fontSize: 20, fontWeight: '800', color: color.texto }}>{esteMes.length} {esteMes.length === 1 ? 'lugar' : 'lugares'}</Text>
-                <Text style={{ fontSize: 12, color: color.textoSuave }}>para verla este mes</Text>
+                <Text style={{ fontSize: 12, color: color.textoSuave }}>{distancias ? 'cerca de ti este mes' : `en ${zona} este mes`}</Text>
               </View>
             )}
           </View>
@@ -205,13 +222,13 @@ export default function FichaAve() {
           {cercanos.length > 0 ? (
             <View style={{ gap: 8 }}>
               <Text style={{ fontSize: 14, fontWeight: '700', color: color.texto }}>
-                {esteMes.length ? `Más cerca de ti en ${MESES[mes - 1].toLowerCase()}` : 'Más cerca de ti (en otros meses)'}
+                {esteMes.length ? `Más cerca de ti en ${mesMin(mes - 1)}` : 'Más cerca de ti (en otros meses)'}
               </Text>
               {cercanos.slice(0, 3).map((d) => {
                 const n = d.porMes[mes - 1];
                 return (
                   <Pressable key={d.lugar.properties.id} onPress={() => router.push(`/lugar/${d.lugar.properties.id}`)} accessibilityRole="button"
-                    accessibilityLabel={`${d.lugar.properties.nombre}, ${textoDistancia(d.km)}${n ? `, ${TEXTO_NIVEL[n]}` : ''}`}
+                    accessibilityLabel={tr(`${d.lugar.properties.nombre}, ${textoDistancia(d.km)}${n ? `, ${TEXTO_NIVEL[n]}` : ''}`)}
                     style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 52, paddingHorizontal: 12, borderRadius: 14,
                       backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde }}>
                     <View style={{ flex: 1 }}>
@@ -227,7 +244,7 @@ export default function FichaAve() {
             <>
               {muyProbable.length > 0 && (
                 <>
-                  <Text style={{ fontSize: 14, fontWeight: '700', color: color.texto }}>Muy probable en {MESES[mes - 1].toLowerCase()} en</Text>
+                  <Text style={{ fontSize: 14, fontWeight: '700', color: color.texto }}>Muy probable en {mesMin(mes - 1)} en {zona}</Text>
                   {/* Antes eran cápsulas con nombres; ahora baldosas de papel con la foto del parque. */}
                   <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
                     {muyProbable.slice(0, 6).map((d) => (
@@ -238,16 +255,21 @@ export default function FichaAve() {
                   </View>
                 </>
               )}
+              {donde.length > 0 && cercaYa.length === 0 && (
+                <Text style={{ fontSize: 14, color: color.textoSuave }}>No hay registros de esta ave en {zona}. Mira abajo dónde se ha visto.</Text>
+              )}
               {donde.length > 0 && <BotonCercania texto="¿Dónde la veo más cerca de ti?" />}
             </>
           )}
 
-          <Text style={{ fontSize: 18, fontWeight: '800', color: color.texto }} accessibilityRole="header">Dónde encontrarla</Text>
+          <View onLayout={(x) => bajar('donde', x.nativeEvent.layout.y)}>
+            <Text style={{ fontSize: 18, fontWeight: '800', color: color.texto }} accessibilityRole="header">Dónde encontrarla</Text>
+          </View>
           {e.sensible && <Text style={{ fontSize: 14, color: color.textoSuave }}>Ave sensible: mostramos solo el parque, nunca el punto exacto. Mírala de lejos.</Text>}
           {donde.length === 0 && <Text style={{ fontSize: 15, color: color.textoSuave }}>Todavía no hay registros abiertos de esta ave en los lugares del mapa.</Text>}
           {(masLugares ? donde : donde.slice(0, 3)).map((d) => (
             <Pressable key={d.lugar.properties.id} onPress={() => router.push(`/lugar/${d.lugar.properties.id}`)} accessibilityRole="button"
-              accessibilityLabel={`${d.lugar.properties.nombre}, ${TEXTO_NIVEL[d.mejorNivel]}`}
+              accessibilityLabel={tr(`${d.lugar.properties.nombre}, ${TEXTO_NIVEL[d.mejorNivel]}`)}
               style={{ marginBottom: 2 }}>
               <Papel sombra={2}><View style={{ padding: 12, gap: 8 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
@@ -265,7 +287,7 @@ export default function FichaAve() {
           ))}
           {donde.length > 3 && (
             <Pressable onPress={() => setMasLugares(!masLugares)} accessibilityRole="button" style={{ minHeight: 48, justifyContent: 'center' }}>
-              <Text style={{ color: color.bosque, fontWeight: '700' }}>{masLugares ? 'Ver menos' : `Ver los ${donde.length} lugares`}</Text>
+              <Text style={{ color: color.bosque, fontWeight: '700' }}>{masLugares ? 'Ver menos' : `Ver los ${donde.length} lugares de Chile`}</Text>
             </Pressable>
           )}
 
@@ -286,6 +308,7 @@ export default function FichaAve() {
               <LineaCredito texto="Escucha el canto para aprender; no lo pongas en terreno para atraer aves." />
             </View>
           )}
+          <EnlaceReportar ave={e.id} />
         </View>
       </ScrollView>
 
@@ -362,9 +385,9 @@ function TiraMeses({ donde }: { donde: { porMes: (string | null)[] }[] }) {
   }
   const ALTO = [0.14, 0.35, 0.6, 1];
   const COLOR = [color.borde, nivelColor.rara, nivelColor.a_veces, nivelColor.muy_probable];
-  const facil = nivel.map((n, i) => (n === 3 ? MESES[i].slice(0, 3).toLowerCase() : null)).filter(Boolean);
+  const facil = nivel.map((n, i) => (n === 3 ? mesMin(i).slice(0, 3) : null)).filter(Boolean);
   // Resumen en palabras arriba de las barras.
-  const menos = nivel.map((n, i) => (n < 3 ? MESES[i].toLowerCase() : null)).filter(Boolean) as string[];
+  const menos = nivel.map((n, i) => (n < 3 ? mesMin(i) : null)).filter(Boolean) as string[];
   const resumen = facil.length >= 9 ? `Se ve casi todo el año (menos en ${menos.join(' y ')})`
     : facil.length ? `Más fácil de ver en: ${facil.join(', ')}` : 'Difícil de ver en todo el año';
   return (
@@ -388,7 +411,7 @@ function TiraMeses({ donde }: { donde: { porMes: (string | null)[] }[] }) {
 
 function BotonFoto({ icono, texto, onPress }: { icono: 'camera' | 'images' | 'trash'; texto: string; onPress: () => void }) {
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={texto}
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={tr(texto)}
       style={{ flex: 1, minHeight: 56, borderRadius: 12, borderWidth: 1.5, borderColor: color.borde, alignItems: 'center', justifyContent: 'center', gap: 2 }}>
       <Ionicons name={icono} size={20} color={color.texto} />
       <Text style={{ fontSize: 13, fontWeight: '700', color: color.texto }}>{texto}</Text>

@@ -9,6 +9,7 @@ import { Lamina } from '../../componentes/Lamina';
 import { especie, especies } from '../../datos';
 import { coleccion } from '../../datos/explorar';
 import { color } from '../../tema';
+import { t as tr } from '../../i18n';
 
 export default function Coleccion() {
   const { id, sur } = useLocalSearchParams<{ id: string; sur?: string }>();
@@ -22,7 +23,7 @@ export default function Coleccion() {
     .sort((a, b) => Number(vistas.has(b.id)) - Number(vistas.has(a.id)) || a.nombre_comun.localeCompare(b.nombre_comun, 'es'));
   return (
     <View style={{ flex: 1, backgroundColor: color.fondo }}>
-      <Stack.Screen options={{ title: soloSur ? `${c.titulo} del sur` : c.titulo }} />
+      <Stack.Screen options={{ title: tr(soloSur ? `${c.titulo} del sur` : c.titulo) }} />
       <FlatList
         data={aves}
         keyExtractor={(e) => e.id}

@@ -6,15 +6,18 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { Platform, Pressable, ScrollView, Share, useWindowDimensions, View } from 'react-native';
-import { useAjustes, type TamanoLetra } from '../almacen/Ajustes';
+import { Linking, Platform, Pressable, ScrollView, Share, useWindowDimensions, View } from 'react-native';
+import { useSinRearmar, useAjustes, type TamanoLetra } from '../almacen/Ajustes';
 import { activarAvisos, desactivarAvisos, programarAvisos } from '../almacen/Avisos';
 import { useEstado } from '../almacen/Estado';
 import { cambiarPrefs, usePrefs } from '../almacen/Preferencias';
 import { sonar, sonidosEncendidos } from '../almacen/Sonidos';
 import { Text } from '../componentes/Texto';
 import { especie, fuenteFoto, lugar } from '../datos';
+import { URL_PRIVACIDAD } from '../datos/contacto';
 import { color, ORDEN_TEMAS, TEMAS } from '../tema';
+import { t as tr } from '../i18n';
+import { claveFoto } from '../componentes/claveFoto';
 
 type Icono = React.ComponentProps<typeof Ionicons>['name'];
 const toque = () => { if (Platform.OS !== 'web') Haptics.selectionAsync().catch(() => {}); };
@@ -29,7 +32,7 @@ function Baldosa({ lado, icono, titulo, estado, encendida, centro, onPress, etiq
 }) {
   const on = encendida === true;
   return (
-    <Pressable onPress={() => { toque(); onPress(); }} accessibilityLabel={etiqueta}
+    <Pressable onPress={() => { toque(); onPress(); }} accessibilityLabel={tr(etiqueta)}
       accessibilityRole={encendida === undefined ? 'button' : 'switch'} accessibilityState={encendida === undefined ? undefined : { checked: on }}
       style={({ pressed }) => ({ width: lado, height: lado, borderRadius: 18, padding: 10, justifyContent: 'space-between',
         backgroundColor: on ? color.osc : color.tarjeta, borderWidth: on ? 0 : 1, borderColor: color.borde, transform: [{ scale: pressed ? 0.96 : 1 }] })}>
@@ -41,12 +44,16 @@ function Baldosa({ lado, icono, titulo, estado, encendida, centro, onPress, etiq
           </View>
         )}
       </View>
-      <Text style={{ fontSize: 14, lineHeight: 17, fontWeight: '800', color: on ? '#FFFFFF' : color.texto }} numberOfLines={2}>{titulo}</Text>
+      <Text style={{ fontSize: 14, lineHeight: 17, fontWeight: '800', color: on ? '#FFFFFF' : color.texto }} numberOfLines={3} adjustsFontSizeToFit minimumFontScale={0.8}>{titulo}</Text>
     </Pressable>
   );
 }
 
+// Nombres de idioma en su propio idioma (no se traducen), así cualquiera encuentra el suyo.
+const IDIOMAS = { auto: 'Auto', es: 'Español', en: 'English' } as const;
+
 export default function Configuracion() {
+  useSinRearmar();
   const { ajustes, cambiar } = useAjustes();
   const prefs = usePrefs();
   const { vistas, avistamientos } = useEstado();
@@ -70,11 +77,11 @@ export default function Configuracion() {
             const enUso = ajustes.paleta === id;
             return (
               <Pressable key={id} disabled={bloqueada} onPress={() => { toque(); cambiar({ paleta: id }); }}
-                accessibilityRole="radio" accessibilityState={{ checked: enUso, selected: enUso, disabled: bloqueada }} accessibilityLabel={`Plumaje ${t.nombre}`}
+                accessibilityRole="radio" accessibilityState={{ checked: enUso, selected: enUso, disabled: bloqueada }} accessibilityLabel={tr(`Plumaje ${t.nombre}`)}
                 style={{ width: ladoPlumaje, gap: 5, opacity: bloqueada ? 0.45 : 1 }}>
                 <View style={{ width: ladoPlumaje, height: ladoPlumaje, borderRadius: 18, overflow: 'hidden', backgroundColor: color.borde,
                   borderWidth: 3, borderColor: enUso ? color.acento : 'transparent' }}>
-                  {foto && <Image source={foto} style={{ flex: 1 }} contentFit="cover" />}
+                  {foto && <Image source={foto} recyclingKey={claveFoto(foto)} style={{ flex: 1 }} contentFit="cover" />}
                   <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 10, flexDirection: 'row' }}>
                     {t.plumaje.map((c, i) => <View key={i} style={{ flex: 1, backgroundColor: c }} />)}
                   </View>
@@ -97,6 +104,9 @@ export default function Configuracion() {
           <Baldosa lado={lado} titulo={`Letra ${letra.t.toLowerCase()}`} etiqueta={`Tamaño de letra: ${letra.t}. Tocar para ${siguienteLetra.t}`}
             centro={<Text style={{ fontSize: letra.tam, lineHeight: letra.tam + 2, fontWeight: '800', color: color.bosque }}>Aa</Text>}
             estado={`${LETRAS.indexOf(letra) + 1}/3`} onPress={() => cambiar({ letra: siguienteLetra.v })} />
+          <Baldosa lado={lado} icono="language" titulo="Idioma" estado={IDIOMAS[ajustes.idioma]}
+            etiqueta={`Idioma: ${IDIOMAS[ajustes.idioma]}. Tocar para cambiar`}
+            onPress={() => cambiar({ idioma: ajustes.idioma === 'auto' ? 'es' : ajustes.idioma === 'es' ? 'en' : 'auto' })} />
           <Baldosa lado={lado} icono="glasses" titulo="Letra fácil de leer" estado={ajustes.legible ? 'Sí' : 'No'} encendida={ajustes.legible}
             etiqueta="Letra fácil de leer (Atkinson Hyperlegible)" onPress={() => cambiar({ legible: !ajustes.legible })} />
           <Baldosa lado={lado} icono={ajustes.sonidos ? 'volume-high' : 'volume-mute'} titulo="Sonidos de pajarito" estado={ajustes.sonidos ? 'Sí' : 'No'} encendida={ajustes.sonidos}
@@ -117,9 +127,12 @@ export default function Configuracion() {
                 const l = a.lugar ? lugar(a.lugar)?.properties.nombre : a.lugarTexto;
                 return `${a.fecha.slice(0, 10)}\t${e?.nombre_comun ?? a.especie}\t${e?.nombre_cientifico ?? ''}\t${l ?? ''}\t${a.como === 'oi' ? 'escuchada' : 'vista'}`;
               });
-              Share.share({ title: 'Mis avistamientos (Avistar)', message: ['Fecha\tAve\tNombre científico\tLugar\tCómo', ...lineas].join('\n') }).catch(() => {});
+              Share.share({ title: tr('Mis avistamientos (Avistar)'), message: ['Fecha\tAve\tNombre científico\tLugar\tCómo', ...lineas].join('\n') }).catch(() => {});
             }} />
           <Baldosa lado={lado} icono="ribbon" titulo="Créditos y licencias" etiqueta="Créditos y licencias" onPress={() => router.push('/creditos')} />
+          <Baldosa lado={lado} icono="shield-checkmark" titulo="Política de privacidad" etiqueta="Política de privacidad. Se abre el navegador"
+            onPress={() => { Linking.openURL(URL_PRIVACIDAD).catch(() => {}); }} />
+          <Baldosa lado={lado} icono="chatbox-ellipses" titulo="Reportar un problema" etiqueta="Reportar un problema" onPress={() => router.push('/reportar')} />
         </View>
 
         <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center', marginTop: 4 }}>

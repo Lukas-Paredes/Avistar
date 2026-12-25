@@ -1,0 +1,62 @@
+<!-- titulo: Mis fotos en La Pajarera -->
+<!-- descripcion: Postula como fotógrafo o fotógrafa de Avistar y sube tus fotos de aves. -->
+<!-- solo: pajarera oculta -->
+<section class="banda oscuro">
+  <h1>Tu lugar en La Pajarera</h1>
+  <p class="bajada">Un perfil con tu nombre, tu Instagram y tus fotos en alta calidad.</p>
+  <div class="botones"><a class="boton" id="p-panel" href="revisar.html" hidden>Revisar postulaciones y fotos</a><button class="boton claro" id="p-salir" type="button" hidden>Salir</button></div>
+</section>
+
+<section class="banda arena" id="mis-fotos">
+  <p role="status" id="p-aviso"></p>
+
+  <div id="p-entrar" class="par" style="align-items:start" hidden>
+    <form class="arma" id="f-postula">
+      <h2>Postula</h2>
+      <label>Tu nombre<input name="nombre" autocomplete="name" minlength="2" maxlength="60" required></label>
+      <label>Tu Instagram<input name="instagram" placeholder="@tucuenta" autocapitalize="none" required></label>
+      <label>Comuna<small>Sale en tu perfil.</small><input name="comuna" minlength="2" maxlength="60" required></label>
+      <label>Sobre ti<small>Opcional. Sale en tu perfil.</small><textarea name="sobre" rows="3" maxlength="280"></textarea></label>
+      <div id="f-cuenta-nueva" class="juntos">
+        <label>Correo<small>Solo para entrar. No se publica.</small><input name="correo" type="email" autocomplete="email" required></label>
+        <label>Crea una clave<small>Mínimo 8 letras o números. No uses la de tu Instagram.</small><input name="clave" type="password" autocomplete="new-password" minlength="8" required></label>
+      </div>
+      <label class="marca-si"><input type="checkbox" required><span>Las fotos que suba serán mías y autorizo a Avistar a usarlas con mi nombre, también con fines comerciales, según los <a href="terminos.html#fotos">términos</a>. Leí la <a href="privacidad.html">política de privacidad</a>.</span></label>
+      <div class="botones"><button class="boton" type="submit">Postular</button></div>
+      <p role="status"></p>
+    </form>
+    <form class="arma" id="f-entrar">
+      <h2>Entra</h2>
+      <label>Correo<input name="correo" type="email" autocomplete="email" required></label>
+      <label>Clave<input name="clave" type="password" autocomplete="current-password" required></label>
+      <div class="botones"><button class="boton claro" type="submit">Entrar</button></div>
+      <p role="status"></p>
+      <p class="nota">¿Olvidaste tu clave? Escríbenos a <a href="https://www.instagram.com/avistar.app/">@avistar.app</a>.</p>
+    </form>
+  </div>
+
+  <div id="p-espera" hidden></div>
+
+  <div id="p-subir" hidden>
+    <form class="arma" id="f-subir">
+      <h2>Sube una foto</h2>
+      <label>Foto<small>JPG, desde 1600 píxeles. Guardamos hasta 4096. Borramos la ubicación antes de subirla.</small><input name="archivo" type="file" accept="image/*" required></label>
+      <img id="s-previa" alt="Tu foto" hidden>
+      <p id="s-dice" role="status"></p>
+      <label>Qué ave es<input name="ave" list="s-aves" autocomplete="off" placeholder="Chucao" required></label>
+      <datalist id="s-aves"></datalist>
+      <p id="s-delicada" class="ojo" hidden>Esta ave es delicada, así que solo mostramos la región y el mes, y va sin nota.</p>
+      <label>Parque o reserva<select name="lugar" id="s-lugar"><option value="">Otro lugar, solo la región</option></select></label>
+      <label>Región<select name="region"><option value="">Elige</option>{{regiones}}</select></label>
+      <label>Cuándo la tomaste<input name="tomada" type="date" min="1950-01-01" required></label>
+      <label id="s-nota">Nota<small>Opcional. Qué hacía el ave o cómo la viste. Sin nidos ni el punto exacto.</small><textarea name="nota" rows="2" maxlength="280"></textarea></label>
+      <label class="marca-si"><input type="checkbox" required><span>La tomé yo. No muestra un nido y no atraje al ave con cantos ni comida.</span></label>
+      <div class="botones"><button class="boton" type="submit">Subir foto</button></div>
+      <p role="status"></p>
+    </form>
+    <h2 style="margin-top:56px">Tus fotos</h2>
+    <p class="bajada"><a id="p-perfil" href="galeria.html">Ver mi perfil público</a></p>
+    <p class="bajada" id="p-sin-fotos">Todavía no subes ninguna.</p>
+    <div class="muro" id="p-mias"></div>
+  </div>
+</section>

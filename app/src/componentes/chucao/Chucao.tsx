@@ -10,16 +10,17 @@ import { useMenosMovimiento } from '../../almacen/MenosMovimiento';
 import { temaActual } from '../../tema';
 import { Text } from '../Texto';
 import formas from './formas.json';
+import { t as tr } from '../../i18n';
 
 const C = formas.chucao;
 export type Pose = keyof typeof C.poses;
 export type Traje = keyof typeof C.trajes;
 export type Animacion = 'salto' | 'buscar' | 'respirar' | 'llegar' | null;
 
-/** Colores del traje según el plumaje en uso (el chucao de verdad si el plumaje es Chucao). */
+/** Lucas, 17 dic: la mascota es UNA sola, el chucao del ícono y de la entrada, en todas partes.
+ *  Antes se vestía con los colores del plumaje elegido y parecía otro pájaro: ya no. Solo de noche usa su traje oscuro. */
 export function trajeDelPlumaje(): Traje {
-  const id = temaActual.id;
-  return (id in C.trajes ? id : 'natural') as Traje;
+  return (temaActual.id === 'noche' && 'noche' in C.trajes ? 'noche' : 'natural') as Traje;
 }
 
 /** true si el color (#RRGGBB) es oscuro: luminancia relativa baja. */
@@ -103,7 +104,7 @@ export function Chucao({
 
   return (
     <Animated.View style={[{ width: tamano, height: tamano, transform: animacion === 'buscar' || !animacion ? transform : [...transform, { scaleX: giro }] }, style]}
-      accessible={!!etiqueta} accessibilityLabel={etiqueta} importantForAccessibility={etiqueta ? 'yes' : 'no-hide-descendants'}>
+      accessible={!!etiqueta} accessibilityLabel={tr(etiqueta)} importantForAccessibility={etiqueta ? 'yes' : 'no-hide-descendants'}>
       <Svg width={tamano} height={tamano} viewBox="0 0 100 100">
         <Defs><ClipPath id={id}><Path d={C.cuerpo} /></ClipPath></Defs>
         <G transform="translate(5 5) scale(0.9)">
@@ -147,7 +148,7 @@ export function Chucao({
 /** Marca escrita en un color: chucao silueta + "avistar". Para encabezados y el sello de compartir. */
 export function MarcaTinta({ alto = 28, tinta = '#FFFFFF', fondo }: { alto?: number; tinta?: string; fondo: string }) {
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }} accessible accessibilityLabel="Avistar">
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }} accessible accessibilityLabel={tr('Avistar')}>
       <Chucao tamano={alto * 1.35} tinta={tinta} borde={fondo} />
       <Text style={{ fontWeight: '800', fontSize: alto * 0.8, color: tinta }}>Avistar</Text>
     </View>

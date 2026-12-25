@@ -1,0 +1,49 @@
+<!-- titulo: Súmate a Avistar -->
+<!-- descripcion: Fotógrafos, ilustradores, guías de naturaleza, hoteles, restaurantes y parques: por dónde entra cada uno y qué gana. -->
+<section class="banda oscuro">
+  <h1 style="font-size:clamp(42px,7vw,68px)">Súmate a Avistar</h1>
+  <p class="bajada">Ayúdanos a que más gente llene su álbum de aves. ¿Quién eres?</p>
+  <div class="puertas">
+    <a href="fotografos.html#postula"><b>Fotógrafo</b>Tu foto en el álbum, con tu nombre.</a>
+    <a href="#conversemos" data-tipo="Ilustración, libros o productos de aves"><b>Ilustrador</b>Una vitrina para tus dibujos y libros de aves.</a>
+    <a href="#conversemos" data-tipo="Guía de naturaleza o tours"><b>Guía</b>Apareces en los parques donde trabajas.</a>
+    <a href="#conversemos" data-tipo="Hotel, lodge o cabaña"><b>Hotel o cabaña</b>Llega gente que ya eligió su parque.</a>
+    <a href="#conversemos" data-tipo="Restaurante o café"><b>Restaurante</b>Para comer después de la caminata.</a>
+    <a href="#conversemos" data-tipo="Parque, concesionario o institución"><b>Parque</b>Administradores, concesionarios e instituciones.</a>
+  </div>
+</section>
+
+<section class="banda" id="conversemos">
+  <div class="par" style="align-items:start">
+    <div>
+      <h2>Conversemos</h2>
+      <p class="bajada">Llena esto y te armamos el mensaje para mandarlo a <a href="https://www.instagram.com/avistar.app/">@avistar.app</a>. La página no guarda lo que escribes.</p>
+      <p class="bajada">¿Eres fotógrafo o fotógrafa? <a href="fotografos.html#postula">Postula aquí</a>.</p>
+    </div>
+    <form class="arma" data-arma="aliado">
+      <label for="a-tipo">Quién eres<select id="a-tipo" name="tipo"><option>Guía de naturaleza o tours</option><option>Hotel, lodge o cabaña</option><option>Restaurante o café</option><option>Ilustración, libros o productos de aves</option><option>Parque, concesionario o institución</option><option>Plataforma de reserva</option><option>Otro</option></select></label>
+      <label for="a-nombre">Tu nombre<input id="a-nombre" name="nombre" autocomplete="name" required></label>
+      <label for="a-negocio">Negocio, parque o institución<input id="a-negocio" name="negocio" autocomplete="organization" required></label>
+      <label for="a-comuna">Comuna<input id="a-comuna" name="comuna" required></label>
+      <label for="a-registro">Registro o permiso<small>Si tienes: registro Sernatur, permiso del parque o concesión.</small><input id="a-registro" name="registro"></label>
+      <output></output>
+      <div class="botones"><button class="boton" type="submit">Copiar mensaje</button><a class="boton claro" href="https://www.instagram.com/avistar.app/">Abrir Instagram</a></div>
+      <p role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section class="banda niebla">
+  <div class="par">
+    <div>
+      <h2>Las mismas reglas para todos</h2>
+      <p class="bajada">Quien se suma recibe su sello: Fotógrafo, Guía o Aliado Avistar.</p>
+      <p class="bajada">Si tienes registro Sernatur o permiso del parque, nos lo muestras y sale en tu ficha. El permiso lo da el parque, no Avistar.</p>
+    </div>
+    <ul class="puntada">
+      <li>Los animales se miran de lejos.</li>
+      <li>Nada de nidos ni de puntos exactos de especies amenazadas.</li>
+      <li>Nada de atraer animales con comida o grabaciones.</li>
+    </ul>
+  </div>
+</section>

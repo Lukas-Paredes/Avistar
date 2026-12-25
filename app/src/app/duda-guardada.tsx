@@ -4,11 +4,12 @@ import { Pressable, ScrollView, View } from 'react-native';
 import { Chucao } from '../componentes/chucao/Chucao';
 import { Text } from '../componentes/Texto';
 import { color } from '../tema';
+import { t as tr } from '../i18n';
 
 export default function DudaGuardada() {
   return (
     <View style={{ flex: 1, backgroundColor: color.fondo }}>
-      <Stack.Screen options={{ title: '' }} />
+      <Stack.Screen options={{ title: tr('') }} />
       <ScrollView contentContainerStyle={{ padding: 16, gap: 14, paddingBottom: 32, alignItems: 'center' }}>
         <Chucao tamano={130} pose="alerta" animacion="buscar" borde={color.fondo} style={{ marginTop: 12 }} />
         <Text style={{ fontSize: 26, fontWeight: '800', color: color.texto, textAlign: 'center' }} accessibilityRole="header">Duda guardada</Text>

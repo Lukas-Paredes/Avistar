@@ -1,4 +1,4 @@
-// Pestaña "Cerca de ti": lugares o aves, del más cercano al más lejano (sin límite de km).
+// Pestaña "Cerca de ti": lugares o aves, del más cercano al más lejano (hasta 300 km, sin islas lejanas).
 // Lugares: foto, km y aves frecuentes. Aves: las probables este mes, con el lugar más cercano donde verlas.
 // Sin ubicación: primero los del sur. El mapa queda dentro de cada lugar ("Ver en el mapa"): los lugares están lejos
 // unos de otros, así que una lista con km sirve más que un mapa lleno de puntos.
@@ -11,15 +11,17 @@ import { useUbicacion } from '../almacen/Ubicacion';
 import { BotonCercania, nombreSinTipo, useOrdenCercania } from '../componentes/Cercania';
 import { Text } from '../componentes/Texto';
 import { Segmentos } from '../componentes/Pestanas';
-import { lugaresVisibles, MESES, mesActual, TEXTO_NIVEL } from '../datos';
+import { lugaresVisibles, MESES, mesMin, mesActual, TEXTO_NIVEL } from '../datos';
 import { FotoAve } from '../componentes/FotoAve';
 import { useEstado } from '../almacen/Estado';
-import { avesDelLugar, avesFrecuentes, avesMasCercanas, avesParaVerAhora, fichaLugar, lugaresDelSur, nombreCorto, regionDe } from '../datos/explorar';
+import { PILOTO, soloCerca, avesDelLugar, avesFrecuentes, avesMasCercanas, avesParaVerAhora, fichaLugar, lugaresDelSur, nombreCorto, regionDe } from '../datos/explorar';
 import { Baldosa, nombreCortoLugar } from '../componentes/Papel';
 import { textoDistancia } from '../datos/geo';
 import { FOTOS_LUGARES } from '../datos/reales/lugares_fotos.generado';
 import type { Especie, Lugar, Nivel } from '../datos/tipos';
 import { color, nivelColor } from '../tema';
+import { t as tr } from '../i18n';
+import { claveFoto } from '../componentes/claveFoto';
 
 type Filtro = 'todos' | 'parques' | 'humedales';
 const FILTROS: { id: Filtro; texto: string; icono: 'grid-outline' | 'leaf-outline' | 'water-outline' }[] = [
@@ -32,7 +34,7 @@ function Foto({ l }: { l: Lugar }) {
   const a = fichaLugar(l.properties.id)?.foto?.archivo;
   const f = a?.startsWith('local:') ? FOTOS_LUGARES[a.slice(6)] : undefined;
   return f ? (
-    <Image source={f} style={{ width: 72, height: 72, borderRadius: 14 }} contentFit="cover" accessibilityIgnoresInvertColors />
+    <Image source={f} recyclingKey={claveFoto(f)} style={{ width: 72, height: 72, borderRadius: 14 }} contentFit="cover" accessibilityIgnoresInvertColors />
   ) : (
     <View style={{ width: 72, height: 72, borderRadius: 14, backgroundColor: `${color.textoSuave}1F`, alignItems: 'center', justifyContent: 'center' }}>
       <Ionicons name={l.properties.tipo === 'humedal' ? 'water-outline' : 'leaf-outline'} size={26} color={color.textoSuave} />
@@ -47,7 +49,8 @@ export default function Cerca() {
   const [filtro, setFiltro] = useState<Filtro>('todos');
   const [verAves, setVerAves] = useState(false);
   const mes = mesActual();
-  const base = distancias ? lugaresVisibles : lugaresDelSur();
+  // Con ubicación: solo lo que está a menos de 300 km (nunca islas lejanas); sin ella, el sur.
+  const base = distancias ? soloCerca(lugaresVisibles, (l) => l, distancias, PILOTO) : lugaresDelSur();
   const lista = ordenCercania(base).filter((l) => pasa(filtro, l));
   type FilaAve = { e: Especie; km: number | null; lugar: Lugar | null; nivel: Nivel };
   const aves: FilaAve[] = verAves ? (distancias ? avesMasCercanas(distancias, mes) : avesParaVerAhora(mes, 60).map((e) => ({ e, km: null, lugar: null, nivel: 'muy_probable' as const }))) : [];
@@ -75,14 +78,14 @@ export default function Cerca() {
             <View style={{ gap: 10, marginBottom: 4 }}>
               {Selector}
               <Text style={{ fontSize: 15, color: color.textoSuave }}>
-                {distancias ? `Aves probables en ${MESES[mes - 1].toLowerCase()}, con el lugar más cercano para verlas.` : `Aves muy probables en ${MESES[mes - 1].toLowerCase()} en el sur. Da tu ubicación para saber dónde verlas más cerca.`}
+                {distancias ? `Aves probables en ${mesMin(mes - 1)}, con el lugar más cercano para verlas.` : `Aves muy probables en ${mesMin(mes - 1)} en el sur. Da tu ubicación para saber dónde verlas más cerca.`}
               </Text>
               <BotonCercania texto="Ordenar por cercanía" />
             </View>
           }
           renderItem={({ item: x }) => (
             <Pressable onPress={() => router.push(`/ave/${x.e.id}`)} accessibilityRole="button"
-              accessibilityLabel={`${x.e.nombre_comun}${x.lugar ? `, ${TEXTO_NIVEL[x.nivel]} en ${x.lugar.properties.nombre}, ${textoDistancia(x.km!)}` : ''}`}
+              accessibilityLabel={tr(`${x.e.nombre_comun}${x.lugar ? `, ${TEXTO_NIVEL[x.nivel]} en ${x.lugar.properties.nombre}, ${textoDistancia(x.km!)}` : ''}`)}
               style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 8, borderRadius: 18,
                 backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde, opacity: pressed ? 0.85 : 1 })}>
               <View style={{ width: 72 }}><FotoAve especie={x.e} vista={vistas.has(x.e.id)} alto={72} redondeo={14} atenuar={false} /></View>
@@ -114,7 +117,7 @@ export default function Cerca() {
           <View style={{ gap: 10, marginBottom: 4 }}>
             {Selector}
             <Text style={{ fontSize: 15, color: color.textoSuave }}>
-              {distancias ? 'Lugares buenos para ver aves, del más cercano al más lejano.' : 'Lugares buenos para ver aves en el sur. Da tu ubicación para verlos por cercanía.'}
+              {distancias ? 'Lugares buenos para ver aves a menos de 300 km, del más cercano al más lejano.' : 'Lugares buenos para ver aves en el sur. Da tu ubicación para verlos por cercanía.'}
             </Text>
             <BotonCercania texto="Ordenar por cercanía" />
             <Segmentos valor={filtro} onCambio={setFiltro} opciones={FILTROS.map((f) => [f.id, f.texto, f.icono] as const)} />

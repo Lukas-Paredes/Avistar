@@ -13,16 +13,17 @@ import { nombreSinTipo, tipoLugar } from '../../componentes/Cercania';
 import { Boleto, casiSeguras, conSuerte, EstampillaAve, esHumedal, Matasellos, Olas, Papel, zonaDe } from '../../componentes/Papel';
 import { Pista } from '../../componentes/Pista';
 import { textoDistancia } from '../../datos/geo';
-import { Creditos, LineaCredito } from '../../componentes/Creditos';
+import { Creditos, EnlaceReportar, LineaCredito } from '../../componentes/Creditos';
 import { cantosGuardados, guardarCantos } from '../../componentes/Canto';
 import { Platform } from 'react-native';
 import { FotoLugar, TarjetaAve } from '../../componentes/Tarjetas';
-import { lugar, MESES, mesActual, SENSIBLE_MIN_HA } from '../../datos';
+import { lugar, MESES, mesMin, mesActual, SENSIBLE_MIN_HA } from '../../datos';
 import { enlaceEntradas } from '../../datos/entradas';
-import { avesDelLugar, fichaLugar } from '../../datos/explorar';
+import { avesDelLugar, fichaLugar, mejoresMeses, turismoDe } from '../../datos/explorar';
 import { comoLlegar } from '../../componentes/Cercania';
 import { color } from '../../tema';
 import { pasito } from '../../almacen/Preferencias';
+import { t as tr } from '../../i18n';
 
 export default function Parque() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -44,6 +45,9 @@ export default function Parque() {
   const ficha = fichaLugar(p.id);
   const entradas = enlaceEntradas(l);
   const km = distancias?.get(p.id);
+  const tur = turismoDe(p.id);
+  const mejores = mejoresMeses(p.id);
+  const faltanAqui = todas.filter((a) => a.nivelMes === 'muy_probable' && !vistas.has(a.especie.id)).length;
 
   const casi = casiSeguras(l, mes).filter((e) => !(chico && e.sensible)).slice(0, 9);
   const suerte = conSuerte(l, mes).filter((e) => !casi.includes(e)).slice(0, 6);
@@ -67,7 +71,7 @@ export default function Parque() {
   for (let i = 0; i < casi.length; i += 3) filas.push(casi.slice(i, i + 3));
 
   const Linea = ({ icono, texto, detalle, onPress, etiqueta }: { icono: keyof typeof Ionicons.glyphMap; texto: string; detalle?: string; onPress: () => void; etiqueta?: string }) => (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={etiqueta ?? texto} style={{ marginTop: 10 }}>
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={tr(etiqueta ?? texto)} style={{ marginTop: 10 }}>
       <Papel>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 50, paddingHorizontal: 12 }}>
           <Ionicons name={icono} size={22} color={color.texto} />
@@ -90,7 +94,7 @@ export default function Parque() {
         <Text style={{ fontSize: 12.5, color: 'rgba(255,255,255,0.85)', paddingRight: 80 }}>{hum ? 'Humedal' : tipoLugar(l)} · {zonaDe(l)}</Text>
         <Text style={{ fontSize: 26, fontWeight: '800', color: '#FFFFFF', lineHeight: 29, marginTop: 4, paddingRight: 70 }} accessibilityRole="header">{p.nombre}</Text>
         {ficha?.descripcion && (
-          <Pressable onPress={() => setLeerMas(!leerMas)} accessibilityRole="button" accessibilityLabel={leerMas ? 'Leer menos' : 'Leer más'} style={{ marginTop: 6 }}>
+          <Pressable onPress={() => setLeerMas(!leerMas)} accessibilityRole="button" accessibilityLabel={tr(leerMas ? 'Leer menos' : 'Leer más')} style={{ marginTop: 6 }}>
             <Text style={{ fontSize: 14, lineHeight: 20, color: 'rgba(255,255,255,0.88)' }} numberOfLines={leerMas ? undefined : 2}>{ficha.descripcion.texto}</Text>
             <Text style={{ fontSize: 13, fontWeight: '800', color: color.acentoClaro, marginTop: 2 }}>{leerMas ? 'Leer menos' : 'Leer más'}</Text>
           </Pressable>
@@ -145,6 +149,36 @@ export default function Parque() {
         </Boleto>
       </View>
 
+      {/* Tu visita (grupo de críticas 17 dic: Paula "¿cuándo conviene ir?", Fernanda "¿dónde duermo?", Rodrigo "¿cuántas me faltan?").
+          Solo hechos con fuente: mejores meses (presencia.json), zona, año y web (Wikidata CC0). Sin patrocinios. */}
+      <View style={{ marginTop: 20, gap: 6 }}>
+        <Text style={{ fontSize: 20, fontWeight: '800', color: color.texto }} accessibilityRole="header">Tu visita</Text>
+        <Papel>
+          <View style={{ padding: 12, gap: 8 }}>
+            {mejores.length > 0 && (
+              <Text style={{ fontSize: 15, color: color.texto }}>
+                <Text style={{ fontWeight: '800' }}>Mejor época: </Text>{mejores.map((m) => mesMin(m)).join(', ')}
+                {mejores.includes(mes - 1) ? ' (¡es ahora!)' : ''}
+              </Text>
+            )}
+            {faltanAqui > 0 && (
+              <Text style={{ fontSize: 15, color: color.texto }}>
+                <Text style={{ fontWeight: '800' }}>Este mes: </Text>{faltanAqui} {faltanAqui === 1 ? 'ave muy probable que te falta' : 'aves muy probables que te faltan'}
+              </Text>
+            )}
+            {tur && tur.comunas.length > 0 && (
+              <Text style={{ fontSize: 15, color: color.texto }}><Text style={{ fontWeight: '800' }}>Queda en: </Text>{tur.comunas.join(' y ')}</Text>
+            )}
+            {tur && (tur.creado || tur.altura_m != null) && (
+              <Text style={{ fontSize: 14, color: color.textoSuave }}>
+                {[tur.creado ? `Protegido desde ${tur.creado}` : null, tur.altura_m != null ? `${tur.altura_m.toLocaleString('es-CL')} m de altura` : null].filter(Boolean).join(' · ')}
+              </Text>
+            )}
+            <Text style={{ fontSize: 14, color: color.textoSuave }}>Ve temprano: en las primeras horas de la mañana las aves cantan y se mueven más.</Text>
+          </View>
+        </Papel>
+      </View>
+
       <Linea icono="car-outline" texto="Cómo llegar" detalle={km != null ? textoDistancia(km) : undefined} etiqueta="Cómo llegar. Se abre Google Maps" onPress={() => Linking.openURL(comoLlegar(l))} />
       <Linea icono="map-outline" texto="Ver en el mapa" detalle="beta" onPress={() => { elegirLugar(p.id); router.push(`/mapa?lugar=${p.id}`); }} />
       {/* Grupo focal (Tomás, guía en Puerto Varas): "antes de la salida le mando al grupo qué aves buscar". Texto simple, solo nombres y el parque. */}
@@ -152,8 +186,11 @@ export default function Parque() {
         <Linea icono="paper-plane-outline" texto="Mandar la lista al grupo" detalle={`${casi.length + suerte.length} aves`}
           etiqueta="Mandar por mensaje la lista de aves para buscar en este parque este mes"
           onPress={() => Share.share({ message: [`Aves para buscar en ${p.nombre} este mes:`, `Casi seguro: ${casi.map((e) => e.nombre_comun).join(', ')}.`,
-            ...(suerte.length ? [`Con suerte: ${suerte.map((e) => e.nombre_comun).join(', ')}.`] : []), '(Avistar)'].join('\n') }).catch(() => {})} />
+            ...(suerte.length ? [`Con suerte: ${suerte.map((e) => e.nombre_comun).join(', ')}.`] : []), '(Avistar)'].map((x) => tr(x)).join('\n') }).catch(() => {})} />
       )}
+      <Linea icono="bed-outline" texto="Dónde quedarse" detalle="alojamiento cerca" etiqueta="Dónde quedarse: buscar alojamiento cerca. Se abre Google Maps"
+        onPress={() => Linking.openURL(`https://www.google.com/maps/search/alojamiento/@${p.centro[1]},${p.centro[0]},11z`)} />
+      {tur?.web_oficial && <Linea icono="globe-outline" texto="Página del lugar" detalle="sitio oficial" etiqueta="Página oficial del lugar. Se abre el navegador" onPress={() => Linking.openURL(tur.web_oficial!)} />}
       {entradas && <Linea icono="ticket-outline" texto="Entradas y horarios" detalle={entradas.quien} etiqueta={`Entradas y horarios en ${entradas.quien}. Se abre el navegador`} onPress={() => Linking.openURL(entradas.url)} />}
       {Platform.OS !== 'web' && urlsCantos.length > 0 && (
         <Linea icono={todosLosCantos ? 'cloud-done-outline' : 'cloud-download-outline'} texto={todosLosCantos ? 'Cantos guardados: suenan sin señal' : 'Guardar los cantos para el bosque'}
@@ -174,14 +211,16 @@ export default function Parque() {
           : 'Límites del lugar: Biblioteca del Congreso Nacional (uso libre citando la fuente).'} />
         <LineaCredito texto="Qué aves hay y cuándo: registros de GBIF con licencia CC0 o CC BY 4.0." />
         {ficha?.foto && <LineaCredito texto={`Foto: ${ficha.foto.autor} · ${ficha.foto.licencia} · ${ficha.foto.fuente ?? ""}${ficha.foto.cambios ? ` (${ficha.foto.cambios})` : ""}`} />}
+        {tur && <LineaCredito texto="Zona, año y página del lugar: Wikidata (CC0)." />}
         {ficha?.descripcion && <LineaCredito texto={`Texto: Wikipedia${ficha.descripcion.titulo ? ` («${ficha.descripcion.titulo}»)` : ''} · ${ficha.descripcion.licencia}`} />}
       </Creditos>
+      <EnlaceReportar lugar={p.id} />
     </View>
   );
 
   return (
     <View style={{ flex: 1, backgroundColor: color.fondo }}>
-      <Stack.Screen options={{ title: nombreSinTipo(p.nombre) }} />
+      <Stack.Screen options={{ title: tr(nombreSinTipo(p.nombre)) }} />
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 32 }}>
         {cabecera}
         {todas.length > 0 && (
@@ -204,7 +243,7 @@ export default function Parque() {
             ))}
           </View>
         )}
-        <Pressable onPress={() => router.push(`/terreno/${p.id}`)} accessibilityRole="button" accessibilityLabel="Modo terreno: pantalla simple para ir mirando en el parque"
+        <Pressable onPress={() => router.push(`/terreno/${p.id}`)} accessibilityRole="button" accessibilityLabel={tr('Modo terreno: pantalla simple para ir mirando en el parque')}
           style={{ flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', minHeight: 44, marginTop: 8 }}>
           <Ionicons name="binoculars-outline" size={16} color={color.bosque} />
           <Text style={{ fontSize: 14, fontWeight: '700', color: color.bosque }}>Modo terreno (pantalla simple)</Text>
