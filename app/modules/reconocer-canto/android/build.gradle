@@ -1,0 +1,21 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'cl.avistar.canto'
+version = '1.0.0'
+
+android {
+  namespace "cl.avistar.canto"
+  defaultConfig {
+    versionCode 1
+    versionName '1.0.0'
+    consumerProguardFiles 'consumer-rules.pro'
+  }
+}
+
+dependencies {
+  // ONNX Runtime (Microsoft, licencia MIT): corre el motor dentro del teléfono, sin internet.
+  implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.24.3'
+}

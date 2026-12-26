@@ -21,6 +21,7 @@ import { esDestacado, lugaresDelSur, nombreCorto, regionDe } from '../datos/expl
 import { textoDistancia } from '../datos/geo';
 import { candidatas, COLORES, DONDES, ejemploDeSonido, HAY_PISTAS, pistaDe, SONIDOS, TAMANOS, tamanoDe, type Candidata, type Color, type Donde, type Respuestas, type Sonido, type Tamano } from '../datos/pistas';
 import type { Especie } from '../datos/tipos';
+import { fotoIdDisponible } from '../datos/funciones';
 import { color, nivelColor } from '../tema';
 import { t as tr } from '../i18n';
 
@@ -191,9 +192,14 @@ export default function Identificar() {
         <Stack.Screen options={{ title: tr('') }} />
         <ScrollView contentContainerStyle={{ padding: 16, gap: 10, paddingBottom: 32 }}>
           <Titulo texto="¿Qué ave es?" sub="Tres o cuatro toques." />
+          {!duda && <BotonGrande texto="Que la app escuche ahora" onPress={() => router.replace(`/escuchar${lugarEf ? `?lugar=${lugarEf}` : ''}`)} />}
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
             <Baldosa titulo="La escuché" pie="cómo sonaba" especieId="scelorchilus-rubecula" icono="ear" activo={false} alto={150} onPress={() => empezar('oi')} />
             <Baldosa titulo="La vi" pie="tamaño y colores" especieId="tachuris-rubrigastra" icono="eye" activo={false} alto={150} onPress={() => empezar('vi')} />
+            {fotoIdDisponible() && (
+              <Baldosa titulo="Tengo una foto" pie="prueba: te sugerimos 3" especieId="turdus-falcklandii" icono="camera" activo={false} ancho="100%" alto={120}
+                onPress={() => router.push(`/foto-ave${lugarEf ? `?lugar=${lugarEf}` : ''}`)} />
+            )}
             <Baldosa titulo="Sé su nombre" pie="chucao, tucúquere…" icono="search" activo={false} alto={110} onPress={() => router.push('/buscar')} />
             {l ? <Baldosa titulo={`Hojear ${nombreLugar}`} pie="fotos, las probables primero" icono="images" activo={false} alto={110} onPress={() => router.push(`/lugar/${l.properties.id}`)} />
               : <View style={{ width: '48%', flexGrow: 1 }} />}
