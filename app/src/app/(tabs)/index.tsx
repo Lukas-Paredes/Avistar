@@ -21,6 +21,7 @@ import { Text } from '../../componentes/Texto';
 import { especie, especies, fuenteFoto, lugar as lugarPorId, lugaresVisibles, MESES, mesActual } from '../../datos';
 import { puntajeSalida, soloCerca, avesParaVerAhora, esDestacado, fichaLugar, lugarDePortada, lugaresDeRegion, lugaresDelSur, nombreCorto, PILOTO, regionDe, slug, subzonaDe } from '../../datos/explorar';
 import { hojaDelMes } from '../../datos/temporada';
+import { fotoIdDisponible } from '../../datos/funciones';
 import { muroDeMuestra, VER_MUESTRA } from '../../datos/pajarera';
 import { Image } from 'expo-image';
 import type { Especie, Lugar } from '../../datos/tipos';
@@ -181,6 +182,26 @@ export default function Salir() {
             </Papel>
           </View>
         )}
+
+        {/* Lo central (Lucas, 23 dic): las aves se escuchan más de lo que se ven. */}
+        <View style={{ paddingHorizontal: 16, marginTop: 14 }}>
+          <Boleto oscuro alto={76} onPress={() => router.push('/escuchar')} etiqueta="Escuchar: reconocer un ave por su canto">
+            <Ionicons name="mic" size={28} color={color.acentoClaro} />
+            <View>
+              <Text style={{ fontSize: 20, fontWeight: '800', color: '#FFFFFF' }}>¿Quién canta?</Text>
+              <Text style={{ fontSize: 13, color: '#FFFFFF', opacity: 0.85 }}>La app escucha y te dice qué ave es</Text>
+            </View>
+          </Boleto>
+          {/* Complemento de "¿Quién canta?" (Lucas, 25 dic): si la viste en vez de oírla, por foto. Bandera en datos/funciones.ts. */}
+          {fotoIdDisponible() && (
+            <Pressable onPress={() => router.push('/foto-ave')} accessibilityRole="button" accessibilityLabel={tr('¿La viste? Prueba con una foto')}
+              style={{ marginTop: 8, minHeight: 48, borderRadius: 999, borderWidth: 1.5, borderColor: color.riel, backgroundColor: color.tarjeta, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16 }}>
+              <Ionicons name="camera" size={20} color={color.bosque} />
+              <Text style={{ flex: 1, fontSize: 15, fontWeight: '800', color: color.texto }}>¿La viste? Prueba con una foto</Text>
+              <Text style={{ fontSize: 11, fontWeight: '800', color: color.tierra, letterSpacing: 1 }}>PRUEBA</Text>
+            </Pressable>
+          )}
+        </View>
 
         <SalidaDeHoy />
 

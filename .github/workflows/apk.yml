@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["app/**", "datos/procesados/**"]
+    paths: ["app/**", "datos/procesados/**", "herramientas/motor_canto.py"]
   pull_request:
     # Cambiar esta receta no arma una APK: reemplazaría la que Lucas está probando.
     paths: ["app/**"]
@@ -44,6 +44,15 @@ jobs:
           java-version: "17"
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
       - run: npm ci
+      # Motor para reconocer aves por su canto (53 MB, no se sube al repositorio; docs/ESCUCHAR.md).
+      # Copia guardada del archivo original, para no depender de que Zenodo responda en cada compilación.
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: .cache/motor_canto
+          key: motor-canto-${{ hashFiles('herramientas/motor_canto.py') }}
+          restore-keys: motor-canto-
+      - run: pip install onnx==1.24.0 numpy==2.5.5 && python3 herramientas/motor_canto.py modelo
+        working-directory: .
       - run: npx expo prebuild --platform android --no-install
       # Solo arm64-v8a (casi todos los teléfonos Android actuales): la APK de prueba pesa menos de la mitad.
       - run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a

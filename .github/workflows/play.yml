@@ -37,6 +37,15 @@ jobs:
           java-version: "17"
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
       - run: npm ci
+      # Motor para reconocer aves por su canto (docs/ESCUCHAR.md). Sin él la app se arma, pero no reconoce.
+      # Copia guardada del archivo original, para no depender de que Zenodo responda en cada compilación.
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: .cache/motor_canto
+          key: motor-canto-${{ hashFiles('herramientas/motor_canto.py') }}
+          restore-keys: motor-canto-
+      - run: pip install onnx==1.24.0 numpy==2.5.5 && python3 herramientas/motor_canto.py modelo
+        working-directory: .
       - run: npx expo prebuild --platform android --no-install
       # Google pide un número mayor en cada subida: se usa el número de esta corrida.
       - run: sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/" android/app/build.gradle && grep "versionCode ${{ github.run_number }}" android/app/build.gradle
