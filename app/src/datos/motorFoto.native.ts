@@ -1,16 +1,28 @@
 // Motor del reconocedor por foto en el teléfono (Android/iOS): TensorFlow Lite, sin internet y sin servidor.
 // La foto nunca sale del teléfono: se achica a 224×224, se pasa por el modelo y se descarta.
+import { Asset } from 'expo-asset';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import { decode as decodificarJpeg } from 'jpeg-js';
 import { loadTensorflowModel, type TensorflowModel } from 'react-native-fast-tflite';
 import meta from './modeloFoto.json';
 
 let cargando: Promise<TensorflowModel> | null = null;
-const modelo = () => (cargando ??= loadTensorflowModel(require('../../assets/modelo/aves.tflite'), []));
+// En la APK el modelo queda como recurso interno ("assets_modelo_aves"), no como dirección: fast-tflite solo sabe leer
+// direcciones (file://, http://). Por eso primero expo-asset lo copia a un archivo y se le pasa esa dirección.
+async function abrirModelo(): Promise<TensorflowModel> {
+  const asset = Asset.fromModule(require('../../assets/modelo/aves.tflite'));
+  await asset.downloadAsync();
+  const url = asset.localUri ?? asset.uri;
+  return loadTensorflowModel({ url }, []);
+}
+const modelo = () => {
+  cargando ??= abrirModelo().catch((e) => { cargando = null; throw e; });  // si falla, se reintenta la próxima vez
+  return cargando;
+};
 
 /** Precarga el modelo (tarda un poco la primera vez). */
 export function prepararMotor() {
-  modelo().catch(() => { cargando = null; });
+  modelo().catch(() => {});
 }
 
 function base64ABytes(b64: string): Uint8Array {
