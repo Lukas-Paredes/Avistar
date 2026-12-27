@@ -55,12 +55,13 @@ export default function FotoAveScreen() {
   const [uri, setUri] = useState<string | null>(null);
   const [res, setRes] = useState<{ lista: Sugerencia[]; confianza: Confianza } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [detalle, setDetalle] = useState<string | null>(null);  // el error técnico, chiquito, para mandarlo en una captura
   const [elegida, setElegida] = useState<Especie | null>(null);
 
   useEffect(() => { prepararMotor(); }, []);
 
   const elegir = async (desde: 'camara' | 'galeria') => {
-    setError(null);
+    setError(null); setDetalle(null);
     const permiso = desde === 'camara' ? await ImagePicker.requestCameraPermissionsAsync() : await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!permiso.granted) { setError('Sin permiso no puedo mirar la foto. Puedes darlo en los ajustes del teléfono.'); return; }
     // Recorte cuadrado: así la persona deja al ave grande, que es lo que más ayuda.
@@ -72,8 +73,9 @@ export default function FotoAveScreen() {
     try {
       const prob = await mirarFoto(u);
       setRes(sugerir(prob, lugarId, mes));
-    } catch {
+    } catch (e) {
       setError('No pude mirar esta foto. Prueba con otra.');
+      setDetalle(String((e as Error)?.message ?? e).slice(0, 160));
       setUri(null);
     }
   };
@@ -193,6 +195,7 @@ export default function FotoAveScreen() {
           <Boton texto="Elegir de mis fotos" icono="images" secundario onPress={() => elegir('galeria')} />
         </View>
         {error && <Text style={{ fontSize: 14, fontWeight: '700', color: color.tierra }}>{error}</Text>}
+        {detalle && <Text style={{ fontSize: 11, color: color.textoSuave }}>{detalle}</Text>}
         <View style={{ gap: 8, marginTop: 6 }}>
           {[
             ['scan-outline', 'Recorta para que el ave se vea grande.'],
