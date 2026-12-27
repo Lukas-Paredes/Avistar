@@ -3,8 +3,8 @@ set -x
 mkdir -p capturas /tmp/g
 curl -sL -H "User-Agent: Mozilla/5.0" -o /tmp/z.mp3 "https://xeno-canto.org/752642/download"
 curl -sL -o /tmp/r.wav "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-17367-A-10.wav"
-ffmpeg -v error -y -stream_loop 5 -i /tmp/z.mp3 -t 60 -ar 44100 -ac 1 -f s16le /tmp/zorzal.pcm
-ffmpeg -v error -y -stream_loop 9 -i /tmp/r.wav -t 45 -ar 44100 -ac 1 -f s16le /tmp/lluvia.pcm
+ffmpeg -v error -y -stream_loop 5 -i /tmp/z.mp3 -t 90 -ar 44100 -ac 1 -f s16le /tmp/zorzal.pcm
+ffmpeg -v error -y -stream_loop 18 -i /tmp/r.wav -t 80 -ar 44100 -ac 1 -f s16le /tmp/lluvia.pcm
 P=$(find $ANDROID_HOME/emulator -name emulator_controller.proto | head -1); echo "$P"
 python3 -m grpc_tools.protoc -I$(dirname $P) --python_out=/tmp/g --grpc_python_out=/tmp/g $P
 cat > /tmp/g/sonar.py <<'P'
@@ -36,7 +36,7 @@ done
 textos 0-listo
 for c in zorzal lluvia; do
   python3 /tmp/g/sonar.py /tmp/$c.pcm > capturas/$c-sonar.txt 2>&1 & S=$!
-  sleep 1; adb shell input tap 540 1975
+  sleep 8; adb shell input tap 540 1975
   for i in 01 02 03 04 05 06 07 08 09 10 11 12; do foto $c-$i; sleep 1; done
   [ $c = lluvia ] && adb shell input tap 540 1975
   sleep 8; foto $c-fin; textos $c-fin; kill $S
