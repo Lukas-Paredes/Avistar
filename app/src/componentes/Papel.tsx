@@ -86,8 +86,8 @@ export function Matasellos({ km, tam = 64, style }: { km: number; tam?: number; 
     <View accessibilityLabel={tr(`a ${n} kilómetros`)} style={[{ width: tam, height: tam, borderRadius: tam / 2, borderWidth: 2.5, borderColor: color.osc,
       backgroundColor: `${color.tarjeta}E0`, alignItems: 'center', justifyContent: 'center', transform: [{ rotate: '8deg' }] }, style]}>
       <View style={{ position: 'absolute', top: 3, left: 3, right: 3, bottom: 3, borderRadius: tam, borderWidth: 1.5, borderColor: color.osc }} />
-      <Text style={{ fontSize: tam * 0.27, fontWeight: '800', color: color.osc, lineHeight: tam * 0.3 }}>{n}</Text>
-      <Text style={{ fontSize: tam * 0.14, fontWeight: '700', color: color.osc, letterSpacing: 0.5 }}>KM</Text>
+      <Text style={{ fontSize: tam * 0.27, fontWeight: '800', color: color.osc, lineHeight: tam * 0.3 }}>{km < 0.05 ? 'Aquí' : n}</Text>
+      {km >= 0.05 && <Text style={{ fontSize: tam * 0.14, fontWeight: '700', color: color.osc, letterSpacing: 0.5 }}>KM</Text>}
     </View>
   );
 }
@@ -101,18 +101,17 @@ export function Olas({ ancho = 70, trazo }: { ancho?: number; trazo?: string }) 
   );
 }
 
-/** Postal de un lugar para "Cerca de ti": foto, matasellos de km y pie de papel oscuro. Los humedales, más angostos y con olas. */
+/** Postal de un lugar para "Cerca de ti": foto, matasellos de km y pie de papel oscuro. Un lugar sin foto propia muestra un ave que se ve ahí. */
 export function Postal({ lugar, km, mes, mesNombre }: { lugar: Lugar; km?: number; mes: number; mesNombre: string }) {
-  const hum = esHumedal(lugar);
-  const n = hum ? 0 : casiSeguras(lugar, mes).length;
+  const n = casiSeguras(lugar, mes).length;
   return (
     <Pressable onPress={() => router.push(`/lugar/${lugar.properties.id}`)} accessibilityRole="button"
       accessibilityLabel={tr(`${lugar.properties.nombre}${km != null ? `, a ${Math.round(km)} kilómetros` : ''}`)}
-      style={({ pressed }) => ({ width: hum ? 170 : 236, opacity: pressed ? 0.9 : 1 })}>
+      style={({ pressed }) => ({ width: 236, opacity: pressed ? 0.9 : 1 })}>
       <Papel style={{ borderRadius: 5 }}>
-        <View style={{ height: hum ? 96 : 148, alignItems: 'center', justifyContent: 'center', backgroundColor: hum ? `${color.osc}1F` : color.riel }}>
-          {hum ? <Olas /> : <FotoLugar lugar={lugar} alto={148} sinTexto />}
-          {km != null && <Matasellos km={km} style={{ position: 'absolute', top: 8, right: 8 }} tam={hum ? 52 : 64} />}
+        <View style={{ height: 148, backgroundColor: color.riel }}>
+          <FotoLugar lugar={lugar} alto={148} sinTexto />
+          {km != null && <Matasellos km={km} style={{ position: 'absolute', top: 8, right: 8 }} tam={64} />}
         </View>
         <View style={{ backgroundColor: color.osc, paddingHorizontal: 10, paddingTop: 8, paddingBottom: 10, minHeight: 64 }}>
           <Text style={{ fontSize: 19, fontWeight: '800', color: '#FFFFFF', lineHeight: 21 }} numberOfLines={2}>{nombreCortoLugar(lugar)}</Text>
@@ -120,7 +119,7 @@ export function Postal({ lugar, km, mes, mesNombre }: { lugar: Lugar; km?: numbe
             <DibujoTipo lugar={lugar} tam={16} trazo="rgba(255,255,255,0.9)" />
             <Text style={{ fontSize: 11.5, color: 'rgba(255,255,255,0.85)', flexShrink: 1 }} numberOfLines={1}>{tipoCorto(lugar)} · {zonaDe(lugar)}</Text>
           </View>
-          {!hum && n > 0 && (
+          {n > 0 && (
             <Text style={{ fontSize: 11.5, color: 'rgba(255,255,255,0.85)', marginTop: 2 }}>
               <Text style={{ color: '#7BD389', fontWeight: '800' }}>● </Text>{n} aves casi seguras en {mesNombre}
             </Text>

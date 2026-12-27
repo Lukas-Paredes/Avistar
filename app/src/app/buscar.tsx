@@ -1,6 +1,6 @@
 // Explorador: buscar un ave o un lugar, colecciones en baldosas con foto, regiones con foto y el resto de Chile.
 import { Ionicons } from '@expo/vector-icons';
-import { Image } from 'expo-image';
+import { Imagen as Image } from '../componentes/Imagen';
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, TextInput, View } from 'react-native';

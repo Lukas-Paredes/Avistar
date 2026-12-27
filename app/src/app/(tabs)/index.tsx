@@ -1,5 +1,5 @@
 // Salir (Explorar, variante "Tu salida" que eligió Lucas). Una pantalla y media como máximo, de arriba abajo:
-// 1) Cerca de ti: postales (parques primero, humedales después y más chicos) con matasellos de km;
+// 1) Cerca de ti: postales de parques, humedales y zonas, del más cercano al más lejano, con matasellos de km;
 // 2) boleto "¿Qué ave es?"; 3) Este mes: una sola hoja; 4) parques por región en 3 baldosas.
 // Cuerda invisible: lo más grande es la postal más cercana; un toque y estás en el parque. Nada persigue a nadie.
 import { Ionicons } from '@expo/vector-icons';
@@ -19,10 +19,10 @@ import { FotoAve } from '../../componentes/FotoAve';
 import { Baldosa, Boleto, Cinta, esHumedal, nombreCortoLugar, Papel, Postal } from '../../componentes/Papel';
 import { Text } from '../../componentes/Texto';
 import { especie, especies, fuenteFoto, lugar as lugarPorId, lugaresVisibles, MESES, mesActual } from '../../datos';
-import { puntajeSalida, soloCerca, avesParaVerAhora, esDestacado, fichaLugar, lugarDePortada, lugaresDeRegion, lugaresDelSur, nombreCorto, PILOTO, regionDe, slug, subzonaDe } from '../../datos/explorar';
+import { paraSalirCerca, avesParaVerAhora, esDestacado, fichaLugar, lugarDePortada, lugaresDeRegion, lugaresDelSur, nombreCorto, PILOTO, regionDe, slug, subzonaDe } from '../../datos/explorar';
 import { hojaDelMes } from '../../datos/temporada';
 import { muroDeMuestra, VER_MUESTRA } from '../../datos/pajarera';
-import { Image } from 'expo-image';
+import { Imagen as Image } from '../../componentes/Imagen';
 import type { Especie, Lugar } from '../../datos/tipos';
 import { color } from '../../tema';
 import { t as tr } from '../../i18n';
@@ -97,18 +97,9 @@ export default function Salir() {
     if (id && leerPrefs().cercano?.id !== id) cambiarPrefs({ cercano: { id, km: Math.round(k) } });
   }, [distancias]);
 
-  // Cerca de ti: hasta 4 parques y reservas, después hasta 3 humedales. Sin ubicación: los destacados de tu región.
+  // Cerca de ti: los más cercanos de cualquier tipo, por km. Sin ubicación: los destacados de tu región.
   const cerca = useMemo(() => {
-    const km = (l: Lugar) => distancias?.get(l.properties.id) ?? 1e9;
-    // Con ubicación: lo que está a menos de 300 km, ordenado por puntaje de salida (cercanía, aves que te faltan este mes,
-    // qué tan visitado es y si tiene foto), no solo por km: el humedal de la esquina no le gana a un parque a 20 km.
-    if (distancias && !porRegion) {
-      const mes = mesActual();
-      const cand = soloCerca(lugaresVisibles, (l) => l, distancias, PILOTO);
-      const pts = new Map(cand.map((l) => [l.properties.id, puntajeSalida(l, km(l), mes, vistas)]));
-      const orden = cand.filter((l) => pts.get(l.properties.id)! >= 0).sort((a, b) => pts.get(b.properties.id)! - pts.get(a.properties.id)!);
-      return [...orden.filter(esParque).slice(0, 4), ...orden.filter(esHumedal).slice(0, 3)];
-    }
+    if (distancias && !porRegion) return paraSalirCerca(distancias, mesActual(), vistas);
     const delSur = lugaresDelSur();
     const miRegion = prefs.region && PILOTO.includes(prefs.region) ? delSur.filter((l) => regionDe(l) === prefs.region) : delSur;
     const conFoto = (l: Lugar) => Number(!!fichaLugar(l.properties.id)?.foto);
@@ -190,7 +181,14 @@ export default function Salir() {
           contentContainerStyle={{ paddingLeft: 16, paddingRight: 24, gap: 14, paddingBottom: 6 }}>
           {cerca.map((l) => <Postal key={l.properties.id} lugar={l} km={conKm ? distancias?.get(l.properties.id) : undefined} mes={mes} mesNombre={MESES[mes - 1]} />)}
         </ScrollView>
-        <Pista clave="salir" texto="Toca un parque: te digo qué aves casi seguro verás." />
+        {conKm && (
+          <Pressable onPress={() => router.push('/cerca')} accessibilityRole="button" accessibilityLabel={tr('Ver todos los lugares cercanos')}
+            style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 16, minHeight: 48 }}>
+            <Text style={{ fontSize: 15, fontWeight: '800', color: color.bosque }}>Ver todos los lugares cercanos</Text>
+            <Ionicons name="arrow-forward" size={17} color={color.bosque} />
+          </Pressable>
+        )}
+        <Pista clave="salir" texto="Toca un lugar: te digo qué aves casi seguro verás." />
         {!distancias && !elegirZona && (
           <Pressable onPress={pedir} disabled={estadoUbic === 'buscando'} accessibilityRole="button" accessibilityLabel={tr('Ordenar por cercanía. Tu ubicación no sale del teléfono')}
             style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 16, minHeight: 44 }}>

@@ -2,7 +2,7 @@
 import { quitarSinNombre, useSinNombre } from '../../almacen/SinNombre';
 import { nombreCortoLugar } from '../../componentes/Papel';
 import { Ionicons } from '@expo/vector-icons';
-import { Image } from 'expo-image';
+import { Imagen as Image } from '../../componentes/Imagen';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, Pressable, ScrollView, Switch, TextInput, useWindowDimensions, View } from 'react-native';

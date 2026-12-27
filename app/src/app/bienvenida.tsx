@@ -2,7 +2,7 @@
 // 1) qué es Avistar, 2) dónde vives (ubicación o región), 3) tu primera ave en un minuto (+ avisos, si quieres).
 // Todo queda en el teléfono.
 import { Ionicons } from '@expo/vector-icons';
-import { Image } from 'expo-image';
+import { Imagen as Image } from '../componentes/Imagen';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';

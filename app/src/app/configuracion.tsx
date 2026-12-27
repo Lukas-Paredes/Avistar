@@ -4,7 +4,7 @@
 import { reiniciarPistas } from '../almacen/Pistas';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
-import { Image } from 'expo-image';
+import { Imagen as Image } from '../componentes/Imagen';
 import { router } from 'expo-router';
 import { Linking, Platform, Pressable, ScrollView, Share, useWindowDimensions, View } from 'react-native';
 import { useSinRearmar, useAjustes, type TamanoLetra } from '../almacen/Ajustes';

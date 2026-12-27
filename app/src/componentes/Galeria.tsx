@@ -1,6 +1,6 @@
 // Fotos de La Pajarera. Sin `cuenta` muestra las de todos; con `cuenta`, el perfil de esa persona.
 import { Ionicons } from '@expo/vector-icons';
-import { Image } from 'expo-image';
+import { Imagen as Image } from './Imagen';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, Linking, Modal, Pressable, ScrollView, View } from 'react-native';

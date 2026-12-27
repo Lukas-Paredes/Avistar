@@ -72,6 +72,18 @@ export function puntajeSalida(l: Lugar, km: number | null, mes: number, vistas: 
   return 0.45 * cerca + 0.3 * Math.min(1, faltan / 12) + 0.15 * visitado + 0.1 * foto - (sel?.evidencia === 'dudoso' ? 0.2 : 0);
 }
 
+/** "Cerca de ti" en Explorar: los 5 lugares más cercanos de cualquier tipo (parques, humedales y zonas) y los 3 parques con
+ *  mejor puntaje, todo ordenado por km. Lucas, 27 dic: estaba en Calbuco, a pasos del humedal Caicaén, y solo salían parques a 40 km. */
+export function paraSalirCerca(distancias: Map<string, number>, mes: number, vistas: Set<string>): Lugar[] {
+  const km = (l: Lugar) => distancias.get(l.properties.id) ?? Infinity;
+  const cand = soloCerca(lugaresVisibles, (l) => l, distancias, PILOTO);
+  const cercanos = cand.slice(0, 5);
+  const parques = cand.filter((l) => l.properties.tipo !== 'humedal' && !cercanos.includes(l))
+    .map((l) => ({ l, p: puntajeSalida(l, km(l), mes, vistas) })).filter((x) => x.p >= 0)
+    .sort((a, b) => b.p - a.p).slice(0, 3).map((x) => x.l);
+  return [...cercanos, ...parques].sort((a, b) => km(a) - km(b));
+}
+
 export const regionDe = (l: Lugar) => l.properties.region.split(',')[0].trim();
 export const regionPorSlug = (s: string) => REGIONES.find((r) => slug(r) === s);
 export const regionesDe = (l: Lugar) => l.properties.region.split(',').map((r) => r.trim());

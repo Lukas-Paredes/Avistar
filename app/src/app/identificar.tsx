@@ -12,7 +12,7 @@ import { useUbicacion } from '../almacen/Ubicacion';
 import { Canto } from '../componentes/Canto';
 import { nombreSinTipo } from '../componentes/Cercania';
 import { Chucao } from '../componentes/chucao/Chucao';
-import { Image } from 'expo-image';
+import { Imagen as Image } from '../componentes/Imagen';
 import { FotoAve } from '../componentes/FotoAve';
 import { FotoLugar } from '../componentes/Tarjetas';
 import { Text } from '../componentes/Texto';

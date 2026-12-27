@@ -11,7 +11,7 @@ import { useEstado } from '../../almacen/Estado';
 import { useUbicacion } from '../../almacen/Ubicacion';
 import { ponerMiFoto, quitarMiFoto, useMisFotos } from '../../almacen/MisFotos';
 import { alternarGuardada, useGuardadas } from '../../almacen/Guardadas';
-import { Image } from 'expo-image';
+import { Imagen as Image } from '../../componentes/Imagen';
 import { BotonCercania, nombreSinTipo } from '../../componentes/Cercania';
 import { textoDistancia } from '../../datos/geo';
 import { Canto } from '../../componentes/Canto';

@@ -7,7 +7,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, TextInput, View } from 'react-native';
 import * as Haptics from 'expo-haptics';
-import { Image } from 'expo-image';
+import { Imagen as Image } from '../componentes/Imagen';
 import { useEstado } from '../almacen/Estado';
 import { ponerMiFoto, ponerMiFotoDesdeUri, quitarMiFoto, useMisFotos } from '../almacen/MisFotos';
 import { nombreCortoLugar } from '../componentes/Papel';

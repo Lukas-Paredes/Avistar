@@ -3,7 +3,7 @@
 // Sin ubicación: primero los del sur. El mapa queda dentro de cada lugar ("Ver en el mapa"): los lugares están lejos
 // unos de otros, así que una lista con km sirve más que un mapa lleno de puntos.
 import { Ionicons } from '@expo/vector-icons';
-import { Image } from 'expo-image';
+import { Imagen as Image } from '../componentes/Imagen';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { FlatList, Pressable, View } from 'react-native';

@@ -1,6 +1,6 @@
 // Medalla de un logro, como lámina de álbum: el ave al centro dentro de un anillo que se va llenando,
 // y una cinta abajo. Gris hasta ganarla; a todo color (y con el color de su franja del plumaje) al completarla.
-import { Image } from 'expo-image';
+import { Imagen as Image } from './Imagen';
 import { View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { fuenteFoto } from '../datos';

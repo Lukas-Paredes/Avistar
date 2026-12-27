@@ -11,8 +11,8 @@ Lucas: "busca popularidad, algoritmos, qué mostrarías". Todo se calcula en el 
 | --- | --- |
 | "Casi seguro las ves" (parque) | Muy probable este mes **y** sale en 25 % o más de las listas completas de ese parque (`aves_seguras_ids`, `lugares_evidencia.json`), de la más segura a la menos. Igual que Merlin. Si el parque tiene pocas listas, basta con "muy probable". |
 | "Con suerte" (parque) | Las de "a veces" este mes y las muy probables que no llegan al 25 %. |
-| Postales de Explorar (con ubicación) | Solo lugares a menos de 300 km. Puntaje: 45 % cercanía, 30 % aves muy probables este mes que te faltan, 15 % qué tan visitado es por pajareros (visitas con listas, escala log), 10 % si tiene foto. Lugares "dudosos" pierden puntos. Parques primero, humedales después. |
+| Postales de Explorar (con ubicación) | Los 5 lugares más cercanos de cualquier tipo (parques, humedales y zonas) y los 3 parques con mejor puntaje, a menos de 300 km. Todo ordenado por km. Puntaje: 45 % cercanía, 30 % aves muy probables este mes que te faltan, 15 % qué tan visitado es por pajareros (visitas con listas, escala log), 10 % si tiene foto. Los lugares "dudosos" pierden puntos. Cambió el 27 dic: en Calbuco solo salían parques a 40 km y Caicaén, al lado, quedaba al final. |
 | Ficha del ave: "Muy probable en…", "Más cerca de ti", "Dónde encontrarla" | Primero lo de tu zona (con ubicación: menos de 300 km, por distancia; sin ubicación: tu región o el sur). El resto de Chile solo en "Ver los N lugares de Chile", con las islas oceánicas (Juan Fernández, Rapa Nui) al final. |
 | Cerca de ti | Hasta 300 km, del más cercano al más lejano. Aves: solo las que tienen un lugar a menos de 300 km. |
 
-Código: `soloCerca`, `esIsla` y `puntajeSalida` en `app/src/datos/explorar.ts`; `casiSeguras` y `conSuerte` en `app/src/componentes/Papel.tsx`.
+Código: `soloCerca`, `esIsla`, `puntajeSalida` y `paraSalirCerca` en `app/src/datos/explorar.ts`; `casiSeguras` y `conSuerte` en `app/src/componentes/Papel.tsx`.

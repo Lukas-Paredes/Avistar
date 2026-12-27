@@ -1,6 +1,6 @@
 // "Elige tu plumaje": una paleta por ave de Chile, todas disponibles desde el inicio.
 import { Ionicons } from '@expo/vector-icons';
-import { Image } from 'expo-image';
+import { Imagen as Image } from '../componentes/Imagen';
 import { Pressable, ScrollView, View } from 'react-native';
 import { useSinRearmar, useAjustes } from '../almacen/Ajustes';
 import { useEstado } from '../almacen/Estado';
