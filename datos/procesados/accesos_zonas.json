@@ -1,0 +1,5489 @@
+{
+ "fuente": "OpenStreetMap vía Overture Maps, release 2026-12-16.0, temas transportation y divisions (ODbL 1.0). \"mejor\": conteos de GBIF (CC0 y CC BY 4.0)",
+ "zonas": {
+  "circuito-humedales-pudeto-bajo": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.79185,
+     -41.8807
+    ],
+    [
+     -73.79043,
+     -41.88284
+    ],
+    [
+     -73.78691,
+     -41.88586
+    ],
+    [
+     -73.79498,
+     -41.88168
+    ],
+    [
+     -73.78365,
+     -41.88683
+    ],
+    [
+     -73.79516,
+     -41.87859
+    ],
+    [
+     -73.78105,
+     -41.88824
+    ]
+   ],
+   "cerca_de": [
+    "Pupelde Bajo",
+    "Pupelde Bajo",
+    "Pupelde Bajo",
+    "Pupelde Bajo",
+    "Pupelde Bajo",
+    "Mutrico",
+    "Pupelde Bajo"
+   ],
+   "mejor": {
+    "punto": [
+     -73.79185,
+     -41.8807
+    ],
+    "aves": 116,
+    "dias": 273
+   }
+  },
+  "humedal-boroa": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.13004,
+     -39.23361
+    ],
+    [
+     -73.13586,
+     -39.22958
+    ],
+    [
+     -73.13329,
+     -39.23097
+    ],
+    [
+     -73.12781,
+     -39.2351
+    ],
+    [
+     -73.12224,
+     -39.23647
+    ],
+    [
+     -73.1248,
+     -39.23481
+    ]
+   ],
+   "cerca_de": [
+    "Puerto Boldo",
+    "Puerto Boldo",
+    "Puerto Boldo",
+    "Puerto Boldo",
+    "Puerto Boldo",
+    "Puerto Boldo"
+   ],
+   "mejor": null
+  },
+  "humedal-boyeco": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.2512,
+     -38.8999
+    ],
+    [
+     -73.24845,
+     -38.901
+    ],
+    [
+     -73.25433,
+     -38.90022
+    ]
+   ],
+   "cerca_de": [
+    "Puerto Domínguez",
+    "Puerto Domínguez",
+    "Puerto Domínguez"
+   ],
+   "mejor": {
+    "punto": [
+     -73.25433,
+     -38.90022
+    ],
+    "aves": 77,
+    "dias": 54
+   }
+  },
+  "humedal-de-aituy": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.4779,
+     -42.81824
+    ],
+    [
+     -73.47795,
+     -42.82058
+    ]
+   ],
+   "cerca_de": [
+    "Aituy Costero",
+    "Aituy Costero"
+   ],
+   "mejor": {
+    "punto": [
+     -73.47795,
+     -42.82058
+    ],
+    "aves": 77,
+    "dias": 43
+   }
+  },
+  "humedal-desembocadura-rio-queule": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.20039,
+     -39.39589
+    ],
+    [
+     -73.19817,
+     -39.38764
+    ],
+    [
+     -73.18304,
+     -39.36731
+    ],
+    [
+     -73.19055,
+     -39.38013
+    ],
+    [
+     -73.19062,
+     -39.39397
+    ],
+    [
+     -73.19878,
+     -39.36217
+    ],
+    [
+     -73.19692,
+     -39.39135
+    ],
+    [
+     -73.19429,
+     -39.39332
+    ],
+    [
+     -73.19022,
+     -39.38276
+    ],
+    [
+     -73.2008,
+     -39.36052
+    ],
+    [
+     -73.1974,
+     -39.39415
+    ],
+    [
+     -73.18306,
+     -39.36483
+    ],
+    [
+     -73.18996,
+     -39.38513
+    ],
+    [
+     -73.17986,
+     -39.36463
+    ],
+    [
+     -73.18879,
+     -39.38947
+    ],
+    [
+     -73.17851,
+     -39.36887
+    ],
+    [
+     -73.18524,
+     -39.36147
+    ],
+    [
+     -73.19831,
+     -39.39775
+    ]
+   ],
+   "cerca_de": [
+    "Francisco Trecán",
+    "Francisco Trecán",
+    "Comunidad Francisco Huaiquín",
+    "Francisco Trecán",
+    "Necultué",
+    "Comunidad Francisco Huaiquín",
+    "Francisco Trecán",
+    "Francisco Trecán",
+    "Francisco Trecán",
+    "Comunidad Francisco Huaiquín",
+    "Francisco Trecán",
+    "Comunidad Francisco Huaiquín",
+    "Francisco Trecán",
+    "Comunidad Francisco Huaiquín",
+    "Necultué",
+    "Comunidad Francisco Huaiquín",
+    "Comunidad Francisco Huaiquín",
+    "Francisco Trecán"
+   ],
+   "mejor": {
+    "punto": [
+     -73.19831,
+     -39.39775
+    ],
+    "aves": 75,
+    "dias": 27
+   }
+  },
+  "humedal-las-lajas": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.67402,
+     -41.57741
+    ],
+    [
+     -73.66528,
+     -41.58661
+    ],
+    [
+     -73.70528,
+     -41.56904
+    ],
+    [
+     -73.69937,
+     -41.56703
+    ],
+    [
+     -73.70311,
+     -41.57391
+    ]
+   ],
+   "cerca_de": [
+    "Quenuir",
+    "Las Conchillas",
+    "Quillagua",
+    "Quillagua",
+    "Quillagua"
+   ],
+   "mejor": {
+    "punto": [
+     -73.66528,
+     -41.58661
+    ],
+    "aves": 115,
+    "dias": 50
+   }
+  },
+  "humedal-lepihue": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.59349,
+     -41.58105
+    ],
+    [
+     -73.59014,
+     -41.58108
+    ],
+    [
+     -73.58444,
+     -41.5812
+    ],
+    [
+     -73.59989,
+     -41.58732
+    ],
+    [
+     -73.59976,
+     -41.58484
+    ],
+    [
+     -73.59872,
+     -41.58246
+    ],
+    [
+     -73.59862,
+     -41.58972
+    ],
+    [
+     -73.58188,
+     -41.57974
+    ]
+   ],
+   "cerca_de": [
+    "El Habal",
+    "El Habal",
+    "El Habal",
+    "El Habal",
+    "El Habal",
+    "El Habal",
+    "El Habal",
+    "Coyam"
+   ],
+   "mejor": null
+  },
+  "humedal-los-helechos": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.00782,
+     -41.25837
+    ],
+    [
+     -73.00905,
+     -41.25624
+    ],
+    [
+     -73.01076,
+     -41.25921
+    ]
+   ],
+   "cerca_de": [
+    "Llanquihue",
+    "Llanquihue",
+    "Llanquihue"
+   ],
+   "mejor": {
+    "punto": [
+     -73.00782,
+     -41.25837
+    ],
+    "aves": 100,
+    "dias": 520
+   }
+  },
+  "humedal-marino-bahia-lenca": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -72.67118,
+     -41.61343
+    ],
+    [
+     -72.66607,
+     -41.62249
+    ],
+    [
+     -72.66602,
+     -41.625
+    ],
+    [
+     -72.69054,
+     -41.60658
+    ],
+    [
+     -72.67223,
+     -41.61132
+    ]
+   ],
+   "cerca_de": [
+    "Lenca",
+    "Chaica",
+    "Chaica",
+    "Lenca",
+    "Lenca"
+   ],
+   "mejor": {
+    "punto": [
+     -72.67223,
+     -41.61132
+    ],
+    "aves": 88,
+    "dias": 46
+   }
+  },
+  "humedal-pumalal": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -72.52138,
+     -38.60205
+    ],
+    [
+     -72.51839,
+     -38.59895
+    ],
+    [
+     -72.51829,
+     -38.59305
+    ],
+    [
+     -72.52514,
+     -38.61084
+    ],
+    [
+     -72.52399,
+     -38.60326
+    ],
+    [
+     -72.51933,
+     -38.59536
+    ],
+    [
+     -72.52467,
+     -38.61312
+    ],
+    [
+     -72.5257,
+     -38.60527
+    ],
+    [
+     -72.51531,
+     -38.60029
+    ]
+   ],
+   "cerca_de": [
+    "Pumalal",
+    "Pumalal",
+    "Pumalal",
+    "Pumalal",
+    "Pumalal",
+    "Pumalal",
+    "Pumalal",
+    "Pumalal",
+    "Pillumallín"
+   ],
+   "mejor": null
+  },
+  "humedal-quenuir": {
+   "tipo": "calle",
+   "a_menos_de_m": 300,
+   "puntos": [
+    [
+     -73.6716,
+     -41.59064
+    ],
+    [
+     -73.67366,
+     -41.59648
+    ],
+    [
+     -73.66549,
+     -41.58692
+    ],
+    [
+     -73.6696,
+     -41.58888
+    ],
+    [
+     -73.67401,
+     -41.5921
+    ],
+    [
+     -73.67584,
+     -41.59479
+    ]
+   ],
+   "cerca_de": [
+    "Pichicuyen",
+    "Pichicuyen",
+    "Las Conchillas",
+    "Pichicuyen",
+    "Pichicuyen",
+    "Pichicuyen"
+   ],
+   "mejor": {
+    "punto": [
+     -73.67401,
+     -41.5921
+    ],
+    "aves": 128,
+    "dias": 206
+   }
+  },
+  "humedal-quinchao": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.42275,
+     -42.54016
+    ],
+    [
+     -73.41961,
+     -42.54044
+    ]
+   ],
+   "cerca_de": [
+    "Quinchao Alto",
+    "Cauchauques"
+   ],
+   "mejor": {
+    "punto": [
+     -73.42275,
+     -42.54016
+    ],
+    "aves": 71,
+    "dias": 32
+   }
+  },
+  "humedal-reina-sofia": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.20913,
+     -39.84394
+    ],
+    [
+     -73.21,
+     -39.84155
+    ],
+    [
+     -73.21172,
+     -39.84511
+    ]
+   ],
+   "cerca_de": [
+    "Villa Santa María",
+    "Villa Santa María",
+    "Villa Santa María"
+   ],
+   "mejor": {
+    "punto": [
+     -73.20913,
+     -39.84394
+    ],
+    "aves": 13,
+    "dias": 6
+   }
+  },
+  "humedal-san-pedro": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -71.3306,
+     -38.43667
+    ],
+    [
+     -71.3272,
+     -38.43355
+    ],
+    [
+     -71.32515,
+     -38.43168
+    ],
+    [
+     -71.32228,
+     -38.42964
+    ],
+    [
+     -71.32225,
+     -38.43223
+    ]
+   ],
+   "cerca_de": [
+    "Comunidad Guachicahue",
+    "Comunidad Guachicahue",
+    "Comunidad Guachicahue",
+    "Rucamanqui",
+    "Rucamanqui"
+   ],
+   "mejor": {
+    "punto": [
+     -71.3306,
+     -38.43667
+    ],
+    "aves": 100,
+    "dias": 123
+   }
+  },
+  "humedal-tocoihue": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.4332,
+     -42.30766
+    ],
+    [
+     -73.43056,
+     -42.30877
+    ]
+   ],
+   "cerca_de": [
+    "Tocoihue",
+    "Tocoihue"
+   ],
+   "mejor": {
+    "punto": [
+     -73.4332,
+     -42.30766
+    ],
+    "aves": 58,
+    "dias": 28
+   }
+  },
+  "humedal-urbano-antinir": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -72.95279,
+     -41.44909
+    ],
+    [
+     -72.949,
+     -41.45089
+    ],
+    [
+     -72.9477,
+     -41.44562
+    ],
+    [
+     -72.94391,
+     -41.44597
+    ],
+    [
+     -72.94029,
+     -41.4484
+    ],
+    [
+     -72.94224,
+     -41.45129
+    ],
+    [
+     -72.94612,
+     -41.45175
+    ]
+   ],
+   "cerca_de": [
+    "Villa El Bosque - Chinchín Grande",
+    "Villa El Bosque - Chinchín Grande",
+    "Villa El Bosque - Chinchín Grande",
+    "Villa El Bosque - Chinchín Grande",
+    "Villa El Bosque - Chinchín Grande",
+    "Villa El Bosque - Chinchín Grande",
+    "Villa El Bosque - Chinchín Grande"
+   ],
+   "mejor": {
+    "punto": [
+     -72.94029,
+     -41.4484
+    ],
+    "aves": 68,
+    "dias": 348
+   }
+  },
+  "humedal-urbano-caicaen": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.13929,
+     -41.77017
+    ],
+    [
+     -73.1269,
+     -41.77733
+    ],
+    [
+     -73.12624,
+     -41.76999
+    ],
+    [
+     -73.12544,
+     -41.77279
+    ],
+    [
+     -73.12466,
+     -41.77889
+    ],
+    [
+     -73.15551,
+     -41.79472
+    ],
+    [
+     -73.18464,
+     -41.8008
+    ],
+    [
+     -73.12485,
+     -41.77528
+    ],
+    [
+     -73.15283,
+     -41.79897
+    ],
+    [
+     -73.18352,
+     -41.79469
+    ],
+    [
+     -73.13374,
+     -41.7679
+    ],
+    [
+     -73.17457,
+     -41.80518
+    ],
+    [
+     -73.17154,
+     -41.79892
+    ],
+    [
+     -73.14502,
+     -41.78034
+    ],
+    [
+     -73.18681,
+     -41.79483
+    ],
+    [
+     -73.18647,
+     -41.79876
+    ],
+    [
+     -73.17021,
+     -41.80428
+    ],
+    [
+     -73.13661,
+     -41.76882
+    ],
+    [
+     -73.15537,
+     -41.80657
+    ],
+    [
+     -73.14678,
+     -41.78598
+    ],
+    [
+     -73.14963,
+     -41.78922
+    ],
+    [
+     -73.15806,
+     -41.79809
+    ],
+    [
+     -73.12967,
+     -41.76758
+    ],
+    [
+     -73.18399,
+     -41.79706
+    ],
+    [
+     -73.14558,
+     -41.78364
+    ],
+    [
+     -73.14034,
+     -41.77255
+    ],
+    [
+     -73.16611,
+     -41.80518
+    ],
+    [
+     -73.1634,
+     -41.8061
+    ],
+    [
+     -73.15032,
+     -41.79572
+    ],
+    [
+     -73.13703,
+     -41.78402
+    ]
+   ],
+   "cerca_de": [
+    "Calbuco",
+    "Calbuco",
+    "Calbuco",
+    "Calbuco",
+    "Calbuco",
+    "Caicaén",
+    "Caicaén",
+    "Calbuco",
+    "Caicaén",
+    "Caicaén",
+    "Calbuco",
+    "Caicaén",
+    "Caicaén",
+    "Los Molinos",
+    "Caicaén",
+    "Caicaén",
+    "Caicaén",
+    "Calbuco",
+    "Caicaén",
+    "Punta Quihua",
+    "Punta Quihua",
+    "Caicaén",
+    "Calbuco",
+    "Caicaén",
+    "Los Molinos",
+    "Calbuco",
+    "Caicaén",
+    "Caicaén",
+    "Caicaén",
+    "Calbuco"
+   ],
+   "mejor": {
+    "punto": [
+     -73.15537,
+     -41.80657
+    ],
+    "aves": 68,
+    "dias": 88
+   }
+  },
+  "humedal-urbano-collilelfu-equil": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -72.8183,
+     -39.86706
+    ],
+    [
+     -72.8149,
+     -39.86774
+    ],
+    [
+     -72.81238,
+     -39.86644
+    ],
+    [
+     -72.81623,
+     -39.86976
+    ]
+   ],
+   "cerca_de": [
+    "Los Lagos",
+    "Los Lagos",
+    "Los Lagos",
+    "Los Lagos"
+   ],
+   "mejor": null
+  },
+  "humedal-urbano-estero-coihueco": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -72.6503,
+     -38.71102
+    ],
+    [
+     -72.64529,
+     -38.71334
+    ],
+    [
+     -72.62839,
+     -38.72594
+    ],
+    [
+     -72.67834,
+     -38.70312
+    ],
+    [
+     -72.65824,
+     -38.70375
+    ],
+    [
+     -72.63942,
+     -38.71996
+    ],
+    [
+     -72.66599,
+     -38.70729
+    ],
+    [
+     -72.65491,
+     -38.70723
+    ],
+    [
+     -72.6819,
+     -38.70168
+    ],
+    [
+     -72.63759,
+     -38.7271
+    ],
+    [
+     -72.67249,
+     -38.70213
+    ],
+    [
+     -72.64652,
+     -38.71066
+    ],
+    [
+     -72.66513,
+     -38.6968
+    ],
+    [
+     -72.65962,
+     -38.70854
+    ],
+    [
+     -72.65248,
+     -38.70903
+    ],
+    [
+     -72.62761,
+     -38.72366
+    ],
+    [
+     -72.6652,
+     -38.71255
+    ],
+    [
+     -72.64247,
+     -38.71409
+    ],
+    [
+     -72.66277,
+     -38.70718
+    ],
+    [
+     -72.63061,
+     -38.7193
+    ],
+    [
+     -72.64833,
+     -38.71304
+    ],
+    [
+     -72.63136,
+     -38.72197
+    ],
+    [
+     -72.63458,
+     -38.72701
+    ],
+    [
+     -72.65281,
+     -38.70347
+    ],
+    [
+     -72.68116,
+     -38.70451
+    ],
+    [
+     -72.66678,
+     -38.70981
+    ],
+    [
+     -72.64032,
+     -38.71083
+    ],
+    [
+     -72.67583,
+     -38.71295
+    ],
+    [
+     -72.62837,
+     -38.72133
+    ],
+    [
+     -72.6854,
+     -38.70407
+    ],
+    [
+     -72.67837,
+     -38.68934
+    ]
+   ],
+   "cerca_de": [
+    "Villa La Esperanza",
+    "Villa Los Castaños",
+    "Comunidad Francisco Huirio Lienan",
+    "Comunidad Juan Quelén",
+    "Villa El Sol",
+    "Comunidad Francisco Huirio Lienan",
+    "Villa El Sol",
+    "Villa El Sol",
+    "Comunidad Juan Quelén",
+    "Comunidad Francisco Huirio Lienan",
+    "Villa Rayén Mapu",
+    "Villa Los Castaños",
+    "Villa Rayén Mapu",
+    "Villa El Sol",
+    "Villa La Esperanza",
+    "Comunidad Francisco Huirio Lienan",
+    "Villa El Sol",
+    "Villa Los Castaños",
+    "Villa El Sol",
+    "Comunidad Francisco Huirio Lienan",
+    "Villa Los Castaños",
+    "Comunidad Francisco Huirio Lienan",
+    "Comunidad Francisco Huirio Lienan",
+    "Villa El Sol",
+    "Comunidad Juan Quelén",
+    "Villa El Sol",
+    "Comunidad Francisco Huirio Lienan",
+    "Comunidad Juan Antipán",
+    "Comunidad Francisco Huirio Lienan",
+    "Comunidad Juan Quelén",
+    "Villa Las Rosas"
+   ],
+   "mejor": {
+    "punto": [
+     -72.6652,
+     -38.71255
+    ],
+    "aves": 82,
+    "dias": 216
+   }
+  },
+  "humedal-urbano-estero-lircay": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -72.68773,
+     -38.71658
+    ],
+    [
+     -72.65601,
+     -38.72174
+    ],
+    [
+     -72.6833,
+     -38.72403
+    ],
+    [
+     -72.6866,
+     -38.71888
+    ],
+    [
+     -72.69044,
+     -38.72093
+    ],
+    [
+     -72.69139,
+     -38.72402
+    ],
+    [
+     -72.64511,
+     -38.72982
+    ],
+    [
+     -72.6752,
+     -38.72527
+    ],
+    [
+     -72.66525,
+     -38.72228
+    ],
+    [
+     -72.68995,
+     -38.72638
+    ],
+    [
+     -72.69352,
+     -38.72201
+    ]
+   ],
+   "cerca_de": [
+    "Comunidad Juan Antipán",
+    "Comunidad Antonio Huilcapán",
+    "Comunidad Juan Antipán",
+    "Comunidad Juan Antipán",
+    "Comunidad Juan Antipán",
+    "Comunidad Juan Antipán",
+    "Comunidad Juan Neculqueo",
+    "Comunidad Antonio Huilcapán",
+    "Comunidad Antonio Huilcapán",
+    "Comunidad Juan Antipán",
+    "Comunidad Juan Antipán"
+   ],
+   "mejor": {
+    "punto": [
+     -72.65601,
+     -38.72174
+    ],
+    "aves": 89,
+    "dias": 530
+   }
+  },
+  "humedal-urbano-estero-quellon": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.6326,
+     -43.11584
+    ],
+    [
+     -73.63317,
+     -43.11806
+    ],
+    [
+     -73.62972,
+     -43.11769
+    ],
+    [
+     -73.63612,
+     -43.11853
+    ]
+   ],
+   "cerca_de": [
+    "Pasaje Paillaco",
+    "Pasaje Paillaco",
+    "Quellón",
+    "Pasaje Paillaco"
+   ],
+   "mejor": {
+    "punto": [
+     -73.6326,
+     -43.11584
+    ],
+    "aves": 88,
+    "dias": 70
+   }
+  },
+  "humedal-urbano-krahmer": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.22943,
+     -39.83477
+    ],
+    [
+     -73.22797,
+     -39.82994
+    ],
+    [
+     -73.23166,
+     -39.83316
+    ],
+    [
+     -73.2257,
+     -39.83493
+    ],
+    [
+     -73.22668,
+     -39.83734
+    ],
+    [
+     -73.22586,
+     -39.82755
+    ],
+    [
+     -73.22814,
+     -39.83256
+    ],
+    [
+     -73.23049,
+     -39.82665
+    ],
+    [
+     -73.22763,
+     -39.82549
+    ]
+   ],
+   "cerca_de": [
+    "Villa Santa María",
+    "Villa Santa María",
+    "Villa Santa María",
+    "Villa Santa María",
+    "Villa Santa María",
+    "Villa Endesa",
+    "Villa Santa María",
+    "Villa Endesa",
+    "Villa Endesa"
+   ],
+   "mejor": {
+    "punto": [
+     -73.22668,
+     -39.83734
+    ],
+    "aves": 64,
+    "dias": 179
+   }
+  },
+  "humedal-urbano-la-marina": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -72.95158,
+     -41.32747
+    ],
+    [
+     -72.95263,
+     -41.32489
+    ]
+   ],
+   "cerca_de": [
+    "Mirador de Puerto Varas",
+    "Mirador de Puerto Varas"
+   ],
+   "mejor": {
+    "punto": [
+     -72.95263,
+     -41.32489
+    ],
+    "aves": 69,
+    "dias": 123
+   }
+  },
+  "humedal-urbano-la-marina-sur": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -72.95798,
+     -41.3281
+    ]
+   ],
+   "cerca_de": [
+    "Mirador de Puerto Varas"
+   ],
+   "mejor": {
+    "punto": [
+     -72.95798,
+     -41.3281
+    ],
+    "aves": 87,
+    "dias": 409
+   }
+  },
+  "humedal-urbano-la-poza-y-delta-del-trancura-lago-villarrica": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -71.96195,
+     -39.26334
+    ],
+    [
+     -71.93875,
+     -39.26759
+    ],
+    [
+     -71.95027,
+     -39.24014
+    ],
+    [
+     -71.95319,
+     -39.23892
+    ],
+    [
+     -71.95976,
+     -39.26156
+    ],
+    [
+     -71.95596,
+     -39.23773
+    ],
+    [
+     -71.93105,
+     -39.26945
+    ],
+    [
+     -71.97996,
+     -39.27666
+    ],
+    [
+     -71.96014,
+     -39.23596
+    ],
+    [
+     -71.97909,
+     -39.27195
+    ],
+    [
+     -71.97974,
+     -39.28096
+    ],
+    [
+     -71.97268,
+     -39.26493
+    ],
+    [
+     -72.06538,
+     -39.30175
+    ],
+    [
+     -72.03598,
+     -39.30243
+    ],
+    [
+     -71.98167,
+     -39.27457
+    ],
+    [
+     -71.92281,
+     -39.27316
+    ],
+    [
+     -72.02148,
+     -39.29985
+    ],
+    [
+     -71.99806,
+     -39.28748
+    ],
+    [
+     -72.01737,
+     -39.29787
+    ],
+    [
+     -72.01487,
+     -39.29648
+    ],
+    [
+     -72.02734,
+     -39.30161
+    ],
+    [
+     -72.01094,
+     -39.29449
+    ],
+    [
+     -72.02434,
+     -39.30086
+    ],
+    [
+     -72.03288,
+     -39.30271
+    ],
+    [
+     -72.04885,
+     -39.30436
+    ],
+    [
+     -71.9279,
+     -39.27154
+    ],
+    [
+     -72.05737,
+     -39.30671
+    ],
+    [
+     -72.05426,
+     -39.30619
+    ],
+    [
+     -72.0456,
+     -39.30367
+    ],
+    [
+     -71.93064,
+     -39.26548
+    ],
+    [
+     -72.03905,
+     -39.30311
+    ],
+    [
+     -71.93527,
+     -39.26929
+    ],
+    [
+     -71.93509,
+     -39.26237
+    ],
+    [
+     -71.97651,
+     -39.27049
+    ],
+    [
+     -72.04238,
+     -39.30345
+    ],
+    [
+     -71.97398,
+     -39.26723
+    ],
+    [
+     -71.92256,
+     -39.27082
+    ],
+    [
+     -72.00812,
+     -39.29321
+    ]
+   ],
+   "cerca_de": [
+    "Pucón",
+    "Ex Balsa Quelhue",
+    "Quelhue",
+    "Quelhue",
+    "Ex Balsa Quelhue",
+    "Quelhue",
+    "Puerto Pucón",
+    "Pucón",
+    "Quelhue",
+    "Pucón",
+    "Pucón",
+    "Pucón",
+    "Loncotraro",
+    "Los Riscos",
+    "Pucón",
+    "Puerto Pucón",
+    "Los Riscos",
+    "Península de Pucón",
+    "Los Riscos",
+    "Los Riscos",
+    "Los Riscos",
+    "Los Riscos",
+    "Los Riscos",
+    "Los Riscos",
+    "Los Riscos",
+    "Puerto Pucón",
+    "Los Riscos",
+    "Los Riscos",
+    "Los Riscos",
+    "Comunidad Manuel Huaiquivir",
+    "Los Riscos",
+    "Puerto Pucón",
+    "Ex Balsa Quelhue",
+    "Pucón",
+    "Los Riscos",
+    "Pucón",
+    "Comunidad Manuel Huaiquivir",
+    "El Volcán"
+   ],
+   "mejor": {
+    "punto": [
+     -71.97996,
+     -39.27666
+    ],
+    "aves": 113,
+    "dias": 510
+   }
+  },
+  "humedal-urbano-labranza-alto-camino-mollulco": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -72.76466,
+     -38.7508
+    ],
+    [
+     -72.75518,
+     -38.74937
+    ],
+    [
+     -72.74543,
+     -38.74708
+    ],
+    [
+     -72.75168,
+     -38.74922
+    ],
+    [
+     -72.75174,
+     -38.75155
+    ],
+    [
+     -72.74135,
+     -38.74548
+    ],
+    [
+     -72.76768,
+     -38.75064
+    ],
+    [
+     -72.7499,
+     -38.74702
+    ],
+    [
+     -72.72336,
+     -38.74694
+    ],
+    [
+     -72.74262,
+     -38.74786
+    ]
+   ],
+   "cerca_de": [
+    "Comunidad Juan Cayul",
+    "Comunidad Juan Cayul",
+    "Comunidad Juan Huaquinao",
+    "Comunidad Juan Huaquinao",
+    "Comunidad Juan Huaquinao",
+    "Comunidad Juan Huaquinao",
+    "Comunidad Juan Cayul",
+    "Comunidad Juan Huaquinao",
+    "Comunidad Juan Collinao",
+    "Comunidad Juan Huaquinao"
+   ],
+   "mejor": {
+    "punto": [
+     -72.75168,
+     -38.74922
+    ],
+    "aves": 88,
+    "dias": 84
+   }
+  },
+  "humedal-urbano-laguna-de-huiscapi": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -72.4065,
+     -39.30218
+    ],
+    [
+     -72.40681,
+     -39.29988
+    ],
+    [
+     -72.40519,
+     -39.30449
+    ],
+    [
+     -72.40751,
+     -39.29698
+    ],
+    [
+     -72.40359,
+     -39.30031
+    ]
+   ],
+   "cerca_de": [
+    "Huiscapi",
+    "Huiscapi",
+    "Huiscapi",
+    "Huiscapi",
+    "Huiscapi"
+   ],
+   "mejor": {
+    "punto": [
+     -72.40359,
+     -39.30031
+    ],
+    "aves": 67,
+    "dias": 45
+   }
+  },
+  "humedal-urbano-laguna-temuco": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -72.48997,
+     -38.65134
+    ],
+    [
+     -72.48901,
+     -38.64892
+    ]
+   ],
+   "cerca_de": [
+    "Alto Pumalal",
+    "Alto Pumalal"
+   ],
+   "mejor": {
+    "punto": [
+     -72.48997,
+     -38.65134
+    ],
+    "aves": 75,
+    "dias": 22
+   }
+  },
+  "humedal-urbano-las-obras": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -72.66049,
+     -38.24472
+    ],
+    [
+     -72.6598,
+     -38.24249
+    ]
+   ],
+   "cerca_de": [
+    "Traiguén",
+    "Traiguén"
+   ],
+   "mejor": null
+  },
+  "humedal-urbano-las-quemas": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.11964,
+     -40.60013
+    ],
+    [
+     -73.11637,
+     -40.60129
+    ],
+    [
+     -73.115,
+     -40.59836
+    ],
+    [
+     -73.11091,
+     -40.59912
+    ],
+    [
+     -73.12138,
+     -40.60514
+    ],
+    [
+     -73.10424,
+     -40.60065
+    ],
+    [
+     -73.10786,
+     -40.60071
+    ]
+   ],
+   "cerca_de": [
+    "La Junta",
+    "La Junta",
+    "La Junta",
+    "La Junta",
+    "La Junta",
+    "La Junta",
+    "La Junta"
+   ],
+   "mejor": {
+    "punto": [
+     -73.10786,
+     -40.60071
+    ],
+    "aves": 61,
+    "dias": 40
+   }
+  },
+  "humedal-urbano-mallinco-abtao-lawal": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -72.90138,
+     -41.41359
+    ],
+    [
+     -72.90547,
+     -41.417
+    ],
+    [
+     -72.89979,
+     -41.4093
+    ],
+    [
+     -72.8999,
+     -41.40548
+    ],
+    [
+     -72.8975,
+     -41.40692
+    ],
+    [
+     -72.89325,
+     -41.41753
+    ],
+    [
+     -72.89562,
+     -41.40879
+    ],
+    [
+     -72.89422,
+     -41.41121
+    ],
+    [
+     -72.89198,
+     -41.41542
+    ],
+    [
+     -72.8959,
+     -41.42077
+    ],
+    [
+     -72.90355,
+     -41.40504
+    ],
+    [
+     -72.89265,
+     -41.40822
+    ],
+    [
+     -72.90324,
+     -41.41544
+    ],
+    [
+     -72.90205,
+     -41.40726
+    ]
+   ],
+   "cerca_de": [
+    "La Vara",
+    "La Vara",
+    "La Vara",
+    "Alerce",
+    "Senda Central",
+    "La Vara",
+    "Senda Central",
+    "Senda Central",
+    "Senda Central",
+    "La Vara",
+    "Alerce",
+    "Senda Central",
+    "La Vara",
+    "Alerce"
+   ],
+   "mejor": {
+    "punto": [
+     -72.90547,
+     -41.417
+    ],
+    "aves": 54,
+    "dias": 56
+   }
+  },
+  "humedal-urbano-mallolafquen": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -72.23096,
+     -39.27451
+    ],
+    [
+     -72.22415,
+     -39.27654
+    ],
+    [
+     -72.21964,
+     -39.27986
+    ],
+    [
+     -72.21525,
+     -39.29174
+    ],
+    [
+     -72.11403,
+     -39.29847
+    ],
+    [
+     -72.2219,
+     -39.28293
+    ],
+    [
+     -72.16962,
+     -39.28946
+    ],
+    [
+     -72.21993,
+     -39.28783
+    ],
+    [
+     -72.23518,
+     -39.2753
+    ],
+    [
+     -72.07861,
+     -39.30262
+    ],
+    [
+     -72.07137,
+     -39.30225
+    ],
+    [
+     -72.22643,
+     -39.27076
+    ],
+    [
+     -72.07553,
+     -39.30208
+    ],
+    [
+     -72.22742,
+     -39.2761
+    ],
+    [
+     -72.12214,
+     -39.30108
+    ],
+    [
+     -72.09364,
+     -39.30154
+    ],
+    [
+     -72.2181,
+     -39.29051
+    ],
+    [
+     -72.22443,
+     -39.26547
+    ],
+    [
+     -72.09007,
+     -39.30172
+    ],
+    [
+     -72.08365,
+     -39.30321
+    ],
+    [
+     -72.11664,
+     -39.29967
+    ],
+    [
+     -72.24139,
+     -39.26963
+    ],
+    [
+     -72.12707,
+     -39.30067
+    ],
+    [
+     -72.11145,
+     -39.29728
+    ],
+    [
+     -72.22216,
+     -39.26219
+    ],
+    [
+     -72.22104,
+     -39.2857
+    ],
+    [
+     -72.10107,
+     -39.29491
+    ],
+    [
+     -72.23706,
+     -39.27195
+    ],
+    [
+     -72.13283,
+     -39.29695
+    ],
+    [
+     -72.2219,
+     -39.27833
+    ],
+    [
+     -72.2288,
+     -39.27255
+    ]
+   ],
+   "cerca_de": [
+    "Villarrica",
+    "Villarrica",
+    "Villarrica",
+    "La Puntilla Villarrica",
+    "Molco Oeste",
+    "Villarrica",
+    "Fundo San Jorge",
+    "Villarrica",
+    "Villarrica",
+    "Loncotraro",
+    "Loncotraro",
+    "Villarrica",
+    "Loncotraro",
+    "Villarrica",
+    "Piedra Amarilla",
+    "Villa Saltos del Molco",
+    "La Puntilla Villarrica",
+    "Villarrica",
+    "Villa Saltos del Molco",
+    "Loncotraro",
+    "Molco Oeste",
+    "Putúe Bajo",
+    "Piedra Amarilla",
+    "Molco Oeste",
+    "El Portal de la Villarrica",
+    "Villarrica",
+    "Molco Bajo",
+    "Villarrica",
+    "Piedra Amarilla",
+    "Villarrica",
+    "Villarrica"
+   ],
+   "mejor": {
+    "punto": [
+     -72.22415,
+     -39.27654
+    ],
+    "aves": 118,
+    "dias": 660
+   }
+  },
+  "humedal-urbano-pargua": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.45814,
+     -41.7916
+    ]
+   ],
+   "cerca_de": [
+    "Pargua"
+   ],
+   "mejor": {
+    "punto": [
+     -73.45814,
+     -41.7916
+    ],
+    "aves": 72,
+    "dias": 61
+   }
+  },
+  "humedal-urbano-parque-luis-ebel": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -72.9047,
+     -41.46149
+    ],
+    [
+     -72.90262,
+     -41.46424
+    ],
+    [
+     -72.90138,
+     -41.46146
+    ],
+    [
+     -72.89965,
+     -41.46361
+    ]
+   ],
+   "cerca_de": [
+    "Alto La Paloma",
+    "Alto La Paloma",
+    "Alto La Paloma",
+    "Alto La Paloma"
+   ],
+   "mejor": {
+    "punto": [
+     -72.90262,
+     -41.46424
+    ],
+    "aves": 68,
+    "dias": 186
+   }
+  },
+  "humedal-urbano-pichi-llay-llay": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.15491,
+     -40.90429
+    ],
+    [
+     -73.14996,
+     -40.90722
+    ],
+    [
+     -73.15622,
+     -40.90757
+    ],
+    [
+     -73.16532,
+     -40.89817
+    ],
+    [
+     -73.15779,
+     -40.90309
+    ],
+    [
+     -73.15446,
+     -40.91035
+    ],
+    [
+     -73.15109,
+     -40.90507
+    ]
+   ],
+   "cerca_de": [
+    "Purranque",
+    "Carrasco",
+    "Purranque",
+    "Purranque",
+    "Purranque",
+    "Purranque",
+    "Carrasco"
+   ],
+   "mejor": {
+    "punto": [
+     -73.14996,
+     -40.90722
+    ],
+    "aves": 20,
+    "dias": 18
+   }
+  },
+  "humedal-urbano-quebrada-gramado": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -72.99115,
+     -41.31645
+    ],
+    [
+     -72.99391,
+     -41.31513
+    ],
+    [
+     -72.98752,
+     -41.31691
+    ]
+   ],
+   "cerca_de": [
+    "Puerto Varas",
+    "Puerto Varas",
+    "Puerto Varas"
+   ],
+   "mejor": {
+    "punto": [
+     -72.98752,
+     -41.31691
+    ],
+    "aves": 110,
+    "dias": 658
+   }
+  },
+  "humedal-urbano-rio-cautin-sector-antumalen": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -72.55666,
+     -38.73386
+    ],
+    [
+     -72.55023,
+     -38.71843
+    ],
+    [
+     -72.5551,
+     -38.73013
+    ],
+    [
+     -72.54992,
+     -38.71481
+    ],
+    [
+     -72.5502,
+     -38.73267
+    ],
+    [
+     -72.55264,
+     -38.72096
+    ],
+    [
+     -72.5394,
+     -38.70762
+    ],
+    [
+     -72.55317,
+     -38.73412
+    ],
+    [
+     -72.55524,
+     -38.72787
+    ],
+    [
+     -72.54471,
+     -38.7276
+    ],
+    [
+     -72.54643,
+     -38.72947
+    ],
+    [
+     -72.54487,
+     -38.71001
+    ],
+    [
+     -72.55411,
+     -38.72296
+    ],
+    [
+     -72.5574,
+     -38.73612
+    ],
+    [
+     -72.55497,
+     -38.72512
+    ]
+   ],
+   "cerca_de": [
+    "Comunidad Curuhuil Sandoval",
+    "Comunidad Juan Huenchumil",
+    "Comunidad Ramón Huilcaleo",
+    "Comunidad Juan Huenchumil",
+    "Comunidad Ramón Huilcaleo",
+    "Comunidad Juan Huenchumil",
+    "Comunidad Juan Manqueche",
+    "Comunidad Ramón Huilcaleo",
+    "Comunidad Ramón Huilcaleo",
+    "Comunidad Juan Huenchumil",
+    "Comunidad Ramón Huilcaleo",
+    "Comunidad Juan Manqueche",
+    "Comunidad Juan Huenchumil",
+    "Comunidad Curuhuil Sandoval",
+    "Comunidad Juan Huenchumil"
+   ],
+   "mejor": {
+    "punto": [
+     -72.55023,
+     -38.71843
+    ],
+    "aves": 84,
+    "dias": 19
+   }
+  },
+  "humedal-urbano-rupallan": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -72.89919,
+     -41.39469
+    ],
+    [
+     -72.89441,
+     -41.40562
+    ],
+    [
+     -72.88783,
+     -41.39706
+    ],
+    [
+     -72.88654,
+     -41.39954
+    ],
+    [
+     -72.88328,
+     -41.39853
+    ],
+    [
+     -72.89751,
+     -41.4002
+    ],
+    [
+     -72.89589,
+     -41.39364
+    ],
+    [
+     -72.90154,
+     -41.40151
+    ],
+    [
+     -72.8988,
+     -41.39813
+    ],
+    [
+     -72.88526,
+     -41.40202
+    ]
+   ],
+   "cerca_de": [
+    "Alerce",
+    "Senda Central",
+    "Senda Central",
+    "Senda Central",
+    "Senda Central",
+    "Alerce",
+    "Alerce",
+    "Alerce",
+    "Alerce",
+    "Senda Central"
+   ],
+   "mejor": {
+    "punto": [
+     -72.88783,
+     -41.39706
+    ],
+    "aves": 31,
+    "dias": 15
+   }
+  },
+  "humedal-urbano-san-rafael": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.14838,
+     -41.76261
+    ],
+    [
+     -73.14624,
+     -41.76659
+    ],
+    [
+     -73.14528,
+     -41.76372
+    ],
+    [
+     -73.14266,
+     -41.76689
+    ],
+    [
+     -73.13961,
+     -41.76683
+    ],
+    [
+     -73.13494,
+     -41.76558
+    ],
+    [
+     -73.15108,
+     -41.7616
+    ],
+    [
+     -73.1534,
+     -41.76744
+    ],
+    [
+     -73.15831,
+     -41.77421
+    ]
+   ],
+   "cerca_de": [
+    "Los Molinos",
+    "Los Molinos",
+    "Los Molinos",
+    "Los Molinos",
+    "Calbuco",
+    "Calbuco",
+    "Los Molinos",
+    "Los Molinos",
+    "Los Molinos"
+   ],
+   "mejor": {
+    "punto": [
+     -73.13494,
+     -41.76558
+    ],
+    "aves": 56,
+    "dias": 46
+   }
+  },
+  "humedal-urbano-sistema-de-humedales-ovejeria": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.12952,
+     -40.59922
+    ],
+    [
+     -73.1396,
+     -40.59157
+    ],
+    [
+     -73.13985,
+     -40.59395
+    ],
+    [
+     -73.13972,
+     -40.58753
+    ],
+    [
+     -73.14138,
+     -40.58971
+    ]
+   ],
+   "cerca_de": [
+    "La Junta",
+    "Callejón Uno",
+    "Callejón Uno",
+    "Osorno",
+    "Callejón Uno"
+   ],
+   "mejor": null
+  },
+  "humedal-urbano-valle-volcanes": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -72.87406,
+     -41.46226
+    ],
+    [
+     -72.8927,
+     -41.46443
+    ],
+    [
+     -72.89379,
+     -41.4575
+    ],
+    [
+     -72.87405,
+     -41.46545
+    ],
+    [
+     -72.89373,
+     -41.46209
+    ],
+    [
+     -72.87459,
+     -41.46781
+    ],
+    [
+     -72.88193,
+     -41.45603
+    ],
+    [
+     -72.89239,
+     -41.45507
+    ],
+    [
+     -72.87655,
+     -41.45593
+    ],
+    [
+     -72.88636,
+     -41.45608
+    ],
+    [
+     -72.88927,
+     -41.45556
+    ],
+    [
+     -72.89583,
+     -41.45952
+    ],
+    [
+     -72.89531,
+     -41.45462
+    ]
+   ],
+   "cerca_de": [
+    "Alto La Paloma",
+    "Alto La Paloma",
+    "Alto La Paloma",
+    "Alto La Paloma",
+    "Alto La Paloma",
+    "Alto La Paloma",
+    "Alto La Paloma",
+    "Alto La Paloma",
+    "Alto La Paloma",
+    "Alto La Paloma",
+    "Alto La Paloma",
+    "Alto La Paloma",
+    "Alto La Paloma"
+   ],
+   "mejor": {
+    "punto": [
+     -72.89373,
+     -41.46209
+    ],
+    "aves": 80,
+    "dias": 152
+   }
+  },
+  "humedal-urbano-vegas-de-chivilcan": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -72.64318,
+     -38.69164
+    ],
+    [
+     -72.63383,
+     -38.69381
+    ],
+    [
+     -72.62187,
+     -38.70952
+    ],
+    [
+     -72.60715,
+     -38.70892
+    ],
+    [
+     -72.60422,
+     -38.70949
+    ],
+    [
+     -72.60525,
+     -38.72123
+    ],
+    [
+     -72.6197,
+     -38.71286
+    ],
+    [
+     -72.65674,
+     -38.69164
+    ],
+    [
+     -72.61034,
+     -38.69539
+    ],
+    [
+     -72.60918,
+     -38.6988
+    ],
+    [
+     -72.60094,
+     -38.71021
+    ],
+    [
+     -72.60912,
+     -38.70625
+    ],
+    [
+     -72.59816,
+     -38.69
+    ],
+    [
+     -72.60245,
+     -38.72608
+    ],
+    [
+     -72.60782,
+     -38.70285
+    ],
+    [
+     -72.59911,
+     -38.72567
+    ],
+    [
+     -72.60464,
+     -38.72421
+    ],
+    [
+     -72.59449,
+     -38.6932
+    ],
+    [
+     -72.6108,
+     -38.71677
+    ],
+    [
+     -72.64909,
+     -38.69327
+    ],
+    [
+     -72.60771,
+     -38.71822
+    ],
+    [
+     -72.62289,
+     -38.70654
+    ],
+    [
+     -72.65256,
+     -38.69047
+    ],
+    [
+     -72.65357,
+     -38.68728
+    ],
+    [
+     -72.64672,
+     -38.69191
+    ],
+    [
+     -72.61274,
+     -38.71507
+    ],
+    [
+     -72.59994,
+     -38.72103
+    ],
+    [
+     -72.59955,
+     -38.71307
+    ],
+    [
+     -72.59782,
+     -38.69523
+    ],
+    [
+     -72.61607,
+     -38.71421
+    ],
+    [
+     -72.6005,
+     -38.701
+    ],
+    [
+     -72.60144,
+     -38.72392
+    ],
+    [
+     -72.63944,
+     -38.69296
+    ],
+    [
+     -72.62259,
+     -38.7123
+    ],
+    [
+     -72.59918,
+     -38.71533
+    ],
+    [
+     -72.5964,
+     -38.688
+    ]
+   ],
+   "cerca_de": [
+    "Villa Ayelén",
+    "Comunidad Juan Tripailao",
+    "Comunidad Francisco Huirio Lienan",
+    "María Luisa",
+    "María Luisa",
+    "María Luisa",
+    "Comunidad Francisco Huirio Lienan",
+    "Villa Afquintué",
+    "Comunidad Juan Tripailao",
+    "Pritzke",
+    "María Luisa",
+    "Pritzke",
+    "Comunidad Juan Diego Quidel",
+    "María Luisa",
+    "Pritzke",
+    "María Luisa",
+    "María Luisa",
+    "Comunidad Juan Diego Quidel",
+    "María Luisa",
+    "Villa Ayelén",
+    "María Luisa",
+    "Comunidad Francisco Huirio Lienan",
+    "Portal San Francisco",
+    "Portal San Francisco",
+    "Villa Ayelén",
+    "María Luisa",
+    "María Luisa",
+    "María Luisa",
+    "Comunidad Juan Diego Quidel",
+    "Comunidad Francisco Huirio Lienan",
+    "Pritzke",
+    "María Luisa",
+    "Villa Los Tres Aromos",
+    "Comunidad Francisco Huirio Lienan",
+    "María Luisa",
+    "Comunidad Juan Diego Quidel"
+   ],
+   "mejor": {
+    "punto": [
+     -72.60422,
+     -38.70949
+    ],
+    "aves": 78,
+    "dias": 20
+   }
+  },
+  "humedal-urbano-villa-el-lago": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -72.88799,
+     -40.96968
+    ]
+   ],
+   "cerca_de": [
+    "Puerto Octay"
+   ],
+   "mejor": {
+    "punto": [
+     -72.88799,
+     -40.96968
+    ],
+    "aves": 36,
+    "dias": 11
+   }
+  },
+  "humedales-urbanos-bosque-miraflores-las-mulatas-guacamayo": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.24786,
+     -39.83383
+    ],
+    [
+     -73.24012,
+     -39.83531
+    ],
+    [
+     -73.24003,
+     -39.84088
+    ],
+    [
+     -73.23686,
+     -39.84211
+    ],
+    [
+     -73.23422,
+     -39.84091
+    ],
+    [
+     -73.23087,
+     -39.8433
+    ],
+    [
+     -73.25628,
+     -39.84445
+    ],
+    [
+     -73.25092,
+     -39.84426
+    ],
+    [
+     -73.24561,
+     -39.83848
+    ],
+    [
+     -73.26387,
+     -39.83982
+    ],
+    [
+     -73.24403,
+     -39.83571
+    ],
+    [
+     -73.26258,
+     -39.86986
+    ],
+    [
+     -73.26052,
+     -39.84032
+    ],
+    [
+     -73.25658,
+     -39.84219
+    ],
+    [
+     -73.24714,
+     -39.83011
+    ],
+    [
+     -73.25212,
+     -39.85218
+    ],
+    [
+     -73.249,
+     -39.83591
+    ],
+    [
+     -73.24434,
+     -39.82898
+    ],
+    [
+     -73.24301,
+     -39.84106
+    ],
+    [
+     -73.24938,
+     -39.83189
+    ],
+    [
+     -73.25379,
+     -39.84582
+    ],
+    [
+     -73.23246,
+     -39.83904
+    ],
+    [
+     -73.26268,
+     -39.8634
+    ],
+    [
+     -73.24786,
+     -39.84007
+    ],
+    [
+     -73.26398,
+     -39.86547
+    ],
+    [
+     -73.24521,
+     -39.83266
+    ],
+    [
+     -73.24286,
+     -39.86509
+    ],
+    [
+     -73.25665,
+     -39.8499
+    ],
+    [
+     -73.24796,
+     -39.84236
+    ],
+    [
+     -73.24957,
+     -39.86777
+    ],
+    [
+     -73.24171,
+     -39.83849
+    ],
+    [
+     -73.26118,
+     -39.86136
+    ],
+    [
+     -73.23713,
+     -39.83897
+    ],
+    [
+     -73.25748,
+     -39.83978
+    ],
+    [
+     -73.25977,
+     -39.85886
+    ],
+    [
+     -73.24657,
+     -39.86955
+    ],
+    [
+     -73.25124,
+     -39.85457
+    ],
+    [
+     -73.25676,
+     -39.85247
+    ],
+    [
+     -73.24586,
+     -39.87309
+    ],
+    [
+     -73.25441,
+     -39.84809
+    ],
+    [
+     -73.2518,
+     -39.83436
+    ],
+    [
+     -73.23578,
+     -39.8443
+    ]
+   ],
+   "cerca_de": [
+    "Valdivia",
+    "Valdivia",
+    "Prado Verde",
+    "Prado Verde",
+    "Villa Santa María",
+    "Villa Santa María",
+    "Angachilla",
+    "Prado Verde",
+    "Valdivia",
+    "Valdivia",
+    "Valdivia",
+    "Angachilla",
+    "Valdivia",
+    "Valdivia",
+    "Valdivia",
+    "Angachilla",
+    "Valdivia",
+    "Valdivia",
+    "Prado Verde",
+    "Valdivia",
+    "Angachilla",
+    "Villa Santa María",
+    "Angachilla",
+    "Valdivia",
+    "Angachilla",
+    "Valdivia",
+    "Angachilla",
+    "Angachilla",
+    "Prado Verde",
+    "Angachilla",
+    "Villa Santa María",
+    "Angachilla",
+    "Villa Santa María",
+    "Valdivia",
+    "Angachilla",
+    "Angachilla",
+    "Angachilla",
+    "Angachilla",
+    "Angachilla",
+    "Angachilla",
+    "Valdivia",
+    "Prado Verde"
+   ],
+   "mejor": {
+    "punto": [
+     -73.24286,
+     -39.86509
+    ],
+    "aves": 85,
+    "dias": 167
+   }
+  },
+  "santuario-de-la-naturaleza-humedal-bahia-curaco-de-velez": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.60425,
+     -42.44082
+    ],
+    [
+     -73.60337,
+     -42.43852
+    ],
+    [
+     -73.60744,
+     -42.43452
+    ],
+    [
+     -73.6076,
+     -42.43222
+    ],
+    [
+     -73.6085,
+     -42.44242
+    ]
+   ],
+   "cerca_de": [
+    "Curaco de Vélez",
+    "Curaco de Vélez",
+    "Curaco de Vélez",
+    "Curaco de Vélez",
+    "Curaco de Vélez"
+   ],
+   "mejor": {
+    "punto": [
+     -73.60337,
+     -42.43852
+    ],
+    "aves": 101,
+    "dias": 184
+   }
+  },
+  "santuario-de-la-naturaleza-humedal-bahia-de-quinchao": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.43233,
+     -42.542
+    ],
+    [
+     -73.43252,
+     -42.54835
+    ],
+    [
+     -73.42338,
+     -42.55288
+    ],
+    [
+     -73.40702,
+     -42.55304
+    ],
+    [
+     -73.42352,
+     -42.54048
+    ],
+    [
+     -73.41299,
+     -42.54428
+    ],
+    [
+     -73.40653,
+     -42.5506
+    ],
+    [
+     -73.4102,
+     -42.55502
+    ],
+    [
+     -73.40839,
+     -42.54767
+    ]
+   ],
+   "cerca_de": [
+    "Cohem",
+    "Cohem",
+    "Cohem",
+    "Cauchauques",
+    "Quinchao Alto",
+    "Cauchauques",
+    "Cauchauques",
+    "Cauchauques",
+    "Cauchauques"
+   ],
+   "mejor": {
+    "punto": [
+     -73.42352,
+     -42.54048
+    ],
+    "aves": 88,
+    "dias": 72
+   }
+  },
+  "santuario-de-la-naturaleza-humedal-de-cutipay": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.33083,
+     -39.8549
+    ],
+    [
+     -73.34471,
+     -39.82506
+    ],
+    [
+     -73.33459,
+     -39.85198
+    ],
+    [
+     -73.33379,
+     -39.85524
+    ],
+    [
+     -73.32776,
+     -39.85483
+    ]
+   ],
+   "cerca_de": [
+    "Cutipay Bajo",
+    "Cutipay Bajo",
+    "Cutipay Bajo",
+    "Cutipay Bajo",
+    "Cutipay Bajo"
+   ],
+   "mejor": {
+    "punto": [
+     -73.34471,
+     -39.82506
+    ],
+    "aves": 65,
+    "dias": 22
+   }
+  },
+  "santuario-de-la-naturaleza-humedales-de-angachilla": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.24542,
+     -39.8555
+    ],
+    [
+     -73.24425,
+     -39.84389
+    ],
+    [
+     -73.24419,
+     -39.84966
+    ],
+    [
+     -73.24304,
+     -39.85361
+    ],
+    [
+     -73.24243,
+     -39.87222
+    ],
+    [
+     -73.24116,
+     -39.84427
+    ],
+    [
+     -73.24102,
+     -39.84976
+    ],
+    [
+     -73.23912,
+     -39.86629
+    ],
+    [
+     -73.23865,
+     -39.84778
+    ],
+    [
+     -73.23838,
+     -39.85114
+    ],
+    [
+     -73.23815,
+     -39.856
+    ],
+    [
+     -73.23784,
+     -39.84539
+    ],
+    [
+     -73.23682,
+     -39.85354
+    ],
+    [
+     -73.23459,
+     -39.84772
+    ],
+    [
+     -73.23385,
+     -39.85206
+    ],
+    [
+     -73.23236,
+     -39.85496
+    ],
+    [
+     -73.23192,
+     -39.84619
+    ],
+    [
+     -73.23071,
+     -39.83332
+    ],
+    [
+     -73.22811,
+     -39.83217
+    ],
+    [
+     -73.22778,
+     -39.83602
+    ],
+    [
+     -73.22471,
+     -39.84574
+    ],
+    [
+     -73.224,
+     -39.84346
+    ],
+    [
+     -73.22253,
+     -39.85361
+    ],
+    [
+     -73.22019,
+     -39.88069
+    ],
+    [
+     -73.21741,
+     -39.85129
+    ],
+    [
+     -73.21488,
+     -39.84981
+    ],
+    [
+     -73.18135,
+     -39.88566
+    ],
+    [
+     -73.15875,
+     -39.87518
+    ],
+    [
+     -73.13943,
+     -39.88502
+    ],
+    [
+     -73.13871,
+     -39.88758
+    ],
+    [
+     -73.15631,
+     -39.88347
+    ],
+    [
+     -73.22577,
+     -39.83773
+    ],
+    [
+     -73.21266,
+     -39.84825
+    ],
+    [
+     -73.23181,
+     -39.84858
+    ],
+    [
+     -73.22173,
+     -39.84149
+    ],
+    [
+     -73.18586,
+     -39.87532
+    ],
+    [
+     -73.13743,
+     -39.94072
+    ],
+    [
+     -73.2458,
+     -39.85275
+    ],
+    [
+     -73.14027,
+     -39.94239
+    ],
+    [
+     -73.25127,
+     -39.85412
+    ],
+    [
+     -73.22415,
+     -39.84
+    ],
+    [
+     -73.22154,
+     -39.84483
+    ],
+    [
+     -73.1574,
+     -39.88022
+    ],
+    [
+     -73.12928,
+     -39.9297
+    ],
+    [
+     -73.12816,
+     -39.92255
+    ],
+    [
+     -73.23814,
+     -39.87904
+    ],
+    [
+     -73.22769,
+     -39.84672
+    ],
+    [
+     -73.24117,
+     -39.8559
+    ],
+    [
+     -73.22856,
+     -39.82987
+    ],
+    [
+     -73.22599,
+     -39.84991
+    ],
+    [
+     -73.22048,
+     -39.83945
+    ],
+    [
+     -73.19612,
+     -39.86559
+    ],
+    [
+     -73.24739,
+     -39.84382
+    ],
+    [
+     -73.16425,
+     -39.87054
+    ],
+    [
+     -73.14329,
+     -39.89258
+    ],
+    [
+     -73.21917,
+     -39.88343
+    ],
+    [
+     -73.2292,
+     -39.85001
+    ],
+    [
+     -73.14598,
+     -39.89534
+    ],
+    [
+     -73.26258,
+     -39.86986
+    ],
+    [
+     -73.22382,
+     -39.84803
+    ],
+    [
+     -73.22591,
+     -39.83424
+    ],
+    [
+     -73.17924,
+     -39.88395
+    ],
+    [
+     -73.13169,
+     -39.93125
+    ],
+    [
+     -73.15945,
+     -39.87285
+    ],
+    [
+     -73.22499,
+     -39.85743
+    ],
+    [
+     -73.21776,
+     -39.84896
+    ],
+    [
+     -73.1851,
+     -39.87182
+    ],
+    [
+     -73.22057,
+     -39.85175
+    ],
+    [
+     -73.21859,
+     -39.87603
+    ],
+    [
+     -73.21812,
+     -39.87208
+    ],
+    [
+     -73.21926,
+     -39.8785
+    ],
+    [
+     -73.17677,
+     -39.87203
+    ],
+    [
+     -73.15669,
+     -39.8772
+    ],
+    [
+     -73.1605,
+     -39.87063
+    ],
+    [
+     -73.24906,
+     -39.86881
+    ],
+    [
+     -73.24586,
+     -39.87309
+    ],
+    [
+     -73.13451,
+     -39.88536
+    ],
+    [
+     -73.22252,
+     -39.88255
+    ],
+    [
+     -73.25245,
+     -39.85195
+    ],
+    [
+     -73.24343,
+     -39.86973
+    ],
+    [
+     -73.13439,
+     -39.93298
+    ],
+    [
+     -73.23477,
+     -39.84477
+    ],
+    [
+     -73.22066,
+     -39.85541
+    ],
+    [
+     -73.21658,
+     -39.85515
+    ],
+    [
+     -73.23205,
+     -39.86481
+    ],
+    [
+     -73.17898,
+     -39.86967
+    ],
+    [
+     -73.17343,
+     -39.87304
+    ],
+    [
+     -73.18245,
+     -39.87602
+    ],
+    [
+     -73.23006,
+     -39.87497
+    ],
+    [
+     -73.22625,
+     -39.84164
+    ],
+    [
+     -73.21944,
+     -39.84307
+    ],
+    [
+     -73.14051,
+     -39.89104
+    ]
+   ],
+   "cerca_de": [
+    "Angachilla",
+    "Prado Verde",
+    "Prado Verde",
+    "Angachilla",
+    "Angachilla",
+    "Prado Verde",
+    "Prado Verde",
+    "Angachilla",
+    "Prado Verde",
+    "Prado Verde",
+    "Angachilla",
+    "Prado Verde",
+    "Prado Verde",
+    "Prado Verde",
+    "Prado Verde",
+    "Prado Verde",
+    "Prado Verde",
+    "Villa Santa María",
+    "Villa Santa María",
+    "Villa Santa María",
+    "Villa Santa María",
+    "Villa Santa María",
+    "Prado Verde",
+    "Angachilla",
+    "Prado Verde",
+    "Villa Santa María",
+    "El Rodeo",
+    "El Rodeo",
+    "Piedra Blanca",
+    "Piedra Blanca",
+    "Piedra Blanca",
+    "Villa Santa María",
+    "Villa Santa María",
+    "Prado Verde",
+    "Villa Santa María",
+    "El Rodeo",
+    "Rincón de la Piedra",
+    "Angachilla",
+    "Rincón de la Piedra",
+    "Angachilla",
+    "Villa Santa María",
+    "Villa Santa María",
+    "El Rodeo",
+    "Rincón de la Piedra",
+    "Rincón de la Piedra",
+    "Angachilla",
+    "Prado Verde",
+    "Angachilla",
+    "Villa Santa María",
+    "Prado Verde",
+    "Villa Santa María",
+    "Prado Verde",
+    "Prado Verde",
+    "El Rodeo",
+    "Piedra Blanca",
+    "Angachilla",
+    "Prado Verde",
+    "Piedra Blanca",
+    "Angachilla",
+    "Prado Verde",
+    "Villa Santa María",
+    "El Rodeo",
+    "Rincón de la Piedra",
+    "El Rodeo",
+    "Prado Verde",
+    "Villa Santa María",
+    "El Rodeo",
+    "Prado Verde",
+    "Angachilla",
+    "Angachilla",
+    "Angachilla",
+    "El Rodeo",
+    "El Rodeo",
+    "El Rodeo",
+    "Angachilla",
+    "Angachilla",
+    "Piedra Blanca",
+    "Angachilla",
+    "Angachilla",
+    "Angachilla",
+    "Rincón de la Piedra",
+    "Prado Verde",
+    "Prado Verde",
+    "Prado Verde",
+    "Angachilla",
+    "El Rodeo",
+    "El Rodeo",
+    "El Rodeo",
+    "Angachilla",
+    "Villa Santa María",
+    "Villa Santa María",
+    "Piedra Blanca"
+   ],
+   "mejor": {
+    "punto": [
+     -73.23815,
+     -39.856
+    ],
+    "aves": 98,
+    "dias": 308
+   }
+  },
+  "santuario-de-la-naturaleza-humedales-de-la-cuenca-de-chepu": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.98621,
+     -42.04273
+    ],
+    [
+     -74.00914,
+     -42.0433
+    ]
+   ],
+   "cerca_de": [
+    "Chepu",
+    "Chepu"
+   ],
+   "mejor": {
+    "punto": [
+     -74.00914,
+     -42.0433
+    ],
+    "aves": 43,
+    "dias": 9
+   }
+  },
+  "santuario-de-la-naturaleza-humedales-del-rio-maullin": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.6738,
+     -41.57837
+    ],
+    [
+     -73.66595,
+     -41.58595
+    ],
+    [
+     -73.19874,
+     -41.39622
+    ],
+    [
+     -73.17623,
+     -41.39209
+    ],
+    [
+     -73.07666,
+     -41.36641
+    ],
+    [
+     -73.03214,
+     -41.32518
+    ],
+    [
+     -73.0027,
+     -41.26262
+    ],
+    [
+     -73.55311,
+     -41.59318
+    ],
+    [
+     -73.24946,
+     -41.45851
+    ],
+    [
+     -73.54834,
+     -41.63459
+    ],
+    [
+     -73.07185,
+     -41.36333
+    ],
+    [
+     -73.22818,
+     -41.42815
+    ],
+    [
+     -73.00299,
+     -41.26036
+    ],
+    [
+     -73.50988,
+     -41.59215
+    ],
+    [
+     -73.06938,
+     -41.36205
+    ],
+    [
+     -73.50492,
+     -41.54453
+    ],
+    [
+     -73.08499,
+     -41.37711
+    ],
+    [
+     -73.05741,
+     -41.31289
+    ],
+    [
+     -73.55287,
+     -41.67186
+    ],
+    [
+     -73.501,
+     -41.56167
+    ],
+    [
+     -73.56025,
+     -41.6088
+    ],
+    [
+     -73.07899,
+     -41.36867
+    ],
+    [
+     -73.53649,
+     -41.60858
+    ],
+    [
+     -73.13301,
+     -41.39862
+    ],
+    [
+     -73.50628,
+     -41.54732
+    ],
+    [
+     -73.04996,
+     -41.36123
+    ],
+    [
+     -73.02427,
+     -41.33553
+    ],
+    [
+     -73.44506,
+     -41.50236
+    ],
+    [
+     -73.26364,
+     -41.4749
+    ],
+    [
+     -73.02802,
+     -41.34445
+    ],
+    [
+     -73.04817,
+     -41.3593
+    ],
+    [
+     -73.24929,
+     -41.46078
+    ],
+    [
+     -73.03123,
+     -41.34585
+    ],
+    [
+     -73.02474,
+     -41.33853
+    ],
+    [
+     -73.02616,
+     -41.34242
+    ],
+    [
+     -73.25692,
+     -41.45307
+    ],
+    [
+     -73.06402,
+     -41.3601
+    ],
+    [
+     -73.25437,
+     -41.45469
+    ],
+    [
+     -73.50039,
+     -41.62824
+    ],
+    [
+     -73.53262,
+     -41.61122
+    ],
+    [
+     -73.44825,
+     -41.50279
+    ],
+    [
+     -73.1919,
+     -41.3878
+    ],
+    [
+     -73.46404,
+     -41.52496
+    ],
+    [
+     -73.02439,
+     -41.33322
+    ],
+    [
+     -73.50596,
+     -41.54235
+    ],
+    [
+     -73.37671,
+     -41.50279
+    ],
+    [
+     -73.56187,
+     -41.65458
+    ],
+    [
+     -73.5763,
+     -41.64264
+    ],
+    [
+     -73.26234,
+     -41.46766
+    ],
+    [
+     -73.25617,
+     -41.46188
+    ],
+    [
+     -73.46924,
+     -41.5704
+    ],
+    [
+     -73.26896,
+     -41.47439
+    ],
+    [
+     -73.53045,
+     -41.61276
+    ],
+    [
+     -73.25247,
+     -41.45872
+    ],
+    [
+     -73.01398,
+     -41.2678
+    ]
+   ],
+   "cerca_de": [
+    "Pichicuyen",
+    "Las Conchillas",
+    "Paraguay Grande",
+    "Las Quemas",
+    "Nueva Braunau",
+    "Puerto Varas",
+    "Llanquihue",
+    "Lolcura",
+    "El Gato",
+    "Chuyaquén",
+    "Nueva Braunau",
+    "Los Pellines",
+    "Llanquihue",
+    "Peñol Bajo",
+    "Nueva Braunau",
+    "Cumbre del Barro",
+    "Parque Bosques Inundados",
+    "Línea Cruzada",
+    "Chilcas",
+    "Cumbre del Barro",
+    "Lolcura",
+    "Nueva Braunau",
+    "Chuyaquén",
+    "Parque Bosques Inundados",
+    "Cumbre del Barro",
+    "Nueva Braunau",
+    "Puerto Varas",
+    "Chelles",
+    "Salto Chico",
+    "Puerto Varas",
+    "Nueva Braunau",
+    "El Gato",
+    "Nueva Braunau",
+    "Puerto Varas",
+    "Puerto Varas",
+    "El Gato",
+    "Nueva Braunau",
+    "El Gato",
+    "Peñol Bajo",
+    "Chuyaquén",
+    "Chelles",
+    "Las Quemas",
+    "Puelpún",
+    "Puerto Varas",
+    "Guautrunes",
+    "Ostiones Paredes",
+    "Cruce Carelmapu",
+    "Cruce Carelmapu",
+    "El Gato",
+    "El Gato",
+    "Olmopulli Bajo",
+    "Salto Chico",
+    "Chuyaquén",
+    "El Gato",
+    "Llanquihue"
+   ],
+   "mejor": {
+    "punto": [
+     -73.66595,
+     -41.58595
+    ],
+    "aves": 111,
+    "dias": 48
+   }
+  },
+  "santuario-de-la-naturaleza-rio-cruces-y-chorocamayo": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.17649,
+     -39.61037
+    ],
+    [
+     -73.15783,
+     -39.60404
+    ],
+    [
+     -73.15734,
+     -39.62253
+    ],
+    [
+     -73.15479,
+     -39.60414
+    ],
+    [
+     -73.15182,
+     -39.60479
+    ],
+    [
+     -73.15031,
+     -39.61469
+    ],
+    [
+     -73.16685,
+     -39.6048
+    ],
+    [
+     -73.24817,
+     -39.77462
+    ],
+    [
+     -73.17859,
+     -39.61725
+    ],
+    [
+     -73.18731,
+     -39.62325
+    ],
+    [
+     -73.26138,
+     -39.75753
+    ],
+    [
+     -73.17062,
+     -39.60705
+    ],
+    [
+     -73.16092,
+     -39.60453
+    ],
+    [
+     -73.19772,
+     -39.73026
+    ],
+    [
+     -73.14638,
+     -39.61352
+    ],
+    [
+     -73.18333,
+     -39.62183
+    ],
+    [
+     -73.17706,
+     -39.6127
+    ],
+    [
+     -73.18293,
+     -39.6196
+    ],
+    [
+     -73.1435,
+     -39.61261
+    ],
+    [
+     -73.26053,
+     -39.76045
+    ],
+    [
+     -73.26126,
+     -39.76624
+    ],
+    [
+     -73.25383,
+     -39.77964
+    ],
+    [
+     -73.1781,
+     -39.61487
+    ],
+    [
+     -73.141,
+     -39.61136
+    ],
+    [
+     -73.24728,
+     -39.77063
+    ],
+    [
+     -73.26083,
+     -39.76304
+    ],
+    [
+     -73.17493,
+     -39.6082
+    ],
+    [
+     -73.16383,
+     -39.60506
+    ],
+    [
+     -73.13419,
+     -39.60705
+    ],
+    [
+     -73.12576,
+     -39.59896
+    ],
+    [
+     -73.12465,
+     -39.59683
+    ],
+    [
+     -73.2616,
+     -39.7689
+    ]
+   ],
+   "cerca_de": [
+    "Cruces",
+    "Cruces",
+    "Cruces",
+    "Cruces",
+    "Cruces",
+    "Cruces",
+    "Cruces",
+    "Cabo Blanco",
+    "Cruces",
+    "Cruces",
+    "Punucapa",
+    "Cruces",
+    "Cruces",
+    "Rebellín Bajo",
+    "Cruces",
+    "Cruces",
+    "Cruces",
+    "Cruces",
+    "Cruces",
+    "Punucapa",
+    "Frutillar",
+    "Cabo Blanco Alto",
+    "Cruces",
+    "Cruces",
+    "Cabo Blanco",
+    "Punucapa",
+    "Cruces",
+    "Cruces",
+    "Cruces",
+    "Paico",
+    "Paico",
+    "Frutillar"
+   ],
+   "mejor": {
+    "punto": [
+     -73.26138,
+     -39.75753
+    ],
+    "aves": 86,
+    "dias": 138
+   }
+  },
+  "santuario-de-la-naturaleza-turberas-de-aucar": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.51729,
+     -42.17214
+    ]
+   ],
+   "cerca_de": [
+    "Laguna Canutil"
+   ],
+   "mejor": null
+  },
+  "santuario-de-la-naturaleza-turberas-de-pulpito": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.83003,
+     -42.75806
+    ],
+    [
+     -73.82742,
+     -42.75654
+    ],
+    [
+     -73.82606,
+     -42.75448
+    ],
+    [
+     -73.82702,
+     -42.75943
+    ]
+   ],
+   "cerca_de": [
+    "Miraflores",
+    "Púlpito",
+    "Púlpito",
+    "Púlpito"
+   ],
+   "mejor": null
+  },
+  "santuario-de-la-naturaleza-turberas-de-punta-lapa": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.62887,
+     -43.13504
+    ]
+   ],
+   "cerca_de": [
+    "Punta de Lapas"
+   ],
+   "mejor": {
+    "punto": [
+     -73.62887,
+     -43.13504
+    ],
+    "aves": 30,
+    "dias": 8
+   }
+  },
+  "sistema-de-humedales-hornopiren": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -72.48277,
+     -41.96014
+    ],
+    [
+     -72.47752,
+     -41.97211
+    ],
+    [
+     -72.46403,
+     -41.96295
+    ],
+    [
+     -72.44404,
+     -41.92593
+    ],
+    [
+     -72.42225,
+     -41.92713
+    ],
+    [
+     -72.39349,
+     -41.94142
+    ],
+    [
+     -72.46102,
+     -41.96209
+    ],
+    [
+     -72.48652,
+     -41.97076
+    ],
+    [
+     -72.42661,
+     -41.97757
+    ],
+    [
+     -72.4174,
+     -41.9437
+    ],
+    [
+     -72.47344,
+     -41.96623
+    ],
+    [
+     -72.45724,
+     -41.95323
+    ],
+    [
+     -72.48079,
+     -41.9717
+    ],
+    [
+     -72.45885,
+     -41.95727
+    ],
+    [
+     -72.43724,
+     -41.92497
+    ],
+    [
+     -72.42563,
+     -41.97152
+    ],
+    [
+     -72.48925,
+     -41.96949
+    ],
+    [
+     -72.47266,
+     -41.97157
+    ],
+    [
+     -72.45634,
+     -41.94875
+    ],
+    [
+     -72.48255,
+     -41.95316
+    ],
+    [
+     -72.4587,
+     -41.96035
+    ],
+    [
+     -72.42632,
+     -41.96127
+    ],
+    [
+     -72.41874,
+     -41.94801
+    ],
+    [
+     -72.47036,
+     -41.96828
+    ],
+    [
+     -72.39876,
+     -41.94024
+    ],
+    [
+     -72.47642,
+     -41.96508
+    ],
+    [
+     -72.46707,
+     -41.96479
+    ],
+    [
+     -72.41586,
+     -41.93801
+    ],
+    [
+     -72.42598,
+     -41.9752
+    ],
+    [
+     -72.41783,
+     -41.94031
+    ],
+    [
+     -72.45903,
+     -41.9638
+    ],
+    [
+     -72.40191,
+     -41.93959
+    ],
+    [
+     -72.40838,
+     -41.90766
+    ],
+    [
+     -72.42071,
+     -41.95256
+    ],
+    [
+     -72.47432,
+     -41.96887
+    ],
+    [
+     -72.40625,
+     -41.90519
+    ],
+    [
+     -72.40714,
+     -41.91175
+    ],
+    [
+     -72.46272,
+     -41.96006
+    ],
+    [
+     -72.45813,
+     -41.95095
+    ],
+    [
+     -72.41483,
+     -41.94092
+    ],
+    [
+     -72.48288,
+     -41.9554
+    ],
+    [
+     -72.47445,
+     -41.96322
+    ],
+    [
+     -72.40604,
+     -41.93877
+    ],
+    [
+     -72.40524,
+     -41.93602
+    ],
+    [
+     -72.45949,
+     -41.95491
+    ],
+    [
+     -72.48351,
+     -41.97069
+    ],
+    [
+     -72.42184,
+     -41.955
+    ]
+   ],
+   "cerca_de": [
+    "Río Negro Poniente",
+    "Hornopirén",
+    "Hornopirén",
+    "Los Canelos",
+    "Río Blanco",
+    "Río Blanco",
+    "Hornopirén",
+    "Río Negro Poniente",
+    "Chaiguaco",
+    "Río Blanco",
+    "Hornopirén",
+    "Hornopirén",
+    "Hornopirén",
+    "Hornopirén",
+    "Los Canelos",
+    "Chaiguaco",
+    "Río Negro Poniente",
+    "Hornopirén",
+    "Los Canelos",
+    "Río Negro Poniente",
+    "Hornopirén",
+    "Chaiguaco",
+    "Río Blanco",
+    "Hornopirén",
+    "Río Blanco",
+    "Hornopirén",
+    "Hornopirén",
+    "Río Blanco",
+    "Chaiguaco",
+    "Río Blanco",
+    "Hornopirén",
+    "Río Blanco",
+    "Chaqueihua",
+    "Chaiguaco",
+    "Hornopirén",
+    "Chaqueihua",
+    "Chaqueihua",
+    "Hornopirén",
+    "Hornopirén",
+    "Río Blanco",
+    "Río Negro Poniente",
+    "Hornopirén",
+    "Río Blanco",
+    "Río Blanco",
+    "Hornopirén",
+    "Río Negro Poniente",
+    "Chaiguaco"
+   ],
+   "mejor": {
+    "punto": [
+     -72.46403,
+     -41.96295
+    ],
+    "aves": 102,
+    "dias": 156
+   }
+  },
+  "sistema-de-humedales-urbanos-sector-isla-teja": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.26482,
+     -39.82491
+    ],
+    [
+     -73.26281,
+     -39.82323
+    ],
+    [
+     -73.26151,
+     -39.82112
+    ],
+    [
+     -73.26294,
+     -39.80914
+    ],
+    [
+     -73.26092,
+     -39.81869
+    ],
+    [
+     -73.25713,
+     -39.79455
+    ],
+    [
+     -73.25378,
+     -39.81342
+    ],
+    [
+     -73.25655,
+     -39.8171
+    ],
+    [
+     -73.25614,
+     -39.81029
+    ],
+    [
+     -73.25141,
+     -39.80923
+    ],
+    [
+     -73.25947,
+     -39.81181
+    ],
+    [
+     -73.25238,
+     -39.80191
+    ],
+    [
+     -73.25637,
+     -39.81994
+    ],
+    [
+     -73.26299,
+     -39.81212
+    ],
+    [
+     -73.25708,
+     -39.7972
+    ],
+    [
+     -73.2569,
+     -39.81334
+    ],
+    [
+     -73.26926,
+     -39.80655
+    ],
+    [
+     -73.25387,
+     -39.81567
+    ],
+    [
+     -73.2603,
+     -39.81611
+    ],
+    [
+     -73.25574,
+     -39.80335
+    ],
+    [
+     -73.26921,
+     -39.80418
+    ],
+    [
+     -73.25556,
+     -39.80805
+    ]
+   ],
+   "cerca_de": [
+    "Valdivia",
+    "Valdivia",
+    "Valdivia",
+    "Valdivia",
+    "Valdivia",
+    "Cabo Blanco Alto",
+    "Valdivia",
+    "Valdivia",
+    "Valdivia",
+    "Valdivia",
+    "Valdivia",
+    "Valdivia",
+    "Valdivia",
+    "Valdivia",
+    "Cabo Blanco Alto",
+    "Valdivia",
+    "Valdivia",
+    "Valdivia",
+    "Valdivia",
+    "Valdivia",
+    "Valdivia",
+    "Valdivia"
+   ],
+   "mejor": {
+    "punto": [
+     -73.25713,
+     -39.79455
+    ],
+    "aves": 101,
+    "dias": 629
+   }
+  },
+  "sitio-ramsar-humedales-de-monkul": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.41646,
+     -38.70561
+    ],
+    [
+     -73.40083,
+     -38.66926
+    ],
+    [
+     -73.35903,
+     -38.65755
+    ],
+    [
+     -73.41255,
+     -38.70707
+    ],
+    [
+     -73.42858,
+     -38.71778
+    ],
+    [
+     -73.39892,
+     -38.70685
+    ],
+    [
+     -73.35309,
+     -38.66898
+    ],
+    [
+     -73.35183,
+     -38.66291
+    ],
+    [
+     -73.35725,
+     -38.66767
+    ]
+   ],
+   "cerca_de": [
+    "Chomío",
+    "Chomío",
+    "Comunidad Machaco Grande",
+    "Rucahue",
+    "Comunidad Lircay",
+    "Rucahue",
+    "Comunidad Machaco Grande",
+    "Comunidad Machaco Grande",
+    "Comunidad Machaco Grande"
+   ],
+   "mejor": {
+    "punto": [
+     -73.40083,
+     -38.66926
+    ],
+    "aves": 74,
+    "dias": 15
+   }
+  },
+  "sitio-rhrap-humedal-de-chullec": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.53945,
+     -42.46785
+    ],
+    [
+     -73.54257,
+     -42.46743
+    ],
+    [
+     -73.53546,
+     -42.47321
+    ]
+   ],
+   "cerca_de": [
+    "Chullec Playa",
+    "Chullec Playa",
+    "Chullec Playa"
+   ],
+   "mejor": {
+    "punto": [
+     -73.53945,
+     -42.46785
+    ],
+    "aves": 88,
+    "dias": 99
+   }
+  },
+  "sitio-rhrap-humedal-de-pullao": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.68725,
+     -42.46777
+    ],
+    [
+     -73.68123,
+     -42.48146
+    ]
+   ],
+   "cerca_de": [
+    "Quilquico",
+    "Coñico"
+   ],
+   "mejor": {
+    "punto": [
+     -73.68725,
+     -42.46777
+    ],
+    "aves": 84,
+    "dias": 26
+   }
+  },
+  "sitio-rhrap-humedal-de-quinchao": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.43213,
+     -42.54748
+    ],
+    [
+     -73.43163,
+     -42.54205
+    ],
+    [
+     -73.40671,
+     -42.55243
+    ],
+    [
+     -73.42381,
+     -42.54019
+    ],
+    [
+     -73.4238,
+     -42.55308
+    ],
+    [
+     -73.40977,
+     -42.5465
+    ],
+    [
+     -73.40839,
+     -42.55442
+    ],
+    [
+     -73.40675,
+     -42.54981
+    ]
+   ],
+   "cerca_de": [
+    "Cohem",
+    "Cohem",
+    "Cauchauques",
+    "Quinchao Alto",
+    "Cohem",
+    "Cauchauques",
+    "Cauchauques",
+    "Cauchauques"
+   ],
+   "mejor": {
+    "punto": [
+     -73.42381,
+     -42.54019
+    ],
+    "aves": 68,
+    "dias": 33
+   }
+  },
+  "sitio-rhrap-humedal-de-rilan": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.62979,
+     -42.50954
+    ],
+    [
+     -73.62999,
+     -42.51234
+    ],
+    [
+     -73.63719,
+     -42.50352
+    ],
+    [
+     -73.63712,
+     -42.51023
+    ]
+   ],
+   "cerca_de": [
+    "Playa Norte",
+    "Playa Norte",
+    "Playa Norte",
+    "Playa Norte"
+   ],
+   "mejor": {
+    "punto": [
+     -73.62999,
+     -42.51234
+    ],
+    "aves": 87,
+    "dias": 44
+   }
+  },
+  "sitio-rhrap-humedal-de-teguel": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.60571,
+     -42.36169
+    ],
+    [
+     -73.61593,
+     -42.36478
+    ],
+    [
+     -73.60853,
+     -42.36089
+    ]
+   ],
+   "cerca_de": [
+    "Teguel Bajo",
+    "Teguel Bajo",
+    "Teguel Bajo"
+   ],
+   "mejor": {
+    "punto": [
+     -73.60571,
+     -42.36169
+    ],
+    "aves": 69,
+    "dias": 26
+   }
+  },
+  "sitio-rhrap-humedal-marino-de-coihuin": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -72.88758,
+     -41.49746
+    ],
+    [
+     -72.86002,
+     -41.48987
+    ],
+    [
+     -72.84113,
+     -41.49319
+    ],
+    [
+     -72.85214,
+     -41.50192
+    ],
+    [
+     -72.88568,
+     -41.49926
+    ],
+    [
+     -72.84909,
+     -41.49595
+    ],
+    [
+     -72.83176,
+     -41.48699
+    ],
+    [
+     -72.84379,
+     -41.49551
+    ],
+    [
+     -72.81029,
+     -41.50057
+    ],
+    [
+     -72.85679,
+     -41.49181
+    ],
+    [
+     -72.86327,
+     -41.48824
+    ],
+    [
+     -72.87478,
+     -41.49341
+    ],
+    [
+     -72.87244,
+     -41.49198
+    ],
+    [
+     -72.86795,
+     -41.4884
+    ],
+    [
+     -72.88035,
+     -41.49843
+    ],
+    [
+     -72.87018,
+     -41.49018
+    ],
+    [
+     -72.85487,
+     -41.49611
+    ],
+    [
+     -72.83766,
+     -41.48798
+    ],
+    [
+     -72.82175,
+     -41.48925
+    ],
+    [
+     -72.81971,
+     -41.49719
+    ],
+    [
+     -72.81829,
+     -41.49085
+    ],
+    [
+     -72.8764,
+     -41.49655
+    ],
+    [
+     -72.78481,
+     -41.51155
+    ],
+    [
+     -72.79008,
+     -41.50866
+    ],
+    [
+     -72.81585,
+     -41.49829
+    ],
+    [
+     -72.85378,
+     -41.49092
+    ],
+    [
+     -72.79548,
+     -41.50664
+    ],
+    [
+     -72.7803,
+     -41.51339
+    ],
+    [
+     -72.8466,
+     -41.49743
+    ],
+    [
+     -72.7989,
+     -41.50438
+    ],
+    [
+     -72.85388,
+     -41.49854
+    ],
+    [
+     -72.82378,
+     -41.48482
+    ],
+    [
+     -72.81299,
+     -41.49926
+    ],
+    [
+     -72.85708,
+     -41.48815
+    ],
+    [
+     -72.80138,
+     -41.50313
+    ],
+    [
+     -72.80589,
+     -41.50041
+    ],
+    [
+     -72.84799,
+     -41.49365
+    ],
+    [
+     -72.88967,
+     -41.49556
+    ],
+    [
+     -72.83574,
+     -41.48572
+    ],
+    [
+     -72.85514,
+     -41.4937
+    ],
+    [
+     -72.85139,
+     -41.49442
+    ]
+   ],
+   "cerca_de": [
+    "Coihuín Bajo",
+    "Coihuín",
+    "Río Mar",
+    "Río Mar",
+    "Coihuín Bajo",
+    "Río Mar",
+    "Recondo",
+    "Río Mar",
+    "Villa Rucahue",
+    "Coihuín",
+    "Coihuín",
+    "Coihuín Bajo",
+    "Coihuín Bajo",
+    "Coihuín Bajo",
+    "Coihuín Bajo",
+    "Coihuín Bajo",
+    "Río Mar",
+    "Recondo",
+    "Villa Los Cisnes",
+    "Villa Rucahue",
+    "Villa Los Cisnes",
+    "Coihuín Bajo",
+    "Piedra Azul",
+    "Piedra Azul",
+    "Villa Rucahue",
+    "Santa Filomena",
+    "Piedra Azul",
+    "Piedra Azul Alto",
+    "Río Mar",
+    "Piedra Azul",
+    "Río Mar",
+    "Las Vegas de Chamiza",
+    "Villa Rucahue",
+    "Coihuín",
+    "Piedra Azul",
+    "Villa Rucahue",
+    "Río Mar",
+    "Lomas de Coihuín",
+    "Recondo",
+    "Santa Filomena",
+    "Río Mar"
+   ],
+   "mejor": {
+    "punto": [
+     -72.84379,
+     -41.49551
+    ],
+    "aves": 122,
+    "dias": 127
+   }
+  },
+  "sitio-rhrap-humedal-san-juan": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.50336,
+     -42.33446
+    ],
+    [
+     -73.4419,
+     -42.31856
+    ],
+    [
+     -73.46038,
+     -42.33228
+    ],
+    [
+     -73.43276,
+     -42.30827
+    ],
+    [
+     -73.51215,
+     -42.34021
+    ],
+    [
+     -73.50137,
+     -42.33826
+    ],
+    [
+     -73.45773,
+     -42.33053
+    ],
+    [
+     -73.46475,
+     -42.33656
+    ],
+    [
+     -73.50737,
+     -42.32993
+    ],
+    [
+     -73.50412,
+     -42.33675
+    ],
+    [
+     -73.46662,
+     -42.33835
+    ],
+    [
+     -73.45505,
+     -42.32954
+    ],
+    [
+     -73.50712,
+     -42.32742
+    ],
+    [
+     -73.4626,
+     -42.33395
+    ],
+    [
+     -73.51029,
+     -42.32901
+    ],
+    [
+     -73.51111,
+     -42.33587
+    ],
+    [
+     -73.43779,
+     -42.31051
+    ],
+    [
+     -73.47961,
+     -42.34271
+    ]
+   ],
+   "cerca_de": [
+    "San Juan Bajo",
+    "Calén Bajo Norte",
+    "Calén Bajo",
+    "Tocoihue",
+    "San Juan Bajo",
+    "San Juan Bajo",
+    "Calén Bajo",
+    "Calén Bajo Sur",
+    "San Juan Bajo",
+    "San Juan Bajo",
+    "Calén Bajo Sur",
+    "Calén Bajo",
+    "San Juan Bajo",
+    "Calén Bajo",
+    "San Juan Bajo",
+    "San Juan Bajo",
+    "Tocoihue",
+    "Calén Bajo Sur"
+   ],
+   "mejor": {
+    "punto": [
+     -73.50412,
+     -42.33675
+    ],
+    "aves": 69,
+    "dias": 38
+   }
+  },
+  "sitio-rhrap-humedales-de-maullin": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.68623,
+     -41.70383
+    ],
+    [
+     -73.66331,
+     -41.66701
+    ],
+    [
+     -73.65036,
+     -41.75032
+    ],
+    [
+     -73.66875,
+     -41.58813
+    ],
+    [
+     -73.6735,
+     -41.57913
+    ],
+    [
+     -73.66595,
+     -41.58595
+    ]
+   ],
+   "cerca_de": [
+    "Peime",
+    "El Dady",
+    "Astillero Bajo",
+    "Pichicuyen",
+    "Pichicuyen",
+    "Las Conchillas"
+   ],
+   "mejor": {
+    "punto": [
+     -73.66875,
+     -41.58813
+    ],
+    "aves": 115,
+    "dias": 53
+   }
+  },
+  "sitio-rhrap-humedales-orientales-de-chiloe": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.78172,
+     -42.50185
+    ],
+    [
+     -73.76103,
+     -42.4853
+    ],
+    [
+     -73.75972,
+     -42.46938
+    ],
+    [
+     -73.75645,
+     -42.47179
+    ],
+    [
+     -73.76928,
+     -42.48246
+    ],
+    [
+     -73.76251,
+     -42.46812
+    ],
+    [
+     -73.77432,
+     -42.49955
+    ],
+    [
+     -73.76478,
+     -42.46582
+    ],
+    [
+     -73.75994,
+     -42.47756
+    ],
+    [
+     -73.72598,
+     -42.4311
+    ],
+    [
+     -73.76562,
+     -42.46862
+    ],
+    [
+     -73.7647,
+     -42.47077
+    ],
+    [
+     -73.74743,
+     -42.47236
+    ],
+    [
+     -73.78781,
+     -42.50721
+    ],
+    [
+     -73.77185,
+     -42.48103
+    ],
+    [
+     -73.75952,
+     -42.48153
+    ],
+    [
+     -73.72547,
+     -42.45949
+    ],
+    [
+     -73.74872,
+     -42.47504
+    ],
+    [
+     -73.74264,
+     -42.42826
+    ],
+    [
+     -73.78643,
+     -42.50938
+    ],
+    [
+     -73.76294,
+     -42.47291
+    ],
+    [
+     -73.74903,
+     -42.44761
+    ],
+    [
+     -73.72951,
+     -42.43508
+    ],
+    [
+     -73.7805,
+     -42.49979
+    ],
+    [
+     -73.77304,
+     -42.49746
+    ],
+    [
+     -73.75873,
+     -42.42662
+    ],
+    [
+     -73.77243,
+     -42.48393
+    ],
+    [
+     -73.72869,
+     -42.44934
+    ],
+    [
+     -73.75004,
+     -42.45684
+    ],
+    [
+     -73.75392,
+     -42.47356
+    ],
+    [
+     -73.76153,
+     -42.47546
+    ],
+    [
+     -73.7314,
+     -42.46604
+    ],
+    [
+     -73.73208,
+     -42.47618
+    ],
+    [
+     -73.76559,
+     -42.48461
+    ],
+    [
+     -73.72519,
+     -42.42866
+    ],
+    [
+     -73.75348,
+     -42.45849
+    ],
+    [
+     -73.73638,
+     -42.42381
+    ],
+    [
+     -73.78456,
+     -42.5055
+    ],
+    [
+     -73.76728,
+     -42.46459
+    ],
+    [
+     -73.76995,
+     -42.49412
+    ],
+    [
+     -73.75029,
+     -42.42952
+    ],
+    [
+     -73.79021,
+     -42.50979
+    ],
+    [
+     -73.75463,
+     -42.43669
+    ],
+    [
+     -73.7685,
+     -42.48996
+    ],
+    [
+     -73.748,
+     -42.42724
+    ],
+    [
+     -73.74762,
+     -42.44437
+    ],
+    [
+     -73.77745,
+     -42.49889
+    ],
+    [
+     -73.7725,
+     -42.48754
+    ],
+    [
+     -73.74885,
+     -42.46516
+    ]
+   ],
+   "cerca_de": [
+    "La Colina",
+    "Castro",
+    "Ten Ten",
+    "Ten Ten",
+    "Castro",
+    "Ten Ten",
+    "La Colina",
+    "Ten Ten Sector Escuela",
+    "Castro",
+    "Putemún",
+    "Ten Ten Sector Escuela",
+    "Ten Ten",
+    "Ten Ten",
+    "Llicaldad Bajo",
+    "Castro",
+    "Castro",
+    "Quilquico",
+    "Ten Ten",
+    "Putemún",
+    "Llicaldad Bajo",
+    "Ten Ten",
+    "Ten Ten Bajo",
+    "Putemún",
+    "La Colina",
+    "Castro",
+    "Villa Los Patos",
+    "Castro",
+    "Ten Ten",
+    "Ten Ten Sector Escuela",
+    "Ten Ten",
+    "Castro",
+    "Ten Ten",
+    "Ten Ten",
+    "Castro",
+    "Putemún",
+    "Ten Ten Sector Escuela",
+    "Putemún",
+    "La Colina",
+    "Ten Ten Sector Escuela",
+    "Castro",
+    "Villa Los Patos",
+    "Llicaldad Bajo",
+    "Villa Los Patos",
+    "Castro",
+    "Villa Los Patos",
+    "Ten Ten Bajo",
+    "La Colina",
+    "Castro",
+    "Ten Ten"
+   ],
+   "mejor": {
+    "punto": [
+     -73.75952,
+     -42.48153
+    ],
+    "aves": 106,
+    "dias": 588
+   }
+  },
+  "vegas-de-mahuidanche": {
+   "tipo": "calle",
+   "a_menos_de_m": 100,
+   "puntos": [
+    [
+     -73.04881,
+     -39.15606
+    ],
+    [
+     -73.04661,
+     -39.15875
+    ],
+    [
+     -72.90248,
+     -39.22206
+    ],
+    [
+     -72.93426,
+     -39.20734
+    ],
+    [
+     -72.89515,
+     -39.22201
+    ],
+    [
+     -73.03694,
+     -39.16236
+    ],
+    [
+     -72.93852,
+     -39.20106
+    ],
+    [
+     -73.01238,
+     -39.16711
+    ],
+    [
+     -73.04113,
+     -39.1604
+    ],
+    [
+     -73.01648,
+     -39.1669
+    ],
+    [
+     -72.94911,
+     -39.19446
+    ],
+    [
+     -72.94089,
+     -39.19957
+    ],
+    [
+     -73.04347,
+     -39.159
+    ],
+    [
+     -72.93775,
+     -39.20355
+    ],
+    [
+     -73.05825,
+     -39.15216
+    ],
+    [
+     -73.07102,
+     -39.148
+    ],
+    [
+     -72.89235,
+     -39.2228
+    ],
+    [
+     -73.06203,
+     -39.15084
+    ],
+    [
+     -73.07416,
+     -39.14875
+    ],
+    [
+     -72.93661,
+     -39.20563
+    ],
+    [
+     -72.89854,
+     -39.22274
+    ],
+    [
+     -73.08449,
+     -39.14706
+    ],
+    [
+     -72.88799,
+     -39.22355
+    ],
+    [
+     -72.96908,
+     -39.1842
+    ],
+    [
+     -73.03388,
+     -39.16278
+    ],
+    [
+     -73.07736,
+     -39.14775
+    ],
+    [
+     -73.00966,
+     -39.16616
+    ],
+    [
+     -72.90815,
+     -39.22298
+    ],
+    [
+     -73.01786,
+     -39.16423
+    ],
+    [
+     -72.9461,
+     -39.1958
+    ],
+    [
+     -72.90491,
+     -39.2234
+    ],
+    [
+     -73.05173,
+     -39.1545
+    ],
+    [
+     -72.99631,
+     -39.17372
+    ],
+    [
+     -72.93201,
+     -39.20929
+    ],
+    [
+     -72.97218,
+     -39.18324
+    ],
+    [
+     -72.97916,
+     -39.18004
+    ],
+    [
+     -73.02057,
+     -39.16329
+    ],
+    [
+     -73.04892,
+     -39.16413
+    ],
+    [
+     -72.97494,
+     -39.18231
+    ]
+   ],
+   "cerca_de": [
+    "San Roque",
+    "Ultraboldo",
+    "Licancullín",
+    "Licancullín",
+    "Los Planchados Bajo",
+    "San Roque",
+    "Licancullín",
+    "San Roque",
+    "San Roque",
+    "San Roque",
+    "San Roque",
+    "Licancullín",
+    "San Roque",
+    "Licancullín",
+    "Ultraboldo",
+    "Camahuey Bajo",
+    "Los Planchados Bajo",
+    "Ultraboldo",
+    "Camahuey Bajo",
+    "Licancullín",
+    "Los Planchados Bajo",
+    "Camahuey Bajo",
+    "Los Planchados Bajo",
+    "San Roque",
+    "San Roque",
+    "Camahuey Bajo",
+    "San Roque",
+    "Licancullín",
+    "San Roque",
+    "Colonia O'Higgins",
+    "Licancullín",
+    "San Roque",
+    "San Roque",
+    "Licancullín",
+    "San Roque",
+    "San Roque",
+    "San Roque",
+    "Ultraboldo",
+    "San Roque"
+   ],
+   "mejor": null
+  }
+ }
+}

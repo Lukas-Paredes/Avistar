@@ -2,7 +2,7 @@
 // del 40 % del ancho o del alto de la foto. Si para llenar tendría que cortar más, la foto se
 // achica lo justo y los bordes se rellenan con la misma foto desenfocada (como hacen las apps
 // de fotos). Así una foto ancha en una pantalla alta no deja al ave sin cola ni cabeza.
-import { Image } from 'expo-image';
+import { Imagen as Image } from './Imagen';
 import { useState } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { t as tr } from '../i18n';

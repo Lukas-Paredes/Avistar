@@ -28,6 +28,9 @@
   }
  ],
  "especies": {
+  "accipiter-chilensis": [
+   "cordillera"
+  ],
   "aeronautes-andecolus": [
    "cordillera"
   ],
@@ -194,6 +197,12 @@
   ],
   "charadrius-alticola": [
    "cordillera"
+  ],
+  "charadrius-collaris": [
+   "costa"
+  ],
+  "charadrius-falklandicus": [
+   "bosque"
   ],
   "charadrius-modestus": [
    "costa"
@@ -616,6 +625,11 @@
   "metriopelia-melanoptera": [
    "cordillera"
   ],
+  "milvago-chimango": [
+   "humedales",
+   "cordillera",
+   "ciudad"
+  ],
   "mimus-patagonicus": [
    "bosque",
    "cordillera"
@@ -803,6 +817,9 @@
    "costa"
   ],
   "phalaropus-tricolor": [
+   "cordillera"
+  ],
+  "phalcoboenus-megalopterus": [
    "cordillera"
   ],
   "phasianus-colchicus": [

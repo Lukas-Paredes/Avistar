@@ -3,7 +3,7 @@
 // Vista: esquinas de foto y sello del parque con la fecha. De oído: sello azul punteado con oreja.
 // Tu foto: reemplaza la nuestra y las esquinas son naranjas. Al tocarla se abre la ficha del ave.
 import { Ionicons } from '@expo/vector-icons';
-import { Image } from 'expo-image';
+import { Imagen as Image } from './Imagen';
 import { router } from 'expo-router';
 import { Pressable, View } from 'react-native';
 import { useEstado } from '../almacen/Estado';

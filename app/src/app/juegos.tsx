@@ -1,6 +1,6 @@
 // Minijuegos. Uno por día (vence a medianoche, no se acumula) y los demás se pueden repetir cuando quieras.
 // El del día da puntos y una estampilla de regalo para el álbum (no cuenta como avistada).
-// Juegos: ¿Qué ave es? (foto → nombre), ¿Quién canta? (canto → foto), Sopa de aves (2 nombres escondidos),
+// Juegos: ¿Qué ave es? (foto → nombre), Adivina el canto (canto → foto), Sopa de aves (2 nombres escondidos),
 // Memorice de láminas (foto con su nombre) y ¿Cuál es más grande? (aprender tamaños). Sin reloj ni rachas.
 import { cmDe, descripcionCorta } from '../datos/pistas';
 import { sonar } from '../almacen/Sonidos';
@@ -131,7 +131,7 @@ function Preguntas({ semilla, conCanto, alTerminar }: { semilla: number; conCant
           <FotoAve especie={ronda.e} vista={false} alto={260} redondeo={20} atenuar={false} />
         </View>
       )}
-      {/* Opciones: en "¿Qué ave es?" nombres en baldosas 2×2; en "¿Quién canta?" fotos 2×2 */}
+      {/* Opciones: en "¿Qué ave es?" nombres en baldosas 2×2; en "Adivina el canto" fotos 2×2 */}
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
         {ronda.op.map((o) => {
           const ok = o.id === ronda.e.id;

@@ -1,4 +1,4 @@
-import type { Lugar } from './tipos';
+import type { Acceso, Lugar } from './tipos';
 
 // Punto dentro de polígono (rayo). Suficiente para saber en qué parque está la persona.
 function dentroDeAnillo(lon: number, lat: number, anillo: number[][]) {
@@ -30,11 +30,27 @@ export function lugarEnPunto(lon: number, lat: number, lugares: Lugar[]): Lugar 
 const R = 6371;
 const rad = (g: number) => (g * Math.PI) / 180;
 
-/** Distancia en km del punto al borde más cercano del lugar (0 si estás dentro). Aproximación plana, sobra para "a unos 35 km". */
+/** Km en línea recta entre dos puntos cercanos. */
+export const kmEntre = (a: [number, number], b: [number, number]) =>
+  Math.hypot((b[0] - a[0]) * Math.cos(rad(a[1])), b[1] - a[1]) * rad(1) * R;
+
+/** El acceso por calle más cercano a un punto (en línea recta), o null si el lugar no tiene accesos guardados. */
+export function accesoCercano(lon: number, lat: number, l: Lugar): (Acceso & { km: number }) | null {
+  let mejor: (Acceso & { km: number }) | null = null;
+  for (const a of l.properties.accesos ?? []) {
+    const km = kmEntre([lon, lat], a.punto);
+    if (!mejor || km < mejor.km) mejor = { ...a, km };
+  }
+  return mejor;
+}
+
+/** Km en línea recta hasta el lugar (0 si estás dentro): al acceso por calle más cercano, el mismo de "Cómo llegar"; si no hay, al borde. */
 export function distanciaKm(lon: number, lat: number, l: Lugar): number {
   const g = l.geometry;
   const polis = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
   if (polis.some((p) => dentroDePoligono(lon, lat, p))) return 0;
+  const acceso = accesoCercano(lon, lat, l);
+  if (acceso) return acceso.km;
   const kx = Math.cos(rad(lat)) * rad(1) * R;
   const ky = rad(1) * R;
   let min = Infinity;
@@ -53,10 +69,9 @@ export function distanciaKm(lon: number, lat: number, l: Lugar): number {
   return min;
 }
 
-/** "Estás aquí", "a 800 m", "a 12 km", "a 340 km". */
+/** "Estás aquí", "a menos de 1 km", "a 12 km". Sin metros ni decimales: la app solo conoce tu ubicación aproximada. */
 export function textoDistancia(km: number): string {
   if (km < 0.05) return 'Estás aquí';
-  if (km < 1) return `a ${Math.round(km * 10) * 100} m`;
-  if (km < 10) return `a ${km.toFixed(1).replace('.', ',')} km`;
+  if (km < 1) return 'a menos de 1 km';
   return `a ${Math.round(km)} km`;
 }

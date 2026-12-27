@@ -7,7 +7,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, TextInput, View } from 'react-native';
 import * as Haptics from 'expo-haptics';
-import { Image } from 'expo-image';
+import { Imagen as Image } from '../componentes/Imagen';
 import { useEstado } from '../almacen/Estado';
 import { ponerMiFoto, ponerMiFotoDesdeUri, quitarMiFoto, useMisFotos } from '../almacen/MisFotos';
 import { nombreCortoLugar } from '../componentes/Papel';
@@ -160,7 +160,7 @@ export default function Anotar() {
       <Ionicons name="location-outline" size={20} color={color.texto} />
       <View style={{ flex: 1 }}>
         <Text style={{ fontSize: 15, color: color.texto }}>¿Fue en {nombreCortoDe(cercano.id)}?</Text>
-        <Text style={{ fontSize: 13, color: color.textoSuave }}>Estás a {textoDistancia(cercano.km)}</Text>
+        <Text style={{ fontSize: 13, color: color.textoSuave }}>{cercano.km < 0.05 ? 'Estás aquí' : `Estás ${textoDistancia(cercano.km)}`}</Text>
       </View>
       <Text style={{ fontSize: 15, fontWeight: '800', color: color.bosque }}>Sí, aquí</Text>
     </Pressable>

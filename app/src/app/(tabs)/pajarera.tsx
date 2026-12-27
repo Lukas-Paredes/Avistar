@@ -3,7 +3,7 @@
 // Todo es de ejemplo y local: las fotos son las de la app (con su autor), los nombres son inventados,
 // los aleteos y votos se quedan en esta pantalla. Siempre el parque, nunca el punto exacto; sin aves sensibles.
 import { Ionicons } from '@expo/vector-icons';
-import { Image } from 'expo-image';
+import { Imagen as Image } from '../../componentes/Imagen';
 import { router } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect, useMemo, useRef, useState } from 'react';

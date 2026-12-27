@@ -1,5 +1,5 @@
 // Marca de Avistar: la pluma con las 7 franjas de la paleta en uso y "Tu plumaje" (avance en 7 barras).
-import { Image } from 'expo-image';
+import { Imagen as Image } from './Imagen';
 import { useEffect, useRef } from 'react';
 import { Animated, Easing, View } from 'react-native';
 import { useMenosMovimiento } from '../almacen/MenosMovimiento';

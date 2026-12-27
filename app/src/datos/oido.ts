@@ -30,18 +30,34 @@ const MITAD = LARGO / 2;
 const MAXIMO_EN_COLA = 2;
 const CLASES = motor.clases as { tipo: string; id: string }[];
 
-/** Desde aquí se sugiere un ave, y desde aquí se dice "suena mucho a" (medido en docs/ESCUCHAR.md). */
-const MINIMO = 0.1;
+/** Desde aquí se dice qué ave es, si además se oyó en dos tramos (medido en docs/ESCUCHAR.md). */
 const SEGURO = 0.7;
+const REPETIDO = 0.3;
+/** Entre este puntaje y el de arriba hay duda: no se nombra el ave, solo se ofrece ver las más parecidas. */
+const MINIMO = 0.1;
+/** Si ya hay aves claras, desde aquí se avisa que parece haber otra más. */
+const OTRA_MAS = 0.3;
 /** Bajo este volumen es silencio digital: no vale la pena preguntarle al motor. */
 const SILENCIO = 0.001;
 
-export interface Oida { especie: Especie; puntaje: number; seguro: boolean }
-export interface Resultado { aves: Oida[]; otro: 'rana' | 'persona' | 'ruido' | 'animal' | null }
+/** `tramo`: en qué momento la app se atrevió a nombrarla (0 si es una duda). */
+export interface Oida { especie: Especie; puntaje: number; tramo: number }
+export interface Resultado {
+  /** Todas las que la app se atreve a nombrar, la más clara primero. */
+  aves: Oida[];
+  /** Las que se parecen a algo que suena, pero no tan claro como para nombrarlas. */
+  dudas: Oida[];
+  otro: 'rana' | 'persona' | 'ruido' | 'animal' | null;
+}
+export const NADA: Resultado = { aves: [], dudas: [], otro: null };
 
-/** `enElSur`: solo aves habituales u ocasionales de la zona piloto; las rarezas confunden más de lo que ayudan. */
-function resumir(puntajes: number[], enElSur: boolean): Resultado {
+/**
+ * `desde`: el tramo en que cada clase quedó clara (0 si todavía no).
+ * `enElSur`: solo aves habituales u ocasionales de la zona piloto; las rarezas confunden más de lo que ayudan.
+ */
+function resumir(puntajes: number[], desde: number[], enElSur: boolean): Resultado {
   const aves: Oida[] = [];
+  const dudas: Oida[] = [];
   let otro: { tipo: string; p: number } = { tipo: '', p: 0 };
   CLASES.forEach((c, i) => {
     const p = puntajes[i] ?? 0;
@@ -49,12 +65,14 @@ function resumir(puntajes: number[], enElSur: boolean): Resultado {
     if (p < MINIMO) return;
     const e = especie(c.id);
     if (!e || (enElSur && e.zona_piloto !== 'habitual' && e.zona_piloto !== 'ocasional')) return;
-    aves.push({ especie: e, puntaje: p, seguro: p >= SEGURO });
+    (desde[i] ? aves : dudas).push({ especie: e, puntaje: p, tramo: desde[i] });
   });
-  aves.sort((a, b) => b.puntaje - a.puntaje);
-  const gana = otro.p >= 0.5 && otro.p > (aves[0]?.puntaje ?? 0);
+  const porPuntaje = (a: Oida, b: Oida) => b.puntaje - a.puntaje;
+  aves.sort(porPuntaje); dudas.sort(porPuntaje);
+  const gana = otro.p >= 0.5 && otro.p > Math.max(aves[0]?.puntaje ?? 0, dudas[0]?.puntaje ?? 0);
   return {
-    aves: aves.slice(0, 4),
+    aves,
+    dudas: dudas.filter((d) => !aves.length || d.puntaje >= OTRA_MAS).slice(0, 3),
     otro: !gana ? null : otro.tipo === 'rana' || otro.tipo === 'persona' || otro.tipo === 'ruido' ? otro.tipo : 'animal',
   };
 }
@@ -67,6 +85,9 @@ export class Escucha {
   private enCola = 0;
   private pico = 0;
   private mejores: number[] = CLASES.map(() => 0);
+  private veces: number[] = CLASES.map(() => 0);
+  private desde: number[] = CLASES.map(() => 0);
+  private oidos = 0;
   private cola: Promise<void> = Promise.resolve();
   private viva = true;
   /** Lo que se ha oído, solo en memoria: se pierde al salir de la pantalla. */
@@ -112,7 +133,12 @@ export class Escucha {
       const p = await nativo.reconocer(new Uint8Array(y.buffer));
       if (!this.viva) return;
       this.mejores = this.mejores.map((m, i) => Math.max(m, p[i] ?? 0));
-      this.alCambiar(resumir(this.mejores, this.enElSur));
+      this.veces = this.veces.map((v, i) => v + ((p[i] ?? 0) >= REPETIDO ? 1 : 0));
+      this.oidos++;
+      // Un audio guardado muy corto trae un solo tramo: ahí no se puede pedir que se repita.
+      const minimo = this.enVivo ? 2 : Math.min(2, this.oidos);
+      this.desde = this.desde.map((d, i) => d || (this.mejores[i] >= SEGURO && this.veces[i] >= minimo ? this.oidos : 0));
+      this.alCambiar(resumir(this.mejores, this.desde, this.enElSur));
     }).catch((e) => { if (this.viva) this.alFallar(e); }).finally(() => { this.enCola--; });
   }
 }

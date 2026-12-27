@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Image } from 'expo-image';
+import { Imagen as Image } from './Imagen';
 import { router } from 'expo-router';
 import { Pressable, View } from 'react-native';
 import { Text } from './Texto';
