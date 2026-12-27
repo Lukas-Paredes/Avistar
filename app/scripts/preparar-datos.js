@@ -105,7 +105,11 @@ escribir('zonas.json', {
   fuente: zonas.fuente,
   features: zonas.features.map((f) => {
     const { osm, wikidata, etiquetas_osm, incluye, ...p } = f.properties;
-    if (accesos[p.id]) p.accesos = accesos[p.id].puntos;
+    if (accesos[p.id]) {
+      const { puntos, cerca_de, mejor } = accesos[p.id];
+      p.accesos = puntos.map((punto, i) => ({ punto, cerca: cerca_de[i] }));
+      if (mejor) p.mejorAcceso = { punto: mejor.punto, cerca: cerca_de[puntos.findIndex((x) => String(x) === String(mejor.punto))], aves: mejor.aves };
+    }
     return { type: 'Feature', properties: p, geometry: f.geometry };
   }),
 });

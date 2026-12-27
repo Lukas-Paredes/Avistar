@@ -60,3 +60,5 @@ Un humedal de pocas hectáreas casi marca el punto exacto donde está un ave (po
 ## Accesos por calle (27 dic 2026)
 
 Un humedal de orilla puede rodear un pueblo entero. Caicaén (Calbuco) decía "0,8 km" (al borde más cercano) y "Cómo llegar" mandaba al centro del dibujo, en la otra punta. `herramientas/accesos_zonas.py` guarda en `datos/procesados/accesos_zonas.json` puntos en calles públicas junto al borde de cada humedal, y la app usa el más cercano a la persona tanto para los km como para "Cómo llegar". Los km son en línea recta: si hay agua entremedio, el camino puede ser más largo. Los accesos salen del mapa y no se han revisado en terreno.
+
+Cada acceso dice cerca de qué pueblo o caserío queda (OpenStreetMap). Además se marca el que tiene más especies anotadas en GBIF a 400 m o menos, con al menos 5 días de registros desde 2010. Si queda a más de 1 km del más cercano a la persona, la ficha deja elegir entre "El más cerca de ti" y "Donde hay más aves anotadas". Que haya más aves anotadas también depende de cuánta gente va a mirar ahí. Los conteos se bajan con `python3 herramientas/accesos_zonas.py aves`.

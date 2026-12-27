@@ -1,11 +1,12 @@
 // Lugares en cuadrícula (no en una fila que corre hacia el lado) y el botón para ordenarlos por cercanía.
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
+import { useState } from 'react';
 import { Linking, Pressable, View } from 'react-native';
 import { useUbicacion } from '../almacen/Ubicacion';
-import { accesoCercano, textoDistancia } from '../datos/geo';
+import { accesoCercano, kmEntre, textoDistancia } from '../datos/geo';
 import { nombreCorto } from '../datos/explorar';
-import type { Lugar } from '../datos/tipos';
+import type { Acceso, Lugar } from '../datos/tipos';
 import { color } from '../tema';
 import { FotoLugar } from './Tarjetas';
 import { Text } from './Texto';
@@ -114,32 +115,57 @@ const MODOS: { modo: Modo; texto: string; icono: keyof typeof Ionicons.glyphMap 
 ];
 
 /**
- * Enlace de Google Maps. Humedales: el acceso por calle más cercano a la persona (el mismo punto de los km).
- * Los demás se buscan por su nombre: el centro del dibujo puede quedar en medio del bosque o de un lago.
- * La app no manda la ubicación: Maps usa la suya.
+ * Enlace de Google Maps. Humedales: un acceso por calle. Los demás se buscan por su nombre: el centro del dibujo
+ * puede quedar en medio del bosque o de un lago. La app no manda la ubicación: Maps usa la suya.
  */
-export function comoLlegar(l: Lugar, punto: [number, number] | null, modo: Modo) {
+export function comoLlegar(l: Lugar, acceso: Acceso | null, modo: Modo) {
   const p = l.properties;
-  const [lon, lat] = punto ?? p.centro;
-  const acceso = accesoCercano(lon, lat, l)?.punto ?? (p.tipo === 'humedal' ? p.centro : null);
-  const destino = acceso ? `${acceso[1]},${acceso[0]}` : `${p.nombre}, ${nombreCorto(p.region.split(',')[0])}, Chile`;
+  const punto = acceso?.punto ?? (p.tipo === 'humedal' ? p.centro : null);
+  const destino = punto ? `${punto[1]},${punto[0]}` : `${p.nombre}, ${nombreCorto(p.region.split(',')[0])}, Chile`;
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destino)}&travelmode=${modo}`;
 }
 
-/** "Cómo llegar" en la ficha del lugar: auto, bici o a pie. Cada botón abre Google Maps con esa forma de ir. */
+/**
+ * "Cómo llegar" en la ficha del lugar: auto, bici o a pie. Un humedal largo (Caicaén rodea Calbuco) tiene accesos muy
+ * distintos: si el que tiene más aves anotadas queda a más de 1 km del más cercano, la persona elige a cuál ir.
+ */
 export function ComoLlegar({ l }: { l: Lugar }) {
   const { distancias, punto } = useUbicacion();
+  const [alMejor, setAlMejor] = useState(false);
   const km = distancias?.get(l.properties.id);
+  const mejor = l.properties.mejorAcceso ?? null;
+  const cercano = punto ? accesoCercano(punto[0], punto[1], l) : null;
+  const dos = !!cercano && !!mejor && kmEntre(cercano.punto, mejor.punto) > 1;
+  // Sin ubicación se va al que tiene más aves anotadas.
+  const acceso = dos && !alMejor ? cercano : mejor ?? cercano ?? l.properties.accesos?.[0] ?? null;
+  const distancia = (n: number) => (n < 0.05 ? 'Estás aquí' : `${textoDistancia(n)} en línea recta`);
+  const opciones = dos ? [
+    { mejor: false, titulo: 'El más cerca de ti', cerca: cercano.cerca, detalle: distancia(cercano.km) },
+    { mejor: true, titulo: 'Donde hay más aves anotadas', cerca: mejor.cerca, detalle: `${mejor.aves} aves · ${distancia(kmEntre(punto!, mejor.punto))}` },
+  ] : [];
   return (
     <View style={{ gap: 8, paddingVertical: 10 }}>
       <View style={{ flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', columnGap: 8 }}>
         <Text accessibilityRole="header" style={{ fontSize: 16, fontWeight: '800', color: color.texto }}>Cómo llegar</Text>
-        {km != null && <Text style={{ fontSize: 14, color: color.textoSuave }}>{km < 0.05 ? 'Estás aquí' : `${textoDistancia(km)} en línea recta`}</Text>}
+        {!dos && km != null && <Text style={{ fontSize: 14, color: color.textoSuave }}>{distancia(km)}</Text>}
       </View>
+      {!dos && acceso?.cerca && <Text style={{ fontSize: 14, color: color.texto }}>{`Entrada cerca de ${acceso.cerca}`}</Text>}
+      {opciones.map((o) => (
+        <Pressable key={o.titulo} accessibilityRole="radio" accessibilityState={{ checked: alMejor === o.mejor }}
+          accessibilityLabel={[o.titulo, o.cerca ? `Cerca de ${o.cerca}` : null, o.detalle].filter(Boolean).map((x) => tr(x!)).join('. ')}
+          onPress={() => setAlMejor(o.mejor)} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 52 }}>
+          <Ionicons name={alMejor === o.mejor ? 'radio-button-on' : 'radio-button-off'} size={22} color={color.bosque} />
+          <View style={{ flex: 1 }}>
+            <Text style={{ fontSize: 15, fontWeight: '700', color: color.texto }}>{o.titulo}</Text>
+            {o.cerca && <Text style={{ fontSize: 14, color: color.texto }}>{`Cerca de ${o.cerca}`}</Text>}
+            <Text style={{ fontSize: 13, color: color.textoSuave }}>{o.detalle}</Text>
+          </View>
+        </Pressable>
+      ))}
       <View style={{ flexDirection: 'row', gap: 10 }}>
         {MODOS.map((m) => (
           <Pressable key={m.modo} accessibilityRole="link" accessibilityLabel={tr(`Cómo llegar: ${m.texto}. Se abre Google Maps`)}
-            onPress={() => Linking.openURL(comoLlegar(l, punto, m.modo))}
+            onPress={() => Linking.openURL(comoLlegar(l, acceso, m.modo))}
             style={({ pressed }) => ({ flex: 1, minHeight: 56, alignItems: 'center', justifyContent: 'center', gap: 2, paddingVertical: 6,
               borderRadius: 5, borderWidth: 1.5, borderColor: color.osc, backgroundColor: color.tarjeta, opacity: pressed ? 0.6 : 1 })}>
             <Ionicons name={m.icono} size={24} color={color.bosque} />

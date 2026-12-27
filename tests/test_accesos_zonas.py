@@ -33,3 +33,20 @@ def test_caicaen_tiene_acceso_en_la_costanera_de_calbuco():
     """Lucas, 27 dic 2026: la app lo mandó a la otra punta de la península."""
     accesos = json.loads((PROCESADOS / "accesos_zonas.json").read_text(encoding="utf-8"))["zonas"]
     assert any(abs(x + 73.1247) < 0.003 and abs(y + 41.7789) < 0.003 for x, y in accesos["humedal-urbano-caicaen"]["puntos"])
+
+
+def test_mejor_acceso_pide_varios_dias_y_es_uno_de_los_puntos():
+    puntos = [[-73.0, -41.0], [-73.1, -41.0]]
+    conteos = {"-73.0,-41.0": {"especies": 40, "dias": 2}, "-73.1,-41.0": {"especies": 30, "dias": 20}}
+    assert az.elegir_mejor(puntos, conteos) == [-73.1, -41.0]
+    assert az.elegir_mejor(puntos[:1], conteos) is None
+    accesos = json.loads((PROCESADOS / "accesos_zonas.json").read_text(encoding="utf-8"))["zonas"]
+    for a in accesos.values():
+        assert len(a["cerca_de"]) == len(a["puntos"])
+        assert a["mejor"] is None or a["mejor"]["punto"] in a["puntos"]
+
+
+def test_caicaen_recomienda_la_orilla_de_caicaen():
+    accesos = json.loads((PROCESADOS / "accesos_zonas.json").read_text(encoding="utf-8"))["zonas"]
+    a = accesos["humedal-urbano-caicaen"]
+    assert a["cerca_de"][a["puntos"].index(a["mejor"]["punto"])] == "Caicaén"

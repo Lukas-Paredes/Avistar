@@ -2,7 +2,8 @@
 """Por dónde se llega a cada humedal: puntos en una calle o camino público que pasa junto a su borde.
 
     pip install pyarrow shapely        # solo para este script
-    python3 herramientas/accesos_zonas.py
+    python3 herramientas/accesos_zonas.py aves     # GBIF: especies y días con registros cerca de cada acceso
+    python3 herramientas/accesos_zonas.py          # arma accesos_zonas.json
 
 Por qué: un humedal de orilla puede rodear un pueblo entero. Caicaén (Calbuco) decía "0,8 km" (al borde más
 cercano) y "Cómo llegar" mandaba al centro del dibujo, en la otra punta (Lucas, 27 dic 2026). Con los accesos,
@@ -14,7 +15,8 @@ queda con lo primero que aparezca:
   1. calle pública a 100 m o menos del borde; 2. a 300 m o menos;
   3. huella, sendero o camino de servicio a 100 m o menos; 4. a 300 m o menos; 5. calle pública a 1,5 km o menos.
 Quedan fuera las autopistas y lo marcado como cerrado o privado. Los puntos van a 250 m o más entre sí.
-Es solo el acceso al lugar: no dice nada de dónde está cada ave ni sus nidos.
+Cada punto lleva el pueblo o caserío más cercano (OpenStreetMap), para decir dónde queda, y "mejor" es el acceso
+con más especies anotadas en GBIF a 400 m o menos (solo la cantidad: nunca qué ave ni dónde está cada una).
 """
 
 from __future__ import annotations
@@ -22,6 +24,8 @@ from __future__ import annotations
 import json
 import re
 import sys
+import time
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -31,7 +35,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 RAIZ = Path(__file__).resolve().parent.parent
 ZONAS = RAIZ / "datos" / "procesados" / "zonas_aves.geojson"
 SALIDA = RAIZ / "datos" / "procesados" / "accesos_zonas.json"
+CONTEOS = RAIZ / "datos" / "fuentes" / "gbif" / "accesos" / "conteos.json"
 CACHE = RAIZ / ".cache" / "calles_osm.parquet"
+PUEBLOS = RAIZ / "datos" / "fuentes" / "osm" / "pueblos_zona_piloto.json"
+RADIO_AVES_M = 400
+MIN_DIAS = 5  # con menos días anotados no se recomienda un acceso por sus aves
 VERSION = "2026-12-16.0"
 CALLE = {"primary", "secondary", "tertiary", "unclassified", "residential", "living_street", "pedestrian"}
 SENDERO = {"service", "track", "footway", "path", "steps"}
@@ -58,6 +66,85 @@ def separar(puntos: list[tuple[float, float]], metros: float = SEPARACION_M) -> 
         if all(((x - a) * KX) ** 2 + ((y - b) * KY) ** 2 >= metros ** 2 for a, b in quedan):
             quedan.append((x, y))
     return quedan
+
+
+def clave(punto) -> str:
+    return f"{punto[0]},{punto[1]}"
+
+
+def elegir_mejor(puntos: list, conteos: dict) -> list | None:
+    """El acceso con más especies anotadas cerca, si tiene al menos MIN_DIAS días de registros."""
+    con = [(conteos[clave(p)]["especies"], conteos[clave(p)]["dias"], p) for p in puntos if clave(p) in conteos]
+    con = [c for c in con if c[1] >= MIN_DIAS]
+    return max(con, key=lambda c: c[:2])[2] if con else None
+
+
+def pueblo_cercano(punto, pueblos: list) -> str | None:
+    # "Condominio Lorena" o "Loteo San Andrés" no ayudan a ubicarse.
+    pueblos = [u for u in pueblos if not re.match(r"(Condominio|Loteo|Parcelaci[oó]n)\b", u[2], re.I)]
+    if not pueblos:
+        return None
+    return min(pueblos, key=lambda u: ((u[0] - punto[0]) * KX) ** 2 + ((u[1] - punto[1]) * KY) ** 2)[2]
+
+
+def contar_aves() -> int:
+    """Una consulta por acceso; se puede cortar y seguir. GBIF devuelve conteos, no puntos."""
+    import calcular_presencia as cp
+    zonas = json.loads(SALIDA.read_text(encoding="utf-8"))["zonas"]
+    hechos = json.loads(CONTEOS.read_text(encoding="utf-8"))["accesos"] if CONTEOS.exists() else {}
+    CONTEOS.parent.mkdir(parents=True, exist_ok=True)
+
+    def guardar():
+        CONTEOS.write_text(json.dumps({"consulta": cp.API, "radio_m": RADIO_AVES_M, "desde": 2010,
+                                       "licencias": cp.LICENCIAS, "accesos": dict(sorted(hechos.items()))},
+                                      ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+    pendientes = [p for z in zonas.values() for p in z["puntos"] if clave(p) not in hechos]
+    for n, p in enumerate(pendientes):
+        pares = [("classKey", 212), ("occurrenceStatus", "PRESENT"), ("hasGeospatialIssue", "false"),
+                 ("geoDistance", f"{p[1]},{p[0]},{RADIO_AVES_M}m"), ("year", "2010,*"), ("limit", 0),
+                 ("facet", "speciesKey"), ("facet", "eventDate"), ("facetLimit", 5000)]
+        pares += [("license", x) for x in cp.LICENCIAS] + [("basisOfRecord", x) for x in cp.TIPOS]
+        d = cp.pedir(cp.API + "?" + urllib.parse.urlencode(pares))
+        especies, dias = 0, set()
+        for f in d["facets"]:
+            if f["field"] == "SPECIES_KEY":
+                especies = len(f["counts"])
+            else:
+                dias = {c["name"][:10] for c in f["counts"]}
+        hechos[clave(p)] = {"registros": d["count"], "especies": especies, "dias": len(dias)}
+        if n % 25 == 0:
+            guardar()
+            print(n, "de", len(pendientes), flush=True)
+        time.sleep(0.3)
+    guardar()
+    return 0
+
+
+def bajar_pueblos() -> list:
+    """Pueblos y caseríos de OpenStreetMap: [longitud, latitud, nombre]."""
+    if PUEBLOS.exists():
+        return json.loads(PUEBLOS.read_text(encoding="utf-8"))["pueblos"]
+    import descargar_osm_zonas as osm
+    import pyarrow.parquet as pq
+    url = f"{osm.BUCKET}/?list-type=2&prefix=release/{VERSION}/theme=divisions/type=division/"
+    lista = urllib.request.urlopen(url, timeout=120).read().decode()
+    pueblos = []
+    for k, largo in zip(re.findall(r"<Key>([^<]*)", lista), map(int, re.findall(r"<Size>([^<]*)", lista))):
+        f = pq.ParquetFile(osm.HTTPRango(f"{osm.BUCKET}/{k}", largo))
+        md = f.metadata
+        nombres = [md.schema.column(i).path for i in range(md.num_columns)]
+        for i in range(md.num_row_groups):
+            s = {n: md.row_group(i).column(nombres.index(f"bbox.{n}")).statistics for n in ("xmin", "xmax", "ymin", "ymax")}
+            if not osm.cruza({n: s[n].min if n.endswith("min") else s[n].max for n in s}):
+                continue
+            for r in f.read_row_group(i, columns=["names", "subtype", "country", "bbox", "sources"]).to_pylist():
+                if (r["country"] == "CL" and r["subtype"] == "locality" and osm.cruza(r["bbox"])
+                        and all(x["dataset"] == "OpenStreetMap" for x in r["sources"])):
+                    pueblos.append([round(r["bbox"]["xmin"], 5), round(r["bbox"]["ymin"], 5), r["names"]["primary"]])
+    PUEBLOS.write_text(json.dumps({"fuente": f"OpenStreetMap vía Overture Maps, release {VERSION}, theme=divisions (ODbL 1.0)",
+                                   "pueblos": sorted(pueblos)}, ensure_ascii=False) + "\n", encoding="utf-8")
+    return pueblos
 
 
 def bajar_calles():
@@ -118,6 +205,8 @@ def main() -> int:
             calles[tipo].append(plano(wkb.loads(r["geometry"])))
     arboles = {t: STRtree(gs) for t, gs in calles.items()}
     accesos, sin = {}, []
+    pueblos = bajar_pueblos()
+    conteos = json.loads(CONTEOS.read_text(encoding="utf-8"))["accesos"] if CONTEOS.exists() else {}
     for f in json.loads(ZONAS.read_text(encoding="utf-8"))["features"]:
         p = f["properties"]
         if p["tipo"] != "humedal":
@@ -136,12 +225,16 @@ def main() -> int:
                 puntos.sort(key=lambda c: (round(zona.distance(Point(c[0] * KX, c[1] * KY))), c))
                 if metros == 1500:
                     puntos = puntos[:1]
-                accesos[p["id"]] = {"tipo": tipo, "a_menos_de_m": metros,
-                                    "puntos": [[round(x, 5), round(y, 5)] for x, y in separar(puntos)]}
+                puntos = [[round(x, 5), round(y, 5)] for x, y in separar(puntos)]
+                mejor = elegir_mejor(puntos, conteos)
+                accesos[p["id"]] = {"tipo": tipo, "a_menos_de_m": metros, "puntos": puntos,
+                                    "cerca_de": [pueblo_cercano(a, pueblos) for a in puntos],
+                                    "mejor": {"punto": mejor, "aves": conteos[clave(mejor)]["especies"],
+                                              "dias": conteos[clave(mejor)]["dias"]} if mejor else None}
                 break
         else:
             sin.append(p["nombre"])
-    doc = {"fuente": f"OpenStreetMap vía Overture Maps, release {VERSION}, theme=transportation (ODbL 1.0)",
+    doc = {"fuente": f"OpenStreetMap vía Overture Maps, release {VERSION}, temas transportation y divisions (ODbL 1.0). \"mejor\": conteos de GBIF (CC0 y CC BY 4.0)",
            "zonas": dict(sorted(accesos.items()))}
     SALIDA.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(accesos)} humedales con acceso; sin acceso: {', '.join(sin) or 'ninguno'}")
@@ -149,4 +242,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(contar_aves() if sys.argv[1:] == ["aves"] else main())

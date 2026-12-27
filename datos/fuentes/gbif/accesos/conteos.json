@@ -1,0 +1,4471 @@
+{
+ "consulta": "https://api.gbif.org/v1/occurrence/search",
+ "radio_m": 400,
+ "desde": 2010,
+ "licencias": [
+  "CC0_1_0",
+  "CC_BY_4_0"
+ ],
+ "accesos": {
+  "-71.32225,-38.43223": {
+   "registros": 124,
+   "especies": 41,
+   "dias": 7
+  },
+  "-71.32228,-38.42964": {
+   "registros": 124,
+   "especies": 41,
+   "dias": 7
+  },
+  "-71.32515,-38.43168": {
+   "registros": 124,
+   "especies": 41,
+   "dias": 7
+  },
+  "-71.3272,-38.43355": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-71.3306,-38.43667": {
+   "registros": 2499,
+   "especies": 100,
+   "dias": 123
+  },
+  "-71.92256,-39.27082": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-71.92281,-39.27316": {
+   "registros": 241,
+   "especies": 54,
+   "dias": 32
+  },
+  "-71.9279,-39.27154": {
+   "registros": 1,
+   "especies": 1,
+   "dias": 1
+  },
+  "-71.93064,-39.26548": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-71.93105,-39.26945": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-71.93509,-39.26237": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-71.93527,-39.26929": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-71.93875,-39.26759": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-71.95027,-39.24014": {
+   "registros": 1,
+   "especies": 1,
+   "dias": 1
+  },
+  "-71.95319,-39.23892": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-71.95596,-39.23773": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-71.95976,-39.26156": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-71.96014,-39.23596": {
+   "registros": 399,
+   "especies": 56,
+   "dias": 30
+  },
+  "-71.96195,-39.26334": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-71.97268,-39.26493": {
+   "registros": 1169,
+   "especies": 81,
+   "dias": 115
+  },
+  "-71.97398,-39.26723": {
+   "registros": 1063,
+   "especies": 75,
+   "dias": 113
+  },
+  "-71.97651,-39.27049": {
+   "registros": 702,
+   "especies": 62,
+   "dias": 107
+  },
+  "-71.97909,-39.27195": {
+   "registros": 636,
+   "especies": 62,
+   "dias": 108
+  },
+  "-71.97974,-39.28096": {
+   "registros": 7355,
+   "especies": 110,
+   "dias": 504
+  },
+  "-71.97996,-39.27666": {
+   "registros": 7546,
+   "especies": 113,
+   "dias": 510
+  },
+  "-71.98167,-39.27457": {
+   "registros": 7525,
+   "especies": 112,
+   "dias": 515
+  },
+  "-71.99806,-39.28748": {
+   "registros": 47,
+   "especies": 25,
+   "dias": 8
+  },
+  "-72.00812,-39.29321": {
+   "registros": 40,
+   "especies": 24,
+   "dias": 6
+  },
+  "-72.01094,-39.29449": {
+   "registros": 31,
+   "especies": 17,
+   "dias": 5
+  },
+  "-72.01487,-39.29648": {
+   "registros": 31,
+   "especies": 17,
+   "dias": 5
+  },
+  "-72.01737,-39.29787": {
+   "registros": 14,
+   "especies": 8,
+   "dias": 3
+  },
+  "-72.02148,-39.29985": {
+   "registros": 2,
+   "especies": 2,
+   "dias": 1
+  },
+  "-72.02434,-39.30086": {
+   "registros": 36,
+   "especies": 18,
+   "dias": 4
+  },
+  "-72.02734,-39.30161": {
+   "registros": 71,
+   "especies": 29,
+   "dias": 9
+  },
+  "-72.03288,-39.30271": {
+   "registros": 51,
+   "especies": 22,
+   "dias": 9
+  },
+  "-72.03598,-39.30243": {
+   "registros": 35,
+   "especies": 17,
+   "dias": 5
+  },
+  "-72.03905,-39.30311": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.04238,-39.30345": {
+   "registros": 6,
+   "especies": 6,
+   "dias": 1
+  },
+  "-72.0456,-39.30367": {
+   "registros": 6,
+   "especies": 6,
+   "dias": 1
+  },
+  "-72.04885,-39.30436": {
+   "registros": 13,
+   "especies": 10,
+   "dias": 4
+  },
+  "-72.05426,-39.30619": {
+   "registros": 25,
+   "especies": 19,
+   "dias": 4
+  },
+  "-72.05737,-39.30671": {
+   "registros": 50,
+   "especies": 32,
+   "dias": 5
+  },
+  "-72.06538,-39.30175": {
+   "registros": 113,
+   "especies": 27,
+   "dias": 6
+  },
+  "-72.07137,-39.30225": {
+   "registros": 15,
+   "especies": 13,
+   "dias": 4
+  },
+  "-72.07553,-39.30208": {
+   "registros": 76,
+   "especies": 29,
+   "dias": 10
+  },
+  "-72.07861,-39.30262": {
+   "registros": 133,
+   "especies": 32,
+   "dias": 16
+  },
+  "-72.08365,-39.30321": {
+   "registros": 72,
+   "especies": 22,
+   "dias": 8
+  },
+  "-72.09007,-39.30172": {
+   "registros": 74,
+   "especies": 31,
+   "dias": 12
+  },
+  "-72.09364,-39.30154": {
+   "registros": 601,
+   "especies": 64,
+   "dias": 68
+  },
+  "-72.10107,-39.29491": {
+   "registros": 36,
+   "especies": 21,
+   "dias": 4
+  },
+  "-72.11145,-39.29728": {
+   "registros": 41,
+   "especies": 24,
+   "dias": 8
+  },
+  "-72.11403,-39.29847": {
+   "registros": 33,
+   "especies": 20,
+   "dias": 7
+  },
+  "-72.11664,-39.29967": {
+   "registros": 10,
+   "especies": 9,
+   "dias": 2
+  },
+  "-72.12214,-39.30108": {
+   "registros": 23,
+   "especies": 22,
+   "dias": 2
+  },
+  "-72.12707,-39.30067": {
+   "registros": 25,
+   "especies": 23,
+   "dias": 3
+  },
+  "-72.13283,-39.29695": {
+   "registros": 2,
+   "especies": 2,
+   "dias": 1
+  },
+  "-72.16962,-39.28946": {
+   "registros": 10,
+   "especies": 9,
+   "dias": 1
+  },
+  "-72.21525,-39.29174": {
+   "registros": 127,
+   "especies": 51,
+   "dias": 14
+  },
+  "-72.2181,-39.29051": {
+   "registros": 2418,
+   "especies": 89,
+   "dias": 197
+  },
+  "-72.21964,-39.27986": {
+   "registros": 16296,
+   "especies": 116,
+   "dias": 698
+  },
+  "-72.21993,-39.28783": {
+   "registros": 3128,
+   "especies": 93,
+   "dias": 238
+  },
+  "-72.22104,-39.2857": {
+   "registros": 3367,
+   "especies": 97,
+   "dias": 260
+  },
+  "-72.2219,-39.27833": {
+   "registros": 16783,
+   "especies": 116,
+   "dias": 718
+  },
+  "-72.2219,-39.28293": {
+   "registros": 4760,
+   "especies": 107,
+   "dias": 401
+  },
+  "-72.22216,-39.26219": {
+   "registros": 49,
+   "especies": 33,
+   "dias": 4
+  },
+  "-72.22415,-39.27654": {
+   "registros": 15129,
+   "especies": 118,
+   "dias": 660
+  },
+  "-72.22443,-39.26547": {
+   "registros": 177,
+   "especies": 49,
+   "dias": 15
+  },
+  "-72.22643,-39.27076": {
+   "registros": 239,
+   "especies": 58,
+   "dias": 17
+  },
+  "-72.22742,-39.2761": {
+   "registros": 3788,
+   "especies": 94,
+   "dias": 270
+  },
+  "-72.2288,-39.27255": {
+   "registros": 2681,
+   "especies": 93,
+   "dias": 176
+  },
+  "-72.23096,-39.27451": {
+   "registros": 2836,
+   "especies": 95,
+   "dias": 196
+  },
+  "-72.23518,-39.2753": {
+   "registros": 1983,
+   "especies": 84,
+   "dias": 138
+  },
+  "-72.23706,-39.27195": {
+   "registros": 255,
+   "especies": 53,
+   "dias": 26
+  },
+  "-72.24139,-39.26963": {
+   "registros": 81,
+   "especies": 39,
+   "dias": 10
+  },
+  "-72.39349,-41.94142": {
+   "registros": 36,
+   "especies": 16,
+   "dias": 7
+  },
+  "-72.39876,-41.94024": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.40191,-41.93959": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.40359,-39.30031": {
+   "registros": 607,
+   "especies": 67,
+   "dias": 45
+  },
+  "-72.40519,-39.30449": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.40524,-41.93602": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.40604,-41.93877": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.40625,-41.90519": {
+   "registros": 20,
+   "especies": 10,
+   "dias": 4
+  },
+  "-72.4065,-39.30218": {
+   "registros": 571,
+   "especies": 66,
+   "dias": 42
+  },
+  "-72.40681,-39.29988": {
+   "registros": 572,
+   "especies": 66,
+   "dias": 43
+  },
+  "-72.40714,-41.91175": {
+   "registros": 25,
+   "especies": 15,
+   "dias": 7
+  },
+  "-72.40751,-39.29698": {
+   "registros": 559,
+   "especies": 65,
+   "dias": 42
+  },
+  "-72.40838,-41.90766": {
+   "registros": 24,
+   "especies": 11,
+   "dias": 5
+  },
+  "-72.41483,-41.94092": {
+   "registros": 13,
+   "especies": 13,
+   "dias": 1
+  },
+  "-72.41586,-41.93801": {
+   "registros": 15,
+   "especies": 15,
+   "dias": 3
+  },
+  "-72.4174,-41.9437": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.41783,-41.94031": {
+   "registros": 13,
+   "especies": 13,
+   "dias": 1
+  },
+  "-72.41874,-41.94801": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.42071,-41.95256": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.42184,-41.955": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.42225,-41.92713": {
+   "registros": 77,
+   "especies": 27,
+   "dias": 12
+  },
+  "-72.42563,-41.97152": {
+   "registros": 8,
+   "especies": 8,
+   "dias": 1
+  },
+  "-72.42598,-41.9752": {
+   "registros": 8,
+   "especies": 8,
+   "dias": 1
+  },
+  "-72.42632,-41.96127": {
+   "registros": 2,
+   "especies": 2,
+   "dias": 1
+  },
+  "-72.42661,-41.97757": {
+   "registros": 5,
+   "especies": 4,
+   "dias": 1
+  },
+  "-72.43724,-41.92497": {
+   "registros": 15,
+   "especies": 12,
+   "dias": 2
+  },
+  "-72.44404,-41.92593": {
+   "registros": 9,
+   "especies": 9,
+   "dias": 1
+  },
+  "-72.45634,-41.94875": {
+   "registros": 30,
+   "especies": 20,
+   "dias": 5
+  },
+  "-72.45724,-41.95323": {
+   "registros": 127,
+   "especies": 49,
+   "dias": 14
+  },
+  "-72.45813,-41.95095": {
+   "registros": 124,
+   "especies": 49,
+   "dias": 14
+  },
+  "-72.4587,-41.96035": {
+   "registros": 144,
+   "especies": 55,
+   "dias": 14
+  },
+  "-72.45885,-41.95727": {
+   "registros": 115,
+   "especies": 43,
+   "dias": 12
+  },
+  "-72.45903,-41.9638": {
+   "registros": 187,
+   "especies": 61,
+   "dias": 17
+  },
+  "-72.45949,-41.95491": {
+   "registros": 139,
+   "especies": 50,
+   "dias": 14
+  },
+  "-72.46102,-41.96209": {
+   "registros": 292,
+   "especies": 72,
+   "dias": 24
+  },
+  "-72.46272,-41.96006": {
+   "registros": 188,
+   "especies": 63,
+   "dias": 15
+  },
+  "-72.46403,-41.96295": {
+   "registros": 2697,
+   "especies": 102,
+   "dias": 156
+  },
+  "-72.46707,-41.96479": {
+   "registros": 2886,
+   "especies": 101,
+   "dias": 174
+  },
+  "-72.47036,-41.96828": {
+   "registros": 2056,
+   "especies": 84,
+   "dias": 176
+  },
+  "-72.47266,-41.97157": {
+   "registros": 1814,
+   "especies": 80,
+   "dias": 151
+  },
+  "-72.47344,-41.96623": {
+   "registros": 154,
+   "especies": 48,
+   "dias": 27
+  },
+  "-72.47432,-41.96887": {
+   "registros": 1883,
+   "especies": 82,
+   "dias": 161
+  },
+  "-72.47445,-41.96322": {
+   "registros": 66,
+   "especies": 31,
+   "dias": 20
+  },
+  "-72.47642,-41.96508": {
+   "registros": 623,
+   "especies": 82,
+   "dias": 53
+  },
+  "-72.47752,-41.97211": {
+   "registros": 142,
+   "especies": 37,
+   "dias": 13
+  },
+  "-72.48079,-41.9717": {
+   "registros": 33,
+   "especies": 20,
+   "dias": 3
+  },
+  "-72.48255,-41.95316": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.48277,-41.96014": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.48288,-41.9554": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.48351,-41.97069": {
+   "registros": 285,
+   "especies": 74,
+   "dias": 21
+  },
+  "-72.48652,-41.97076": {
+   "registros": 298,
+   "especies": 74,
+   "dias": 22
+  },
+  "-72.48901,-38.64892": {
+   "registros": 593,
+   "especies": 75,
+   "dias": 20
+  },
+  "-72.48925,-41.96949": {
+   "registros": 310,
+   "especies": 75,
+   "dias": 23
+  },
+  "-72.48997,-38.65134": {
+   "registros": 607,
+   "especies": 75,
+   "dias": 22
+  },
+  "-72.51531,-38.60029": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.51829,-38.59305": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.51839,-38.59895": {
+   "registros": 10,
+   "especies": 10,
+   "dias": 1
+  },
+  "-72.51933,-38.59536": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.52138,-38.60205": {
+   "registros": 11,
+   "especies": 11,
+   "dias": 2
+  },
+  "-72.52399,-38.60326": {
+   "registros": 11,
+   "especies": 11,
+   "dias": 2
+  },
+  "-72.52467,-38.61312": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.52514,-38.61084": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.5257,-38.60527": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.5394,-38.70762": {
+   "registros": 148,
+   "especies": 47,
+   "dias": 6
+  },
+  "-72.54471,-38.7276": {
+   "registros": 3,
+   "especies": 3,
+   "dias": 2
+  },
+  "-72.54487,-38.71001": {
+   "registros": 30,
+   "especies": 26,
+   "dias": 3
+  },
+  "-72.54643,-38.72947": {
+   "registros": 124,
+   "especies": 50,
+   "dias": 4
+  },
+  "-72.54992,-38.71481": {
+   "registros": 83,
+   "especies": 61,
+   "dias": 5
+  },
+  "-72.5502,-38.73267": {
+   "registros": 5,
+   "especies": 5,
+   "dias": 2
+  },
+  "-72.55023,-38.71843": {
+   "registros": 417,
+   "especies": 84,
+   "dias": 19
+  },
+  "-72.55264,-38.72096": {
+   "registros": 446,
+   "especies": 73,
+   "dias": 21
+  },
+  "-72.55317,-38.73412": {
+   "registros": 33,
+   "especies": 29,
+   "dias": 3
+  },
+  "-72.55411,-38.72296": {
+   "registros": 66,
+   "especies": 33,
+   "dias": 6
+  },
+  "-72.55497,-38.72512": {
+   "registros": 90,
+   "especies": 39,
+   "dias": 11
+  },
+  "-72.5551,-38.73013": {
+   "registros": 61,
+   "especies": 35,
+   "dias": 6
+  },
+  "-72.55524,-38.72787": {
+   "registros": 87,
+   "especies": 35,
+   "dias": 10
+  },
+  "-72.55666,-38.73386": {
+   "registros": 42,
+   "especies": 32,
+   "dias": 2
+  },
+  "-72.5574,-38.73612": {
+   "registros": 26,
+   "especies": 17,
+   "dias": 2
+  },
+  "-72.59449,-38.6932": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.5964,-38.688": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.59782,-38.69523": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.59816,-38.69": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.59911,-38.72567": {
+   "registros": 455,
+   "especies": 68,
+   "dias": 37
+  },
+  "-72.59918,-38.71533": {
+   "registros": 74,
+   "especies": 40,
+   "dias": 5
+  },
+  "-72.59955,-38.71307": {
+   "registros": 355,
+   "especies": 72,
+   "dias": 18
+  },
+  "-72.59994,-38.72103": {
+   "registros": 172,
+   "especies": 52,
+   "dias": 14
+  },
+  "-72.6005,-38.701": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.60094,-38.71021": {
+   "registros": 372,
+   "especies": 73,
+   "dias": 18
+  },
+  "-72.60144,-38.72392": {
+   "registros": 454,
+   "especies": 69,
+   "dias": 37
+  },
+  "-72.60245,-38.72608": {
+   "registros": 451,
+   "especies": 69,
+   "dias": 35
+  },
+  "-72.60422,-38.70949": {
+   "registros": 473,
+   "especies": 78,
+   "dias": 20
+  },
+  "-72.60464,-38.72421": {
+   "registros": 114,
+   "especies": 53,
+   "dias": 14
+  },
+  "-72.60525,-38.72123": {
+   "registros": 10,
+   "especies": 9,
+   "dias": 2
+  },
+  "-72.60715,-38.70892": {
+   "registros": 169,
+   "especies": 62,
+   "dias": 7
+  },
+  "-72.60771,-38.71822": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.60782,-38.70285": {
+   "registros": 2,
+   "especies": 2,
+   "dias": 1
+  },
+  "-72.60912,-38.70625": {
+   "registros": 40,
+   "especies": 39,
+   "dias": 1
+  },
+  "-72.60918,-38.6988": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.61034,-38.69539": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.6108,-38.71677": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.61274,-38.71507": {
+   "registros": 8,
+   "especies": 7,
+   "dias": 1
+  },
+  "-72.61607,-38.71421": {
+   "registros": 8,
+   "especies": 7,
+   "dias": 1
+  },
+  "-72.6197,-38.71286": {
+   "registros": 11,
+   "especies": 9,
+   "dias": 3
+  },
+  "-72.62187,-38.70952": {
+   "registros": 40,
+   "especies": 36,
+   "dias": 3
+  },
+  "-72.62259,-38.7123": {
+   "registros": 3,
+   "especies": 2,
+   "dias": 2
+  },
+  "-72.62289,-38.70654": {
+   "registros": 43,
+   "especies": 38,
+   "dias": 3
+  },
+  "-72.62761,-38.72366": {
+   "registros": 103,
+   "especies": 30,
+   "dias": 33
+  },
+  "-72.62837,-38.72133": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.62839,-38.72594": {
+   "registros": 116,
+   "especies": 35,
+   "dias": 38
+  },
+  "-72.63061,-38.7193": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.63136,-38.72197": {
+   "registros": 9,
+   "especies": 6,
+   "dias": 5
+  },
+  "-72.63383,-38.69381": {
+   "registros": 217,
+   "especies": 56,
+   "dias": 12
+  },
+  "-72.63458,-38.72701": {
+   "registros": 58,
+   "especies": 28,
+   "dias": 13
+  },
+  "-72.63759,-38.7271": {
+   "registros": 43,
+   "especies": 27,
+   "dias": 9
+  },
+  "-72.63942,-38.71996": {
+   "registros": 38,
+   "especies": 20,
+   "dias": 11
+  },
+  "-72.63944,-38.69296": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.64032,-38.71083": {
+   "registros": 2,
+   "especies": 2,
+   "dias": 2
+  },
+  "-72.64247,-38.71409": {
+   "registros": 35,
+   "especies": 24,
+   "dias": 2
+  },
+  "-72.64318,-38.69164": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.64511,-38.72982": {
+   "registros": 25,
+   "especies": 22,
+   "dias": 6
+  },
+  "-72.64529,-38.71334": {
+   "registros": 59,
+   "especies": 26,
+   "dias": 6
+  },
+  "-72.64652,-38.71066": {
+   "registros": 53,
+   "especies": 29,
+   "dias": 8
+  },
+  "-72.64672,-38.69191": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.64833,-38.71304": {
+   "registros": 269,
+   "especies": 40,
+   "dias": 41
+  },
+  "-72.64909,-38.69327": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.6503,-38.71102": {
+   "registros": 760,
+   "especies": 51,
+   "dias": 118
+  },
+  "-72.65248,-38.70903": {
+   "registros": 123,
+   "especies": 36,
+   "dias": 19
+  },
+  "-72.65256,-38.69047": {
+   "registros": 25,
+   "especies": 13,
+   "dias": 6
+  },
+  "-72.65281,-38.70347": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.65357,-38.68728": {
+   "registros": 25,
+   "especies": 13,
+   "dias": 6
+  },
+  "-72.65491,-38.70723": {
+   "registros": 85,
+   "especies": 32,
+   "dias": 9
+  },
+  "-72.65601,-38.72174": {
+   "registros": 5200,
+   "especies": 89,
+   "dias": 530
+  },
+  "-72.65674,-38.69164": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.65824,-38.70375": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.65962,-38.70854": {
+   "registros": 3,
+   "especies": 2,
+   "dias": 1
+  },
+  "-72.6598,-38.24249": {
+   "registros": 18,
+   "especies": 17,
+   "dias": 1
+  },
+  "-72.66049,-38.24472": {
+   "registros": 18,
+   "especies": 17,
+   "dias": 1
+  },
+  "-72.66277,-38.70718": {
+   "registros": 142,
+   "especies": 41,
+   "dias": 9
+  },
+  "-72.66513,-38.6968": {
+   "registros": 73,
+   "especies": 30,
+   "dias": 2
+  },
+  "-72.6652,-38.71255": {
+   "registros": 5752,
+   "especies": 82,
+   "dias": 216
+  },
+  "-72.66525,-38.72228": {
+   "registros": 430,
+   "especies": 51,
+   "dias": 27
+  },
+  "-72.66599,-38.70729": {
+   "registros": 730,
+   "especies": 56,
+   "dias": 23
+  },
+  "-72.66602,-41.625": {
+   "registros": 84,
+   "especies": 48,
+   "dias": 6
+  },
+  "-72.66607,-41.62249": {
+   "registros": 212,
+   "especies": 63,
+   "dias": 13
+  },
+  "-72.66678,-38.70981": {
+   "registros": 142,
+   "especies": 40,
+   "dias": 9
+  },
+  "-72.67118,-41.61343": {
+   "registros": 183,
+   "especies": 57,
+   "dias": 11
+  },
+  "-72.67223,-41.61132": {
+   "registros": 737,
+   "especies": 88,
+   "dias": 46
+  },
+  "-72.67249,-38.70213": {
+   "registros": 56,
+   "especies": 37,
+   "dias": 3
+  },
+  "-72.6752,-38.72527": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.67583,-38.71295": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.67834,-38.70312": {
+   "registros": 154,
+   "especies": 39,
+   "dias": 4
+  },
+  "-72.67837,-38.68934": {
+   "registros": 46,
+   "especies": 31,
+   "dias": 2
+  },
+  "-72.68116,-38.70451": {
+   "registros": 99,
+   "especies": 39,
+   "dias": 4
+  },
+  "-72.6819,-38.70168": {
+   "registros": 99,
+   "especies": 39,
+   "dias": 4
+  },
+  "-72.6833,-38.72403": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.6854,-38.70407": {
+   "registros": 20,
+   "especies": 19,
+   "dias": 1
+  },
+  "-72.6866,-38.71888": {
+   "registros": 238,
+   "especies": 50,
+   "dias": 7
+  },
+  "-72.68773,-38.71658": {
+   "registros": 238,
+   "especies": 50,
+   "dias": 7
+  },
+  "-72.68995,-38.72638": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.69044,-38.72093": {
+   "registros": 138,
+   "especies": 48,
+   "dias": 7
+  },
+  "-72.69054,-41.60658": {
+   "registros": 2246,
+   "especies": 86,
+   "dias": 139
+  },
+  "-72.69139,-38.72402": {
+   "registros": 131,
+   "especies": 48,
+   "dias": 6
+  },
+  "-72.69352,-38.72201": {
+   "registros": 131,
+   "especies": 48,
+   "dias": 6
+  },
+  "-72.72336,-38.74694": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.74135,-38.74548": {
+   "registros": 11,
+   "especies": 9,
+   "dias": 2
+  },
+  "-72.74262,-38.74786": {
+   "registros": 11,
+   "especies": 9,
+   "dias": 2
+  },
+  "-72.74543,-38.74708": {
+   "registros": 11,
+   "especies": 9,
+   "dias": 2
+  },
+  "-72.7499,-38.74702": {
+   "registros": 116,
+   "especies": 38,
+   "dias": 10
+  },
+  "-72.75168,-38.74922": {
+   "registros": 1927,
+   "especies": 88,
+   "dias": 84
+  },
+  "-72.75174,-38.75155": {
+   "registros": 1963,
+   "especies": 88,
+   "dias": 84
+  },
+  "-72.75518,-38.74937": {
+   "registros": 195,
+   "especies": 54,
+   "dias": 15
+  },
+  "-72.76466,-38.7508": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.76768,-38.75064": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.7803,-41.51339": {
+   "registros": 399,
+   "especies": 57,
+   "dias": 55
+  },
+  "-72.78481,-41.51155": {
+   "registros": 397,
+   "especies": 55,
+   "dias": 61
+  },
+  "-72.79008,-41.50866": {
+   "registros": 339,
+   "especies": 52,
+   "dias": 35
+  },
+  "-72.79548,-41.50664": {
+   "registros": 424,
+   "especies": 61,
+   "dias": 37
+  },
+  "-72.7989,-41.50438": {
+   "registros": 35,
+   "especies": 19,
+   "dias": 4
+  },
+  "-72.80138,-41.50313": {
+   "registros": 122,
+   "especies": 43,
+   "dias": 23
+  },
+  "-72.80589,-41.50041": {
+   "registros": 1093,
+   "especies": 83,
+   "dias": 118
+  },
+  "-72.81029,-41.50057": {
+   "registros": 1112,
+   "especies": 82,
+   "dias": 105
+  },
+  "-72.81238,-39.86644": {
+   "registros": 30,
+   "especies": 18,
+   "dias": 3
+  },
+  "-72.81299,-41.49926": {
+   "registros": 1022,
+   "especies": 82,
+   "dias": 99
+  },
+  "-72.8149,-39.86774": {
+   "registros": 26,
+   "especies": 17,
+   "dias": 2
+  },
+  "-72.81585,-41.49829": {
+   "registros": 1601,
+   "especies": 75,
+   "dias": 132
+  },
+  "-72.81623,-39.86976": {
+   "registros": 26,
+   "especies": 17,
+   "dias": 2
+  },
+  "-72.81829,-41.49085": {
+   "registros": 10,
+   "especies": 9,
+   "dias": 1
+  },
+  "-72.8183,-39.86706": {
+   "registros": 26,
+   "especies": 17,
+   "dias": 2
+  },
+  "-72.81971,-41.49719": {
+   "registros": 1605,
+   "especies": 76,
+   "dias": 132
+  },
+  "-72.82175,-41.48925": {
+   "registros": 14,
+   "especies": 11,
+   "dias": 5
+  },
+  "-72.82378,-41.48482": {
+   "registros": 70,
+   "especies": 34,
+   "dias": 12
+  },
+  "-72.83176,-41.48699": {
+   "registros": 5,
+   "especies": 5,
+   "dias": 1
+  },
+  "-72.83574,-41.48572": {
+   "registros": 146,
+   "especies": 40,
+   "dias": 18
+  },
+  "-72.83766,-41.48798": {
+   "registros": 978,
+   "especies": 77,
+   "dias": 50
+  },
+  "-72.84113,-41.49319": {
+   "registros": 998,
+   "especies": 80,
+   "dias": 50
+  },
+  "-72.84379,-41.49551": {
+   "registros": 2451,
+   "especies": 122,
+   "dias": 127
+  },
+  "-72.8466,-41.49743": {
+   "registros": 2398,
+   "especies": 121,
+   "dias": 125
+  },
+  "-72.84799,-41.49365": {
+   "registros": 200,
+   "especies": 55,
+   "dias": 14
+  },
+  "-72.84909,-41.49595": {
+   "registros": 169,
+   "especies": 53,
+   "dias": 12
+  },
+  "-72.85139,-41.49442": {
+   "registros": 289,
+   "especies": 64,
+   "dias": 24
+  },
+  "-72.85214,-41.50192": {
+   "registros": 507,
+   "especies": 72,
+   "dias": 41
+  },
+  "-72.85378,-41.49092": {
+   "registros": 179,
+   "especies": 47,
+   "dias": 17
+  },
+  "-72.85388,-41.49854": {
+   "registros": 3897,
+   "especies": 98,
+   "dias": 249
+  },
+  "-72.85487,-41.49611": {
+   "registros": 3973,
+   "especies": 101,
+   "dias": 256
+  },
+  "-72.85514,-41.4937": {
+   "registros": 340,
+   "especies": 59,
+   "dias": 34
+  },
+  "-72.85679,-41.49181": {
+   "registros": 4611,
+   "especies": 105,
+   "dias": 307
+  },
+  "-72.85708,-41.48815": {
+   "registros": 4162,
+   "especies": 96,
+   "dias": 290
+  },
+  "-72.86002,-41.48987": {
+   "registros": 5075,
+   "especies": 108,
+   "dias": 326
+  },
+  "-72.86327,-41.48824": {
+   "registros": 4898,
+   "especies": 102,
+   "dias": 324
+  },
+  "-72.86795,-41.4884": {
+   "registros": 1611,
+   "especies": 95,
+   "dias": 114
+  },
+  "-72.87018,-41.49018": {
+   "registros": 1393,
+   "especies": 91,
+   "dias": 95
+  },
+  "-72.87244,-41.49198": {
+   "registros": 1308,
+   "especies": 92,
+   "dias": 90
+  },
+  "-72.87405,-41.46545": {
+   "registros": 9,
+   "especies": 8,
+   "dias": 2
+  },
+  "-72.87406,-41.46226": {
+   "registros": 21,
+   "especies": 14,
+   "dias": 3
+  },
+  "-72.87459,-41.46781": {
+   "registros": 152,
+   "especies": 45,
+   "dias": 13
+  },
+  "-72.87478,-41.49341": {
+   "registros": 259,
+   "especies": 58,
+   "dias": 22
+  },
+  "-72.8764,-41.49655": {
+   "registros": 267,
+   "especies": 49,
+   "dias": 22
+  },
+  "-72.87655,-41.45593": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.88035,-41.49843": {
+   "registros": 294,
+   "especies": 56,
+   "dias": 21
+  },
+  "-72.88193,-41.45603": {
+   "registros": 23,
+   "especies": 16,
+   "dias": 2
+  },
+  "-72.88328,-41.39853": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.88526,-41.40202": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.88568,-41.49926": {
+   "registros": 617,
+   "especies": 82,
+   "dias": 45
+  },
+  "-72.88636,-41.45608": {
+   "registros": 40,
+   "especies": 19,
+   "dias": 5
+  },
+  "-72.88654,-41.39954": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.88758,-41.49746": {
+   "registros": 675,
+   "especies": 85,
+   "dias": 48
+  },
+  "-72.88783,-41.39706": {
+   "registros": 166,
+   "especies": 31,
+   "dias": 15
+  },
+  "-72.88799,-39.22355": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.88799,-40.96968": {
+   "registros": 112,
+   "especies": 36,
+   "dias": 11
+  },
+  "-72.88927,-41.45556": {
+   "registros": 76,
+   "especies": 25,
+   "dias": 10
+  },
+  "-72.88967,-41.49556": {
+   "registros": 2184,
+   "especies": 85,
+   "dias": 199
+  },
+  "-72.89198,-41.41542": {
+   "registros": 39,
+   "especies": 23,
+   "dias": 6
+  },
+  "-72.89235,-39.2228": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.89239,-41.45507": {
+   "registros": 57,
+   "especies": 24,
+   "dias": 10
+  },
+  "-72.89265,-41.40822": {
+   "registros": 1,
+   "especies": 1,
+   "dias": 1
+  },
+  "-72.8927,-41.46443": {
+   "registros": 2175,
+   "especies": 80,
+   "dias": 147
+  },
+  "-72.89325,-41.41753": {
+   "registros": 33,
+   "especies": 24,
+   "dias": 6
+  },
+  "-72.89373,-41.46209": {
+   "registros": 2207,
+   "especies": 80,
+   "dias": 152
+  },
+  "-72.89379,-41.4575": {
+   "registros": 28,
+   "especies": 22,
+   "dias": 8
+  },
+  "-72.89422,-41.41121": {
+   "registros": 13,
+   "especies": 12,
+   "dias": 3
+  },
+  "-72.89441,-41.40562": {
+   "registros": 2,
+   "especies": 2,
+   "dias": 1
+  },
+  "-72.89515,-39.22201": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.89531,-41.45462": {
+   "registros": 58,
+   "especies": 25,
+   "dias": 11
+  },
+  "-72.89562,-41.40879": {
+   "registros": 3,
+   "especies": 3,
+   "dias": 2
+  },
+  "-72.89583,-41.45952": {
+   "registros": 45,
+   "especies": 18,
+   "dias": 12
+  },
+  "-72.89589,-41.39364": {
+   "registros": 19,
+   "especies": 13,
+   "dias": 4
+  },
+  "-72.8959,-41.42077": {
+   "registros": 94,
+   "especies": 45,
+   "dias": 18
+  },
+  "-72.8975,-41.40692": {
+   "registros": 256,
+   "especies": 49,
+   "dias": 26
+  },
+  "-72.89751,-41.4002": {
+   "registros": 1,
+   "especies": 1,
+   "dias": 1
+  },
+  "-72.89854,-39.22274": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.8988,-41.39813": {
+   "registros": 9,
+   "especies": 6,
+   "dias": 3
+  },
+  "-72.89919,-41.39469": {
+   "registros": 19,
+   "especies": 12,
+   "dias": 4
+  },
+  "-72.89965,-41.46361": {
+   "registros": 2147,
+   "especies": 67,
+   "dias": 178
+  },
+  "-72.89979,-41.4093": {
+   "registros": 2,
+   "especies": 2,
+   "dias": 1
+  },
+  "-72.8999,-41.40548": {
+   "registros": 256,
+   "especies": 49,
+   "dias": 26
+  },
+  "-72.90138,-41.41359": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.90138,-41.46146": {
+   "registros": 2157,
+   "especies": 67,
+   "dias": 179
+  },
+  "-72.90154,-41.40151": {
+   "registros": 2,
+   "especies": 1,
+   "dias": 2
+  },
+  "-72.90205,-41.40726": {
+   "registros": 256,
+   "especies": 49,
+   "dias": 26
+  },
+  "-72.90248,-39.22206": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.90262,-41.46424": {
+   "registros": 2256,
+   "especies": 68,
+   "dias": 186
+  },
+  "-72.90324,-41.41544": {
+   "registros": 278,
+   "especies": 54,
+   "dias": 36
+  },
+  "-72.90355,-41.40504": {
+   "registros": 255,
+   "especies": 49,
+   "dias": 26
+  },
+  "-72.9047,-41.46149": {
+   "registros": 2285,
+   "especies": 67,
+   "dias": 192
+  },
+  "-72.90491,-39.2234": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.90547,-41.417": {
+   "registros": 392,
+   "especies": 54,
+   "dias": 56
+  },
+  "-72.90815,-39.22298": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.93201,-39.20929": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.93426,-39.20734": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.93661,-39.20563": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.93775,-39.20355": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.93852,-39.20106": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.94029,-41.4484": {
+   "registros": 3294,
+   "especies": 68,
+   "dias": 348
+  },
+  "-72.94089,-39.19957": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.94224,-41.45129": {
+   "registros": 2536,
+   "especies": 54,
+   "dias": 360
+  },
+  "-72.94391,-41.44597": {
+   "registros": 1229,
+   "especies": 62,
+   "dias": 103
+  },
+  "-72.9461,-39.1958": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.94612,-41.45175": {
+   "registros": 2456,
+   "especies": 50,
+   "dias": 352
+  },
+  "-72.9477,-41.44562": {
+   "registros": 16,
+   "especies": 10,
+   "dias": 5
+  },
+  "-72.949,-41.45089": {
+   "registros": 95,
+   "especies": 25,
+   "dias": 19
+  },
+  "-72.94911,-39.19446": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.95158,-41.32747": {
+   "registros": 161,
+   "especies": 40,
+   "dias": 23
+  },
+  "-72.95263,-41.32489": {
+   "registros": 1471,
+   "especies": 69,
+   "dias": 123
+  },
+  "-72.95279,-41.44909": {
+   "registros": 54,
+   "especies": 26,
+   "dias": 16
+  },
+  "-72.95798,-41.3281": {
+   "registros": 4216,
+   "especies": 87,
+   "dias": 409
+  },
+  "-72.96908,-39.1842": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.97218,-39.18324": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.97494,-39.18231": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.97916,-39.18004": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-72.98752,-41.31691": {
+   "registros": 5393,
+   "especies": 110,
+   "dias": 658
+  },
+  "-72.99115,-41.31645": {
+   "registros": 2372,
+   "especies": 55,
+   "dias": 388
+  },
+  "-72.99391,-41.31513": {
+   "registros": 1067,
+   "especies": 47,
+   "dias": 177
+  },
+  "-72.99631,-39.17372": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.0027,-41.26262": {
+   "registros": 12845,
+   "especies": 107,
+   "dias": 606
+  },
+  "-73.00299,-41.26036": {
+   "registros": 14021,
+   "especies": 105,
+   "dias": 690
+  },
+  "-73.00782,-41.25837": {
+   "registros": 5991,
+   "especies": 100,
+   "dias": 520
+  },
+  "-73.00905,-41.25624": {
+   "registros": 5879,
+   "especies": 95,
+   "dias": 556
+  },
+  "-73.00966,-39.16616": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.01076,-41.25921": {
+   "registros": 1335,
+   "especies": 83,
+   "dias": 139
+  },
+  "-73.01238,-39.16711": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.01398,-41.2678": {
+   "registros": 23,
+   "especies": 20,
+   "dias": 3
+  },
+  "-73.01648,-39.1669": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.01786,-39.16423": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.02057,-39.16329": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.02427,-41.33553": {
+   "registros": 106,
+   "especies": 43,
+   "dias": 10
+  },
+  "-73.02439,-41.33322": {
+   "registros": 97,
+   "especies": 40,
+   "dias": 8
+  },
+  "-73.02474,-41.33853": {
+   "registros": 15,
+   "especies": 9,
+   "dias": 7
+  },
+  "-73.02616,-41.34242": {
+   "registros": 18,
+   "especies": 9,
+   "dias": 9
+  },
+  "-73.02802,-41.34445": {
+   "registros": 28,
+   "especies": 20,
+   "dias": 8
+  },
+  "-73.03123,-41.34585": {
+   "registros": 27,
+   "especies": 21,
+   "dias": 7
+  },
+  "-73.03214,-41.32518": {
+   "registros": 562,
+   "especies": 62,
+   "dias": 57
+  },
+  "-73.03388,-39.16278": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.03694,-39.16236": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.04113,-39.1604": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.04347,-39.159": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.04661,-39.15875": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.04817,-41.3593": {
+   "registros": 691,
+   "especies": 92,
+   "dias": 67
+  },
+  "-73.04881,-39.15606": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.04892,-39.16413": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.04996,-41.36123": {
+   "registros": 663,
+   "especies": 91,
+   "dias": 60
+  },
+  "-73.05173,-39.1545": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.05741,-41.31289": {
+   "registros": 24,
+   "especies": 22,
+   "dias": 4
+  },
+  "-73.05825,-39.15216": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.06203,-39.15084": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.06402,-41.3601": {
+   "registros": 27,
+   "especies": 20,
+   "dias": 5
+  },
+  "-73.06938,-41.36205": {
+   "registros": 43,
+   "especies": 27,
+   "dias": 6
+  },
+  "-73.07102,-39.148": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.07185,-41.36333": {
+   "registros": 41,
+   "especies": 26,
+   "dias": 5
+  },
+  "-73.07416,-39.14875": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.07666,-41.36641": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.07736,-39.14775": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.07899,-41.36867": {
+   "registros": 44,
+   "especies": 27,
+   "dias": 5
+  },
+  "-73.08449,-39.14706": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.08499,-41.37711": {
+   "registros": 41,
+   "especies": 27,
+   "dias": 2
+  },
+  "-73.10424,-40.60065": {
+   "registros": 270,
+   "especies": 52,
+   "dias": 37
+  },
+  "-73.10786,-40.60071": {
+   "registros": 737,
+   "especies": 61,
+   "dias": 40
+  },
+  "-73.11091,-40.59912": {
+   "registros": 1377,
+   "especies": 58,
+   "dias": 139
+  },
+  "-73.115,-40.59836": {
+   "registros": 219,
+   "especies": 46,
+   "dias": 18
+  },
+  "-73.11637,-40.60129": {
+   "registros": 195,
+   "especies": 46,
+   "dias": 14
+  },
+  "-73.11964,-40.60013": {
+   "registros": 325,
+   "especies": 50,
+   "dias": 31
+  },
+  "-73.12138,-40.60514": {
+   "registros": 138,
+   "especies": 33,
+   "dias": 46
+  },
+  "-73.12224,-39.23647": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.12465,-39.59683": {
+   "registros": 11,
+   "especies": 10,
+   "dias": 3
+  },
+  "-73.12466,-41.77889": {
+   "registros": 112,
+   "especies": 43,
+   "dias": 10
+  },
+  "-73.1248,-39.23481": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.12485,-41.77528": {
+   "registros": 187,
+   "especies": 57,
+   "dias": 13
+  },
+  "-73.12544,-41.77279": {
+   "registros": 174,
+   "especies": 48,
+   "dias": 16
+  },
+  "-73.12576,-39.59896": {
+   "registros": 11,
+   "especies": 10,
+   "dias": 3
+  },
+  "-73.12624,-41.76999": {
+   "registros": 182,
+   "especies": 37,
+   "dias": 22
+  },
+  "-73.1269,-41.77733": {
+   "registros": 181,
+   "especies": 55,
+   "dias": 16
+  },
+  "-73.12781,-39.2351": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.12816,-39.92255": {
+   "registros": 36,
+   "especies": 25,
+   "dias": 7
+  },
+  "-73.12928,-39.9297": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.12952,-40.59922": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.12967,-41.76758": {
+   "registros": 247,
+   "especies": 49,
+   "dias": 29
+  },
+  "-73.13004,-39.23361": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.13169,-39.93125": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.13301,-41.39862": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.13329,-39.23097": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.13374,-41.7679": {
+   "registros": 186,
+   "especies": 46,
+   "dias": 16
+  },
+  "-73.13419,-39.60705": {
+   "registros": 38,
+   "especies": 27,
+   "dias": 2
+  },
+  "-73.13439,-39.93298": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.13451,-39.88536": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.13494,-41.76558": {
+   "registros": 521,
+   "especies": 56,
+   "dias": 46
+  },
+  "-73.13586,-39.22958": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.13661,-41.76882": {
+   "registros": 200,
+   "especies": 51,
+   "dias": 9
+  },
+  "-73.13703,-41.78402": {
+   "registros": 18,
+   "especies": 10,
+   "dias": 3
+  },
+  "-73.13743,-39.94072": {
+   "registros": 16,
+   "especies": 16,
+   "dias": 2
+  },
+  "-73.13871,-39.88758": {
+   "registros": 67,
+   "especies": 37,
+   "dias": 4
+  },
+  "-73.13929,-41.77017": {
+   "registros": 59,
+   "especies": 37,
+   "dias": 3
+  },
+  "-73.13943,-39.88502": {
+   "registros": 16,
+   "especies": 13,
+   "dias": 2
+  },
+  "-73.1396,-40.59157": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.13961,-41.76683": {
+   "registros": 157,
+   "especies": 52,
+   "dias": 10
+  },
+  "-73.13972,-40.58753": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.13985,-40.59395": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.14027,-39.94239": {
+   "registros": 16,
+   "especies": 16,
+   "dias": 2
+  },
+  "-73.14034,-41.77255": {
+   "registros": 33,
+   "especies": 24,
+   "dias": 3
+  },
+  "-73.14051,-39.89104": {
+   "registros": 69,
+   "especies": 36,
+   "dias": 3
+  },
+  "-73.141,-39.61136": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.14138,-40.58971": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.14266,-41.76689": {
+   "registros": 87,
+   "especies": 42,
+   "dias": 5
+  },
+  "-73.14329,-39.89258": {
+   "registros": 82,
+   "especies": 39,
+   "dias": 4
+  },
+  "-73.1435,-39.61261": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.14502,-41.78034": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.14528,-41.76372": {
+   "registros": 220,
+   "especies": 50,
+   "dias": 13
+  },
+  "-73.14558,-41.78364": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.14598,-39.89534": {
+   "registros": 28,
+   "especies": 21,
+   "dias": 2
+  },
+  "-73.14624,-41.76659": {
+   "registros": 34,
+   "especies": 22,
+   "dias": 2
+  },
+  "-73.14638,-39.61352": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.14678,-41.78598": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.14838,-41.76261": {
+   "registros": 248,
+   "especies": 52,
+   "dias": 15
+  },
+  "-73.14963,-41.78922": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.14996,-40.90722": {
+   "registros": 52,
+   "especies": 20,
+   "dias": 18
+  },
+  "-73.15031,-39.61469": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.15032,-41.79572": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.15108,-41.7616": {
+   "registros": 248,
+   "especies": 52,
+   "dias": 15
+  },
+  "-73.15109,-40.90507": {
+   "registros": 52,
+   "especies": 20,
+   "dias": 18
+  },
+  "-73.15182,-39.60479": {
+   "registros": 136,
+   "especies": 46,
+   "dias": 11
+  },
+  "-73.15283,-41.79897": {
+   "registros": 82,
+   "especies": 27,
+   "dias": 8
+  },
+  "-73.1534,-41.76744": {
+   "registros": 1,
+   "especies": 1,
+   "dias": 1
+  },
+  "-73.15446,-40.91035": {
+   "registros": 47,
+   "especies": 8,
+   "dias": 7
+  },
+  "-73.15479,-39.60414": {
+   "registros": 124,
+   "especies": 46,
+   "dias": 10
+  },
+  "-73.15491,-40.90429": {
+   "registros": 39,
+   "especies": 18,
+   "dias": 13
+  },
+  "-73.15537,-41.80657": {
+   "registros": 960,
+   "especies": 68,
+   "dias": 88
+  },
+  "-73.15551,-41.79472": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.15622,-40.90757": {
+   "registros": 16,
+   "especies": 13,
+   "dias": 4
+  },
+  "-73.15631,-39.88347": {
+   "registros": 65,
+   "especies": 45,
+   "dias": 7
+  },
+  "-73.15669,-39.8772": {
+   "registros": 134,
+   "especies": 59,
+   "dias": 11
+  },
+  "-73.15734,-39.62253": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.1574,-39.88022": {
+   "registros": 100,
+   "especies": 52,
+   "dias": 12
+  },
+  "-73.15779,-40.90309": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.15783,-39.60404": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.15806,-41.79809": {
+   "registros": 74,
+   "especies": 26,
+   "dias": 7
+  },
+  "-73.15831,-41.77421": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.15875,-39.87518": {
+   "registros": 1015,
+   "especies": 91,
+   "dias": 112
+  },
+  "-73.15945,-39.87285": {
+   "registros": 987,
+   "especies": 91,
+   "dias": 109
+  },
+  "-73.1605,-39.87063": {
+   "registros": 49,
+   "especies": 33,
+   "dias": 4
+  },
+  "-73.16092,-39.60453": {
+   "registros": 7,
+   "especies": 7,
+   "dias": 1
+  },
+  "-73.1634,-41.8061": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.16383,-39.60506": {
+   "registros": 67,
+   "especies": 35,
+   "dias": 7
+  },
+  "-73.16425,-39.87054": {
+   "registros": 3,
+   "especies": 3,
+   "dias": 2
+  },
+  "-73.16532,-40.89817": {
+   "registros": 5,
+   "especies": 4,
+   "dias": 1
+  },
+  "-73.16611,-41.80518": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.16685,-39.6048": {
+   "registros": 64,
+   "especies": 31,
+   "dias": 7
+  },
+  "-73.17021,-41.80428": {
+   "registros": 2,
+   "especies": 2,
+   "dias": 1
+  },
+  "-73.17062,-39.60705": {
+   "registros": 64,
+   "especies": 31,
+   "dias": 7
+  },
+  "-73.17154,-41.79892": {
+   "registros": 2,
+   "especies": 2,
+   "dias": 1
+  },
+  "-73.17343,-39.87304": {
+   "registros": 10,
+   "especies": 9,
+   "dias": 1
+  },
+  "-73.17457,-41.80518": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.17493,-39.6082": {
+   "registros": 14,
+   "especies": 11,
+   "dias": 3
+  },
+  "-73.17623,-41.39209": {
+   "registros": 119,
+   "especies": 46,
+   "dias": 11
+  },
+  "-73.17649,-39.61037": {
+   "registros": 14,
+   "especies": 11,
+   "dias": 3
+  },
+  "-73.17677,-39.87203": {
+   "registros": 21,
+   "especies": 15,
+   "dias": 2
+  },
+  "-73.17706,-39.6127": {
+   "registros": 14,
+   "especies": 11,
+   "dias": 3
+  },
+  "-73.1781,-39.61487": {
+   "registros": 29,
+   "especies": 21,
+   "dias": 2
+  },
+  "-73.17851,-39.36887": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.17859,-39.61725": {
+   "registros": 31,
+   "especies": 22,
+   "dias": 3
+  },
+  "-73.17898,-39.86967": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.17924,-39.88395": {
+   "registros": 38,
+   "especies": 23,
+   "dias": 4
+  },
+  "-73.17986,-39.36463": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.18135,-39.88566": {
+   "registros": 38,
+   "especies": 23,
+   "dias": 4
+  },
+  "-73.18245,-39.87602": {
+   "registros": 14,
+   "especies": 11,
+   "dias": 2
+  },
+  "-73.18293,-39.6196": {
+   "registros": 2,
+   "especies": 2,
+   "dias": 1
+  },
+  "-73.18304,-39.36731": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.18306,-39.36483": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.18333,-39.62183": {
+   "registros": 21,
+   "especies": 19,
+   "dias": 2
+  },
+  "-73.18352,-41.79469": {
+   "registros": 80,
+   "especies": 31,
+   "dias": 10
+  },
+  "-73.18399,-41.79706": {
+   "registros": 405,
+   "especies": 66,
+   "dias": 50
+  },
+  "-73.18464,-41.8008": {
+   "registros": 280,
+   "especies": 57,
+   "dias": 25
+  },
+  "-73.1851,-39.87182": {
+   "registros": 3,
+   "especies": 3,
+   "dias": 1
+  },
+  "-73.18524,-39.36147": {
+   "registros": 66,
+   "especies": 38,
+   "dias": 7
+  },
+  "-73.18586,-39.87532": {
+   "registros": 3,
+   "especies": 3,
+   "dias": 1
+  },
+  "-73.18647,-41.79876": {
+   "registros": 306,
+   "especies": 58,
+   "dias": 30
+  },
+  "-73.18681,-41.79483": {
+   "registros": 109,
+   "especies": 39,
+   "dias": 14
+  },
+  "-73.18731,-39.62325": {
+   "registros": 19,
+   "especies": 18,
+   "dias": 1
+  },
+  "-73.18879,-39.38947": {
+   "registros": 4,
+   "especies": 3,
+   "dias": 2
+  },
+  "-73.18996,-39.38513": {
+   "registros": 4,
+   "especies": 3,
+   "dias": 2
+  },
+  "-73.19022,-39.38276": {
+   "registros": 22,
+   "especies": 18,
+   "dias": 2
+  },
+  "-73.19055,-39.38013": {
+   "registros": 179,
+   "especies": 58,
+   "dias": 9
+  },
+  "-73.19062,-39.39397": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.1919,-41.3878": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.19429,-39.39332": {
+   "registros": 142,
+   "especies": 41,
+   "dias": 14
+  },
+  "-73.19612,-39.86559": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.19692,-39.39135": {
+   "registros": 168,
+   "especies": 45,
+   "dias": 18
+  },
+  "-73.1974,-39.39415": {
+   "registros": 369,
+   "especies": 65,
+   "dias": 26
+  },
+  "-73.19772,-39.73026": {
+   "registros": 49,
+   "especies": 32,
+   "dias": 5
+  },
+  "-73.19817,-39.38764": {
+   "registros": 101,
+   "especies": 38,
+   "dias": 10
+  },
+  "-73.19831,-39.39775": {
+   "registros": 526,
+   "especies": 75,
+   "dias": 27
+  },
+  "-73.19874,-41.39622": {
+   "registros": 25,
+   "especies": 20,
+   "dias": 4
+  },
+  "-73.19878,-39.36217": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.20039,-39.39589": {
+   "registros": 563,
+   "especies": 74,
+   "dias": 29
+  },
+  "-73.2008,-39.36052": {
+   "registros": 1,
+   "especies": 1,
+   "dias": 1
+  },
+  "-73.20913,-39.84394": {
+   "registros": 19,
+   "especies": 13,
+   "dias": 6
+  },
+  "-73.21,-39.84155": {
+   "registros": 11,
+   "especies": 7,
+   "dias": 4
+  },
+  "-73.21172,-39.84511": {
+   "registros": 3,
+   "especies": 2,
+   "dias": 1
+  },
+  "-73.21266,-39.84825": {
+   "registros": 18,
+   "especies": 13,
+   "dias": 3
+  },
+  "-73.21488,-39.84981": {
+   "registros": 18,
+   "especies": 13,
+   "dias": 3
+  },
+  "-73.21658,-39.85515": {
+   "registros": 81,
+   "especies": 45,
+   "dias": 3
+  },
+  "-73.21741,-39.85129": {
+   "registros": 96,
+   "especies": 45,
+   "dias": 5
+  },
+  "-73.21776,-39.84896": {
+   "registros": 20,
+   "especies": 15,
+   "dias": 3
+  },
+  "-73.21812,-39.87208": {
+   "registros": 4,
+   "especies": 4,
+   "dias": 1
+  },
+  "-73.21859,-39.87603": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.21917,-39.88343": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.21926,-39.8785": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.21944,-39.84307": {
+   "registros": 23,
+   "especies": 18,
+   "dias": 4
+  },
+  "-73.22019,-39.88069": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.22048,-39.83945": {
+   "registros": 807,
+   "especies": 51,
+   "dias": 67
+  },
+  "-73.22057,-39.85175": {
+   "registros": 107,
+   "especies": 47,
+   "dias": 7
+  },
+  "-73.22066,-39.85541": {
+   "registros": 102,
+   "especies": 47,
+   "dias": 6
+  },
+  "-73.22154,-39.84483": {
+   "registros": 23,
+   "especies": 18,
+   "dias": 4
+  },
+  "-73.22173,-39.84149": {
+   "registros": 793,
+   "especies": 50,
+   "dias": 65
+  },
+  "-73.22252,-39.88255": {
+   "registros": 46,
+   "especies": 29,
+   "dias": 3
+  },
+  "-73.22253,-39.85361": {
+   "registros": 86,
+   "especies": 43,
+   "dias": 5
+  },
+  "-73.22382,-39.84803": {
+   "registros": 21,
+   "especies": 16,
+   "dias": 3
+  },
+  "-73.224,-39.84346": {
+   "registros": 790,
+   "especies": 50,
+   "dias": 65
+  },
+  "-73.22415,-39.84": {
+   "registros": 858,
+   "especies": 50,
+   "dias": 77
+  },
+  "-73.22471,-39.84574": {
+   "registros": 15,
+   "especies": 11,
+   "dias": 3
+  },
+  "-73.22499,-39.85743": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.2257,-39.83493": {
+   "registros": 1413,
+   "especies": 61,
+   "dias": 152
+  },
+  "-73.22577,-39.83773": {
+   "registros": 1912,
+   "especies": 64,
+   "dias": 178
+  },
+  "-73.22586,-39.82755": {
+   "registros": 112,
+   "especies": 32,
+   "dias": 27
+  },
+  "-73.22591,-39.83424": {
+   "registros": 1448,
+   "especies": 61,
+   "dias": 152
+  },
+  "-73.22599,-39.84991": {
+   "registros": 1244,
+   "especies": 60,
+   "dias": 105
+  },
+  "-73.22625,-39.84164": {
+   "registros": 777,
+   "especies": 50,
+   "dias": 64
+  },
+  "-73.22668,-39.83734": {
+   "registros": 1913,
+   "especies": 64,
+   "dias": 179
+  },
+  "-73.22763,-39.82549": {
+   "registros": 106,
+   "especies": 37,
+   "dias": 28
+  },
+  "-73.22769,-39.84672": {
+   "registros": 1259,
+   "especies": 60,
+   "dias": 108
+  },
+  "-73.22778,-39.83602": {
+   "registros": 1400,
+   "especies": 61,
+   "dias": 152
+  },
+  "-73.22797,-39.82994": {
+   "registros": 170,
+   "especies": 35,
+   "dias": 30
+  },
+  "-73.22811,-39.83217": {
+   "registros": 427,
+   "especies": 45,
+   "dias": 52
+  },
+  "-73.22814,-39.83256": {
+   "registros": 1359,
+   "especies": 61,
+   "dias": 144
+  },
+  "-73.22818,-41.42815": {
+   "registros": 7,
+   "especies": 7,
+   "dias": 1
+  },
+  "-73.22856,-39.82987": {
+   "registros": 171,
+   "especies": 36,
+   "dias": 31
+  },
+  "-73.2292,-39.85001": {
+   "registros": 1247,
+   "especies": 60,
+   "dias": 108
+  },
+  "-73.22943,-39.83477": {
+   "registros": 1433,
+   "especies": 62,
+   "dias": 154
+  },
+  "-73.23006,-39.87497": {
+   "registros": 938,
+   "especies": 84,
+   "dias": 30
+  },
+  "-73.23049,-39.82665": {
+   "registros": 37,
+   "especies": 16,
+   "dias": 15
+  },
+  "-73.23071,-39.83332": {
+   "registros": 376,
+   "especies": 43,
+   "dias": 43
+  },
+  "-73.23087,-39.8433": {
+   "registros": 35,
+   "especies": 18,
+   "dias": 9
+  },
+  "-73.23166,-39.83316": {
+   "registros": 189,
+   "especies": 38,
+   "dias": 25
+  },
+  "-73.23181,-39.84858": {
+   "registros": 1269,
+   "especies": 60,
+   "dias": 111
+  },
+  "-73.23192,-39.84619": {
+   "registros": 37,
+   "especies": 23,
+   "dias": 11
+  },
+  "-73.23205,-39.86481": {
+   "registros": 113,
+   "especies": 43,
+   "dias": 14
+  },
+  "-73.23236,-39.85496": {
+   "registros": 4216,
+   "especies": 93,
+   "dias": 261
+  },
+  "-73.23246,-39.83904": {
+   "registros": 15,
+   "especies": 12,
+   "dias": 4
+  },
+  "-73.23385,-39.85206": {
+   "registros": 639,
+   "especies": 62,
+   "dias": 48
+  },
+  "-73.23422,-39.84091": {
+   "registros": 112,
+   "especies": 42,
+   "dias": 16
+  },
+  "-73.23459,-39.84772": {
+   "registros": 142,
+   "especies": 46,
+   "dias": 23
+  },
+  "-73.23477,-39.84477": {
+   "registros": 189,
+   "especies": 47,
+   "dias": 30
+  },
+  "-73.23578,-39.8443": {
+   "registros": 342,
+   "especies": 52,
+   "dias": 70
+  },
+  "-73.23682,-39.85354": {
+   "registros": 1399,
+   "especies": 76,
+   "dias": 88
+  },
+  "-73.23686,-39.84211": {
+   "registros": 431,
+   "especies": 51,
+   "dias": 71
+  },
+  "-73.23713,-39.83897": {
+   "registros": 326,
+   "especies": 51,
+   "dias": 31
+  },
+  "-73.23784,-39.84539": {
+   "registros": 409,
+   "especies": 51,
+   "dias": 82
+  },
+  "-73.23814,-39.87904": {
+   "registros": 421,
+   "especies": 62,
+   "dias": 29
+  },
+  "-73.23815,-39.856": {
+   "registros": 5800,
+   "especies": 98,
+   "dias": 308
+  },
+  "-73.23838,-39.85114": {
+   "registros": 113,
+   "especies": 37,
+   "dias": 12
+  },
+  "-73.23865,-39.84778": {
+   "registros": 200,
+   "especies": 44,
+   "dias": 26
+  },
+  "-73.23912,-39.86629": {
+   "registros": 2465,
+   "especies": 85,
+   "dias": 174
+  },
+  "-73.24003,-39.84088": {
+   "registros": 2586,
+   "especies": 72,
+   "dias": 266
+  },
+  "-73.24012,-39.83531": {
+   "registros": 182,
+   "especies": 35,
+   "dias": 37
+  },
+  "-73.24102,-39.84976": {
+   "registros": 124,
+   "especies": 42,
+   "dias": 18
+  },
+  "-73.24116,-39.84427": {
+   "registros": 362,
+   "especies": 49,
+   "dias": 72
+  },
+  "-73.24117,-39.8559": {
+   "registros": 1921,
+   "especies": 80,
+   "dias": 103
+  },
+  "-73.24171,-39.83849": {
+   "registros": 2482,
+   "especies": 71,
+   "dias": 239
+  },
+  "-73.24243,-39.87222": {
+   "registros": 236,
+   "especies": 64,
+   "dias": 16
+  },
+  "-73.24286,-39.86509": {
+   "registros": 2399,
+   "especies": 85,
+   "dias": 167
+  },
+  "-73.24301,-39.84106": {
+   "registros": 2474,
+   "especies": 71,
+   "dias": 259
+  },
+  "-73.24304,-39.85361": {
+   "registros": 362,
+   "especies": 49,
+   "dias": 36
+  },
+  "-73.24343,-39.86973": {
+   "registros": 39,
+   "especies": 27,
+   "dias": 3
+  },
+  "-73.24403,-39.83571": {
+   "registros": 718,
+   "especies": 57,
+   "dias": 95
+  },
+  "-73.24419,-39.84966": {
+   "registros": 14,
+   "especies": 13,
+   "dias": 5
+  },
+  "-73.24425,-39.84389": {
+   "registros": 134,
+   "especies": 35,
+   "dias": 21
+  },
+  "-73.24434,-39.82898": {
+   "registros": 890,
+   "especies": 75,
+   "dias": 84
+  },
+  "-73.24521,-39.83266": {
+   "registros": 420,
+   "especies": 59,
+   "dias": 57
+  },
+  "-73.24542,-39.8555": {
+   "registros": 385,
+   "especies": 52,
+   "dias": 37
+  },
+  "-73.24561,-39.83848": {
+   "registros": 2621,
+   "especies": 72,
+   "dias": 265
+  },
+  "-73.2458,-39.85275": {
+   "registros": 359,
+   "especies": 50,
+   "dias": 37
+  },
+  "-73.24586,-39.87309": {
+   "registros": 243,
+   "especies": 64,
+   "dias": 17
+  },
+  "-73.24657,-39.86955": {
+   "registros": 19,
+   "especies": 18,
+   "dias": 2
+  },
+  "-73.24714,-39.83011": {
+   "registros": 581,
+   "especies": 65,
+   "dias": 65
+  },
+  "-73.24728,-39.77063": {
+   "registros": 26,
+   "especies": 25,
+   "dias": 1
+  },
+  "-73.24739,-39.84382": {
+   "registros": 60,
+   "especies": 27,
+   "dias": 11
+  },
+  "-73.24786,-39.83383": {
+   "registros": 728,
+   "especies": 61,
+   "dias": 113
+  },
+  "-73.24786,-39.84007": {
+   "registros": 2173,
+   "especies": 71,
+   "dias": 213
+  },
+  "-73.24796,-39.84236": {
+   "registros": 2183,
+   "especies": 69,
+   "dias": 212
+  },
+  "-73.24817,-39.77462": {
+   "registros": 39,
+   "especies": 27,
+   "dias": 3
+  },
+  "-73.24845,-38.901": {
+   "registros": 365,
+   "especies": 56,
+   "dias": 15
+  },
+  "-73.249,-39.83591": {
+   "registros": 638,
+   "especies": 58,
+   "dias": 107
+  },
+  "-73.24906,-39.86881": {
+   "registros": 18,
+   "especies": 17,
+   "dias": 1
+  },
+  "-73.24929,-41.46078": {
+   "registros": 51,
+   "especies": 28,
+   "dias": 5
+  },
+  "-73.24938,-39.83189": {
+   "registros": 926,
+   "especies": 64,
+   "dias": 104
+  },
+  "-73.24946,-41.45851": {
+   "registros": 50,
+   "especies": 28,
+   "dias": 4
+  },
+  "-73.24957,-39.86777": {
+   "registros": 18,
+   "especies": 17,
+   "dias": 1
+  },
+  "-73.25092,-39.84426": {
+   "registros": 53,
+   "especies": 27,
+   "dias": 11
+  },
+  "-73.2512,-38.8999": {
+   "registros": 409,
+   "especies": 60,
+   "dias": 18
+  },
+  "-73.25124,-39.85457": {
+   "registros": 129,
+   "especies": 43,
+   "dias": 4
+  },
+  "-73.25127,-39.85412": {
+   "registros": 132,
+   "especies": 44,
+   "dias": 6
+  },
+  "-73.25141,-39.80923": {
+   "registros": 5878,
+   "especies": 88,
+   "dias": 761
+  },
+  "-73.2518,-39.83436": {
+   "registros": 1045,
+   "especies": 68,
+   "dias": 127
+  },
+  "-73.25212,-39.85218": {
+   "registros": 51,
+   "especies": 38,
+   "dias": 5
+  },
+  "-73.25238,-39.80191": {
+   "registros": 5754,
+   "especies": 93,
+   "dias": 654
+  },
+  "-73.25245,-39.85195": {
+   "registros": 52,
+   "especies": 38,
+   "dias": 6
+  },
+  "-73.25247,-41.45872": {
+   "registros": 39,
+   "especies": 28,
+   "dias": 2
+  },
+  "-73.25378,-39.81342": {
+   "registros": 2179,
+   "especies": 79,
+   "dias": 337
+  },
+  "-73.25379,-39.84582": {
+   "registros": 336,
+   "especies": 61,
+   "dias": 43
+  },
+  "-73.25383,-39.77964": {
+   "registros": 446,
+   "especies": 62,
+   "dias": 31
+  },
+  "-73.25387,-39.81567": {
+   "registros": 3595,
+   "especies": 76,
+   "dias": 472
+  },
+  "-73.25433,-38.90022": {
+   "registros": 978,
+   "especies": 77,
+   "dias": 54
+  },
+  "-73.25437,-41.45469": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.25441,-39.84809": {
+   "registros": 374,
+   "especies": 66,
+   "dias": 45
+  },
+  "-73.25556,-39.80805": {
+   "registros": 18175,
+   "especies": 99,
+   "dias": 1000
+  },
+  "-73.25574,-39.80335": {
+   "registros": 5542,
+   "especies": 89,
+   "dias": 549
+  },
+  "-73.25614,-39.81029": {
+   "registros": 15745,
+   "especies": 97,
+   "dias": 1000
+  },
+  "-73.25617,-41.46188": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.25628,-39.84445": {
+   "registros": 316,
+   "especies": 61,
+   "dias": 38
+  },
+  "-73.25637,-39.81994": {
+   "registros": 11981,
+   "especies": 83,
+   "dias": 1000
+  },
+  "-73.25655,-39.8171": {
+   "registros": 12376,
+   "especies": 89,
+   "dias": 1000
+  },
+  "-73.25658,-39.84219": {
+   "registros": 445,
+   "especies": 60,
+   "dias": 37
+  },
+  "-73.25665,-39.8499": {
+   "registros": 115,
+   "especies": 52,
+   "dias": 17
+  },
+  "-73.25676,-39.85247": {
+   "registros": 12,
+   "especies": 6,
+   "dias": 2
+  },
+  "-73.2569,-39.81334": {
+   "registros": 10479,
+   "especies": 92,
+   "dias": 984
+  },
+  "-73.25692,-41.45307": {
+   "registros": 11,
+   "especies": 11,
+   "dias": 1
+  },
+  "-73.25708,-39.7972": {
+   "registros": 3417,
+   "especies": 80,
+   "dias": 279
+  },
+  "-73.25713,-39.79455": {
+   "registros": 12288,
+   "especies": 101,
+   "dias": 629
+  },
+  "-73.25748,-39.83978": {
+   "registros": 109,
+   "especies": 53,
+   "dias": 6
+  },
+  "-73.25947,-39.81181": {
+   "registros": 10509,
+   "especies": 89,
+   "dias": 1000
+  },
+  "-73.25977,-39.85886": {
+   "registros": 115,
+   "especies": 37,
+   "dias": 7
+  },
+  "-73.2603,-39.81611": {
+   "registros": 3245,
+   "especies": 78,
+   "dias": 378
+  },
+  "-73.26052,-39.84032": {
+   "registros": 73,
+   "especies": 38,
+   "dias": 5
+  },
+  "-73.26053,-39.76045": {
+   "registros": 1045,
+   "especies": 75,
+   "dias": 81
+  },
+  "-73.26083,-39.76304": {
+   "registros": 58,
+   "especies": 39,
+   "dias": 6
+  },
+  "-73.26092,-39.81869": {
+   "registros": 10330,
+   "especies": 86,
+   "dias": 796
+  },
+  "-73.26118,-39.86136": {
+   "registros": 92,
+   "especies": 44,
+   "dias": 7
+  },
+  "-73.26126,-39.76624": {
+   "registros": 7,
+   "especies": 7,
+   "dias": 1
+  },
+  "-73.26138,-39.75753": {
+   "registros": 2196,
+   "especies": 86,
+   "dias": 138
+  },
+  "-73.26151,-39.82112": {
+   "registros": 10700,
+   "especies": 92,
+   "dias": 881
+  },
+  "-73.2616,-39.7689": {
+   "registros": 42,
+   "especies": 25,
+   "dias": 4
+  },
+  "-73.26234,-41.46766": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.26258,-39.86986": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.26268,-39.8634": {
+   "registros": 86,
+   "especies": 41,
+   "dias": 6
+  },
+  "-73.26281,-39.82323": {
+   "registros": 1080,
+   "especies": 74,
+   "dias": 170
+  },
+  "-73.26294,-39.80914": {
+   "registros": 2758,
+   "especies": 76,
+   "dias": 351
+  },
+  "-73.26299,-39.81212": {
+   "registros": 933,
+   "especies": 70,
+   "dias": 118
+  },
+  "-73.26364,-41.4749": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.26387,-39.83982": {
+   "registros": 128,
+   "especies": 45,
+   "dias": 10
+  },
+  "-73.26398,-39.86547": {
+   "registros": 768,
+   "especies": 76,
+   "dias": 40
+  },
+  "-73.26482,-39.82491": {
+   "registros": 1075,
+   "especies": 76,
+   "dias": 171
+  },
+  "-73.26896,-41.47439": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.26921,-39.80418": {
+   "registros": 7191,
+   "especies": 91,
+   "dias": 337
+  },
+  "-73.26926,-39.80655": {
+   "registros": 7638,
+   "especies": 93,
+   "dias": 374
+  },
+  "-73.32776,-39.85483": {
+   "registros": 218,
+   "especies": 51,
+   "dias": 29
+  },
+  "-73.33083,-39.8549": {
+   "registros": 381,
+   "especies": 58,
+   "dias": 50
+  },
+  "-73.33379,-39.85524": {
+   "registros": 518,
+   "especies": 64,
+   "dias": 72
+  },
+  "-73.33459,-39.85198": {
+   "registros": 293,
+   "especies": 58,
+   "dias": 32
+  },
+  "-73.34471,-39.82506": {
+   "registros": 479,
+   "especies": 65,
+   "dias": 22
+  },
+  "-73.35183,-38.66291": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.35309,-38.66898": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.35725,-38.66767": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.35903,-38.65755": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.37671,-41.50279": {
+   "registros": 16,
+   "especies": 16,
+   "dias": 1
+  },
+  "-73.39892,-38.70685": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.40083,-38.66926": {
+   "registros": 241,
+   "especies": 74,
+   "dias": 15
+  },
+  "-73.40653,-42.5506": {
+   "registros": 38,
+   "especies": 20,
+   "dias": 5
+  },
+  "-73.40671,-42.55243": {
+   "registros": 38,
+   "especies": 18,
+   "dias": 5
+  },
+  "-73.40675,-42.54981": {
+   "registros": 38,
+   "especies": 20,
+   "dias": 5
+  },
+  "-73.40702,-42.55304": {
+   "registros": 30,
+   "especies": 15,
+   "dias": 4
+  },
+  "-73.40839,-42.54767": {
+   "registros": 26,
+   "especies": 15,
+   "dias": 4
+  },
+  "-73.40839,-42.55442": {
+   "registros": 30,
+   "especies": 15,
+   "dias": 4
+  },
+  "-73.40977,-42.5465": {
+   "registros": 23,
+   "especies": 15,
+   "dias": 3
+  },
+  "-73.4102,-42.55502": {
+   "registros": 30,
+   "especies": 15,
+   "dias": 4
+  },
+  "-73.41255,-38.70707": {
+   "registros": 61,
+   "especies": 60,
+   "dias": 1
+  },
+  "-73.41299,-42.54428": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.41646,-38.70561": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.41961,-42.54044": {
+   "registros": 52,
+   "especies": 30,
+   "dias": 4
+  },
+  "-73.42275,-42.54016": {
+   "registros": 441,
+   "especies": 71,
+   "dias": 32
+  },
+  "-73.42338,-42.55288": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.42352,-42.54048": {
+   "registros": 1247,
+   "especies": 88,
+   "dias": 72
+  },
+  "-73.4238,-42.55308": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.42381,-42.54019": {
+   "registros": 431,
+   "especies": 68,
+   "dias": 33
+  },
+  "-73.42858,-38.71778": {
+   "registros": 58,
+   "especies": 38,
+   "dias": 7
+  },
+  "-73.43056,-42.30877": {
+   "registros": 87,
+   "especies": 43,
+   "dias": 9
+  },
+  "-73.43163,-42.54205": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.43213,-42.54748": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.43233,-42.542": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.43252,-42.54835": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.43276,-42.30827": {
+   "registros": 213,
+   "especies": 58,
+   "dias": 27
+  },
+  "-73.4332,-42.30766": {
+   "registros": 215,
+   "especies": 58,
+   "dias": 28
+  },
+  "-73.43779,-42.31051": {
+   "registros": 68,
+   "especies": 39,
+   "dias": 7
+  },
+  "-73.4419,-42.31856": {
+   "registros": 23,
+   "especies": 22,
+   "dias": 1
+  },
+  "-73.44506,-41.50236": {
+   "registros": 1,
+   "especies": 1,
+   "dias": 1
+  },
+  "-73.44825,-41.50279": {
+   "registros": 17,
+   "especies": 16,
+   "dias": 1
+  },
+  "-73.45505,-42.32954": {
+   "registros": 164,
+   "especies": 51,
+   "dias": 12
+  },
+  "-73.45773,-42.33053": {
+   "registros": 191,
+   "especies": 51,
+   "dias": 15
+  },
+  "-73.45814,-41.7916": {
+   "registros": 717,
+   "especies": 72,
+   "dias": 61
+  },
+  "-73.46038,-42.33228": {
+   "registros": 205,
+   "especies": 51,
+   "dias": 18
+  },
+  "-73.4626,-42.33395": {
+   "registros": 54,
+   "especies": 18,
+   "dias": 10
+  },
+  "-73.46404,-41.52496": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.46475,-42.33656": {
+   "registros": 41,
+   "especies": 12,
+   "dias": 9
+  },
+  "-73.46662,-42.33835": {
+   "registros": 14,
+   "especies": 7,
+   "dias": 3
+  },
+  "-73.46924,-41.5704": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.4779,-42.81824": {
+   "registros": 197,
+   "especies": 50,
+   "dias": 21
+  },
+  "-73.47795,-42.82058": {
+   "registros": 522,
+   "especies": 77,
+   "dias": 43
+  },
+  "-73.47961,-42.34271": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.50039,-41.62824": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.501,-41.56167": {
+   "registros": 36,
+   "especies": 27,
+   "dias": 2
+  },
+  "-73.50137,-42.33826": {
+   "registros": 57,
+   "especies": 30,
+   "dias": 5
+  },
+  "-73.50336,-42.33446": {
+   "registros": 78,
+   "especies": 35,
+   "dias": 8
+  },
+  "-73.50412,-42.33675": {
+   "registros": 540,
+   "especies": 69,
+   "dias": 38
+  },
+  "-73.50492,-41.54453": {
+   "registros": 205,
+   "especies": 64,
+   "dias": 14
+  },
+  "-73.50596,-41.54235": {
+   "registros": 205,
+   "especies": 64,
+   "dias": 14
+  },
+  "-73.50628,-41.54732": {
+   "registros": 201,
+   "especies": 64,
+   "dias": 13
+  },
+  "-73.50712,-42.32742": {
+   "registros": 16,
+   "especies": 16,
+   "dias": 1
+  },
+  "-73.50737,-42.32993": {
+   "registros": 16,
+   "especies": 16,
+   "dias": 1
+  },
+  "-73.50988,-41.59215": {
+   "registros": 6,
+   "especies": 6,
+   "dias": 1
+  },
+  "-73.51029,-42.32901": {
+   "registros": 16,
+   "especies": 16,
+   "dias": 1
+  },
+  "-73.51111,-42.33587": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.51215,-42.34021": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.51729,-42.17214": {
+   "registros": 52,
+   "especies": 28,
+   "dias": 4
+  },
+  "-73.53045,-41.61276": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.53262,-41.61122": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.53546,-42.47321": {
+   "registros": 24,
+   "especies": 22,
+   "dias": 1
+  },
+  "-73.53649,-41.60858": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.53945,-42.46785": {
+   "registros": 1984,
+   "especies": 88,
+   "dias": 99
+  },
+  "-73.54257,-42.46743": {
+   "registros": 1960,
+   "especies": 88,
+   "dias": 99
+  },
+  "-73.54834,-41.63459": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.55287,-41.67186": {
+   "registros": 167,
+   "especies": 53,
+   "dias": 20
+  },
+  "-73.55311,-41.59318": {
+   "registros": 86,
+   "especies": 45,
+   "dias": 6
+  },
+  "-73.56025,-41.6088": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.56187,-41.65458": {
+   "registros": 20,
+   "especies": 17,
+   "dias": 3
+  },
+  "-73.5763,-41.64264": {
+   "registros": 4,
+   "especies": 3,
+   "dias": 1
+  },
+  "-73.58188,-41.57974": {
+   "registros": 4,
+   "especies": 3,
+   "dias": 4
+  },
+  "-73.58444,-41.5812": {
+   "registros": 7,
+   "especies": 7,
+   "dias": 3
+  },
+  "-73.59014,-41.58108": {
+   "registros": 17,
+   "especies": 12,
+   "dias": 4
+  },
+  "-73.59349,-41.58105": {
+   "registros": 16,
+   "especies": 11,
+   "dias": 4
+  },
+  "-73.59862,-41.58972": {
+   "registros": 5,
+   "especies": 4,
+   "dias": 2
+  },
+  "-73.59872,-41.58246": {
+   "registros": 19,
+   "especies": 16,
+   "dias": 2
+  },
+  "-73.59976,-41.58484": {
+   "registros": 17,
+   "especies": 16,
+   "dias": 1
+  },
+  "-73.59989,-41.58732": {
+   "registros": 22,
+   "especies": 17,
+   "dias": 3
+  },
+  "-73.60337,-42.43852": {
+   "registros": 3205,
+   "especies": 101,
+   "dias": 184
+  },
+  "-73.60425,-42.44082": {
+   "registros": 1635,
+   "especies": 90,
+   "dias": 104
+  },
+  "-73.60571,-42.36169": {
+   "registros": 551,
+   "especies": 69,
+   "dias": 26
+  },
+  "-73.60744,-42.43452": {
+   "registros": 1599,
+   "especies": 87,
+   "dias": 92
+  },
+  "-73.6076,-42.43222": {
+   "registros": 58,
+   "especies": 29,
+   "dias": 7
+  },
+  "-73.6085,-42.44242": {
+   "registros": 78,
+   "especies": 36,
+   "dias": 9
+  },
+  "-73.60853,-42.36089": {
+   "registros": 551,
+   "especies": 69,
+   "dias": 26
+  },
+  "-73.61593,-42.36478": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.62887,-43.13504": {
+   "registros": 56,
+   "especies": 30,
+   "dias": 8
+  },
+  "-73.62972,-43.11769": {
+   "registros": 1128,
+   "especies": 87,
+   "dias": 78
+  },
+  "-73.62979,-42.50954": {
+   "registros": 918,
+   "especies": 85,
+   "dias": 40
+  },
+  "-73.62999,-42.51234": {
+   "registros": 988,
+   "especies": 87,
+   "dias": 44
+  },
+  "-73.6326,-43.11584": {
+   "registros": 1160,
+   "especies": 88,
+   "dias": 70
+  },
+  "-73.63317,-43.11806": {
+   "registros": 1200,
+   "especies": 87,
+   "dias": 70
+  },
+  "-73.63612,-43.11853": {
+   "registros": 1216,
+   "especies": 87,
+   "dias": 68
+  },
+  "-73.63712,-42.51023": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.63719,-42.50352": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.65036,-41.75032": {
+   "registros": 183,
+   "especies": 59,
+   "dias": 16
+  },
+  "-73.66331,-41.66701": {
+   "registros": 7,
+   "especies": 6,
+   "dias": 1
+  },
+  "-73.66528,-41.58661": {
+   "registros": 1046,
+   "especies": 115,
+   "dias": 50
+  },
+  "-73.66549,-41.58692": {
+   "registros": 1060,
+   "especies": 115,
+   "dias": 51
+  },
+  "-73.66595,-41.58595": {
+   "registros": 1072,
+   "especies": 111,
+   "dias": 48
+  },
+  "-73.66875,-41.58813": {
+   "registros": 1054,
+   "especies": 115,
+   "dias": 53
+  },
+  "-73.6696,-41.58888": {
+   "registros": 467,
+   "especies": 96,
+   "dias": 25
+  },
+  "-73.6716,-41.59064": {
+   "registros": 1443,
+   "especies": 107,
+   "dias": 59
+  },
+  "-73.6735,-41.57913": {
+   "registros": 68,
+   "especies": 34,
+   "dias": 6
+  },
+  "-73.67366,-41.59648": {
+   "registros": 6069,
+   "especies": 127,
+   "dias": 178
+  },
+  "-73.6738,-41.57837": {
+   "registros": 68,
+   "especies": 34,
+   "dias": 6
+  },
+  "-73.67401,-41.5921": {
+   "registros": 7084,
+   "especies": 128,
+   "dias": 206
+  },
+  "-73.67402,-41.57741": {
+   "registros": 68,
+   "especies": 34,
+   "dias": 6
+  },
+  "-73.67584,-41.59479": {
+   "registros": 1052,
+   "especies": 98,
+   "dias": 47
+  },
+  "-73.68123,-42.48146": {
+   "registros": 109,
+   "especies": 45,
+   "dias": 10
+  },
+  "-73.68623,-41.70383": {
+   "registros": 18,
+   "especies": 17,
+   "dias": 1
+  },
+  "-73.68725,-42.46777": {
+   "registros": 848,
+   "especies": 84,
+   "dias": 26
+  },
+  "-73.69937,-41.56703": {
+   "registros": 498,
+   "especies": 107,
+   "dias": 23
+  },
+  "-73.70311,-41.57391": {
+   "registros": 21,
+   "especies": 13,
+   "dias": 4
+  },
+  "-73.70528,-41.56904": {
+   "registros": 39,
+   "especies": 20,
+   "dias": 4
+  },
+  "-73.72519,-42.42866": {
+   "registros": 85,
+   "especies": 38,
+   "dias": 8
+  },
+  "-73.72547,-42.45949": {
+   "registros": 13,
+   "especies": 13,
+   "dias": 1
+  },
+  "-73.72598,-42.4311": {
+   "registros": 105,
+   "especies": 40,
+   "dias": 9
+  },
+  "-73.72869,-42.44934": {
+   "registros": 75,
+   "especies": 41,
+   "dias": 4
+  },
+  "-73.72951,-42.43508": {
+   "registros": 103,
+   "especies": 40,
+   "dias": 9
+  },
+  "-73.7314,-42.46604": {
+   "registros": 106,
+   "especies": 34,
+   "dias": 10
+  },
+  "-73.73208,-42.47618": {
+   "registros": 99,
+   "especies": 48,
+   "dias": 7
+  },
+  "-73.73638,-42.42381": {
+   "registros": 892,
+   "especies": 85,
+   "dias": 56
+  },
+  "-73.74264,-42.42826": {
+   "registros": 586,
+   "especies": 68,
+   "dias": 42
+  },
+  "-73.74743,-42.47236": {
+   "registros": 255,
+   "especies": 60,
+   "dias": 26
+  },
+  "-73.74762,-42.44437": {
+   "registros": 181,
+   "especies": 47,
+   "dias": 11
+  },
+  "-73.748,-42.42724": {
+   "registros": 349,
+   "especies": 63,
+   "dias": 15
+  },
+  "-73.74872,-42.47504": {
+   "registros": 214,
+   "especies": 51,
+   "dias": 21
+  },
+  "-73.74885,-42.46516": {
+   "registros": 23,
+   "especies": 17,
+   "dias": 2
+  },
+  "-73.74903,-42.44761": {
+   "registros": 230,
+   "especies": 54,
+   "dias": 16
+  },
+  "-73.75004,-42.45684": {
+   "registros": 108,
+   "especies": 42,
+   "dias": 8
+  },
+  "-73.75029,-42.42952": {
+   "registros": 314,
+   "especies": 57,
+   "dias": 12
+  },
+  "-73.75348,-42.45849": {
+   "registros": 74,
+   "especies": 36,
+   "dias": 5
+  },
+  "-73.75392,-42.47356": {
+   "registros": 150,
+   "especies": 55,
+   "dias": 14
+  },
+  "-73.75463,-42.43669": {
+   "registros": 55,
+   "especies": 33,
+   "dias": 3
+  },
+  "-73.75645,-42.47179": {
+   "registros": 176,
+   "especies": 62,
+   "dias": 21
+  },
+  "-73.75873,-42.42662": {
+   "registros": 19,
+   "especies": 10,
+   "dias": 4
+  },
+  "-73.75952,-42.48153": {
+   "registros": 3831,
+   "especies": 106,
+   "dias": 588
+  },
+  "-73.75972,-42.46938": {
+   "registros": 2482,
+   "especies": 101,
+   "dias": 223
+  },
+  "-73.75994,-42.47756": {
+   "registros": 1853,
+   "especies": 84,
+   "dias": 302
+  },
+  "-73.76103,-42.4853": {
+   "registros": 2085,
+   "especies": 94,
+   "dias": 229
+  },
+  "-73.76153,-42.47546": {
+   "registros": 496,
+   "especies": 57,
+   "dias": 86
+  },
+  "-73.76251,-42.46812": {
+   "registros": 3014,
+   "especies": 99,
+   "dias": 278
+  },
+  "-73.76294,-42.47291": {
+   "registros": 565,
+   "especies": 70,
+   "dias": 90
+  },
+  "-73.7647,-42.47077": {
+   "registros": 3079,
+   "especies": 99,
+   "dias": 279
+  },
+  "-73.76478,-42.46582": {
+   "registros": 3543,
+   "especies": 104,
+   "dias": 317
+  },
+  "-73.76559,-42.48461": {
+   "registros": 2979,
+   "especies": 86,
+   "dias": 866
+  },
+  "-73.76562,-42.46862": {
+   "registros": 3630,
+   "especies": 103,
+   "dias": 328
+  },
+  "-73.76728,-42.46459": {
+   "registros": 1216,
+   "especies": 64,
+   "dias": 135
+  },
+  "-73.7685,-42.48996": {
+   "registros": 126,
+   "especies": 39,
+   "dias": 15
+  },
+  "-73.76928,-42.48246": {
+   "registros": 3515,
+   "especies": 101,
+   "dias": 868
+  },
+  "-73.76995,-42.49412": {
+   "registros": 42,
+   "especies": 27,
+   "dias": 4
+  },
+  "-73.77185,-42.48103": {
+   "registros": 8813,
+   "especies": 91,
+   "dias": 1000
+  },
+  "-73.77243,-42.48393": {
+   "registros": 2247,
+   "especies": 99,
+   "dias": 252
+  },
+  "-73.7725,-42.48754": {
+   "registros": 1790,
+   "especies": 88,
+   "dias": 171
+  },
+  "-73.77304,-42.49746": {
+   "registros": 306,
+   "especies": 65,
+   "dias": 37
+  },
+  "-73.77432,-42.49955": {
+   "registros": 349,
+   "especies": 67,
+   "dias": 46
+  },
+  "-73.77745,-42.49889": {
+   "registros": 1352,
+   "especies": 77,
+   "dias": 140
+  },
+  "-73.7805,-42.49979": {
+   "registros": 1161,
+   "especies": 70,
+   "dias": 128
+  },
+  "-73.78105,-41.88824": {
+   "registros": 133,
+   "especies": 47,
+   "dias": 13
+  },
+  "-73.78172,-42.50185": {
+   "registros": 1159,
+   "especies": 70,
+   "dias": 126
+  },
+  "-73.78365,-41.88683": {
+   "registros": 4750,
+   "especies": 114,
+   "dias": 233
+  },
+  "-73.78456,-42.5055": {
+   "registros": 347,
+   "especies": 62,
+   "dias": 47
+  },
+  "-73.78643,-42.50938": {
+   "registros": 509,
+   "especies": 73,
+   "dias": 65
+  },
+  "-73.78691,-41.88586": {
+   "registros": 4795,
+   "especies": 113,
+   "dias": 233
+  },
+  "-73.78781,-42.50721": {
+   "registros": 518,
+   "especies": 73,
+   "dias": 66
+  },
+  "-73.79021,-42.50979": {
+   "registros": 189,
+   "especies": 55,
+   "dias": 23
+  },
+  "-73.79043,-41.88284": {
+   "registros": 4894,
+   "especies": 116,
+   "dias": 261
+  },
+  "-73.79185,-41.8807": {
+   "registros": 4909,
+   "especies": 116,
+   "dias": 273
+  },
+  "-73.79498,-41.88168": {
+   "registros": 4890,
+   "especies": 116,
+   "dias": 269
+  },
+  "-73.79516,-41.87859": {
+   "registros": 260,
+   "especies": 66,
+   "dias": 36
+  },
+  "-73.82606,-42.75448": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.82702,-42.75943": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.82742,-42.75654": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.83003,-42.75806": {
+   "registros": 0,
+   "especies": 0,
+   "dias": 0
+  },
+  "-73.98621,-42.04273": {
+   "registros": 18,
+   "especies": 14,
+   "dias": 3
+  },
+  "-74.00914,-42.0433": {
+   "registros": 83,
+   "especies": 43,
+   "dias": 9
+  }
+ }
+}

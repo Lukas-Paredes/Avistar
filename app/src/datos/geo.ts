@@ -1,4 +1,4 @@
-import type { Lugar } from './tipos';
+import type { Acceso, Lugar } from './tipos';
 
 // Punto dentro de polígono (rayo). Suficiente para saber en qué parque está la persona.
 function dentroDeAnillo(lon: number, lat: number, anillo: number[][]) {
@@ -30,12 +30,16 @@ export function lugarEnPunto(lon: number, lat: number, lugares: Lugar[]): Lugar 
 const R = 6371;
 const rad = (g: number) => (g * Math.PI) / 180;
 
+/** Km en línea recta entre dos puntos cercanos. */
+export const kmEntre = (a: [number, number], b: [number, number]) =>
+  Math.hypot((b[0] - a[0]) * Math.cos(rad(a[1])), b[1] - a[1]) * rad(1) * R;
+
 /** El acceso por calle más cercano a un punto (en línea recta), o null si el lugar no tiene accesos guardados. */
-export function accesoCercano(lon: number, lat: number, l: Lugar): { punto: [number, number]; km: number } | null {
-  let mejor: { punto: [number, number]; km: number } | null = null;
+export function accesoCercano(lon: number, lat: number, l: Lugar): (Acceso & { km: number }) | null {
+  let mejor: (Acceso & { km: number }) | null = null;
   for (const a of l.properties.accesos ?? []) {
-    const km = Math.hypot((a[0] - lon) * Math.cos(rad(lat)), a[1] - lat) * rad(1) * R;
-    if (!mejor || km < mejor.km) mejor = { punto: a, km };
+    const km = kmEntre([lon, lat], a.punto);
+    if (!mejor || km < mejor.km) mejor = { ...a, km };
   }
   return mejor;
 }
