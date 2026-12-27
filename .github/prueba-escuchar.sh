@@ -5,7 +5,7 @@ U="User-Agent: Mozilla/5.0"
 curl -sL -H "$U" -o audios/a1_queltehue.m4a "https://static.inaturalist.org/sounds/895040.m4a"
 curl -sL -H "$U" -o audios/a2_rayadito.wav "https://static.inaturalist.org/sounds/2199913.wav"
 curl -sL -H "$U" -o /tmp/z.mp3 "https://xeno-canto.org/752642/download"
-ffmpeg -v error -y -i /tmp/z.mp3 -t 40 -ar 48000 -ac 2 /tmp/zorzal.wav
+ffmpeg -v error -y -stream_loop 5 -i /tmp/z.mp3 -t 90 -ar 48000 -ac 2 /tmp/zorzal.wav
 curl -sL -o /tmp/r.wav "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-17367-A-10.wav"
 ffmpeg -v error -y -stream_loop 6 -i /tmp/r.wav -ar 48000 -ac 2 /tmp/lluvia.wav
 file audios/* /tmp/*.wav
@@ -39,8 +39,10 @@ MIC='desc="(Start listening|Empezar a escuchar)'
 # 1. Un zorzal por el micrófono: tiene que parar sola.
 paplay --device=falso /tmp/zorzal.wav & P=$!
 tocar "$MIC"
-for i in 1 2 3 4 5 6 7 8; do adb exec-out screencap -p > capturas/m1-$i.png; sleep 1.5; done
-sleep 10; foto m2-zorzal; kill $P
+for i in 1 2 3 4 5 6 7 8; do adb exec-out screencap -p > capturas/m1-$i.png; [ $i = 3 ] && pactl list source-outputs > capturas/pulse.txt; sleep 1.5; done
+sleep 10; foto m2-zorzal
+grep -q 'text="Toca el mic' capturas/m2-zorzal.xml && { echo 'EL PRIMER TOQUE NO PARTIO' >> capturas/resultado.txt; tocar "$MIC"; sleep 3; adb exec-out screencap -p > capturas/m4-otra-vez.png; sleep 22; foto m5-otra-vez; }
+kill $P
 adb shell input swipe 500 1500 500 500; sleep 2; foto m3-zorzal-abajo
 # 2. Lluvia por el micrófono: no tiene que nombrar nada.
 paplay --device=falso /tmp/lluvia.wav & P=$!
@@ -54,7 +56,6 @@ for f in audios/a*; do
   tocar "text=\"$b"; sleep 25; foto $b
 done
 tocar 'text="(Compare with the closest|Comparar con las)'; sleep 3; foto d2-parecidas
-adb logcat -d | grep -iE "ReactNativeJS|AndroidRuntime|FATAL|canto|onnx|avistar" | tail -150 > capturas/registro.txt
-pactl list source-outputs > capturas/pulse.txt
+adb logcat -d | grep -iE "AudioRecord|AudioFlinger|ReactNativeJS|AndroidRuntime|FATAL|canto|onnx|avistar" | tail -400 > capturas/registro.txt
 cat capturas/resultado.txt
 true
