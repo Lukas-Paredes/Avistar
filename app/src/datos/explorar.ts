@@ -314,7 +314,10 @@ export function aveDePortadaDeLugar(lugarId: string): Especie | null {
     // Cada lugar con un ave distinta: así los humedales sin foto no muestran todos el mismo chincol.
     const todas = avesDelLugar(lugarId, mesActual()).filter((a) => a.especie.foto && !a.especie.sensible);
     const libres = todas.filter((a) => !portadasUsadas.has(a.especie.id));
-    const e = (libres.find((a) => a.nivelMes === 'muy_probable') ?? libres[0] ?? todas[0])?.especie ?? null;
+    // Primero un ave segura de ese lugar (sale en 25 % o más de sus listas): Coihuín salía con un chercán y no con un ave de playa.
+    const seguras = seleccionDe(lugarId)?.aves_seguras_ids ?? [];
+    const segura = seguras.map((id) => libres.find((a) => a.especie.id === id && a.nivelMes === 'muy_probable')).find(Boolean);
+    const e = (segura ?? libres.find((a) => a.nivelMes === 'muy_probable') ?? libres[0] ?? todas[0])?.especie ?? null;
     if (e) portadasUsadas.add(e.id);
     portadas.set(lugarId, e);
   }
