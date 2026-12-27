@@ -157,7 +157,7 @@ export default function FotoAveScreen() {
                   {s.nivel ? `${TEXTO_NIVEL[s.nivel]} aquí en ${mesMin(mes - 1)}` : 'Sin registros en este lugar'}
                 </Text>}
                 <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
-                  {s.especie.sonido ? <View style={{ width: 118 }}><Canto sonido={s.especie.sonido} nombre={s.especie.nombre_comun} sobreFoto /></View>
+                  {s.especie.sonido ? <Canto sonido={s.especie.sonido} nombre={s.especie.nombre_comun} />
                     : <Text style={{ fontSize: 12, color: color.textoSuave, alignSelf: 'center' }}>Sin canto aún</Text>}
                   <Pressable onPress={() => setElegida(s.especie)} accessibilityRole="button" accessibilityLabel={tr(`Sí, es ${s.especie.nombre_comun}`)}
                     style={{ minHeight: 44, paddingHorizontal: 14, borderRadius: 999, borderWidth: 1.5, borderColor: color.riel, justifyContent: 'center' }}>

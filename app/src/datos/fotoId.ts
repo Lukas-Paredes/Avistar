@@ -9,7 +9,8 @@ export const PRECISION = meta.precision as { top1: number; top3: number; fotos_p
 
 // Cuánto pesa lo que se sabe del lugar este mes. Nunca es cero: los registros del lugar pueden estar incompletos.
 const PESO_NIVEL: Record<Nivel, number> = { muy_probable: 1, a_veces: 0.7, rara: 0.4 };
-const SIN_REGISTRO_AQUI = 0.2;
+// 0,35 y no menos: hay aves comunes con pocos registros por cambios de nombre en GBIF (el tiuque, por ejemplo).
+const SIN_REGISTRO_AQUI = 0.35;
 const FUERA_DE_TEMPORADA = 0.5;
 
 export type Sugerencia = { especie: Especie; puntaje: number; nivel: Nivel | null };
