@@ -2,7 +2,6 @@
 // ayuda a confirmar. Nunca da una respuesta "segura": la persona compara y elige.
 // La foto se mira en el teléfono (sin internet, sin servidor) y no se guarda, salvo que la persona la ponga en su lámina.
 import { Ionicons } from '@expo/vector-icons';
-import { Asset } from 'expo-asset';
 import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
@@ -15,7 +14,7 @@ import { nombreSinTipo } from '../componentes/Cercania';
 import { Chucao } from '../componentes/chucao/Chucao';
 import { FotoAve } from '../componentes/FotoAve';
 import { Text } from '../componentes/Texto';
-import { especie, fuenteFoto, lugar, mesActual, mesMin, TEXTO_NIVEL } from '../datos';
+import { lugar, mesActual, mesMin, TEXTO_NIVEL } from '../datos';
 import { cuantasConoce, PRECISION, sugerir, type Confianza, type Sugerencia } from '../datos/fotoId';
 import { mirarFoto, MOTOR_DISPONIBLE, prepararMotor } from '../datos/motorFoto';
 import type { Especie } from '../datos/tipos';
@@ -48,7 +47,7 @@ function SelloBeta() {
 }
 
 export default function FotoAveScreen() {
-  const params = useLocalSearchParams<{ lugar?: string; prueba?: string }>();
+  const params = useLocalSearchParams<{ lugar?: string }>();
   const { vistas } = useEstado();
   const mes = mesActual();
   const lugarId = params.lugar ?? null;
@@ -60,30 +59,6 @@ export default function FotoAveScreen() {
   const [elegida, setElegida] = useState<Especie | null>(null);
 
   useEffect(() => { prepararMotor(); }, []);
-
-  // Autoprueba escondida (avistar://foto-ave?prueba=1): mira la foto de la paloma que trae la app, de punta a punta,
-  // igual que una foto de la cámara. Sirve para comprobar la APK en un Android simulado.
-  useEffect(() => {
-    if (params.prueba !== '1') return;
-    const e = especie('columba-livia');
-    const f = e ? fuenteFoto(e) : undefined;
-    if (typeof f !== 'number') { setDetalle('AUTOPRUEBA: sin foto de muestra'); return; }
-    (async () => {
-      try {
-        const a = Asset.fromModule(f);
-        await a.downloadAsync();
-        const u = a.localUri ?? a.uri;
-        setUri(u);
-        const r = sugerir(await mirarFoto(u), null, mes);
-        setRes(r);
-        setDetalle(`AUTOPRUEBA OK: ${r.lista.map((x) => x.especie.id).join(', ')}`);
-      } catch (err) {
-        setUri(null);
-        setError('No pude mirar esta foto. Prueba con otra.');
-        setDetalle(`AUTOPRUEBA ERROR: ${String((err as Error)?.message ?? err).slice(0, 160)}`);
-      }
-    })();
-  }, [params.prueba]);
 
   const elegir = async (desde: 'camara' | 'galeria') => {
     setError(null); setDetalle(null);
@@ -171,7 +146,6 @@ export default function FotoAveScreen() {
             </View>
           </View>
           <Text style={{ fontSize: 15, color: res.confianza === 'baja' ? color.tierra : color.textoSuave, fontWeight: res.confianza === 'baja' ? '700' : '400' }}>{FRASE[res.confianza]}</Text>
-          {detalle && <Text style={{ fontSize: 11, color: color.textoSuave }}>{detalle}</Text>}
           {res.lista.map((s) => (
             <View key={s.especie.id} style={{ flexDirection: 'row', gap: 12, padding: 10, borderRadius: 20, backgroundColor: color.tarjeta, borderWidth: 1, borderColor: color.borde, alignItems: 'center' }}>
               <View style={{ width: 96 }}>
