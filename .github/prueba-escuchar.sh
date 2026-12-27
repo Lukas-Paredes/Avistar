@@ -9,7 +9,7 @@ ffmpeg -v error -y -i /tmp/z.mp3 -t 40 -ar 48000 -ac 2 /tmp/zorzal.wav
 curl -sL -o /tmp/r.wav "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-17367-A-10.wav"
 ffmpeg -v error -y -stream_loop 6 -i /tmp/r.wav -ar 48000 -ac 2 /tmp/lluvia.wav
 file audios/* /tmp/*.wav
-adb install app/android/app/build/outputs/apk/release/app-release.apk
+adb install avistar-prueba.apk
 for f in audios/*; do adb push $f /sdcard/Download/; done
 adb shell content call --uri content://media --method scan_volume --arg external_primary
 adb logcat -c
