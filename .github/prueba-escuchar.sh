@@ -28,7 +28,12 @@ adb shell cmd locale set-app-locales cl.avistar.app --user 0 --locales es-CL
 adb shell settings put global hide_error_dialogs 1; sleep 15
 adb shell cmd connectivity airplane-mode enable; sleep 4
 adb shell am start -W -a android.intent.action.VIEW -d "avistar://escuchar" cl.avistar.app
-sleep 25; adb shell input tap 540 1200; sleep 8; textos 0-listo
+sleep 25
+for k in 1 2 3 4 5; do
+  adb shell rm -f /sdcard/u.xml; adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb exec-out cat /sdcard/u.xml > /tmp/u.xml
+  if grep -q "Toca para comenzar" /tmp/u.xml; then adb shell input tap 540 1200; elif grep -q "Elegir un audio" /tmp/u.xml; then break; fi; sleep 6
+done
+textos 0-listo
 for c in zorzal lluvia; do
   python3 /tmp/g/sonar.py /tmp/$c.pcm > capturas/$c-sonar.txt 2>&1 & S=$!
   sleep 1; adb shell input tap 540 1975
@@ -36,7 +41,7 @@ for c in zorzal lluvia; do
   [ $c = lluvia ] && adb shell input tap 540 1975
   sleep 8; foto $c-fin; textos $c-fin; kill $S
   adb shell input swipe 500 1500 500 700; sleep 2; foto $c-fin-abajo
-  adb shell input keyevent BACK; sleep 2; adb shell am start -W -a android.intent.action.VIEW -d "avistar://escuchar" cl.avistar.app; sleep 6; foto $c-vuelta
+  adb shell input swipe 500 700 500 1500; sleep 1
 done
 adb logcat -d | grep -iE "ReactNativeJS|AndroidRuntime|FATAL|canto|onnx|avistar" | tail -200 > capturas/registro.txt
 cat capturas/resultado.txt capturas/*sonar.txt
