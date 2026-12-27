@@ -71,6 +71,14 @@ export function IntroMaqueta({ alTerminar }: { alTerminar: () => void }) {
   const [cargado, setCargado] = useState(false);
   const [dibujado, setDibujado] = useState(false);
   const saliendo = useRef(false);
+  // "Quitar animaciones" del teléfono se sabe un instante después de partir: ahí se pone todo en su lugar final.
+  // Sin esto el telón quedaba cerrado y no se podía entrar a la app.
+  useEffect(() => {
+    if (!menos) return;
+    [noche, estrellas, sol, entra].forEach((v) => v.setValue(0));
+    [marca, tap].forEach((v) => v.setValue(1));
+    setListo(true);
+  }, [menos, noche, estrellas, sol, entra, marca, tap]);
   // La entrada se ve entera cada vez (Lucas, 17 dic: el atajo de la segunda vez la cortaba a la mitad).
   // Un toque la salta en cualquier momento una vez que las listas cargaron.
 

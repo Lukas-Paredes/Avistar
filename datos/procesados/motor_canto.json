@@ -1,0 +1,2350 @@
+{
+ "fuente": "BirdNET+ V3.0 (3.0.1), https://doi.org/10.5281/zenodo.24362980, Apache 2.0; recortado por Avistar",
+ "hz": 32000,
+ "segundos": 3,
+ "sin_motor": [
+  "phoebetria-fusca",
+  "thalassarche-chrysostoma",
+  "progne-murphyi",
+  "fregetta-grallaria",
+  "nesofregetta-fuliginosa",
+  "oceanites-pincoyae",
+  "pelagodroma-marina",
+  "anous-albivitta",
+  "pelecanus-thagus",
+  "pelecanoides-magellani",
+  "leucocarbo-bougainvilliorum",
+  "fulmarus-glacialoides",
+  "halobaena-caerulea",
+  "procellaria-cinerea",
+  "pterodroma-atrata",
+  "pterodroma-defilippiana",
+  "pterodroma-lessonii",
+  "pterodroma-leucoptera",
+  "pterodroma-longirostris",
+  "pterodroma-mollis",
+  "pterodroma-ultima",
+  "puffinus-bulleri",
+  "rhea-pennata",
+  "numenius-borealis",
+  "spheniscus-humboldti",
+  "sicalis-uropigyalis"
+ ],
+ "clases": [
+  {
+   "origen": 32,
+   "tipo": "ave",
+   "id": "accipiter-chilensis"
+  },
+  {
+   "origen": 132,
+   "tipo": "ave",
+   "id": "actitis-macularius"
+  },
+  {
+   "origen": 180,
+   "tipo": "ave",
+   "id": "aeronautes-andecolus"
+  },
+  {
+   "origen": 237,
+   "tipo": "ave",
+   "id": "agelasticus-thilius"
+  },
+  {
+   "origen": 248,
+   "tipo": "ave",
+   "id": "agriornis-andicola"
+  },
+  {
+   "origen": 249,
+   "tipo": "ave",
+   "id": "agriornis-lividus"
+  },
+  {
+   "origen": 250,
+   "tipo": "ave",
+   "id": "agriornis-montanus"
+  },
+  {
+   "origen": 251,
+   "tipo": "ave",
+   "id": "agriornis-micropterus"
+  },
+  {
+   "origen": 503,
+   "tipo": "ave",
+   "id": "anairetes-fernandezianus"
+  },
+  {
+   "origen": 504,
+   "tipo": "ave",
+   "id": "anairetes-flavirostris"
+  },
+  {
+   "origen": 506,
+   "tipo": "ave",
+   "id": "anairetes-parulus"
+  },
+  {
+   "origen": 507,
+   "tipo": "ave",
+   "id": "anairetes-reguloides"
+  },
+  {
+   "origen": 511,
+   "tipo": "ave",
+   "id": "charadrius-alticola"
+  },
+  {
+   "origen": 515,
+   "tipo": "ave",
+   "id": "charadrius-collaris"
+  },
+  {
+   "origen": 517,
+   "tipo": "ave",
+   "id": "charadrius-falklandicus"
+  },
+  {
+   "origen": 523,
+   "tipo": "ave",
+   "id": "charadrius-nivosus"
+  },
+  {
+   "origen": 532,
+   "tipo": "ave",
+   "id": "anas-bahamensis"
+  },
+  {
+   "origen": 539,
+   "tipo": "ave",
+   "id": "spatula-cyanoptera"
+  },
+  {
+   "origen": 543,
+   "tipo": "ave",
+   "id": "anas-flavirostris"
+  },
+  {
+   "origen": 546,
+   "tipo": "ave",
+   "id": "anas-georgica"
+  },
+  {
+   "origen": 555,
+   "tipo": "ave",
+   "id": "spatula-platalea"
+  },
+  {
+   "origen": 560,
+   "tipo": "ave",
+   "id": "mareca-sibilatrix"
+  },
+  {
+   "origen": 580,
+   "tipo": "rana",
+   "id": "Anaxyrus boreas"
+  },
+  {
+   "origen": 629,
+   "tipo": "ave",
+   "id": "anous-stolidus"
+  },
+  {
+   "origen": 703,
+   "tipo": "ave",
+   "id": "anthus-correndera"
+  },
+  {
+   "origen": 709,
+   "tipo": "ave",
+   "id": "anthus-hellmayri"
+  },
+  {
+   "origen": 722,
+   "tipo": "ave",
+   "id": "anthus-peruvianus"
+  },
+  {
+   "origen": 800,
+   "tipo": "ave",
+   "id": "aphrastura-masafuerae"
+  },
+  {
+   "origen": 801,
+   "tipo": "ave",
+   "id": "aphrastura-spinicauda"
+  },
+  {
+   "origen": 826,
+   "tipo": "ave",
+   "id": "aptenodytes-forsteri"
+  },
+  {
+   "origen": 827,
+   "tipo": "ave",
+   "id": "aptenodytes-patagonicus"
+  },
+  {
+   "origen": 939,
+   "tipo": "ave",
+   "id": "ardea-alba"
+  },
+  {
+   "origen": 943,
+   "tipo": "ave",
+   "id": "ardea-cocoi"
+  },
+  {
+   "origen": 946,
+   "tipo": "ave",
+   "id": "bubulcus-ibis"
+  },
+  {
+   "origen": 952,
+   "tipo": "ave",
+   "id": "puffinus-creatopus"
+  },
+  {
+   "origen": 953,
+   "tipo": "ave",
+   "id": "puffinus-gravis"
+  },
+  {
+   "origen": 954,
+   "tipo": "ave",
+   "id": "puffinus-griseus"
+  },
+  {
+   "origen": 962,
+   "tipo": "ave",
+   "id": "arenaria-interpres"
+  },
+  {
+   "origen": 1057,
+   "tipo": "ave",
+   "id": "asio-flammeus"
+  },
+  {
+   "origen": 1065,
+   "tipo": "ave",
+   "id": "asthenes-anthoides"
+  },
+  {
+   "origen": 1067,
+   "tipo": "ave",
+   "id": "asthenes-dorbignyi"
+  },
+  {
+   "origen": 1082,
+   "tipo": "ave",
+   "id": "asthenes-humicola"
+  },
+  {
+   "origen": 1086,
+   "tipo": "ave",
+   "id": "asthenes-modesta"
+  },
+  {
+   "origen": 1092,
+   "tipo": "ave",
+   "id": "asthenes-pudibunda"
+  },
+  {
+   "origen": 1093,
+   "tipo": "ave",
+   "id": "asthenes-pyrrholeuca"
+  },
+  {
+   "origen": 1114,
+   "tipo": "ave",
+   "id": "athene-cunicularia"
+  },
+  {
+   "origen": 1169,
+   "tipo": "ave",
+   "id": "attagis-gayi"
+  },
+  {
+   "origen": 1170,
+   "tipo": "ave",
+   "id": "attagis-malouinus"
+  },
+  {
+   "origen": 1261,
+   "tipo": "ave",
+   "id": "bartramia-longicauda"
+  },
+  {
+   "origen": 1317,
+   "tipo": "rana",
+   "id": "Batrachyla antartandica"
+  },
+  {
+   "origen": 1318,
+   "tipo": "rana",
+   "id": "Batrachyla leptopus"
+  },
+  {
+   "origen": 1319,
+   "tipo": "rana",
+   "id": "Batrachyla taeniata"
+  },
+  {
+   "origen": 1363,
+   "tipo": "rana",
+   "id": "Boana pulchella"
+  },
+  {
+   "origen": 1390,
+   "tipo": "vaca",
+   "id": "Bos taurus"
+  },
+  {
+   "origen": 1476,
+   "tipo": "ave",
+   "id": "bubo-magellanicus"
+  },
+  {
+   "origen": 1525,
+   "tipo": "ave",
+   "id": "buteo-albigula"
+  },
+  {
+   "origen": 1540,
+   "tipo": "ave",
+   "id": "buteo-polyosoma"
+  },
+  {
+   "origen": 1549,
+   "tipo": "ave",
+   "id": "buteo-ventralis"
+  },
+  {
+   "origen": 1560,
+   "tipo": "ave",
+   "id": "butorides-striata"
+  },
+  {
+   "origen": 1649,
+   "tipo": "ave",
+   "id": "calidris-alba"
+  },
+  {
+   "origen": 1651,
+   "tipo": "ave",
+   "id": "calidris-bairdii"
+  },
+  {
+   "origen": 1652,
+   "tipo": "ave",
+   "id": "calidris-canutus"
+  },
+  {
+   "origen": 1655,
+   "tipo": "ave",
+   "id": "calidris-fuscicollis"
+  },
+  {
+   "origen": 1656,
+   "tipo": "ave",
+   "id": "calidris-himantopus"
+  },
+  {
+   "origen": 1658,
+   "tipo": "ave",
+   "id": "calidris-mauri"
+  },
+  {
+   "origen": 1659,
+   "tipo": "ave",
+   "id": "calidris-melanotos"
+  },
+  {
+   "origen": 1661,
+   "tipo": "ave",
+   "id": "calidris-minutilla"
+  },
+  {
+   "origen": 1664,
+   "tipo": "ave",
+   "id": "calidris-pusilla"
+  },
+  {
+   "origen": 1668,
+   "tipo": "ave",
+   "id": "calidris-subruficollis"
+  },
+  {
+   "origen": 1671,
+   "tipo": "ave",
+   "id": "calidris-virgata"
+  },
+  {
+   "origen": 1690,
+   "tipo": "ave",
+   "id": "callipepla-californica"
+  },
+  {
+   "origen": 1724,
+   "tipo": "rana",
+   "id": "Calyptocephalella gayi"
+  },
+  {
+   "origen": 1748,
+   "tipo": "ave",
+   "id": "campephilus-magellanicus"
+  },
+  {
+   "origen": 1799,
+   "tipo": "perro",
+   "id": "Canis familiaris"
+  },
+  {
+   "origen": 1867,
+   "tipo": "ave",
+   "id": "caracara-plancus"
+  },
+  {
+   "origen": 1936,
+   "tipo": "ave",
+   "id": "catamenia-analis"
+  },
+  {
+   "origen": 1941,
+   "tipo": "ave",
+   "id": "cathartes-aura"
+  },
+  {
+   "origen": 2127,
+   "tipo": "ave",
+   "id": "chaetura-pelagica"
+  },
+  {
+   "origen": 2174,
+   "tipo": "ave",
+   "id": "charadrius-modestus"
+  },
+  {
+   "origen": 2176,
+   "tipo": "ave",
+   "id": "charadrius-semipalmatus"
+  },
+  {
+   "origen": 2178,
+   "tipo": "ave",
+   "id": "charadrius-vociferus"
+  },
+  {
+   "origen": 2199,
+   "tipo": "ave",
+   "id": "chilia-melanura"
+  },
+  {
+   "origen": 2200,
+   "tipo": "ave",
+   "id": "chionis-albus"
+  },
+  {
+   "origen": 2220,
+   "tipo": "ave",
+   "id": "chlidonias-niger"
+  },
+  {
+   "origen": 2222,
+   "tipo": "ave",
+   "id": "chloephaga-hybrida"
+  },
+  {
+   "origen": 2223,
+   "tipo": "ave",
+   "id": "chloephaga-melanoptera"
+  },
+  {
+   "origen": 2224,
+   "tipo": "ave",
+   "id": "chloephaga-picta"
+  },
+  {
+   "origen": 2225,
+   "tipo": "ave",
+   "id": "chloephaga-poliocephala"
+  },
+  {
+   "origen": 2226,
+   "tipo": "ave",
+   "id": "chloephaga-rubidiceps"
+  },
+  {
+   "origen": 2339,
+   "tipo": "ave",
+   "id": "chroicocephalus-cirrocephalus"
+  },
+  {
+   "origen": 2342,
+   "tipo": "ave",
+   "id": "chroicocephalus-maculipennis"
+  },
+  {
+   "origen": 2347,
+   "tipo": "ave",
+   "id": "chroicocephalus-serranus"
+  },
+  {
+   "origen": 2423,
+   "tipo": "ave",
+   "id": "cinclodes-fuscus"
+  },
+  {
+   "origen": 2424,
+   "tipo": "ave",
+   "id": "cinclodes-antarcticus"
+  },
+  {
+   "origen": 2426,
+   "tipo": "ave",
+   "id": "cinclodes-atacamensis"
+  },
+  {
+   "origen": 2429,
+   "tipo": "ave",
+   "id": "cinclodes-nigrofumosus"
+  },
+  {
+   "origen": 2431,
+   "tipo": "ave",
+   "id": "cinclodes-oustaleti"
+  },
+  {
+   "origen": 2434,
+   "tipo": "ave",
+   "id": "cinclodes-patagonicus"
+  },
+  {
+   "origen": 2521,
+   "tipo": "ave",
+   "id": "circus-buffoni"
+  },
+  {
+   "origen": 2522,
+   "tipo": "ave",
+   "id": "circus-cinereus"
+  },
+  {
+   "origen": 2586,
+   "tipo": "ave",
+   "id": "cistothorus-platensis"
+  },
+  {
+   "origen": 2620,
+   "tipo": "ave",
+   "id": "polioxolmis-rufipennis"
+  },
+  {
+   "origen": 2676,
+   "tipo": "ave",
+   "id": "colaptes-pitius"
+  },
+  {
+   "origen": 2680,
+   "tipo": "ave",
+   "id": "colaptes-rupicola"
+  },
+  {
+   "origen": 2681,
+   "tipo": "ave",
+   "id": "colibri-coruscans"
+  },
+  {
+   "origen": 2708,
+   "tipo": "ave",
+   "id": "colorhamphus-parvirostris"
+  },
+  {
+   "origen": 2724,
+   "tipo": "ave",
+   "id": "columba-livia"
+  },
+  {
+   "origen": 2737,
+   "tipo": "ave",
+   "id": "columbina-cruziana"
+  },
+  {
+   "origen": 2742,
+   "tipo": "ave",
+   "id": "columbina-picui"
+  },
+  {
+   "origen": 2749,
+   "tipo": "ave",
+   "id": "conirostrum-binghami"
+  },
+  {
+   "origen": 2750,
+   "tipo": "ave",
+   "id": "conirostrum-cinereum"
+  },
+  {
+   "origen": 2757,
+   "tipo": "ave",
+   "id": "conirostrum-tamarugense"
+  },
+  {
+   "origen": 2878,
+   "tipo": "ave",
+   "id": "coragyps-atratus"
+  },
+  {
+   "origen": 2956,
+   "tipo": "ave",
+   "id": "coscoroba-coscoroba"
+  },
+  {
+   "origen": 3030,
+   "tipo": "ave",
+   "id": "creagrus-furcatus"
+  },
+  {
+   "origen": 3099,
+   "tipo": "ave",
+   "id": "crotophaga-sulcirostris"
+  },
+  {
+   "origen": 3164,
+   "tipo": "ave",
+   "id": "curaeus-curaeus"
+  },
+  {
+   "origen": 3234,
+   "tipo": "ave",
+   "id": "cyanoliseus-patagonus"
+  },
+  {
+   "origen": 3289,
+   "tipo": "ave",
+   "id": "cygnus-melancoryphus"
+  },
+  {
+   "origen": 3375,
+   "tipo": "ave",
+   "id": "daption-capense"
+  },
+  {
+   "origen": 3379,
+   "tipo": "ave",
+   "id": "milvago-chimango"
+  },
+  {
+   "origen": 3380,
+   "tipo": "ave",
+   "id": "phalcoboenus-megalopterus"
+  },
+  {
+   "origen": 3444,
+   "tipo": "ave",
+   "id": "dendrocygna-autumnalis"
+  },
+  {
+   "origen": 3445,
+   "tipo": "ave",
+   "id": "dendrocygna-bicolor"
+  },
+  {
+   "origen": 3449,
+   "tipo": "ave",
+   "id": "dendrocygna-viduata"
+  },
+  {
+   "origen": 3478,
+   "tipo": "rana",
+   "id": "Dendropsophus marmoratus"
+  },
+  {
+   "origen": 3573,
+   "tipo": "ave",
+   "id": "diglossa-brunneiventris"
+  },
+  {
+   "origen": 3595,
+   "tipo": "ave",
+   "id": "diomedea-antipodensis"
+  },
+  {
+   "origen": 3596,
+   "tipo": "ave",
+   "id": "diomedea-epomophora"
+  },
+  {
+   "origen": 3597,
+   "tipo": "ave",
+   "id": "diomedea-exulans"
+  },
+  {
+   "origen": 3598,
+   "tipo": "ave",
+   "id": "diomedea-sanfordi"
+  },
+  {
+   "origen": 3605,
+   "tipo": "ave",
+   "id": "diuca-diuca"
+  },
+  {
+   "origen": 3660,
+   "tipo": "ave",
+   "id": "veniliornis-lignarius"
+  },
+  {
+   "origen": 3762,
+   "tipo": "ave",
+   "id": "egretta-caerulea"
+  },
+  {
+   "origen": 3770,
+   "tipo": "ave",
+   "id": "egretta-thula"
+  },
+  {
+   "origen": 3771,
+   "tipo": "ave",
+   "id": "egretta-tricolor"
+  },
+  {
+   "origen": 3776,
+   "tipo": "ave",
+   "id": "elaenia-albiceps"
+  },
+  {
+   "origen": 3800,
+   "tipo": "ave",
+   "id": "elanus-leucurus"
+  },
+  {
+   "origen": 3912,
+   "tipo": "ave",
+   "id": "enicognathus-ferrugineus"
+  },
+  {
+   "origen": 3913,
+   "tipo": "ave",
+   "id": "enicognathus-leptorhynchus"
+  },
+  {
+   "origen": 3969,
+   "tipo": "caballo",
+   "id": "Equus caballus"
+  },
+  {
+   "origen": 3972,
+   "tipo": "ave",
+   "id": "eremobius-phoenicurus"
+  },
+  {
+   "origen": 4067,
+   "tipo": "ave",
+   "id": "eudromia-elegans"
+  },
+  {
+   "origen": 4072,
+   "tipo": "ave",
+   "id": "eudyptes-chrysocome"
+  },
+  {
+   "origen": 4073,
+   "tipo": "ave",
+   "id": "eudyptes-chrysolophus"
+  },
+  {
+   "origen": 4078,
+   "tipo": "ave",
+   "id": "eudyptula-minor"
+  },
+  {
+   "origen": 4082,
+   "tipo": "ave",
+   "id": "eugralla-paradoxa"
+  },
+  {
+   "origen": 4093,
+   "tipo": "ave",
+   "id": "eulidia-yarrellii"
+  },
+  {
+   "origen": 4176,
+   "tipo": "rana",
+   "id": "Eupsophus calcaratus"
+  },
+  {
+   "origen": 4177,
+   "tipo": "rana",
+   "id": "Eupsophus roseus"
+  },
+  {
+   "origen": 4224,
+   "tipo": "ave",
+   "id": "falco-femoralis"
+  },
+  {
+   "origen": 4232,
+   "tipo": "ave",
+   "id": "falco-peregrinus"
+  },
+  {
+   "origen": 4239,
+   "tipo": "ave",
+   "id": "falco-sparverius"
+  },
+  {
+   "origen": 4251,
+   "tipo": "gato",
+   "id": "Felis catus"
+  },
+  {
+   "origen": 4347,
+   "tipo": "ave",
+   "id": "fregata-magnificens"
+  },
+  {
+   "origen": 4348,
+   "tipo": "ave",
+   "id": "fregata-minor"
+  },
+  {
+   "origen": 4349,
+   "tipo": "ave",
+   "id": "fregetta-tropica"
+  },
+  {
+   "origen": 4362,
+   "tipo": "ave",
+   "id": "fulica-ardesiaca"
+  },
+  {
+   "origen": 4363,
+   "tipo": "ave",
+   "id": "fulica-armillata"
+  },
+  {
+   "origen": 4365,
+   "tipo": "ave",
+   "id": "fulica-cornuta"
+  },
+  {
+   "origen": 4367,
+   "tipo": "ave",
+   "id": "fulica-gigantea"
+  },
+  {
+   "origen": 4368,
+   "tipo": "ave",
+   "id": "fulica-leucoptera"
+  },
+  {
+   "origen": 4369,
+   "tipo": "ave",
+   "id": "fulica-rufifrons"
+  },
+  {
+   "origen": 4419,
+   "tipo": "ave",
+   "id": "gallinago-andina"
+  },
+  {
+   "origen": 4426,
+   "tipo": "ave",
+   "id": "gallinago-magellanica"
+  },
+  {
+   "origen": 4435,
+   "tipo": "ave",
+   "id": "gallinago-stricklandii"
+  },
+  {
+   "origen": 4438,
+   "tipo": "ave",
+   "id": "gallinula-chloropus"
+  },
+  {
+   "origen": 4441,
+   "tipo": "ave",
+   "id": "gallinula-melanops"
+  },
+  {
+   "origen": 4535,
+   "tipo": "ave",
+   "id": "gelochelidon-nilotica"
+  },
+  {
+   "origen": 4568,
+   "tipo": "ave",
+   "id": "geositta-antarctica"
+  },
+  {
+   "origen": 4570,
+   "tipo": "ave",
+   "id": "geositta-cunicularia"
+  },
+  {
+   "origen": 4571,
+   "tipo": "ave",
+   "id": "geositta-isabellina"
+  },
+  {
+   "origen": 4572,
+   "tipo": "ave",
+   "id": "geositta-maritima"
+  },
+  {
+   "origen": 4575,
+   "tipo": "ave",
+   "id": "geositta-punensis"
+  },
+  {
+   "origen": 4576,
+   "tipo": "ave",
+   "id": "geositta-rufipennis"
+  },
+  {
+   "origen": 4587,
+   "tipo": "ave",
+   "id": "geospizopsis-plebejus"
+  },
+  {
+   "origen": 4588,
+   "tipo": "ave",
+   "id": "geospizopsis-unicolor"
+  },
+  {
+   "origen": 4612,
+   "tipo": "ave",
+   "id": "geranoaetus-melanoleucus"
+  },
+  {
+   "origen": 4655,
+   "tipo": "ave",
+   "id": "glaucidium-nana"
+  },
+  {
+   "origen": 4661,
+   "tipo": "ave",
+   "id": "glaucidium-peruanum"
+  },
+  {
+   "origen": 4801,
+   "tipo": "ave",
+   "id": "guira-guira"
+  },
+  {
+   "origen": 4859,
+   "tipo": "ave",
+   "id": "haematopus-ater"
+  },
+  {
+   "origen": 4864,
+   "tipo": "ave",
+   "id": "haematopus-leucopodus"
+  },
+  {
+   "origen": 4868,
+   "tipo": "ave",
+   "id": "haematopus-palliatus"
+  },
+  {
+   "origen": 4918,
+   "tipo": "ave",
+   "id": "haplochelidon-andecola"
+  },
+  {
+   "origen": 5064,
+   "tipo": "ave",
+   "id": "burhinus-superciliaris"
+  },
+  {
+   "origen": 5074,
+   "tipo": "ave",
+   "id": "heteronetta-atricapilla"
+  },
+  {
+   "origen": 5098,
+   "tipo": "ave",
+   "id": "himantopus-melanurus"
+  },
+  {
+   "origen": 5110,
+   "tipo": "ave",
+   "id": "hirundinea-ferruginea"
+  },
+  {
+   "origen": 5121,
+   "tipo": "ave",
+   "id": "hirundo-rustica"
+  },
+  {
+   "origen": 5130,
+   "tipo": "persona",
+   "id": "Homo sapiens"
+  },
+  {
+   "origen": 5163,
+   "tipo": "ave",
+   "id": "oceanodroma-hornbyi"
+  },
+  {
+   "origen": 5165,
+   "tipo": "ave",
+   "id": "oceanodroma-markhami"
+  },
+  {
+   "origen": 5169,
+   "tipo": "ave",
+   "id": "oceanodroma-tethys"
+  },
+  {
+   "origen": 5263,
+   "tipo": "rana",
+   "id": "Hylorina sylvatica"
+  },
+  {
+   "origen": 5266,
+   "tipo": "ave",
+   "id": "hymenops-perspicillatus"
+  },
+  {
+   "origen": 5381,
+   "tipo": "ave",
+   "id": "idiopsar-dorsalis"
+  },
+  {
+   "origen": 5382,
+   "tipo": "ave",
+   "id": "idiopsar-erythronotus"
+  },
+  {
+   "origen": 5383,
+   "tipo": "ave",
+   "id": "idiopsar-speculifer"
+  },
+  {
+   "origen": 5485,
+   "tipo": "ave",
+   "id": "ixobrychus-involucris"
+  },
+  {
+   "origen": 5678,
+   "tipo": "ave",
+   "id": "larosterna-inca"
+  },
+  {
+   "origen": 5682,
+   "tipo": "ave",
+   "id": "larus-belcheri"
+  },
+  {
+   "origen": 5689,
+   "tipo": "ave",
+   "id": "larus-dominicanus"
+  },
+  {
+   "origen": 5710,
+   "tipo": "ave",
+   "id": "laterallus-jamaicensis"
+  },
+  {
+   "origen": 5715,
+   "tipo": "ave",
+   "id": "porzana-spiloptera"
+  },
+  {
+   "origen": 5736,
+   "tipo": "ave",
+   "id": "sturnella-bellicosa"
+  },
+  {
+   "origen": 5738,
+   "tipo": "ave",
+   "id": "sturnella-loyca"
+  },
+  {
+   "origen": 5773,
+   "tipo": "ave",
+   "id": "leptasthenura-aegithaloides"
+  },
+  {
+   "origen": 5779,
+   "tipo": "ave",
+   "id": "leptasthenura-striata"
+  },
+  {
+   "origen": 5854,
+   "tipo": "ave",
+   "id": "lessonia-oreas"
+  },
+  {
+   "origen": 5855,
+   "tipo": "ave",
+   "id": "lessonia-rufa"
+  },
+  {
+   "origen": 5857,
+   "tipo": "ave",
+   "id": "leucocarbo-atriceps"
+  },
+  {
+   "origen": 5858,
+   "tipo": "ave",
+   "id": "phalacrocorax-magellanicus"
+  },
+  {
+   "origen": 5863,
+   "tipo": "ave",
+   "id": "leucophaeus-atricilla"
+  },
+  {
+   "origen": 5865,
+   "tipo": "ave",
+   "id": "leucophaeus-modestus"
+  },
+  {
+   "origen": 5866,
+   "tipo": "ave",
+   "id": "leucophaeus-pipixcan"
+  },
+  {
+   "origen": 5867,
+   "tipo": "ave",
+   "id": "leucophaeus-scoresbii"
+  },
+  {
+   "origen": 5895,
+   "tipo": "ave",
+   "id": "limnodromus-griseus"
+  },
+  {
+   "origen": 5911,
+   "tipo": "ave",
+   "id": "limosa-fedoa"
+  },
+  {
+   "origen": 5912,
+   "tipo": "ave",
+   "id": "limosa-haemastica"
+  },
+  {
+   "origen": 6014,
+   "tipo": "ave",
+   "id": "lophonetta-specularioides"
+  },
+  {
+   "origen": 6139,
+   "tipo": "ave",
+   "id": "macronectes-giganteus"
+  },
+  {
+   "origen": 6140,
+   "tipo": "ave",
+   "id": "macronectes-halli"
+  },
+  {
+   "origen": 6273,
+   "tipo": "ave",
+   "id": "megaceryle-torquata"
+  },
+  {
+   "origen": 6294,
+   "tipo": "ave",
+   "id": "megarynchus-pitangua"
+  },
+  {
+   "origen": 6398,
+   "tipo": "ave",
+   "id": "melanodera-melanodera"
+  },
+  {
+   "origen": 6399,
+   "tipo": "ave",
+   "id": "melanodera-xanthogramma"
+  },
+  {
+   "origen": 6481,
+   "tipo": "ave",
+   "id": "merganetta-armata"
+  },
+  {
+   "origen": 6530,
+   "tipo": "ave",
+   "id": "metriopelia-aymara"
+  },
+  {
+   "origen": 6531,
+   "tipo": "ave",
+   "id": "metriopelia-ceciliae"
+  },
+  {
+   "origen": 6532,
+   "tipo": "ave",
+   "id": "metriopelia-melanoptera"
+  },
+  {
+   "origen": 6616,
+   "tipo": "ave",
+   "id": "mimus-patagonicus"
+  },
+  {
+   "origen": 6619,
+   "tipo": "ave",
+   "id": "mimus-thenca"
+  },
+  {
+   "origen": 6621,
+   "tipo": "ave",
+   "id": "mimus-triurus"
+  },
+  {
+   "origen": 6675,
+   "tipo": "ave",
+   "id": "molothrus-bonariensis"
+  },
+  {
+   "origen": 6677,
+   "tipo": "ave",
+   "id": "molothrus-rufoaxillaris"
+  },
+  {
+   "origen": 6764,
+   "tipo": "ave",
+   "id": "muscisaxicola-albifrons"
+  },
+  {
+   "origen": 6765,
+   "tipo": "ave",
+   "id": "muscisaxicola-albilora"
+  },
+  {
+   "origen": 6767,
+   "tipo": "ave",
+   "id": "muscisaxicola-capistratus"
+  },
+  {
+   "origen": 6768,
+   "tipo": "ave",
+   "id": "muscisaxicola-cinereus"
+  },
+  {
+   "origen": 6769,
+   "tipo": "ave",
+   "id": "muscisaxicola-flavinucha"
+  },
+  {
+   "origen": 6770,
+   "tipo": "ave",
+   "id": "muscisaxicola-frontalis"
+  },
+  {
+   "origen": 6771,
+   "tipo": "ave",
+   "id": "muscisaxicola-juninensis"
+  },
+  {
+   "origen": 6772,
+   "tipo": "ave",
+   "id": "muscisaxicola-maclovianus"
+  },
+  {
+   "origen": 6773,
+   "tipo": "ave",
+   "id": "muscisaxicola-maculirostris"
+  },
+  {
+   "origen": 6774,
+   "tipo": "ave",
+   "id": "muscisaxicola-rufivertex"
+  },
+  {
+   "origen": 6870,
+   "tipo": "ave",
+   "id": "myiophobus-fasciatus"
+  },
+  {
+   "origen": 6881,
+   "tipo": "ave",
+   "id": "myiopsitta-monachus"
+  },
+  {
+   "origen": 7016,
+   "tipo": "ave",
+   "id": "phalacrocorax-brasilianus"
+  },
+  {
+   "origen": 7134,
+   "tipo": "ave",
+   "id": "neoxolmis-rufiventris"
+  },
+  {
+   "origen": 7158,
+   "tipo": "ave",
+   "id": "netta-peposaca"
+  },
+  {
+   "origen": 7246,
+   "tipo": "ave",
+   "id": "nothoprocta-ornata"
+  },
+  {
+   "origen": 7247,
+   "tipo": "ave",
+   "id": "nothoprocta-pentlandii"
+  },
+  {
+   "origen": 7248,
+   "tipo": "ave",
+   "id": "nothoprocta-perdicaria"
+  },
+  {
+   "origen": 7254,
+   "tipo": "ave",
+   "id": "notiochelidon-cyanoleuca"
+  },
+  {
+   "origen": 7269,
+   "tipo": "ave",
+   "id": "numenius-phaeopus"
+  },
+  {
+   "origen": 7270,
+   "tipo": "ave",
+   "id": "numenius-tahitiensis"
+  },
+  {
+   "origen": 7273,
+   "tipo": "ave",
+   "id": "nyctanassa-violacea"
+  },
+  {
+   "origen": 7283,
+   "tipo": "ave",
+   "id": "nycticorax-nycticorax"
+  },
+  {
+   "origen": 7284,
+   "tipo": "ave",
+   "id": "nycticryphes-semicollaris"
+  },
+  {
+   "origen": 7310,
+   "tipo": "ave",
+   "id": "oceanites-gracilis"
+  },
+  {
+   "origen": 7311,
+   "tipo": "ave",
+   "id": "oceanites-oceanicus"
+  },
+  {
+   "origen": 7313,
+   "tipo": "ave",
+   "id": "upucerthia-ruficaudus"
+  },
+  {
+   "origen": 7324,
+   "tipo": "ave",
+   "id": "ochthoeca-leucophrys"
+  },
+  {
+   "origen": 7326,
+   "tipo": "ave",
+   "id": "ochthoeca-oenanthoides"
+  },
+  {
+   "origen": 7454,
+   "tipo": "ave",
+   "id": "onychoprion-fuscatus"
+  },
+  {
+   "origen": 7489,
+   "tipo": "ave",
+   "id": "oreopholus-ruficollis"
+  },
+  {
+   "origen": 7500,
+   "tipo": "ave",
+   "id": "oreotrochilus-estella"
+  },
+  {
+   "origen": 7501,
+   "tipo": "ave",
+   "id": "oreotrochilus-leucopleurus"
+  },
+  {
+   "origen": 7655,
+   "tipo": "oveja",
+   "id": "Ovis aries"
+  },
+  {
+   "origen": 7663,
+   "tipo": "ave",
+   "id": "oxyura-ferruginea"
+  },
+  {
+   "origen": 7664,
+   "tipo": "ave",
+   "id": "oxyura-vittata"
+  },
+  {
+   "origen": 7716,
+   "tipo": "ave",
+   "id": "pachyptila-belcheri"
+  },
+  {
+   "origen": 7717,
+   "tipo": "ave",
+   "id": "pachyptila-desolata"
+  },
+  {
+   "origen": 7750,
+   "tipo": "ave",
+   "id": "pandion-haliaetus"
+  },
+  {
+   "origen": 7763,
+   "tipo": "ave",
+   "id": "parabuteo-unicinctus"
+  },
+  {
+   "origen": 7797,
+   "tipo": "ave",
+   "id": "pardirallus-sanguinolentus"
+  },
+  {
+   "origen": 7828,
+   "tipo": "ave",
+   "id": "passer-domesticus"
+  },
+  {
+   "origen": 7859,
+   "tipo": "ave",
+   "id": "patagioenas-araucana"
+  },
+  {
+   "origen": 7868,
+   "tipo": "ave",
+   "id": "patagioenas-maculosa"
+  },
+  {
+   "origen": 7871,
+   "tipo": "ave",
+   "id": "patagioenas-picazuro"
+  },
+  {
+   "origen": 7876,
+   "tipo": "ave",
+   "id": "patagona-gigas"
+  },
+  {
+   "origen": 7891,
+   "tipo": "ave",
+   "id": "pelecanoides-garnotii"
+  },
+  {
+   "origen": 7892,
+   "tipo": "ave",
+   "id": "pelecanoides-urinatrix"
+  },
+  {
+   "origen": 7896,
+   "tipo": "ave",
+   "id": "pelecanus-occidentalis"
+  },
+  {
+   "origen": 7992,
+   "tipo": "ave",
+   "id": "petrochelidon-pyrrhonota"
+  },
+  {
+   "origen": 8041,
+   "tipo": "ave",
+   "id": "phaethon-aethereus"
+  },
+  {
+   "origen": 8042,
+   "tipo": "ave",
+   "id": "phaethon-lepturus"
+  },
+  {
+   "origen": 8043,
+   "tipo": "ave",
+   "id": "phaethon-rubricauda"
+  },
+  {
+   "origen": 8076,
+   "tipo": "ave",
+   "id": "phalacrocorax-gaimardi"
+  },
+  {
+   "origen": 8083,
+   "tipo": "ave",
+   "id": "phalaropus-fulicarius"
+  },
+  {
+   "origen": 8084,
+   "tipo": "ave",
+   "id": "phalaropus-lobatus"
+  },
+  {
+   "origen": 8085,
+   "tipo": "ave",
+   "id": "phalaropus-tricolor"
+  },
+  {
+   "origen": 8100,
+   "tipo": "ave",
+   "id": "phasianus-colchicus"
+  },
+  {
+   "origen": 8103,
+   "tipo": "ave",
+   "id": "phegornis-mitchellii"
+  },
+  {
+   "origen": 8158,
+   "tipo": "ave",
+   "id": "phleocryptes-melanops"
+  },
+  {
+   "origen": 8167,
+   "tipo": "ave",
+   "id": "phoebastria-irrorata"
+  },
+  {
+   "origen": 8169,
+   "tipo": "ave",
+   "id": "phoebetria-palpebrata"
+  },
+  {
+   "origen": 8173,
+   "tipo": "ave",
+   "id": "phoenicoparrus-andinus"
+  },
+  {
+   "origen": 8174,
+   "tipo": "ave",
+   "id": "phoenicoparrus-jamesi"
+  },
+  {
+   "origen": 8175,
+   "tipo": "ave",
+   "id": "phoenicopterus-chilensis"
+  },
+  {
+   "origen": 8210,
+   "tipo": "ave",
+   "id": "phrygilus-atriceps"
+  },
+  {
+   "origen": 8211,
+   "tipo": "ave",
+   "id": "phrygilus-gayi"
+  },
+  {
+   "origen": 8212,
+   "tipo": "ave",
+   "id": "phrygilus-patagonicus"
+  },
+  {
+   "origen": 8361,
+   "tipo": "rana",
+   "id": "Physalaemus biligonigerus"
+  },
+  {
+   "origen": 8374,
+   "tipo": "ave",
+   "id": "phytotoma-rara"
+  },
+  {
+   "origen": 8375,
+   "tipo": "ave",
+   "id": "phytotoma-rutila"
+  },
+  {
+   "origen": 8497,
+   "tipo": "ave",
+   "id": "pitangus-sulphuratus"
+  },
+  {
+   "origen": 8535,
+   "tipo": "ave",
+   "id": "platalea-ajaja"
+  },
+  {
+   "origen": 8598,
+   "tipo": "ave",
+   "id": "plegadis-chihi"
+  },
+  {
+   "origen": 8600,
+   "tipo": "ave",
+   "id": "plegadis-ridgwayi"
+  },
+  {
+   "origen": 8603,
+   "tipo": "rana",
+   "id": "Pleurodema thaul"
+  },
+  {
+   "origen": 8656,
+   "tipo": "ave",
+   "id": "pluvialis-dominica"
+  },
+  {
+   "origen": 8658,
+   "tipo": "ave",
+   "id": "pluvialis-squatarola"
+  },
+  {
+   "origen": 8659,
+   "tipo": "ave",
+   "id": "pluvianellus-socialis"
+  },
+  {
+   "origen": 8671,
+   "tipo": "ave",
+   "id": "podiceps-gallardoi"
+  },
+  {
+   "origen": 8673,
+   "tipo": "ave",
+   "id": "podiceps-major"
+  },
+  {
+   "origen": 8675,
+   "tipo": "ave",
+   "id": "podiceps-occipitalis"
+  },
+  {
+   "origen": 8677,
+   "tipo": "ave",
+   "id": "podilymbus-podiceps"
+  },
+  {
+   "origen": 8864,
+   "tipo": "ave",
+   "id": "porphyrio-martinica"
+  },
+  {
+   "origen": 8866,
+   "tipo": "ave",
+   "id": "porphyrospiza-alaudina"
+  },
+  {
+   "origen": 8946,
+   "tipo": "ave",
+   "id": "procellaria-aequinoctialis"
+  },
+  {
+   "origen": 8948,
+   "tipo": "ave",
+   "id": "procellaria-westlandica"
+  },
+  {
+   "origen": 8963,
+   "tipo": "ave",
+   "id": "progne-tapera"
+  },
+  {
+   "origen": 9049,
+   "tipo": "ave",
+   "id": "pseudocolopteryx-citreola"
+  },
+  {
+   "origen": 9113,
+   "tipo": "ave",
+   "id": "psilopsiagon-aurifrons"
+  },
+  {
+   "origen": 9185,
+   "tipo": "ave",
+   "id": "pterodroma-alba"
+  },
+  {
+   "origen": 9189,
+   "tipo": "ave",
+   "id": "pterodroma-cookii"
+  },
+  {
+   "origen": 9190,
+   "tipo": "ave",
+   "id": "pterodroma-externa"
+  },
+  {
+   "origen": 9193,
+   "tipo": "ave",
+   "id": "pterodroma-heraldica"
+  },
+  {
+   "origen": 9198,
+   "tipo": "ave",
+   "id": "pterodroma-neglecta"
+  },
+  {
+   "origen": 9199,
+   "tipo": "ave",
+   "id": "pterodroma-nigripennis"
+  },
+  {
+   "origen": 9223,
+   "tipo": "ave",
+   "id": "pteroptochos-castaneus"
+  },
+  {
+   "origen": 9224,
+   "tipo": "ave",
+   "id": "pteroptochos-megapodius"
+  },
+  {
+   "origen": 9225,
+   "tipo": "ave",
+   "id": "pteroptochos-tarnii"
+  },
+  {
+   "origen": 9323,
+   "tipo": "ave",
+   "id": "puffinus-assimilis"
+  },
+  {
+   "origen": 9331,
+   "tipo": "ave",
+   "id": "puffinus-nativitatis"
+  },
+  {
+   "origen": 9334,
+   "tipo": "ave",
+   "id": "puffinus-puffinus"
+  },
+  {
+   "origen": 9383,
+   "tipo": "ave",
+   "id": "pygarrhichas-albogularis"
+  },
+  {
+   "origen": 9385,
+   "tipo": "ave",
+   "id": "pygoscelis-adeliae"
+  },
+  {
+   "origen": 9386,
+   "tipo": "ave",
+   "id": "pygoscelis-antarcticus"
+  },
+  {
+   "origen": 9387,
+   "tipo": "ave",
+   "id": "pygoscelis-papua"
+  },
+  {
+   "origen": 9398,
+   "tipo": "ave",
+   "id": "pyrocephalus-rubinus"
+  },
+  {
+   "origen": 9400,
+   "tipo": "ave",
+   "id": "xolmis-pyrope"
+  },
+  {
+   "origen": 9448,
+   "tipo": "ave",
+   "id": "quiscalus-mexicanus"
+  },
+  {
+   "origen": 9460,
+   "tipo": "ave",
+   "id": "rallus-antarcticus"
+  },
+  {
+   "origen": 9504,
+   "tipo": "rana",
+   "id": "Rana dalmatina"
+  },
+  {
+   "origen": 9522,
+   "tipo": "ave",
+   "id": "rauenia-bonariensis"
+  },
+  {
+   "origen": 9524,
+   "tipo": "ave",
+   "id": "recurvirostra-andina"
+  },
+  {
+   "origen": 9566,
+   "tipo": "rana",
+   "id": "Rhinella arenarum"
+  },
+  {
+   "origen": 9575,
+   "tipo": "rana",
+   "id": "Rhinella marina"
+  },
+  {
+   "origen": 9641,
+   "tipo": "ave",
+   "id": "rhodopis-vesper"
+  },
+  {
+   "origen": 9650,
+   "tipo": "ave",
+   "id": "rhopospina-fruticeti"
+  },
+  {
+   "origen": 9684,
+   "tipo": "ave",
+   "id": "riparia-riparia"
+  },
+  {
+   "origen": 9691,
+   "tipo": "ave",
+   "id": "rollandia-rolland"
+  },
+  {
+   "origen": 9714,
+   "tipo": "ave",
+   "id": "rynchops-niger"
+  },
+  {
+   "origen": 9739,
+   "tipo": "ave",
+   "id": "saltator-aurantiirostris"
+  },
+  {
+   "origen": 9809,
+   "tipo": "ave",
+   "id": "scelorchilus-albicollis"
+  },
+  {
+   "origen": 9810,
+   "tipo": "ave",
+   "id": "scelorchilus-rubecula"
+  },
+  {
+   "origen": 9920,
+   "tipo": "ave",
+   "id": "scytalopus-fuscus"
+  },
+  {
+   "origen": 9930,
+   "tipo": "ave",
+   "id": "scytalopus-magellanicus"
+  },
+  {
+   "origen": 9979,
+   "tipo": "ave",
+   "id": "sephanoides-fernandensis"
+  },
+  {
+   "origen": 9980,
+   "tipo": "ave",
+   "id": "sephanoides-sephaniodes"
+  },
+  {
+   "origen": 10055,
+   "tipo": "ave",
+   "id": "sicalis-auriventris"
+  },
+  {
+   "origen": 10058,
+   "tipo": "ave",
+   "id": "sicalis-flaveola"
+  },
+  {
+   "origen": 10059,
+   "tipo": "ave",
+   "id": "sicalis-lebruni"
+  },
+  {
+   "origen": 10060,
+   "tipo": "ave",
+   "id": "sicalis-lutea"
+  },
+  {
+   "origen": 10062,
+   "tipo": "ave",
+   "id": "sicalis-luteola"
+  },
+  {
+   "origen": 10064,
+   "tipo": "ave",
+   "id": "sicalis-olivascens"
+  },
+  {
+   "origen": 10065,
+   "tipo": "ave",
+   "id": "sicalis-raimondii"
+  },
+  {
+   "origen": 10137,
+   "tipo": "ave",
+   "id": "spatula-discors"
+  },
+  {
+   "origen": 10138,
+   "tipo": "ave",
+   "id": "spatula-puna"
+  },
+  {
+   "origen": 10140,
+   "tipo": "ave",
+   "id": "spatula-versicolor"
+  },
+  {
+   "origen": 10145,
+   "tipo": "ave",
+   "id": "speculanas-specularis"
+  },
+  {
+   "origen": 10167,
+   "tipo": "ave",
+   "id": "spheniscus-magellanicus"
+  },
+  {
+   "origen": 10191,
+   "tipo": "ave",
+   "id": "spinus-atratus"
+  },
+  {
+   "origen": 10193,
+   "tipo": "ave",
+   "id": "spinus-barbatus"
+  },
+  {
+   "origen": 10194,
+   "tipo": "ave",
+   "id": "spinus-crassirostris"
+  },
+  {
+   "origen": 10197,
+   "tipo": "ave",
+   "id": "spinus-magellanicus"
+  },
+  {
+   "origen": 10205,
+   "tipo": "ave",
+   "id": "spinus-uropygialis"
+  },
+  {
+   "origen": 10268,
+   "tipo": "ave",
+   "id": "sporophila-telasco"
+  },
+  {
+   "origen": 10312,
+   "tipo": "ave",
+   "id": "stercorarius-antarcticus"
+  },
+  {
+   "origen": 10313,
+   "tipo": "ave",
+   "id": "stercorarius-chilensis"
+  },
+  {
+   "origen": 10314,
+   "tipo": "ave",
+   "id": "stercorarius-longicaudus"
+  },
+  {
+   "origen": 10315,
+   "tipo": "ave",
+   "id": "stercorarius-maccormicki"
+  },
+  {
+   "origen": 10316,
+   "tipo": "ave",
+   "id": "stercorarius-parasiticus"
+  },
+  {
+   "origen": 10317,
+   "tipo": "ave",
+   "id": "stercorarius-pomarinus"
+  },
+  {
+   "origen": 10323,
+   "tipo": "ave",
+   "id": "sterna-hirundinacea"
+  },
+  {
+   "origen": 10324,
+   "tipo": "ave",
+   "id": "sterna-hirundo"
+  },
+  {
+   "origen": 10325,
+   "tipo": "ave",
+   "id": "sterna-paradisaea"
+  },
+  {
+   "origen": 10329,
+   "tipo": "ave",
+   "id": "sterna-trudeaui"
+  },
+  {
+   "origen": 10332,
+   "tipo": "ave",
+   "id": "sternula-antillarum"
+  },
+  {
+   "origen": 10334,
+   "tipo": "ave",
+   "id": "sternula-lorata"
+  },
+  {
+   "origen": 10390,
+   "tipo": "ave",
+   "id": "streptoprocne-zonaris"
+  },
+  {
+   "origen": 10402,
+   "tipo": "ave",
+   "id": "strix-rufipes"
+  },
+  {
+   "origen": 10430,
+   "tipo": "ave",
+   "id": "sula-dactylatra"
+  },
+  {
+   "origen": 10431,
+   "tipo": "ave",
+   "id": "sula-granti"
+  },
+  {
+   "origen": 10433,
+   "tipo": "ave",
+   "id": "sula-nebouxii"
+  },
+  {
+   "origen": 10434,
+   "tipo": "ave",
+   "id": "sula-sula"
+  },
+  {
+   "origen": 10435,
+   "tipo": "ave",
+   "id": "sula-variegata"
+  },
+  {
+   "origen": 10443,
+   "tipo": "chancho",
+   "id": "Sus scrofa"
+  },
+  {
+   "origen": 10463,
+   "tipo": "ave",
+   "id": "sylviorthorhynchus-desmursii"
+  },
+  {
+   "origen": 10535,
+   "tipo": "ave",
+   "id": "systellura-longirostris"
+  },
+  {
+   "origen": 10539,
+   "tipo": "ave",
+   "id": "tachuris-rubrigastra"
+  },
+  {
+   "origen": 10549,
+   "tipo": "ave",
+   "id": "tachycineta-leucopyga"
+  },
+  {
+   "origen": 10555,
+   "tipo": "ave",
+   "id": "tachyeres-patachonicus"
+  },
+  {
+   "origen": 10556,
+   "tipo": "ave",
+   "id": "tachyeres-pteneres"
+  },
+  {
+   "origen": 10734,
+   "tipo": "ave",
+   "id": "thalassarche-bulleri"
+  },
+  {
+   "origen": 10736,
+   "tipo": "ave",
+   "id": "thalassarche-cauta"
+  },
+  {
+   "origen": 10738,
+   "tipo": "ave",
+   "id": "thalassarche-eremita"
+  },
+  {
+   "origen": 10739,
+   "tipo": "ave",
+   "id": "thalassarche-melanophris"
+  },
+  {
+   "origen": 10740,
+   "tipo": "ave",
+   "id": "thalassarche-salvini"
+  },
+  {
+   "origen": 10745,
+   "tipo": "ave",
+   "id": "thalasseus-elegans"
+  },
+  {
+   "origen": 10747,
+   "tipo": "ave",
+   "id": "thalasseus-sandvicensis"
+  },
+  {
+   "origen": 10794,
+   "tipo": "ave",
+   "id": "thaumastura-cora"
+  },
+  {
+   "origen": 10796,
+   "tipo": "ave",
+   "id": "theristicus-melanopis"
+  },
+  {
+   "origen": 10800,
+   "tipo": "ave",
+   "id": "thinocorus-orbignyianus"
+  },
+  {
+   "origen": 10801,
+   "tipo": "ave",
+   "id": "thinocorus-rumicivorus"
+  },
+  {
+   "origen": 10869,
+   "tipo": "ave",
+   "id": "tinamotis-ingoufi"
+  },
+  {
+   "origen": 10870,
+   "tipo": "ave",
+   "id": "tinamotis-pentlandii"
+  },
+  {
+   "origen": 10963,
+   "tipo": "rana",
+   "id": "Trachycephalus typhonius"
+  },
+  {
+   "origen": 11029,
+   "tipo": "ave",
+   "id": "tringa-flavipes"
+  },
+  {
+   "origen": 11032,
+   "tipo": "ave",
+   "id": "tringa-incana"
+  },
+  {
+   "origen": 11033,
+   "tipo": "ave",
+   "id": "tringa-melanoleuca"
+  },
+  {
+   "origen": 11036,
+   "tipo": "ave",
+   "id": "tringa-semipalmata"
+  },
+  {
+   "origen": 11037,
+   "tipo": "ave",
+   "id": "tringa-solitaria"
+  },
+  {
+   "origen": 11072,
+   "tipo": "ave",
+   "id": "troglodytes-musculus"
+  },
+  {
+   "origen": 11131,
+   "tipo": "ave",
+   "id": "turdus-amaurochalinus"
+  },
+  {
+   "origen": 11141,
+   "tipo": "ave",
+   "id": "turdus-chiguanco"
+  },
+  {
+   "origen": 11147,
+   "tipo": "ave",
+   "id": "turdus-falcklandii"
+  },
+  {
+   "origen": 11249,
+   "tipo": "ave",
+   "id": "tyrannus-melancholicus"
+  },
+  {
+   "origen": 11251,
+   "tipo": "ave",
+   "id": "tyrannus-savana"
+  },
+  {
+   "origen": 11252,
+   "tipo": "ave",
+   "id": "tyrannus-tyrannus"
+  },
+  {
+   "origen": 11257,
+   "tipo": "ave",
+   "id": "tyto-furcata"
+  },
+  {
+   "origen": 11265,
+   "tipo": "ave",
+   "id": "upucerthia-albigula"
+  },
+  {
+   "origen": 11266,
+   "tipo": "ave",
+   "id": "upucerthia-dumetaria"
+  },
+  {
+   "origen": 11267,
+   "tipo": "ave",
+   "id": "upucerthia-saturatior"
+  },
+  {
+   "origen": 11268,
+   "tipo": "ave",
+   "id": "upucerthia-validirostris"
+  },
+  {
+   "origen": 11310,
+   "tipo": "ave",
+   "id": "vanellus-chilensis"
+  },
+  {
+   "origen": 11323,
+   "tipo": "ave",
+   "id": "vanellus-resplendens"
+  },
+  {
+   "origen": 11400,
+   "tipo": "ave",
+   "id": "volatinia-jacarina"
+  },
+  {
+   "origen": 11404,
+   "tipo": "ave",
+   "id": "vultur-gryphus"
+  },
+  {
+   "origen": 11416,
+   "tipo": "ave",
+   "id": "xema-sabini"
+  },
+  {
+   "origen": 11440,
+   "tipo": "ave",
+   "id": "xenospingus-concolor"
+  },
+  {
+   "origen": 11514,
+   "tipo": "ave",
+   "id": "zenaida-auriculata"
+  },
+  {
+   "origen": 11517,
+   "tipo": "ave",
+   "id": "zenaida-meloda"
+  },
+  {
+   "origen": 11545,
+   "tipo": "ave",
+   "id": "zonotrichia-capensis"
+  },
+  {
+   "origen": 11709,
+   "tipo": "ruido",
+   "id": "Gun"
+  },
+  {
+   "origen": 11710,
+   "tipo": "ruido",
+   "id": "Chainsaw"
+  },
+  {
+   "origen": 11711,
+   "tipo": "ruido",
+   "id": "Aircraft"
+  },
+  {
+   "origen": 11712,
+   "tipo": "ruido",
+   "id": "Boat"
+  },
+  {
+   "origen": 11713,
+   "tipo": "ruido",
+   "id": "Explosion"
+  },
+  {
+   "origen": 11714,
+   "tipo": "ruido",
+   "id": "Engine"
+  },
+  {
+   "origen": 11715,
+   "tipo": "ruido",
+   "id": "Fire"
+  },
+  {
+   "origen": 11716,
+   "tipo": "ruido",
+   "id": "Fireworks"
+  },
+  {
+   "origen": 11717,
+   "tipo": "ruido",
+   "id": "Hammer"
+  },
+  {
+   "origen": 11718,
+   "tipo": "ruido",
+   "id": "Motor vehicle"
+  },
+  {
+   "origen": 11719,
+   "tipo": "ruido",
+   "id": "Music"
+  },
+  {
+   "origen": 11720,
+   "tipo": "ruido",
+   "id": "Power tool"
+  },
+  {
+   "origen": 11721,
+   "tipo": "ruido",
+   "id": "Train"
+  },
+  {
+   "origen": 11722,
+   "tipo": "ruido",
+   "id": "Sawing"
+  },
+  {
+   "origen": 11723,
+   "tipo": "ruido",
+   "id": "Siren"
+  },
+  {
+   "origen": 11724,
+   "tipo": "ruido",
+   "id": "Vehicle horn"
+  }
+ ]
+}
