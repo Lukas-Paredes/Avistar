@@ -7,8 +7,8 @@ Reemplaza la decisión anterior de no reconocer con inteligencia artificial. Las
 
 1. Tocas el micrófono (`app/src/app/escuchar.tsx`) y la app escucha hasta 60 segundos.
 2. Pasa el audio por el motor en tramos de 3 segundos, uno cada segundo y medio (si el teléfono es lento, se salta los intermedios), **dentro del teléfono y sin internet** (`app/src/datos/oido.ts`, módulo nativo `app/modules/reconocer-canto`).
-3. Mientras escucha **no nombra ningún ave**. Cuando reconoce una dice "¡Ya la tengo!", sigue 6 segundos por si canta otra y para sola.
-4. Da una respuesta: una sola ave en grande (y aparte "También se oye", si hay otra igual de clara). Solo la nombra si llega a 0,7 y se oyó en 2 tramos. Si no, dice "No estoy segura" y las más parecidas quedan detrás de un botón.
+3. Mientras escucha va sumando **solo aves claras** (llegan a 0,7 y se oyen en 2 tramos). La que aparece ya no se va. Sigue hasta que la persona para, o 60 segundos.
+4. Al final muestra todas: una sola en grande, o "Aquí se oyen 3 aves" con cada una. Si parece haber otra menos clara (0,3 o más) lo dice, sin nombrarla: queda detrás de un botón. Si no hay ninguna clara, dice "No estoy segura".
 5. La persona compara con el canto grabado y confirma. Queda marcada como escuchada. La app nunca marca sola.
 
 También se puede **elegir un audio** ya guardado (descargado, de la grabadora o de WhatsApp): mp3, m4a, ogg, wav o el sonido de un video. Android lo abre (`LectorDeAudio.kt`) y pasa por el mismo camino que el micrófono. Oye los primeros 2 minutos, sugiere aves de todo Chile porque no se sabe dónde se grabó, y no usa el parque donde estás.
@@ -59,9 +59,11 @@ Lucas sintió que la app tiraba nombres al azar hasta acertar. Tenía razón en 
 | --- | --- | --- |
 | Se atreve a nombrar un ave | 84% | 63% |
 | Cuando la nombra, acierta la primera | 91% | 92% |
-| Demora típica hasta la respuesta | 10 s | 10 s |
 
 Cuando dice "No estoy segura", el ave correcta está entre las 3 parecidas en 44 de 51 casos (73 de 88 con ruido). Con 92 audios de voces, casa, calle, lluvia y animales (ESC-50, sin aves) no nombró ninguna ave; antes mostraba alguna en 5.
+
+**Varias aves a la vez (27 dic).** Lucas la probó en un humedal: el micrófono funciona, pero solo decía "gorrión" aunque se oían varias. La primera versión de esta regla paraba sola 6 segundos después de la primera ave; se quitó. Con 120 mezclas de 3 aves del sur sonando juntas durante 20 segundos, nombra la más fuerte en 68% y cada una de las de atrás en 31 a 42%. Es lo más débil del motor: ayuda escuchar más rato, porque las aves se turnan. Bajar la exigencia a 0,5 sube eso solo 5 a 8 puntos y los nombres que no corresponden pasan de 22% a 31% (parte de ellos son aves de fondo de la grabación original), así que se dejó en 0,7.
+
 Un ave que canta una sola vez y muy corto puede quedar en "No estoy segura": se prefirió eso a equivocarse.
 
 Se repite con `herramientas/evaluar_motor_canto.py` (los números pueden moverse un poco si aparecen grabaciones nuevas).
