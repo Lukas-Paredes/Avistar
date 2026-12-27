@@ -1,0 +1,436 @@
+{
+ "precision": {
+  "top1": 0.686,
+  "top3": 0.844,
+  "fotos_prueba": 2515
+ },
+ "por_ave": {
+  "vanellus-chilensis": {
+   "nombre": "Queltehue común",
+   "fotos_entrenamiento": 227,
+   "prueba": 57,
+   "top1": 0.632,
+   "top3": 0.807
+  },
+  "theristicus-melanopis": {
+   "nombre": "Bandurria",
+   "fotos_entrenamiento": 237,
+   "prueba": 52,
+   "top1": 0.673,
+   "top3": 0.808
+  },
+  "turdus-falcklandii": {
+   "nombre": "Zorzal patagónico",
+   "fotos_entrenamiento": 248,
+   "prueba": 53,
+   "top1": 0.698,
+   "top3": 0.849
+  },
+  "sephanoides-sephaniodes": {
+   "nombre": "Picaflor chico",
+   "fotos_entrenamiento": 241,
+   "prueba": 58,
+   "top1": 0.828,
+   "top3": 0.897
+  },
+  "coragyps-atratus": {
+   "nombre": "Jote de cabeza negra",
+   "fotos_entrenamiento": 265,
+   "prueba": 48,
+   "top1": 0.625,
+   "top3": 0.833
+  },
+  "tachycineta-leucopyga": {
+   "nombre": "Golondrina chilena",
+   "fotos_entrenamiento": 247,
+   "prueba": 50,
+   "top1": 0.38,
+   "top3": 0.72
+  },
+  "troglodytes-musculus": {
+   "nombre": "Chercán común",
+   "fotos_entrenamiento": 250,
+   "prueba": 43,
+   "top1": 0.558,
+   "top3": 0.86
+  },
+  "passer-domesticus": {
+   "nombre": "Gorrión",
+   "fotos_entrenamiento": 259,
+   "prueba": 45,
+   "top1": 0.489,
+   "top3": 0.8
+  },
+  "larus-dominicanus": {
+   "nombre": "Gaviota dominicana",
+   "fotos_entrenamiento": 248,
+   "prueba": 46,
+   "top1": 0.739,
+   "top3": 0.87
+  },
+  "elaenia-albiceps": {
+   "nombre": "Fío-fío",
+   "fotos_entrenamiento": 232,
+   "prueba": 55,
+   "top1": 0.491,
+   "top3": 0.8
+  },
+  "chroicocephalus-maculipennis": {
+   "nombre": "Gaviota cáhuil",
+   "fotos_entrenamiento": 260,
+   "prueba": 41,
+   "top1": 0.707,
+   "top3": 0.829
+  },
+  "zonotrichia-capensis": {
+   "nombre": "Chincol",
+   "fotos_entrenamiento": 255,
+   "prueba": 47,
+   "top1": 0.745,
+   "top3": 0.851
+  },
+  "anairetes-parulus": {
+   "nombre": "Cachudito común",
+   "fotos_entrenamiento": 232,
+   "prueba": 53,
+   "top1": 0.755,
+   "top3": 0.849
+  },
+  "phalacrocorax-brasilianus": {
+   "nombre": "Yeco",
+   "fotos_entrenamiento": 233,
+   "prueba": 41,
+   "top1": 0.756,
+   "top3": 0.878
+  },
+  "xolmis-pyrope": {
+   "nombre": "Diucón",
+   "fotos_entrenamiento": 243,
+   "prueba": 44,
+   "top1": 0.523,
+   "top3": 0.75
+  },
+  "spinus-barbatus": {
+   "nombre": "Jilguero austral",
+   "fotos_entrenamiento": 231,
+   "prueba": 45,
+   "top1": 0.578,
+   "top3": 0.756
+  },
+  "cinclodes-patagonicus": {
+   "nombre": "Churrete patagónico",
+   "fotos_entrenamiento": 252,
+   "prueba": 51,
+   "top1": 0.706,
+   "top3": 0.784
+  },
+  "scelorchilus-rubecula": {
+   "nombre": "Chucao",
+   "fotos_entrenamiento": 107,
+   "prueba": 13,
+   "top1": 0.769,
+   "top3": 0.846
+  },
+  "curaeus-curaeus": {
+   "nombre": "Tordo",
+   "fotos_entrenamiento": 223,
+   "prueba": 51,
+   "top1": 0.686,
+   "top3": 0.902
+  },
+  "sicalis-luteola": {
+   "nombre": "Chirihue común",
+   "fotos_entrenamiento": 223,
+   "prueba": 57,
+   "top1": 0.737,
+   "top3": 0.877
+  },
+  "patagioenas-araucana": {
+   "nombre": "Torcaza",
+   "fotos_entrenamiento": 92,
+   "prueba": 12,
+   "top1": 0.25,
+   "top3": 0.417
+  },
+  "mimus-thenca": {
+   "nombre": "Tenca chilena",
+   "fotos_entrenamiento": 245,
+   "prueba": 53,
+   "top1": 0.566,
+   "top3": 0.717
+  },
+  "aphrastura-spinicauda": {
+   "nombre": "Rayadito",
+   "fotos_entrenamiento": 245,
+   "prueba": 48,
+   "top1": 0.708,
+   "top3": 0.917
+  },
+  "anas-flavirostris": {
+   "nombre": "Pato jergón chico",
+   "fotos_entrenamiento": 229,
+   "prueba": 45,
+   "top1": 0.711,
+   "top3": 0.911
+  },
+  "enicognathus-leptorhynchus": {
+   "nombre": "Choroy",
+   "fotos_entrenamiento": 38,
+   "prueba": 15,
+   "top1": 0.333,
+   "top3": 0.8
+  },
+  "sturnella-loyca": {
+   "nombre": "Loica común",
+   "fotos_entrenamiento": 223,
+   "prueba": 52,
+   "top1": 0.808,
+   "top3": 0.865
+  },
+  "phrygilus-patagonicus": {
+   "nombre": "Cometocino patagónico",
+   "fotos_entrenamiento": 250,
+   "prueba": 47,
+   "top1": 0.83,
+   "top3": 0.851
+  },
+  "cathartes-aura": {
+   "nombre": "Jote de cabeza colorada",
+   "fotos_entrenamiento": 231,
+   "prueba": 47,
+   "top1": 0.681,
+   "top3": 0.809
+  },
+  "anas-georgica": {
+   "nombre": "Pato jergón grande",
+   "fotos_entrenamiento": 233,
+   "prueba": 52,
+   "top1": 0.5,
+   "top3": 0.808
+  },
+  "colaptes-pitius": {
+   "nombre": "Pitío austral",
+   "fotos_entrenamiento": 165,
+   "prueba": 33,
+   "top1": 0.636,
+   "top3": 0.727
+  },
+  "columba-livia": {
+   "nombre": "Paloma doméstica",
+   "fotos_entrenamiento": 231,
+   "prueba": 49,
+   "top1": 0.735,
+   "top3": 0.857
+  },
+  "scytalopus-magellanicus": {
+   "nombre": "Churrín del sur",
+   "fotos_entrenamiento": 32,
+   "prueba": 8,
+   "top1": 0.375,
+   "top3": 0.5
+  },
+  "caracara-plancus": {
+   "nombre": "Traro",
+   "fotos_entrenamiento": 235,
+   "prueba": 50,
+   "top1": 0.62,
+   "top3": 0.76
+  },
+  "sylviorthorhynchus-desmursii": {
+   "nombre": "Colilarga",
+   "fotos_entrenamiento": 19,
+   "prueba": 4,
+   "top1": 0.25,
+   "top3": 0.25
+  },
+  "numenius-phaeopus": {
+   "nombre": "Zarapito común",
+   "fotos_entrenamiento": 288,
+   "prueba": 36,
+   "top1": 0.917,
+   "top3": 0.972
+  },
+  "ardea-alba": {
+   "nombre": "Garza grande",
+   "fotos_entrenamiento": 250,
+   "prueba": 42,
+   "top1": 0.619,
+   "top3": 0.952
+  },
+  "zenaida-auriculata": {
+   "nombre": "Tórtola",
+   "fotos_entrenamiento": 251,
+   "prueba": 35,
+   "top1": 0.686,
+   "top3": 0.886
+  },
+  "cygnus-melancoryphus": {
+   "nombre": "Cisne de cuello negro",
+   "fotos_entrenamiento": 242,
+   "prueba": 43,
+   "top1": 0.907,
+   "top3": 0.953
+  },
+  "egretta-thula": {
+   "nombre": "Garza chica",
+   "fotos_entrenamiento": 246,
+   "prueba": 45,
+   "top1": 0.867,
+   "top3": 0.956
+  },
+  "fulica-armillata": {
+   "nombre": "Tagua común",
+   "fotos_entrenamiento": 245,
+   "prueba": 51,
+   "top1": 0.902,
+   "top3": 0.98
+  },
+  "mareca-sibilatrix": {
+   "nombre": "Pato real",
+   "fotos_entrenamiento": 230,
+   "prueba": 52,
+   "top1": 0.75,
+   "top3": 0.827
+  },
+  "notiochelidon-cyanoleuca": {
+   "nombre": "Golondrina de dorso negro",
+   "fotos_entrenamiento": 285,
+   "prueba": 33,
+   "top1": 0.515,
+   "top3": 0.818
+  },
+  "colorhamphus-parvirostris": {
+   "nombre": "Viudita",
+   "fotos_entrenamiento": 129,
+   "prueba": 28,
+   "top1": 0.643,
+   "top3": 0.786
+  },
+  "phytotoma-rara": {
+   "nombre": "Rara",
+   "fotos_entrenamiento": 271,
+   "prueba": 44,
+   "top1": 0.591,
+   "top3": 0.818
+  },
+  "enicognathus-ferrugineus": {
+   "nombre": "Cachaña",
+   "fotos_entrenamiento": 270,
+   "prueba": 33,
+   "top1": 0.667,
+   "top3": 0.727
+  },
+  "podiceps-major": {
+   "nombre": "Huala",
+   "fotos_entrenamiento": 255,
+   "prueba": 43,
+   "top1": 0.744,
+   "top3": 0.977
+  },
+  "cistothorus-platensis": {
+   "nombre": "Chercán de las vegas",
+   "fotos_entrenamiento": 285,
+   "prueba": 46,
+   "top1": 0.783,
+   "top3": 0.891
+  },
+  "pteroptochos-tarnii": {
+   "nombre": "Hued hued",
+   "fotos_entrenamiento": 65,
+   "prueba": 14,
+   "top1": 0.714,
+   "top3": 0.929
+  },
+  "leptasthenura-aegithaloides": {
+   "nombre": "Tijeral común",
+   "fotos_entrenamiento": 268,
+   "prueba": 38,
+   "top1": 0.526,
+   "top3": 0.842
+  },
+  "haematopus-palliatus": {
+   "nombre": "Pilpilén",
+   "fotos_entrenamiento": 240,
+   "prueba": 40,
+   "top1": 0.875,
+   "top3": 0.875
+  },
+  "hymenops-perspicillatus": {
+   "nombre": "Run-run",
+   "fotos_entrenamiento": 220,
+   "prueba": 62,
+   "top1": 0.677,
+   "top3": 0.839
+  },
+  "megaceryle-torquata": {
+   "nombre": "Martín pescador",
+   "fotos_entrenamiento": 264,
+   "prueba": 42,
+   "top1": 0.857,
+   "top3": 0.881
+  },
+  "molothrus-bonariensis": {
+   "nombre": "Mirlo común",
+   "fotos_entrenamiento": 258,
+   "prueba": 44,
+   "top1": 0.523,
+   "top3": 0.773
+  },
+  "pygarrhichas-albogularis": {
+   "nombre": "Comesebo grande",
+   "fotos_entrenamiento": 220,
+   "prueba": 27,
+   "top1": 0.889,
+   "top3": 0.963
+  },
+  "eugralla-paradoxa": {
+   "nombre": "Churrín de la Mocha",
+   "fotos_entrenamiento": 8,
+   "prueba": 2,
+   "top1": 0.0,
+   "top3": 0.0
+  },
+  "agelasticus-thilius": {
+   "nombre": "Trile",
+   "fotos_entrenamiento": 248,
+   "prueba": 39,
+   "top1": 0.538,
+   "top3": 0.795
+  },
+  "veniliornis-lignarius": {
+   "nombre": "Carpinterito",
+   "fotos_entrenamiento": 178,
+   "prueba": 36,
+   "top1": 0.667,
+   "top3": 0.833
+  },
+  "nycticorax-nycticorax": {
+   "nombre": "Huairavo común",
+   "fotos_entrenamiento": 238,
+   "prueba": 39,
+   "top1": 0.769,
+   "top3": 0.872
+  },
+  "falco-sparverius": {
+   "nombre": "Cernícalo",
+   "fotos_entrenamiento": 247,
+   "prueba": 40,
+   "top1": 0.7,
+   "top3": 0.9
+  },
+  "diuca-diuca": {
+   "nombre": "Diuca común",
+   "fotos_entrenamiento": 245,
+   "prueba": 45,
+   "top1": 0.689,
+   "top3": 0.8
+  },
+  "tachuris-rubrigastra": {
+   "nombre": "Siete colores",
+   "fotos_entrenamiento": 248,
+   "prueba": 51,
+   "top1": 0.98,
+   "top3": 1.0
+  }
+ }
+}
