@@ -2,7 +2,7 @@
 // ayuda a confirmar. Nunca da una respuesta "segura": la persona compara y elige.
 // La foto se mira en el teléfono (sin internet, sin servidor) y no se guarda, salvo que la persona la ponga en su lámina.
 import { Ionicons } from '@expo/vector-icons';
-import { Image } from 'expo-image';
+import { Imagen as Image } from '../componentes/Imagen';
 import * as ImagePicker from 'expo-image-picker';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
