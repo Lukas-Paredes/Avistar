@@ -29,6 +29,7 @@ python3 herramientas/procesar_snaspe.py       # Snaspe.zip (BCN) → datos/proce
 python3 herramientas/validar_lugares.py       # cada lugar con nombre, región y polígono válido
 python3 herramientas/calcular_presencia.py armar   # conteos GBIF → datos/procesados/presencia.json (+ meses en especies.json)
 python3 herramientas/procesar_zonas_aves.py   # humedales y zonas OSM (zona piloto) → datos/procesados/zonas_aves.geojson
+python3 herramientas/accesos_zonas.py          # accesos por calle de cada humedal (OSM; pide pyarrow y shapely) → accesos_zonas.json
 python3 herramientas/aves_zona_piloto.py armar     # qué aves se ven en La Araucanía, Los Ríos y Los Lagos → zona_piloto.json
 python3 herramientas/verificar_lugares.py armar     # visitas, personas y años por lugar → lugares_evidencia.json (antes de seleccionar)
 python3 herramientas/seleccionar_lugares.py   # qué lugares se muestran, destacados y subzonas → lugares_seleccion.json

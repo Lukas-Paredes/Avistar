@@ -64,6 +64,8 @@ export interface PropiedadesLugar {
   categoria_fuente?: string;
   /** 'OpenStreetMap' para humedales y zonas de datos/procesados/zonas_aves.geojson (ODbL); vacío = SNASPE (BCN). */
   fuente?: string;
+  /** Puntos [longitud, latitud] en calles junto al borde (solo humedales). Los km y "Cómo llegar" usan el más cercano a la persona. */
+  accesos?: [number, number][];
 }
 
 export interface Lugar {

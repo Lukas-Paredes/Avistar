@@ -56,3 +56,7 @@ Igual que `lugares.geojson` (ver `docs/LUGARES.md`), con `tipo` que ahora tambi�
 ## Aves amenazadas en lugares chicos
 
 Un humedal de pocas hectáreas casi marca el punto exacto donde está un ave (por ejemplo, donde anida). Por la regla 3 de `CLAUDE.md`, **en lugares de menos de 1.000 ha no se dice qué aves sensibles (amenazadas) se han visto**: `calcular_presencia.py armar` saca esas filas de `presencia.json` (`SENSIBLE_MIN_HA`). Vale para todos los lugares, también los de SNASPE (19 lugares SNASPE chicos pierden 96 filas; por ejemplo, los Islotes de Puñihuil ya no muestran el pingüino de Humboldt). La app avisa en esos lugares: "Para cuidar a las aves amenazadas, en lugares chicos no mostramos cuáles se han visto". Las aves sensibles siguen en el álbum y en su ficha, solo sin lugar chico.
+
+## Accesos por calle (27 dic 2026)
+
+Un humedal de orilla puede rodear un pueblo entero. Caicaén (Calbuco) decía "0,8 km" (al borde más cercano) y "Cómo llegar" mandaba al centro del dibujo, en la otra punta. `herramientas/accesos_zonas.py` guarda en `datos/procesados/accesos_zonas.json` puntos en calles públicas junto al borde de cada humedal, y la app usa el más cercano a la persona tanto para los km como para "Cómo llegar". Los km son en línea recta: si hay agua entremedio, el camino puede ser más largo. Los accesos salen del mapa y no se han revisado en terreno.

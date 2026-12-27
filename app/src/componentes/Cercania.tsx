@@ -1,9 +1,9 @@
 // Lugares en cuadrícula (no en una fila que corre hacia el lado) y el botón para ordenarlos por cercanía.
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { Pressable, View } from 'react-native';
+import { Linking, Pressable, View } from 'react-native';
 import { useUbicacion } from '../almacen/Ubicacion';
-import { textoDistancia } from '../datos/geo';
+import { accesoCercano, textoDistancia } from '../datos/geo';
 import { nombreCorto } from '../datos/explorar';
 import type { Lugar } from '../datos/tipos';
 import { color } from '../tema';
@@ -105,11 +105,49 @@ export function BotonCercania({ texto = 'Ver los más cercanos a ti' }: { texto?
 
 export const TIPO_LUGAR: Record<string, string> = { parque: 'Parque nacional', reserva: 'Reserva nacional', monumento: 'Monumento natural', humedal: 'Humedal' };
 
-/** "Cómo llegar": abre Google Maps (app o web) con el lugar como destino. Lo pide la persona y Maps usa su ubicación, no la app. */
-export function comoLlegar(l: Lugar) {
+/** Cómo va la persona: los modos que entiende el enlace de Google Maps (travelmode). */
+export type Modo = 'driving' | 'bicycling' | 'walking';
+const MODOS: { modo: Modo; texto: string; icono: keyof typeof Ionicons.glyphMap }[] = [
+  { modo: 'driving', texto: 'Auto', icono: 'car-outline' },
+  { modo: 'bicycling', texto: 'Bici', icono: 'bicycle-outline' },
+  { modo: 'walking', texto: 'A pie', icono: 'walk-outline' },
+];
+
+/**
+ * Enlace de Google Maps. Humedales: el acceso por calle más cercano a la persona (el mismo punto de los km).
+ * Los demás se buscan por su nombre: el centro del dibujo puede quedar en medio del bosque o de un lago.
+ * La app no manda la ubicación: Maps usa la suya.
+ */
+export function comoLlegar(l: Lugar, punto: [number, number] | null, modo: Modo) {
   const p = l.properties;
-  const porNombre = ['parque', 'reserva', 'monumento'].includes(p.tipo);
-  const destino = porNombre ? `${p.nombre}, ${nombreCorto(p.region.split(',')[0])}, Chile` : `${p.centro[1]},${p.centro[0]}`;
-  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destino)}`;
+  const [lon, lat] = punto ?? p.centro;
+  const acceso = accesoCercano(lon, lat, l)?.punto ?? (p.tipo === 'humedal' ? p.centro : null);
+  const destino = acceso ? `${acceso[1]},${acceso[0]}` : `${p.nombre}, ${nombreCorto(p.region.split(',')[0])}, Chile`;
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destino)}&travelmode=${modo}`;
+}
+
+/** "Cómo llegar" en la ficha del lugar: auto, bici o a pie. Cada botón abre Google Maps con esa forma de ir. */
+export function ComoLlegar({ l }: { l: Lugar }) {
+  const { distancias, punto } = useUbicacion();
+  const km = distancias?.get(l.properties.id);
+  return (
+    <View style={{ gap: 8, paddingVertical: 10 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', columnGap: 8 }}>
+        <Text accessibilityRole="header" style={{ fontSize: 16, fontWeight: '800', color: color.texto }}>Cómo llegar</Text>
+        {km != null && <Text style={{ fontSize: 14, color: color.textoSuave }}>{km < 0.05 ? 'Estás aquí' : `${textoDistancia(km)} en línea recta`}</Text>}
+      </View>
+      <View style={{ flexDirection: 'row', gap: 10 }}>
+        {MODOS.map((m) => (
+          <Pressable key={m.modo} accessibilityRole="link" accessibilityLabel={tr(`Cómo llegar: ${m.texto}. Se abre Google Maps`)}
+            onPress={() => Linking.openURL(comoLlegar(l, punto, m.modo))}
+            style={({ pressed }) => ({ flex: 1, minHeight: 56, alignItems: 'center', justifyContent: 'center', gap: 2, paddingVertical: 6,
+              borderRadius: 5, borderWidth: 1.5, borderColor: color.osc, backgroundColor: color.tarjeta, opacity: pressed ? 0.6 : 1 })}>
+            <Ionicons name={m.icono} size={24} color={color.bosque} />
+            <Text style={{ fontSize: 15, fontWeight: '700', color: color.texto }}>{m.texto}</Text>
+          </Pressable>
+        ))}
+      </View>
+    </View>
+  );
 }
 

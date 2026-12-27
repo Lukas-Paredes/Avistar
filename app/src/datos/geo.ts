@@ -30,11 +30,23 @@ export function lugarEnPunto(lon: number, lat: number, lugares: Lugar[]): Lugar 
 const R = 6371;
 const rad = (g: number) => (g * Math.PI) / 180;
 
-/** Distancia en km del punto al borde más cercano del lugar (0 si estás dentro). Aproximación plana, sobra para "a unos 35 km". */
+/** El acceso por calle más cercano a un punto (en línea recta), o null si el lugar no tiene accesos guardados. */
+export function accesoCercano(lon: number, lat: number, l: Lugar): { punto: [number, number]; km: number } | null {
+  let mejor: { punto: [number, number]; km: number } | null = null;
+  for (const a of l.properties.accesos ?? []) {
+    const km = Math.hypot((a[0] - lon) * Math.cos(rad(lat)), a[1] - lat) * rad(1) * R;
+    if (!mejor || km < mejor.km) mejor = { punto: a, km };
+  }
+  return mejor;
+}
+
+/** Km en línea recta hasta el lugar (0 si estás dentro): al acceso por calle más cercano, el mismo de "Cómo llegar"; si no hay, al borde. */
 export function distanciaKm(lon: number, lat: number, l: Lugar): number {
   const g = l.geometry;
   const polis = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
   if (polis.some((p) => dentroDePoligono(lon, lat, p))) return 0;
+  const acceso = accesoCercano(lon, lat, l);
+  if (acceso) return acceso.km;
   const kx = Math.cos(rad(lat)) * rad(1) * R;
   const ky = rad(1) * R;
   let min = Infinity;
@@ -53,10 +65,9 @@ export function distanciaKm(lon: number, lat: number, l: Lugar): number {
   return min;
 }
 
-/** "Estás aquí", "a 800 m", "a 12 km", "a 340 km". */
+/** "Estás aquí", "a menos de 1 km", "a 12 km". Sin metros ni decimales: la app solo conoce tu ubicación aproximada. */
 export function textoDistancia(km: number): string {
   if (km < 0.05) return 'Estás aquí';
-  if (km < 1) return `a ${Math.round(km * 10) * 100} m`;
-  if (km < 10) return `a ${km.toFixed(1).replace('.', ',')} km`;
+  if (km < 1) return 'a menos de 1 km';
   return `a ${Math.round(km)} km`;
 }

@@ -12,7 +12,6 @@ import { useUbicacion } from '../../almacen/Ubicacion';
 import { nombreSinTipo, tipoLugar } from '../../componentes/Cercania';
 import { Boleto, casiSeguras, conSuerte, EstampillaAve, esHumedal, Matasellos, Olas, Papel, zonaDe } from '../../componentes/Papel';
 import { Pista } from '../../componentes/Pista';
-import { textoDistancia } from '../../datos/geo';
 import { Creditos, EnlaceReportar, LineaCredito } from '../../componentes/Creditos';
 import { cantosGuardados, guardarCantos } from '../../componentes/Canto';
 import { Platform } from 'react-native';
@@ -20,7 +19,7 @@ import { FotoLugar, TarjetaAve } from '../../componentes/Tarjetas';
 import { lugar, MESES, mesMin, mesActual, SENSIBLE_MIN_HA } from '../../datos';
 import { enlaceEntradas } from '../../datos/entradas';
 import { avesDelLugar, fichaLugar, mejoresMeses, turismoDe } from '../../datos/explorar';
-import { comoLlegar } from '../../componentes/Cercania';
+import { ComoLlegar } from '../../componentes/Cercania';
 import { color } from '../../tema';
 import { pasito } from '../../almacen/Preferencias';
 import { t as tr } from '../../i18n';
@@ -187,7 +186,7 @@ export default function Parque() {
         </Papel>
       </View>
 
-      <Linea icono="car-outline" texto="Cómo llegar" detalle={km != null ? textoDistancia(km) : undefined} etiqueta="Cómo llegar. Se abre Google Maps" onPress={() => Linking.openURL(comoLlegar(l))} />
+      <ComoLlegar l={l} />
       <Linea icono="map-outline" texto="Ver en el mapa" detalle="beta" onPress={() => { elegirLugar(p.id); router.push(`/mapa?lugar=${p.id}`); }} />
       {/* Grupo focal (Tomás, guía en Puerto Varas): "antes de la salida le mando al grupo qué aves buscar". Texto simple, solo nombres y el parque. */}
       {casi.length > 0 && (
