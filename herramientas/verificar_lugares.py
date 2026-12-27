@@ -188,7 +188,7 @@ def armar() -> dict:
             m = {"visitas": visitas(e), "observadores": e["observadores"], "anios": len(anios),
                  "anios_recientes": sum(1 for k in anios if k >= RECIENTE_DESDE)}
             nivel, motivo = clasificar(m)
-            tasas = tasas_especies(conteos[p["id"]]["meses"], mapa, e)
+            tasas = tasas_especies(cp.sumar_rescate(p["id"], conteos[p["id"]]["meses"]), mapa, e)
             ha = p.get("superficie_ha") or p.get("superficie_calculada_ha") or 0
             if ha < cp.SENSIBLE_MIN_HA:  # misma regla que presencia.json: un lugar chico casi marca el punto
                 tasas = {k: v for k, v in tasas.items() if k not in sensibles}

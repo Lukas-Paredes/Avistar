@@ -2,6 +2,7 @@
 """Tarea 4: qué aves hay en cada lugar y en qué meses.
 
     python3 herramientas/calcular_presencia.py descargar   # pide conteos a GBIF (necesita internet)
+    python3 herramientas/calcular_presencia.py rescatar    # aves que GBIF dejó sin especie (tiuque y otras)
     python3 herramientas/calcular_presencia.py armar       # arma presencia.json y completa especies.json
     python3 herramientas/calcular_presencia.py resumen     # 10 lugares con más especies y ejemplos
 
@@ -58,6 +59,22 @@ TIPOS = ["HUMAN_OBSERVATION", "MACHINE_OBSERVATION", "OBSERVATION"]
 DESDE_ANIO = 2000
 # GBIF rechaza direcciones muy largas: el polígono se simplifica hasta caber.
 MAX_WKT = 1700
+
+# Aves que GBIF no reconoce: eBird les cambió el nombre y el catálogo de GBIF aún no tiene el nuevo, así que sus
+# registros quedan sin especie (el tiuque entero, como género "Daptrius") y no salen al contar por especie.
+# Se cuentan aparte por el nombre original de cada registro. Nombre original → nombre en especies.json.
+RESCATE = CARPETA / "nombres_sin_especie.json"
+SIN_ESPECIE = {
+    "daptrius chimango": "Milvago chimango",
+    "daptrius megalopterus": "Phalcoboenus megalopterus",
+    "astur chilensis": "Accipiter chilensis",
+    "botaurus involucris": "Ixobrychus involucris",
+    "hesperoburhinus superciliaris": "Burhinus superciliaris",
+    "anarhynchus alticola": "Charadrius alticola",
+    "anarhynchus collaris": "Charadrius collaris",
+    "anarhynchus falklandicus": "Charadrius falklandicus",
+    "anarhynchus nivosus": "Charadrius nivosus",
+}
 
 # Reglas de la nota (ver docs/PRESENCIA.md). r = registros de la especie en ese
 # lugar y mes, dividido por los de la especie más registrada ahí ese mes.
@@ -290,6 +307,45 @@ def descargar_capa(capa: Path, conteo: Path) -> None:
     de.guardar_json(conteo, doc)
 
 
+def contar_rescate(filtro: list[tuple[str, str]]) -> dict[str, dict[str, int]]:
+    """{nombre original: {mes: registros sin especie}} para una zona (geometría, país o región)."""
+    base = [x for x in parametros(1) if x[0] not in ("country", "month", "facet")] + filtro
+
+    def faceta(campo: str, nombres) -> dict[str, int]:
+        time.sleep(0.3)
+        p = base + [("facet", campo)] + [("verbatimScientificName", n) for n in nombres]
+        r = pedir(API + "?" + urllib.parse.urlencode(p))
+        return {c["name"].lower(): c["count"] for c in (r["facets"] or [{"counts": []}])[0]["counts"]}
+
+    # Pedir "daptrius chimango" también trae sus subespecies: se junta todo en el nombre de la especie.
+    hay = {" ".join(n.split()[:2]) for n in faceta("verbatimScientificName", SIN_ESPECIE)}
+    return {n: faceta("month", [n]) for n in sorted(hay)}
+
+
+def rescatar() -> None:
+    import aves_zona_piloto
+    doc = de.leer_json(RESCATE) if RESCATE.exists() else {"fecha": de.hoy(), "zonas": {}}
+    pedidos = {"CL": [("country", "CL")]}
+    pedidos |= {gid: [("gadmGid", gid)] for gid in aves_zona_piloto.REGIONES}
+    for _, conteo in CAPAS:
+        for id_, c in de.leer_json(conteo)["lugares"].items():
+            g = c["geometria"]
+            pedidos[id_] = [("geometry", x) for x in ([g] if isinstance(g, str) else g)]
+    faltan = [k for k in pedidos if k not in doc["zonas"]]
+    for n, k in enumerate(faltan, 1):
+        doc["zonas"][k] = contar_rescate(pedidos[k])
+        if n % 10 == 0 or n == len(faltan):
+            de.guardar_json(RESCATE, doc)
+            print(f"  {n}/{len(faltan)}", flush=True)
+
+
+def sumar_rescate(zona: str, meses: dict) -> dict:
+    """Agrega a los conteos por mes de una zona los registros que GBIF dejó sin especie."""
+    extra = de.leer_json(RESCATE)["zonas"].get(zona, {}) if RESCATE.exists() else {}
+    return {m: {**d, "especies": {**d["especies"], **{f"nombre:{n}": pm[m] for n, pm in extra.items() if m in pm}}}
+            for m, d in meses.items()}
+
+
 def partes_wkt(wkt: str) -> list[str]:
     """Separa un MULTIPOLYGON en polígonos; un POLYGON inválido pasa a su contorno convexo."""
     if not wkt.startswith("MULTIPOLYGON"):
@@ -384,7 +440,7 @@ def completar_especies(especies: list[dict]) -> None:
     if not CONTEO_CHILE.exists():
         return
     mapa = mapa_claves_desde(especies)
-    meses_doc = de.leer_json(CONTEO_CHILE)["meses"]
+    meses_doc = sumar_rescate("CL", de.leer_json(CONTEO_CHILE)["meses"])
     por_mes = [sumar_por_id(meses_doc[str(m)]["especies"], mapa) for m in range(1, 13)]
     totales = [meses_doc[str(m)]["total"] for m in range(1, 13)]
     for e in especies:
@@ -422,16 +478,22 @@ def mapa_claves_desde(especies: list[dict]) -> dict[str, str]:
         item = wd.get(k, {}).get("item")
         if k not in mapa and item in por_item:
             mapa[k] = por_item[item]
+    mapa.update({f"nombre:{n}": por_nombre[c] for n, c in SIN_ESPECIE.items() if c in por_nombre})
     return mapa
 
 
 def armar() -> None:
-    de.armar()  # rearma especies.json; completar_especies() corre dentro
-    especies = json.loads(ESPECIES.read_text(encoding="utf-8"))["especies"]
+    # Solo cambia los meses y el estatus: rearmar especies.json entero traería de vuelta los cantos que la
+    # auditoría descartó (auditar_cantos.py los corrige después de armarlo).
+    doc = json.loads(ESPECIES.read_text(encoding="utf-8"))
+    especies = doc["especies"]
+    completar_especies(especies)
+    de.guardar_json(ESPECIES, doc)
     conteos: dict = {}
     for capa, conteo in CAPAS:
         if conteo.exists():
-            conteos.update(de.leer_json(conteo)["lugares"])
+            conteos.update({k: {**c, "meses": sumar_rescate(k, c["meses"])}
+                            for k, c in de.leer_json(conteo)["lugares"].items()})
     filas = calcular_presencia(conteos, mapa_claves_desde(especies))
     filas = sin_sensibles_en_lugares_chicos(filas, especies)
     # La app espera una lista simple (docs/FORMATO_DATOS_APP.md); la fuente y la
@@ -471,6 +533,8 @@ def main(argv: list[str]) -> int:
     paso = argv[1] if len(argv) > 1 else ""
     if paso == "descargar":
         descargar()
+    elif paso == "rescatar":
+        rescatar()
     elif paso == "armar":
         armar()
     elif paso == "resumen":

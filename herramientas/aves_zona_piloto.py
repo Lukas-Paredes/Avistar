@@ -80,7 +80,7 @@ def calcular(doc: dict, mapa: dict[str, str]) -> dict[str, dict]:
     """Por especie: registros por región y mes, y su clase en la zona."""
     por_especie: dict[str, dict] = {}
     for gid, reg in doc["regiones"].items():
-        for m, datos in reg["meses"].items():
+        for m, datos in cp.sumar_rescate(gid, reg["meses"]).items():
             for id_, n in cp.sumar_por_id(datos["especies"], mapa).items():
                 e = por_especie.setdefault(id_, {"porMes": [0] * 12, "regiones": {}})
                 e["porMes"][int(m) - 1] += n

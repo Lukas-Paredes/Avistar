@@ -2,6 +2,16 @@
  "zona": "La Araucanía, Los Ríos y Los Lagos",
  "fuente": "GBIF.org (2026-12-16), conteos por región (GADM) y mes; ver docs/ZONA_PILOTO.md",
  "especies": {
+  "accipiter-chilensis": {
+   "clase": "habitual",
+   "registros": 1001,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
   "actitis-macularius": {
    "clase": "rareza",
    "registros": 2,
@@ -383,9 +393,39 @@
     "Región de Los Ríos"
    ]
   },
+  "charadrius-collaris": {
+   "clase": "habitual",
+   "registros": 280,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "charadrius-falklandicus": {
+   "clase": "habitual",
+   "registros": 380,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
   "charadrius-modestus": {
    "clase": "habitual",
    "registros": 1785,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "charadrius-nivosus": {
+   "clase": "habitual",
+   "registros": 142,
    "meses_con_registros": 12,
    "regiones": [
     "Región de La Araucanía",
@@ -990,6 +1030,16 @@
     "Región de Los Ríos"
    ]
   },
+  "ixobrychus-involucris": {
+   "clase": "habitual",
+   "registros": 251,
+   "meses_con_registros": 12,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
   "larosterna-inca": {
    "clase": "habitual",
    "registros": 150,
@@ -1188,12 +1238,13 @@
    ]
   },
   "milvago-chimango": {
-   "clase": "ocasional",
-   "registros": 24,
-   "meses_con_registros": 9,
+   "clase": "habitual",
+   "registros": 69097,
+   "meses_con_registros": 12,
    "regiones": [
     "Región de La Araucanía",
-    "Región de Los Lagos"
+    "Región de Los Lagos",
+    "Región de Los Ríos"
    ]
   },
   "mimus-patagonicus": {
@@ -1587,6 +1638,16 @@
    "clase": "habitual",
    "registros": 99,
    "meses_con_registros": 9,
+   "regiones": [
+    "Región de La Araucanía",
+    "Región de Los Lagos",
+    "Región de Los Ríos"
+   ]
+  },
+  "phalcoboenus-megalopterus": {
+   "clase": "habitual",
+   "registros": 88,
+   "meses_con_registros": 12,
    "regiones": [
     "Región de La Araucanía",
     "Región de Los Lagos",

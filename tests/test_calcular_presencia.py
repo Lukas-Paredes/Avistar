@@ -1,3 +1,4 @@
+import json
 import math
 import sys
 from pathlib import Path
@@ -58,3 +59,24 @@ def test_meses_y_estatus():
     pocos = [{"p": 1} for _ in range(12)]
     meses, estatus, motivo = cp.meses_y_estatus(pocos, totales, "p")
     assert meses is None and estatus is None and motivo.startswith("meses_presente")
+
+
+def test_aves_sin_especie_en_gbif_se_suman(tmp_path, monkeypatch):
+    """GBIF dejó al tiuque como género "Daptrius" (Lucas, 27 dic 2026): se cuenta por el nombre original."""
+    ruta = tmp_path / "nombres.json"
+    ruta.write_text(json.dumps({"zonas": {"lago": {"daptrius chimango": {"1": 40, "3": 2}}}}), encoding="utf-8")
+    monkeypatch.setattr(cp, "RESCATE", ruta)
+    meses = {"1": {"total": 90, "especies": {"7": 10}}, "2": {"total": 5, "especies": {"7": 5}}}
+    r = cp.sumar_rescate("lago", meses)
+    assert r["1"]["especies"] == {"7": 10, "nombre:daptrius chimango": 40}
+    assert r["2"]["especies"] == {"7": 5}
+    assert meses["1"]["especies"] == {"7": 10}
+
+
+def test_nombres_rescatados_existen_y_el_tiuque_es_habitual_en_el_sur():
+    especies = {e["nombre_cientifico"]: e["id"] for e in json.loads(cp.ESPECIES.read_text(encoding="utf-8"))["especies"]}
+    assert set(cp.SIN_ESPECIE.values()) <= set(especies)
+    zona = json.loads((cp.RAIZ / "datos" / "procesados" / "zona_piloto.json").read_text(encoding="utf-8"))["especies"]
+    assert zona["milvago-chimango"]["clase"] == "habitual" and zona["milvago-chimango"]["registros"] > 10000
+    filas = json.loads(cp.PRESENCIA.read_text(encoding="utf-8"))
+    assert sum(f["especie"] == "milvago-chimango" for f in filas) > 80

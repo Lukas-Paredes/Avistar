@@ -55,9 +55,22 @@
    "nombre_cientifico": "Accipiter chilensis",
    "familia": "Accipitridae",
    "endemica": false,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": null,
+   "estatus": "residente",
+   "migratoria": false,
+   "meses_presente": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
    "conservacion": {
     "chile": {
      "categoria": "LC",
@@ -69,9 +82,7 @@
    "sonido": null,
    "faltantes": [
     "conservacion.uicn: sin dato en la fuente",
-    "sonido: no hay grabación con licencia que permita uso comercial",
-    "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
-    "estatus y migratoria: sin meses no se pueden deducir"
+    "sonido: no hay grabación con licencia que permita uso comercial"
    ],
    "registro_en_chile": null
   },
@@ -2070,9 +2081,22 @@
    "nombre_cientifico": "Ixobrychus involucris",
    "familia": "Ardeidae",
    "endemica": false,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": null,
+   "estatus": "residente",
+   "migratoria": false,
+   "meses_presente": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
    "conservacion": {
     "chile": {
      "categoria": "LC",
@@ -2085,9 +2109,7 @@
    "sensible": false,
    "sonido": null,
    "faltantes": [
-    "sonido: no hay grabación con licencia que permita uso comercial",
-    "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
-    "estatus y migratoria: sin meses no se pueden deducir"
+    "sonido: no hay grabación con licencia que permita uso comercial"
    ],
    "registro_en_chile": null
   },
@@ -2202,9 +2224,22 @@
    "nombre_cientifico": "Burhinus superciliaris",
    "familia": "Burhinidae",
    "endemica": false,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": null,
+   "estatus": "residente",
+   "migratoria": false,
+   "meses_presente": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
    "conservacion": {
     "chile": {
      "categoria": "VU",
@@ -2217,9 +2252,7 @@
    "sensible": true,
    "sonido": null,
    "faltantes": [
-    "sonido: no hay grabación con licencia que permita uso comercial",
-    "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
-    "estatus y migratoria: sin meses no se pueden deducir"
+    "sonido: no hay grabación con licencia que permita uso comercial"
    ],
    "registro_en_chile": null
   },
@@ -2419,9 +2452,22 @@
    "nombre_cientifico": "Charadrius alticola",
    "familia": "Charadriidae",
    "endemica": false,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": null,
+   "estatus": "residente",
+   "migratoria": false,
+   "meses_presente": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
    "conservacion": {
     "chile": null,
     "uicn": {
@@ -2432,9 +2478,7 @@
    "sonido": null,
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
-    "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
-    "estatus y migratoria: sin meses no se pueden deducir"
+    "sonido: no hay grabación con licencia que permita uso comercial"
    ],
    "registro_en_chile": null
   },
@@ -2448,9 +2492,22 @@
    "nombre_cientifico": "Charadrius collaris",
    "familia": "Charadriidae",
    "endemica": false,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": null,
+   "estatus": "residente",
+   "migratoria": false,
+   "meses_presente": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
    "conservacion": {
     "chile": {
      "categoria": "NT",
@@ -2463,9 +2520,7 @@
    "sensible": false,
    "sonido": null,
    "faltantes": [
-    "sonido: no hay grabación con licencia que permita uso comercial",
-    "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
-    "estatus y migratoria: sin meses no se pueden deducir"
+    "sonido: no hay grabación con licencia que permita uso comercial"
    ],
    "registro_en_chile": null
   },
@@ -2480,9 +2535,22 @@
    "nombre_cientifico": "Charadrius falklandicus",
    "familia": "Charadriidae",
    "endemica": false,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": null,
+   "estatus": "residente",
+   "migratoria": false,
+   "meses_presente": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
    "conservacion": {
     "chile": {
      "categoria": "VU",
@@ -2496,9 +2564,7 @@
    "sensible": true,
    "sonido": null,
    "faltantes": [
-    "sonido: no hay grabación con licencia que permita uso comercial",
-    "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
-    "estatus y migratoria: sin meses no se pueden deducir"
+    "sonido: no hay grabación con licencia que permita uso comercial"
    ],
    "registro_en_chile": null
   },
@@ -2554,9 +2620,22 @@
    "nombre_cientifico": "Charadrius nivosus",
    "familia": "Charadriidae",
    "endemica": false,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": null,
+   "estatus": "residente",
+   "migratoria": false,
+   "meses_presente": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
    "conservacion": {
     "chile": {
      "categoria": "VU",
@@ -2569,9 +2648,7 @@
    "sensible": true,
    "sonido": null,
    "faltantes": [
-    "sonido: no hay grabación con licencia que permita uso comercial",
-    "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
-    "estatus y migratoria: sin meses no se pueden deducir"
+    "sonido: no hay grabación con licencia que permita uso comercial"
    ],
    "registro_en_chile": null
   },
@@ -4316,14 +4393,19 @@
    "nombre_cientifico": "Milvago chimango",
    "familia": "Falconidae",
    "endemica": false,
-   "estatus": null,
-   "migratoria": null,
+   "estatus": "residente",
+   "migratoria": false,
    "meses_presente": [
     1,
+    2,
     3,
     4,
+    5,
     6,
+    7,
+    8,
     9,
+    10,
     11,
     12
    ],
@@ -4336,8 +4418,7 @@
    "sensible": false,
    "sonido": null,
    "faltantes": [
-    "conservacion.chile: no está clasificada por el MMA",
-    "estatus y migratoria: los meses con registros no muestran un patrón claro (ni todo el año, ni solo verano, ni solo invierno)"
+    "conservacion.chile: no está clasificada por el MMA"
    ],
    "registro_en_chile": null
   },
@@ -4351,9 +4432,22 @@
    "nombre_cientifico": "Phalcoboenus megalopterus",
    "familia": "Falconidae",
    "endemica": false,
-   "estatus": null,
-   "migratoria": null,
-   "meses_presente": null,
+   "estatus": "residente",
+   "migratoria": false,
+   "meses_presente": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
    "conservacion": {
     "chile": null,
     "uicn": {
@@ -4364,9 +4458,7 @@
    "sonido": null,
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
-    "sonido: no hay grabación con licencia que permita uso comercial",
-    "meses_presente: menos de 50 registros CC0/CC BY en GBIF desde 2000, no alcanza para saber en qué meses está",
-    "estatus y migratoria: sin meses no se pueden deducir"
+    "sonido: no hay grabación con licencia que permita uso comercial"
    ],
    "registro_en_chile": null
   },
