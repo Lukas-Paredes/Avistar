@@ -7,8 +7,9 @@ Reemplaza la decisión anterior de no reconocer con inteligencia artificial. Las
 
 1. Tocas el micrófono (`app/src/app/escuchar.tsx`) y la app escucha hasta 60 segundos.
 2. Pasa el audio por el motor en tramos de 3 segundos, uno cada segundo y medio (si el teléfono es lento, se salta los intermedios), **dentro del teléfono y sin internet** (`app/src/datos/oido.ts`, módulo nativo `app/modules/reconocer-canto`).
-3. Muestra hasta 4 aves: "Suena mucho a" (puntaje 0,7 o más) o "Podría ser" (0,1 o más).
-4. La persona compara con el canto grabado y confirma. Queda marcada como escuchada. La app nunca marca sola.
+3. Mientras escucha **no nombra ningún ave**. Cuando reconoce una dice "¡Ya la tengo!", sigue 6 segundos por si canta otra y para sola.
+4. Da una respuesta: una sola ave en grande (y aparte "También se oye", si hay otra igual de clara). Solo la nombra si llega a 0,7 y se oyó en 2 tramos. Si no, dice "No estoy segura" y las más parecidas quedan detrás de un botón.
+5. La persona compara con el canto grabado y confirma. Queda marcada como escuchada. La app nunca marca sola.
 
 También se puede **elegir un audio** ya guardado (descargado, de la grabadora o de WhatsApp): mp3, m4a, ogg, wav o el sonido de un video. Android lo abre (`LectorDeAudio.kt`) y pasa por el mismo camino que el micrófono. Oye los primeros 2 minutos, sugiere aves de todo Chile porque no se sabe dónde se grabó, y no usa el parque donde estás.
 
@@ -50,7 +51,18 @@ Medido el 24 dic 2026 con 1.290 grabaciones de 169 aves de la app hechas en Suda
 | Perch 2.0 | 75% | 87% |
 | Versión actual, con ruido | 73% | 82% |
 
-Cuando la app dice "Suena mucho a", acierta 9 de cada 10 veces.
+### Una respuesta en vez de una lista (27 dic 2026)
+
+Lucas sintió que la app tiraba nombres al azar hasta acertar. Tenía razón en lo que se veía: mostraba desde un puntaje de 0,1, hasta 4 aves que iban cambiando mientras escuchaba, unos 2 nombres distintos por cada canto. Con las mismas 377 grabaciones del sur de Chile, la regla nueva:
+
+| | Limpias | Con ruido |
+| --- | --- | --- |
+| Se atreve a nombrar un ave | 84% | 63% |
+| Cuando la nombra, acierta la primera | 91% | 92% |
+| Demora típica hasta la respuesta | 10 s | 10 s |
+
+Cuando dice "No estoy segura", el ave correcta está entre las 3 parecidas en 44 de 51 casos (73 de 88 con ruido). Con 92 audios de voces, casa, calle, lluvia y animales (ESC-50, sin aves) no nombró ninguna ave; antes mostraba alguna en 5.
+Un ave que canta una sola vez y muy corto puede quedar en "No estoy segura": se prefirió eso a equivocarse.
 
 Se repite con `herramientas/evaluar_motor_canto.py` (los números pueden moverse un poco si aparecen grabaciones nuevas).
 

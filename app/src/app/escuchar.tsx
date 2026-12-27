@@ -20,7 +20,7 @@ import { Papel } from '../componentes/Papel';
 import { Text } from '../componentes/Texto';
 import { lugar, lugaresVisibles, mesActual, nivelEn } from '../datos';
 import { PILOTO, regionDe } from '../datos/explorar';
-import { Escucha, hacerWav, HZ, leerAudio, leerWav, nombreAudio, preparar, PUEDE_ESCUCHAR, soltar, type Oida, type Resultado } from '../datos/oido';
+import { Escucha, hacerWav, HZ, leerAudio, leerWav, nombreAudio, preparar, PUEDE_ESCUCHAR, NADA, soltar, type Oida, type Resultado } from '../datos/oido';
 import { color } from '../tema';
 import { t as tr } from '../i18n';
 
@@ -30,6 +30,8 @@ type Origen = 'microfono' | 'ejemplo' | 'archivo';
 const MAXIMO_S = 60;
 /** De un audio guardado se oyen los primeros dos minutos. */
 const MAXIMO_ARCHIVO_S = 120;
+/** Cuando ya reconoció un ave sigue un poco más, por si canta otra, y para sola (medido en docs/ESCUCHAR.md). */
+const EXTRA_MS = 6000;
 const BARRAS = 24;
 /** Más lejos que esto, el parque más cercano no dice nada de lo que suena aquí. */
 const CERCA_KM = 3;
@@ -41,25 +43,23 @@ const OTRO: Record<NonNullable<Resultado['otro']>, string> = {
   ruido: 'Hay mucho ruido. Prueba más lejos de motores o música.',
 };
 
-function FilaAve({ o, lugarId, mes, vista, origen, oyendo }: { o: Oida; lugarId: string | null; mes: number; vista: boolean; origen: Origen; oyendo: boolean }) {
+function TarjetaAve({ o, lugarId, mes, vista, origen, grande }: { o: Oida; lugarId: string | null; mes: number; vista: boolean; origen: Origen; grande?: boolean }) {
   const e = o.especie;
   const comun = lugarId && nivelEn(lugarId, e.id, mes) === 'muy_probable';
   return (
     <Papel>
-      <View style={{ flexDirection: 'row', gap: 12, padding: 10, alignItems: 'center' }}>
-        <Pressable onPress={() => router.push(`/ave/${e.id}${lugarId ? `?lugar=${lugarId}` : ''}`)} accessibilityRole="button" accessibilityLabel={tr(`Ver ficha de ${e.nombre_comun}`)} style={{ width: 96 }}>
-          <FotoAve especie={e} vista={vista} alto={96} redondeo={6} atenuar={false} />
+      <View style={{ flexDirection: grande ? 'column' : 'row', gap: 12, padding: 10, alignItems: grande ? 'stretch' : 'center' }}>
+        <Pressable onPress={() => router.push(`/ave/${e.id}${lugarId ? `?lugar=${lugarId}` : ''}`)} accessibilityRole="button" accessibilityLabel={tr(`Ver ficha de ${e.nombre_comun}`)} style={grande ? undefined : { width: 96 }}>
+          <FotoAve especie={e} vista={vista} alto={grande ? 230 : 96} redondeo={6} atenuar={false} />
         </Pressable>
-        <View style={{ flex: 1, gap: 6 }}>
-          <Text style={{ fontSize: 13, fontWeight: '800', color: o.seguro ? color.bosque : color.textoSuave }}>{o.seguro ? 'Suena mucho a' : 'Podría ser'}</Text>
-          <Text style={{ fontSize: 19, lineHeight: 22, fontWeight: '800', color: color.texto }} numberOfLines={2}>{e.nombre_comun}</Text>
+        <View style={{ flex: grande ? undefined : 1, gap: 4 }}>
+          <Text style={{ fontSize: grande ? 30 : 19, lineHeight: grande ? 34 : 22, fontWeight: '800', color: color.texto }} numberOfLines={2}>{e.nombre_comun}</Text>
           {comun && <Text style={{ fontSize: 13, color: color.textoSuave }}>Común aquí este mes</Text>}
-          {!e.sonido && <Text style={{ fontSize: 12, color: color.textoSuave }}>Sin canto grabado para comparar</Text>}
+          {!e.sonido && <Text style={{ fontSize: 13, color: color.textoSuave }}>Sin canto grabado para comparar</Text>}
         </View>
       </View>
       <View style={{ flexDirection: 'row', gap: 8, paddingHorizontal: 10, paddingBottom: 10, alignItems: 'center' }}>
-        {/* Mientras escucha no se puede tocar un canto: el micrófono oiría al teléfono. */}
-        {e.sonido && !oyendo && <View style={{ flex: 1 }}><Canto sonido={e.sonido} nombre={e.nombre_comun} /></View>}
+        {e.sonido && <View style={{ flex: 1 }}><Canto sonido={e.sonido} nombre={e.nombre_comun} /></View>}
         {/* Un canto de ejemplo nunca se puede marcar como ave escuchada. */}
         {origen !== 'ejemplo' && (
           <Pressable onPress={() => router.push(`/anotar?especie=${e.id}&como=oi${lugarId ? `&lugar=${lugarId}` : ''}`)} accessibilityRole="button" accessibilityLabel={tr(`Sí, es ${e.nombre_comun}. Marcar como escuchada`)}
@@ -91,7 +91,8 @@ export default function Escuchar() {
 
   const [estado, setEstado] = useState<Estado>('listo');
   const [problema, setProblema] = useState<Problema>(null);
-  const [res, setRes] = useState<Resultado>({ aves: [], otro: null });
+  const [res, setRes] = useState<Resultado>(NADA);
+  const [verDudas, setVerDudas] = useState(false);
   const [segundos, setSegundos] = useState(0);
   const [barras, setBarras] = useState<number[]>(() => Array(BARRAS).fill(0));
   const [origen, setOrigen] = useState<Origen>('microfono');
@@ -127,7 +128,7 @@ export default function Escuchar() {
 
   const nueva = (soloSur = enElSur, enVivo = false) => {
     escucha.current?.cancelar();
-    setRes({ aves: [], otro: null }); setSegundos(0); setBarras(Array(BARRAS).fill(0)); setProblema(null);
+    setRes(NADA); setVerDudas(false); setSegundos(0); setBarras(Array(BARRAS).fill(0)); setProblema(null);
     escucha.current = new Escucha(soloSur, enVivo, setRes, () => setProblema('motor'));
     return escucha.current;
   };
@@ -164,6 +165,13 @@ export default function Escuchar() {
     const s = AppState.addEventListener('change', (e) => { if (e === 'background' && reloj.current) pararRef.current(); });
     return () => { s.remove(); if (reloj.current) pararRef.current(); };
   }, []));
+
+  const lista = estado === 'oyendo' && res.aves.length > 0;
+  useEffect(() => {
+    if (!lista) return;
+    const espera = setTimeout(() => pararRef.current(), EXTRA_MS);
+    return () => clearTimeout(espera);
+  }, [lista]);
 
   // Para entender cómo funciona sin tener aves cerca: pasa un canto grabado por el mismo camino que el micrófono.
   async function probarEjemplo() {
@@ -227,11 +235,20 @@ export default function Escuchar() {
   }
 
   const oyendo = estado === 'oyendo';
+  const fin = estado === 'fin';
   const hay = res.aves.length > 0;
-  const titulo = oyendo ? 'Escuchando…' : estado === 'pensando' ? 'Reconociendo…' : estado === 'fin' ? (hay ? 'Esto se escucha' : 'No reconocí ningún ave') : '¿Quién canta?';
-  const sub = oyendo ? 'Quieto y apuntando el teléfono hacia el canto.'
-    : estado === 'fin' ? (hay ? 'Compara con el canto grabado y elige. Puede haber más de una cantando.' : origen === 'archivo' ? 'Prueba con otro audio donde el ave se oiga más cerca.' : 'Quédate en el sendero, espera a que cante de nuevo y prueba otra vez.')
+  const duda = !hay && res.dudas.length > 0;
+  // Mientras escucha no se nombra ningún ave: ver nombres que van cambiando parece que la app adivinara.
+  const titulo = oyendo ? (hay ? '¡Ya la tengo!' : duda ? 'Oigo un ave…' : 'Escuchando…')
+    : estado === 'pensando' ? 'Reconociendo…'
+    : fin ? (hay ? 'Suena a…' : duda ? 'No estoy segura' : 'No reconocí ningún ave') : '¿Quién canta?';
+  const otroAudio = 'Prueba con otro audio donde el ave se oiga más fuerte.';
+  const sub = oyendo ? (hay ? 'Un momento más, por si canta otra.' : 'Quieto y apuntando el teléfono hacia el canto.')
+    : fin ? (hay ? 'Compárala con su canto grabado antes de marcarla.'
+      : duda ? (origen === 'archivo' ? otroAudio : 'Se oye un ave, pero no lo bastante claro para decirte cuál. Espera a que cante de nuevo y prueba otra vez.')
+      : origen === 'archivo' ? otroAudio : 'Quédate en el sendero, espera a que cante de nuevo y prueba otra vez.')
     : estado === 'listo' ? 'Toca el micrófono cuando cante un ave. Funciona sin señal.' : 'Un momento.';
+  const tarjeta = (o: Oida, grande = false) => <TarjetaAve key={o.especie.id} o={o} grande={grande} lugarId={origen === 'microfono' ? lugarId : null} mes={mes} vista={vistas.has(o.especie.id)} origen={origen} />;
 
   return (
     <View style={{ flex: 1, backgroundColor: color.fondo }}>
@@ -243,7 +260,7 @@ export default function Escuchar() {
           {l && origen !== 'archivo' && <Text style={{ fontSize: 13, fontWeight: '700', color: color.bosque }}>{nombreSinTipo(l.properties.nombre)}</Text>}
         </View>
 
-        {estado === 'listo' && <Chucao tamano={150} pose="alerta" animacion="buscar" borde={color.fondo} style={{ alignSelf: 'center', marginTop: 12 }} />}
+        {(estado === 'listo' || oyendo || (fin && !hay && !verDudas)) && <Chucao tamano={150} pose="alerta" animacion="buscar" borde={color.fondo} style={{ alignSelf: 'center', marginTop: 12 }} />}
 
         {oyendo && (
           <View style={{ height: 72, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4 }} accessible={false} importantForAccessibility="no-hide-descendants">
@@ -268,10 +285,18 @@ export default function Escuchar() {
         {origen === 'archivo' && estado === 'fin' && archivo.cortado && <Text style={{ fontSize: 14, color: color.textoSuave }}>Es un audio largo: escuché los primeros 2 minutos.</Text>}
 
         {origen === 'ejemplo' && estado === 'fin' && <Text style={{ fontSize: 14, color: color.textoSuave }}>Esto fue un canto grabado de ejemplo, no lo que suena donde estás.</Text>}
-        {res.otro && <Text style={{ fontSize: 16, fontWeight: '700', color: color.texto }}>{OTRO[res.otro]}</Text>}
-        {res.aves.map((o) => <FilaAve key={o.especie.id} o={o} lugarId={origen === 'microfono' ? lugarId : null} mes={mes} vista={vistas.has(o.especie.id)} origen={origen} oyendo={oyendo} />)}
+        {res.otro && !hay && <Text style={{ fontSize: 16, fontWeight: '700', color: color.texto }}>{OTRO[res.otro]}</Text>}
+        {fin && hay && tarjeta(res.aves[0], true)}
+        {fin && res.aves.length > 1 && <Text style={{ fontSize: 18, fontWeight: '800', color: color.texto }} accessibilityRole="header">También se oye</Text>}
+        {fin && res.aves.slice(1).map((o) => tarjeta(o))}
+        {fin && duda && !verDudas && (
+          <Pressable onPress={() => setVerDudas(true)} accessibilityRole="button" style={{ minHeight: 48, borderRadius: 999, borderWidth: 1.5, borderColor: color.osc, alignItems: 'center', justifyContent: 'center' }}>
+            <Text style={{ fontSize: 16, fontWeight: '800', color: color.texto }}>Comparar con las más parecidas</Text>
+          </Pressable>
+        )}
+        {fin && verDudas && res.dudas.map((o) => tarjeta(o))}
 
-        {hay && !oyendo && sinRed && <Text style={{ fontSize: 14, color: color.textoSuave }}>Estás sin internet. Reconocer funciona igual, pero "Cómo suena" solo toca los cantos que ya guardaste.</Text>}
+        {fin && (hay || verDudas) && sinRed && <Text style={{ fontSize: 14, color: color.textoSuave }}>Estás sin internet. Reconocer funciona igual, pero "Cómo suena" solo toca los cantos que ya guardaste.</Text>}
         {estado === 'fin' && origen === 'microfono' && (
           <Pressable onPress={compartirGrabacion} accessibilityRole="button" style={{ flexDirection: 'row', gap: 8, minHeight: 48, justifyContent: 'center', alignItems: 'center' }}>
             <Ionicons name="share-social" size={18} color={color.bosque} />
@@ -280,7 +305,7 @@ export default function Escuchar() {
         )}
         {estado === 'fin' && (
           <Pressable onPress={() => router.replace(`/identificar${lugarId ? `?lugar=${lugarId}` : ''}`)} accessibilityRole="button" style={{ minHeight: 48, justifyContent: 'center', alignItems: 'center' }}>
-            <Text style={{ fontSize: 15, fontWeight: '800', color: color.bosque }}>{hay ? 'Ninguna es. Buscarla con preguntas' : 'Buscarla con preguntas'}</Text>
+            <Text style={{ fontSize: 15, fontWeight: '800', color: color.bosque }}>{hay || verDudas ? 'Ninguna es. Buscarla con preguntas' : 'Buscarla con preguntas'}</Text>
           </Pressable>
         )}
         {estado === 'listo' && (
