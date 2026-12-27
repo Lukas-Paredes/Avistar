@@ -32,8 +32,9 @@ adb shell cmd connectivity airplane-mode enable; sleep 4
 abrir() {
 adb shell am start -W -a android.intent.action.VIEW -d "avistar://escuchar" cl.avistar.app
 sleep 25
-for k in 1 2 3 4 5; do
+for k in 1 2 3 4 5 6 7 8; do
   adb shell rm -f /sdcard/u.xml; adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb exec-out cat /sdcard/u.xml > /tmp/u.xml
+  if grep -q "responding" /tmp/u.xml; then adb shell input tap 400 1358; sleep 2; continue; fi
   if grep -q "Toca para comenzar" /tmp/u.xml; then adb shell input tap 540 1200; elif grep -q "Elegir un audio" /tmp/u.xml; then break; fi; sleep 6
 done
 }
