@@ -10,7 +10,7 @@ Primero busca en Chile; si no alcanza, completa con observaciones de otros país
 
 Uso:
     python3 herramientas/modelo_foto/juntar_fotos.py lista              # elige las aves
-    python3 herramientas/modelo_foto/juntar_fotos.py buscar             # arma el listado de fotos (con autor y licencia)
+    python3 herramientas/modelo_foto/juntar_fotos.py buscar [AVE]       # arma el listado de fotos (con autor y licencia)
     python3 herramientas/modelo_foto/juntar_fotos.py bajar CARPETA      # descarga las fotos (tamaño medium, ~500 px)
     python3 herramientas/modelo_foto/juntar_fotos.py creditos           # lista de fotógrafos → docs/FOTO_ID_CREDITOS.md
 
@@ -32,8 +32,13 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[2]
 SALIDA = RAIZ / "datos" / "fuentes" / "modelo_foto"
 INAT = "50c9509d-22c7-4a22-a47d-8c48425ef4a7"
-N_AVES = 60            # las más registradas en la zona piloto
-EXTRA = ["tachuris-rubrigastra"]   # siete colores: es un plumaje de la app
+N_AVES = 100           # las más registradas en la zona piloto
+# Fuera de las 100 pero muy comunes o pedidas por Lucas (prueba en Caicaén, 27 dic):
+# siete colores (plumaje de la app), tiuque, pilpilén negro y quetru volador.
+EXTRA = ["tachuris-rubrigastra", "milvago-chimango", "haematopus-ater", "tachyeres-patachonicus"]
+# GBIF dejó al tiuque solo a nivel de género (Daptrius), junto con los caranchos. Se busca por el nombre que
+# trae la observación original de iNaturalist (Daptrius chimango), así no se cuelan fotos de caranchos.
+CONSULTA_ESPECIAL = {"milvago-chimango": ("verbatimScientificName", "Daptrius chimango")}
 POR_AVE = 240          # observaciones por ave (como máximo)
 FOTOS_POR_OBS = 2
 LICENCIAS_OK = {
@@ -71,10 +76,12 @@ def lista() -> list[dict]:
 def fotos_de(ave: dict) -> list[dict]:
     filas: list[dict] = []
     vistos: set[int] = set()
+    especial = CONSULTA_ESPECIAL.get(ave["id"])
     for pais in ("CL", None):
         offset = 0
         while len(vistos) < POR_AVE and offset < 3000:
-            q = [("scientificName", ave["cientifico"]), ("datasetKey", INAT), ("mediaType", "StillImage"),
+            nombre = especial or ("scientificName", ave["cientifico"])
+            q = [nombre, ("datasetKey", INAT), ("mediaType", "StillImage"),
                  ("limit", "300"), ("offset", str(offset))]
             if pais:
                 q.append(("country", pais))
@@ -105,10 +112,15 @@ def fotos_de(ave: dict) -> list[dict]:
     return filas
 
 
-def buscar() -> None:
+def buscar(solo: str | None = None) -> None:
+    """Arma fotos.csv. Con `solo`, vuelve a buscar solo esa ave y deja las demás como estaban."""
     aves = json.load(open(SALIDA / "aves.json"))
-    with ThreadPoolExecutor(4) as ex:
-        todas = [f for fs in ex.map(fotos_de, aves) for f in fs]
+    if solo:
+        otras = [f for f in csv.DictReader(open(SALIDA / "fotos.csv")) if f["ave"] != solo]
+        todas = otras + fotos_de(next(a for a in aves if a["id"] == solo))
+    else:
+        with ThreadPoolExecutor(4) as ex:
+            todas = [f for fs in ex.map(fotos_de, aves) for f in fs]
     with open(SALIDA / "fotos.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(todas[0]))
         w.writeheader()
@@ -174,7 +186,7 @@ if __name__ == "__main__":
     if cmd == "lista":
         lista()
     elif cmd == "buscar":
-        buscar()
+        buscar(sys.argv[2] if len(sys.argv) > 2 else None)
     elif cmd == "creditos":
         creditos()
     elif cmd == "bajar":

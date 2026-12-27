@@ -49,6 +49,16 @@ BASE = os.environ.get("BASE_MODELO", "b3")
 NOMBRE_BASE, TAM = BASES[BASE]
 VUELTAS_AUMENTO = 2   # copias recortadas/espejadas de cada foto de entrenamiento
 SEMILLA = 7
+# Igual que VISTAS en app/src/datos/motorFoto.native.ts: foto entera + centro + 4 esquinas (x, y, lado en fracciones).
+VISTAS = [None, (0.2, 0.2, 0.6), (0, 0, 0.6), (0.4, 0, 0.6), (0, 0.4, 0.6), (0.4, 0.4, 0.6)]
+
+
+def vista(im: Image.Image, r) -> np.ndarray:
+    if r is None:
+        return a_entrada(im)
+    w, h = im.size
+    x, y, lado = r
+    return a_entrada(im.crop((int(w * x), int(h * y), int(w * (x + lado)), int(h * (y + lado)))))
 
 
 def es_prueba(observacion: str) -> bool:
@@ -105,6 +115,7 @@ def main(carpeta: Path) -> None:
         return np.concatenate(salida)
 
     Xtr, ytr, Xte, yte, ote = [], [], [], [], []
+    rutas_te: list[Path] = []
     t0 = time.time()
     pend_tr, pend_te = [], []
     for n, f in enumerate(filas):
@@ -117,6 +128,7 @@ def main(carpeta: Path) -> None:
             if f["observacion"] in ote:   # una sola foto por observación al medir
                 continue
             ote.append(f["observacion"])
+            rutas_te.append(ruta)
             pend_te.append((a_entrada(im), y))
         else:
             pend_tr.append((a_entrada(im), y))
@@ -168,6 +180,18 @@ def main(carpeta: Path) -> None:
     # Modelo completo para la app: foto 224×224×3 (0-255) → probabilidades por ave.
     entrada = tf.keras.Input((TAM, TAM, 3), dtype="float32")
     completo = tf.keras.Model(entrada, cabeza(base(entrada, training=False)))
+    # Precisión mirando la foto como la app: entera + 5 recortes, mitad promedio y mitad máximo.
+    combinado = []
+    for i in range(0, len(rutas_te), 32):
+        lote = [cargar(r) for r in rutas_te[i:i + 32]]
+        x = np.stack([vista(im, v) for im in lote for v in VISTAS]).astype("float32")
+        p = completo.predict(x, verbose=0, batch_size=96).reshape(len(lote), len(VISTAS), -1)
+        combinado.append(0.5 * p.mean(axis=1) + 0.5 * p.max(axis=1))
+    orden_v = np.argsort(-np.concatenate(combinado), axis=1)
+    top1_v = float(np.mean(orden_v[:, 0] == yte))
+    top3_v = float(np.mean(np.any(orden_v[:, :3] == yte[:, None], axis=1)))
+    print(f"Con recortes (como la app): 1.ª sugerencia {top1_v:.1%}, entre las 3 primeras {top3_v:.1%}")
+
     conv = tf.lite.TFLiteConverter.from_keras_model(completo)
     conv.optimizations = [tf.lite.Optimize.DEFAULT]   # pesos en 8 bits: ~4 veces más liviano
     tfl = conv.convert()
@@ -181,7 +205,8 @@ def main(carpeta: Path) -> None:
         "version": time.strftime("%Y-%m-%d"),
         "entrada": {"ancho": TAM, "alto": TAM, "formato": "RGB 0-255 float32, foto entera aplastada"},
         "aves": ids,
-        "precision": {"top1": round(top1, 3), "top3": round(top3, 3), "fotos_prueba": int(len(yte))},
+        "precision": {"top1": round(top1_v, 3), "top3": round(top3_v, 3), "fotos_prueba": int(len(yte)),
+                      "sin_recortes": {"top1": round(top1, 3), "top3": round(top3, 3)}},
         "base": f"{NOMBRE_BASE} (Keras Applications, ImageNet), Apache 2.0",
     }
     json.dump(meta, open(RAIZ / "app" / "src" / "datos" / "modeloFoto.json", "w"), ensure_ascii=False, indent=1)

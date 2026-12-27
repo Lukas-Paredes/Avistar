@@ -41,11 +41,26 @@ function base64ABytes(b64: string): Uint8Array {
   return out;
 }
 
-/** Devuelve la probabilidad de cada ave del modelo (mismo orden que modeloFoto.json → aves). */
-export async function mirarFoto(uri: string): Promise<number[]> {
-  const { ancho, alto } = meta.entrada;
-  // Igual que al entrenar: la foto (ya recortada por la persona) aplastada a 224×224.
-  const ref = await ImageManipulator.manipulate(uri).resize({ width: ancho, height: alto }).renderAsync();
+type Recorte = { x: number; y: number; lado: number };  // en fracciones de la foto
+
+/**
+ * Cómo se mira la foto: entera y en 5 recortes (centro y cuatro esquinas que se traslapan), porque en una foto
+ * de paisaje el ave suele quedar chica y fuera del centro. Mismo orden y tamaños que VISTAS en entrenar.py.
+ */
+export const VISTAS: (Recorte | null)[] = [
+  null,
+  { x: 0.2, y: 0.2, lado: 0.6 },
+  { x: 0, y: 0, lado: 0.6 }, { x: 0.4, y: 0, lado: 0.6 },
+  { x: 0, y: 0.4, lado: 0.6 }, { x: 0.4, y: 0.4, lado: 0.6 },
+];
+
+async function pixeles(uri: string, r: Recorte | null, ancho: number, alto: number, w: number, h: number): Promise<Float32Array> {
+  let paso = ImageManipulator.manipulate(uri);
+  if (r) {
+    const lw = Math.max(1, Math.round(w * r.lado)), lh = Math.max(1, Math.round(h * r.lado));
+    paso = paso.crop({ originX: Math.round(w * r.x), originY: Math.round(h * r.y), width: Math.min(lw, w), height: Math.min(lh, h) });
+  }
+  const ref = await paso.resize({ width: ancho, height: alto }).renderAsync();
   const chica = await ref.saveAsync({ format: SaveFormat.JPEG, compress: 0.95, base64: true });
   const img = decodificarJpeg(base64ABytes(chica.base64 ?? ''), { useTArray: true, formatAsRGBA: true });
   const entrada = new Float32Array(ancho * alto * 3);
@@ -58,9 +73,29 @@ export async function mirarFoto(uri: string): Promise<number[]> {
       entrada[k] = img.data[o]; entrada[k + 1] = img.data[o + 1]; entrada[k + 2] = img.data[o + 2];
     }
   }
+  return entrada;
+}
+
+/** Devuelve la probabilidad de cada ave del modelo (mismo orden que modeloFoto.json → aves). */
+export async function mirarFoto(uri: string): Promise<number[]> {
+  const { ancho, alto } = meta.entrada;
   const m = await modelo();
-  const [salida] = await m.run([entrada.buffer as ArrayBuffer]);
-  return Array.from(new Float32Array(salida));
+  const original = await ImageManipulator.manipulate(uri).renderAsync();
+  const w = original.width, h = original.height;
+  const porVista: Float32Array[] = [];
+  for (const r of VISTAS) {
+    const [salida] = await m.run([(await pixeles(uri, r, ancho, alto, w, h)).buffer as ArrayBuffer]);
+    porVista.push(new Float32Array(salida));
+  }
+  // Mitad promedio (lo que se ve en toda la foto) y mitad máximo (el recorte donde el ave se ve mejor).
+  const n = porVista[0].length;
+  const out: number[] = [];
+  for (let k = 0; k < n; k++) {
+    let suma = 0, max = 0;
+    for (const p of porVista) { suma += p[k]; if (p[k] > max) max = p[k]; }
+    out.push(0.5 * (suma / porVista.length) + 0.5 * max);
+  }
+  return out;
 }
 
 export const MOTOR_DISPONIBLE = true;

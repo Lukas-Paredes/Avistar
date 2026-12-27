@@ -300,8 +300,213 @@
   "cientifico": "Diuca diuca"
  },
  {
+  "id": "elanus-leucurus",
+  "nombre": "Bailarín",
+  "cientifico": "Elanus leucurus"
+ },
+ {
+  "id": "buteo-polyosoma",
+  "nombre": "Aguilucho común",
+  "cientifico": "Buteo polyosoma"
+ },
+ {
+  "id": "glaucidium-nana",
+  "nombre": "Chuncho austral",
+  "cientifico": "Glaucidium nana"
+ },
+ {
+  "id": "pelecanus-thagus",
+  "nombre": "Pelícano peruano",
+  "cientifico": "Pelecanus thagus"
+ },
+ {
+  "id": "leucocarbo-atriceps",
+  "nombre": "Cormorán imperial",
+  "cientifico": "Leucocarbo atriceps"
+ },
+ {
+  "id": "podilymbus-podiceps",
+  "nombre": "Picurio",
+  "cientifico": "Podilymbus podiceps"
+ },
+ {
+  "id": "tringa-melanoleuca",
+  "nombre": "Pitotoy grande",
+  "cientifico": "Tringa melanoleuca"
+ },
+ {
+  "id": "rollandia-rolland",
+  "nombre": "Pimpollo común",
+  "cientifico": "Rollandia rolland"
+ },
+ {
+  "id": "bubulcus-ibis",
+  "nombre": "Garza bueyera",
+  "cientifico": "Bubulcus ibis"
+ },
+ {
+  "id": "lessonia-rufa",
+  "nombre": "Colegial austral",
+  "cientifico": "Lessonia rufa"
+ },
+ {
   "id": "tachuris-rubrigastra",
   "nombre": "Siete colores",
   "cientifico": "Tachuris rubrigastra"
+ },
+ {
+  "id": "sterna-hirundinacea",
+  "nombre": "Gaviotín sudamericano",
+  "cientifico": "Sterna hirundinacea"
+ },
+ {
+  "id": "limosa-haemastica",
+  "nombre": "Zarapito de pico recto",
+  "cientifico": "Limosa haemastica"
+ },
+ {
+  "id": "anthus-correndera",
+  "nombre": "Bailarín chico común",
+  "cientifico": "Anthus correndera"
+ },
+ {
+  "id": "tachyeres-pteneres",
+  "nombre": "Quetru no volador",
+  "cientifico": "Tachyeres pteneres"
+ },
+ {
+  "id": "pardirallus-sanguinolentus",
+  "nombre": "Pidén común",
+  "cientifico": "Pardirallus sanguinolentus"
+ },
+ {
+  "id": "phalacrocorax-gaimardi",
+  "nombre": "Lile",
+  "cientifico": "Phalacrocorax gaimardi"
+ },
+ {
+  "id": "tringa-flavipes",
+  "nombre": "Pitotoy chico",
+  "cientifico": "Tringa flavipes"
+ },
+ {
+  "id": "ardea-cocoi",
+  "nombre": "Garza cuca",
+  "cientifico": "Ardea cocoi"
+ },
+ {
+  "id": "phleocryptes-melanops",
+  "nombre": "Trabajador",
+  "cientifico": "Phleocryptes melanops"
+ },
+ {
+  "id": "fulica-leucoptera",
+  "nombre": "Tagua chica",
+  "cientifico": "Fulica leucoptera"
+ },
+ {
+  "id": "gallinago-magellanica",
+  "nombre": "Becacina",
+  "cientifico": "Gallinago magellanica"
+ },
+ {
+  "id": "callipepla-californica",
+  "nombre": "Codorniz",
+  "cientifico": "Callipepla californica"
+ },
+ {
+  "id": "podiceps-occipitalis",
+  "nombre": "Blanquillo",
+  "cientifico": "Podiceps occipitalis"
+ },
+ {
+  "id": "spatula-cyanoptera",
+  "nombre": "Pato colorado",
+  "cientifico": "Spatula cyanoptera"
+ },
+ {
+  "id": "cinclodes-oustaleti",
+  "nombre": "Churrete chico",
+  "cientifico": "Cinclodes oustaleti"
+ },
+ {
+  "id": "campephilus-magellanicus",
+  "nombre": "Carpintero negro",
+  "cientifico": "Campephilus magellanicus"
+ },
+ {
+  "id": "parabuteo-unicinctus",
+  "nombre": "Peuco",
+  "cientifico": "Parabuteo unicinctus"
+ },
+ {
+  "id": "leucophaeus-pipixcan",
+  "nombre": "Gaviota de Franklin",
+  "cientifico": "Leucophaeus pipixcan"
+ },
+ {
+  "id": "muscisaxicola-maclovianus",
+  "nombre": "Dormilona tontita",
+  "cientifico": "Muscisaxicola maclovianus"
+ },
+ {
+  "id": "asio-flammeus",
+  "nombre": "Nuco",
+  "cientifico": "Asio flammeus"
+ },
+ {
+  "id": "cinclodes-fuscus",
+  "nombre": "Churrete acanelado",
+  "cientifico": "Cinclodes fuscus"
+ },
+ {
+  "id": "circus-cinereus",
+  "nombre": "Vari ceniciento",
+  "cientifico": "Circus cinereus"
+ },
+ {
+  "id": "haematopus-ater",
+  "nombre": "Pilpilén negro",
+  "cientifico": "Haematopus ater"
+ },
+ {
+  "id": "sicalis-flaveola",
+  "nombre": "Chirihue azafrán",
+  "cientifico": "Sicalis flaveola"
+ },
+ {
+  "id": "sula-variegata",
+  "nombre": "Piquero",
+  "cientifico": "Sula variegata"
+ },
+ {
+  "id": "sterna-trudeaui",
+  "nombre": "Gaviotín piquerito",
+  "cientifico": "Sterna trudeaui"
+ },
+ {
+  "id": "himantopus-melanurus",
+  "nombre": "Perrito",
+  "cientifico": "Himantopus melanurus"
+ },
+ {
+  "id": "nothoprocta-perdicaria",
+  "nombre": "Perdiz chilena",
+  "cientifico": "Nothoprocta perdicaria"
+ },
+ {
+  "id": "charadrius-modestus",
+  "nombre": "Chorlo chileno",
+  "cientifico": "Charadrius modestus"
+ },
+ {
+  "id": "milvago-chimango",
+  "nombre": "Tiuque",
+  "cientifico": "Milvago chimango"
+ },
+ {
+  "id": "tachyeres-patachonicus",
+  "nombre": "Quetru volador",
+  "cientifico": "Tachyeres patachonicus"
  }
 ]
