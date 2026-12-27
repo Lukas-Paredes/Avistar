@@ -44,7 +44,7 @@ function Foto({ l }: { l: Lugar }) {
 
 export default function Cerca() {
   const { distancias } = useUbicacion();
-  const ordenCercania = useOrdenCercania();
+  const ordenCercania = useOrdenCercania({ soloKm: true });
   const { vistas } = useEstado();
   const [filtro, setFiltro] = useState<Filtro>('todos');
   const [verAves, setVerAves] = useState(false);

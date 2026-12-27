@@ -14,7 +14,7 @@ import { t as tr } from '../i18n';
 export default function BuscarParque() {
   const [q, setQ] = useState('');
   const { distancias } = useUbicacion();
-  const ordenCercania = useOrdenCercania();
+  const ordenCercania = useOrdenCercania({ soloKm: true });
   const porRegion = buscarLugares(q).slice().sort((a, b) => Number(PILOTO.includes(regionDe(b))) - Number(PILOTO.includes(regionDe(a))));
   const lista = ordenCercania(porRegion);
   return (

@@ -62,12 +62,13 @@ export function GrillaLugares({ lista, detalle }: { lista: Lugar[]; detalle?: (l
 }
 
 /** Parques, reservas y monumentos primero (son el corazón del viaje); después humedales y otros.
+ *  Con `soloKm` y sabiendo dónde estás, manda la distancia: quien sale hoy busca lo más cerca, sea parque o humedal.
  *  Dentro de cada grupo, por cercanía si sabemos dónde estás; si no, deja el orden que venía. */
-export function useOrdenCercania() {
+export function useOrdenCercania({ soloKm = false }: { soloKm?: boolean } = {}) {
   const { distancias } = useUbicacion();
   return (lista: Lugar[]) => {
     const km = (l: Lugar) => distancias?.get(l.properties.id) ?? 1e9;
-    const grupo = (l: Lugar) => (esAreaProtegida(l) ? 0 : 1);
+    const grupo = (l: Lugar) => ((soloKm && distancias) || esAreaProtegida(l) ? 0 : 1);
     return lista.map((l, i) => [l, i] as const)
       .sort(([a, i], [b, j]) => grupo(a) - grupo(b) || (distancias ? km(a) - km(b) : i - j))
       .map(([l]) => l);
@@ -107,9 +108,10 @@ export function BotonCercania({ texto = 'Ver los más cercanos a ti' }: { texto?
 export const TIPO_LUGAR: Record<string, string> = { parque: 'Parque nacional', reserva: 'Reserva nacional', monumento: 'Monumento natural', humedal: 'Humedal' };
 
 /** Cómo va la persona: los modos que entiende el enlace de Google Maps (travelmode). */
-export type Modo = 'driving' | 'bicycling' | 'walking';
+export type Modo = 'driving' | 'transit' | 'bicycling' | 'walking';
 const MODOS: { modo: Modo; texto: string; icono: keyof typeof Ionicons.glyphMap }[] = [
   { modo: 'driving', texto: 'Auto', icono: 'car-outline' },
+  { modo: 'transit', texto: 'Micro', icono: 'bus-outline' },
   { modo: 'bicycling', texto: 'Bici', icono: 'bicycle-outline' },
   { modo: 'walking', texto: 'A pie', icono: 'walk-outline' },
 ];
@@ -126,7 +128,7 @@ export function comoLlegar(l: Lugar, acceso: Acceso | null, modo: Modo) {
 }
 
 /**
- * "Cómo llegar" en la ficha del lugar: auto, bici o a pie. Un humedal largo (Caicaén rodea Calbuco) tiene accesos muy
+ * "Cómo llegar" en la ficha del lugar: auto, micro, bici o a pie. Un humedal largo (Caicaén rodea Calbuco) tiene accesos muy
  * distintos: si el que tiene más aves anotadas queda a más de 1 km del más cercano, la persona elige a cuál ir.
  */
 export function ComoLlegar({ l }: { l: Lugar }) {
