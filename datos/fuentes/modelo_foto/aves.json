@@ -1,0 +1,512 @@
+[
+ {
+  "id": "vanellus-chilensis",
+  "nombre": "Queltehue común",
+  "cientifico": "Vanellus chilensis"
+ },
+ {
+  "id": "theristicus-melanopis",
+  "nombre": "Bandurria",
+  "cientifico": "Theristicus melanopis"
+ },
+ {
+  "id": "turdus-falcklandii",
+  "nombre": "Zorzal patagónico",
+  "cientifico": "Turdus falcklandii"
+ },
+ {
+  "id": "sephanoides-sephaniodes",
+  "nombre": "Picaflor chico",
+  "cientifico": "Sephanoides sephaniodes"
+ },
+ {
+  "id": "coragyps-atratus",
+  "nombre": "Jote de cabeza negra",
+  "cientifico": "Coragyps atratus"
+ },
+ {
+  "id": "tachycineta-leucopyga",
+  "nombre": "Golondrina chilena",
+  "cientifico": "Tachycineta leucopyga"
+ },
+ {
+  "id": "troglodytes-musculus",
+  "nombre": "Chercán común",
+  "cientifico": "Troglodytes musculus"
+ },
+ {
+  "id": "passer-domesticus",
+  "nombre": "Gorrión",
+  "cientifico": "Passer domesticus"
+ },
+ {
+  "id": "larus-dominicanus",
+  "nombre": "Gaviota dominicana",
+  "cientifico": "Larus dominicanus"
+ },
+ {
+  "id": "elaenia-albiceps",
+  "nombre": "Fío-fío",
+  "cientifico": "Elaenia albiceps"
+ },
+ {
+  "id": "chroicocephalus-maculipennis",
+  "nombre": "Gaviota cáhuil",
+  "cientifico": "Chroicocephalus maculipennis"
+ },
+ {
+  "id": "zonotrichia-capensis",
+  "nombre": "Chincol",
+  "cientifico": "Zonotrichia capensis"
+ },
+ {
+  "id": "anairetes-parulus",
+  "nombre": "Cachudito común",
+  "cientifico": "Anairetes parulus"
+ },
+ {
+  "id": "phalacrocorax-brasilianus",
+  "nombre": "Yeco",
+  "cientifico": "Phalacrocorax brasilianus"
+ },
+ {
+  "id": "xolmis-pyrope",
+  "nombre": "Diucón",
+  "cientifico": "Xolmis pyrope"
+ },
+ {
+  "id": "spinus-barbatus",
+  "nombre": "Jilguero austral",
+  "cientifico": "Spinus barbatus"
+ },
+ {
+  "id": "cinclodes-patagonicus",
+  "nombre": "Churrete patagónico",
+  "cientifico": "Cinclodes patagonicus"
+ },
+ {
+  "id": "scelorchilus-rubecula",
+  "nombre": "Chucao",
+  "cientifico": "Scelorchilus rubecula"
+ },
+ {
+  "id": "curaeus-curaeus",
+  "nombre": "Tordo",
+  "cientifico": "Curaeus curaeus"
+ },
+ {
+  "id": "sicalis-luteola",
+  "nombre": "Chirihue común",
+  "cientifico": "Sicalis luteola"
+ },
+ {
+  "id": "patagioenas-araucana",
+  "nombre": "Torcaza",
+  "cientifico": "Patagioenas araucana"
+ },
+ {
+  "id": "mimus-thenca",
+  "nombre": "Tenca chilena",
+  "cientifico": "Mimus thenca"
+ },
+ {
+  "id": "aphrastura-spinicauda",
+  "nombre": "Rayadito",
+  "cientifico": "Aphrastura spinicauda"
+ },
+ {
+  "id": "anas-flavirostris",
+  "nombre": "Pato jergón chico",
+  "cientifico": "Anas flavirostris"
+ },
+ {
+  "id": "enicognathus-leptorhynchus",
+  "nombre": "Choroy",
+  "cientifico": "Enicognathus leptorhynchus"
+ },
+ {
+  "id": "sturnella-loyca",
+  "nombre": "Loica común",
+  "cientifico": "Sturnella loyca"
+ },
+ {
+  "id": "phrygilus-patagonicus",
+  "nombre": "Cometocino patagónico",
+  "cientifico": "Phrygilus patagonicus"
+ },
+ {
+  "id": "cathartes-aura",
+  "nombre": "Jote de cabeza colorada",
+  "cientifico": "Cathartes aura"
+ },
+ {
+  "id": "anas-georgica",
+  "nombre": "Pato jergón grande",
+  "cientifico": "Anas georgica"
+ },
+ {
+  "id": "colaptes-pitius",
+  "nombre": "Pitío austral",
+  "cientifico": "Colaptes pitius"
+ },
+ {
+  "id": "columba-livia",
+  "nombre": "Paloma doméstica",
+  "cientifico": "Columba livia"
+ },
+ {
+  "id": "scytalopus-magellanicus",
+  "nombre": "Churrín del sur",
+  "cientifico": "Scytalopus magellanicus"
+ },
+ {
+  "id": "caracara-plancus",
+  "nombre": "Traro",
+  "cientifico": "Caracara plancus"
+ },
+ {
+  "id": "sylviorthorhynchus-desmursii",
+  "nombre": "Colilarga",
+  "cientifico": "Sylviorthorhynchus desmursii"
+ },
+ {
+  "id": "numenius-phaeopus",
+  "nombre": "Zarapito común",
+  "cientifico": "Numenius phaeopus"
+ },
+ {
+  "id": "ardea-alba",
+  "nombre": "Garza grande",
+  "cientifico": "Ardea alba"
+ },
+ {
+  "id": "zenaida-auriculata",
+  "nombre": "Tórtola",
+  "cientifico": "Zenaida auriculata"
+ },
+ {
+  "id": "cygnus-melancoryphus",
+  "nombre": "Cisne de cuello negro",
+  "cientifico": "Cygnus melancoryphus"
+ },
+ {
+  "id": "egretta-thula",
+  "nombre": "Garza chica",
+  "cientifico": "Egretta thula"
+ },
+ {
+  "id": "fulica-armillata",
+  "nombre": "Tagua común",
+  "cientifico": "Fulica armillata"
+ },
+ {
+  "id": "mareca-sibilatrix",
+  "nombre": "Pato real",
+  "cientifico": "Mareca sibilatrix"
+ },
+ {
+  "id": "notiochelidon-cyanoleuca",
+  "nombre": "Golondrina de dorso negro",
+  "cientifico": "Notiochelidon cyanoleuca"
+ },
+ {
+  "id": "colorhamphus-parvirostris",
+  "nombre": "Viudita",
+  "cientifico": "Colorhamphus parvirostris"
+ },
+ {
+  "id": "phytotoma-rara",
+  "nombre": "Rara",
+  "cientifico": "Phytotoma rara"
+ },
+ {
+  "id": "enicognathus-ferrugineus",
+  "nombre": "Cachaña",
+  "cientifico": "Enicognathus ferrugineus"
+ },
+ {
+  "id": "podiceps-major",
+  "nombre": "Huala",
+  "cientifico": "Podiceps major"
+ },
+ {
+  "id": "cistothorus-platensis",
+  "nombre": "Chercán de las vegas",
+  "cientifico": "Cistothorus platensis"
+ },
+ {
+  "id": "pteroptochos-tarnii",
+  "nombre": "Hued hued",
+  "cientifico": "Pteroptochos tarnii"
+ },
+ {
+  "id": "leptasthenura-aegithaloides",
+  "nombre": "Tijeral común",
+  "cientifico": "Leptasthenura aegithaloides"
+ },
+ {
+  "id": "haematopus-palliatus",
+  "nombre": "Pilpilén",
+  "cientifico": "Haematopus palliatus"
+ },
+ {
+  "id": "hymenops-perspicillatus",
+  "nombre": "Run-run",
+  "cientifico": "Hymenops perspicillatus"
+ },
+ {
+  "id": "megaceryle-torquata",
+  "nombre": "Martín pescador",
+  "cientifico": "Megaceryle torquata"
+ },
+ {
+  "id": "molothrus-bonariensis",
+  "nombre": "Mirlo común",
+  "cientifico": "Molothrus bonariensis"
+ },
+ {
+  "id": "pygarrhichas-albogularis",
+  "nombre": "Comesebo grande",
+  "cientifico": "Pygarrhichas albogularis"
+ },
+ {
+  "id": "eugralla-paradoxa",
+  "nombre": "Churrín de la Mocha",
+  "cientifico": "Eugralla paradoxa"
+ },
+ {
+  "id": "agelasticus-thilius",
+  "nombre": "Trile",
+  "cientifico": "Agelasticus thilius"
+ },
+ {
+  "id": "veniliornis-lignarius",
+  "nombre": "Carpinterito",
+  "cientifico": "Veniliornis lignarius"
+ },
+ {
+  "id": "nycticorax-nycticorax",
+  "nombre": "Huairavo común",
+  "cientifico": "Nycticorax nycticorax"
+ },
+ {
+  "id": "falco-sparverius",
+  "nombre": "Cernícalo",
+  "cientifico": "Falco sparverius"
+ },
+ {
+  "id": "diuca-diuca",
+  "nombre": "Diuca común",
+  "cientifico": "Diuca diuca"
+ },
+ {
+  "id": "elanus-leucurus",
+  "nombre": "Bailarín",
+  "cientifico": "Elanus leucurus"
+ },
+ {
+  "id": "buteo-polyosoma",
+  "nombre": "Aguilucho común",
+  "cientifico": "Buteo polyosoma"
+ },
+ {
+  "id": "glaucidium-nana",
+  "nombre": "Chuncho austral",
+  "cientifico": "Glaucidium nana"
+ },
+ {
+  "id": "pelecanus-thagus",
+  "nombre": "Pelícano peruano",
+  "cientifico": "Pelecanus thagus"
+ },
+ {
+  "id": "leucocarbo-atriceps",
+  "nombre": "Cormorán imperial",
+  "cientifico": "Leucocarbo atriceps"
+ },
+ {
+  "id": "podilymbus-podiceps",
+  "nombre": "Picurio",
+  "cientifico": "Podilymbus podiceps"
+ },
+ {
+  "id": "tringa-melanoleuca",
+  "nombre": "Pitotoy grande",
+  "cientifico": "Tringa melanoleuca"
+ },
+ {
+  "id": "rollandia-rolland",
+  "nombre": "Pimpollo común",
+  "cientifico": "Rollandia rolland"
+ },
+ {
+  "id": "bubulcus-ibis",
+  "nombre": "Garza bueyera",
+  "cientifico": "Bubulcus ibis"
+ },
+ {
+  "id": "lessonia-rufa",
+  "nombre": "Colegial austral",
+  "cientifico": "Lessonia rufa"
+ },
+ {
+  "id": "tachuris-rubrigastra",
+  "nombre": "Siete colores",
+  "cientifico": "Tachuris rubrigastra"
+ },
+ {
+  "id": "sterna-hirundinacea",
+  "nombre": "Gaviotín sudamericano",
+  "cientifico": "Sterna hirundinacea"
+ },
+ {
+  "id": "limosa-haemastica",
+  "nombre": "Zarapito de pico recto",
+  "cientifico": "Limosa haemastica"
+ },
+ {
+  "id": "anthus-correndera",
+  "nombre": "Bailarín chico común",
+  "cientifico": "Anthus correndera"
+ },
+ {
+  "id": "tachyeres-pteneres",
+  "nombre": "Quetru no volador",
+  "cientifico": "Tachyeres pteneres"
+ },
+ {
+  "id": "pardirallus-sanguinolentus",
+  "nombre": "Pidén común",
+  "cientifico": "Pardirallus sanguinolentus"
+ },
+ {
+  "id": "phalacrocorax-gaimardi",
+  "nombre": "Lile",
+  "cientifico": "Phalacrocorax gaimardi"
+ },
+ {
+  "id": "tringa-flavipes",
+  "nombre": "Pitotoy chico",
+  "cientifico": "Tringa flavipes"
+ },
+ {
+  "id": "ardea-cocoi",
+  "nombre": "Garza cuca",
+  "cientifico": "Ardea cocoi"
+ },
+ {
+  "id": "phleocryptes-melanops",
+  "nombre": "Trabajador",
+  "cientifico": "Phleocryptes melanops"
+ },
+ {
+  "id": "fulica-leucoptera",
+  "nombre": "Tagua chica",
+  "cientifico": "Fulica leucoptera"
+ },
+ {
+  "id": "gallinago-magellanica",
+  "nombre": "Becacina",
+  "cientifico": "Gallinago magellanica"
+ },
+ {
+  "id": "callipepla-californica",
+  "nombre": "Codorniz",
+  "cientifico": "Callipepla californica"
+ },
+ {
+  "id": "podiceps-occipitalis",
+  "nombre": "Blanquillo",
+  "cientifico": "Podiceps occipitalis"
+ },
+ {
+  "id": "spatula-cyanoptera",
+  "nombre": "Pato colorado",
+  "cientifico": "Spatula cyanoptera"
+ },
+ {
+  "id": "cinclodes-oustaleti",
+  "nombre": "Churrete chico",
+  "cientifico": "Cinclodes oustaleti"
+ },
+ {
+  "id": "campephilus-magellanicus",
+  "nombre": "Carpintero negro",
+  "cientifico": "Campephilus magellanicus"
+ },
+ {
+  "id": "parabuteo-unicinctus",
+  "nombre": "Peuco",
+  "cientifico": "Parabuteo unicinctus"
+ },
+ {
+  "id": "leucophaeus-pipixcan",
+  "nombre": "Gaviota de Franklin",
+  "cientifico": "Leucophaeus pipixcan"
+ },
+ {
+  "id": "muscisaxicola-maclovianus",
+  "nombre": "Dormilona tontita",
+  "cientifico": "Muscisaxicola maclovianus"
+ },
+ {
+  "id": "asio-flammeus",
+  "nombre": "Nuco",
+  "cientifico": "Asio flammeus"
+ },
+ {
+  "id": "cinclodes-fuscus",
+  "nombre": "Churrete acanelado",
+  "cientifico": "Cinclodes fuscus"
+ },
+ {
+  "id": "circus-cinereus",
+  "nombre": "Vari ceniciento",
+  "cientifico": "Circus cinereus"
+ },
+ {
+  "id": "haematopus-ater",
+  "nombre": "Pilpilén negro",
+  "cientifico": "Haematopus ater"
+ },
+ {
+  "id": "sicalis-flaveola",
+  "nombre": "Chirihue azafrán",
+  "cientifico": "Sicalis flaveola"
+ },
+ {
+  "id": "sula-variegata",
+  "nombre": "Piquero",
+  "cientifico": "Sula variegata"
+ },
+ {
+  "id": "sterna-trudeaui",
+  "nombre": "Gaviotín piquerito",
+  "cientifico": "Sterna trudeaui"
+ },
+ {
+  "id": "himantopus-melanurus",
+  "nombre": "Perrito",
+  "cientifico": "Himantopus melanurus"
+ },
+ {
+  "id": "nothoprocta-perdicaria",
+  "nombre": "Perdiz chilena",
+  "cientifico": "Nothoprocta perdicaria"
+ },
+ {
+  "id": "charadrius-modestus",
+  "nombre": "Chorlo chileno",
+  "cientifico": "Charadrius modestus"
+ },
+ {
+  "id": "milvago-chimango",
+  "nombre": "Tiuque",
+  "cientifico": "Milvago chimango"
+ },
+ {
+  "id": "tachyeres-patachonicus",
+  "nombre": "Quetru volador",
+  "cientifico": "Tachyeres patachonicus"
+ }
+]

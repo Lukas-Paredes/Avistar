@@ -1,6 +1,6 @@
 # Respuestas para Play Console (Contenido de la app)
 
-Vale para la versión **sin** reconocimiento por canto. Si se une el PR 54, la app pide el micrófono y hay que revisar esta hoja.
+Vale para la versión con reconocimiento por canto ("¿Quién canta?"). La app pide el micrófono, pero el sonido se analiza dentro del teléfono, no se guarda y la app no lo envía (la persona puede guardar o mandar la grabación con el menú de compartir del teléfono): por eso el audio no se declara.
 
 ## Seguridad de los datos
 
@@ -22,7 +22,7 @@ Regla de Google: "recopilar" es sacar datos del teléfono. Lo que se usa solo de
 
 Es la respuesta prudente. Si la persona da permiso de ubicación, el mapa parte cerca de ella y le pide esa zona a OpenFreeMap. Declararlo de más no trae problemas; declararlo de menos, sí.
 
-**No se declaran**, porque no salen del teléfono o los manda la propia persona: fotos, avistamientos, perfil, puntos, ajustes, y el mensaje de "Reportar un problema".
+**No se declaran**, porque no salen del teléfono o los manda la propia persona: sonido del micrófono, fotos, avistamientos, perfil, puntos, ajustes, y el mensaje de "Reportar un problema".
 
 ## Lo demás
 
