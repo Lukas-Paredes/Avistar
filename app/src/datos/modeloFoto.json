@@ -1,8 +1,8 @@
 {
- "version": "2026-12-27",
+ "version": "2026-12-30",
  "entrada": {
-  "ancho": 300,
-  "alto": 300,
+  "ancho": 224,
+  "alto": 224,
   "formato": "RGB 0-255 float32, foto entera aplastada"
  },
  "aves": [
@@ -110,13 +110,9 @@
   "tachyeres-patachonicus"
  ],
  "precision": {
-  "top1": 0.72,
-  "top3": 0.877,
-  "fotos_prueba": 4303,
-  "sin_recortes": {
-   "top1": 0.652,
-   "top3": 0.824
-  }
+  "top1": 0.856,
+  "top3": 0.945,
+  "fotos_prueba": 4303
  },
- "base": "EfficientNetV2B3 (Keras Applications, ImageNet), Apache 2.0"
+ "base": "ViT-S/16 augreg ImageNet-21k (Google Research), Apache 2.0, afinado"
 }

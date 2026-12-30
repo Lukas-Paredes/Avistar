@@ -1,0 +1,366 @@
+{
+ "version_formato": 1,
+ "descripcion": "Trozo de canto que va dentro de la app (suena sin internet). Ver docs/AVES_COMUNES.md",
+ "cantos": {
+  "milvago-chimango": {
+   "archivo": "cantos/milvago-chimango.mp3",
+   "original": "https://static.inaturalist.org/sounds/1382175.wav?1745063831",
+   "pagina": "https://www.inaturalist.org/sounds/1382175",
+   "autor": "Eric Schmidt",
+   "licencia": "CC BY 4.0",
+   "lugar": "Los Ríos, Chile",
+   "fecha": "2026-12-30",
+   "cambios": "recortado a 15 s, volumen parejo y convertido a mp3",
+   "comprobado": {
+    "puntaje": 0.99,
+    "tramos": 4,
+    "de": 9,
+    "otra": "zonotrichia-capensis",
+    "otra_puntaje": 0.04,
+    "otra_tramos": 0
+   }
+  },
+  "tachycineta-leucopyga": {
+   "archivo": "cantos/tachycineta-leucopyga.mp3",
+   "original": "https://static.inaturalist.org/sounds/1293838.m4a?1737984962",
+   "pagina": "https://www.inaturalist.org/sounds/1293838",
+   "autor": "Valentín Alfano",
+   "licencia": "CC BY 4.0",
+   "lugar": "Neuquén, Argentina",
+   "fecha": "2026-12-30",
+   "cambios": "recortado a 18 s, volumen parejo y convertido a mp3",
+   "comprobado": {
+    "puntaje": 0.86,
+    "tramos": 9,
+    "de": 11,
+    "otra": "elaenia-albiceps",
+    "otra_puntaje": 0.59,
+    "otra_tramos": 1
+   }
+  },
+  "larus-dominicanus": {
+   "archivo": "cantos/larus-dominicanus.mp3",
+   "original": "https://static.inaturalist.org/sounds/1669730.wav?1760652687",
+   "pagina": "https://www.inaturalist.org/sounds/1669730",
+   "autor": "Nicolas Olejnik",
+   "licencia": "CC BY 4.0",
+   "lugar": "Neuquén, Argentina",
+   "fecha": "2026-12-30",
+   "cambios": "recortado a 14 s, volumen parejo y convertido a mp3",
+   "comprobado": {
+    "puntaje": 0.82,
+    "tramos": 8,
+    "de": 9,
+    "otra": "zonotrichia-capensis",
+    "otra_puntaje": 0.05,
+    "otra_tramos": 0
+   }
+  },
+  "spinus-barbatus": {
+   "archivo": "cantos/spinus-barbatus.mp3",
+   "original": "https://static.inaturalist.org/sounds/2023633.m4a?1781538343",
+   "pagina": "https://www.inaturalist.org/sounds/2023633",
+   "autor": "Camila",
+   "licencia": "CC0 1.0",
+   "lugar": "Región Metropolitana, Chile",
+   "fecha": "2026-12-30",
+   "cambios": "recortado a 20 s, volumen parejo y convertido a mp3",
+   "comprobado": {
+    "puntaje": 0.96,
+    "tramos": 11,
+    "de": 12,
+    "otra": "troglodytes-musculus",
+    "otra_puntaje": 0.14,
+    "otra_tramos": 0
+   }
+  },
+  "sicalis-luteola": {
+   "archivo": "cantos/sicalis-luteola.mp3",
+   "original": "https://static.inaturalist.org/sounds/564577.m4a?1668762652",
+   "pagina": "https://www.inaturalist.org/sounds/564577",
+   "autor": "Lauu",
+   "licencia": "CC BY 4.0",
+   "lugar": "Buenos Aires, Argentina",
+   "fecha": "2026-12-30",
+   "cambios": "recortado a 7 s, volumen parejo y convertido a mp3",
+   "comprobado": {
+    "puntaje": 0.92,
+    "tramos": 4,
+    "de": 4,
+    "otra": "passer-domesticus",
+    "otra_puntaje": 0.15,
+    "otra_tramos": 0
+   }
+  },
+  "aphrastura-spinicauda": {
+   "archivo": "cantos/aphrastura-spinicauda.mp3",
+   "original": "https://static.inaturalist.org/sounds/1390738.wav?1745394835",
+   "pagina": "https://www.inaturalist.org/sounds/1390738",
+   "autor": "Eric Schmidt",
+   "licencia": "CC BY 4.0",
+   "lugar": "Los Ríos, Chile",
+   "fecha": "2026-12-30",
+   "cambios": "recortado a 12 s, volumen parejo y convertido a mp3",
+   "comprobado": {
+    "puntaje": 0.98,
+    "tramos": 7,
+    "de": 7,
+    "otra": "elaenia-albiceps",
+    "otra_puntaje": 0.17,
+    "otra_tramos": 0
+   }
+  },
+  "scelorchilus-rubecula": {
+   "archivo": "cantos/scelorchilus-rubecula.mp3",
+   "original": "https://static.inaturalist.org/sounds/927099.mp3?1710340895",
+   "pagina": "https://www.inaturalist.org/sounds/927099",
+   "autor": "Christoph Moning",
+   "licencia": "CC BY 4.0",
+   "lugar": "Maule, Chile",
+   "fecha": "2026-12-30",
+   "cambios": "recortado a 20 s, volumen parejo y convertido a mp3",
+   "comprobado": {
+    "puntaje": 0.97,
+    "tramos": 10,
+    "de": 12,
+    "otra": "elaenia-albiceps",
+    "otra_puntaje": 0.17,
+    "otra_tramos": 0
+   }
+  },
+  "elaenia-albiceps": {
+   "archivo": "cantos/elaenia-albiceps.mp3",
+   "original": "https://static.inaturalist.org/sounds/927073.mp3?1710339412",
+   "pagina": "https://www.inaturalist.org/sounds/927073",
+   "autor": "Christoph Moning",
+   "licencia": "CC BY 4.0",
+   "lugar": "Los Lagos, Chile",
+   "fecha": "2026-12-30",
+   "cambios": "recortado a 20 s, volumen parejo y convertido a mp3",
+   "comprobado": {
+    "puntaje": 0.89,
+    "tramos": 12,
+    "de": 12,
+    "otra": "sephanoides-sephaniodes",
+    "otra_puntaje": 0.52,
+    "otra_tramos": 2
+   }
+  },
+  "anas-flavirostris": {
+   "archivo": "cantos/anas-flavirostris.mp3",
+   "original": "https://static.inaturalist.org/sounds/1198036.wav?1725983025",
+   "pagina": "https://www.inaturalist.org/sounds/1198036",
+   "autor": "Naelin",
+   "licencia": "CC BY 4.0",
+   "lugar": "Buenos Aires, Argentina",
+   "fecha": "2026-12-30",
+   "cambios": "recortado a 9 s, volumen parejo y convertido a mp3",
+   "comprobado": {
+    "puntaje": 0.92,
+    "tramos": 5,
+    "de": 6,
+    "otra": "zonotrichia-capensis",
+    "otra_puntaje": 0.05,
+    "otra_tramos": 0
+   }
+  },
+  "turdus-falcklandii": {
+   "archivo": "cantos/turdus-falcklandii.mp3",
+   "original": "https://static.inaturalist.org/sounds/58145.mp3?1581998843",
+   "pagina": "https://www.inaturalist.org/sounds/58145",
+   "autor": "Leonardo Mondaca Lara",
+   "licencia": "CC BY 4.0",
+   "lugar": "Los Lagos, Chile",
+   "fecha": "2026-12-30",
+   "cambios": "recortado a 19 s, volumen parejo y convertido a mp3",
+   "comprobado": {
+    "puntaje": 0.99,
+    "tramos": 11,
+    "de": 12,
+    "otra": "elaenia-albiceps",
+    "otra_puntaje": 0.28,
+    "otra_tramos": 0
+   }
+  },
+  "vanellus-chilensis": {
+   "archivo": "cantos/vanellus-chilensis.mp3",
+   "original": "https://static.inaturalist.org/sounds/895040.m4a?1707697390",
+   "pagina": "https://www.inaturalist.org/sounds/895040",
+   "autor": "Max Alejandro",
+   "licencia": "CC BY 4.0",
+   "lugar": null,
+   "fecha": "2026-12-30",
+   "cambios": "recortado a 18 s, volumen parejo y convertido a mp3",
+   "comprobado": {
+    "puntaje": 0.97,
+    "tramos": 11,
+    "de": 11,
+    "otra": "zonotrichia-capensis",
+    "otra_puntaje": 0.05,
+    "otra_tramos": 0
+   }
+  },
+  "theristicus-melanopis": {
+   "archivo": "cantos/theristicus-melanopis.mp3",
+   "original": "https://static.inaturalist.org/sounds/1575495.wav?1753021835",
+   "pagina": "https://www.inaturalist.org/sounds/1575495",
+   "autor": "Eric Schmidt",
+   "licencia": "CC BY 4.0",
+   "lugar": null,
+   "fecha": "2026-12-30",
+   "cambios": "recortado a 8 s, volumen parejo y convertido a mp3",
+   "comprobado": {
+    "puntaje": 0.95,
+    "tramos": 4,
+    "de": 5,
+    "otra": "gallinago-magellanica",
+    "otra_puntaje": 0.22,
+    "otra_tramos": 0
+   }
+  },
+  "sephanoides-sephaniodes": {
+   "archivo": "cantos/sephanoides-sephaniodes.mp3",
+   "original": "https://static.inaturalist.org/sounds/707877.m4a?1684748522",
+   "pagina": "https://www.inaturalist.org/sounds/707877",
+   "autor": "leolahera",
+   "licencia": "CC BY 4.0",
+   "lugar": null,
+   "fecha": "2026-12-30",
+   "cambios": "recortado a 9 s, volumen parejo y convertido a mp3",
+   "comprobado": {
+    "puntaje": 0.9,
+    "tramos": 5,
+    "de": 5,
+    "otra": "elaenia-albiceps",
+    "otra_puntaje": 0.34,
+    "otra_tramos": 0
+   }
+  },
+  "troglodytes-musculus": {
+   "archivo": "cantos/troglodytes-musculus.mp3",
+   "original": "https://static.inaturalist.org/sounds/1614639.m4a?1756059245",
+   "pagina": "https://www.inaturalist.org/sounds/1614639",
+   "autor": "ignacio_diaz05",
+   "licencia": "CC BY 4.0",
+   "lugar": null,
+   "fecha": "2026-12-30",
+   "cambios": "recortado a 10 s, volumen parejo y convertido a mp3",
+   "comprobado": {
+    "puntaje": 0.81,
+    "tramos": 3,
+    "de": 6,
+    "otra": "zonotrichia-capensis",
+    "otra_puntaje": 0.05,
+    "otra_tramos": 0
+   }
+  },
+  "passer-domesticus": {
+   "archivo": "cantos/passer-domesticus.mp3",
+   "original": "https://xeno-canto.org/1152146/download",
+   "pagina": "https://xeno-canto.org/1152146",
+   "autor": "Philippe_Grange",
+   "licencia": "CC0 1.0",
+   "lugar": null,
+   "fecha": "2026-12-30",
+   "cambios": "recortado a 18 s, volumen parejo y convertido a mp3",
+   "comprobado": {
+    "puntaje": 0.92,
+    "tramos": 12,
+    "de": 12,
+    "otra": "hirundo-rustica",
+    "otra_puntaje": 0.0,
+    "otra_tramos": 0
+   }
+  },
+  "zonotrichia-capensis": {
+   "archivo": "cantos/zonotrichia-capensis.mp3",
+   "original": "https://xeno-canto.org/202064/download",
+   "pagina": "https://xeno-canto.org/202064",
+   "autor": "Gabriele Magurno",
+   "licencia": "CC BY-SA 4.0",
+   "lugar": null,
+   "fecha": "2026-12-30",
+   "cambios": "recortado a 20 s, volumen parejo y convertido a mp3",
+   "comprobado": {
+    "puntaje": 0.89,
+    "tramos": 12,
+    "de": 12,
+    "otra": "sicalis-flaveola",
+    "otra_puntaje": 0.16,
+    "otra_tramos": 0
+   }
+  },
+  "cinclodes-patagonicus": {
+   "archivo": "cantos/cinclodes-patagonicus.mp3",
+   "original": "https://static.inaturalist.org/sounds/499245.mp3?1657834616",
+   "pagina": "https://www.inaturalist.org/sounds/499245",
+   "autor": "Nicolas Olejnik",
+   "licencia": "CC BY 4.0",
+   "lugar": null,
+   "fecha": "2026-12-30",
+   "cambios": "recortado a 18 s, volumen parejo y convertido a mp3",
+   "comprobado": {
+    "puntaje": 0.99,
+    "tramos": 6,
+    "de": 11,
+    "otra": "xolmis-pyrope",
+    "otra_puntaje": 0.75,
+    "otra_tramos": 1
+   }
+  },
+  "curaeus-curaeus": {
+   "archivo": "cantos/curaeus-curaeus.mp3",
+   "original": "https://static.inaturalist.org/sounds/1824176.mp3?1774540442",
+   "pagina": "https://www.inaturalist.org/sounds/1824176",
+   "autor": "Leonardo Mondaca Lara",
+   "licencia": "CC BY 4.0",
+   "lugar": null,
+   "fecha": "2026-12-30",
+   "cambios": "recortado a 16 s, volumen parejo y convertido a mp3",
+   "comprobado": {
+    "puntaje": 0.98,
+    "tramos": 5,
+    "de": 10,
+    "otra": "zonotrichia-capensis",
+    "otra_puntaje": 0.04,
+    "otra_tramos": 0
+   }
+  },
+  "mimus-thenca": {
+   "archivo": "cantos/mimus-thenca.mp3",
+   "original": "https://static.inaturalist.org/sounds/777257.m4a?1690215452",
+   "pagina": "https://www.inaturalist.org/sounds/777257",
+   "autor": "carotuga",
+   "licencia": "CC BY 4.0",
+   "lugar": null,
+   "fecha": "2026-12-30",
+   "cambios": "recortado a 10 s, volumen parejo y convertido a mp3",
+   "comprobado": {
+    "puntaje": 0.95,
+    "tramos": 6,
+    "de": 6,
+    "otra": "curaeus-curaeus",
+    "otra_puntaje": 0.26,
+    "otra_tramos": 0
+   }
+  },
+  "sturnella-loyca": {
+   "archivo": "cantos/sturnella-loyca.mp3",
+   "original": "https://static.inaturalist.org/sounds/483822.mp3?1656343124",
+   "pagina": "https://www.inaturalist.org/sounds/483822",
+   "autor": "Nicolas Olejnik",
+   "licencia": "CC BY 4.0",
+   "lugar": null,
+   "fecha": "2026-12-30",
+   "cambios": "recortado a 13 s, volumen parejo y convertido a mp3",
+   "comprobado": {
+    "puntaje": 0.97,
+    "tramos": 7,
+    "de": 8,
+    "otra": "zonotrichia-capensis",
+    "otra_puntaje": 0.63,
+    "otra_tramos": 2
+   }
+  }
+ }
+}

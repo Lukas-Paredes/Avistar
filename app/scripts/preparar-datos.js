@@ -191,3 +191,16 @@ console.log(`Datos reales copiados a ${path.relative(process.cwd(), destino)}: $
 // Reconocer por el canto (docs/ESCUCHAR.md): clases del motor y un canto grabado para probar sin aves cerca.
 escribir('motor_canto.json', leer('motor_canto.json'));
 fs.copyFileSync(path.join(origen, 'ejemplo_canto.wav'), path.join(destino, 'ejemplo_canto.wav'));
+// Cantos de las aves más comunes que van dentro de la app (herramientas/cantos_comunes.py): suenan sin internet.
+const cantosDir = path.join(destino, 'cantos');
+fs.rmSync(cantosDir, { recursive: true, force: true });
+fs.mkdirSync(cantosDir, { recursive: true });
+const reqCantos = [];
+for (const [id, c] of Object.entries(existe('cantos.json') ? leer('cantos.json').cantos : {})) {
+  fs.copyFileSync(path.join(origen, c.archivo), path.join(cantosDir, `${id}.mp3`));
+  reqCantos.push(`  ${JSON.stringify(c.original)}: require('./cantos/${id}.mp3'),`);
+}
+fs.writeFileSync(path.join(destino, 'cantos.generado.ts'),
+  `// ARCHIVO GENERADO por scripts/preparar-datos.js. No editar.\n` +
+  `/** Dirección original del canto → trozo guardado dentro de la app. */\n` +
+  `export const CANTOS: Record<string, number> = {\n${reqCantos.join('\n')}\n};\n`);

@@ -545,11 +545,11 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://static.inaturalist.org/sounds/763125.m4a?1688822886",
-    "pagina": "https://www.inaturalist.org/sounds/763125",
-    "autor": "Eduardo Luis Beltrocco",
+    "archivo": "https://static.inaturalist.org/sounds/1198036.wav?1725983025",
+    "pagina": "https://www.inaturalist.org/sounds/1198036",
+    "autor": "Naelin",
     "licencia": "CC BY 4.0",
-    "fecha": "2026-12-16"
+    "fecha": "2026-12-30"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -4416,7 +4416,13 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1382175.wav?1745063831",
+    "pagina": "https://www.inaturalist.org/sounds/1382175",
+    "autor": "Eric Schmidt",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-30"
+   },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
    ],
@@ -4616,7 +4622,13 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/2023633.m4a?1781538343",
+    "pagina": "https://www.inaturalist.org/sounds/2023633",
+    "autor": "Camila",
+    "licencia": "CC0 1.0",
+    "fecha": "2026-12-30"
+   },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
    ],
@@ -4807,7 +4819,13 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1390738.wav?1745394835",
+    "pagina": "https://www.inaturalist.org/sounds/1390738",
+    "autor": "Eric Schmidt",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-30"
+   },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
    ],
@@ -6474,11 +6492,16 @@
     "uicn": null
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1293838.m4a?1737984962",
+    "pagina": "https://www.inaturalist.org/sounds/1293838",
+    "autor": "Valentín Alfano",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-30"
+   },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA",
-    "conservacion.uicn: sin dato en la fuente",
-    "sonido: no hay grabación con licencia que permita uso comercial"
+    "conservacion.uicn: sin dato en la fuente"
    ],
    "registro_en_chile": null
   },
@@ -7643,7 +7666,13 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/1669730.wav?1760652687",
+    "pagina": "https://www.inaturalist.org/sounds/1669730",
+    "autor": "Nicolas Olejnik",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-30"
+   },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
    ],
@@ -12102,11 +12131,11 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://xeno-canto.org/884167/download",
-    "pagina": "https://xeno-canto.org/884167",
-    "autor": "Alex Toledo",
-    "licencia": "CC BY-SA 4.0",
-    "fecha": "2026-12-15"
+    "archivo": "https://static.inaturalist.org/sounds/927099.mp3?1710340895",
+    "pagina": "https://www.inaturalist.org/sounds/927099",
+    "autor": "Christoph Moning",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-30"
    },
    "faltantes": [],
    "registro_en_chile": null
@@ -15848,7 +15877,13 @@
     }
    },
    "sensible": false,
-   "sonido": null,
+   "sonido": {
+    "archivo": "https://static.inaturalist.org/sounds/564577.m4a?1668762652",
+    "pagina": "https://www.inaturalist.org/sounds/564577",
+    "autor": "Lauu",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-30"
+   },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
    ],
@@ -17140,11 +17175,11 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://xeno-canto.org/752642/download",
-    "pagina": "https://xeno-canto.org/752642",
-    "autor": "Erick Stromback",
-    "licencia": "CC BY-SA 4.0",
-    "fecha": "2026-12-15"
+    "archivo": "https://static.inaturalist.org/sounds/58145.mp3?1581998843",
+    "pagina": "https://www.inaturalist.org/sounds/58145",
+    "autor": "Leonardo Mondaca Lara",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-30"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"
@@ -17535,11 +17570,11 @@
    },
    "sensible": false,
    "sonido": {
-    "archivo": "https://xeno-canto.org/953382/download",
-    "pagina": "https://xeno-canto.org/953382",
-    "autor": "steve",
-    "licencia": "CC BY-SA 4.0",
-    "fecha": "2026-12-17"
+    "archivo": "https://static.inaturalist.org/sounds/927073.mp3?1710339412",
+    "pagina": "https://www.inaturalist.org/sounds/927073",
+    "autor": "Christoph Moning",
+    "licencia": "CC BY 4.0",
+    "fecha": "2026-12-30"
    },
    "faltantes": [
     "conservacion.chile: no está clasificada por el MMA"

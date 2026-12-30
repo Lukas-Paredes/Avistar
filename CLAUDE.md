@@ -38,6 +38,7 @@ python3 herramientas/armar_mundos.py          # mundos del álbum por ave → mu
 python3 herramientas/verificar_cantos.py veredicto  # cantos comprobados escuchándolos (BirdNET) → docs/VERIFICACION_CANTOS.md
 python3 herramientas/nombres_ingles.py armar      # nombres de las aves en inglés (IOC + Wikidata) → nombres_ingles.json
 python3 herramientas/auditar_cantos.py            # auditoría estricta de todos los cantos (BirdNET) → cantos_auditoria.json + especies.json
+python3 herramientas/cantos_comunes.py            # cantos de las aves más comunes, dentro de la app → cantos/*.mp3 (docs/AVES_COMUNES.md)
 python3 herramientas/armar_web.py                 # la web, con los datos de la app → web/publicar/ (no se sube)
 python3 herramientas/armar_pajarera.py            # lo que se pega en Supabase → servidor/pajarera.sql
 python3 herramientas/probar_pajarera.py LLAVE     # permisos de La Pajarera, contra un Supabase local
