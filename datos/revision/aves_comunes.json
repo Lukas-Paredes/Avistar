@@ -1,0 +1,962 @@
+{
+ "version_formato": 1,
+ "fecha": "2026-12-30",
+ "descripcion": "Prueba de las 30 aves más registradas de la zona piloto. canto: grabaciones de Chile y Argentina desde el 13 de enero de 2026 (el motor no las conocía) con la regla de la app; canto_antiguas: chilenas anteriores, que pudo conocer. foto: parte de las que acierta la 1.ª / entre 3, en fotos nunca vistas.",
+ "aves": {
+  "milvago-chimango": {
+   "nombre": "Tiuque",
+   "registros": 69097,
+   "canto": {
+    "grabaciones": 16,
+    "primera": 15,
+    "entre_3": 15,
+    "la_nombra": 11,
+    "nombra_solo_otra": 1,
+    "calla": 4
+   },
+   "canto_antiguas": {
+    "grabaciones": 9,
+    "primera": 8,
+    "entre_3": 9,
+    "la_nombra": 8,
+    "nombra_solo_otra": 0,
+    "calla": 1
+   },
+   "foto": {
+    "fotos": 49,
+    "primera": 0.837,
+    "entre_3": 0.959,
+    "primera_antes": 0.57,
+    "entre_3_antes": 0.76,
+    "confunde_con": {
+     "parabuteo-unicinctus": 4,
+     "buteo-polyosoma": 2,
+     "falco-sparverius": 1
+    }
+   }
+  },
+  "vanellus-chilensis": {
+   "nombre": "Queltehue común",
+   "registros": 65071,
+   "canto": {
+    "grabaciones": 31,
+    "primera": 30,
+    "entre_3": 31,
+    "la_nombra": 29,
+    "nombra_solo_otra": 0,
+    "calla": 2
+   },
+   "canto_antiguas": {
+    "grabaciones": 12,
+    "primera": 12,
+    "entre_3": 12,
+    "la_nombra": 12,
+    "nombra_solo_otra": 0,
+    "calla": 0
+   },
+   "foto": {
+    "fotos": 56,
+    "primera": 0.893,
+    "entre_3": 0.929,
+    "primera_antes": 0.64,
+    "entre_3_antes": 0.8,
+    "confunde_con": {
+     "fulica-leucoptera": 1,
+     "nothoprocta-perdicaria": 1,
+     "patagioenas-araucana": 1
+    }
+   }
+  },
+  "theristicus-melanopis": {
+   "nombre": "Bandurria",
+   "registros": 54686,
+   "canto": {
+    "grabaciones": 3,
+    "primera": 3,
+    "entre_3": 3,
+    "la_nombra": 3,
+    "nombra_solo_otra": 0,
+    "calla": 0
+   },
+   "canto_antiguas": {
+    "grabaciones": 12,
+    "primera": 10,
+    "entre_3": 12,
+    "la_nombra": 10,
+    "nombra_solo_otra": 0,
+    "calla": 2
+   },
+   "foto": {
+    "fotos": 51,
+    "primera": 0.784,
+    "entre_3": 0.882,
+    "primera_antes": 0.65,
+    "entre_3_antes": 0.82,
+    "confunde_con": {
+     "coragyps-atratus": 4,
+     "buteo-polyosoma": 2,
+     "nycticorax-nycticorax": 1
+    }
+   }
+  },
+  "turdus-falcklandii": {
+   "nombre": "Zorzal patagónico",
+   "registros": 44049,
+   "canto": {
+    "grabaciones": 27,
+    "primera": 24,
+    "entre_3": 25,
+    "la_nombra": 24,
+    "nombra_solo_otra": 1,
+    "calla": 2
+   },
+   "canto_antiguas": {
+    "grabaciones": 12,
+    "primera": 11,
+    "entre_3": 12,
+    "la_nombra": 7,
+    "nombra_solo_otra": 1,
+    "calla": 4
+   },
+   "foto": {
+    "fotos": 52,
+    "primera": 0.885,
+    "entre_3": 0.923,
+    "primera_antes": 0.71,
+    "entre_3_antes": 0.79,
+    "confunde_con": {
+     "zonotrichia-capensis": 1,
+     "bubulcus-ibis": 1,
+     "phytotoma-rara": 1
+    }
+   }
+  },
+  "sephanoides-sephaniodes": {
+   "nombre": "Picaflor chico",
+   "registros": 39436,
+   "canto": {
+    "grabaciones": 28,
+    "primera": 27,
+    "entre_3": 28,
+    "la_nombra": 27,
+    "nombra_solo_otra": 0,
+    "calla": 1
+   },
+   "canto_antiguas": {
+    "grabaciones": 12,
+    "primera": 7,
+    "entre_3": 12,
+    "la_nombra": 10,
+    "nombra_solo_otra": 1,
+    "calla": 1
+   },
+   "foto": {
+    "fotos": 58,
+    "primera": 0.966,
+    "entre_3": 0.983,
+    "primera_antes": 0.86,
+    "entre_3_antes": 0.93,
+    "confunde_con": {
+     "pteroptochos-tarnii": 1,
+     "leptasthenura-aegithaloides": 1
+    }
+   }
+  },
+  "coragyps-atratus": {
+   "nombre": "Jote de cabeza negra",
+   "registros": 38939,
+   "canto": {
+    "grabaciones": 0,
+    "primera": 0,
+    "entre_3": 0,
+    "la_nombra": 0,
+    "nombra_solo_otra": 0,
+    "calla": 0
+   },
+   "canto_antiguas": {
+    "grabaciones": 2,
+    "primera": 0,
+    "entre_3": 1,
+    "la_nombra": 0,
+    "nombra_solo_otra": 1,
+    "calla": 1
+   },
+   "foto": {
+    "fotos": 46,
+    "primera": 0.891,
+    "entre_3": 0.935,
+    "primera_antes": 0.72,
+    "entre_3_antes": 0.83,
+    "confunde_con": {
+     "notiochelidon-cyanoleuca": 2,
+     "hymenops-perspicillatus": 1,
+     "caracara-plancus": 1
+    }
+   }
+  },
+  "tachycineta-leucopyga": {
+   "nombre": "Golondrina chilena",
+   "registros": 36773,
+   "canto": {
+    "grabaciones": 0,
+    "primera": 0,
+    "entre_3": 0,
+    "la_nombra": 0,
+    "nombra_solo_otra": 0,
+    "calla": 0
+   },
+   "canto_antiguas": {
+    "grabaciones": 13,
+    "primera": 10,
+    "entre_3": 11,
+    "la_nombra": 7,
+    "nombra_solo_otra": 1,
+    "calla": 5
+   },
+   "foto": {
+    "fotos": 50,
+    "primera": 0.66,
+    "entre_3": 0.92,
+    "primera_antes": 0.46,
+    "entre_3_antes": 0.72,
+    "confunde_con": {
+     "notiochelidon-cyanoleuca": 12,
+     "sephanoides-sephaniodes": 2,
+     "fulica-armillata": 1
+    }
+   }
+  },
+  "troglodytes-musculus": {
+   "nombre": "Chercán común",
+   "registros": 33654,
+   "canto": {
+    "grabaciones": 23,
+    "primera": 19,
+    "entre_3": 23,
+    "la_nombra": 18,
+    "nombra_solo_otra": 0,
+    "calla": 5
+   },
+   "canto_antiguas": {
+    "grabaciones": 12,
+    "primera": 8,
+    "entre_3": 10,
+    "la_nombra": 10,
+    "nombra_solo_otra": 0,
+    "calla": 2
+   },
+   "foto": {
+    "fotos": 43,
+    "primera": 0.907,
+    "entre_3": 0.953,
+    "primera_antes": 0.77,
+    "entre_3_antes": 0.86,
+    "confunde_con": {
+     "parabuteo-unicinctus": 1,
+     "zenaida-auriculata": 1,
+     "muscisaxicola-maclovianus": 1
+    }
+   }
+  },
+  "passer-domesticus": {
+   "nombre": "Gorrión",
+   "registros": 32293,
+   "canto": {
+    "grabaciones": 15,
+    "primera": 15,
+    "entre_3": 15,
+    "la_nombra": 15,
+    "nombra_solo_otra": 0,
+    "calla": 0
+   },
+   "canto_antiguas": {
+    "grabaciones": 12,
+    "primera": 10,
+    "entre_3": 12,
+    "la_nombra": 11,
+    "nombra_solo_otra": 0,
+    "calla": 1
+   },
+   "foto": {
+    "fotos": 46,
+    "primera": 0.913,
+    "entre_3": 0.978,
+    "primera_antes": 0.59,
+    "entre_3_antes": 0.89,
+    "confunde_con": {
+     "cinclodes-fuscus": 2,
+     "columba-livia": 1,
+     "mimus-thenca": 1
+    }
+   }
+  },
+  "larus-dominicanus": {
+   "nombre": "Gaviota dominicana",
+   "registros": 30852,
+   "canto": {
+    "grabaciones": 2,
+    "primera": 2,
+    "entre_3": 2,
+    "la_nombra": 2,
+    "nombra_solo_otra": 0,
+    "calla": 0
+   },
+   "canto_antiguas": {
+    "grabaciones": 13,
+    "primera": 10,
+    "entre_3": 12,
+    "la_nombra": 6,
+    "nombra_solo_otra": 3,
+    "calla": 4
+   },
+   "foto": {
+    "fotos": 45,
+    "primera": 0.889,
+    "entre_3": 0.978,
+    "primera_antes": 0.64,
+    "entre_3_antes": 0.87,
+    "confunde_con": {
+     "elanus-leucurus": 1,
+     "podiceps-occipitalis": 1,
+     "cygnus-melancoryphus": 1
+    }
+   }
+  },
+  "elaenia-albiceps": {
+   "nombre": "Fío-fío",
+   "registros": 30524,
+   "canto": {
+    "grabaciones": 36,
+    "primera": 28,
+    "entre_3": 36,
+    "la_nombra": 30,
+    "nombra_solo_otra": 1,
+    "calla": 5
+   },
+   "canto_antiguas": {
+    "grabaciones": 12,
+    "primera": 9,
+    "entre_3": 10,
+    "la_nombra": 10,
+    "nombra_solo_otra": 1,
+    "calla": 1
+   },
+   "foto": {
+    "fotos": 55,
+    "primera": 0.745,
+    "entre_3": 0.891,
+    "primera_antes": 0.69,
+    "entre_3_antes": 0.85,
+    "confunde_con": {
+     "xolmis-pyrope": 2,
+     "anairetes-parulus": 2,
+     "passer-domesticus": 1
+    }
+   }
+  },
+  "chroicocephalus-maculipennis": {
+   "nombre": "Gaviota cáhuil",
+   "registros": 28906,
+   "canto": {
+    "grabaciones": 0,
+    "primera": 0,
+    "entre_3": 0,
+    "la_nombra": 0,
+    "nombra_solo_otra": 0,
+    "calla": 0
+   },
+   "canto_antiguas": {
+    "grabaciones": 12,
+    "primera": 9,
+    "entre_3": 11,
+    "la_nombra": 8,
+    "nombra_solo_otra": 0,
+    "calla": 4
+   },
+   "foto": {
+    "fotos": 41,
+    "primera": 0.829,
+    "entre_3": 0.927,
+    "primera_antes": 0.73,
+    "entre_3_antes": 0.85,
+    "confunde_con": {
+     "coragyps-atratus": 2,
+     "leucophaeus-pipixcan": 1,
+     "enicognathus-leptorhynchus": 1
+    }
+   }
+  },
+  "zonotrichia-capensis": {
+   "nombre": "Chincol",
+   "registros": 26849,
+   "canto": {
+    "grabaciones": 37,
+    "primera": 34,
+    "entre_3": 37,
+    "la_nombra": 34,
+    "nombra_solo_otra": 1,
+    "calla": 2
+   },
+   "canto_antiguas": {
+    "grabaciones": 12,
+    "primera": 9,
+    "entre_3": 12,
+    "la_nombra": 9,
+    "nombra_solo_otra": 1,
+    "calla": 2
+   },
+   "foto": {
+    "fotos": 48,
+    "primera": 0.854,
+    "entre_3": 0.917,
+    "primera_antes": 0.77,
+    "entre_3_antes": 0.92,
+    "confunde_con": {
+     "phytotoma-rara": 2,
+     "passer-domesticus": 2,
+     "falco-sparverius": 1
+    }
+   }
+  },
+  "anairetes-parulus": {
+   "nombre": "Cachudito común",
+   "registros": 25972,
+   "canto": {
+    "grabaciones": 11,
+    "primera": 11,
+    "entre_3": 11,
+    "la_nombra": 7,
+    "nombra_solo_otra": 0,
+    "calla": 4
+   },
+   "canto_antiguas": {
+    "grabaciones": 12,
+    "primera": 9,
+    "entre_3": 10,
+    "la_nombra": 9,
+    "nombra_solo_otra": 2,
+    "calla": 1
+   },
+   "foto": {
+    "fotos": 54,
+    "primera": 0.889,
+    "entre_3": 0.944,
+    "primera_antes": 0.81,
+    "entre_3_antes": 0.89,
+    "confunde_con": {
+     "leptasthenura-aegithaloides": 3,
+     "phytotoma-rara": 1,
+     "cistothorus-platensis": 1
+    }
+   }
+  },
+  "phalacrocorax-brasilianus": {
+   "nombre": "Yeco",
+   "registros": 24539,
+   "canto": {
+    "grabaciones": 0,
+    "primera": 0,
+    "entre_3": 0,
+    "la_nombra": 0,
+    "nombra_solo_otra": 0,
+    "calla": 0
+   },
+   "canto_antiguas": {
+    "grabaciones": 4,
+    "primera": 4,
+    "entre_3": 4,
+    "la_nombra": 4,
+    "nombra_solo_otra": 0,
+    "calla": 0
+   },
+   "foto": {
+    "fotos": 42,
+    "primera": 0.881,
+    "entre_3": 0.952,
+    "primera_antes": 0.81,
+    "entre_3_antes": 0.88,
+    "confunde_con": {
+     "coragyps-atratus": 2,
+     "notiochelidon-cyanoleuca": 1,
+     "caracara-plancus": 1
+    }
+   }
+  },
+  "xolmis-pyrope": {
+   "nombre": "Diucón",
+   "registros": 23943,
+   "canto": {
+    "grabaciones": 3,
+    "primera": 2,
+    "entre_3": 3,
+    "la_nombra": 1,
+    "nombra_solo_otra": 1,
+    "calla": 1
+   },
+   "canto_antiguas": {
+    "grabaciones": 12,
+    "primera": 9,
+    "entre_3": 11,
+    "la_nombra": 7,
+    "nombra_solo_otra": 1,
+    "calla": 4
+   },
+   "foto": {
+    "fotos": 44,
+    "primera": 0.932,
+    "entre_3": 0.932,
+    "primera_antes": 0.75,
+    "entre_3_antes": 0.82,
+    "confunde_con": {
+     "diuca-diuca": 1,
+     "campephilus-magellanicus": 1,
+     "milvago-chimango": 1
+    }
+   }
+  },
+  "spinus-barbatus": {
+   "nombre": "Jilguero austral",
+   "registros": 23862,
+   "canto": {
+    "grabaciones": 7,
+    "primera": 4,
+    "entre_3": 4,
+    "la_nombra": 2,
+    "nombra_solo_otra": 0,
+    "calla": 5
+   },
+   "canto_antiguas": {
+    "grabaciones": 17,
+    "primera": 11,
+    "entre_3": 15,
+    "la_nombra": 9,
+    "nombra_solo_otra": 2,
+    "calla": 6
+   },
+   "foto": {
+    "fotos": 44,
+    "primera": 0.909,
+    "entre_3": 0.977,
+    "primera_antes": 0.68,
+    "entre_3_antes": 0.86,
+    "confunde_con": {
+     "molothrus-bonariensis": 1,
+     "turdus-falcklandii": 1,
+     "sephanoides-sephaniodes": 1
+    }
+   }
+  },
+  "cinclodes-patagonicus": {
+   "nombre": "Churrete patagónico",
+   "registros": 21140,
+   "canto": {
+    "grabaciones": 2,
+    "primera": 2,
+    "entre_3": 2,
+    "la_nombra": 2,
+    "nombra_solo_otra": 0,
+    "calla": 0
+   },
+   "canto_antiguas": {
+    "grabaciones": 12,
+    "primera": 10,
+    "entre_3": 12,
+    "la_nombra": 10,
+    "nombra_solo_otra": 0,
+    "calla": 2
+   },
+   "foto": {
+    "fotos": 51,
+    "primera": 0.804,
+    "entre_3": 0.902,
+    "primera_antes": 0.47,
+    "entre_3_antes": 0.8,
+    "confunde_con": {
+     "cinclodes-fuscus": 3,
+     "cinclodes-oustaleti": 2,
+     "vanellus-chilensis": 1
+    }
+   }
+  },
+  "scelorchilus-rubecula": {
+   "nombre": "Chucao",
+   "registros": 20865,
+   "canto": {
+    "grabaciones": 11,
+    "primera": 10,
+    "entre_3": 11,
+    "la_nombra": 7,
+    "nombra_solo_otra": 0,
+    "calla": 4
+   },
+   "canto_antiguas": {
+    "grabaciones": 12,
+    "primera": 10,
+    "entre_3": 11,
+    "la_nombra": 10,
+    "nombra_solo_otra": 1,
+    "calla": 1
+   },
+   "foto": {
+    "fotos": 13,
+    "primera": 0.923,
+    "entre_3": 0.923,
+    "primera_antes": 0.69,
+    "entre_3_antes": 0.92,
+    "confunde_con": {
+     "callipepla-californica": 1
+    }
+   }
+  },
+  "curaeus-curaeus": {
+   "nombre": "Tordo",
+   "registros": 19614,
+   "canto": {
+    "grabaciones": 8,
+    "primera": 8,
+    "entre_3": 8,
+    "la_nombra": 8,
+    "nombra_solo_otra": 0,
+    "calla": 0
+   },
+   "canto_antiguas": {
+    "grabaciones": 12,
+    "primera": 12,
+    "entre_3": 12,
+    "la_nombra": 10,
+    "nombra_solo_otra": 0,
+    "calla": 2
+   },
+   "foto": {
+    "fotos": 51,
+    "primera": 0.725,
+    "entre_3": 0.98,
+    "primera_antes": 0.65,
+    "entre_3_antes": 0.86,
+    "confunde_con": {
+     "molothrus-bonariensis": 8,
+     "agelasticus-thilius": 2,
+     "phalacrocorax-brasilianus": 1
+    }
+   }
+  },
+  "sicalis-luteola": {
+   "nombre": "Chirihue común",
+   "registros": 19323,
+   "canto": {
+    "grabaciones": 2,
+    "primera": 1,
+    "entre_3": 1,
+    "la_nombra": 1,
+    "nombra_solo_otra": 1,
+    "calla": 0
+   },
+   "canto_antiguas": {
+    "grabaciones": 12,
+    "primera": 9,
+    "entre_3": 11,
+    "la_nombra": 11,
+    "nombra_solo_otra": 1,
+    "calla": 0
+   },
+   "foto": {
+    "fotos": 57,
+    "primera": 0.842,
+    "entre_3": 0.93,
+    "primera_antes": 0.6,
+    "entre_3_antes": 0.86,
+    "confunde_con": {
+     "sicalis-flaveola": 4,
+     "spinus-barbatus": 1,
+     "elaenia-albiceps": 1
+    }
+   }
+  },
+  "patagioenas-araucana": {
+   "nombre": "Torcaza",
+   "registros": 18226,
+   "canto": {
+    "grabaciones": 0,
+    "primera": 0,
+    "entre_3": 0,
+    "la_nombra": 0,
+    "nombra_solo_otra": 0,
+    "calla": 0
+   },
+   "canto_antiguas": {
+    "grabaciones": 12,
+    "primera": 5,
+    "entre_3": 8,
+    "la_nombra": 7,
+    "nombra_solo_otra": 5,
+    "calla": 0
+   },
+   "foto": {
+    "fotos": 12,
+    "primera": 0.667,
+    "entre_3": 0.833,
+    "primera_antes": 0.17,
+    "entre_3_antes": 0.5,
+    "confunde_con": {
+     "caracara-plancus": 1,
+     "turdus-falcklandii": 1,
+     "parabuteo-unicinctus": 1
+    }
+   }
+  },
+  "mimus-thenca": {
+   "nombre": "Tenca chilena",
+   "registros": 17191,
+   "canto": {
+    "grabaciones": 9,
+    "primera": 6,
+    "entre_3": 8,
+    "la_nombra": 8,
+    "nombra_solo_otra": 0,
+    "calla": 1
+   },
+   "canto_antiguas": {
+    "grabaciones": 12,
+    "primera": 10,
+    "entre_3": 11,
+    "la_nombra": 9,
+    "nombra_solo_otra": 0,
+    "calla": 3
+   },
+   "foto": {
+    "fotos": 54,
+    "primera": 0.833,
+    "entre_3": 0.87,
+    "primera_antes": 0.52,
+    "entre_3_antes": 0.81,
+    "confunde_con": {
+     "passer-domesticus": 2,
+     "zenaida-auriculata": 1,
+     "callipepla-californica": 1
+    }
+   }
+  },
+  "aphrastura-spinicauda": {
+   "nombre": "Rayadito",
+   "registros": 17137,
+   "canto": {
+    "grabaciones": 15,
+    "primera": 12,
+    "entre_3": 13,
+    "la_nombra": 12,
+    "nombra_solo_otra": 1,
+    "calla": 2
+   },
+   "canto_antiguas": {
+    "grabaciones": 18,
+    "primera": 17,
+    "entre_3": 18,
+    "la_nombra": 15,
+    "nombra_solo_otra": 0,
+    "calla": 3
+   },
+   "foto": {
+    "fotos": 48,
+    "primera": 0.958,
+    "entre_3": 0.979,
+    "primera_antes": 0.81,
+    "entre_3_antes": 0.94,
+    "confunde_con": {
+     "pygarrhichas-albogularis": 1,
+     "veniliornis-lignarius": 1
+    }
+   }
+  },
+  "anas-flavirostris": {
+   "nombre": "Pato jergón chico",
+   "registros": 17100,
+   "canto": {
+    "grabaciones": 0,
+    "primera": 0,
+    "entre_3": 0,
+    "la_nombra": 0,
+    "nombra_solo_otra": 0,
+    "calla": 0
+   },
+   "canto_antiguas": {
+    "grabaciones": 12,
+    "primera": 11,
+    "entre_3": 12,
+    "la_nombra": 7,
+    "nombra_solo_otra": 0,
+    "calla": 5
+   },
+   "foto": {
+    "fotos": 46,
+    "primera": 0.87,
+    "entre_3": 0.935,
+    "primera_antes": 0.7,
+    "entre_3_antes": 0.87,
+    "confunde_con": {
+     "anas-georgica": 2,
+     "tachyeres-patachonicus": 1,
+     "coragyps-atratus": 1
+    }
+   }
+  },
+  "enicognathus-leptorhynchus": {
+   "nombre": "Choroy",
+   "registros": 16985,
+   "canto": {
+    "grabaciones": 3,
+    "primera": 2,
+    "entre_3": 3,
+    "la_nombra": 1,
+    "nombra_solo_otra": 1,
+    "calla": 1
+   },
+   "canto_antiguas": {
+    "grabaciones": 13,
+    "primera": 2,
+    "entre_3": 12,
+    "la_nombra": 12,
+    "nombra_solo_otra": 1,
+    "calla": 0
+   },
+   "foto": {
+    "fotos": 15,
+    "primera": 0.467,
+    "entre_3": 1.0,
+    "primera_antes": 0.27,
+    "entre_3_antes": 1.0,
+    "confunde_con": {
+     "enicognathus-ferrugineus": 7,
+     "sicalis-flaveola": 1
+    }
+   }
+  },
+  "sturnella-loyca": {
+   "nombre": "Loica común",
+   "registros": 16661,
+   "canto": {
+    "grabaciones": 15,
+    "primera": 13,
+    "entre_3": 15,
+    "la_nombra": 14,
+    "nombra_solo_otra": 0,
+    "calla": 1
+   },
+   "canto_antiguas": {
+    "grabaciones": 12,
+    "primera": 9,
+    "entre_3": 11,
+    "la_nombra": 10,
+    "nombra_solo_otra": 2,
+    "calla": 0
+   },
+   "foto": {
+    "fotos": 52,
+    "primera": 0.904,
+    "entre_3": 0.962,
+    "primera_antes": 0.83,
+    "entre_3_antes": 0.92,
+    "confunde_con": {
+     "cinclodes-fuscus": 1,
+     "cinclodes-oustaleti": 1,
+     "muscisaxicola-maclovianus": 1
+    }
+   }
+  },
+  "phrygilus-patagonicus": {
+   "nombre": "Cometocino patagónico",
+   "registros": 16636,
+   "canto": {
+    "grabaciones": 0,
+    "primera": 0,
+    "entre_3": 0,
+    "la_nombra": 0,
+    "nombra_solo_otra": 0,
+    "calla": 0
+   },
+   "canto_antiguas": {
+    "grabaciones": 13,
+    "primera": 6,
+    "entre_3": 11,
+    "la_nombra": 7,
+    "nombra_solo_otra": 3,
+    "calla": 3
+   },
+   "foto": {
+    "fotos": 47,
+    "primera": 0.894,
+    "entre_3": 0.979,
+    "primera_antes": 0.89,
+    "entre_3_antes": 0.96,
+    "confunde_con": {
+     "spinus-barbatus": 1,
+     "hymenops-perspicillatus": 1,
+     "sicalis-luteola": 1
+    }
+   }
+  },
+  "cathartes-aura": {
+   "nombre": "Jote de cabeza colorada",
+   "registros": 16040,
+   "canto": {
+    "grabaciones": 0,
+    "primera": 0,
+    "entre_3": 0,
+    "la_nombra": 0,
+    "nombra_solo_otra": 0,
+    "calla": 0
+   },
+   "canto_antiguas": {
+    "grabaciones": 2,
+    "primera": 2,
+    "entre_3": 2,
+    "la_nombra": 0,
+    "nombra_solo_otra": 0,
+    "calla": 2
+   },
+   "foto": {
+    "fotos": 46,
+    "primera": 0.826,
+    "entre_3": 0.891,
+    "primera_antes": 0.76,
+    "entre_3_antes": 0.85,
+    "confunde_con": {
+     "coragyps-atratus": 4,
+     "elanus-leucurus": 1,
+     "larus-dominicanus": 1
+    }
+   }
+  },
+  "anas-georgica": {
+   "nombre": "Pato jergón grande",
+   "registros": 14081,
+   "canto": {
+    "grabaciones": 0,
+    "primera": 0,
+    "entre_3": 0,
+    "la_nombra": 0,
+    "nombra_solo_otra": 0,
+    "calla": 0
+   },
+   "canto_antiguas": {
+    "grabaciones": 8,
+    "primera": 6,
+    "entre_3": 7,
+    "la_nombra": 3,
+    "nombra_solo_otra": 1,
+    "calla": 4
+   },
+   "foto": {
+    "fotos": 52,
+    "primera": 0.673,
+    "entre_3": 0.827,
+    "primera_antes": 0.4,
+    "entre_3_antes": 0.63,
+    "confunde_con": {
+     "anas-flavirostris": 6,
+     "podilymbus-podiceps": 3,
+     "spatula-cyanoptera": 1
+    }
+   }
+  }
+ }
+}

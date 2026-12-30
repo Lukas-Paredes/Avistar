@@ -65,7 +65,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           # Las ramas de «Tengo una foto» y de la APK completa (Cerca de ti + canto + foto) publican en su propio enlace para no pisar la APK de main.
-          TAG: ${{ github.head_ref == 'claude/project-thread-twwggx' && 'apk-foto' || github.head_ref == 'claude/project-thread-ld71sh' && 'apk-completa' || 'apk-prueba' }}
+          TAG: ${{ github.head_ref == 'claude/project-thread-twwggx' && 'apk-foto' || (github.head_ref == 'claude/project-thread-ld71sh' || github.head_ref == 'claude/project-thread-327asx') && 'apk-completa' || 'apk-prueba' }}
         run: |
           cp app/android/app/build/outputs/apk/release/app-release.apk avistar-prueba.apk
           gh release delete "$TAG" --yes --cleanup-tag || true

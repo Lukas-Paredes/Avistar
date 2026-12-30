@@ -184,7 +184,9 @@ export default function FichaAve() {
               <Text style={{ fontSize: 12, color: color.textoSuave }}>Canto: {e.sonido.autor} · {e.sonido.licencia}</Text>
             </View>
           )}
-          {!e.sonido && <Text style={{ fontSize: 14, color: color.textoSuave }}>Aún sin canto: todavía no encontramos una grabación con licencia libre.</Text>}
+          {!e.sonido && <Text style={{ fontSize: 14, color: color.textoSuave }}>{SIN_VOZ.has(e.id)
+            ? 'No canta: los jotes no tienen el órgano con que cantan las aves. Solo gruñen o soplan bajito.'
+            : 'Aún sin canto: todavía no encontramos una grabación con licencia libre.'}</Text>}
 
           {/* Cómo es: una descripción corta, se dice y punto. El resto, en "Leer más". */}
           <Descripcion id={e.id} texto={texto} />
@@ -329,6 +331,9 @@ function Enlace({ texto, url }: { texto: string; url: string }) {
 
 /** Texto de Wikipedia en bloques: muestra el primero corto y el resto con "Leer más". */
 /** Descripción corta con nuestras palabras o el resumen: dos frases. "Leer más" abre el resto del texto, sin títulos raros. */
+/** Aves sin siringe (el órgano vocal de las aves): no es que falte la grabación. Fuente: textos_wikipedia.json. */
+const SIN_VOZ = new Set(['coragyps-atratus', 'cathartes-aura']);
+
 function Descripcion({ id, texto }: { id: string; texto?: { resumen?: string; bloques?: Record<string, { titulo: string; texto: string }[] | undefined> } }) {
   const [leerMas, setLeerMas] = useState(false);
   // Primero cómo se ve (reconocer), después lo general; el párrafo taxonómico de Wikipedia queda para "Leer más".

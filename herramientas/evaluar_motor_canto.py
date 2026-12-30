@@ -23,6 +23,7 @@ import urllib.parse
 import urllib.request
 
 import motor_canto as mc
+from calcular_presencia import SIN_ESPECIE
 
 XC, INAT = "b1047888-ae52-4179-9dd5-5448ea342a24", "50c9509d-22c7-4a22-a47d-8c48425ef4a7"
 AUDIO = mc.RAIZ / ".cache" / "evaluar_canto"
@@ -55,8 +56,10 @@ def buscar(**consulta) -> list[dict]:
             d = json.load(r)
         for o in d["results"]:
             sonidos = [m["identifier"] for m in o.get("media", []) if m.get("type") == "Sound" and m.get("identifier")]
-            if sonidos and o.get("species"):
-                salida.append({"clave": o["key"], "especie": o["species"], "pais": consulta["country"], "url": sonidos[0]})
+            # GBIF deja sin especie al tiuque y otras aves con nombre nuevo: se toma el nombre original.
+            especie = o.get("species") or SIN_ESPECIE.get(" ".join((o.get("verbatimScientificName") or "").split()[:2]).lower())
+            if sonidos and especie:
+                salida.append({"clave": o["key"], "especie": especie, "pais": consulta["country"], "url": sonidos[0]})
         desde += 300
         if d["endOfRecords"] or desde >= consulta.get("tope", 6000):
             return salida
