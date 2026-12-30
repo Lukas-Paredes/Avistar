@@ -221,7 +221,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/763125",
      "archivo": "https://static.inaturalist.org/sounds/763125.m4a?1688822886",
-     "actual": true,
+     "actual": false,
      "autor": "Eduardo Luis Beltrocco",
      "veredicto": "coincide",
      "confianza_ave": 0.878,
@@ -250,16 +250,6 @@
      "confianza_otra": 0.717
     },
     {
-     "pagina": "https://www.inaturalist.org/sounds/1198036",
-     "archivo": "https://static.inaturalist.org/sounds/1198036.wav?1725983025",
-     "actual": false,
-     "autor": "Naelin",
-     "veredicto": "dudoso",
-     "confianza_ave": 0.324,
-     "otra_ave": "Anas crecca",
-     "confianza_otra": 0.883
-    },
-    {
      "pagina": "https://www.inaturalist.org/sounds/1200691",
      "archivo": "https://static.inaturalist.org/sounds/1200691.wav?1726327475",
      "actual": false,
@@ -268,6 +258,15 @@
      "confianza_ave": 0.0,
      "otra_ave": "Melanerpes formicivorus",
      "confianza_otra": 0.218
+    },
+    {
+     "pagina": "https://www.inaturalist.org/sounds/1198036",
+     "archivo": "https://static.inaturalist.org/sounds/1198036.wav?1725983025",
+     "actual": true,
+     "autor": "Naelin",
+     "veredicto": "coincide",
+     "confianza_ave": 0.92,
+     "revisado_con": "motor de la app (BirdNET+ V3.0), herramientas/cantos_comunes.py, 2026-12-30"
     }
    ]
   },
@@ -2425,6 +2424,15 @@
      "confianza_ave": 0.992,
      "otra_ave": "Progne tapera",
      "confianza_otra": 0.555
+    },
+    {
+     "pagina": "https://www.inaturalist.org/sounds/1382175",
+     "archivo": "https://static.inaturalist.org/sounds/1382175.wav?1745063831",
+     "actual": true,
+     "autor": "Eric Schmidt",
+     "veredicto": "coincide",
+     "confianza_ave": 0.99,
+     "revisado_con": "motor de la app (BirdNET+ V3.0), herramientas/cantos_comunes.py, 2026-12-30"
     }
    ]
   },
@@ -2465,16 +2473,6 @@
    ],
    "audios": [
     {
-     "pagina": "https://www.inaturalist.org/sounds/2023633",
-     "archivo": "https://static.inaturalist.org/sounds/2023633.m4a?1781538343",
-     "actual": false,
-     "autor": "Camila",
-     "veredicto": "coincide",
-     "confianza_ave": 0.667,
-     "otra_ave": "Dendrocygna javanica",
-     "confianza_otra": 0.519
-    },
-    {
      "pagina": "https://www.inaturalist.org/sounds/1721131",
      "archivo": "https://static.inaturalist.org/sounds/1721131.mp3?1766300317",
      "actual": false,
@@ -2487,7 +2485,7 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/774774",
      "archivo": "https://static.inaturalist.org/sounds/774774.mp3?1689958636",
-     "actual": true,
+     "actual": false,
      "autor": "Leonardo Mondaca Lara",
      "veredicto": "coincide",
      "confianza_ave": 0.896,
@@ -2514,6 +2512,15 @@
      "confianza_ave": 0.168,
      "otra_ave": "Hippolais polyglotta",
      "confianza_otra": 0.269
+    },
+    {
+     "pagina": "https://www.inaturalist.org/sounds/2023633",
+     "archivo": "https://static.inaturalist.org/sounds/2023633.m4a?1781538343",
+     "actual": true,
+     "autor": "Camila",
+     "veredicto": "coincide",
+     "confianza_ave": 0.96,
+     "revisado_con": "motor de la app (BirdNET+ V3.0), herramientas/cantos_comunes.py, 2026-12-30"
     }
    ]
   },
@@ -2597,23 +2604,13 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/1363055",
      "archivo": "https://static.inaturalist.org/sounds/1363055.wav?1743885928",
-     "actual": true,
+     "actual": false,
      "autor": "Eric Schmidt",
      "veredicto": "coincide",
      "confianza_ave": 0.724,
      "otra_ave": "Zonotrichia leucophrys",
      "confianza_otra": 0.283,
      "auditoria": "2026-12-17"
-    },
-    {
-     "pagina": "https://www.inaturalist.org/sounds/1390738",
-     "archivo": "https://static.inaturalist.org/sounds/1390738.wav?1745394835",
-     "actual": false,
-     "autor": "Eric Schmidt",
-     "veredicto": "dudoso",
-     "confianza_ave": 0.286,
-     "otra_ave": "Zonotrichia leucophrys",
-     "confianza_otra": 0.474
     },
     {
      "pagina": "https://www.inaturalist.org/sounds/1390737",
@@ -2634,6 +2631,15 @@
      "confianza_ave": 0.0,
      "otra_ave": "Bombycilla garrulus",
      "confianza_otra": 0.286
+    },
+    {
+     "pagina": "https://www.inaturalist.org/sounds/1390738",
+     "archivo": "https://static.inaturalist.org/sounds/1390738.wav?1745394835",
+     "actual": true,
+     "autor": "Eric Schmidt",
+     "veredicto": "coincide",
+     "confianza_ave": 0.98,
+     "revisado_con": "motor de la app (BirdNET+ V3.0), herramientas/cantos_comunes.py, 2026-12-30"
     }
    ]
   },
@@ -3528,12 +3534,11 @@
     {
      "pagina": "https://www.inaturalist.org/sounds/1293838",
      "archivo": "https://static.inaturalist.org/sounds/1293838.m4a?1737984962",
-     "actual": false,
+     "actual": true,
      "autor": "Valentín Alfano",
-     "veredicto": "dudoso",
-     "confianza_ave": 0.122,
-     "otra_ave": "Delichon urbicum",
-     "confianza_otra": 0.663
+     "veredicto": "coincide",
+     "confianza_ave": 0.86,
+     "revisado_con": "motor de la app (BirdNET+ V3.0), herramientas/cantos_comunes.py, 2026-12-30"
     }
    ]
   },
@@ -4228,6 +4233,15 @@
      "confianza_ave": 0.696,
      "otra_ave": "Larus argentatus",
      "confianza_otra": 0.547
+    },
+    {
+     "pagina": "https://www.inaturalist.org/sounds/1669730",
+     "archivo": "https://static.inaturalist.org/sounds/1669730.wav?1760652687",
+     "actual": true,
+     "autor": "Nicolas Olejnik",
+     "veredicto": "coincide",
+     "confianza_ave": 0.82,
+     "revisado_con": "motor de la app (BirdNET+ V3.0), herramientas/cantos_comunes.py, 2026-12-30"
     }
    ]
   },
@@ -6658,7 +6672,7 @@
     {
      "pagina": "https://xeno-canto.org/884167",
      "archivo": "https://xeno-canto.org/884167/download",
-     "actual": true,
+     "actual": false,
      "autor": "Alex Toledo",
      "veredicto": "coincide",
      "confianza_ave": 1.0,
@@ -6675,6 +6689,15 @@
      "confianza_ave": 0.158,
      "otra_ave": "Micrathene whitneyi",
      "confianza_otra": 0.304
+    },
+    {
+     "pagina": "https://www.inaturalist.org/sounds/927099",
+     "archivo": "https://static.inaturalist.org/sounds/927099.mp3?1710340895",
+     "actual": true,
+     "autor": "Christoph Moning",
+     "veredicto": "coincide",
+     "confianza_ave": 0.97,
+     "revisado_con": "motor de la app (BirdNET+ V3.0), herramientas/cantos_comunes.py, 2026-12-30"
     }
    ]
   },
@@ -9013,6 +9036,15 @@
      "confianza_ave": 0.858,
      "otra_ave": "Rhopospina alaudina",
      "confianza_otra": 0.511
+    },
+    {
+     "pagina": "https://www.inaturalist.org/sounds/564577",
+     "archivo": "https://static.inaturalist.org/sounds/564577.m4a?1668762652",
+     "actual": true,
+     "autor": "Lauu",
+     "veredicto": "coincide",
+     "confianza_ave": 0.92,
+     "revisado_con": "motor de la app (BirdNET+ V3.0), herramientas/cantos_comunes.py, 2026-12-30"
     }
    ]
   },
@@ -9731,13 +9763,22 @@
     {
      "pagina": "https://xeno-canto.org/752642",
      "archivo": "https://xeno-canto.org/752642/download",
-     "actual": true,
+     "actual": false,
      "autor": "Erick Stromback",
      "veredicto": "coincide",
      "confianza_ave": 0.887,
      "otra_ave": "Turdus amaurochalinus",
      "confianza_otra": 0.17,
      "auditoria": "2026-12-17"
+    },
+    {
+     "pagina": "https://www.inaturalist.org/sounds/58145",
+     "archivo": "https://static.inaturalist.org/sounds/58145.mp3?1581998843",
+     "actual": true,
+     "autor": "Leonardo Mondaca Lara",
+     "veredicto": "coincide",
+     "confianza_ave": 0.99,
+     "revisado_con": "motor de la app (BirdNET+ V3.0), herramientas/cantos_comunes.py, 2026-12-30"
     }
    ]
   },
@@ -9845,7 +9886,7 @@
     {
      "pagina": "https://xeno-canto.org/953382",
      "archivo": "https://xeno-canto.org/953382/download",
-     "actual": true,
+     "actual": false,
      "autor": "steve",
      "veredicto": "coincide",
      "confianza_ave": 0.942,
@@ -9872,6 +9913,15 @@
      "confianza_ave": 0.974,
      "otra_ave": "Elaenia pallatangae",
      "confianza_otra": 0.485
+    },
+    {
+     "pagina": "https://www.inaturalist.org/sounds/927073",
+     "archivo": "https://static.inaturalist.org/sounds/927073.mp3?1710339412",
+     "actual": true,
+     "autor": "Christoph Moning",
+     "veredicto": "coincide",
+     "confianza_ave": 0.89,
+     "revisado_con": "motor de la app (BirdNET+ V3.0), herramientas/cantos_comunes.py, 2026-12-30"
     }
    ]
   },

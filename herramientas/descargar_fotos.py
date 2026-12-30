@@ -46,6 +46,7 @@ ESPECIES = PROCESADOS / "especies.json"
 SALIDA = PROCESADOS / "fotos.json"
 CARPETA_FOTOS = PROCESADOS / "fotos"
 DESCARTADAS = RAIZ / "herramientas" / "fotos_descartadas_a_mano.json"  # revisión a ojo
+ELEGIDAS = Path(__file__).resolve().parent / "fotos_elegidas_a_mano.json"
 CACHE = RAIZ / ".cache" / "fotos"  # originales bajados; no van al repositorio
 
 AGENTE = "avistar-datos/0.1 (app educativa de aves de Chile; github.com/lukas-paredes/avistar)"
@@ -433,10 +434,14 @@ def url_de_licencia(lic: str) -> str | None:
     return None  # dominio público: no hay licencia que enlazar
 
 
-def achicar(contenido: bytes, destino: Path) -> None:
+def achicar(contenido: bytes, destino: Path, recorte: list[float] | None = None) -> None:
+    """`recorte`: [izquierda, arriba, derecha, abajo] en fracciones, para que el ave se vea grande."""
     from PIL import Image, ImageOps
     with Image.open(io.BytesIO(contenido)) as img:
         img = ImageOps.exif_transpose(img).convert("RGB")
+        if recorte:
+            w, h = img.size
+            img = img.crop((round(recorte[0] * w), round(recorte[1] * h), round(recorte[2] * w), round(recorte[3] * h)))
         img.thumbnail((LADO_MAXIMO, LADO_MAXIMO), Image.LANCZOS)
         destino.parent.mkdir(parents=True, exist_ok=True)
         # Sin exif ni otros metadatos: solo la imagen.
@@ -446,6 +451,7 @@ def achicar(contenido: bytes, destino: Path) -> None:
 def armar(solo: set[str] | None = None) -> None:
     # fotos_descartadas_a_mano.json: {id: [páginas descartadas], "_sin_foto": [ids sin ninguna foto buena]}
     excluidas = leer_json(DESCARTADAS) if DESCARTADAS.exists() else {}
+    elegidas = {k: v for k, v in leer_json(ELEGIDAS).items() if not k.startswith("_")} if ELEGIDAS.exists() else {}
     ruta_inat = FUENTES / "gbif_inaturalist.json"
     inat = leer_json(ruta_inat)["especies"] if ruta_inat.exists() else {}
     previas = leer_json(SALIDA)["fotos"] if SALIDA.exists() else {}
@@ -459,7 +465,8 @@ def armar(solo: set[str] | None = None) -> None:
             sin_foto[id_] = "revisada a ojo: ninguna foto disponible sirve (lejos, colonia de nidos o no se ve el ave)"
             continue
         malas = set(excluidas.get(id_, []))
-        candidatos, motivos = [], []
+        elegida = elegidas.get(id_)  # fotos_elegidas_a_mano.json manda sobre lo automático
+        candidatos, motivos = [elegida] if elegida else [], []
         foto, motivo = elegir_commons(e)
         if foto and foto["pagina"] not in malas:
             candidatos.append(foto)
@@ -483,7 +490,7 @@ def armar(solo: set[str] | None = None) -> None:
             continue
         destino = CARPETA_FOTOS / f"{id_}.webp"
         try:
-            achicar(cuerpo, destino)
+            achicar(cuerpo, destino, foto.get("recorte"))
         except Exception as err:  # archivo dañado o formato raro
             sin_foto[id_] = f"no se pudo abrir la foto: {err}"
             continue
@@ -495,7 +502,7 @@ def armar(solo: set[str] | None = None) -> None:
             "licencia_url": url_de_licencia(foto["licencia"]),
             "fuente": foto["fuente"],
             "fecha": hoy(),
-            "cambios": f"achicada a {LADO_MAXIMO} px y convertida a WebP, sin metadatos",
+            "cambios": f"{'recortada, ' if foto.get('recorte') else ''}achicada a {LADO_MAXIMO} px y convertida a WebP, sin metadatos",
         }
     # Borrar fotos viejas que ya no se usan.
     for f in CARPETA_FOTOS.glob("*.webp"):

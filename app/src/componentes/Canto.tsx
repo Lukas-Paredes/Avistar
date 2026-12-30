@@ -10,6 +10,7 @@ import type { Credito } from '../datos/tipos';
 import { color } from '../tema';
 import { pasito } from '../almacen/Preferencias';
 import { marcarCantoSonando } from '../almacen/Sonidos';
+import { CANTOS } from '../datos/reales/cantos.generado';
 
 // Solo suena un canto a la vez: al apretar otro, el anterior se detiene.
 let sonandoAhora: AudioPlayer | null = null;
@@ -24,8 +25,9 @@ function nombreArchivo(url: string) {
   return `canto-${(h >>> 0).toString(36)}${/\.m4a/i.test(url) ? '.m4a' : /\.ogg/i.test(url) ? '.ogg' : '.mp3'}`;
 }
 
-/** La primera vez se baja de internet y queda guardado: después suena sin señal. */
-async function fuenteCanto(url: string): Promise<string> {
+/** Las aves más comunes traen su canto dentro de la app. El resto se baja la primera vez y queda guardado: después suena sin señal. */
+async function fuenteCanto(url: string): Promise<string | number> {
+  if (CANTOS[url]) return CANTOS[url];
   if (Platform.OS === 'web') return url;
   const dir = new Directory(Paths.document, 'cantos');
   if (!dir.exists) dir.create({ intermediates: true });
@@ -48,11 +50,14 @@ async function fuenteCanto(url: string): Promise<string> {
 /** Cuántos de estos cantos ya están guardados en el teléfono. */
 export function cantosGuardados(urls: string[]): number {
   if (Platform.OS === 'web') return 0;
+  const dentro = urls.filter((u) => CANTOS[u]).length;
   try {
     const dir = new Directory(Paths.document, 'cantos');
-    if (!dir.exists) return 0;
-    return urls.filter((u) => { const f = new File(dir, nombreArchivo(u)); return f.exists && (f.size ?? 0) > 1000; }).length;
-  } catch { return 0; }
+    if (!dir.exists) return dentro;
+    return dentro + urls.filter((u) => {
+      if (CANTOS[u]) return false;
+      const f = new File(dir, nombreArchivo(u)); return f.exists && (f.size ?? 0) > 1000; }).length;
+  } catch { return dentro; }
 }
 
 /** Baja de a uno los cantos que faltan (para el parque, con wifi en casa); después suenan sin señal en el bosque. */
@@ -96,7 +101,8 @@ export function Canto({ sonido, nombre, sobreFoto }: { sonido: Credito; nombre: 
     if (!cargado.current) {
       setBajando(true);
       try {
-        player.replace({ uri: await fuenteCanto(sonido.archivo) });
+        const fuente = await fuenteCanto(sonido.archivo);
+        player.replace(typeof fuente === 'number' ? fuente : { uri: fuente });
         cargado.current = true;
       } catch {
         setError(true);
